@@ -162,6 +162,12 @@ minetest.register_on_chat_message(function(name, message)
     return false
 end)
 
+-- everything pitch dark always
+minetest.register_globalstep(function(dtime)
+    minetest.set_timeofday(0)
+end)
+
+
 -- powermanagement
 function power_off()
     return power_get() < 0

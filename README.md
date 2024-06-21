@@ -7,7 +7,12 @@ Start from absolutely nothing in a skyblock world. Time is your resource. Get lo
 
 ## Playing
 There is an in-game starter guide and a couple of quests to do to get you started. Have fun!<br>
-Note: This is a demo, there's not much content and it may break.
+Notes:
+- This is a demo, there's not much content and it may break.
+- The crafting recipies are quite difficult to figure out, newbies might want to install a mod for revealing those.
+- **Please report bugs in the package threads, i will fix them ASAP.**
+<br>
+I have included a CHANGELOG.md with the download for those interested.
 
 ## Licenses
 Code: Zander (content db: @zanderdev) GPL-3.0<br>

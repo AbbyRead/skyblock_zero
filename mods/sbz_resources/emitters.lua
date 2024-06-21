@@ -13,6 +13,7 @@ minetest.register_node("sbz_resources:emitter", {
             gain = 1.0,
             max_hear_distance = 32,
         })
+        displayDialougeLine(puncher:get_player_name(), "Emitters can only be mined using machines.")
     end
 })
 

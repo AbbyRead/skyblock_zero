@@ -28,12 +28,8 @@ minetest.register_node("sbz_resources:simple_charged_field", {
     groups = {matter=1, cracky=3},
     sunlight_propagates = true,
     walkable = false,
-    on_place = function(itemstack, placer, pointed_thing)
-        local result = minetest.item_place(itemstack, placer, pointed_thing)
-
+    on_construct = function(pos)
         power_add(3)
-
-        return result
     end,
     on_dig = function(pos, node, digger)
         minetest.sound_play("charged_field_shutdown", {
@@ -137,4 +133,43 @@ minetest.register_abm({
         -- residue decayed
         minetest.set_node(pos, {name = "air"})
     end,
+})
+
+minetest.register_node("sbz_resources:emitter_imitator", {
+    description = "Emitter Immitator\n\nLight Source Only. Strength: 5.",
+    drawtype = "glasslike",
+    tiles = {"emitter_imitator.png"},
+    groups = {matter=1},
+    sunlight_propagates = true,
+    paramtype = "light",
+    light_source = 5,
+    walkable = true,
+    on_punch = function(pos, node, puncher, pointed_thing)
+        minetest.add_particlespawner({
+            amount = 50,
+            time = 1,
+            minpos = {x = pos.x - 0.5, y = pos.y - 0.5, z = pos.z - 0.5},
+            maxpos = {x = pos.x + 0.5, y = pos.y + 0.5, z = pos.z + 0.5},
+            minvel = {x = -5, y = -5, z = -5},
+            maxvel = {x = 5, y = 5, z = 5},
+            minacc = {x = 0, y = 0, z = 0},
+            maxacc = {x = 0, y = 0, z = 0},
+            minexptime = 30,
+            maxexptime = 50,
+            minsize = 0.5,
+            maxsize = 1.0,
+            collisiondetection = false,
+            vertical = false,
+            texture = "star.png",
+            glow = 10
+        })
+    end,
+})
+minetest.register_craft({
+    output = "sbz_resources:emitter_imitator",
+    recipe = {
+        {"sbz_resources:antimatter_dust", "sbz_resources:antimatter_dust", "sbz_resources:antimatter_dust"},
+        {"sbz_resources:antimatter_dust", "sbz_resources:matter_blob", "sbz_resources:antimatter_dust"},
+        {"sbz_resources:antimatter_dust", "sbz_resources:antimatter_dust", "sbz_resources:antimatter_dust"}
+    }
 })

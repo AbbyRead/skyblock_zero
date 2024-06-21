@@ -150,6 +150,35 @@ local function aautomation(player_name)
     end)
 end
 
+local function aadvancedextractors(player_name)
+    displayDialougeLine(player_name, "Wow, that's a shiny new machine you've got there!")
+
+    minetest.after(1, function() 
+        displayDialougeLine(player_name, "Do you also want to increase production?")
+    end)
+    minetest.after(2, function() 
+        displayDialougeLine(player_name, "Sure you do.")
+    end)
+    minetest.after(3, function() 
+        displayDialougeLine(player_name, "Here's the materials required, I trust you figure it out ^^")
+    end)
+    minetest.after(4, function() 
+        displayDialougeLine(player_name, "1x 'Simple Matter Extractor'")
+        displayDialougeLine(player_name, "4x 'Matter Blob'")
+        displayDialougeLine(player_name, "4x 'Matter Annihilator'")
+    end)
+
+end
+
+function new_quest(player_name, achievement_id)
+    if is_achievement_unlocked(player_name, achievement_id) then return end
+
+    if achievement_id == "advancedextractors" then
+        aadvancedextractors(player_name)
+        return
+    end
+end
+
 local function achievements_progress(player_name)
     if is_achievement_unlocked(player_name, "noprogression") then return end -- skip
 
