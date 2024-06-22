@@ -7,7 +7,7 @@ Start from absolutely nothing in a skyblock world. Time is your resource. Get lo
 
 ## Playing
 There is an in-game starter guide and a couple of quests to do to get you started. Have fun!<br>
-Notes:
+#### Notes
 - This is a demo, there's not much content and it may break.
 - The crafting recipies are quite difficult to figure out, newbies might want to install a mod for revealing those.
 - **Please report bugs in the package threads, i will fix them ASAP.**
@@ -36,5 +36,8 @@ Tragic ambient main menu by Brandon Morris, CC0, https://opengameart.org/content
 - 5.wav by steveygos93 -- https://freesound.org/s/103585/ -- License: Attribution 3.0
 - Step 4.wav by carrigsound -- https://freesound.org/s/32641/ -- License: Creative Commons 0
 - bd.wav by altemark -- https://freesound.org/s/35913/ -- License: Attribution 4.0
+- Key - Llave by Lunevix -- https://freesound.org/s/503010/ -- License: Creative Commons 0
+- MP5 Mag In (2) pt2.ogg by smill.and.welson -- https://freesound.org/s/698840/ -- License: Attribution 4.0
+- pop.ogg by dodrio -- https://freesound.org/s/554022/ -- License: Creative Commons 0
 
 For users on ContentDB: The download of this package includes this information within the README.md file.

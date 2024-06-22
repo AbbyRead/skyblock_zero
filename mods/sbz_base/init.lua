@@ -148,17 +148,24 @@ minetest.register_on_joinplayer(function(player)
     player:set_stars({
         visible = false,
     })
+
+    -- set hotbar
+    -- player:hud_set_hotbar_itemcount(32) -- nerds only
+
+    -- space gravity yeeeah
+    player:set_physics_override({
+        gravity = 0.5,
+        speed_crouch = 5,
+    })
 end)
 
 -- for the immersion
 minetest.register_on_chat_message(function(name, message)
     local players = minetest.get_connected_players()
-    
     if #players == 1 then
         displayDialougeLine(name, "You talk. But there is no one to listen.")
         return true
     end
-    
     return false
 end)
 

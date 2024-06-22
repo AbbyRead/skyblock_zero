@@ -90,6 +90,9 @@ minetest.register_abm({
             -- remove power
             power_remove(3)
 
+            -- plop
+            minetest.sound_play("decay", {pos = pos, gain = 1.0})
+
             -- more particles!
             minetest.add_particlespawner({
                 amount = 100,
@@ -132,6 +135,9 @@ minetest.register_abm({
     action = function(pos, node, active_object_count, active_object_count_wider)
         -- residue decayed
         minetest.set_node(pos, {name = "air"})
+
+        -- plop, again
+        minetest.sound_play("decay", {pos = pos, gain = 1.0})
     end,
 })
 

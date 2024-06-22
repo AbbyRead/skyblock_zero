@@ -13,11 +13,22 @@ minetest.register_node("sbz_resources:simple_charge_generator", {
             "list[nodemeta:" ..pos.x .."," ..pos.y .."," ..pos.z .. ";main;3.5,2;1,1;]" ..
             "list[current_player;main;0,5;8,4;]" ..
             "listring[]")
+
+        minetest.sound_play("machine_open", {
+            to_player = player_name,
+            gain = 1.0,
+        })
     end,
     on_construct = function(pos)
         local meta = minetest.get_meta(pos)
         local inv = meta:get_inventory()
         inv:set_size("main", 1)
+
+
+        minetest.sound_play("machine_build", {
+            to_player = player_name,
+            gain = 1.0,
+        })
     end,
 
     on_place = function(itemstack, placer, pointed_thing)
@@ -26,6 +37,21 @@ minetest.register_node("sbz_resources:simple_charge_generator", {
         new_quest("advancedextractors")
 
         return result
+    end,
+
+
+    on_dig = function(pos, node, digger)
+
+        local node = minetest.get_node(pos)
+        local meta = minetest.get_meta(pos)
+        local inv = meta:get_inventory()
+
+        if meta:get_int("running") == 1 then
+            meta:set_int("running", 0)
+            power_remove(10)
+        end
+
+        minetest.node_dig(pos, node, digger)
     end,
 })
 minetest.register_abm({
