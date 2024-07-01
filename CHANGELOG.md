@@ -1,3 +1,9 @@
+Release 4
+- Fixed sneaking being insanely fast for no reason
+- Fixed bugs with Generator where it would give infinite energy / take infinite energy
+- Added conversion chamber craftitem
+- Added Organic Converter (not usable so far)
+
 Release 3
 - Fixed power not getting removed when removing a running generator
 - Added space-like physics

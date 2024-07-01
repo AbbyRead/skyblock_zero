@@ -30,3 +30,14 @@ minetest.register_craft({
     output = "sbz_resources:matter_plate 4",
     recipe = {"sbz_resources:matter_blob"}
 })
+
+minetest.register_craftitem("sbz_resources:conversion_chamber", {
+    description = "Conversion Chamber",
+    inventory_image = "conversion_chamber.png",
+    stack_max = 32,
+})
+minetest.register_craft({
+    type = "shapeless",
+    output = "sbz_resources:conversion_chamber",
+    recipe = {"sbz_resources:matter_blob", "sbz_resources:retaining_circuit", "sbz_resources:matter_annihilator"}
+})

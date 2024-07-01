@@ -87,20 +87,23 @@ minetest.register_abm({
                 glow = 10
             })
 
-            meta:set_int("running", 0)
+            if meta:get_int("running") == 1 then
+                meta:set_int("running", 0)
+                power_remove(10)
+            end
 
             return 
         end
 
         local stack = inv:get_stack("main", 1)
-        
-        stack:take_item(1)
-        inv:set_stack("main", 1, stack)
         if stack:is_empty() then
             power_remove(10)
             meta:set_int("running", 0)
             return
         end
+        
+        stack:take_item(1)
+        inv:set_stack("main", 1, stack)
 
         minetest.add_particlespawner({
             amount = 25,

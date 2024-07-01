@@ -155,7 +155,6 @@ minetest.register_on_joinplayer(function(player)
     -- space gravity yeeeah
     player:set_physics_override({
         gravity = 0.5,
-        speed_crouch = 5,
     })
 end)
 
