@@ -31,14 +31,8 @@ minetest.register_node("sbz_resources:simple_matter_extractor", {
             to_player = player_name,
             gain = 1.0,
         })
-    end,
-
-    on_place = function(itemstack, placer, pointed_thing)
-        local result = minetest.item_place(itemstack, placer, pointed_thing)
         
         power_remove(3)
-
-        return result
     end,
 
     on_dig = function(pos, node, digger)
@@ -150,14 +144,7 @@ minetest.register_node("sbz_resources:advanced_matter_extractor", {
             to_player = player_name,
             gain = 1.0,
         })
-    end,
-
-    on_place = function(itemstack, placer, pointed_thing)
-        local result = minetest.item_place(itemstack, placer, pointed_thing)
-        
         power_remove(5)
-
-        return result
     end,
 
     on_dig = function(pos, node, digger)

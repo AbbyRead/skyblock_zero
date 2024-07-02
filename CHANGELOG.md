@@ -1,3 +1,6 @@
+Release 5
+- Fixed an issue with infinite negative energy reported by @fgaz
+
 Release 4
 - Fixed sneaking being insanely fast for no reason
 - Fixed bugs with Generator where it would give infinite energy / take infinite energy
