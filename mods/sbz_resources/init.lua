@@ -35,7 +35,7 @@ minetest.register_node("sbz_resources:the_core", {
                 end
             end
 
-            unlock_achievement(puncher:get_player_name(), "gettingstarted")
+            unlock_achievement(puncher:get_player_name(), "Introduction")
         end
 
     end

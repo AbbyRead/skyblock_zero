@@ -1,3 +1,12 @@
+Release 6
+- 'Emitter Immitator' now gives off twice as much light
+- Introduced the Quest Book instead of the Guide (which has been removed)
+- Ported 7 Quests over from the old quest system
+- Added 6 new quests covering most of the current gameplay
+- Particles when completing a quest
+- use /qb to get the questbook on old worlds
+- Custom hotbar textures
+
 Release 5
 - Fixed an issue with infinite negative energy reported by @fgaz
 

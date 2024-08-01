@@ -142,13 +142,13 @@ minetest.register_abm({
 })
 
 minetest.register_node("sbz_resources:emitter_imitator", {
-    description = "Emitter Immitator\n\nLight Source Only. Strength: 5.",
+    description = "Emitter Immitator\n\nLight Source Only. Strength: 10.",
     drawtype = "glasslike",
     tiles = {"emitter_imitator.png"},
     groups = {matter=1},
     sunlight_propagates = true,
     paramtype = "light",
-    light_source = 5,
+    light_source = 10,
     walkable = true,
     on_punch = function(pos, node, puncher, pointed_thing)
         minetest.add_particlespawner({

@@ -33,8 +33,6 @@ minetest.register_node("sbz_resources:simple_charge_generator", {
 
     on_place = function(itemstack, placer, pointed_thing)
         local result = minetest.item_place(itemstack, placer, pointed_thing)
-        
-        new_quest("advancedextractors")
 
         return result
     end,

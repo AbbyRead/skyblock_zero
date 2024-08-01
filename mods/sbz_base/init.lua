@@ -43,6 +43,21 @@ end)
 minetest.log("action", "sbz base: register new player")
 minetest.register_on_newplayer(function(player)
     player:set_pos({x = 0, y = 1, z = 0})
+
+    local inv = player:get_inventory()
+    local name = player:get_player_name()
+    if inv then
+        if inv:contains_item("main", "sbz_progression:questbook") then
+            displayDialougeLine(name, "How tf did you manage to get a questbook before spawning as a new player??")
+        else
+            if inv:room_for_item("main", "sbz_progression:questbook") then
+                inv:add_item("main", "sbz_progression:questbook")
+                displayDialougeLine(name, "You have been given a Quest Book.")
+            else
+                displayDialougeLine(name, "How tf did you manage to fill your inventory before spawning as a new player??")
+            end
+        end
+    end
 end)
 
 -- also allow /core
@@ -103,14 +118,11 @@ minetest.register_on_joinplayer(function(player)
     
     local num_nodes = table_length(minetest.registered_nodes)
     local num_items = table_length(minetest.registered_craftitems)
-    minetest.chat_send_player(player:get_player_name(), "✔ Loaded "..num_nodes.." Nodes and "..num_items.." Items.")
+    minetest.chat_send_player(player:get_player_name(), "✔ Loaded "..num_nodes.." Nodes, "..num_items.." Items and " .. #quests .. " Quests.")
     minetest.chat_send_player(player:get_player_name(), "✔ Current Power Available: " ..power_get().. " Global Power.")
     
     minetest.chat_send_player(player:get_player_name(), "‼ reminder: If you fall off, use /core to teleport back to the core.")
-
-    if not is_achievement_unlocked(player:get_player_name(), "noprogression") then 
-        minetest.chat_send_player(player:get_player_name(), "‼ tip: This game follows a semi-linear progression. Type /noprogression to disable the progression-line.")
-    end -- 
+    minetest.chat_send_player(player:get_player_name(), "‼ reminder: If lose your Quest Book, use /qb to get it back.")
 
     -- play bgm
     playRandomBGM(player:get_player_name())
@@ -151,11 +163,18 @@ minetest.register_on_joinplayer(function(player)
 
     -- set hotbar
     -- player:hud_set_hotbar_itemcount(32) -- nerds only
+    player:hud_set_hotbar_image("hotbar.png")
+    player:hud_set_hotbar_selected_image("hotbar_selected.png")
 
     -- space gravity yeeeah
     player:set_physics_override({
         gravity = 0.5,
     })
+
+    -- enable zoom
+    local privs = minetest.get_player_privs(player:get_player_name())
+    privs.zoom = true
+    minetest.set_player_privs(player:get_player_name(), privs)
 end)
 
 -- for the immersion
