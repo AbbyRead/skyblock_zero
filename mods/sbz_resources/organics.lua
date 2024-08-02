@@ -31,3 +31,18 @@ minetest.register_craft({
         {"sbz_resources:simple_circuit", "sbz_resources:matter_blob", "sbz_resources:simple_circuit"}
     }
 })
+
+minetest.register_node("sbz_resources:dirt", {
+    description = "Dirt",
+    tiles = {"dirt.png"},
+    groups = {matter=1},
+    sunlight_propagates = true,
+    walkable = true,
+})
+minetest.register_node("sbz_resources:soil", {
+    description = "Soil",
+    tiles = {"soil.png"},
+    groups = {matter=1},
+    sunlight_propagates = true,
+    walkable = true,
+})

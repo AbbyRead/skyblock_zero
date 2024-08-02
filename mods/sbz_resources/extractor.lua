@@ -114,7 +114,7 @@ minetest.register_craft({
 
 -- Advanced Extractor Node
 minetest.register_node("sbz_resources:advanced_matter_extractor", {
-    description = "Advanced Matter Extractor\n\nConsumes: 5 Global Power.\nMatter per Second: 0.6\nHas a 1/50 Chance to Extract 1x 'Core Dust'.",
+    description = "Advanced Matter Extractor\n\nConsumes: 5 Global Power.\nMatter per Second: 0.6\nHas a 1/25 Chance to Extract 1x 'Core Dust'.",
     tiles = {"advanced_matter_extractor.png"},
     groups = {matter=1},
     sunlight_propagates = true,
@@ -189,12 +189,12 @@ minetest.register_abm({
         local inv = meta:get_inventory()
         
         local itemstack
-        if math.random(50) == 1 then
-            -- 1/50 chance to create core_dust
+        if math.random(25) == 1 then
+            -- 1/25 chance to create core_dust
             itemstack = ItemStack("sbz_resources:core_dust")
             itemstack:set_count(1)
         else
-            -- 49/50 chance to create matter_dust
+            -- 24/25 chance to create matter_dust
             itemstack = ItemStack("sbz_resources:matter_dust")
             itemstack:set_count(3)
         end

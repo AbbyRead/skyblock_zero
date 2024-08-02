@@ -4,6 +4,30 @@ local modpath = minetest.get_modpath("sbz_resources")
 -- The Core
 -- The basis of all progression
 
+local function core_interact(pos, node, puncher, pointed_thing)
+    minetest.sound_play("punch_core", {
+        gain = 1.0,
+        max_hear_distance = 32,
+    })
+    
+    local items = {"sbz_resources:core_dust", "sbz_resources:matter_dust", "sbz_resources:charged_particle"}
+    local item = items[math.random(#items)]
+    
+    if puncher and puncher:is_player() then
+        
+        local inv = puncher:get_inventory()
+        if inv then
+            
+            local leftover = inv:add_item("main", item)
+            if not leftover:is_empty() then
+                minetest.add_item(pos, leftover)
+            end
+        end
+
+        unlock_achievement(puncher:get_player_name(), "Introduction")
+    end
+end
+
 minetest.log("action", "sbz resources: adding the_core")
 minetest.register_node("sbz_resources:the_core", {
     description = "The Core",
@@ -14,31 +38,8 @@ minetest.register_node("sbz_resources:the_core", {
     paramtype = "light",
     light_source = 15,
     walkable = true,
-    on_punch = function(pos, node, puncher, pointed_thing)
-
-        minetest.sound_play("punch_core", {
-            gain = 1.0,
-            max_hear_distance = 32,
-        })
-        
-        local items = {"sbz_resources:core_dust", "sbz_resources:matter_dust", "sbz_resources:charged_particle"}
-        local item = items[math.random(#items)]
-        
-        if puncher and puncher:is_player() then
-            
-            local inv = puncher:get_inventory()
-            if inv then
-                
-                local leftover = inv:add_item("main", item)
-                if not leftover:is_empty() then
-                    minetest.add_item(pos, leftover)
-                end
-            end
-
-            unlock_achievement(puncher:get_player_name(), "Introduction")
-        end
-
-    end
+    on_punch = core_interact,
+    on_rightclick = core_interact,
 })
 
 -- Core Particles

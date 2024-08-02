@@ -69,9 +69,24 @@ quests = {
                                     "You will need one 'Simple Charged Field', one 'Simple Circuit', four 'Matter Plate' and three 'Retaining Circuit' " .. 
                                     "to craft one Storinator."},
 
-    {title = "Emitter Immitators", text = "Emitter Immitators are decorational nodes providing light." .. 
+    {title = "Emitter Immitators", text = "Emitter Immitators are decorational nodes providing light. " .. 
                                     "You can get one, by surrounding a 'Matter Blob' with 'Antimatter Dust'. It doesn't glow as much as The Core though. " .. 
                                     "\nTIP: Emitter Immitators spawn a lot of particles when punched, try it!"},
+
+    {title = "Global Power", text = "Global Power is the power system in this game. Power can be produced anywhere and is available anywhere, globally. " .. 
+                                    "If global power goes into the negatives, it means you are producing less than you are consuming and " .. 
+                                    "if global power is exactly zero, you are producing the exact same as you are consuming. " .. 
+                                    "Should your global power go below zero, all machines will stop working because your power grid can't handle the draw. " .. 
+                                    "Be careful though, everything that generates power will keep running, and you will loose the power. " .. 
+                                    "Get at least one global power to complete this Quest."},
+
+    {title = "Pretty Pebbles", text = "We're making the jump from generic matter to stone now! Here is where building a space station gets fun! " .. 
+                                    "First, before we can make Stone nodes we will need Pebbles. They are quite difficult to make, requiring three " .. 
+                                    "'Matter Blob' in a shapeless craft. Pebbles will unlock a lot of decorational nodes to spice up your island, " .. 
+                                    "and if you want you can even start building your own planet. It's all up to your imagination!"},
+
+    {title = "Concrete Plan", text = "Just regular old boring stone, nothing really to add here. Like, it's literally just stone. You know, the kind that would make even a rock collector yawn and say, I've seen gravel with more personality. It sits around all day, doing nothing—no metamorphosis, no glittering crystals—just living its best sedentary life. " .. 
+                                    "That said, it's made using 9 pebbles. "},
 }
 
 function unlock_achievement(player_name, achievement_id)

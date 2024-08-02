@@ -1,3 +1,13 @@
+Release 7
+- fix the questbook reminders
+- player is now invisible, replaced by a white particle trail
+- removed players hand
+- Add 3 new quests "Global Power", "Pretty Pebbles" and "Concrete Plan"
+- Rightclicking the core will now also give materials
+- Bumped 'Advanced Extractor' chance to extract 'Core Dust' from 1/50 to 1/25
+- Add Dirt, Soil and Stone Nodes
+- Add 'Raw Emittrium' and 'Pebble' Items
+
 Release 6
 - 'Emitter Immitator' now gives off twice as much light
 - Introduced the Quest Book instead of the Guide (which has been removed)

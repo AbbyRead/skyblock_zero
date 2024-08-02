@@ -65,5 +65,13 @@ minetest.register_on_craft(function(itemstack, player, old_craft_grid, craft_inv
 
     elseif itemstack:get_name() == "sbz_resources:emitter_imitator" then
         unlock_achievement(player:get_player_name(), "Emitter Immitators")
+
+
+    elseif itemstack:get_name() == "sbz_resources:pebble" then
+        unlock_achievement(player:get_player_name(), "Pretty Pebbles")
+
+
+    elseif itemstack:get_name() == "sbz_resources:stone" then
+        unlock_achievement(player:get_player_name(), "Concrete Plan")
     end
 end)

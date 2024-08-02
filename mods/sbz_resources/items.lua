@@ -41,3 +41,14 @@ minetest.register_craft({
     output = "sbz_resources:conversion_chamber",
     recipe = {"sbz_resources:matter_blob", "sbz_resources:retaining_circuit", "sbz_resources:matter_annihilator"}
 })
+
+minetest.register_craftitem("sbz_resources:pebble", {
+    description = "Pebble",
+    inventory_image = "pebble.png",
+    stack_max = 32,
+})
+minetest.register_craft({
+    type = "shapeless",
+    output = "sbz_resources:pebble",
+    recipe = {"sbz_resources:matter_blob", "sbz_resources:matter_blob", "sbz_resources:matter_blob"}
+})

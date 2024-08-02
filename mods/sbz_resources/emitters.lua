@@ -55,3 +55,10 @@ minetest.register_ore({
     _min = -31000,
     y_max = 31000,
 })
+
+-- Emitter Resources
+minetest.register_craftitem("sbz_resources:raw_emittrium", {
+    description = "Raw Emittrium",
+    inventory_image = "raw_emittrium.png",
+    stack_max = 16,
+})

@@ -179,3 +179,20 @@ minetest.register_craft({
         {"sbz_resources:antimatter_dust", "sbz_resources:antimatter_dust", "sbz_resources:antimatter_dust"}
     }
 })
+
+
+minetest.register_node("sbz_resources:stone", {
+    description = "Stone",
+    tiles = {"stone.png"},
+    groups = {matter=1},
+    sunlight_propagates = true,
+    walkable = true,
+})
+minetest.register_craft({
+    output = "sbz_resources:stone",
+    recipe = {
+        {"sbz_resources:pebble", "sbz_resources:pebble", "sbz_resources:pebble"},
+        {"sbz_resources:pebble", "sbz_resources:pebble", "sbz_resources:pebble"},
+        {"sbz_resources:pebble", "sbz_resources:pebble", "sbz_resources:pebble"}
+    }
+})

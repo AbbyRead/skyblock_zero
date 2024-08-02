@@ -52,7 +52,7 @@ minetest.register_on_newplayer(function(player)
         else
             if inv:room_for_item("main", "sbz_progression:questbook") then
                 inv:add_item("main", "sbz_progression:questbook")
-                displayDialougeLine(name, "You have been given a Quest Book.")
+                -- displayDialougeLine(name, "You have been given a Quest Book.")
             else
                 displayDialougeLine(name, "How tf did you manage to fill your inventory before spawning as a new player??")
             end
@@ -161,6 +161,15 @@ minetest.register_on_joinplayer(function(player)
         visible = false,
     })
 
+    -- make player invisible
+    player:set_properties({
+        visual = "sprite",
+        visual_size = {x=1, y=2},
+        textures = {"transparent16.png", "transparent16.png"},
+
+        zoom_fov = 15, -- allow zooming
+    })
+
     -- set hotbar
     -- player:hud_set_hotbar_itemcount(32) -- nerds only
     player:hud_set_hotbar_image("hotbar.png")
@@ -170,11 +179,6 @@ minetest.register_on_joinplayer(function(player)
     player:set_physics_override({
         gravity = 0.5,
     })
-
-    -- enable zoom
-    local privs = minetest.get_player_privs(player:get_player_name())
-    privs.zoom = true
-    minetest.set_player_privs(player:get_player_name(), privs)
 end)
 
 -- for the immersion
@@ -188,8 +192,31 @@ minetest.register_on_chat_message(function(name, message)
 end)
 
 -- everything pitch dark always
+local dtimer = 0
 minetest.register_globalstep(function(dtime)
     minetest.set_timeofday(0)
+
+    for _, player in ipairs(minetest.get_connected_players()) do
+        local pos = player:get_pos()
+        minetest.add_particlespawner({
+            amount = 1,
+            time = 1,
+            minpos = {x = pos.x - 0, y = pos.y - 0, z = pos.z - 0},
+            maxpos = {x = pos.x + 0, y = pos.y + 0, z = pos.z + 0},
+            minvel = {x = 0, y = 0, z = 0},
+            maxvel = {x = 0, y = 0, z = 0},
+            minacc = {x = 0, y = 0, z = 0},
+            maxacc = {x = 0, y = 0, z = 0},
+            minexptime = 1,
+            maxexptime = 1,
+            minsize = 1.0,
+            maxsize = 1.0,
+            collisiondetection = true,
+            vertical = false,
+            texture = "star.png",
+            glow = 10
+        })
+    end
 end)
 
 
@@ -204,6 +231,10 @@ function power_add(power)
     new_power = storage:get_int("power") + power
     storage:set_int("power", new_power)
     displayGlobalDialougeLine("Added some power. The island now has " ..new_power.. " Global Power available.")
+    
+    for _, player in ipairs(minetest.get_connected_players()) do
+        unlock_achievement(player:get_player_name(), "Global Power")
+    end
 end
 function power_remove(power)
     new_power = storage:get_int("power") - power
