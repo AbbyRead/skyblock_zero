@@ -18,6 +18,15 @@ function displayGlobalDialougeLine(text)
     })
 end
 
+minetest.register_chatcommand("cheat_hacker", {
+    description = "Cheat haguh",
+    privs = {},
+    func = function(name, param)
+        unlock_achievement(name, param)
+        displayDialougeLine(name, "Cheat haguh")
+    end,
+})
+
 minetest.register_on_craft(function(itemstack, player, old_craft_grid, craft_inv)
     if itemstack:get_name() == "sbz_resources:matter_blob" then
         unlock_achievement(player:get_player_name(), "A bigger platform")
@@ -73,6 +82,10 @@ minetest.register_on_craft(function(itemstack, player, old_craft_grid, craft_inv
 
     elseif itemstack:get_name() == "sbz_resources:stone" then
         unlock_achievement(player:get_player_name(), "Concrete Plan")
+
+
+    elseif itemstack:get_name() == "sbz_decor:photonlamp" then
+        unlock_achievement(player:get_player_name(), "Photon Lamps")
     end
 end)
 

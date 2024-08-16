@@ -71,10 +71,6 @@ quests = {
                                     "You will need one 'Simple Charged Field', one 'Simple Circuit', four 'Matter Plate' and three 'Retaining Circuit' " .. 
                                     "to craft one Storinator.", requires = {"Retaining Circuits"}},
 
-    {type = "quest", title = "Emitter Immitators", text = "Emitter Immitators are decorational nodes providing light. " .. 
-                                    "You can get one, by surrounding a 'Matter Blob' with 'Antimatter Dust'. It doesn't glow as much as The Core though. " .. 
-                                    "\nTIP: Emitter Immitators spawn a lot of particles when punched, try it!", requires = {"Antimatter"}},
-
     {type = "quest", title = "Global Power", text = "Global Power is the power system in this game. Power can be produced anywhere and is available anywhere, globally. " .. 
                                     "If global power goes into the negatives, it means you are producing less than you are consuming and " .. 
                                     "if global power is exactly zero, you are producing the exact same as you are consuming. " .. 
@@ -90,6 +86,20 @@ quests = {
     {type = "quest", title = "Concrete Plan", text = "Just regular old boring stone, nothing really to add here. Like, it's literally just stone. You know, the kind that would make even a rock collector yawn and say, I've seen gravel with more personality. It sits around all day, doing nothing—no metamorphosis, no glittering crystals—just living its best sedentary life. " .. 
                                     "That said, it's made using 9 pebbles. ", requires = {"Pretty Pebbles"}},
 
+    -- ======================================================================================
+    {type = "text", title = "Questline: Decorator", text = "An island with just machines will look very boring! Use the knowledge from the Decorator Questline to spice up your island! These quests are not required for progression, but playing can get boring on an empty, barren islend. So dont just ignore this Questline, okay? :P"},
+
+    {type = "quest", title = "Emitter Immitators", text = "Emitter Immitators are decorational nodes providing light. " .. 
+                                    "You can get one, by surrounding a 'Matter Blob' with 'Antimatter Dust'. It doesn't glow as much as The Core though. " .. 
+                                    "\nTIP: Emitter Immitators spawn a lot of particles when punched, try it!", requires = {"Antimatter"}},
+
+    {type = "quest", title = "Photon Lamps", text = "Are Emitter Immitators too dim for you? Introducing: Photon Lamps! " .. 
+                                    "With this revolutionary technology you can light up your world.. uhm... the same way.. as with Emitter Immitators.. just brighter! " .. 
+                                    "As for getting one, well, we dont sell them yet so you're just going to have to make your own! " .. 
+                                    "Here goes: A matter blob in the center, four matter plates in the corners and then just fill the rest of the spaces with regular " .. 
+                                    "Emitter Immitators. Boom! You're done! Now you've got yourself a Photon Lamp! No more sitting in darkness! Yay!", requires = {"Emitter Immitators", "Matter Plates"}},
+
+    -- ======================================================================================
     {type = "text", title = "Questline: Completionist", text = "This is the Completionist Questline. Only for hardcore gaming enjoyers, good luck completing it."},
 
     {type = "secret", title = "Emptiness", text = "Damn. You fell off."},
@@ -210,6 +220,8 @@ local function get_questbook_formspec(selected_quest_index, player_name)
             quest_list = quest_list .. "≡ " .. quest.title .. ","
         elseif quest.type == "secret" and is_achievement_unlocked(player_name, quest.title) then
             quest_list = quest_list .. "✪ " .. quest.title .. ","
+        elseif quest.type == "secret" and is_achievement_unlocked(player_name, quest.title) == false then
+            quest_list = quest_list .. "✪ ???,"
         end
     end
     quest_list = quest_list:sub(1, -2)
@@ -219,12 +231,17 @@ local function get_questbook_formspec(selected_quest_index, player_name)
                      "label[0,0.2;Quest List]" ..
                      "textlist[0,0.7;5.8,7;quest_list;" .. quest_list .. ";" .. selected_quest_index .. "]"
 
-
     if selected_quest.type == "quest" or (selected_quest.type == "secret" and is_achievement_unlocked(player_name, selected_quest.title)) then
         formspec = formspec .. 
                     "label[6,0.2;Quest Details]" ..
                     "label[6,0.7;Title: " .. minetest.formspec_escape(selected_quest.title) .. "]" ..
                     "textarea[6,1.2;5.8,5;;;" .. (is_quest_available(player_name, selected_quest.title) and minetest.formspec_escape(selected_quest.text) or "Complete " .. combineWithAnd(selected_quest.requires) .. " to unlock.") .. "]" .. -- minetest.formspec_escape(selected_quest.text)
+                    "label[6,7.2;" .. (is_achievement_unlocked(player_name, selected_quest.title) and "✔️ You have completed this Quest." or "You have not completed this Quest.") .. "]"
+    elseif selected_quest.type == "secret" and is_achievement_unlocked(player_name, selected_quest.title) == false then
+        formspec = formspec .. 
+                    "label[6,0.2;Secret Quest]" ..
+                    "label[6,0.7;Title: ???]" ..
+                    "textarea[6,1.2;5.8,5;;;" .. "???" .. "]" .. -- minetest.formspec_escape(selected_quest.text)
                     "label[6,7.2;" .. (is_achievement_unlocked(player_name, selected_quest.title) and "✔️ You have completed this Quest." or "You have not completed this Quest.") .. "]"
     elseif selected_quest.type == "text" then
         formspec = formspec .. 

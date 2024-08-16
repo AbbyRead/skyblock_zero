@@ -1,3 +1,11 @@
+Release 9
+- New questline "Decorator"
+- Moved "Emitter Immitators" to the Decorator questline
+- New quest: "Photon Lamps" in Decorator Questline
+- Added Photon Lamps
+- Fixed a bug reported by @theidealist (ty)
+- Secret quests now show up in the questbook as ???
+
 Release 8
 - Questbook now has questlines
 - Primitive Questbook API documentation added (see docs folder)
