@@ -1,3 +1,11 @@
+Release 8
+- Questbook now has questlines
+- Primitive Questbook API documentation added (see docs folder)
+- Questbook has new types of quests
+- Quests may now require other quests to be completed to be viewable
+- Added secret quest "Emptiness"
+- Improved indicators on quests
+
 Release 7
 - fix the questbook reminders
 - player is now invisible, replaced by a white particle trail

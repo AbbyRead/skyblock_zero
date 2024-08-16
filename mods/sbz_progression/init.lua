@@ -75,3 +75,12 @@ minetest.register_on_craft(function(itemstack, player, old_craft_grid, craft_inv
         unlock_achievement(player:get_player_name(), "Concrete Plan")
     end
 end)
+
+minetest.register_globalstep(function(dtime)
+    for _, player in ipairs(minetest.get_connected_players()) do
+        local pos = player:get_pos()
+        if pos.y < -100 then
+            unlock_achievement(player:get_player_name(), "Emptiness")
+        end
+    end
+end)

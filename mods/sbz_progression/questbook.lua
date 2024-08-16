@@ -1,93 +1,123 @@
 quests = {
-    {title = "Introduction", text = "Welcome, player. This is the Quest Book, " .. 
+    {type = "text", title = "Questline: Introduction", text = "The first questline, to introduce you to the Game. Your adventure will start here."},
+
+    {type = "quest", title = "Introduction", text = "Welcome, player. This is the Quest Book, " .. 
                                         "here you can check out what tasks you have to do and the materials you will need for each quest. " .. 
                                         "You can also just ignore the Quest Book if you are an experienced player. " .. 
                                         "Now, to get started look down at the core. Punching it will give you your first resources. " .. 
                                         "These Quests are in no particular order, but you might need items from one Quest for another. " ..
-                                        "\nTIP: If you lose your Quest Book, you can use /qb to get it back."},
+                                        "\nTIP: If you lose your Quest Book, you can use /qb to get it back.", requires = {}},
 
-    {title = "A bigger platform", text = "Isn't this one node a little too crammed? " .. 
+    {type = "quest", title = "A bigger platform", text = "Isn't this one node a little too crammed? " .. 
                                             "Let's do something about that. " .. 
                                             "Punch the Core a little more. With nine 'Matter Dust', you can craft yourself a 'Matter Blob'. " .. 
-                                            "Check the Quest Book again when you've done that."},
+                                            "Check the Quest Book again when you've done that.", requires = {"Introduction"}},
 
 
-    {title = "Antimatter", text = "Unfortunately, you dont seem to be strong enough to destroy that node once you place it. " .. 
+    {type = "quest", title = "Antimatter", text = "Unfortunately, you dont seem to be strong enough to destroy that node once you place it. " .. 
                                     "That kind of sucks, so let's craft something that can. " .. 
                                     "Craft some 'Antimatter Dust', we'll need it for later. " .. 
-                                    "It's made by mixing 'Matter Dust' and 'Core Dust'. Let's see you figure this out, smart one."},
+                                    "It's made by mixing 'Matter Dust' and 'Core Dust'. Let's see you figure this out, smart one.", requires = {"Introduction"}},
 
-    {title = "Annihilator", text = "Does it feel weird to be holding antimatter? " .. 
+    {type = "quest", title = "Annihilator", text = "Does it feel weird to be holding antimatter? " .. 
                                     "Now, to craft a 'Matter Annihilator' you'll need a couple things: " .. 
                                     "One 'Antimatter Dust', one 'Charged Particle' and three 'Matter Blob'. " .. 
-                                    "Make sure the 'Charged Particle' is properly enclosed in matter, or it'll escape."},
+                                    "Make sure the 'Charged Particle' is properly enclosed in matter, or it'll escape.", requires = {"A bigger platform"}},
 
-    {title = "Charged Field", text = "Now, then. We have one more thing to do before we can start automating. Can you guess what it is? " .. 
+    {type = "quest", title = "Charged Field", text = "Now, then. We have one more thing to do before we can start automating. Can you guess what it is? " .. 
                                     "That's right! We need power generation. " .. 
                                     "Using nine 'Charged Particle', you can craft yourself a 'Simple Charged Field' " .. 
                                     "But listen up! Charged Fields decay over time. Since you are using a 'Simple Charged Field', it should last you a couple of minutes of power generation. " .. 
                                     "Yeah, it uses energy even when there's nothing connected to it. Since resources are infinite here, time is your resource. " .. 
-                                    "Anyways, I talked a lot, didn't I? Maybe too much. Let's get automating."},
+                                    "Anyways, I talked a lot, didn't I? Maybe too much. Let's get automating.", requires = {"Introduction"}},
 
-    {title = "Automation", text = "Finally! Automation! Let's get on that, shall we? " .. 
+    {type = "quest", title = "Automation", text = "Finally! Automation! Let's get on that, shall we? " .. 
                                     "Here's what you'll need for a 'Simple Matter Extractor'. " .. 
                                     "One 'Matter Annihilator', four 'Matter Blob' and four 'Core Dust' " .. 
-                                    "\nTIP: Machines without power occasionally emit red particles."},
+                                    "\nTIP: Machines without power occasionally emit red particles.", requires = {"Annihilator"}},
 
-    {title = "Advanced Extractors", text = "That's a shiny new machine you've got there! " .. 
+    {type = "quest", title = "Advanced Extractors", text = "That's a shiny new machine you've got there! " .. 
                                                 "Do you also want to increase production? Sure you do. " .. 
                                                 "For Advanced Extractors you'll obviously need a Simple Matter Extractor, " .. 
                                                 "then four 'Matter Annihilator' and four 'Matter Blob'. That's a lot of resouces, " .. 
-                                                "but this Extractor will also occasionally generate 'Core Dust'!"},
+                                                "but this Extractor will also occasionally generate 'Core Dust'!", requires = {"Automation"}},
 
-    {title = "Circuitry", text = "Circuits are important crafting components for future recipes. " .. 
+    {type = "quest", title = "Circuitry", text = "Circuits are important crafting components for future recipes. " .. 
                                     "You'll need them for lots of recipes, and many of them too. " .. 
                                     "Green Circuits are the most simple to craft, but there are diffrent circuit types which are used in diffrent recipes. " .. 
                                     "All diffrent Circuit types use Green Circuits as their base. " .. 
                                     "To craft a Simple Circuit, you'll need one 'Core Dust' and one 'Matter Blob'. " .. 
-                                    "You'll get two Simple Circuits from that craft."},
+                                    "You'll get two Simple Circuits from that craft.", requires = {"A bigger platform"}},
 
-    {title = "Generators", text = "Right now, you're probably using 'Simple Charged Field' nodes to generate your Global Power, " .. 
+    {type = "quest", title = "Generators", text = "Right now, you're probably using 'Simple Charged Field' nodes to generate your Global Power, " .. 
                                     "but since they decay, they dont last forever, which is not convenient. " .. 
                                     "They also leave behind indestructible residue which can be very annoying. " .. 
                                     "To solve that, you can use a generator, it consumes 'Core Dust' as fuel over time " .. 
                                     "and provides you with more power than 'Simple Charged Field' nodes do. " .. 
                                     "However, Generators are very expensive. Here is the list of materials required: " .. 
-                                    "Four 'Simple Charged Field', one 'Antimatter Dust', three 'Matter Blob' and one 'Matter Annihilator'."},
+                                    "Four 'Simple Charged Field', one 'Antimatter Dust', three 'Matter Blob' and one 'Matter Annihilator'.", requires = {"Charged Field"}},
 
-    {title = "Matter Plates", text = "Matter Plates are often used for machinery. They are simple to craft, yet important." .. 
-                                    "You can get four 'Matter Plate' by placing one 'Matter Blob' into the crafting grid."},
+    {type = "quest", title = "Matter Plates", text = "Matter Plates are often used for machinery. They are simple to craft, yet important." .. 
+                                    "You can get four 'Matter Plate' by placing one 'Matter Blob' into the crafting grid.", requires = {"A bigger platform"}},
 
-    {title = "Retaining Circuits", text = "Retaining Circuits are a type of Circuit often used in nodes which Store items, either permanently or temporarily. " .. 
+    {type = "quest", title = "Retaining Circuits", text = "Retaining Circuits are a type of Circuit often used in nodes which Store items, either permanently or temporarily. " .. 
                                     "Circuits depend on other circuits which is why you will need a Simple Circuit to craft this Circuit. " .. 
                                     "The list of materials is as follows: one 'Simple Circuit', one 'Charged Particle' and one 'Antimatter Dust'. " .. 
-                                    "Unlike Simple Circuits, this will only craft one Retaining Circuit."},
+                                    "Unlike Simple Circuits, this will only craft one Retaining Circuit.", requires = {"Circuitry"}},
 
-    {title = "Storinators", text = "Storinators are the solution to clogged up inventories. " .. 
+    {type = "quest", title = "Storinators", text = "Storinators are the solution to clogged up inventories. " .. 
                                     "They have 30 Slots of Inventory, and function like a chest. " .. 
                                     "The more red/green dots the front of a storinator displays, the more full/empty it is. " .. 
                                     "You will need one 'Simple Charged Field', one 'Simple Circuit', four 'Matter Plate' and three 'Retaining Circuit' " .. 
-                                    "to craft one Storinator."},
+                                    "to craft one Storinator.", requires = {"Retaining Circuits"}},
 
-    {title = "Emitter Immitators", text = "Emitter Immitators are decorational nodes providing light. " .. 
+    {type = "quest", title = "Emitter Immitators", text = "Emitter Immitators are decorational nodes providing light. " .. 
                                     "You can get one, by surrounding a 'Matter Blob' with 'Antimatter Dust'. It doesn't glow as much as The Core though. " .. 
-                                    "\nTIP: Emitter Immitators spawn a lot of particles when punched, try it!"},
+                                    "\nTIP: Emitter Immitators spawn a lot of particles when punched, try it!", requires = {"Antimatter"}},
 
-    {title = "Global Power", text = "Global Power is the power system in this game. Power can be produced anywhere and is available anywhere, globally. " .. 
+    {type = "quest", title = "Global Power", text = "Global Power is the power system in this game. Power can be produced anywhere and is available anywhere, globally. " .. 
                                     "If global power goes into the negatives, it means you are producing less than you are consuming and " .. 
                                     "if global power is exactly zero, you are producing the exact same as you are consuming. " .. 
                                     "Should your global power go below zero, all machines will stop working because your power grid can't handle the draw. " .. 
                                     "Be careful though, everything that generates power will keep running, and you will loose the power. " .. 
-                                    "Get at least one global power to complete this Quest."},
+                                    "Get at least one global power to complete this Quest."}, -- remove for new power
 
-    {title = "Pretty Pebbles", text = "We're making the jump from generic matter to stone now! Here is where building a space station gets fun! " .. 
+    {type = "quest", title = "Pretty Pebbles", text = "We're making the jump from generic matter to stone now! Here is where building a space station gets fun! " .. 
                                     "First, before we can make Stone nodes we will need Pebbles. They are quite difficult to make, requiring three " .. 
                                     "'Matter Blob' in a shapeless craft. Pebbles will unlock a lot of decorational nodes to spice up your island, " .. 
-                                    "and if you want you can even start building your own planet. It's all up to your imagination!"},
+                                    "and if you want you can even start building your own planet. It's all up to your imagination!", requires = {"A bigger platform"}},
 
-    {title = "Concrete Plan", text = "Just regular old boring stone, nothing really to add here. Like, it's literally just stone. You know, the kind that would make even a rock collector yawn and say, I've seen gravel with more personality. It sits around all day, doing nothing—no metamorphosis, no glittering crystals—just living its best sedentary life. " .. 
-                                    "That said, it's made using 9 pebbles. "},
+    {type = "quest", title = "Concrete Plan", text = "Just regular old boring stone, nothing really to add here. Like, it's literally just stone. You know, the kind that would make even a rock collector yawn and say, I've seen gravel with more personality. It sits around all day, doing nothing—no metamorphosis, no glittering crystals—just living its best sedentary life. " .. 
+                                    "That said, it's made using 9 pebbles. ", requires = {"Pretty Pebbles"}},
+
+    {type = "text", title = "Questline: Completionist", text = "This is the Completionist Questline. Only for hardcore gaming enjoyers, good luck completing it."},
+
+    {type = "secret", title = "Emptiness", text = "Damn. You fell off."},
 }
+
+local function getquestbyname(questname)
+    for i, quest in ipairs(quests) do
+        if quest.title == questname then
+            return quest
+        end
+    end
+end
+
+local function combineWithAnd(list)
+    local listLength = #list
+
+    if listLength == 0 then
+        return ""
+    elseif listLength == 1 then
+        return list[1]
+    elseif listLength == 2 then
+        return list[1] .. " and " .. list[2]
+    else
+        local combinedString = table.concat(list, ", ", 1, listLength - 1)
+        combinedString = combinedString .. ", and " .. list[listLength]
+        return combinedString
+    end
+end
 
 function unlock_achievement(player_name, achievement_id)
     local player = minetest.get_player_by_name(player_name)
@@ -149,6 +179,18 @@ function is_achievement_unlocked(player_name, achievement_id)
     end
 end
 
+function is_quest_available(player_name, quest_id)
+    local quest = getquestbyname(quest_id)
+    if quest.requires == nil then return true end
+
+    for i, questname in ipairs(quest.requires) do
+        if is_achievement_unlocked(player_name, questname) == false then
+            return false
+        end
+    end
+    return true
+end
+
 
 -- Function to create the formspec
 local function get_questbook_formspec(selected_quest_index, player_name)
@@ -156,10 +198,18 @@ local function get_questbook_formspec(selected_quest_index, player_name)
     local quest_list = ""
 
     for i, quest in ipairs(quests) do
-        if is_achievement_unlocked(player_name, quest.title) then
-            quest_list = quest_list .. "✔️" .. quest.title .. ","
-        else
-            quest_list = quest_list .. quest.title .. ","
+        if quest.type == "quest" then
+            if is_achievement_unlocked(player_name, quest.title) then
+                quest_list = quest_list .. "✓ " .. quest.title .. ","
+            elseif is_quest_available(player_name, quest.title) then
+                quest_list = quest_list .. "► " .. quest.title .. ","
+            else
+                quest_list = quest_list .. " ✕ " .. quest.title .. ","
+            end
+        elseif quest.type == "text" then
+            quest_list = quest_list .. "≡ " .. quest.title .. ","
+        elseif quest.type == "secret" and is_achievement_unlocked(player_name, quest.title) then
+            quest_list = quest_list .. "✪ " .. quest.title .. ","
         end
     end
     quest_list = quest_list:sub(1, -2)
@@ -167,12 +217,19 @@ local function get_questbook_formspec(selected_quest_index, player_name)
     local formspec = "formspec_version[7]" ..
                      "size[12,8]" ..
                      "label[0,0.2;Quest List]" ..
-                     "textlist[0,0.7;5.8,7;quest_list;" .. quest_list .. ";" .. selected_quest_index .. "]" ..
-                     "label[6,0.2;Quest Details]" ..
-                     "label[6,0.7;Title: " .. minetest.formspec_escape(selected_quest.title) .. "]" ..
-                     "textarea[6,1.2;5.8,5;;;" .. minetest.formspec_escape(selected_quest.text) .. "]" ..
-                     "label[6,7.2;" .. (is_achievement_unlocked(player_name, selected_quest.title) and "✔️ You have completed this Quest." or "You have not completed this Quest.") .. "]"
+                     "textlist[0,0.7;5.8,7;quest_list;" .. quest_list .. ";" .. selected_quest_index .. "]"
 
+
+    if selected_quest.type == "quest" or (selected_quest.type == "secret" and is_achievement_unlocked(player_name, selected_quest.title)) then
+        formspec = formspec .. 
+                    "label[6,0.2;Quest Details]" ..
+                    "label[6,0.7;Title: " .. minetest.formspec_escape(selected_quest.title) .. "]" ..
+                    "textarea[6,1.2;5.8,5;;;" .. (is_quest_available(player_name, selected_quest.title) and minetest.formspec_escape(selected_quest.text) or "Complete " .. combineWithAnd(selected_quest.requires) .. " to unlock.") .. "]" .. -- minetest.formspec_escape(selected_quest.text)
+                    "label[6,7.2;" .. (is_achievement_unlocked(player_name, selected_quest.title) and "✔️ You have completed this Quest." or "You have not completed this Quest.") .. "]"
+    elseif selected_quest.type == "text" then
+        formspec = formspec .. 
+                    "textarea[6,0;5.8,5;;;" .. (is_quest_available(player_name, selected_quest.title) and minetest.formspec_escape(selected_quest.text) or "Complete " .. combineWithAnd(selected_quest.requires) .. " to unlock.") .. "]"
+    end
 
     -- play page sound lol
 
