@@ -119,7 +119,6 @@ minetest.register_on_joinplayer(function(player)
     local num_nodes = table_length(minetest.registered_nodes)
     local num_items = table_length(minetest.registered_craftitems)
     minetest.chat_send_player(player:get_player_name(), "✔ Loaded "..num_nodes.." Nodes, "..num_items.." Items and " .. #quests .. " Quests.")
-    minetest.chat_send_player(player:get_player_name(), "✔ Current Power Available: " ..power_get().. " Global Power.")
     
     minetest.chat_send_player(player:get_player_name(), "‼ reminder: If you fall off, use /core to teleport back to the core.")
     minetest.chat_send_player(player:get_player_name(), "‼ reminder: If lose your Quest Book, use /qb to get it back.")
@@ -186,6 +185,7 @@ minetest.register_on_chat_message(function(name, message)
     local players = minetest.get_connected_players()
     if #players == 1 then
         displayDialougeLine(name, "You talk. But there is no one to listen.")
+        unlock_achievement(name, "Desolate")
         return true
     end
     return false
@@ -218,37 +218,6 @@ minetest.register_globalstep(function(dtime)
         })
     end
 end)
-
-
--- powermanagement
-function power_off()
-    return power_get() < 0
-end
-function power_get()
-    return storage:get_int("power")
-end
-function power_add(power)
-    new_power = storage:get_int("power") + power
-    storage:set_int("power", new_power)
-    displayGlobalDialougeLine("Added some power. The island now has " ..new_power.. " Global Power available.")
-    
-    for _, player in ipairs(minetest.get_connected_players()) do
-        unlock_achievement(player:get_player_name(), "Global Power")
-    end
-end
-function power_remove(power)
-    new_power = storage:get_int("power") - power
-    storage:set_int("power", new_power)
-
-    displayGlobalDialougeLine("Something seems to have lost power. The island now has " ..new_power.. " Global Power available.")
-
-    if new_power < 0 then
-        displayGlobalDialougeLine("The grid could not handle this much power draw. All machines have stopped working.")
-        minetest.sound_play("power_shutdown", {
-            gain = 1.0,
-        })
-    end
-end
 
 -- inter-mod utils
 function is_node_within_radius(pos, itemstring, radius)

@@ -1,5 +1,5 @@
 minetest.register_node("sbz_resources:simple_charge_generator", {
-    description = "Simple Charge Generator\n\nGenerates: 10 Global Power.\nRequires 1 Core Dust per 10 Seconds to run.",
+    description = "Simple Charge Generator\n\nGenerates: 10 CJ.\nRequires 1 Core Dust to run.",
     tiles = {"simple_charge_generator.png"},
     groups = {matter=1},
     sunlight_propagates = true,
@@ -30,28 +30,10 @@ minetest.register_node("sbz_resources:simple_charge_generator", {
             gain = 1.0,
         })
     end,
-
-    on_place = function(itemstack, placer, pointed_thing)
-        local result = minetest.item_place(itemstack, placer, pointed_thing)
-
-        return result
-    end,
-
-
-    on_dig = function(pos, node, digger)
-
-        local node = minetest.get_node(pos)
-        local meta = minetest.get_meta(pos)
-        local inv = meta:get_inventory()
-
-        if meta:get_int("running") == 1 then
-            meta:set_int("running", 0)
-            power_remove(10)
-        end
-
-        minetest.node_dig(pos, node, digger)
-    end,
 })
+
+cj_addnode("sbz_resources:simple_charge_generator", 500)
+
 minetest.register_abm({
     label = "Simple Charge Generator Generate",
     nodenames = {"sbz_resources:simple_charge_generator"},
@@ -84,19 +66,11 @@ minetest.register_abm({
                 texture = "error_particle.png",
                 glow = 10
             })
-
-            if meta:get_int("running") == 1 then
-                meta:set_int("running", 0)
-                power_remove(10)
-            end
-
             return 
         end
 
         local stack = inv:get_stack("main", 1)
         if stack:is_empty() then
-            power_remove(10)
-            meta:set_int("running", 0)
             return
         end
         
@@ -121,12 +95,8 @@ minetest.register_abm({
             texture = "charged_particle.png",
             glow = 10
         })
-
-        -- guaranteed running
-        if meta:get_int("running") == 0 then
-            meta:set_int("running", 1)
-            power_add(10)
-        end
+        
+        cj_addpower(pos, 10)
     end,
 })
 minetest.register_craft({

@@ -1,3 +1,11 @@
+Release 10
+- Completely recode energy system to use "Cosmic Joules" instead of "Global Power"
+- Added the Joulecounter item
+- Removed quest "Global Power"
+- Added questline "Emittrium"
+- New quests: "Obtain Emittrium", "Emittrium Circuits" and "Counting Joules"
+- One new secret quest
+
 Release 9
 - New questline "Decorator"
 - Moved "Emitter Immitators" to the Decorator questline

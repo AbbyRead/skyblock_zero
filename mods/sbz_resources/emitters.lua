@@ -9,11 +9,31 @@ minetest.register_node("sbz_resources:emitter", {
     light_source = 15,
     walkable = true,
     on_punch = function(pos, node, puncher, pointed_thing)
-        minetest.sound_play("punch_core", {
-            gain = 1.0,
-            max_hear_distance = 32,
-        })
-        displayDialougeLine(puncher:get_player_name(), "Emitters can only be mined using machines.")
+        local itemstack = puncher:get_wielded_item()
+        local tool_name = itemstack:get_name()
+
+        if tool_name == "sbz_resources:matter_annihilator" then
+            if math.random(1, 10) == 1 then
+                puncher:get_inventory():add_item("main", "sbz_resources:raw_emittrium")
+                minetest.sound_play("punch_core", {
+                    gain = 1.0,
+                    max_hear_distance = 32,
+                })
+                displayDialougeLine(puncher:get_player_name(), "You have obtained Raw Emittrium!")
+                unlock_achievement(puncher:get_player_name(), "Obtain Emittrium")
+            else
+                minetest.sound_play("punch_core", {
+                    gain = 1.0,
+                    max_hear_distance = 32,
+                })
+            end
+        else
+            minetest.sound_play("punch_core", {
+                gain = 1.0,
+                max_hear_distance = 32,
+            })
+            displayDialougeLine(puncher:get_player_name(), "Emitters can only be mined using tools or machines.")
+        end
     end
 })
 

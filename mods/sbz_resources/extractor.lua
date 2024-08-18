@@ -31,15 +31,6 @@ minetest.register_node("sbz_resources:simple_matter_extractor", {
             to_player = player_name,
             gain = 1.0,
         })
-        
-        power_remove(3)
-    end,
-
-    on_dig = function(pos, node, digger)
-
-        power_add(3)
-
-        minetest.node_dig(pos, node, digger)
     end,
 })
 minetest.register_abm({
@@ -48,30 +39,6 @@ minetest.register_abm({
     interval = 5,
     chance = 1, 
     action = function(pos, node, active_object_count, active_object_count_wider)
-        -- check for power
-        if power_off() then 
-            minetest.add_particlespawner({
-                amount = 10,
-                time = 1,
-                minpos = {x = pos.x - 0.5, y = pos.y - 0.5, z = pos.z - 0.5},
-                maxpos = {x = pos.x + 0.5, y = pos.y + 0.5, z = pos.z + 0.5},
-                minvel = {x = -0.5, y = -0.5, z = -0.5},
-                maxvel = {x = 0.5, y = 0.5, z = 0.5},
-                minacc = {x = 0, y = 0, z = 0},
-                maxacc = {x = 0, y = 0, z = 0},
-                minexptime = 5,
-                maxexptime = 10,
-                minsize = 0.5,
-                maxsize = 1.0,
-                collisiondetection = false,
-                vertical = false,
-                texture = "error_particle.png",
-                glow = 10
-            })
-
-            return 
-        end
-
         local node = minetest.get_node(pos)
         local meta = minetest.get_meta(pos)
         local inv = meta:get_inventory()
@@ -79,7 +46,7 @@ minetest.register_abm({
         local itemstack = ItemStack("sbz_resources:matter_dust")
         itemstack:set_count(1)
 
-        if inv:room_for_item("main", itemstack) then
+        if inv:room_for_item("main", itemstack) and cj_removepower(pos, 3) then
             inv:add_item("main", itemstack)
 
             minetest.add_particlespawner({
@@ -98,6 +65,25 @@ minetest.register_abm({
                 collisiondetection = false,
                 vertical = false,
                 texture = "matter_dust.png",
+                glow = 10
+            })
+        else -- not enough power or no space
+            minetest.add_particlespawner({
+                amount = 10,
+                time = 1,
+                minpos = {x = pos.x - 0.5, y = pos.y - 0.5, z = pos.z - 0.5},
+                maxpos = {x = pos.x + 0.5, y = pos.y + 0.5, z = pos.z + 0.5},
+                minvel = {x = -0.5, y = -0.5, z = -0.5},
+                maxvel = {x = 0.5, y = 0.5, z = 0.5},
+                minacc = {x = 0, y = 0, z = 0},
+                maxacc = {x = 0, y = 0, z = 0},
+                minexptime = 5,
+                maxexptime = 10,
+                minsize = 0.5,
+                maxsize = 1.0,
+                collisiondetection = false,
+                vertical = false,
+                texture = "error_particle.png",
                 glow = 10
             })
         end
@@ -144,14 +130,6 @@ minetest.register_node("sbz_resources:advanced_matter_extractor", {
             to_player = player_name,
             gain = 1.0,
         })
-        power_remove(5)
-    end,
-
-    on_dig = function(pos, node, digger)
-
-        power_add(5)
-
-        minetest.node_dig(pos, node, digger)
     end,
 })
 minetest.register_abm({
@@ -160,30 +138,6 @@ minetest.register_abm({
     interval = 5,
     chance = 1, 
     action = function(pos, node, active_object_count, active_object_count_wider)
-        -- check for power
-        if power_off() then 
-            minetest.add_particlespawner({
-                amount = 10,
-                time = 1,
-                minpos = {x = pos.x - 0.5, y = pos.y - 0.5, z = pos.z - 0.5},
-                maxpos = {x = pos.x + 0.5, y = pos.y + 0.5, z = pos.z + 0.5},
-                minvel = {x = -0.5, y = -0.5, z = -0.5},
-                maxvel = {x = 0.5, y = 0.5, z = 0.5},
-                minacc = {x = 0, y = 0, z = 0},
-                maxacc = {x = 0, y = 0, z = 0},
-                minexptime = 5,
-                maxexptime = 10,
-                minsize = 0.5,
-                maxsize = 1.0,
-                collisiondetection = false,
-                vertical = false,
-                texture = "error_particle.png",
-                glow = 10
-            })
-
-            return 
-        end
-
         local node = minetest.get_node(pos)
         local meta = minetest.get_meta(pos)
         local inv = meta:get_inventory()
@@ -200,7 +154,7 @@ minetest.register_abm({
         end
         
 
-        if inv:room_for_item("main", itemstack) then
+        if inv:room_for_item("main", itemstack) and cj_removepower(pos, 5) then
             inv:add_item("main", itemstack)
 
             minetest.add_particlespawner({
@@ -219,6 +173,25 @@ minetest.register_abm({
                 collisiondetection = false,
                 vertical = false,
                 texture = "matter_dust.png",
+                glow = 10
+            })
+        else
+            minetest.add_particlespawner({
+                amount = 10,
+                time = 1,
+                minpos = {x = pos.x - 0.5, y = pos.y - 0.5, z = pos.z - 0.5},
+                maxpos = {x = pos.x + 0.5, y = pos.y + 0.5, z = pos.z + 0.5},
+                minvel = {x = -0.5, y = -0.5, z = -0.5},
+                maxvel = {x = 0.5, y = 0.5, z = 0.5},
+                minacc = {x = 0, y = 0, z = 0},
+                maxacc = {x = 0, y = 0, z = 0},
+                minexptime = 5,
+                maxexptime = 10,
+                minsize = 0.5,
+                maxsize = 1.0,
+                collisiondetection = false,
+                vertical = false,
+                texture = "error_particle.png",
                 glow = 10
             })
         end

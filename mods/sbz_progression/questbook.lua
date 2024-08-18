@@ -71,13 +71,6 @@ quests = {
                                     "You will need one 'Simple Charged Field', one 'Simple Circuit', four 'Matter Plate' and three 'Retaining Circuit' " .. 
                                     "to craft one Storinator.", requires = {"Retaining Circuits"}},
 
-    {type = "quest", title = "Global Power", text = "Global Power is the power system in this game. Power can be produced anywhere and is available anywhere, globally. " .. 
-                                    "If global power goes into the negatives, it means you are producing less than you are consuming and " .. 
-                                    "if global power is exactly zero, you are producing the exact same as you are consuming. " .. 
-                                    "Should your global power go below zero, all machines will stop working because your power grid can't handle the draw. " .. 
-                                    "Be careful though, everything that generates power will keep running, and you will loose the power. " .. 
-                                    "Get at least one global power to complete this Quest."}, -- remove for new power
-
     {type = "quest", title = "Pretty Pebbles", text = "We're making the jump from generic matter to stone now! Here is where building a space station gets fun! " .. 
                                     "First, before we can make Stone nodes we will need Pebbles. They are quite difficult to make, requiring three " .. 
                                     "'Matter Blob' in a shapeless craft. Pebbles will unlock a lot of decorational nodes to spice up your island, " .. 
@@ -85,6 +78,17 @@ quests = {
 
     {type = "quest", title = "Concrete Plan", text = "Just regular old boring stone, nothing really to add here. Like, it's literally just stone. You know, the kind that would make even a rock collector yawn and say, I've seen gravel with more personality. It sits around all day, doing nothing—no metamorphosis, no glittering crystals—just living its best sedentary life. " .. 
                                     "That said, it's made using 9 pebbles. ", requires = {"Pretty Pebbles"}},
+
+    -- ======================================================================================
+    {type = "text", title = "Questline: Emittrium", text = "Emittrium is a very important material when working with Cosmic Joules. This Questline will teach you all about it."},
+
+    {type = "quest", title = "Obtain Emittrium", text = "Do you see those blue stars in the distance? They're called Emitters. To obtain Emittrium from them, you will have to build a bridge over to one. " .. 
+                                    "I would recommend to choose the closest one to you, but any Emitter works. Next, you'll need a Matter Annihilator. You can't destory the Emitters, but you can " .. 
+                                    "chip away at them. Punch your Emitter of choice until it yields some 'Raw Emittrium'. We'll refine the Emittrium later, but for now we just need it in it's raw state.", requires = {"Annihilator"}},
+
+    {type = "quest", title = "Emittrium Circuits", text = "For almost all recipes related to storing or transferring Cosmic Joules you'll need Emittrium Circuits. They're a shapeless craft using Raw Emittrium, a Charged Particle, a Retaining Circuit and a Matter Plate.", requires = {"Obtain Emittrium", "Retaining Circuits"}},
+
+    {type = "quest", title = "Counting Joules", text = "No machine will show how much energy it's storing. For that, you'll need a Joulecounter. Clicking on a machine using the Joulecounter will show how much energy it's currently storing, as well as what the maximum amount it can store is. Crafting one is quite simple: a Emittrium Circuit in the middle, Antimatter Dust in the corners and the rest of the spaces need Matter Plates. Joulecounters won't break, and are pretty much necessary in progressing with machinery.\nTIP: Joulecounters also work on Cables, etc.", requires = {"Emittrium Circuits"}},
 
     -- ======================================================================================
     {type = "text", title = "Questline: Decorator", text = "An island with just machines will look very boring! Use the knowledge from the Decorator Questline to spice up your island! These quests are not required for progression, but playing can get boring on an empty, barren islend. So dont just ignore this Questline, okay? :P"},
@@ -103,6 +107,7 @@ quests = {
     {type = "text", title = "Questline: Completionist", text = "This is the Completionist Questline. Only for hardcore gaming enjoyers, good luck completing it."},
 
     {type = "secret", title = "Emptiness", text = "Damn. You fell off."},
+    {type = "secret", title = "Desolate", text = "You talked to yourself."},
 }
 
 local function getquestbyname(questname)
