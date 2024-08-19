@@ -467,8 +467,17 @@ minetest.register_abm({
     end
 })
 
-minetest.register_node("sbz_resources:switch_off", {
-    description = "Switch",
+minetest.register_abm({
+    label = "Machine activation - switching stations",
+    nodenames = { "sbz_resources:switching_station" },
+    interval = 1,
+    chance = 1,
+    action = sbz_api.switching_station_tick
+
+})
+
+minetest.register_node("sbz_resources:connector_off", {
+    description = "Connector",
     drawtype = "nodebox",
     paramtype = "light",
     paramtype2 = "wallmounted",
@@ -496,8 +505,8 @@ minetest.register_node("sbz_resources:switch_off", {
     end
 })
 
-minetest.register_node("sbz_resources:switch_on", {
-    description = "Switch",
+minetest.register_node("sbz_resources:connector_on", {
+    description = "Connector",
     drawtype = "nodebox",
     paramtype = "light",
     paramtype2 = "wallmounted",
