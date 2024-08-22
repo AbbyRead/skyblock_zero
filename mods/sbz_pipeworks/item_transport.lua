@@ -3,35 +3,6 @@ local enable_max_limit = minetest.settings:get_bool("pipeworks_enable_items_per_
 local max_tube_limit = tonumber(minetest.settings:get("pipeworks_max_items_per_tube")) or 30
 if enable_max_limit == nil then enable_max_limit = true end
 
-if pipeworks.enable_item_tags then
-	local max_tag_length = tonumber(minetest.settings:get("pipeworks_max_item_tag_length")) or 32
-	local max_tags = tonumber(minetest.settings:get("pipeworks_max_item_tags")) or 16
-
-	function pipeworks.sanitize_tags(tags)
-		if type(tags) == "string" then
-			tags = tags:split(",")
-		end
-		local sanitized = {}
-		for i, tag in ipairs(tags) do
-			if type(tag) == "string" then
-				tag = tag:gsub("[%s,]", "")  -- Remove whitespace and commas
-				tag = tag:gsub("%$%b%{%}", "")  -- Remove special ${key} values
-				if tag ~= "" then
-					table.insert(sanitized, tag:sub(1, max_tag_length))
-				end
-			end
-			if #sanitized >= max_tags then
-				break
-			end
-		end
-		return sanitized
-	end
-end
-
-function pipeworks.tube_item(pos, item)
-	error("obsolete pipeworks.tube_item() called; change caller to use pipeworks.tube_inject_item() instead")
-end
-
 function pipeworks.tube_inject_item(pos, start_pos, velocity, item, owner, tags)
 	-- Take item in any format
 	local stack = ItemStack(item)
@@ -40,7 +11,7 @@ function pipeworks.tube_inject_item(pos, start_pos, velocity, item, owner, tags)
 	obj.start_pos = vector.new(start_pos)
 	obj:set_velocity(velocity)
 	obj.owner = owner
-	obj.tags = tags
+	obj.tags = {}
 	--obj:set_color("red") -- todo: this is test-only code
 	return obj
 end
@@ -51,11 +22,11 @@ end
 -- both optional w/ sensible defaults and fallback to normal allow_* function
 -- XXX: possibly change insert_object to insert_item
 
-local default_adjlist={{x=0,y=0,z=1},{x=0,y=0,z=-1},{x=0,y=1,z=0},{x=0,y=-1,z=0},{x=1,y=0,z=0},{x=-1,y=0,z=0}}
+local default_adjlist = { { x = 0, y = 0, z = 1 }, { x = 0, y = 0, z = -1 }, { x = 0, y = 1, z = 0 }, { x = 0, y = -1, z = 0 }, { x = 1, y = 0, z = 0 }, { x = -1, y = 0, z = 0 } }
 
 function pipeworks.notvel(tbl, vel)
-	local tbl2={}
-	for _,val in ipairs(tbl) do
+	local tbl2 = {}
+	for _, val in ipairs(tbl) do
 		if val.x ~= -vel.x or val.y ~= -vel.y or val.z ~= -vel.z then table.insert(tbl2, val) end
 	end
 	return tbl2
@@ -86,7 +57,7 @@ function pipeworks.break_tube(pos)
 	local node = minetest.get_node(pos)
 	local meta = minetest.get_meta(pos)
 	meta:set_string("the_tube_was", minetest.serialize(node))
-	minetest.swap_node(pos, {name = "pipeworks:broken_tube_1"})
+	minetest.swap_node(pos, { name = "pipeworks:broken_tube_1" })
 	pipeworks.scan_for_tube_objects(pos)
 end
 
@@ -95,7 +66,8 @@ local crunch_tube = function(pos, cnode, cmeta)
 		local h = minetest.hash_node_position(pos)
 		local itemcount = tube_item_count[h] or 0
 		if itemcount > max_tube_limit then
-			pipeworks.logger("Warning - a tube at "..minetest.pos_to_string(pos).." broke due to too many items ("..itemcount..")")
+			pipeworks.logger("Warning - a tube at " ..
+				minetest.pos_to_string(pos) .. " broke due to too many items (" .. itemcount .. ")")
 			pipeworks.break_tube(pos)
 		end
 	end
@@ -115,7 +87,8 @@ local function go_next_compat(pos, cnode, cmeta, cycledir, vel, stack, owner, ta
 		can_go = def.tube.can_go(pos, cnode, vel, stack, tags)
 	else
 		local adjlist_string = minetest.get_meta(pos):get_string("adjlist")
-		local adjlist = minetest.deserialize(adjlist_string) or default_adjlist -- backward compat: if not found, use old behavior: all directions
+		local adjlist = minetest.deserialize(adjlist_string) or
+			default_adjlist -- backward compat: if not found, use old behavior: all directions
 
 		can_go = pipeworks.notvel(adjlist, vel)
 	end
@@ -136,12 +109,12 @@ local function go_next_compat(pos, cnode, cmeta, cycledir, vel, stack, owner, ta
 			local tube_priority = (tube_def and tube_def.priority) or 100
 			if tubedevice > 0 and tube_priority >= max_priority then
 				if not tube_def or not tube_def.can_insert or
-						tube_def.can_insert(npos, node, stack, vect, owner) then
+					tube_def.can_insert(npos, node, stack, vect, owner) then
 					if tube_priority > max_priority then
 						max_priority = tube_priority
 						next_positions = {}
 					end
-					next_positions[#next_positions + 1] = {pos = npos, vect = vect}
+					next_positions[#next_positions + 1] = { pos = npos, vect = vect }
 				end
 			end
 		end
@@ -178,7 +151,7 @@ local function go_next(pos, velocity, stack, owner, tags)
 	if speed == 0 then
 		speed = 1
 	end
-	local vel = {x = velocity.x/speed, y = velocity.y/speed, z = velocity.z/speed,speed=speed}
+	local vel = { x = velocity.x / speed, y = velocity.y / speed, z = velocity.z / speed, speed = speed }
 	if speed >= 4.1 then
 		speed = 4
 	elseif speed >= 1.1 then
@@ -215,12 +188,12 @@ minetest.register_entity("pipeworks:tubed_item", {
 	initial_properties = {
 		hp_max = 1,
 		physical = false,
-		collisionbox = {0.1, 0.1, 0.1, 0.1, 0.1, 0.1},
+		collisionbox = { 0.1, 0.1, 0.1, 0.1, 0.1, 0.1 },
 		visual = "wielditem",
-		visual_size = {x = 0.15, y = 0.15},
-		textures = {""},
-		spritediv = {x = 1, y = 1},
-		initial_sprite_basepos = {x = 0, y = 0},
+		visual_size = { x = pipeworks.tube_size, y = pipeworks.tube_size },
+		textures = { "" },
+		spritediv = { x = 1, y = 1 },
+		initial_sprite_basepos = { x = 0, y = 0 },
 		is_visible = false,
 	},
 
@@ -243,7 +216,7 @@ minetest.register_entity("pipeworks:tubed_item", {
 		--]]
 		self.object:set_properties({
 			is_visible = true,
-			textures = {stack:get_name()}
+			textures = { stack:get_name() }
 		})
 		local def = stack:get_definition()
 		self.object:set_yaw((def and def.type == "node") and 0 or math.pi * 0.25)
@@ -268,21 +241,21 @@ minetest.register_entity("pipeworks:color_entity", {
 	initial_properties = {
 		hp_max = 1,
 		physical = false,
-		collisionbox = {0.1, 0.1, 0.1, 0.1, 0.1, 0.1},
+		collisionbox = { 0.1, 0.1, 0.1, 0.1, 0.1, 0.1 },
 		visual = "cube",
-		visual_size = {x = 3.5, y = 3.5, z = 3.5}, -- todo: find correct size
-		textures = {""},
+		visual_size = { x = 3.5, y = 3.5, z = 3.5 }, -- todo: find correct size
+		textures = { "" },
 		is_visible = false,
 	},
 
 	physical_state = false,
 
 	from_data = function(self, color)
-		local t = "pipeworks_color_"..color..".png"
+		local t = "pipeworks_color_" .. color .. ".png"
 		local prop = {
 			is_visible = true,
 			visual = "cube",
-			textures = {t, t, t, t, t, t} -- todo: textures
+			textures = { t, t, t, t, t, t } -- todo: textures
 		}
 		self.object:set_properties(prop)
 	end,
@@ -347,7 +320,7 @@ luaentity.register_entity("pipeworks:tubed_item", {
 			speed = 1
 			moved = true
 		end
-		local vel = {x = velocity.x / speed, y = velocity.y / speed, z = velocity.z / speed, speed = speed}
+		local vel = { x = velocity.x / speed, y = velocity.y / speed, z = velocity.z / speed, speed = speed }
 		local moved_by = vector.distance(pos, self.start_pos)
 
 		if moved_by >= 1 then
@@ -391,12 +364,12 @@ luaentity.register_entity("pipeworks:tubed_item", {
 			self.tags = #tags > 0 and tags or nil
 		end
 		local rev_vel = vector.multiply(velocity, -1)
-		local rev_dir = vector.direction(self.start_pos,vector.add(self.start_pos,rev_vel))
-		local rev_node = minetest.get_node(vector.round(vector.add(self.start_pos,rev_dir)))
-		local tube_present = minetest.get_item_group(rev_node.name,"tubedevice") == 1
+		local rev_dir = vector.direction(self.start_pos, vector.add(self.start_pos, rev_vel))
+		local rev_node = minetest.get_node(vector.round(vector.add(self.start_pos, rev_dir)))
+		local tube_present = minetest.get_item_group(rev_node.name, "tubedevice") == 1
 		if not found_next then
 			if pipeworks.drop_on_routing_fail or not tube_present or
-					minetest.get_item_group(rev_node.name,"tube") ~= 1 then
+				minetest.get_item_group(rev_node.name, "tube") ~= 1 then
 				-- Using add_item instead of item_drop since this makes pipeworks backward
 				-- compatible with Minetest 0.4.13.
 				-- Using item_drop here makes Minetest 0.4.13 crash.

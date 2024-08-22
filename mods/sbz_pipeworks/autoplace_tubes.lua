@@ -1,5 +1,6 @@
 -- autorouting for pneumatic tubes
 
+
 local function is_tube(nodename)
 	return pipeworks.table_contains(pipeworks.tubenodes, nodename)
 end
@@ -35,21 +36,21 @@ local function nodeside(node, tubedir)
 	end
 end
 
-local vts = {0, 3, 1, 4, 2, 5}
-local tube_table = {[0] = 1, 2, 2, 4, 2, 4, 4, 5, 2, 3, 4, 6, 4, 6, 5, 7, 2, 4, 3, 6, 4, 5, 6, 7, 4, 6, 6, 8, 5, 7, 7, 9, 2, 4, 4, 5, 3, 6, 6, 7, 4, 6, 5, 7, 6, 8, 7, 9, 4, 5, 6, 7, 6, 7, 8, 9, 5, 7, 7, 9, 7, 9, 9, 10}
-local tube_table_facedirs = {[0] = 0, 0, 5, 0, 3, 4, 3, 0, 2, 0, 2, 0, 6, 4, 3, 0, 7, 12, 5, 12, 7, 4, 5, 5, 18, 20, 16, 0, 7, 4, 7, 0, 1, 8, 1, 1, 1, 13, 1, 1, 10, 8, 2, 2, 17, 4, 3, 6, 9, 9, 9, 9, 21, 13, 1, 1, 10, 10, 11, 2, 19, 4, 3, 0}
+local vts = { 0, 3, 1, 4, 2, 5 }
+local tube_table = { [0] = 1, 2, 2, 4, 2, 4, 4, 5, 2, 3, 4, 6, 4, 6, 5, 7, 2, 4, 3, 6, 4, 5, 6, 7, 4, 6, 6, 8, 5, 7, 7, 9, 2, 4, 4, 5, 3, 6, 6, 7, 4, 6, 5, 7, 6, 8, 7, 9, 4, 5, 6, 7, 6, 7, 8, 9, 5, 7, 7, 9, 7, 9, 9, 10 }
+local tube_table_facedirs = { [0] = 0, 0, 5, 0, 3, 4, 3, 0, 2, 0, 2, 0, 6, 4, 3, 0, 7, 12, 5, 12, 7, 4, 5, 5, 18, 20, 16, 0, 7, 4, 7, 0, 1, 8, 1, 1, 1, 13, 1, 1, 10, 8, 2, 2, 17, 4, 3, 6, 9, 9, 9, 9, 21, 13, 1, 1, 10, 10, 11, 2, 19, 4, 3, 0 }
 local function tube_autoroute(pos)
-	local active = {0, 0, 0, 0, 0, 0}
+	local active = { 0, 0, 0, 0, 0, 0 }
 	local nctr = minetest.get_node(pos)
 	if not is_tube(nctr.name) then return end
 
 	local adjustments = {
-		{x = -1, y =  0, z =  0},
-		{x =  1, y =  0, z =  0},
-		{x =  0, y = -1, z =  0},
-		{x =  0, y =  1, z =  0},
-		{x =  0, y =  0, z = -1},
-		{x =  0, y =  0, z =  1}
+		{ x = -1, y = 0,  z = 0 },
+		{ x = 1,  y = 0,  z = 0 },
+		{ x = 0,  y = -1, z = 0 },
+		{ x = 0,  y = 1,  z = 0 },
+		{ x = 0,  y = 0,  z = -1 },
+		{ x = 0,  y = 0,  z = 1 }
 	}
 	-- xm = 1, xp = 2, ym = 3, yp = 4, zm = 5, zp = 6
 
@@ -64,7 +65,7 @@ local function tube_autoroute(pos)
 		if is_tube(node.name) then
 			active[i] = 1
 			table.insert(adjlist, adj)
-		-- handle new style connectors
+			-- handle new style connectors
 		elseif idef and idef.tube and idef.tube.connect_sides then
 			if idef.tube.connect_sides[nodeside(node, vector.multiply(adj, -1))] then
 				active[i] = 1
@@ -82,17 +83,17 @@ local function tube_autoroute(pos)
 	if nodedef.style == "old" then
 		local nsurround = ""
 		for _, n in ipairs(active) do
-			nsurround = nsurround..n
+			nsurround = nsurround .. n
 		end
-		nctr.name = basename.."_"..nsurround
+		nctr.name = basename .. "_" .. nsurround
 	elseif nodedef.style == "6d" then
 		local s = 0
 		for i, n in ipairs(active) do
 			if n == 1 then
-				s = s + 2^vts[i]
+				s = s + 2 ^ vts[i]
 			end
 		end
-		nctr.name = basename.."_"..tube_table[s]
+		nctr.name = basename .. "_" .. tube_table[s]
 		nctr.param2 = tube_table_facedirs[s]
 	end
 	minetest.swap_node(pos, nctr)
@@ -136,4 +137,3 @@ if minetest.get_modpath("mesecons_mvps") then
 		end
 	end)
 end
-

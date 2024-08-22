@@ -7,30 +7,35 @@ if minetest.get_modpath("unified_inventory") or not minetest.settings:get_bool("
 	pipeworks.expect_infinite_stacks = false
 end
 
-pipeworks.meseadjlist={{x=0,y=0,z=1},{x=0,y=0,z=-1},{x=0,y=1,z=0},{x=0,y=-1,z=0},{x=1,y=0,z=0},{x=-1,y=0,z=0}}
+pipeworks.meseadjlist = { { x = 0, y = 0, z = 1 }, { x = 0, y = 0, z = -1 }, { x = 0, y = 1, z = 0 }, { x = 0, y = -1, z = 0 }, { x = 1, y = 0, z = 0 }, { x = -1, y = 0, z = 0 } }
 
-pipeworks.rules_all = {{x=0, y=0, z=1},{x=0, y=0, z=-1},{x=1, y=0, z=0},{x=-1, y=0, z=0},
-		{x=0, y=1, z=1},{x=0, y=1, z=-1},{x=1, y=1, z=0},{x=-1, y=1, z=0},
-		{x=0, y=-1, z=1},{x=0, y=-1, z=-1},{x=1, y=-1, z=0},{x=-1, y=-1, z=0},
-		{x=0, y=1, z=0}, {x=0, y=-1, z=0}}
+pipeworks.rules_all = { { x = 0, y = 0, z = 1 }, { x = 0, y = 0, z = -1 }, { x = 1, y = 0, z = 0 }, { x = -1, y = 0, z = 0 },
+	{ x = 0, y = 1, z = 1 }, { x = 0, y = 1, z = -1 }, { x = 1, y = 1, z = 0 }, { x = -1, y = 1, z = 0 },
+	{ x = 0, y = -1, z = 1 }, { x = 0, y = -1, z = -1 }, { x = 1, y = -1, z = 0 }, { x = -1, y = -1, z = 0 },
+	{ x = 0, y = 1,  z = 0 }, { x = 0, y = -1, z = 0 } }
 
-pipeworks.mesecons_rules={{x=0,y=0,z=1},{x=0,y=0,z=-1},{x=1,y=0,z=0},{x=-1,y=0,z=0},{x=0,y=1,z=0},{x=0,y=-1,z=0}}
-pipeworks.digilines_rules={{x=0,y=0,z=1},{x=0,y=0,z=-1},{x=1,y=0,z=0},{x=-1,y=0,z=0},{x=0,y=1,z=0},{x=0,y=-1,z=0}}
 
-pipeworks.liquid_texture = minetest.registered_nodes[pipeworks.liquids.water.flowing].tiles[1]
-if type(pipeworks.liquid_texture) == "table" then pipeworks.liquid_texture = pipeworks.liquid_texture.name end
-
-pipeworks.button_off   = {text="", texture="pipeworks_button_off.png", addopts="false;false;pipeworks_button_interm.png"}
-pipeworks.button_on    = {text="", texture="pipeworks_button_on.png",  addopts="false;false;pipeworks_button_interm.png"}
-pipeworks.button_base  = "image_button[0,4.3;1,0.6"
-pipeworks.button_label = "label[0.9,4.31;"..S("Allow splitting incoming stacks from tubes").."]"
+pipeworks.button_off = {
+	text = "",
+	texture = "pipeworks_button_off.png",
+	addopts =
+	"false;false;pipeworks_button_interm.png"
+}
+pipeworks.button_on = {
+	text = "",
+	texture = "pipeworks_button_on.png",
+	addopts =
+	"false;false;pipeworks_button_interm.png"
+}
+pipeworks.button_base = "image_button[0,4.3;1,0.6"
+pipeworks.button_label = "label[0.9,4.31;" .. S("Allow splitting incoming stacks from tubes") .. "]"
 
 -- Helper functions
 
 function pipeworks.fix_image_names(table, replacement)
-	local outtable={}
+	local outtable = {}
 	for i in ipairs(table) do
-		outtable[i]=string.gsub(table[i], "_XXXXX", replacement)
+		outtable[i] = string.gsub(table[i], "_XXXXX", replacement)
 	end
 
 	return outtable
@@ -62,7 +67,8 @@ end
 function pipeworks.add_node_box(t, b)
 	if not t or not b then return end
 	for i in ipairs(b)
-		do table.insert(t, b[i])
+	do
+		table.insert(t, b[i])
 	end
 end
 
@@ -77,15 +83,15 @@ function pipeworks.may_configure(pos, player)
 	return not minetest.is_protected(pos, name)
 end
 
-function pipeworks.replace_name(tbl,tr,name)
-	local ntbl={}
-	for key,i in pairs(tbl) do
-		if type(i)=="string" then
-			ntbl[key]=string.gsub(i,tr,name)
-		elseif type(i)=="table" then
-			ntbl[key]=pipeworks.replace_name(i,tr,name)
+function pipeworks.replace_name(tbl, tr, name)
+	local ntbl = {}
+	for key, i in pairs(tbl) do
+		if type(i) == "string" then
+			ntbl[key] = string.gsub(i, tr, name)
+		elseif type(i) == "table" then
+			ntbl[key] = pipeworks.replace_name(i, tr, name)
 		else
-			ntbl[key]=i
+			ntbl[key] = i
 		end
 	end
 	return ntbl
@@ -96,12 +102,12 @@ end
 -----------------------
 
 function pipeworks.facedir_to_top_dir(facedir)
-	return 	({[0] = {x =  0, y =  1, z =  0},
-	                {x =  0, y =  0, z =  1},
-	                {x =  0, y =  0, z = -1},
-	                {x =  1, y =  0, z =  0},
-	                {x = -1, y =  0, z =  0},
-	                {x =  0, y = -1, z =  0}})
+	return ({ [0] = { x = 0, y = 1, z = 0 },
+			{ x = 0,  y = 0,  z = 1 },
+			{ x = 0,  y = 0,  z = -1 },
+			{ x = 1,  y = 0,  z = 0 },
+			{ x = -1, y = 0,  z = 0 },
+			{ x = 0,  y = -1, z = 0 } })
 		[math.floor(facedir / 4)]
 end
 
@@ -115,19 +121,19 @@ end
 local directions = {}
 pipeworks.directions = directions
 function directions.side_to_dir(side)
-	return ({[0] = vector.new(),
-		vector.new( 0,  1,  0),
-		vector.new( 0, -1,  0),
-		vector.new( 1,  0,  0),
-		vector.new(-1,  0,  0),
-		vector.new( 0,  0,  1),
-		vector.new( 0,  0, -1)
+	return ({ [0] = vector.new(),
+		vector.new(0, 1, 0),
+		vector.new(0, -1, 0),
+		vector.new(1, 0, 0),
+		vector.new(-1, 0, 0),
+		vector.new(0, 0, 1),
+		vector.new(0, 0, -1)
 	})[side]
 end
 
 function directions.dir_to_side(dir)
 	local c = vector.dot(dir, vector.new(1, 2, 3)) + 4
-	return ({6, 2, 4, 0, 3, 1, 5})[c]
+	return ({ 6, 2, 4, 0, 3, 1, 5 })[c]
 end
 
 ---------------------
@@ -145,7 +151,7 @@ end
 
 function pipeworks.table_extend(tbl, tbl2)
 	local oldlength = #tbl
-	for i = 1,#tbl2 do
+	for i = 1, #tbl2 do
 		tbl[oldlength + i] = tbl2[i]
 	end
 end
@@ -197,8 +203,11 @@ function fs_helpers.cycling_button(meta, base, meta_name, values)
 	else
 		text = val
 	end
-	local field = "fs_helpers_cycling:"..new_value..":"..meta_name
-	return base..";"..(texture_name and texture_name..";" or "")..field..";"..minetest.formspec_escape(text)..(addopts and ";"..addopts or "").."]"
+	local field = "fs_helpers_cycling:" .. new_value .. ":" .. meta_name
+	return base ..
+		";" ..
+		(texture_name and texture_name .. ";" or "") ..
+		field .. ";" .. minetest.formspec_escape(text) .. (addopts and ";" .. addopts or "") .. "]"
 end
 
 function fs_helpers.get_inv(y)
@@ -213,21 +222,28 @@ function fs_helpers.get_inv(y)
 		table.insert(fs, "style_type[box;colors=#77777710,#77777710,#777,#777]")
 
 		for i = 0, hotbar_len - 1 do
-			table.insert(fs, "box["..(i * size + inv_x + (i * spacing))..","..inv_y..";"..size..","..size..";]")
+			table.insert(fs, "box[" .. (i * size + inv_x + (i * spacing)) .. "," .. inv_y .. ";" .. size ..
+				"," .. size .. ";]")
 		end
 
-		table.insert(fs, "style_type[list;size="..size..";spacing="..spacing.."]")
-		table.insert(fs, "list[current_player;main;"..inv_x..","..inv_y..";"..hotbar_len..",1;]")
+		table.insert(fs, "style_type[list;size=" .. size .. ";spacing=" .. spacing .. "]")
+		table.insert(fs, "list[current_player;main;" .. inv_x .. "," .. inv_y .. ";" .. hotbar_len .. ",1;]")
 
 		table.insert(fs, "style_type[box;colors=#666]")
-		for i=0, 2 do
-			for j=0, hotbar_len - 1 do
-				table.insert(fs, "box["..0.2+(j*0.1)+(j*size)..","..(inv_y+size+spacing+0.05)+(i*0.1)+(i*size)..";"..size..","..size..";]")
+		for i = 0, 2 do
+			for j = 0, hotbar_len - 1 do
+				table.insert(fs,
+					"box[" ..
+					0.2 + (j * 0.1) + (j * size) ..
+					"," .. (inv_y + size + spacing + 0.05) + (i * 0.1) + (i * size) .. ";" .. size .. "," .. size .. ";]")
 			end
 		end
 
-		table.insert(fs, "style_type[list;size="..size..";spacing="..spacing.."]")
-		table.insert(fs, "list[current_player;main;"..inv_x..","..(inv_y + 1.15)..";"..hotbar_len..","..(inv_size / hotbar_len)..";"..hotbar_len.."]")
+		table.insert(fs, "style_type[list;size=" .. size .. ";spacing=" .. spacing .. "]")
+		table.insert(fs,
+			"list[current_player;main;" ..
+			inv_x .. "," .. (inv_y + 1.15) .. ";" .. hotbar_len .. "," .. (inv_size / hotbar_len) .. ";" ..
+			hotbar_len .. "]")
 	elseif minetest.get_modpath("mcl_formspec") then
 		local inv_x = 0.22
 		local inv_y = (y + 0.4) or 6.9
@@ -238,23 +254,30 @@ function fs_helpers.get_inv(y)
 		table.insert(fs, "style_type[box;colors=#77777710,#77777710,#777,#777]")
 
 		for i = 0, hotbar_len - 1 do
-			table.insert(fs, "box["..(i * size + inv_x + (i * spacing))..","..inv_y..";"..size..","..size..";]")
+			table.insert(fs, "box[" .. (i * size + inv_x + (i * spacing)) .. "," .. inv_y .. ";" .. size ..
+				"," .. size .. ";]")
 		end
 
-		table.insert(fs, "style_type[list;size="..size..";spacing="..spacing.."]")
-		table.insert(fs, "list[current_player;main;"..inv_x..","..inv_y..";"..hotbar_len..",1;]")
+		table.insert(fs, "style_type[list;size=" .. size .. ";spacing=" .. spacing .. "]")
+		table.insert(fs, "list[current_player;main;" .. inv_x .. "," .. inv_y .. ";" .. hotbar_len .. ",1;]")
 
 		table.insert(fs, "style_type[box;colors=#666]")
-		for i=0, 2 do
-			for j=0, hotbar_len - 1 do
-				table.insert(fs, "box["..0.2+(j*0.1)+(j*size)..","..(inv_y+size+spacing+0.05)+(i*0.1)+(i*size)..";"..size..","..size..";]")
+		for i = 0, 2 do
+			for j = 0, hotbar_len - 1 do
+				table.insert(fs,
+					"box[" ..
+					0.2 + (j * 0.1) + (j * size) ..
+					"," .. (inv_y + size + spacing + 0.05) + (i * 0.1) + (i * size) .. ";" .. size .. "," .. size .. ";]")
 			end
 		end
 
-		table.insert(fs, "style_type[list;size="..size..";spacing="..spacing.."]")
-		table.insert(fs, "list[current_player;main;"..inv_x..","..(inv_y + 1.15)..";"..hotbar_len..","..(inv_size / hotbar_len)..";"..hotbar_len.."]")
+		table.insert(fs, "style_type[list;size=" .. size .. ";spacing=" .. spacing .. "]")
+		table.insert(fs,
+			"list[current_player;main;" ..
+			inv_x .. "," .. (inv_y + 1.15) .. ";" .. hotbar_len .. "," .. (inv_size / hotbar_len) .. ";" ..
+			hotbar_len .. "]")
 	else
-		table.insert(fs, "list[current_player;main;0.22,"..y..";8,4;]")
+		table.insert(fs, "list[current_player;main;0.22," .. y .. ";8,4;]")
 	end
 
 	return table.concat(fs, "")
@@ -267,7 +290,7 @@ function fs_helpers.get_prepends(size)
 		prepend = {
 			"no_prepend[]",
 			"bgcolor[black;neither]",
-			"background9[0,0;"..size..";i3_bg_full.png;false;10]",
+			"background9[0,0;" .. size .. ";i3_bg_full.png;false;10]",
 			"style_type[button;border=false;bgimg=[combine:16x16^[noalpha^[colorize:#6b6b6b]",
 			"listcolors[#0000;#ffffff20]"
 		}
@@ -282,13 +305,12 @@ end
 
 function pipeworks.load_position(pos)
 	if pos.x < -30912 or pos.y < -30912 or pos.z < -30912 or
-	   pos.x >  30927 or pos.y >  30927 or pos.z >  30927 then return end
+		pos.x > 30927 or pos.y > 30927 or pos.z > 30927 then
+		return
+	end
 	if minetest.get_node_or_nil(pos) then
 		return
 	end
 	local vm = minetest.get_voxel_manip()
 	vm:read_from_map(pos, pos)
 end
-
--- Kept for compatibility with old mods
-pipeworks.create_fake_player = fakelib.create_player
