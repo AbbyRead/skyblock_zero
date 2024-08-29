@@ -187,7 +187,7 @@ Emitters have a 1/10 chance of producing Raw Emittrium, and a 9/10 chance of jus
         requires = { "Annihilator" }
     },
 
-    { type = "quest", title = "Power Pipes", text = "To transfer power from generators to machines, you'll need Power Pipes. You can get a power pipe with a shapeless craft using one Raw Emittrium and one Matter Plate. The Pipes will connect up and supply your machines with power, looking at your machine will show 'Running' if the machine is running.", requires = { "Matter Plates", "Obtain Emittrium" } },
+    { type = "quest", title = "Power Pipes", text = "To transfer power from generators to machines, you'll need Power Pipes. You can get a power pipe with a shapeless craft using one Raw Emittrium and one Matter Plate. The Pipes will connect up and supply your machines with power, looking at your machine will show 'Running' if the machine is running.\nALSO, if you put a machine next to another machine, it will conduct power to that machine, so you only need power pipes in very specific cases (like automation).", requires = { "Matter Plates", "Obtain Emittrium" } },
 
     { type = "quest", title = "Starlight Collectors", text = "Starlight Collectors turn the light of stars into power for you to use. But the stars are very faint, so you'll need a lot of these if you want to power a whole factory!", requires = { "Obtain Emittrium" } },
 
@@ -204,6 +204,7 @@ Emitters have a 1/10 chance of producing Raw Emittrium, and a 9/10 chance of jus
     { type = "text", title = "Questline: Chemistry", text = "Good luck." },
 
     { type = "quest", title = "Crusher", text = "This one's very simple :)\nIt's just pebbles in, metals out. Consumes 5 Power when running.", requires = { "Concrete Plan", "Antimatter", "Charged Field" } },
+    { type = "secret", title = "It's fake", text = "Digital gold? Where have I heard that before..." },
 
     { type = "secret", title = "It's fake", text = "Digital gold? Where have I heard that before..." },
     
@@ -214,20 +215,7 @@ Emitters have a 1/10 chance of producing Raw Emittrium, and a 9/10 chance of jus
     { type = "quest", title = "Meteorites", text = "By this point you've probably been here for at least an hour. You've almost certainly noticed the funny asteroids that whiz past your core occasionally. These are actually a source of metal as well, including some you can't get from crushing pebbles - if you can stop them, which is really hard when you don't know where they're going. But with the alloys you've got, you can craft Meteorite Radar, which shows you their trajectory and makes them much easier to catch. It'll probably still take a few tries though.", requires = { "Simple Alloy Furnace", "Emittrium Circuits" } },
 
     { type = "quest", title = "Neutronium", text = "In the core of a meteorite, you can find a single piece of very dense matter called Neutronium. It's so dense that you can craft it into a Gravitational Attractor, which attracts other passing meteorites and gets you even more metal, or a Gravitational Repulsor which drives them away.", requires = { "Meteorites" } },
-    { type = "quest", title = "Bear Arms", text = "Craft the robotic arm." },
-
-    -- ======================================================================================
-    {type="text", title="Questline: Organics", text="Grow plants and fungi to craft more things and also make your base look really cool."},
-    {type="quest", title="Liquid Water", text="So it turns out that crushing pebbles actually squeezes out a bit of water. You can take advantage of this by crafting some fluid vials and putting them in the crusher output to collect it. Once you've done that, go build a little pool or something, I dunno.", requires={"Crusher"}},
-    {type="quest", title="Emittrium Glass", text="The other preliminary we need before growing stuff is glass. Thankfully it's really easy to craft, it only needs emittrium and antimatter and crafts a lot of glass.", requires={"Antimatter", "Obtain Emittrium"}},
-    {type="quest", title="Dirt", text="If you've followed my instructions and built a pool, you should notice moss beginning to grow around it, and algae on top of it, if there's enough light. Take some of that moss and craft it into dirt.", requires={"Liquid Water"}},
-    {type="quest", title="Sprouting Plants", text="You'll also need to craft the algae on your pool into fertilizer. This is useful for speeding up plant growth, or for forcing dormant seeds in the dirt to germinate.", requires={"Liquid Water"}},
-    {type="quest", title="Growing Plants", text="Alright, this is where it gets complicated, so read carefully.\n\nAll plants except moss and algae need to be placed in a habitat in order to grow properly. This means a fully enclosed room with a powered Habitat Regulator placed inside it.\n\nPlants also need three things: water next to the node they're on, heat from nearby light sources, and as much sky access as possible, hence the walls and ceiling of the habitat should be made of glass. If they don't get these things, they'll start to wilt and die instead of growing. So take that into consideration when designing a habitat.", requires={"Switching Station", "Emittrium Glass", "Dirt", "Sprouting Plants"}},
-    {type="quest", title="Carbon Dioxide", text="So now that you have a habitat, all you've got to do is use some fertilizer on some dirt inside it. Keep trying until you get a sort of purple grass - this is Pyrograss, a hardy yet very flammable monocotyledon. Wait for it to grow to full height and then harvest it.\n\nThere is one more thing which almost all plants except Pyrograss need: CO2, which they use to photosynthesize. To produce some, simply craft a Burner from Pyrograss and some other stuff. If placed in a habitat this will burn organic items placed inside it to release CO2 into the habitat's atmosphere - no power necessary.", requires={"Growing Plants", "Annihilator"}},
-    {type="quest", title="Stemfruit", text="The only other plant you can get from fertilizing dirt is Stemfruit; you won't need to grow much of these, but due to their unusual genetic instability you can craft them with stuff to make new types of plant. Try out some combinations and see what you get!", requires={"Carbon Dioxide"}},
-    {type="quest", title="Fiberweed", text="Unlike the other plants we've met so far, this one lives in the water, and can only be planted on dirt. It'll keep growing higher and higher until it reaches the surface of the water. Its sturdiness and fibrousness allow it to be crafted into Rope, which may be placed hanging from things to climb down them.", requires={"Stemfruit"}},
-    {type="quest", title="Airlocks", text="Tired of breaking a hole in the wall whenever you want to enter a habitat? Introducing the Airlock: a node which holds in the atmosphere while letting you effortlessly walk through.", requires={"Growing Plants", "Emittrium Glass", "Neutronium"}},
-    {type="secret", title="Not Chorus Fruit", text="So apparently Warpshrooms make you teleport randomly when you eat them. Dunno if that makes up for how long they take to grow."},
+    { type = "quest", title = "Bear Arms", text = "Craft the robotic arm.", requires = { "Emittrium Circuits", "Crusher" } },
 
     -- ======================================================================================
     { type = "text", title = "Questline: Decorator", text = "An island with just machines will look very boring! Use the knowledge from the Decorator Questline to spice up your island! These quests are not required for progression, but playing can get boring on an empty, barren, dark island. So don't just ignore this questline, okay? :P" },
@@ -336,7 +324,7 @@ Also, if 30 stacks are in one tube, the tube becomes broken.
 }, {
     type = "quest",
     title = "Autocrafters",
-    text = "Oh they craft..... really really ***really*** fast....",
+    text = "They craft... and they can craft fast, or really slow, depends on how you want them to",
     requires = { "Bear Arms", "Neutronium", "Crusher", "Emittrium Circuits" }
 }, {
     type = "quest",
