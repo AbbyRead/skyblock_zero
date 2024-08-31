@@ -1,8 +1,8 @@
 local generator_power_production = 30
 sbz_api.register_stateful_generator("sbz_power:simple_charge_generator", {
     description = "Simple Charge Generator",
-    tiles = { "simple_charge_generator_off.png" },
-    groups = { matter = 1, sbz_machine = 1, pipe_connects = 1 },
+    tiles = { "simple_charge_generator.png" },
+    groups = { dig_immediate = 2, sbz_machine = 1, pipe_connects = 1 },
     sunlight_propagates = true,
     walkable = true,
     on_rightclick = function(pos, node, player, pointed_thing)
