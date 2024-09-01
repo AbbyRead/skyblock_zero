@@ -35,6 +35,15 @@ minetest.register_chatcommand("cheat_hacker", {
     end,
 })
 
+minetest.register_chatcommand("giv_achievments", {
+    description = "Yeah",
+    privs = { ["server"] = true },
+    func = function(name, param)
+        for _, q in ipairs(quests) do
+            unlock_achievement(name, q.title)
+        end
+    end
+})
 local achievment_table = {
     ["sbz_resources:matter_blob"] = "A bigger platform",
     ["sbz_resources:matter_stair"] = "Matter Stairs",
