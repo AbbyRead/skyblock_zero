@@ -1,7 +1,6 @@
 local all_switching_stations = {}
 local all_switching_stations_reverse = {}
 
-sbz_api.switching_station_networks = {}
 
 
 local touched_nodes = {}
@@ -86,7 +85,7 @@ end
 
 function sbz_api.switching_station_tick(start_pos)
     local meta = minetest.get_meta(start_pos)
-    local network_before = sbz_api.switching_station_networks[hash(start_pos)]
+    local network_before = minetest.deserialize(meta:get_string("network"))
 
     if network_before ~= nil then
         local excess = (network_before.supply - network_before.battery_supply_only) - network_before.demand
@@ -213,18 +212,18 @@ function sbz_api.switching_station_tick(start_pos)
     network.demand = demand
     network.battery_max = battery_max
 
-    sbz_api.switching_station_networks[hash(start_pos)] = network
-
+    meta:set_string("network", minetest.serialize(network))
     return true
 end
 
 function sbz_api.switching_station_sub_tick(start_pos)
     local t0 = minetest.get_us_time()
+    local meta = minetest.get_meta(start_pos)
 
-    local network = sbz_api.switching_station_networks[hash(start_pos)]
+    local network = minetest.deserialize(meta:get_string("network"))
     if network == nil then return end
 
-    local machines = network.subticking_machines or {}
+    local machines = network.machines
 
     local supply = network.supply
     local demand = network.demand
@@ -235,7 +234,9 @@ function sbz_api.switching_station_sub_tick(start_pos)
         local node = v[2]
 
         touched_nodes[hash(position)] = os.time()
-        demand = demand + node_defs[node].action(position, node, minetest.get_meta(position), supply, demand)
+        if node_defs[node].action_subtick then
+            demand = demand + node_defs[node].action_subtick(position, node, minetest.get_meta(position), supply, demand)
+        end
     end
 
     local t1 = minetest.get_us_time()
@@ -243,6 +244,7 @@ function sbz_api.switching_station_sub_tick(start_pos)
 
     network.demand = demand
 
+    meta:set_string("network", minetest.serialize(network))
     return true
 end
 
@@ -319,7 +321,6 @@ sbz_api.switching_station_globalstep = function(dtime)
                 getmeta(pos):set_string("infotext", "Inactive")
                 table.remove(all_switching_stations, k) -- some may call this InEfFiCeNt and they are right
                 all_switching_stations_reverse[v] = nil
-                sbz_api.switching_station_networks[v] = nil
             else
                 sbz_api.switching_station_sub_tick(pos)
             end
@@ -334,7 +335,6 @@ sbz_api.switching_station_globalstep = function(dtime)
                 getmeta(pos):set_string("infotext", "Inactive")
                 table.remove(all_switching_stations, k) -- some may call this InEfFiCeNt and they are right
                 all_switching_stations_reverse[v] = nil
-                sbz_api.switching_station_networks[v] = nil
             else
                 sbz_api.switching_station_tick(pos)
             end
@@ -344,3 +344,57 @@ end
 
 
 minetest.register_globalstep(sbz_api.switching_station_globalstep)
+
+sbz_api.register_stateful_machine("sbz_power:flicker", {
+    description = "(for debugging) Flicker - changes every 0.25 seconds",
+    tiles = {
+        "blank.png^[invert:rga"
+    },
+    groups = { matter = 1 },
+    control_action_raw = true,
+    autostate = false,
+    action_subtick = function(pos, node, meta)
+        minetest.log("Subtick 2")
+        meta:set_string("infotext", "Off")
+        sbz_api.turn_on(pos)
+        minetest.log(minetest.get_node(pos).name)
+        return 1
+    end,
+    action = function() return 0 end,
+}, {
+    tiles = {
+        "blank.png^[invert:rba"
+    },
+    action_subtick = function(pos, node, meta)
+        minetest.log("Subtick 1")
+        meta:set_string("infotext", "On")
+        minetest.log(minetest.get_node(pos).name)
+        sbz_api.turn_off(pos)
+        minetest.log(minetest.get_node(pos).name)
+        return 1
+    end
+})
+
+sbz_api.register_stateful_machine("sbz_power:flicker_1", {
+    description = "(for debugging) Flicker - changes every 1 second",
+    tiles = {
+        "blank.png^[invert:ga"
+    },
+    groups = { matter = 1 },
+    control_action_raw = true,
+    autostate = false,
+    action = function(pos, node, meta)
+        meta:set_string("infotext", "On")
+        sbz_api.turn_on(pos)
+        return 1
+    end,
+}, {
+    tiles = {
+        "blank.png^[invert:ba"
+    },
+    action = function(pos, node, meta)
+        meta:set_string("infotext", "Off")
+        sbz_api.turn_off(pos)
+        return 1
+    end
+})
