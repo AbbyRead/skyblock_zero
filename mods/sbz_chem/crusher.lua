@@ -4,7 +4,7 @@ sbz_api.register_machine("sbz_chem:crusher", {
         { name = "crusher_top.png", animation = { type = "vertical_frames", length = 0.5 } },
         "crusher_side.png"
     },
-    groups = {matter=1},
+    groups = { matter = 1 },
 
     on_construct = function(pos)
         local meta = minetest.get_meta(pos)
@@ -49,7 +49,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
         local inv = meta:get_inventory()
 
         if not inv:contains_item("input", "sbz_resources:pebble") then
-            meta:set_string("infotext","Inactive")
+            meta:set_string("infotext", "Inactive")
             return 0
         end
 
