@@ -23,14 +23,6 @@ minetest.register_chatcommand("cheat_hacker", {
     description = "Cheat haguh",
     privs = {},
     func = function(name, param)
-        if not name == "zander" then return end -- if youre a modder, change this to your name to allow for easier testing
-        if param == "all" then
-            for _, q in ipairs(quests) do
-                unlock_achievement(name, q.title)
-            end
-            return
-        end
-        unlock_achievement(name, param)
         displayDialougeLine(name, "Cheat haguh")
     end,
 })
@@ -91,7 +83,13 @@ local achievment_table = {
     ["areasprotector:protector_small"] = "Small Protectors",
     ["areasprotector:protector_large"] = "Big Protectors",
     ["sbz_power:antimatter_generator"] = "Antimatter Generators",
-    ["sbz_resources:storinator_public"] = "Public Storinators"
+    ["sbz_resources:storinator_public"] = "Public Storinators",
+
+    ["sbz_bio:emittrium_glass"] = "Emittrium Glass",
+    ["sbz_bio:dirt"] = "Dirt",
+    ["sbz_bio:fertilizer"] = "Sprouting Plants",
+    ["sbz_bio:burner"] = "Carbon Dioxide",
+    ["sbz_bio:airlock"] = "Airlocks"
 }
 
 minetest.register_on_craft(function(itemstack, player, old_craft_grid, craft_inv)
