@@ -413,12 +413,31 @@ The Automatic Filter-Injector requires 1 power to operate, it pulls out a stack 
 You can also craft antineutronium into a Gravitational Repulsor, which repulses meteorites.
 
 TIP: You can go upwards with the antigravity of antineutronium.]], requires = { "Meteorites" } },
-
-    { type = "secret", title = "Emptiness",                text = "Damn. You fell off." },
-    { type = "secret", title = "Desolate",                 text = "You talked to yourself." },
-    { type = "secret", title = "Fragile",                  text = "You broke an Angel's Wing." },
-}
-
+    {
+        type = "quest",
+        title = "Angel's Wing",
+        text =
+        "The Angel's Wing can make you fly. Right-Click to use, it has 100 Uses. To craft, surround a Emittrium Circuit with Stone. This recipe is temporary.",
+        requires = { "Emittrium Circuits", "Concrete Plan" }
+    },
+    {
+        type = "quest",
+        title = "Small Protectors",
+        text =
+        "Craft a small protector, small protectors protect a decently sized area.\nUnwanted people won't be able to take items from machines or modify filter injectors or... like... do anything in your land... if the area is protected. Also this can't be placed anywhere near cores.",
+        requires = { "Concrete Plan", "Furnace" }
+    }, {
+    type = "quest",
+    title = "Big Protectors",
+    text = "Craft the large protector... its the same as the small one... but bigger",
+    requires = { "Small Protectors" }
+}, {
+    type = "quest",
+    title = "Public Storinators",
+    text =
+    "Craft the public storinator... it's like the regular storinator but accessible to ANYONE, regardless of protections.",
+    requires = { "Storinators" }
+}}
 local function getquestbyname(questname)
     for i, quest in ipairs(quests) do
         if quest.title == questname then
