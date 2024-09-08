@@ -92,7 +92,7 @@ function sbz_api.register_machine(name, def)
         if def.action_interval then
             local old_action = def.action
             function def.action(pos, node, meta, supply, demand)
-                local count = meta:get_int("count")
+                local count = meta:get_int("count") + 1
                 if count >= def.action_interval then
                     meta:set_int("power_consumed", old_action(pos, node, meta, supply, demand))
                     meta:set_int("count", 0)
