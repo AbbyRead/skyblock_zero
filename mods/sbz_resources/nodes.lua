@@ -328,7 +328,7 @@ minetest.register_craft({
 minetest.register_node("sbz_resources:reinforced_matter", {
     description = "Reinforced Matter",
     tiles = { "reinforced_matter.png" },
-    groups = { matter = 1 },
+    groups = { matter = 1, moss_growable = 1 },
     sunlight_propagates = true,
     walkable = true,
 })
@@ -340,6 +340,7 @@ minetest.register_craft({
         { "",                           "sbz_resources:matter_plate", "" }
     }
 })
+
 minetest.register_node("sbz_resources:reinforced_antimatter", {
     description = "Reinforced Antimatter",
     tiles = { "reinforced_antimatter.png" },
@@ -434,7 +435,7 @@ minetest.register_node("sbz_resources:water_source", {
     tiles = { water_image },
     inventory_image = water_image,
     use_texture_alpha = "clip",
-    groups = { habitat_conducts = 1, transparent = 1 },
+    groups = { habitat_conducts = 1, transparent = 1, liquid_capturable = 1 },
     post_effect_color = "#4000ff80",
     paramtype = "light",
     walkable = false,

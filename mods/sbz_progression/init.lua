@@ -139,5 +139,9 @@ minetest.register_on_player_inventory_action(function(player, action, inv, inv_i
         unlock_achievement(player_name, "Bronze Age")
     elseif itemstack:get_name() == "sbz_meteorites:antineutronium" then
         unlock_achievement(player_name, "Antineutronium")
+    elseif itemname == "sbz_chem:water_fluid_cell" then
+        unlock_achievement(player_name, "Liquid Water")
+    elseif itemname == "sbz_bio:stemfruit" then
+        unlock_achievement(player_name, "Stemfruit")
     end
 end)
