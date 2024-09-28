@@ -289,7 +289,13 @@ TIP: You can use compressed core dust as a buffer when dealing with antimatter.]
         text =
         [[Unfortunately, you don't seem to be strong enough to destroy that node once you place it. That kind of sucks, so let's craft something that can.
 
-Craft some 'Antimatter Annihilator', we'll need it for later. It's made by mixing 'Antimatter Blob', 'Charged Particle' and 'Matter Dust'. Let's see you figure this out, smart one.]],
+Now, to craft an Antimatter Annihilator you'll need a couple things:
+
+* one Matter Dust
+* one Charged Particle
+* three Antimatter Blobs.
+
+Make sure the Charged Particle is properly encased in antimatter, or it'll escape.]],
         requires = { "More Antimatter" }
     },
     {
