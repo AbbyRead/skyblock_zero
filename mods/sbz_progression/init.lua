@@ -40,10 +40,7 @@ local achievment_table = {
     ["sbz_resources:stone"] = "Concrete Plan",
 
     ["sbz_resources:compressed_core_dust"] = "Compressed Core Dust",
-<<<<<<< HEAD
-=======
     ["sbz_decor:photonlamp"] = "Photon Lamps",
->>>>>>> 4ea54be (merge)
     ["sbz_resources:antimatter_blob"] = "More Antimatter",
     ["sbz_resources:antimatter_annihilator"] = "Anti-Annihilator",
     ["sbz_resources:emitter_imitator"] = "Emitter Immitators",

@@ -399,6 +399,9 @@ Have you ever been tired of taking items out of nodes? Do you just want to inter
 Now you can!
 
 The Automatic Filter-Injector takes stacks of items from nodes, and places them into tubes or other nodes.
+=======
+The Automatic Filter-Injector takes stacks of items from nodes, and places them into tubes or other nodes.
+>>>>>>> c534db112651f9a1e7fa63e6f00030634233eb95
 
 ]],
     requires = { "Bear Arms", "Tubes" }
@@ -436,6 +439,7 @@ The Automatic Filter-Injector takes stacks of items from nodes, and places them 
     requires = { "Neutronium", "Tubes" }
 },
     -- ==================================================================================================
+
     { type = "text",  title = "Questline: Fluid Transport", text = "This questline is all about transporting fluids." },
     { type = "quest", title = "Fluid Pipes",                text = "A fluid pipe is like a tube, but with fluids. They move fluids around, just like how tubes move items around.",                                                                                                                                                  requires = { "Tubes" } },
     { type = "quest", title = "Fluid Pumps",                text = "Fluid Pumps are automatic filter-injectors, but for pipes. They take fluids from fluid inventories.",                                                                                                                                                            requires = { "Automatic Filter-Injectors" } },
@@ -460,6 +464,16 @@ If it doesn't have enough coolant (water), it heats up, and bad things happen if
     { type = "quest", title = "Building the emittrium reactor and turning it on", text = "Build a 3x3 cube of reactor shells or reactor glass, in the center, place the core, but in place of some of these shells, build the extra blocks mentioned earlier (Emittrium input, coolant port, power port, etc.)\n\nNow, to actually turn the reactor on, click the infoscreen, then turn it on in the UI. If you have something wrong in the reactor, it will tell you.\n\nIf you have multiple reactors, try pressing the re-link button if you think the infoscreen is displaying the wrong information", requires = { "Reactor Shells", "Reactor Infoscreens", "Reactor Power Ports", "Reactor Coolant Ports", "Reactor Emittrium Input", "Reactor Core" } },
     -- ======================================================================================
     { type = "text",  title = "Questline: Completionist",                         text = "This is the Completionist Questline. Only for hardcore gaming enjoyers, good luck completing it." },
+    {
+        type = "quest",
+        title = "Antineutronium",
+        text = [[
+Sometimes, meteorites whizzing by will be made of antimatter instead of regular matter. These meteorites have Antineutronium in their core.
+Antineutronium can be crafted into a Gravitational Repulsor, which repulses meteorites.
+
+TIP: Build a shield out of compressed core dust to protect against antimatter meteorites.]],
+        requires = { "Meteorites" }
+    },
     {
         type = "quest",
         title = "Antineutronium",

@@ -23,10 +23,8 @@ local function meteorite_explode(pos, type)
     end
     --placing nodes
     local protected = minetest.is_protected(pos, ".meteorite")
-    if not protected then
-        minetest.set_node(pos,
-            { name = type == "antimatter_blob" and "sbz_meteorites:antineutronium" or "sbz_meteorites:neutronium" })
-    end
+    if not protected then minetest.set_node(pos,
+            { name = type == "antimatter_blob" and "sbz_meteorites:antineutronium" or "sbz_meteorites:neutronium" }) end
     local node_types = {
         matter_blob = { "sbz_meteorites:meteoric_matter", "sbz_meteorites:meteoric_metal" },
         emitter = { "sbz_meteorites:meteoric_emittrium", "sbz_meteorites:meteoric_metal" },
