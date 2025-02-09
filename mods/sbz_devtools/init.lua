@@ -247,8 +247,8 @@ minetest.register_chatcommand("dev_mapblocks", {
     end
 })
 
-core.register_chatcommand("dev_toggle_pvp", {
-    description = "Toggle pvp",
+core.register_chatcommand("toggle_pvp", {
+    description = "Toggle pvp, probably needs server restart.",
     params = "<enable>",
     privs = { ["server"] = true },
     func = function(name, param)
