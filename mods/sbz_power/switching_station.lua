@@ -118,7 +118,7 @@ function sbz_api.switching_station_tick(start_pos)
             local dir = v[3]
             local max = v[4]
             local meta = minetest.get_meta(position)
-            if (sbz_api.get_node_force(position) or {}).name == node then
+            if (sbz_api.get_node_force(position) or {}).name == node.name then
                 local def = node_defs[node]
                 local current = 0
                 if def.get_power then
@@ -126,15 +126,12 @@ function sbz_api.switching_station_tick(start_pos)
                 else
                     current = meta:get_int("power")
                 end
-                if node == "sbz_power:teleport_battery" and meta:get_string("channel") ~= ""
-                then
-                    current = storage:get_int(meta:get_string("channel"))
-                    max = meta:get_int("maxpower")
-                end
+
                 local set_power = def.set_power or
                     function(pos, node, meta, current_power, supplied_power, dir)
                         meta:set_int("power", supplied_power)
                     end
+
                 if excess > 0 then -- charging
                     local power_add = max - current
                     if power_add > excess then
@@ -150,10 +147,6 @@ function sbz_api.switching_station_tick(start_pos)
                     excess = excess + power_remove
                     set_power(position, node, meta, current, current - power_remove, dir)
                 end
-                if node == "sbz_power:teleport_battery" and meta:get_string("channel") ~= ""
-                then
-                    storage:set_int(meta:get_string("channel"), meta:get_int("power"))
-                end
             end
         end
 
@@ -161,7 +154,7 @@ function sbz_api.switching_station_tick(start_pos)
             local position = v[1]
             local node = v[2]
             local dir = v[3]
-            if (sbz_api.get_node_force(position) or {}).name == node then
+            if (sbz_api.get_node_force(position) or {}).name == node.name then
                 node_defs[node].action(position, node, minetest.get_meta(position), supply, demand, dir)
             end
         end
@@ -213,7 +206,7 @@ function sbz_api.switching_station_tick(start_pos)
         local position = v[1]
         local node = v[2]
         local meta = minetest.get_meta(position)
-        if (sbz_api.get_node_force(position) or {}).name == node then
+        if (sbz_api.get_node_force(position) or {}).name == node.name then
             if meta:get_int("force_off") == 1 then
                 table.remove(batteries, k)
             else
@@ -240,7 +233,7 @@ function sbz_api.switching_station_tick(start_pos)
     for k, v in ipairs(generators) do
         local position = v[1]
         local node = v[2]
-        if minetest.get_meta(v[1]):get_int("force_off") ~= 1 and (sbz_api.get_node_force(position) or {}).name == node then
+        if minetest.get_meta(v[1]):get_int("force_off") ~= 1 and (sbz_api.get_node_force(position) or {}).name == node.name then
             touched_nodes[hash(position)] = os.time()
             local action_result = node_defs[node].action(position, node, minetest.get_meta(position), supply, demand)
             assert(action_result, "You need to return something in the action function... fauly node: " .. node)
@@ -252,7 +245,7 @@ function sbz_api.switching_station_tick(start_pos)
         local position = v[1]
         local node = v[2]
 
-        if minetest.get_meta(v[1]):get_int("force_off") ~= 1 and (sbz_api.get_node_force(position) or {}).name == node then
+        if minetest.get_meta(v[1]):get_int("force_off") ~= 1 and (sbz_api.get_node_force(position) or {}).name == node.name then
             touched_nodes[hash(position)] = os.time()
             local action_result = node_defs[node].action(position, node, minetest.get_meta(position), supply, demand)
             assert(action_result, "You need to return something in the action function... fauly node: " .. node)
@@ -290,7 +283,7 @@ function sbz_api.switching_station_sub_tick(start_pos)
     for k, v in ipairs(machines) do
         local position = v[1]
         local node = v[2]
-        if (sbz_api.get_node_force(position) or {}).name == node then
+        if (sbz_api.get_node_force(position) or {}).name == node.name then
             touched_nodes[hash(position)] = os.time()
             demand = demand + node_defs[node].action_subtick(position, node, minetest.get_meta(position), supply, demand)
         end
