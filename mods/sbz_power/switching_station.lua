@@ -1,4 +1,5 @@
 local all_switching_stations = {} -- h(pos) = true|nil
+local storage = core.get_mod_storage()
 
 local touched_nodes = {}
 
