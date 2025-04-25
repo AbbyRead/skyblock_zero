@@ -19,6 +19,63 @@ logic.id2pos = {
     -- ["ID1"] = { meta = core.get_meta(pos), pos = pos },
 }
 
+-- from mesecons - https://github.com/minetest-mods/mesecons/blob/master/mesecons_luacontroller/init.lua - heavily edited
+local function make_safe(x)
+    local function is_allowed(_x)
+        local tp = type(_x)
+        -- since mod security exists, we CANNOT serialize functions
+        if tp == "function" or tp == "userdata" or tp == "thread" then
+            return false
+        else
+            return true
+        end
+    end
+
+    if not is_allowed(x) then
+        return nil
+    end
+
+    local seen = {}
+
+    local function rfuncs(x)
+        if x == nil then return end
+        if seen[x] then return end
+        seen[x] = true
+        if type(x) ~= "table" then return end
+
+        for key, value in pairs(x) do
+            if not (is_allowed(key) and is_allowed(value)) then
+                x[key] = nil
+            else
+                if type(key) == "table" then
+                    rfuncs(key)
+                end
+                if type(value) == "table" then
+                    rfuncs(value)
+                end
+            end
+        end
+    end
+
+    rfuncs(x)
+
+    return x
+end
+
+function logic.serialize_mem(mem, max, name)
+    if not name then name = "the mem table" end
+    local safe_mem = make_safe(mem)
+    local serialized_mem = minetest.serialize(safe_mem)
+    if not serialized_mem then
+        return false, string.format("Something went wrong while serializing " .. name .. ".")
+    end
+    if #serialized_mem > max then
+        return false, string.format("You stored too much in %s (%s/%s bytes)", name, #serialized_mem, max)
+    else
+        return serialized_mem
+    end
+end
+
 function logic.initialize_env(meta, env, pos)
     env.pos = vector.copy(pos)
     env.links = core.deserialize(meta:get_string("links")) or {}
