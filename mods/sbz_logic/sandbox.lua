@@ -173,20 +173,8 @@ function logic.turn_on(pos)
         code = meta:get_string("code"),
         env = logic.get_env(pos, meta, id),
         size_limit = max_ram,
-        in_hook = function()
-            local clock = os.clock
-            local t0 = clock()
-            local limit = time_limit / 1000
-            return function()
-                if clock() - t0 > limit then
-                    debug.sethook()
-                    error("Code timed out! Reason: Time limit exceeded, the limit:" ..
-                        tostring(limit * 1000) ..
-                        "ms, the program took:" .. tostring(math.floor((clock() - t0) * 1000)) .. "ms",
-                        2)
-                end
-            end
-        end
+        time_limit = time_limit,
+        autohook = true,
     }
     meta:set_string("ID", id)
     meta:mark_as_private("ID")
