@@ -16,12 +16,15 @@ stube = {
     -- The globalstep for creating/removing entities will be run every <that value> seconds
     entity_creation_globalstep_time = 1,
 
-    -- For simplicity, each tube must be the same size (simplicity in: each tubed item has to be the same size)
+    -- Sets the size of the tubes. Each tube must be the same size.
     tube_size = 3 / 16,
 }
 
---- Creating a utils file is silly, so i am putting it here
---- ALSO: This is a trick from the mt-mods/technic luanti mod
+--- This function is guaranteed to get a node
+--- ------------------------------------------
+---
+--- Creating a utils file just for this is silly, so i am putting it here
+--- BTW: This is a trick from the mt-mods/technic luanti mod
 ---@param pos ivec
 ---@return core.Node.get
 stube.get_or_load_node = function(pos)
@@ -34,13 +37,19 @@ end
 local mp = core.get_modpath(core.get_current_modname())
 
 --- Library:
-dofile(mp .. '/place.lua') -- Placement of tubes (kinda complicated)
-dofile(mp .. '/register.lua') -- Registering all the variants
-dofile(mp .. '/stube_transport.lua') -- Moving tubed items and their entities, named "stube_transport.lua" for easier debugging (As there may be multiple transpurt.luas)
-dofile(mp .. '/entity.lua') -- Only for defining the entity, and spawning/despawning them when needed
-dofile(mp .. '/hud.lua') -- When hovering over a tube with items you can see the counts
-dofile(mp .. '/register_routing_blocks.lua')
+dofile(mp .. '/entity.lua')
 
---- Content:
-dofile(mp .. '/basic_tubes.lua')
-dofile(mp .. '/basic_routing_blocks.lua')
+dofile(mp .. '/tube_info.lua')
+dofile(mp .. '/receiver_types.lua')
+dofile(mp .. '/tube_placement.lua')
+dofile(mp .. '/tube_register.lua')
+dofile(mp .. '/tube_transport.lua')
+dofile(mp .. '/tube_hud.lua')
+
+dofile(mp .. '/routing_node_register.lua')
+
+--- Default nodes:
+
+local default_nodes_path = mp .. '/default_nodes'
+dofile(default_nodes_path .. '/tubes.lua')
+dofile(default_nodes_path .. '/routing_nodes.lua')
