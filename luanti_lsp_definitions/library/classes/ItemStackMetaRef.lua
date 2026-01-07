@@ -36,6 +36,22 @@ function ItemStackMetaRef:get(key) end
 function ItemStackMetaRef:set_string(key, value) end
 
 --[[
+* `set_string(key, value)`: Value of `""` will delete the key.
+]]
+---@deprecated
+---@param key core.MetadataTable.fields.item.keys.integer
+---@param value int
+function ItemStackMetaRef:set_string(key, value) end
+
+--[[
+* `set_string(key, value)`: Value of `""` will delete the key.
+]]
+---@deprecated
+---@param key core.MetadataTable.fields.item.keys.number
+---@param value number
+function ItemStackMetaRef:set_string(key, value) end
+
+--[[
 * `get_string(key)`: Returns `""` if key not present.
 ]]
 ---@nodiscard
@@ -49,7 +65,7 @@ function ItemStackMetaRef:get_string(key) end
       The value will be converted into a string when stored.
 ]]
 ---@param key core.MetadataTable.fields.item.keys.integer
----@param value integer
+---@param value int
 function ItemStackMetaRef:set_int(key, value) end
 
 --[[
@@ -57,7 +73,7 @@ function ItemStackMetaRef:set_int(key, value) end
 ]]
 ---@nodiscard
 ---@param key core.MetadataTable.fields.item.keys.integer
----@return integer value
+---@return int value
 function ItemStackMetaRef:get_int(key) end
 
 --[[
@@ -87,8 +103,7 @@ function ItemStackMetaRef:get_keys() end
 --[[
 WIPDOC
 ]]
----@nodiscard
----@param data core.MetadataTable.item
+---@param data core.MetadataTable.item?
 ---@return boolean?
 function ItemStackMetaRef:from_table(data) end
 

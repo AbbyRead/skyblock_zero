@@ -27,7 +27,7 @@ WIPDOC
 --[[
 WIPDOC
 ]]
----@field scale vec2.xy
+---@field scale vec2
 --[[
 WIPDOC
 ]]
@@ -35,11 +35,11 @@ WIPDOC
 --[[
 WIPDOC
 ]]
----@field number integer?
+---@field number int?
 --[[
 WIPDOC
 ]]
----@field size vec2.xy?
+---@field size vec2?
 --[[
 WIPDOC
 ]]

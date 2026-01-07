@@ -35,7 +35,7 @@ WIPDOC
 ]]
 ---@nodiscard
 ---@param pos ivector
----@param range integer
+---@param range int
 ---@param seconds number
 ---@param limit number
 ---@return core.RollbackNodeAction[]
@@ -47,7 +47,6 @@ function core.rollback_get_node_actions(pos, range, seconds, limit) end
     * Revert latest actions of someone
     * `actor`: `"player:<name>"`, also `"liquid"`.
 ]]
----@nodiscard
 ---@param actor string|"liquid"
 ---@param seconds number
 ---@return boolean success, string[] log_messages

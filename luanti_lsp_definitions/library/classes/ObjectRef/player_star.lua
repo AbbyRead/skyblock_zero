@@ -7,7 +7,11 @@
 --[[
 WIPDOC
 ]]
----@class core.PlayerStarParameters.set
+---@alias core.PlayerStarParameters.set
+--- | core.PlayerStarParameters.get
+--- | _.PlayerStarParameters.set
+
+---@class _.PlayerStarParameters.set
 --[[
 WIPDOC
 ]]
@@ -19,7 +23,7 @@ WIPDOC
 --[[
 WIPDOC
 ]]
----@field count integer?
+---@field count int?
 --[[
 WIPDOC
 ]]
@@ -44,7 +48,7 @@ WIPDOC
 --[[
 WIPDOC
 ]]
----@field count integer
+---@field count int
 --[[
 WIPDOC
 ]]

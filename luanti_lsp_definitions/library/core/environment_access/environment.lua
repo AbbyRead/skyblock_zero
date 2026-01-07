@@ -82,9 +82,9 @@ function core.get_node_or_nil(pos) end
     * If `pos_ok` is false, the area is unloaded and `content_id == core.CONTENT_IGNORE`
 ]]
 ---@nodiscard
----@param x integer
----@param y integer
----@param z integer
+---@param x int
+---@param y int
+---@param z int
 ---@return core.ContentID content_id, core.Param1 param1, core.Param2 param2, boolean pos_ok
 function core.get_node_raw(x, y, z) end
 
@@ -138,7 +138,6 @@ function core.get_artificial_light(param1) end
     * Place node with the same effects that a player would cause
     * `placer`: The ObjectRef that places the node (optional)
 ]]
----@nodiscard
 ---@param pos ivector
 ---@param node core.Node.get
 ---@param placer core.PlayerRef?
@@ -151,7 +150,6 @@ function core.place_node(pos, node, placer) end
     * `digger`: The ObjectRef that digs the node (optional)
     * Returns `true` if successful, `false` on failure (e.g. protected location)
 ]]
----@nodiscard
 ---@param pos ivector
 ---@param digger core.PlayerRef?
 ---@return boolean
@@ -162,7 +160,6 @@ function core.dig_node(pos, digger) end
     * Punch node with the same effects that a player would cause
     * `puncher`: The ObjectRef that punches the node (optional)
 ]]
----@nodiscard
 ---@param pos ivector
 ---@param puncher core.PlayerRef?
 ---@return boolean
@@ -173,7 +170,6 @@ function core.punch_node(pos, puncher) end
     * Change node into falling node
     * Returns `true` and the ObjectRef of the spawned entity if successful, `false` on failure
 ]]
----@nodiscard
 ---@param pos ivector
 ---@return boolean
 function core.spawn_falling_node(pos) end
@@ -214,7 +210,6 @@ function core.get_node_timer(pos) end
     * Entities with `static_save = true` can be added also
       to unloaded and non-generated blocks.
 ]]
----@nodiscard
 ---@param pos vector
 ---@param name string
 ---@param staticdata string?
@@ -226,7 +221,6 @@ function core.add_entity(pos, name, staticdata) end
     * Returns `ObjectRef`, or `nil` if failed
     * Items can be added also to unloaded and non-generated blocks.
 ]]
----@nodiscard
 ---@param pos vector
 ---@param item core.Item
 ---@return core.EntityRef?
@@ -320,7 +314,7 @@ function core.get_gametime() end
     * Time changes are accounted for.
 ]]
 ---@nodiscard
----@return integer
+---@return int
 function core.get_day_count() end
 
 -- -------------------------------- find node ------------------------------- --
@@ -340,7 +334,7 @@ But you can notice that it doesn't have that pesky volume limit, so it's impleme
 ]]
 ---@nodiscard
 ---@param pos ivector
----@param radius integer
+---@param radius int
 ---@param nodenames OneOrMany<core.Node.namelike>
 ---@param search_center boolean?
 ---@return ivec?
@@ -374,7 +368,7 @@ WIPDOC
 ---@param pos2 ivector
 ---@param nodenames OneOrMany<core.Node.namelike>
 ---@param grouped false?
----@return ivec[], table<core.Node.name, integer>
+---@return ivec[], table<core.Node.name, int>
 function core.find_nodes_in_area(pos1, pos2, nodenames, grouped) end
 
 --[[
@@ -443,7 +437,7 @@ WIPDOC
 ]]
 ---@nodiscard
 ---@param objectname "heightmap"
----@return integer[]
+---@return int[]
 function core.get_mapgen_object(objectname) end
 
 --[[
@@ -521,7 +515,7 @@ function core.get_biome_id(biome_name) end
 ---@return string?
 function core.get_biome_name(biome_id) end
 
---[[ core.get_mapgen_params() .. core.set_mapgen_params() split off into ./mapgen_params.lua ]]--
+--[[ core.get_mapgen_params() .. core.set_mapgen_setting_noiseparams() split off into ./mapgen_setting.lua ]]--
 
 --[=[
 * `core.get_mapgen_edges([mapgen_limit[, chunksize]])`
@@ -533,8 +527,8 @@ function core.get_biome_name(biome_id) end
       of the *active* mapgen setting `"chunksize"`.
 ]=]
 ---@nodiscard
----@param mapgen_limit integer?
----@param chunksize integer?
+---@param mapgen_limit int?
+---@param chunksize int?
 ---@return ivec min, ivec max
 function core.get_mapgen_edges(mapgen_limit, chunksize) end
 
@@ -547,72 +541,7 @@ function core.get_mapgen_edges(mapgen_limit, chunksize) end
 ---@return ivec
 function core.get_mapgen_chunksize() end
 
---[[
-* `core.get_mapgen_setting(name)`
-    * Gets the *active* mapgen setting (or nil if none exists) in string
-      format with the following order of precedence:
-        1) Settings loaded from map_meta.txt or overrides set during mod
-           execution.
-        2) Settings set by mods without a metafile override
-        3) Settings explicitly set in the user config file, minetest.conf
-        4) Settings set as the user config default
-]]
----@nodiscard
----@param name core.MapgenSettings.keys
----@return string?
-function core.get_mapgen_setting(name) end
-
---[[
-* `core.get_mapgen_setting_noiseparams(name)`
-    * Same as above, but returns the value as a NoiseParams table if the
-      setting `name` exists and is a valid NoiseParams.
-]]
----@nodiscard
----@param name _.LuantiSettings.mapgen.keys.noise_params.3d
----@return core.NoiseParams.3d?
-function core.get_mapgen_setting_noiseparams(name) end
-
---[[
-* `core.get_mapgen_setting_noiseparams(name)`
-    * Same as above, but returns the value as a NoiseParams table if the
-      setting `name` exists and is a valid NoiseParams.
-]]
----@nodiscard
----@param name _.LuantiSettings.mapgen.keys.noise_params.2d
----@return core.NoiseParams.2d?
-function core.get_mapgen_setting_noiseparams(name) end
-
---[[
-* `core.set_mapgen_setting(name, value, [override_meta])`
-    * Sets a mapgen param to `value`, and will take effect if the corresponding
-      mapgen setting is not already present in map_meta.txt.
-    * `override_meta` is an optional boolean (default: `false`). If this is set
-      to true, the setting will become the active setting regardless of the map
-      metafile contents.
-    * Note: to set the seed, use `"seed"`, not `"fixed_map_seed"`.
-]]
----@param name core.MapgenSettings.keys
----@param value string
----@param override_meta boolean?
-function core.set_mapgen_setting(name, value, override_meta) end
-
---[[
-* `core.set_mapgen_setting_noiseparams(name, value, [override_meta])`
-    * Same as above, except value is a NoiseParams table.
-]]
----@param name _.LuantiSettings.mapgen.keys.noise_params.3d
----@param value core.NoiseParams.3d
----@param override_meta boolean?
-function core.set_mapgen_setting_noiseparams(name, value, override_meta) end
-
---[[
-* `core.set_mapgen_setting_noiseparams(name, value, [override_meta])`
-    * Same as above, except value is a NoiseParams table.
-]]
----@param name _.LuantiSettings.mapgen.keys.noise_params.2d
----@param value core.NoiseParams.2d
----@param override_meta boolean?
-function core.set_mapgen_setting_noiseparams(name, value, override_meta) end
+--[[ core.get_mapgen_setting() .. core.get_noiseparams() split off into ./mapgen_setting.lua ]]--
 
 --[[
 * `core.set_noiseparams(name, noiseparams, set_default)`
@@ -622,7 +551,7 @@ function core.set_mapgen_setting_noiseparams(name, value, override_meta) end
       whether the setting should be applied to the default config or current
       active config.
 ]]
----@param name _.LuantiSettings.mapgen.keys.noise_params.3d
+---@param name core.LuantiSettings.keys.noise_params.3d
 ---@param noiseparams core.NoiseParams.3d
 ---@param set_default boolean?
 function core.set_noiseparams(name, noiseparams, set_default) end
@@ -635,24 +564,26 @@ function core.set_noiseparams(name, noiseparams, set_default) end
       whether the setting should be applied to the default config or current
       active config.
 ]]
----@param name _.LuantiSettings.mapgen.keys.noise_params.2d
+---@param name core.LuantiSettings.keys.noise_params.2d
 ---@param noiseparams core.NoiseParams.2d
 ---@param set_default boolean?
 function core.set_noiseparams(name, noiseparams, set_default) end
 
 --[[
-WIPDOC
+* `core.get_noiseparams(name)`
+    * Returns a table of the noiseparams for name.
 ]]
 ---@nodiscard
----@param name _.LuantiSettings.mapgen.keys.noise_params.3d
+---@param name core.LuantiSettings.keys.noise_params.3d
 ---@return core.NoiseParams.3d
 function core.get_noiseparams(name) end
 
 --[[
-WIPDOC
+* `core.get_noiseparams(name)`
+    * Returns a table of the noiseparams for name.
 ]]
 ---@nodiscard
----@param name _.LuantiSettings.mapgen.keys.noise_params.2d
+---@param name core.LuantiSettings.keys.noise_params.2d
 ---@return core.NoiseParams.2d
 function core.get_noiseparams(name) end
 
@@ -738,27 +669,9 @@ Though i am sure you can make it work out
     * `pos1`: First position
     * `pos2`: Second position
 ]]
----@nodiscard
 ---@param pos1 ivector
 ---@param pos2 ivector
----@return true
-function core.line_of_sight(pos1, pos2) end
-
---[[
-Unofficial note: The annoying thing about this little function is that it is hardcoded to check specifically for "air", nothing else
-Though i am sure you can make it work out
-
-* `core.line_of_sight(pos1, pos2)`: returns `boolean, pos`
-    * Checks if there is anything other than air between pos1 and pos2.
-    * Returns false if something is blocking the sight.
-    * Returns the position of the blocking node when `false`
-    * `pos1`: First position
-    * `pos2`: Second position
-]]
----@nodiscard
----@param pos1 ivector
----@param pos2 ivector
----@return false, core.Node.get
+---@return boolean, core.Node.get
 function core.line_of_sight(pos1, pos2) end
 
 --[[ core.raycast() split off into classes/Raycast.lua ]]--
@@ -788,9 +701,9 @@ function core.line_of_sight(pos1, pos2) end
 ---@nodiscard
 ---@param pos1 ivector
 ---@param pos2 ivector
----@param searchdistance integer
----@param max_jump integer
----@param max_drop integer
+---@param searchdistance int
+---@param max_jump int
+---@param max_drop int
 ---@param algo "A*_noprefetch"|"A*"|"Dijkstra"
 ---@return ivec[]?
 function core.find_path(pos1, pos2, searchdistance, max_jump, max_drop, algo) end
@@ -846,7 +759,6 @@ function core.get_node_level(pos) end
     * set level of leveled node, default `level` equals `1`
     * if `totallevel > maxlevel`, returns rest (`total-max`).
 ]]
----@nodiscard
 ---@param pos ivector
 ---@param level core.Param2.leveled
 ---@return core.Param2.leveled?
@@ -858,7 +770,6 @@ function core.set_node_level(pos, level) end
     * if `totallevel > maxlevel`, returns rest (`total-max`)
     * `level` must be between -127 and 127
 ]]
----@nodiscard
 ---@param pos ivector
 ---@param level core.Param2.leveled
 ---@return core.Param2.leveled?
@@ -903,7 +814,6 @@ function core.get_node_boxes(box_type, pos, node) end
     * returns `false` if the area is not fully generated,
       `true` otherwise
 ]]
----@nodiscard
 ---@param pos1 ivector
 ---@param pos2 ivector
 ---@return boolean
@@ -940,7 +850,7 @@ function core.check_for_falling(pos) end
     * The spawn level is intentionally above terrain level to cope with
       full-node biome 'dust' nodes.
 ]]
----@param x integer
----@param z integer
----@return integer? y
+---@param x int
+---@param z int
+---@return int? y
 function core.get_spawn_level(x, z) end

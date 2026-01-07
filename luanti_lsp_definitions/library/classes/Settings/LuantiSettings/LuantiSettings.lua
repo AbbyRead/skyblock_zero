@@ -41,6 +41,24 @@ WIPDOC
 --[[
 WIPDOC
 ]]
+---@alias core.LuantiSettings.keys.integer
+--- | _.LuantiSettings.advanced.keys.integer
+--- | _.LuantiSettings.client_and_server.keys.integer
+--- | _.LuantiSettings.mapgen.keys.integer
+--- | string
+
+--[[
+WIPDOC
+]]
+---@alias core.LuantiSettings.keys.number
+--- | _.LuantiSettings.advanced.keys.number
+--- | _.LuantiSettings.client_and_server.keys.number
+--- | _.LuantiSettings.mapgen.keys.number
+--- | string
+
+--[[
+WIPDOC
+]]
 ---@alias core.LuantiSettings.keys.boolean
 --- | _.LuantiSettings.advanced.keys.boolean
 --- | _.LuantiSettings.client_and_server.keys.boolean
@@ -183,6 +201,52 @@ function LuantiSettings:get_pos(key) end
     * Setting names starting with "secure." can't be set on the main settings
       object (`core.settings`).
 ]]
+---@param key core.LuantiSettings.keys.integer
+---@param value string
+function LuantiSettings:set(key, value) end
+
+--[[
+* `set(key, value)`
+    * Setting names can't contain whitespace or any of `="{}#`.
+    * Setting values can't contain the sequence `\n"""`.
+    * Setting names starting with "secure." can't be set on the main settings
+      object (`core.settings`).
+]]
+---@deprecated
+---@param key core.LuantiSettings.keys.integer
+---@param value int
+function LuantiSettings:set(key, value) end
+
+--[[
+* `set(key, value)`
+    * Setting names can't contain whitespace or any of `="{}#`.
+    * Setting values can't contain the sequence `\n"""`.
+    * Setting names starting with "secure." can't be set on the main settings
+      object (`core.settings`).
+]]
+---@deprecated
+---@param key core.LuantiSettings.keys.number
+---@param value number
+function LuantiSettings:set(key, value) end
+
+--[[
+* `set(key, value)`
+    * Setting names can't contain whitespace or any of `="{}#`.
+    * Setting values can't contain the sequence `\n"""`.
+    * Setting names starting with "secure." can't be set on the main settings
+      object (`core.settings`).
+]]
+---@param key core.LuantiSettings.keys.number
+---@param value string|number
+function LuantiSettings:set(key, value) end
+
+--[[
+* `set(key, value)`
+    * Setting names can't contain whitespace or any of `="{}#`.
+    * Setting values can't contain the sequence `\n"""`.
+    * Setting names starting with "secure." can't be set on the main settings
+      object (`core.settings`).
+]]
 ---@param key core.LuantiSettings.keys
 ---@param value string
 function LuantiSettings:set(key, value) end
@@ -225,7 +289,6 @@ function LuantiSettings:set_pos(key, value) end
 --[[
 * `remove(key)`: returns a boolean (`true`) for success
 ]]
----@nodiscard
 ---@param key core.LuantiSettings.keys
 ---@return boolean
 function LuantiSettings:remove(key) end

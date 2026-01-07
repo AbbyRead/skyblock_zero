@@ -36,6 +36,22 @@ function PlayerMetaRef:get(key) end
 function PlayerMetaRef:set_string(key, value) end
 
 --[[
+* `set_string(key, value)`: Value of `""` will delete the key.
+]]
+---@deprecated
+---@param key core.MetadataTable.fields.player.keys.integer
+---@param value int
+function PlayerMetaRef:set_string(key, value) end
+
+--[[
+* `set_string(key, value)`: Value of `""` will delete the key.
+]]
+---@deprecated
+---@param key core.MetadataTable.fields.player.keys.number
+---@param value number
+function PlayerMetaRef:set_string(key, value) end
+
+--[[
 * `get_string(key)`: Returns `""` if key not present.
 ]]
 ---@nodiscard
@@ -49,7 +65,7 @@ function PlayerMetaRef:get_string(key) end
       The value will be converted into a string when stored.
 ]]
 ---@param key core.MetadataTable.fields.player.keys.integer
----@param value integer
+---@param value int
 function PlayerMetaRef:set_int(key, value) end
 
 --[[
@@ -57,7 +73,7 @@ function PlayerMetaRef:set_int(key, value) end
 ]]
 ---@nodiscard
 ---@param key core.MetadataTable.fields.player.keys.integer
----@return integer value
+---@return int value
 function PlayerMetaRef:get_int(key) end
 
 --[[
@@ -87,8 +103,7 @@ function PlayerMetaRef:get_keys() end
 --[[
 WIPDOC
 ]]
----@nodiscard
----@param data core.MetadataTable.player
+---@param data core.MetadataTable.player?
 ---@return boolean?
 function PlayerMetaRef:from_table(data) end
 

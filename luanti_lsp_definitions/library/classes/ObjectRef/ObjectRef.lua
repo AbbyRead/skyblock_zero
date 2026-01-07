@@ -126,7 +126,7 @@ function ObjectRefBase:right_click(clicker) end
 * `get_hp()`: returns number of health points
 ]]
 ---@nodiscard
----@return integer hp
+---@return int hp
 function ObjectRefBase:get_hp() end
 
 --[[
@@ -135,7 +135,7 @@ function ObjectRefBase:get_hp() end
     * Is limited to the range of 0 ... 65535 (2^16 - 1)
     * For players: HP are also limited by `hp_max` specified in object properties
 ]]
----@param hp integer
+---@param hp int
 ---@param reason core.PlayerHPChangeReason?
 function ObjectRefBase:set_hp(hp, reason) end
 
@@ -160,7 +160,7 @@ function ObjectRefBase:get_wield_list() end
 * `get_wield_index()`: returns the wield list index of the wielded item (starting with 1)
 ]]
 ---@nodiscard
----@return integer
+---@return int
 function ObjectRefBase:get_wield_index() end
 
 --[[
@@ -217,7 +217,7 @@ function ObjectRefBase:set_armor_groups(groups) end
     * `frame_loop`: If `true`, animation will loop. If false, it will play once
        * default: `true`
 ]]
----@param frame_range vec2.xy?
+---@param frame_range vec2?
 ---@param frame_speed number?
 ---@param frame_blend number?
 ---@param frame_loop boolean?
@@ -228,7 +228,7 @@ function ObjectRefBase:set_animation(frame_range, frame_speed, frame_blend, fram
     * `frame_range`, `frame_speed`, `frame_blend`, `frame_loop`.
 ]]
 ---@nodiscard
----@return vec2.xy frame_range, number frame_speed, number frame_blend, boolean frame_loop
+---@return vec2 frame_range, number frame_speed, number frame_blend, boolean frame_loop
 function ObjectRefBase:get_animation() end
 
 --[[
@@ -343,15 +343,6 @@ function ObjectRefBase:get_observers() end
 ---@nodiscard
 ---@return  table<string, boolean>
 function ObjectRefBase:get_effective_observers() end
-
--- -------------------------------- is player ------------------------------- --
-
---[[
-* `is_player()`: returns true for players, false otherwise
-]]
----@nodiscard
----@return false
-function ObjectRefBase:is_player() end
 
 -- --------------------------------- nametag -------------------------------- --
 

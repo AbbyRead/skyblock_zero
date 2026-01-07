@@ -15,16 +15,8 @@ function core.get_connected_players() end
 * `core.is_player(obj)`: boolean, whether `obj` is a player
 ]]
 ---@nodiscard
----@param obj core.ObjectRef
+---@param obj any
 ---@return boolean
-function core.is_player(obj) end
-
---[[
-* `core.is_player(obj)`: boolean, whether `obj` is a player
-]]
----@nodiscard
----@param obj core.PlayerRef
----@return true
 function core.is_player(obj) end
 
 --[[
@@ -99,7 +91,7 @@ function core.send_leave_message(player_name, timed_out) end
 --[[
 WIPDOC
 ]]
----@alias core.PosHash integer
+---@alias core.PosHash int
 
 --[[
 * `core.hash_node_position(pos)`: returns a 48-bit integer
@@ -133,7 +125,7 @@ function core.get_position_from_hash(hash) end
 ]]
 ---@nodiscard
 ---@param name core.Node.name
----@return integer
+---@return int
 function core.raillike_group(name) end
 
 -- ------------------------------- content ID ------------------------------- --
@@ -294,7 +286,7 @@ function core.compress(data, method, level) end
 ---@nodiscard
 ---@param data string
 ---@param method "zstd"
----@param level integer?
+---@param level int?
 ---@return string
 function core.compress(data, method, level) end
 
@@ -320,10 +312,10 @@ function core.decompress(compressed_data, method) end
     * Example: `core.rgba(10, 20, 30, 40)`, returns `"#0A141E28"`
 ]]
 ---@nodiscard
----@param red integer
----@param green integer
----@param blue integer
----@param alpha integer?
+---@param red int
+---@param green int
+---@param blue int
+---@param alpha int?
 ---@return core.ColorString
 function core.rgba(red, green, blue, alpha) end
 
@@ -395,7 +387,7 @@ function core.record_protection_violation(pos, name) end
       `creative_mode` is `true` and `false` otherwise.
 ]]
 ---@nodiscard
----@param name string
+---@param name string?
 ---@return boolean
 function core.is_creative_enabled(name) end
 
@@ -419,7 +411,7 @@ function core.is_creative_enabled(name) end
 ---@param pos1 ivector
 ---@param pos2 ivector
 ---@param player_name string
----@param interval integer
+---@param interval int
 ---@return boolean
 function core.is_area_protected(pos1, pos2, player_name, interval) end
 
@@ -469,9 +461,8 @@ WIPDOC
     * `prevent_after_place` is directly passed to `core.item_place_node`
     * Returns the new itemstack after placement
 ]]
----@nodiscard
 ---@param itemstack core.ItemStack
----@param placer core.ObjectRef
+---@param placer core.ObjectRef?
 ---@param pointed_thing core.PointedThing
 ---@param infinitestacks boolean?
 ---@param orient_flags core.RotateAndPlace.orient_flags?
@@ -509,7 +500,7 @@ function core.rotate_node(itemstack, placer, pointed_thing) end
 ---@param tool_capabilities core.ToolCapabilities
 ---@param dir vector
 ---@param distance number
----@param damage integer
+---@param damage int
 ---@return number
 function core.calculate_knockback(player, hitter, time_from_last_punch, tool_capabilities, dir, distance, damage) end
 
@@ -529,7 +520,6 @@ function core.calculate_knockback(player, hitter, time_from_last_punch, tool_cap
       absent, the limit is the value of the setting `"max_forceloaded_blocks"`.
       If the call would put the number of blocks over the limit, the call fails.
 ]=]
----@nodiscard
 ---@param pos ivector
 ---@param transient boolean?
 ---@param limit number?

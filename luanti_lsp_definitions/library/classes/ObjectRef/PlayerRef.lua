@@ -46,7 +46,7 @@ function PlayerRef:move_to(pos, continuous) end
     * Is limited to the range of 0 ... 65535 (2^16 - 1)
     * For players: HP are also limited by `hp_max` specified in object properties
 ]]
----@param hp integer
+---@param hp int
 ---@param reason core.PlayerHPChangeReason?
 function PlayerRef:set_hp(hp, reason) end
 
@@ -197,7 +197,7 @@ function PlayerRef:set_look_yaw(radians) end
 * `get_breath()`: returns player's breath
 ]]
 ---@nodiscard
----@return integer value
+---@return int value
 function PlayerRef:get_breath() end
 
 --[[
@@ -206,8 +206,7 @@ function PlayerRef:get_breath() end
         * `0`: player is drowning
     * Is limited to range 0 ... 65535 (2^16 - 1)
 ]]
----@nodiscard
----@param value integer
+---@param value int
 function PlayerRef:set_breath(value) end
 
 -- ------------------------------- player fov ------------------------------- --
@@ -322,7 +321,6 @@ function PlayerRef:get_formspec_prepend() end
 * `hud_add(hud definition)`: add a HUD element described by HUD def, returns ID
    number on success
 ]]
----@nodiscard
 ---@param hud_definition core.HUDDef
 ---@return core.HUDID? id
 function PlayerRef:hud_add(hud_definition) end
@@ -341,7 +339,7 @@ function PlayerRef:hud_remove(id) end
 ]]
 ---@param id core.HUDID
 ---@param stat core.HUDDef.keys
----@param value number|string|core.Texture|vec2.xy|vec?
+---@param value number|string|core.Texture|vec2|vec?
 function PlayerRef:hud_change(id, stat, value) end
 
 --[[
@@ -369,7 +367,7 @@ function PlayerRef:hud_get_all() end
     * `count`: number of items, must be between `1` and `32`
     * If `count` exceeds the `"main"` list size, the list size will be used instead.
 ]]
----@param count integer
+---@param count int
 function PlayerRef:hud_set_hotbar_itemcount(count) end
 
 --[[
@@ -377,7 +375,7 @@ function PlayerRef:hud_set_hotbar_itemcount(count) end
     * This value is also clamped by the `"main"` list size.
 ]]
 ---@nodiscard
----@return integer count
+---@return int count
 function PlayerRef:hud_get_hotbar_itemcount() end
 
 --[[
@@ -445,10 +443,10 @@ function PlayerRef:get_day_night_ratio() end
     * Every animation equals to a `{x=starting frame, y=ending frame}` table.
     * `frame_speed` sets the animations frame speed. Default is 30.
 ]]
----@param idle vec2.xy
----@param walk vec2.xy
----@param dig vec2.xy
----@param walk_while_dig vec2.xy
+---@param idle vec2
+---@param walk vec2
+---@param dig vec2
+---@param walk_while_dig vec2
 ---@param frame_speed number
 function PlayerRef:set_local_animation(idle, walk, dig, walk_while_dig, frame_speed) end
 
@@ -457,7 +455,7 @@ function PlayerRef:set_local_animation(idle, walk, dig, walk_while_dig, frame_sp
   `frame_speed`.
 ]]
 ---@nodiscard
----@return vec2.xy idle, vec2.xy walk, vec2.xy dig
+---@return vec2 idle, vec2 walk, vec2 dig
 function PlayerRef:get_local_animation() end
 
 -- ------------------------------ player camera ----------------------------- --
@@ -531,7 +529,6 @@ function PlayerRef:get_camera() end
       the client already has the block)
     * Resource intensive - use sparsely
 ]]
----@nodiscard
 ---@param blockpos ivector
 ---@return boolean?
 function PlayerRef:send_mapblock(blockpos) end

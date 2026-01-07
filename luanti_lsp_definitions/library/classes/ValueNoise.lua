@@ -84,10 +84,10 @@ names still exist as aliases.
 ]]
 ---@deprecated
 ---@nodiscard
----@param seeddiff integer
----@param octaves integer
+---@param seeddiff int
+---@param octaves int
 ---@param persistence number
----@param spread vector|vec2.xy
+---@param spread ivector
 ---@return core.ValueNoise
 function ValueNoise(seeddiff, octaves, persistence, spread) end
 
@@ -96,10 +96,10 @@ WIPDOC
 ]]
 ---@deprecated
 ---@nodiscard
----@param seeddiff integer
----@param octaves integer
+---@param seeddiff int
+---@param octaves int
 ---@param persistence number
----@param spread vector|vec2.xy
+---@param spread ivector
 ---@return core.ValueNoise
 function PerlinNoise(seeddiff, octaves, persistence, spread) end
 
@@ -109,10 +109,10 @@ function PerlinNoise(seeddiff, octaves, persistence, spread) end
 ]]
 ---@deprecated
 ---@nodiscard
----@param seeddiff integer
----@param octaves integer
+---@param seeddiff int
+---@param octaves int
 ---@param persistence number
----@param spread vector|vec2.xy
+---@param spread ivector
 ---@return core.ValueNoise
 function core.get_value_noise(seeddiff, octaves, persistence, spread) end
 
@@ -122,10 +122,10 @@ function core.get_value_noise(seeddiff, octaves, persistence, spread) end
 ]]
 ---@deprecated
 ---@nodiscard
----@param seeddiff integer
----@param octaves integer
+---@param seeddiff int
+---@param octaves int
 ---@param persistence number
----@param spread vector|vec2.xy
+---@param spread ivector
 ---@return core.ValueNoise
 function core.get_perlin(seeddiff, octaves, persistence, spread) end
 
@@ -158,8 +158,8 @@ local ValueNoise = {}
 * `get_2d(pos)`: returns 2D noise value at `pos={x=,y=}`
 ]]
 ---@nodiscard
----@param pos vec2.xy
----@return vec2.xy
+---@param pos vec2
+---@return vec2
 function ValueNoise:get_2d(pos) end
 
 --[[

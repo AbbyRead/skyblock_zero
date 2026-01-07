@@ -8,7 +8,7 @@
 WIPDOC
 ]]
 ---@alias core.ParticleSpawner.vec2
---- | vec2.xy
+--- | vec2
 --- | number
 
 -- -------------------------- ParticleSpawner.vec3 -------------------------- --
@@ -42,11 +42,11 @@ WIPDOC
 --[[
 WIPDOC
 ]]
----@field min vec2.xy
+---@field min vec2
 --[[
 WIPDOC
 ]]
----@field max vec2.xy
+---@field max vec2
 --[[
 WIPDOC
 ]]
@@ -65,11 +65,11 @@ WIPDOC
 --[[
 WIPDOC
 ]]
----@field min vector
+---@field min vector|number
 --[[
 WIPDOC
 ]]
----@field max vector
+---@field max vector|number
 --[[
 WIPDOC
 ]]
@@ -110,24 +110,24 @@ WIPDOC
 --[[
 WIPDOC
 ]]
----@class core.ParticleSpawner.tween.float : {[integer]:number}, _.ParticleSpawner.tween.__base
+---@class core.ParticleSpawner.tween.float : {[int]:number}, _.ParticleSpawner.tween.__base
 
 --[[
 WIPDOC
 ]]
----@class core.ParticleSpawner.tween.vec2 : {[integer]:core.ParticleSpawner.vec2}, _.ParticleSpawner.tween.__base
+---@class core.ParticleSpawner.tween.vec2 : {[int]:core.ParticleSpawner.vec2}, _.ParticleSpawner.tween.__base
 
 --[[
 WIPDOC
 ]]
----@class core.ParticleSpawner.tween.vec3 : {[integer]:core.ParticleSpawner.vec3}, _.ParticleSpawner.tween.__base
+---@class core.ParticleSpawner.tween.vec3 : {[int]:core.ParticleSpawner.vec3}, _.ParticleSpawner.tween.__base
 
 --[[
 WIPDOC
 ]]
----@class core.ParticleSpawner.tween.float_range : {[integer]:core.ParticleSpawner.float_range},  _.ParticleSpawner.tween.__base
+---@class core.ParticleSpawner.tween.float_range : {[int]:core.ParticleSpawner.float_range},  _.ParticleSpawner.tween.__base
 
 --[[
 WIPDOC
 ]]
----@class core.ParticleSpawner.tween.vec3_range : {[integer]:core.ParticleSpawner.vec3_range}, _.ParticleSpawner.tween.__base
+---@class core.ParticleSpawner.tween.vec3_range : {[int]:core.ParticleSpawner.vec3_range}, _.ParticleSpawner.tween.__base

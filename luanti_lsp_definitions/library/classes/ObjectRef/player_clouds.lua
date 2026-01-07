@@ -8,7 +8,11 @@
 --[[
 WIPDOC
 ]]
----@class core.PlayerCloudParameters.set
+---@alias core.PlayerCloudParameters.set
+--- | core.PlayerCloudParameters.get
+--- | _.PlayerCloudParameters.set
+
+---@class _.PlayerCloudParameters.set
 --[[
 WIPDOC
 ]]
@@ -24,15 +28,15 @@ WIPDOC
 --[[
 WIPDOC
 ]]
----@field height integer?
+---@field height int?
 --[[
 WIPDOC
 ]]
----@field thickness integer?
+---@field thickness int?
 --[[
 WIPDOC
 ]]
----@field speed vec2.xy?
+---@field speed {x:number, z:number}?
 --[[
 WIPDOC
 ]]
@@ -57,15 +61,15 @@ WIPDOC
 --[[
 WIPDOC
 ]]
----@field height integer
+---@field height int
 --[[
 WIPDOC
 ]]
----@field thickness integer
+---@field thickness int
 --[[
 WIPDOC
 ]]
----@field speed vec2.xy
+---@field speed {x:number, z:number}
 --[[
 WIPDOC
 ]]

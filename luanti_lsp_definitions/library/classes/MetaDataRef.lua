@@ -36,6 +36,22 @@ function MetaDataRef:get(key) end
 function MetaDataRef:set_string(key, value) end
 
 --[[
+* `set_string(key, value)`: Value of `""` will delete the key.
+]]
+---@deprecated
+---@param key core.MetadataTable.fields.keys.integer
+---@param value int
+function MetaDataRef:set_string(key, value) end
+
+--[[
+* `set_string(key, value)`: Value of `""` will delete the key.
+]]
+---@deprecated
+---@param key core.MetadataTable.fields.keys.number
+---@param value number
+function MetaDataRef:set_string(key, value) end
+
+--[[
 * `get_string(key)`: Returns `""` if key not present.
 ]]
 ---@nodiscard
@@ -49,7 +65,7 @@ function MetaDataRef:get_string(key) end
       The value will be converted into a string when stored.
 ]]
 ---@param key core.MetadataTable.fields.keys.integer
----@param value integer
+---@param value int
 function MetaDataRef:set_int(key, value) end
 
 --[[
@@ -57,7 +73,7 @@ function MetaDataRef:set_int(key, value) end
 ]]
 ---@nodiscard
 ---@param key core.MetadataTable.fields.keys.integer
----@return integer value
+---@return int value
 function MetaDataRef:get_int(key) end
 
 --[[
@@ -87,8 +103,7 @@ function MetaDataRef:get_keys() end
 --[[
 WIPDOC
 ]]
----@nodiscard
----@param data core.MetadataTable.set
+---@param data core.MetadataTable.set?
 ---@return boolean?
 function MetaDataRef:from_table(data) end
 

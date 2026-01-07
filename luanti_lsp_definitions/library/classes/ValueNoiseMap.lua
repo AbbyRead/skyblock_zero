@@ -10,7 +10,7 @@ WIPDOC
 ]]
 ---@nodiscard
 ---@param noiseparams core.NoiseParams
----@param size ivector|ivec2.xy
+---@param size ivector|ivec2
 ---@return core.ValueNoiseMap
 function ValueNoiseMap(noiseparams, size) end
 
@@ -19,7 +19,7 @@ WIPDOC
 ]]
 ---@nodiscard
 ---@param noiseparams core.NoiseParams
----@param size ivector|ivec2.xy
+---@param size ivector|ivec2
 ---@return core.ValueNoiseMap
 function core.get_value_noise_map(noiseparams, size) end
 
@@ -28,7 +28,7 @@ WIPDOC
 ]]
 ---@nodiscard
 ---@param noiseparams core.NoiseParams
----@param size ivector|ivec2.xy
+---@param size ivector|ivec2
 ---@return core.ValueNoiseMap
 function PerlinNoiseMap(noiseparams, size) end
 
@@ -37,9 +37,9 @@ WIPDOC
 ]]
 ---@nodiscard
 ---@param noiseparams core.NoiseParams
----@param size ivector|ivec2.xy
+---@param size ivector|ivec2
 ---@return core.ValueNoiseMap
-function core.get_perlin_noise_map(noiseparams, size) end
+function core.get_perlin_map(noiseparams, size) end
 
 -- ------------------------------ ValueNoiseMap ----------------------------- --
 
@@ -54,7 +54,7 @@ local ValueNoiseMap = {}
   with values starting at `pos={x=,y=}`
 ]]
 ---@nodiscard
----@param pos vec2.xy
+---@param pos vec2
 ---@return number[][]
 function ValueNoiseMap:get_2d_map(pos) end
 
@@ -72,7 +72,7 @@ function ValueNoiseMap:get_3d_map(pos) end
   array of 2D noise with values starting at `pos={x=,y=}`
 ]]
 ---@nodiscard
----@param pos vec2.xy
+---@param pos vec2
 ---@return number[]
 function ValueNoiseMap:get_2d_map_flat(pos) end
 
@@ -80,8 +80,7 @@ function ValueNoiseMap:get_2d_map_flat(pos) end
 * `get_2d_map_flat(pos, buffer)`: returns a flat `<size.x * size.y>` element
   array of 2D noise with values starting at `pos={x=,y=}`
 ]]
----@nodiscard
----@param pos vec2.xy
+---@param pos vec2
 ---@param buffer number[]
 ---@return nil
 function ValueNoiseMap:get_2d_map_flat(pos, buffer) end
@@ -97,7 +96,6 @@ function ValueNoiseMap:get_3d_map_flat(pos) end
 --[[
 * `get_3d_map_flat(pos, buffer)`: Same as `get2dMap_flat`, but 3D noise
 ]]
----@nodiscard
 ---@param pos vector
 ---@param buffer number[]
 ---@return nil
@@ -107,7 +105,7 @@ function ValueNoiseMap:get_3d_map_flat(pos, buffer) end
 * `calc_2d_map(pos)`: Calculates the 2d noise map starting at `pos`. The result
   is stored internally.
 ]]
----@param pos vec2.xy
+---@param pos vec2
 function ValueNoiseMap:calc_2d_map(pos) end
 
 --[[
@@ -161,7 +159,6 @@ function ValueNoiseMap:get_map_slice(slice_offset, slice_size, buffer) end
   noisevals = noise:get_map_slice({x=24, z=1}, {x=1, z=1})
   ```
 ]]
----@nodiscard
 ---@param slice_offset vector
 ---@param slice_size vector
 ---@param buffer number[]
