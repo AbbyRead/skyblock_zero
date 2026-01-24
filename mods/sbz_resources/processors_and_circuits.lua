@@ -173,7 +173,6 @@ core.register_craftitem('sbz_resources:simple_crafting_processor', {
     description = 'Simple Crafting Processor',
     info_extra = 'Crafts 1 item/s for 5Cj',
     inventory_image = 'simple_crafting_processor.png',
-    stack_max = 1,
 })
 core.register_craft {
     output = 'sbz_resources:simple_crafting_processor',
@@ -188,7 +187,6 @@ core.register_craftitem('sbz_resources:fast_crafting_processor', {
     description = 'Fast Crafting Processor',
     info_extra = 'Crafts 8 items/s for 20Cj',
     inventory_image = 'quick_crafting_processor.png',
-    stack_max = 1,
 })
 
 -- stylua: ignore start
@@ -205,8 +203,6 @@ core.register_alias('sbz_resources:quick_crafting_processor', 'sbz_resources:fas
 core.register_craftitem('sbz_resources:very_fast_crafting_processor', {
     description = 'Very Fast Crafting Processor',
     inventory_image = 'accelerated_silicon_crafting_processor.png',
-    stack_max = 1,
-    info_extra = "Crafts 32 items per second for 140 power."
 })
 
 minetest.register_craft {
@@ -218,11 +214,10 @@ minetest.register_craft {
     },
 }
 
-core.register_craftitem('sbz_resources:quantum_crafting_processor', {
-    description = 'Quantum Crafting Processor',
-    inventory_image = 'quantum_crafting_processor.png',
-    stack_max = 1,
-    info_extra = "Crafts 128 items/s and uses 640Cj.",
+core.register_craftitem('sbz_resources:needlessly_expensive_crafting_processor', {
+    description = 'Needlessly Expensive Crafting Processor',
+    inventory_image = 'needlessly_expensive_crafting_processor.png',
+    info_extra = "Crafts 128 items/s and uses 640Cj. You shouldn't need this, this item was made as a joke.",
 })
 
 minetest.register_craft {
@@ -235,11 +230,10 @@ minetest.register_craft {
     },
 }
 
-core.register_craftitem('sbz_resources:creative_crafting_processor', {
-    description = 'Creative Crafting Processor',
-    inventory_image = 'creative_crafting_processor.png',
-    info_extra = 'Crafts 100000 items/s, consumes no power.\n',
-    stack_max = 1,
+core.register_craftitem('sbz_resources:omega_quantum_black_hole_whatever_crafting_processor', {
+    description = 'Omega Quantum Black Hole Whatever Crafting Processor',
+    inventory_image = 'omega_quantum_black_hole_whatever_crafting_processor.png',
+    info_extra = 'Crafts 100000 items/s, consumes 800Cj.\nThe magic of non-commercial volunteer-run free (as in freedom) games is that you can put in whatever you want.\nThis item is a joke. You should not try to get it.',
 })
 -- stylua: ignore end
 
