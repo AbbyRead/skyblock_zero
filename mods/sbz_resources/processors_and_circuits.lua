@@ -203,6 +203,7 @@ core.register_alias('sbz_resources:quick_crafting_processor', 'sbz_resources:fas
 core.register_craftitem('sbz_resources:very_fast_crafting_processor', {
     description = 'Very Fast Crafting Processor',
     inventory_image = 'accelerated_silicon_crafting_processor.png',
+    info_extra = "Crafts 32 items per second for 140 power."
 })
 
 minetest.register_craft {
