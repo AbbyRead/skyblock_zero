@@ -56,4 +56,3 @@ Code - MIT - (C) stube contributors (Copyright information might change to be mo
 
 Media - CC BY 4.0 frogTheSecond (Currently just mine)
 
-
