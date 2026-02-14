@@ -35,7 +35,7 @@ stube = {
 
     -- if stubes is still experimental
     -- this means stubes wont appear in the creative inventory
-    experimental = false,
+    experimental = true,
 }
 
 --- This function is guaranteed to get a node

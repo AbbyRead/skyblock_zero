@@ -9,6 +9,7 @@ stube.register_tube('stubes:basic_tube', {
     groups = { matter = 1, not_in_creative_inventory = experimental },
     after_dig_node = stube.update_placement,
     on_punch = stube.default_tube_punch,
+    on_rightclick = stube.default_tube_rightclick,
 
     -- Needed or it will be buggy
     drawtype = 'nodebox',

@@ -40,6 +40,7 @@ If you think there will be no need for those, make an issue.
 
 # Todo
 - [ ] - Detailed API documentation with examples
+- [ ] - Less confusing player take/put interface to tubes (rightclick to take away and shift+punch with item to put is very confusing)
 - [ ] - Fully working tube devices
   - [ ] - Junctions
   - [ ] - Overflow Gates

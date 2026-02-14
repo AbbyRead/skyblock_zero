@@ -320,13 +320,15 @@ end
 -- On sneak+punch
 -- Also puts an item in a tube if sneak+punching
 function stube.default_tube_punch(pos, node, puncher, pointed_thing)
-    if core.is_protected(pos, puncher) then
-        core.record_protection_violation(pos, puncher)
+    if not puncher then return end
+    local name = puncher:get_player_name()
+    if core.is_protected(pos, name) then
+        -- core.record_protection_violation(pos, name)
         return
     end
 
     stube.update_placement(pos)
-    if not (puncher and puncher:get_player_control().sneak) then return end
+    if not puncher:get_player_control().sneak then return end
 
     local wielded_item, wielded_index = puncher:get_wielded_item(), puncher:get_wield_index()
     if wielded_item:is_empty() then
@@ -356,4 +358,38 @@ function stube.default_tube_punch(pos, node, puncher, pointed_thing)
             puncher:set_wielded_item(wielded_tubeitem.stack)
         end
     end
+end
+
+function stube.default_tube_rightclick(pos, node, clicker, itemstack, pointed_thing)
+    core.after(0, function()
+        if not clicker then return end
+        local name = clicker:get_player_name()
+        if core.is_protected(pos, name) then
+            -- core.record_protection_violation(pos, name)
+            return
+        end
+
+        local prefix = stube.get_prefix_tube_name(node.name)
+        if not prefix then return end
+        local all_states = stube.all_stubes[prefix]
+        if not all_states then return end
+
+        local player_inv = clicker:get_inventory()
+
+        local state = all_states[core.hash_node_position(pos)]
+        if not state then return end
+        for i = 0, 6 do
+            local connection = state.connections[i]
+            if connection then
+                local leftover = player_inv:add_item('main', connection.stack)
+                if leftover:is_empty() then
+                    local ent = connection.entity
+                    state.connections[i] = nil
+                    if ent then ent:remove() end
+                end
+                connection.stack = leftover
+            end
+        end
+    end)
+    return itemstack
 end
