@@ -54,5 +54,5 @@ If you think there will be no need for those, make an issue.
 ## License
 Code - MIT - (C) stube contributors (Copyright information might change to be more detailed, currently it's just me frog contributing to this)
 
-Media - CC BY 4.0 frogTheSecond (Currently just mine)
+Media - CC BY 4.0 frogTheSecond (Currently everything made by me)
 
