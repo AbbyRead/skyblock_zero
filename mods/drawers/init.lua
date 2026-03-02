@@ -177,7 +177,7 @@ end
 
 --Section below modified as of 2021 by Pandorabox
 
-minetest.register_chatcommand("drawers_fix", {
+core.register_chatcommand("drawers_fix", {
 	description = "recreates the drawer-visuals in your area",
 	func = function(name)
 		local player = core.get_player_by_name(name)
