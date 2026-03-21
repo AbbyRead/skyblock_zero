@@ -1,11 +1,12 @@
 # Stubes
 
 ~~An attempt to be Luanti's best item transport.~~
-### After 2 months: Turns out, perfectionism is how you *kill* a project... some non-trivial visual bugs that sound more like a leetcode problem are okay.
+
+After 2 months: Turns out, perfectionism is how you kill a project. Some non-trivial visual bugs whose solutions sound more like leetcode problems are okay.
 
 An attempt to be a decent solution to transportation of ItemStacks in Luanti.
 
-**I encourage you to fork this project and make a more generic version not limited to ItemStacks, and make it better**
+**I encourage you to fork (or even contribute to) this project and make a more generic version not limited to ItemStacks, and make it better**
 
 
 I am using 32x32 textures for the tubes, because i could not fit a recognizable arrow into a 32x32 texture without making the node bigger.
@@ -28,12 +29,31 @@ The preffered way for a node to accept STube tubed items is using pipeworks, but
 
 This library has an API that should make it easy for other mods to be compatible with it. 
 
-### MAJOR INTERNAL IMPROVEMENTS/INTERNAL-ONLY BREAKING CHANGES ARE WELCOME
+### MAJOR BREAKING CHANGES ARE CURRENTLY WELCOME
 
-If you don't think therere is no need for internal restructuring/breaking changes, make an issue.
+If you think there will be no need for those, make an issue.
 
 ## Performance
 - Tubed item visuals which aren't near the player aren't shown (so that gets rid of the need to perform costly `move_to` calls)
 - It should be able to handle 10 000 item stacks easily
+- `should be more than pipeworks i hope`
 
-# API: TODO
+# Todo
+- [ ] - Detailed API documentation with examples
+- [ ] - Less confusing player take/put interface to tubes (rightclick to take away and shift+punch with item to put is very confusing)
+- [ ] - Fully working tube devices
+  - [ ] - Junctions
+  - [ ] - Overflow Gates
+  - [ ] - Underflow Gates
+  - [ ] - Sorters
+  - [ ] - Inverted Sorters
+  - [ ] - 4D bridges
+- [ ] - Mesecons/digilines support (if on mesecons/digilines)
+- [ ] - Seperate things *properly* into files, make it easy to tell which function is where
+- [ ] - Get feedback on code and make it more readable
+
+## License
+Code - MIT - (C) stube contributors (Copyright information might change to be more detailed, currently it's just me frog contributing to this)
+
+Media - CC BY 4.0 frogTheSecond (Currently everything made by me)
+
