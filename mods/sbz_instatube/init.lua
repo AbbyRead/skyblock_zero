@@ -1,3 +1,5 @@
+local S = core.get_translator(core.get_current_modname())
+
 -- instatube!!
 sbz_api.instatube = {}
 local instatube = sbz_api.instatube
@@ -305,8 +307,8 @@ end
 core.register_node(
     'sbz_instatube:instant_tube',
     unifieddyes.def {
-        description = 'Instatube',
-        sounds = sbz_audio.glass(),
+        description = S("Instatube"),
+        sounds = sbz_api.sounds.glass(),
         connects_to = { 'sbz_instatube:instant_tube', 'group:tubedevice', 'pipeworks:automatic_filter_injector' },
         info_extra = { 'Deliver items in record time! (Also less lag and less weird behavior!)' },
         connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
@@ -352,8 +354,8 @@ core.register_node(
 core.register_node(
     'sbz_instatube:one_way_instatube',
     unifieddyes.def {
-        description = 'One Way Instatube',
-        sounds = sbz_audio.glass(),
+        description = S("One Way Instatube"),
+        sounds = sbz_api.sounds.glass(),
         tiles = {
             'one_way_instatube.png^[transformFX',
             'one_way_instatube.png^[transformFX',
@@ -408,7 +410,7 @@ end
 core.register_node(
     'sbz_instatube:item_filter',
     unifieddyes.def {
-        description = 'Instatube Item Filter',
+        description = S("Instatube Item Filter"),
         connects_to = { 'group:tubedevice', 'pipeworks:automatic_filter_injector' },
         connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
         paramtype2 = 'color',
@@ -512,8 +514,8 @@ end
 core.register_node(
     'sbz_instatube:high_priority_instant_tube',
     unifieddyes.def {
-        description = 'High Priority Instatube',
-        sounds = sbz_audio.glass(),
+        description = S("High Priority Instatube"),
+        sounds = sbz_api.sounds.glass(),
         connects_to = { 'group:tubedevice', 'pipeworks:automatic_filter_injector' },
         connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
         paramtype2 = 'color',
@@ -558,8 +560,8 @@ instatube.special_priority['sbz_instatube:high_priority_instant_tube'] = 150
 core.register_node(
     'sbz_instatube:low_priority_instant_tube',
     unifieddyes.def {
-        description = 'Low Priority Instatube',
-        sounds = sbz_audio.glass(),
+        description = S("Low Priority Instatube"),
+        sounds = sbz_api.sounds.glass(),
         info_extra = "Can't be used with normal tubes, but with instatubes it works fine.",
         connects_to = { 'group:tubedevice', 'pipeworks:automatic_filter_injector' },
         connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
@@ -620,8 +622,8 @@ sbz_api.instatube.remove_all_nets_around = remove_all_nets_around
 core.register_node(
     'sbz_instatube:teleport_instant_tube',
     unifieddyes.def {
-        description = 'Teleport Instatube',
-        sounds = sbz_audio.glass(),
+        description = S("Teleport Instatube"),
+        sounds = sbz_api.sounds.glass(),
         info_extra = { 'Links to all teleport tubes in a channel at once.' },
         connects_to = { 'group:tubedevice', 'pipeworks:automatic_filter_injector' },
         connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
@@ -701,8 +703,8 @@ end)
 core.register_node(
     'sbz_instatube:randomized_input_instant_tube',
     unifieddyes.def {
-        description = 'Randomized Input Instatube',
-        sounds = sbz_audio.glass(),
+        description = S("Randomized Input Instatube"),
+        sounds = sbz_api.sounds.glass(),
         connects_to = { 'group:tubedevice', 'pipeworks:automatic_filter_injector' },
         connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
         paramtype2 = 'color',
@@ -746,8 +748,8 @@ core.register_node(
 core.register_node(
     'sbz_instatube:cycling_input_instant_tube',
     unifieddyes.def {
-        description = 'Cycling Input Instatube',
-        sounds = sbz_audio.glass(),
+        description = S("Cycling Input Instatube"),
+        sounds = sbz_api.sounds.glass(),
         connects_to = { 'group:tubedevice', 'pipeworks:automatic_filter_injector' },
         info_extra = { '' },
         connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
@@ -909,8 +911,8 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 end)
 
 core.register_craftitem('sbz_instatube:dbg_tool', {
-    description = 'Instatube Debug Tool',
-    sounds = sbz_audio.glass(),
+    description = S("Instatube Debug Tool"),
+    sounds = sbz_api.sounds.glass(),
     info_extra = 'Shows all machines connected to instatube',
     inventory_image = 'instatube_debug_tool.png',
     stack_max = 1,

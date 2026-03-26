@@ -1,3 +1,5 @@
+local S = core.get_translator(core.get_current_modname())
+
 -- Simple Extractor Node
 
 local formspec = [[
@@ -10,8 +12,8 @@ local formspec = [[
    ]]
 
 sbz_api.register_machine('sbz_power:simple_matter_extractor', {
-    description = 'Simple Matter Extractor',
-    sounds = sbz_audio.matter(),
+    description = S("Simple Matter Extractor"),
+    sounds = sbz_api.sounds.matter(),
     tiles = { 'simple_matter_extractor.png' },
     groups = { matter = 1, sbz_machine = 1, pipe_connects = 1 },
     sunlight_propagates = true,
@@ -84,8 +86,8 @@ local advanced_formspec = [[
    ]]
 
 sbz_api.register_machine('sbz_power:advanced_matter_extractor', {
-    description = 'Advanced Matter Extractor',
-    sounds = sbz_audio.matter(),
+    description = S("Advanced Matter Extractor"),
+    sounds = sbz_api.sounds.matter(),
     tiles = { 'advanced_matter_extractor.png' },
     groups = { matter = 1, sbz_machine = 1, pipe_connects = 1 },
     sunlight_propagates = true,

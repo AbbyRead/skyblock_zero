@@ -1,3 +1,5 @@
+local S = core.get_translator(core.get_current_modname())
+
 -- This code is garbage, avoid it if you can
 -- Rewrite if you must
 
@@ -27,8 +29,8 @@ local function try_linking(pos, meta)
 end
 
 core.register_node('sbz_power:reactor_shell', {
-    description = 'Reactor Shell',
-    sounds = sbz_audio.machine(),
+    description = S("Reactor Shell"),
+    sounds = sbz_api.sounds.machine(),
     info_extra = 'Used for the emittrium reactor',
     tiles = {
         'reactor_shell.png',
@@ -54,7 +56,7 @@ do -- Reactor Shell recipe scope
 end
 
 core.register_node('sbz_power:reactor_glass', {
-    description = 'Reactor Glass',
+    description = S("Reactor Glass"),
     info_extra = 'Decorative; acts like a shell',
     tiles = {
         'reactor_shell.png',
@@ -84,8 +86,8 @@ end
 local reactor_shell = 'blank.png^[invert:rgba^[multiply:#639bFF^reactor_shell.png'
 
 core.register_node('sbz_power:reactor_item_input', {
-    description = 'Reactor Emittrium Input',
-    sounds = sbz_audio.machine(),
+    description = S("Reactor Emittrium Input"),
+    sounds = sbz_api.sounds.machine(),
     info_extra = 'ONLY ONE can be used in an emittrium reactor, supplies emittrium to the reactor core',
     groups = { matter = 1, reactor_shell = 1, tubedevice = 1, tubedevice_receiver = 1, explody = 1, charged = 1 },
 
@@ -135,8 +137,8 @@ do -- Reactor Emittrium Input recipe scope
 end
 
 sbz_api.register_stateful('sbz_power:reactor_core', {
-    description = 'Reactor Core',
-    sounds = sbz_audio.machine(),
+    description = S("Reactor Core"),
+    sounds = sbz_api.sounds.machine(),
     info_extra = "Don't let it explode!",
     tiles = {
         'reactor_core.png',
@@ -213,8 +215,8 @@ local function make_infoscreen_off_formspec(meta)
 end
 
 core.register_node('sbz_power:reactor_infoscreen', {
-    description = 'Reactor Infoscreen',
-    sounds = sbz_audio.machine(),
+    description = S("Reactor Infoscreen"),
+    sounds = sbz_api.sounds.machine(),
     paramtype2 = '4dir',
     tiles = {
         reactor_shell,
@@ -319,8 +321,8 @@ do -- Reactor Infoscreen recipe scope
 end
 
 sbz_api.register_generator('sbz_power:reactor_power_port', {
-    description = 'Reactor Power Port',
-    sounds = sbz_audio.machine(),
+    description = S("Reactor Power Port"),
+    sounds = sbz_api.sounds.machine(),
     paramtype2 = '4dir',
     tiles = {
         reactor_shell,
@@ -364,8 +366,8 @@ do -- Reactor Power Port recipe scope
 end
 
 core.register_node('sbz_power:reactor_coolant_port', {
-    description = 'Reactor Coolant Port',
-    sounds = sbz_audio.machine(),
+    description = S("Reactor Coolant Port"),
+    sounds = sbz_api.sounds.machine(),
     info_extra = 'Provide it water',
     paramtype2 = '4dir',
     tiles = {

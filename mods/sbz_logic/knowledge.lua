@@ -1,3 +1,5 @@
+local S = core.get_translator(core.get_current_modname())
+
 logic = sbz_api.logic
 local P = core.get_modpath("sbz_logic") .. "/help_pages/"
 
@@ -94,8 +96,8 @@ local function on_receive_fields(pos, formname, fields, sender)
 end
 
 core.register_node("sbz_logic:knowledge_station", {
-    description = "Knowledge Station",
-    sounds = sbz_audio.matter(),
+    description = S("Knowledge Station"),
+    sounds = sbz_api.sounds.matter(),
     info_extra = "Explains logic.",
     on_construct = function(pos)
         local meta = core.get_meta(pos)

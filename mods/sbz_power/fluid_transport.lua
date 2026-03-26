@@ -1,3 +1,5 @@
+local S = core.get_translator(core.get_current_modname())
+
 -- "entirety of fluid transport in 1 file, seriously?... even in the sbz_power mod... like bro"
 -- - frog, writing to past self
 
@@ -49,8 +51,8 @@ end
 local wire_size = 3 / 16
 
 core.register_node("sbz_power:fluid_pipe", {
-    description = "Fluid Pipe",
-    sounds = sbz_audio.glass(),
+    description = S("Fluid Pipe"),
+    sounds = sbz_api.sounds.glass(),
     info_extra = "Transports liquid",
 
     connects_to = { "group:fluid_pipe_connects" },
@@ -200,8 +202,8 @@ function fluid_transport.pump(start_pos, liquid_stack, frompos)
 end
 
 sbz_api.register_stateful_machine("sbz_power:pump", {
-    description = "Fluid Pump",
-    sounds = sbz_audio.machine(),
+    description = S("Fluid Pump"),
+    sounds = sbz_api.sounds.machine(),
     autostate = true,
     paramtype2 = "facedir",
     after_place_node = function(pos)
@@ -340,8 +342,8 @@ do
 end
 
 sbz_api.register_stateful_machine("sbz_power:creative_pump", {
-    description = "Creative Pump",
-    sounds = sbz_audio.machine(),
+    description = S("Creative Pump"),
+    sounds = sbz_api.sounds.machine(),
     autostate = true,
     paramtype2 = "facedir",
     disallow_pipeworks = true,
@@ -472,8 +474,8 @@ sbz_api.register_stateful_machine("sbz_power:creative_pump", {
 })
 
 core.register_node("sbz_power:fluid_tank", {
-    description = "Fluid Storage Tank",
-    sounds = sbz_audio.machine(),
+    description = S("Fluid Storage Tank"),
+    sounds = sbz_api.sounds.machine(),
     groups = { matter = 1, fluid_pipe_connects = 1, fluid_pipe_stores = 1, ui_fluid = 1 },
     tiles = {
         "fluid_tank_top.png",
@@ -525,8 +527,8 @@ do -- Fluid Tank recipe scope
 end
 
 sbz_api.register_stateful_machine("sbz_power:fluid_capturer", {
-    description = "Fluid Capturer",
-    sounds = sbz_audio.machine(),
+    description = S("Fluid Capturer"),
+    sounds = sbz_api.sounds.machine(),
     autostate = true,
     tiles = {
         "fluid_capturer_top.png^[verticalframe:7:7",
@@ -605,8 +607,8 @@ do -- Fluid Capturer recipe scope
 end
 
 sbz_api.register_machine("sbz_power:fluid_cell_filler", {
-    description = "Fluid Cell Filler",
-    sounds = sbz_audio.machine(),
+    description = S("Fluid Cell Filler"),
+    sounds = sbz_api.sounds.machine(),
     tiles = {
         "fluid_tank_top.png",
         "fluid_tank_top.png",
