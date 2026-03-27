@@ -230,7 +230,7 @@ end
 
 register_storinator("", {
     description = S("Storinator"),
-    sounds = sbz_api.sounds.matter(),
+    sounds = sbz_audio.matter(),
     level = 0,
     overlay_color = "#696a6a",
     groups = { matter = 1 },

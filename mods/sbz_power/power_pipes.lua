@@ -25,7 +25,7 @@ core.register_node(
     'sbz_power:power_pipe',
     unifieddyes.def {
         description = S("Emittrium Power Cable"),
-        sounds = sbz_api.sounds.matter(),
+        sounds = sbz_audio.matter(),
         connects_to = { 'group:pipe_connects' },
         connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
 

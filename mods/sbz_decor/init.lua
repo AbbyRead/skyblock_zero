@@ -244,7 +244,7 @@ core.register_node(
     'sbz_decor:ladder',
     unifieddyes.def {
         description = S("Matter Ladder"),
-        sounds = sbz_api.sounds.matter(),
+        sounds = sbz_audio.matter(),
         drawtype = 'nodebox',
         node_box = { -- nodebox inspired by that one 3d ladders mod, but i made this myself with nodebox editor
             type = 'fixed',
@@ -288,7 +288,7 @@ core.register_node(
     'sbz_decor:antimatter_ladder',
     unifieddyes.def {
         description = S("Antimatter Ladder"),
-        sounds = sbz_api.sounds.antimatter(),
+        sounds = sbz_audio.antimatter(),
         drawtype = 'nodebox',
         node_box = { -- nodebox inspired by that one 3d ladders mod, but i made this myself with nodebox editor
             type = 'fixed',
