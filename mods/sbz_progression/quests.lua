@@ -370,7 +370,7 @@ core.register_on_mods_loaded(function()
             for _, requirement in pairs(quest.requires) do
                 assert(
                     names[requirement],
-                    "Broken Quest Requirement:\n\tQuest: " .. quest.title .. "\n\tInvalid Requirement: " .. tostring(requirement)
+                    "Broken Quest Requirement:\n\tQuest: " .. quest.title .. "\n\tInvalid Requirement(s): " .. tostring(requirement)
                 )
             end
         end
