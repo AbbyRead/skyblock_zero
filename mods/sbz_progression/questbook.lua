@@ -271,7 +271,7 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
                 .. hypertext:format(
                     core.formspec_escape('<big>' .. localized(selected_quest, 'title', lang) .. '</big>'),
                     (
-                        (is_quest_available(player_name, selected_quest.title) or creative_mode)
+                        is_quest_available(player_name, selected_quest.title)
                             and minetest.formspec_escape(selected_quest.text)
                         or ((creative_mode and minetest.formspec_escape(selected_quest.text)..'\n' or '')..'Complete ' .. combineWithAnd(selected_quest.requires) .. ' to unlock.')
                     ),
