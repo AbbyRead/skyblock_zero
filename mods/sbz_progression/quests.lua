@@ -362,13 +362,16 @@ local legacy_key_map = {
 core.log('action', 'Loading quests from markdown took: ' .. ((core.get_us_time() - t0) / 1000) .. 'ms')
 core.register_on_mods_loaded(function()
     local names = {}
-    for i,v in pairs(quests) do
-        names[v.title] = true
+    for _, quest in pairs(quests) do
+        names[quest.title] = true
     end
-    for i,v in pairs(quests) do
-        if v.requires then
-            for x,y in pairs(v.requires) do
-                assert(names[y], "Broken Quest Requirement:\nQuest: "..tostring(v.title) .. "\nRequires: ".. tostring(y))
+    for _, quest in pairs(quests) do
+        if quest.requires then
+            for _, requirement in pairs(quest.reqiures) do
+                assert(
+                    names[requirement],
+                    "Broken Quest Requirement:\n\tQuest: " .. quest.title .. "\n\tRequires: " .. tostring(requirement)
+                )
             end
         end
     end
