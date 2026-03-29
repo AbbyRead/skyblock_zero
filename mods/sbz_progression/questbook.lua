@@ -149,6 +149,7 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
 
     local pal = sbz_api.ui.get_theme().palette or sbz_api.default_palette
 
+    local creative_mode = core.setting_getbool("creative_mode") or core.get_player_privs(player_name).creative or false
     for _, quest in ipairs(quests_to_show) do
         if quest.type == 'quest' then
             if is_achievement_unlocked(player_name, quest.id) then
@@ -270,9 +271,9 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
                 .. hypertext:format(
                     core.formspec_escape('<big>' .. localized(selected_quest, 'title', lang) .. '</big>'),
                     (
-                        is_quest_available(player_name, selected_quest.id)
-                        and core.formspec_escape(localized(selected_quest, 'text', lang))
-                        or core.formspec_escape(S('Complete @1 to unlock.', combineWithAnd(localized_requires(selected_quest.requires, lang))))
+                        (is_quest_available(player_name, selected_quest.title) or creative_mode)
+                            and minetest.formspec_escape(selected_quest.text)
+                        or ((creative_mode and minetest.formspec_escape(selected_quest.text)..'\n' or '')..'Complete ' .. combineWithAnd(selected_quest.requires) .. ' to unlock.')
                     ),
                     (
                         is_achievement_unlocked(player_name, selected_quest.id)
@@ -295,9 +296,9 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
                     ('<style color=%s>'):format(pal.bright_aqua or '#9ab7fc') ..
                     localized(selected_quest, 'title', lang) .. '</style>',
                     (
-                        is_quest_available(player_name, selected_quest.id)
-                        and core.formspec_escape(localized(selected_quest, 'text', lang))
-                        or core.formspec_escape(S('Complete @1 to unlock.', combineWithAnd(localized_requires(selected_quest.requires, lang))))
+                        is_quest_available(player_name, selected_quest.title)
+                            and minetest.formspec_escape(selected_quest.text)
+                        or ((creative_mode and minetest.formspec_escape(selected_quest.text)..'\n' or '')..'Complete ' .. combineWithAnd(selected_quest.requires) .. ' to unlock.')
                     ),
                     ''
                 )
