@@ -122,10 +122,25 @@ sbz_api.register_quest({
 -- Add new language codes here as translators contribute files.
 local supported_languages = { 'ja' }
 
-for _, lang in ipairs(supported_languages) do
-    for _, name in ipairs(quest_files) do
-        local path = modpath .. '/quests/' .. lang .. '/' .. name .. '.md'
-        local qdata = parse_md_file(path)
+    .. "Developers & Contributors\n"
+    .. "- Zander \"Removing Global Power is the worst thing to have happened to Skyblock: Zero\"\n"
+    .. "- frogTheSecond\n"
+    .. "- theidealist\n"
+    .. "- birdlover32767\n"
+    .. "- ACorp \"0 coolant - not great, not terrible\"\n"
+    .. "- lnee\n"
+    .. "- The4codeblocks\n"
+    .. "- watilin\n"
+    .. "- Aredron\n"
+    .. "- 0je\n"
+    .. "- JustAPotota\n"
+    .. "- Kycilak\n"
+    .. "- cx384\n"
+    .. "- AbbyRead\n"
+    .. "- jack-obrien\n"
+    .. "- gamefreq0\n"
+    .. "- F3mboyPhoenix\n"
+    .. "\n"
 
         if qdata == nil then
             core.log('warning',
@@ -341,20 +356,19 @@ local legacy_key_map = {
     ['Credits']                    = 'qid_credits',
 }
 
-core.register_on_joinplayer(function(player)
-    local meta = player:get_meta()
-    local migrated = 0
-    for old_key, new_key in pairs(legacy_key_map) do
-        if meta:get_string(old_key) == 'true' then
-            meta:set_string(new_key, 'true')
-            meta:set_string(old_key, '')
-            migrated = migrated + 1
-        end
-    end
-    if migrated > 0 then
-        core.log('action',
-            ('[sbz_progression] Migrated %d legacy quest key(s) for player "%s"')
-            :format(migrated, player:get_player_name())
-        )
-    end
+    .. "You've finished the Questbook, but the game has only just begun.\n"
+    .. "",
+})
+core.log('action', 'Loading quests from markdown took: ' .. ((core.get_us_time() - t0) / 1000) .. 'ms')
+core.register_on_mods_loaded(function()
+local names ={}
+for i,v in pairs(quests) do
+ names[v.title] = true
+end
+for i,v in pairs(quests) do
+ if v.requires then
+  for x,y in pairs(v.reqiures) do
+   assert(names[y], "Broken Quest Requirement:\nQuest: "..tostring(v.title) .. "\nRequires: ".. tostring(y))
+ end
+end
 end)
