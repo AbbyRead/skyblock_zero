@@ -177,7 +177,51 @@ function stairs.register(name, reg_def)
             end
             def_copy.tiles = set_textures(def_copy.tiles, reg_def.align)
         end
-        core.register_node(name .. "_" .. v, def_copy)
+        local variant = name .. "_" .. v
+        core.register_node(variant, def_copy)
+
+        -- Back-crafting recipes (lossless)
+        -- stylua: ignore
+        if v == "slab" then
+            core.register_craft({
+                type = "shapeless",
+                output = name,
+                recipe = { variant, variant },
+            })
+        elseif v == "stair" then
+            core.register_craft({
+                type = "shapeless",
+                output = name .. " 3",
+                recipe = {
+                    variant,
+                    variant,
+                    variant,
+                    variant,
+                },
+            })
+        elseif v == "stair_inner" then
+            core.register_craft({
+                type = "shapeless",
+                output = name .. " 7",
+                recipe = {
+                    variant, variant,
+                    variant, variant,
+                    variant, variant,
+                    variant, variant,
+                },
+            })
+        elseif v == "stair_outer" then
+            core.register_craft({
+                type = "shapeless",
+                output = name .. " 5",
+                recipe = {
+                    variant, variant,
+                    variant, variant,
+                    variant, variant,
+                    variant, variant,
+                },
+            })
+        end
     end
 
     if reg_def.leveled == true then
