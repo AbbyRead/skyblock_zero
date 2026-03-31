@@ -14,7 +14,7 @@ local storage_def = {
         choppy = 2,
         oddly_breakable_by_hand = 1,
         smartshop_storage = 1,
-        not_in_creative_inventory = minetest.is_singleplayer() and 1 or 0,
+        not_in_creative_inventory = core.is_singleplayer() and 1 or 0,
     },
     paramtype = "light",
     sunlight_propagates = true,
@@ -47,7 +47,7 @@ local function register_storage_variant(name, overrides)
         variant_def = storage_def
     end
 
-    minetest.register_node(name, variant_def)
+    core.register_node(name, variant_def)
     table.insert(smartshop.nodes.storage_node_names, name)
 end
 

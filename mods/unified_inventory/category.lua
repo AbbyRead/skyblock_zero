@@ -23,7 +23,7 @@ You should have received a copy of the GNU Library General Public
 License along with this program.  If not, see <https://www.gnu.org/licenses/>.
 ]=]
 
-local S = minetest.get_translator("unified_inventory")
+local S = core.get_translator("unified_inventory")
 
 unified_inventory.registered_categories = {}
 unified_inventory.registered_category_items = {}
@@ -137,7 +137,7 @@ end
 
 function unified_inventory.add_category_item(category_name, item)
     if type(item) ~= "string" then
-        minetest.log("warning", "[unified_inventory] Cannot register category item: " .. dump(item))
+        core.log("warning", "[unified_inventory] Cannot register category item: " .. dump(item))
         return
     end
 

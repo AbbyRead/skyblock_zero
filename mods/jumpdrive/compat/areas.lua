@@ -21,7 +21,7 @@ jumpdrive.register_after_jump(function(from_area, to_area)
                 area.owner
             )
         then
-            minetest.log("action", "[jumpdrive] moving area " .. id)
+            core.log("action", "[jumpdrive] moving area " .. id)
 
             queue_move[#queue_move + 1] = {
                 id,

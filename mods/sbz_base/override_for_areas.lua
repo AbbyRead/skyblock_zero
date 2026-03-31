@@ -6,18 +6,18 @@ local nop2 = function(pos, listname, index, stack, player)
 end
 
 local function prot(pos, player)
-    if minetest.check_player_privs(player:get_player_name(), "protection_bypass") then
+    if core.check_player_privs(player:get_player_name(), "protection_bypass") then
         return false
-    elseif minetest.is_protected(pos, player:get_player_name()) then
-        minetest.record_protection_violation(pos, player:get_player_name())
+    elseif core.is_protected(pos, player:get_player_name()) then
+        core.record_protection_violation(pos, player:get_player_name())
         return true
     end
     return false
 end
 
-minetest.register_on_mods_loaded(function()
-    for k, v in pairs(minetest.registered_nodes) do
-        if minetest.get_item_group(k, "public") < 1 then
+core.register_on_mods_loaded(function()
+    for k, v in pairs(core.registered_nodes) do
+        if core.get_item_group(k, "public") < 1 then
             local move, put, take, receive_fields =
                 v.allow_metadata_inventory_move or nop1,
                 v.allow_metadata_inventory_put or nop2,
@@ -31,7 +31,7 @@ minetest.register_on_mods_loaded(function()
                 tube_def.ignore_metadata_inventory_take = true
             end
 
-            minetest.override_item(k, {
+            core.override_item(k, {
                 allow_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
                     if prot(pos, player) then
                         return 0
@@ -64,7 +64,7 @@ minetest.register_on_mods_loaded(function()
                 tube = tube_def,
             })
         else
-            minetest.override_item(k, {
+            core.override_item(k, {
                 allow_metadata_inventory_put_was_nop = v.allow_metadata_inventory_put == nil,
             })
         end

@@ -1,7 +1,7 @@
-local S = minetest.get_translator("areas")
+local S = core.get_translator("areas")
 
 function areas:player_exists(name)
-    return minetest.get_auth_handler().get_auth(name) ~= nil
+    return core.get_auth_handler().get_auth(name) ~= nil
 end
 
 -- When saving is done in an async thread, the function will not be present in this global namespace.
@@ -47,12 +47,12 @@ function areas:load()
     end
     local data = file:read("*a")
     if data:sub(1, 1) == "[" then
-        self.areas, err = minetest.parse_json(data)
+        self.areas, err = core.parse_json(data)
     else
-        self.areas, err = minetest.deserialize(data)
+        self.areas, err = core.deserialize(data)
     end
     if type(self.areas) ~= "table" then self.areas = {} end
-    if err and #data > 10 then minetest.log("error", "[areas] Failed to load area data: " .. tostring(err)) end
+    if err and #data > 10 then core.log("error", "[areas] Failed to load area data: " .. tostring(err)) end
     file:close()
     self:populateStore()
 
@@ -65,7 +65,7 @@ end
 -- @return Whether the ID was valid.
 function areas:checkAreaStoreId(sid)
     if not sid then
-        minetest.log(
+        core.log(
             "error",
             "AreaStore failed to find an ID for an " .. "area! Falling back to iterative area checking."
         )
@@ -240,7 +240,7 @@ end
 
 -- Checks if the user has sufficient privileges.
 areas:registerProtectionCondition(function(pos1, pos2, name)
-    local privs = minetest.get_player_privs(name)
+    local privs = core.get_player_privs(name)
     if privs.areas then
         -- always allow administrators to create areas
         return true
@@ -254,7 +254,7 @@ end)
 
 -- check if the area is too big
 areas:registerProtectionCondition(function(pos1, pos2, name)
-    local privs = minetest.get_player_privs(name)
+    local privs = core.get_player_privs(name)
     local max_size = privs.areas_high_limit and areas.config.self_protection_max_size_high
         or areas.config.self_protection_max_size
     if
@@ -268,7 +268,7 @@ end)
 
 -- Check number of areas the user has and make sure it not above the max
 areas:registerProtectionCondition(function(pos1, pos2, name)
-    local privs = minetest.get_player_privs(name)
+    local privs = core.get_player_privs(name)
     local count = 0
     for _, area in pairs(areas.areas) do
         if area.owner == name then count = count + 1 end
@@ -297,8 +297,8 @@ function areas:toString(id)
         area.name,
         id,
         area.owner,
-        minetest.pos_to_string(area.pos1),
-        minetest.pos_to_string(area.pos2)
+        core.pos_to_string(area.pos1),
+        core.pos_to_string(area.pos2)
     )
 
     local children = areas:getChildren(id)
@@ -327,7 +327,7 @@ end
 -- Checks if a player owns an area or a parent of it
 function areas:isAreaOwner(id, name)
     local cur = self.areas[id]
-    if cur and minetest.check_player_privs(name, self.adminPrivs) then return true end
+    if cur and core.check_player_privs(name, self.adminPrivs) then return true end
     local seen = {}
     while cur and not seen[cur] do
         if cur.owner == name then

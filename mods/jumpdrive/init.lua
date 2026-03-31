@@ -1,8 +1,8 @@
 jumpdrive = {
     config = {
         -- allowed radius
-        max_radius = tonumber(minetest.settings:get("jumpdrive.max_radius")) or 16,
-        max_area_radius = tonumber(minetest.settings:get("jumpdrive.max_area_radius")) or 25,
+        max_radius = tonumber(core.settings:get("jumpdrive.max_radius")) or 16,
+        max_area_radius = tonumber(core.settings:get("jumpdrive.max_area_radius")) or 25,
 
         -- base storage value
         powerstorage = 200000,
@@ -15,7 +15,7 @@ jumpdrive = {
 -- max volume in nodes ( ((radius*2) + 1) ^ 3 )
 jumpdrive.config.max_area_volume = (jumpdrive.config.max_radius * 2 + 1) ^ 3
 
-local MP = minetest.get_modpath("jumpdrive")
+local MP = core.get_modpath("jumpdrive")
 
 -- common functions
 dofile(MP .. "/upgrade.lua")
@@ -56,11 +56,11 @@ dofile(MP .. "/fleet/fleet_formspec.lua")
 dofile(MP .. "/blacklist.lua")
 dofile(MP .. "/station.lua")
 
-if minetest.get_modpath("monitoring") then
+if core.get_modpath("monitoring") then
     -- enable metrics
     dofile(MP .. "/metrics.lua")
 end
 
-if minetest.get_modpath("mtt") and mtt.enabled then dofile(MP .. "/mtt.lua") end
+if core.get_modpath("mtt") and mtt.enabled then dofile(MP .. "/mtt.lua") end
 
 print("[OK] Jumpdrive")

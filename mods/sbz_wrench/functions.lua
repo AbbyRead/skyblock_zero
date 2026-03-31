@@ -5,7 +5,7 @@ local S = wrench.translator
 
 local SERIALIZATION_VERSION = 2
 
-local compress_data = minetest.settings:get_bool("wrench.compress_data", true)
+local compress_data = core.settings:get_bool("wrench.compress_data", true)
 
 local errors = {
     owned = function(owner)
@@ -23,8 +23,8 @@ local errors = {
 }
 
 local getdesc = function(node)
-    return minetest.registered_nodes[node.name].short_description
-        or minetest.registered_nodes[node.name].description
+    return core.registered_nodes[node.name].short_description
+        or core.registered_nodes[node.name].description
         or node.name
 end
 
@@ -65,9 +65,9 @@ end
 
 local function save_data(stack, data, desc)
     local meta = stack:get_meta()
-    data = minetest.serialize(data)
+    data = core.serialize(data)
     if compress_data then
-        data = minetest.encode_base64(minetest.compress(data, "deflate"))
+        data = core.encode_base64(core.compress(data, "deflate"))
         meta:set_string("wrench_compressed", "true")
     end
     meta:set_string("data", data)
@@ -80,9 +80,9 @@ local function get_data(stack)
     local data = meta:get("data")
     if not data then return nil end
     if meta:get("wrench_compressed") == "true" then
-        data = minetest.decompress(minetest.decode_base64(data), "deflate")
+        data = core.decompress(core.decode_base64(data), "deflate")
     end
-    data = minetest.deserialize(data)
+    data = core.deserialize(data)
     if not data or not data.version or not data.name then return nil end
     return data
 end
@@ -93,14 +93,14 @@ local function safe_to_pickup(def, tmeta, inv)
 end
 
 function wrench.pickup_node(pos, player)
-    local node = minetest.get_node(pos)
+    local node = core.get_node(pos)
 
     local def = core.registered_nodes[node.name]
     if not def then return end
 
     if
         not (
-            minetest.get_dig_params(def.groups, core.registered_items["sbz_resources:robotic_arm"].tool_capabilities)
+            core.get_dig_params(def.groups, core.registered_items["sbz_resources:robotic_arm"].tool_capabilities)
             or {}
         ).diggable
     then
@@ -117,11 +117,11 @@ function wrench.pickup_node(pos, player)
         end
     end
 
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     if not pickup_override then
         local name = player:get_player_name()
-        if minetest.is_protected(pos, name) then return end
-        if def.owned and not minetest.check_player_privs(player, "protection_bypass") then
+        if core.is_protected(pos, name) then return end
+        if def.owned and not core.check_player_privs(player, "protection_bypass") then
             local owner = meta:get_string("owner")
             if owner ~= "" and owner ~= player:get_player_name() then return false, errors.owned(owner) end
         end
@@ -154,7 +154,7 @@ function wrench.pickup_node(pos, player)
         end
     end
 
-    local timer = minetest.get_node_timer(pos)
+    local timer = core.get_node_timer(pos)
     data.timer = {
         timeout = timer:get_timeout(),
         elapsed = timer:get_elapsed(),
@@ -174,9 +174,9 @@ function wrench.pickup_node(pos, player)
     player_inv:add_item("main", stack)
     if def.before_pickup then def.before_pickup(pos, meta, node, player) end
     local meta_table = meta:to_table()
-    minetest.remove_node(pos)
+    core.remove_node(pos)
     if def.after_pickup then def.after_pickup(pos, node, meta_table, player) end
-    local node_def = minetest.registered_nodes[node.name]
+    local node_def = core.registered_nodes[node.name]
     if wrench.has_pipeworks and node_def.tube then pipeworks.after_dig(pos) end
     return true
 end
@@ -187,7 +187,7 @@ function wrench.restore_node(pos, player, stack, pointed)
     if not data then return end
     local def = core.registered_nodes[data.name]
     if not def then return end
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local inv = meta:get_inventory()
 
     for listname, list in pairs(data.meta.inventory) do
@@ -197,7 +197,7 @@ function wrench.restore_node(pos, player, stack, pointed)
         meta:set_string(name, value)
     end
     if data.timer then
-        local timer = minetest.get_node_timer(pos)
+        local timer = core.get_node_timer(pos)
         if data.timer.timeout == 0 then
             timer:stop()
         else

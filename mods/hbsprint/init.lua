@@ -40,8 +40,8 @@ local sprint_timer = 0
 local sprinting = {}
 local stamina_timer = {}
 
-local mod_hudbars = minetest.get_modpath("hudbars") ~= nil
-local mod_player_monoids = minetest.get_modpath("player_monoids") ~= nil
+local mod_hudbars = core.get_modpath("hudbars") ~= nil
+local mod_player_monoids = core.get_modpath("player_monoids") ~= nil
 
 -- Functions
 
@@ -94,12 +94,12 @@ local function replenish_stamina(player)
 end
 
 local function is_walkable(ground)
-    local ground_def = minetest.registered_nodes[ground.name]
+    local ground_def = core.registered_nodes[ground.name]
     return ground_def and (ground_def.walkable and ground_def.liquidtype == "none")
 end
 
 local function create_particles(player, name, ground)
-    local def = minetest.registered_nodes[ground.name] or {}
+    local def = core.registered_nodes[ground.name] or {}
     local tile = def.tiles and def.tiles[1] or def.inventory_image
     if type(tile) == "table" then tile = tile.name end
     if not tile then return end
@@ -109,7 +109,7 @@ local function create_particles(player, name, ground)
         return math.random(-1, 1) * math.random() / 2
     end
     for i = 1, particles do
-        minetest.add_particle({
+        core.add_particle({
             pos = { x = pos.x + rand(), y = pos.y + 0.1, z = pos.z + rand() },
             velocity = { x = 0, y = 5, z = 0 },
             acceleration = { x = 0, y = -13, z = 0 },
@@ -131,7 +131,7 @@ if mod_hudbars and stamina then
     }, 20, 20, autohide)
 end
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
     if stamina then
         if mod_hudbars then hb.init_hudbar(player, "stamina", 20, 20, autohide) end
         player:get_meta():set_float("hbsprint:stamina", 20)
@@ -140,7 +140,7 @@ end)
 
 local function sprint_step(player, dtime)
     local name = player:get_player_name()
-    local fast = minetest.get_player_privs(name).fast
+    local fast = core.get_player_privs(name).fast
 
     if not fast then
         if stamina then stamina_timer[name] = (stamina_timer[name] or 0) + dtime end
@@ -169,7 +169,7 @@ local function sprint_step(player, dtime)
     local ground
     for _, y_off in ipairs({ 0, -1, -2 }) do
         local testpos = vector.add(ground_pos, { x = 0, y = y_off, z = 0 })
-        local testnode = minetest.get_node_or_nil(testpos)
+        local testnode = core.get_node_or_nil(testpos)
         if testnode ~= nil and is_walkable(testnode) then
             ground = testnode
             break
@@ -188,10 +188,10 @@ local function sprint_step(player, dtime)
     end
 end
 
-minetest.register_globalstep(function(dtime)
+core.register_globalstep(function(dtime)
     sprint_timer = sprint_timer + dtime
     if sprint_timer >= sprint_timer_step then
-        for _, player in ipairs(minetest.get_connected_players()) do
+        for _, player in ipairs(core.get_connected_players()) do
             sprint_step(player, sprint_timer)
         end
         sprint_timer = 0

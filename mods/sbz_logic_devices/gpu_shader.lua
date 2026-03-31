@@ -47,8 +47,8 @@ local function apply_shader(buffer, shader, pos, from_pos)
 
     -- launch the threads
     for thread = 1, threads do
-        minetest.handle_async(function(buffer, shader, thread, max_threads)
-            local t0 = minetest.get_us_time()
+        core.handle_async(function(buffer, shader, thread, max_threads)
+            local t0 = core.get_us_time()
             local new_buffer = {}
 
             local function make_safe(x)
@@ -120,18 +120,18 @@ local function apply_shader(buffer, shader, pos, from_pos)
                     debug.sethook()
 
                     if ok == false or type(result) ~= "table" then
-                        return nil, minetest.get_us_time() - t0, false, result
+                        return nil, core.get_us_time() - t0, false, result
                     end
 
                     if type(result) ~= "table" then return nil, nil, false end
                     local r, g, b = result.r, result.g, result.b
-                    if type(r) ~= "number" or minetest.is_nan(r) then
+                    if type(r) ~= "number" or core.is_nan(r) then
                         return nil, nil, false, "return format must be in { r=int,g=int,b=int }"
                     end
-                    if type(g) ~= "number" or minetest.is_nan(g) then
+                    if type(g) ~= "number" or core.is_nan(g) then
                         return nil, nil, false, "return format must be in { r=int,g=int,b=int }"
                     end
-                    if type(b) ~= "number" or minetest.is_nan(b) then
+                    if type(b) ~= "number" or core.is_nan(b) then
                         return nil, nil, false, "return format must be in { r=int,g=int,b=int }"
                     end
 
@@ -143,7 +143,7 @@ local function apply_shader(buffer, shader, pos, from_pos)
                 end
             end
             string_meta.__index = string -- not needed really
-            return new_buffer, minetest.get_us_time() - t0, true
+            return new_buffer, core.get_us_time() - t0, true
         end, function(new_buffer, lag, success, error)
             thread_data[thread].finished = true
             thread_data[thread].success = success
@@ -171,8 +171,8 @@ local function apply_shader(buffer, shader, pos, from_pos)
                 lag_sum = lag_sum + (thread_data[i].lag or 0)
             end
 
-            local meta = minetest.get_meta(pos)
-            local node = minetest.get_node(pos)
+            local meta = core.get_meta(pos)
+            local node = core.get_node(pos)
             if node.name ~= "sbz_logic_devices:gpu" then return end
             local lag = meta:get_int("lag")
             lag = lag + (lag_sum / 1000)

@@ -10,7 +10,7 @@ jumpdrive.logic_effector = function(pos, msg, from_pos)
 
     local notify = sbz_api.logic.get_notify(from_pos, pos)
 
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
 
     local radius = jumpdrive.get_radius(pos)
     local targetPos = jumpdrive.get_meta_pos(pos)

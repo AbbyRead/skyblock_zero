@@ -40,7 +40,7 @@ replacer.sounds = {
 replacer.group_placeholder = {}
 replacer.image_replacements = {}
 
-local path = minetest.get_modpath("replacer") .. "/"
+local path = core.get_modpath("replacer") .. "/"
 
 -- strings for translation (inspect & replacer)
 dofile(path .. "blabla.lua")
@@ -53,7 +53,7 @@ dofile(path .. "replacer/enable.lua")
 
 -- loop through compat dir
 local path_compat = path .. "compat/"
-for _, file in ipairs(minetest.get_dir_list(path_compat, false)) do
+for _, file in ipairs(core.get_dir_list(path_compat, false)) do
     if file:find("^[^._].+[.]lua$") then dofile(path_compat .. file) end
 end
 

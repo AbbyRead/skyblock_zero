@@ -34,7 +34,7 @@ end
 
 sbz_api.queue:add_function("logic_send", function(pos, msg, from_pos)
     local node_at_pos = (sbz_api.get_node_force(pos) or { name = "Less lines of code" }).name
-    local ndef = minetest.registered_nodes[node_at_pos]
+    local ndef = core.registered_nodes[node_at_pos]
     if ndef and ndef.on_logic_send then ndef.on_logic_send(pos, msg, from_pos) end
 end)
 

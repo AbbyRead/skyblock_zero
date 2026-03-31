@@ -1,16 +1,16 @@
 function sbz_api.get_node_heat(pos)
-    return minetest.get_node_light(pos) or 0 --placeholder
+    return core.get_node_light(pos) or 0 --placeholder
 end
 
 function sbz_api.is_sky_exposed(pos)
     --[[
     local dir = vector.random_direction()
     dir.y = math.abs(dir.y) --not downwards
-    local ray = minetest.raycast(pos, pos + 200 * dir, false, true)
+    local ray = core.raycast(pos, pos + 200 * dir, false, true)
     for pointed in ray do
         if pointed.type == "node" then
-            local node = minetest.get_node(pointed.under)
-            if minetest.get_item_group(node.name, "transparent") == 0 then return false end
+            local node = core.get_node(pointed.under)
+            if core.get_item_group(node.name, "transparent") == 0 then return false end
         end
     end
     return true
@@ -23,7 +23,7 @@ function sbz_api.is_hydrated(pos)
     return is_node_within_radius(pos, "group:water", 2)
 end
 
-local modpath = minetest.get_modpath("sbz_bio")
+local modpath = core.get_modpath("sbz_bio")
 dofile(modpath .. "/moss.lua")
 dofile(modpath .. "/soil.lua")
 dofile(modpath .. "/habitat.lua")

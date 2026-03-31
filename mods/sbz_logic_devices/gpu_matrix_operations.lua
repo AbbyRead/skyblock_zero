@@ -11,7 +11,7 @@ end
 
 local rounding_function = math.round
 
-local default_color = minetest.colorspec_to_bytes("black"):sub(1, 3)
+local default_color = core.colorspec_to_bytes("black"):sub(1, 3)
 --m* = max *
 -- e.g.: mx1 = max x1
 -- but in this case, mx1 = smallest newx

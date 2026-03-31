@@ -23,7 +23,7 @@ You should have received a copy of the GNU Library General Public
 License along with this program.  If not, see <https://www.gnu.org/licenses/>.
 ]=]
 
-local S = minetest.get_translator("unified_inventory")
+local S = core.get_translator("unified_inventory")
 local ui = unified_inventory
 
 unified_inventory.registered_group_items = {}
@@ -55,7 +55,7 @@ end
 local function compute_group_item(group_name_list)
     local group_names = group_name_list:split(",")
     local candidate_items = {}
-    for itemname, itemdef in pairs(minetest.registered_items) do
+    for itemname, itemdef in pairs(core.registered_items) do
         if (itemdef.groups.not_in_creative_inventory or 0) == 0 then
             local all = true
             for _, group_name in ipairs(group_names) do
@@ -113,7 +113,7 @@ local spec_matcher = {}
 function unified_inventory.init_matching_cache()
     for _, name in ipairs(ui.items_list) do
         -- we only need to care about groups, exact items are handled separately
-        for group, value in pairs(minetest.registered_items[name].groups) do
+        for group, value in pairs(core.registered_items[name].groups) do
             if value and value ~= 0 then
                 if not spec_matcher[group] then spec_matcher[group] = {} end
                 spec_matcher[group][name] = true

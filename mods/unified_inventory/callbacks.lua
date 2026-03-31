@@ -2,14 +2,14 @@ local ui = unified_inventory
 
 local function default_refill(stack)
     stack:set_count(stack:get_stack_max())
-    local itemdef = minetest.registered_items[stack:get_name()]
+    local itemdef = core.registered_items[stack:get_name()]
     if itemdef and (itemdef.wear_represents or "mechanical_wear") == "mechanical_wear" and stack:get_wear() ~= 0 then
         stack:set_wear(0)
     end
     return stack
 end
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
     local player_name = player:get_player_name()
     unified_inventory.players[player_name] = {}
     unified_inventory.current_index[player_name] = 1 -- Item (~page) index
@@ -24,7 +24,7 @@ minetest.register_on_joinplayer(function(player)
     unified_inventory.current_craft_direction[player_name] = "recipe"
 
     -- Refill slot
-    local refill = minetest.create_detached_inventory(player_name .. "refill", {
+    local refill = core.create_detached_inventory(player_name .. "refill", {
         allow_put = function(inv, listname, index, stack, player)
             if unified_inventory.is_creative(player_name) then
                 return stack:get_count()
@@ -33,17 +33,17 @@ minetest.register_on_joinplayer(function(player)
             end
         end,
         on_put = function(inv, listname, index, stack, player)
-            local handle_refill = (minetest.registered_items[stack:get_name()] or {}).on_refill or default_refill
+            local handle_refill = (core.registered_items[stack:get_name()] or {}).on_refill or default_refill
             stack = handle_refill(stack)
             inv:set_stack(listname, index, stack)
-            minetest.sound_play("electricity", { to_player = player_name, gain = 1.0 })
+            core.sound_play("electricity", { to_player = player_name, gain = 1.0 })
         end,
     }, player_name)
     refill:set_size("main", 1)
 end)
 
-minetest.register_on_mods_loaded(function()
-    minetest.register_on_joinplayer(function(player)
+core.register_on_mods_loaded(function()
+    core.register_on_joinplayer(function(player)
         -- After everything is initialized, set up the formspec
         ui.apply_filter(player, "", "nochange")
         ui.set_inventory_formspec(player, unified_inventory.default)
@@ -53,7 +53,7 @@ end)
 local function apply_new_filter(player, search_text, new_dir)
     local player_name = player:get_player_name()
 
-    minetest.sound_play("ui_click", { to_player = player_name, gain = 0.1 })
+    core.sound_play("ui_click", { to_player = player_name, gain = 0.1 })
     ui.apply_filter(player, search_text, new_dir)
     ui.current_searchbox[player_name] = search_text
     ui.set_inventory_formspec(player, ui.current_page[player_name])
@@ -90,7 +90,7 @@ local function receive_fields_searchbox(player, formname, fields)
     end
 end
 
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
     if formname ~= "" then return end
 
     receive_fields_searchbox(player, formname, fields)
@@ -128,7 +128,7 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
     for i, def in pairs(unified_inventory.buttons) do
         if fields[def.name] then
             def.action(player)
-            minetest.sound_play("ui_click", { to_player = player_name, gain = 0.1 })
+            core.sound_play("ui_click", { to_player = player_name, gain = 0.1 })
             return
         end
     end
@@ -179,7 +179,7 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
         end
     end
     if clicked_item then
-        minetest.sound_play("ui_click", { to_player = player_name, gain = 0.1 })
+        core.sound_play("ui_click", { to_player = player_name, gain = 0.1 })
         local page = unified_inventory.current_page[player_name]
         local player_creative = unified_inventory.is_creative(player_name)
         if not player_creative then page = "craftguide" end
@@ -198,7 +198,7 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
 
     -- alternate buttons
     if not (fields.alternate or fields.alternate_prev) then return end
-    minetest.sound_play("ui_click", { to_player = player_name, gain = 0.1 })
+    core.sound_play("ui_click", { to_player = player_name, gain = 0.1 })
     local item_name = unified_inventory.current_item[player_name]
     if not item_name then return end
     local crafts = unified_inventory.crafts_for[unified_inventory.current_craft_direction[player_name]][item_name]
@@ -217,8 +217,8 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
     unified_inventory.set_inventory_formspec(player, unified_inventory.current_page[player_name])
 end)
 
-minetest.register_on_leaveplayer(function(player)
+core.register_on_leaveplayer(function(player)
     local player_name = player:get_player_name()
-    minetest.remove_detached_inventory(player_name .. "_bags")
-    minetest.remove_detached_inventory(player_name .. "refill")
+    core.remove_detached_inventory(player_name .. "_bags")
+    core.remove_detached_inventory(player_name .. "refill")
 end)

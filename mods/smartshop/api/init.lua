@@ -17,14 +17,14 @@ smartshop.dofile("api", "entities")
 
 function smartshop.api.is_shop(pos)
     if not pos then return end
-    local node_name = minetest.get_node(pos).name
-    return minetest.get_item_group(node_name, "smartshop") > 0
+    local node_name = core.get_node(pos).name
+    return core.get_item_group(node_name, "smartshop") > 0
 end
 
 function smartshop.api.is_storage(pos)
     if not pos then return end
-    local node_name = minetest.get_node(pos).name
-    return minetest.get_item_group(node_name, "smartshop_storage") > 0
+    local node_name = core.get_node(pos).name
+    return core.get_item_group(node_name, "smartshop_storage") > 0
 end
 
 --[[
@@ -34,13 +34,13 @@ end
 function smartshop.api.get_object(pos)
     if not pos then return end
 
-    minetest.load_area(pos)
+    core.load_area(pos)
 
-    if not minetest.get_node_or_nil(pos) then
+    if not core.get_node_or_nil(pos) then
         smartshop.log(
             "warning",
             "trying to get shop/storage object for an unloaded area @ %s",
-            minetest.pos_to_string(pos)
+            core.pos_to_string(pos)
         )
     end
 

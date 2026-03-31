@@ -4,12 +4,12 @@
 
 areas = {}
 
-areas.factions_available = minetest.get_modpath("playerfactions") and true
+areas.factions_available = core.get_modpath("playerfactions") and true
 
 areas.adminPrivs = { areas = true }
 local startTime = os.clock()
 
-areas.modpath = minetest.get_modpath("areas")
+areas.modpath = core.get_modpath("areas")
 dofile(areas.modpath .. "/settings.lua")
 
 local async_dofile = core.register_async_dofile or dofile
@@ -25,24 +25,24 @@ dofile(areas.modpath .. "/hud.lua")
 dofile(areas.modpath .. "/pvp.lua")
 areas:load()
 
-local S = minetest.get_translator("areas")
+local S = core.get_translator("areas")
 
-minetest.register_privilege("areas", {
+core.register_privilege("areas", {
     description = S("Can administer areas."),
     give_to_singleplayer = false,
 })
-minetest.register_privilege("areas_high_limit", {
+core.register_privilege("areas_high_limit", {
     description = S("Can protect more, bigger areas."),
     give_to_singleplayer = false,
 })
 
-if not minetest.registered_privileges[areas.config.self_protection_privilege] then
-    minetest.register_privilege(areas.config.self_protection_privilege, {
+if not core.registered_privileges[areas.config.self_protection_privilege] then
+    core.register_privilege(areas.config.self_protection_privilege, {
         description = S("Can protect areas."),
     })
 end
 
-if minetest.settings:get_bool("log_mods") then
+if core.settings:get_bool("log_mods") then
     local diffTime = os.clock() - startTime
-    minetest.log("action", "areas loaded in " .. diffTime .. "s.")
+    core.log("action", "areas loaded in " .. diffTime .. "s.")
 end

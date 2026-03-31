@@ -15,7 +15,7 @@ local currency = {}
 currency.available_currency = {}
 
 function currency.register_currency(name, value)
-    if minetest.registered_items[name] then
+    if core.registered_items[name] then
         currency.available_currency[name] = value
     else
         error(f("attempt to register unknown item as currency: %q", name))
@@ -63,7 +63,7 @@ for name, value in pairs({
     ["smartshop:currency_100"] = 100,
     ["smartshop:currency_10000"] = 10000,
 }) do
-    if minetest.registered_items[name] then
+    if core.registered_items[name] then
         currency.register_currency(name, value)
         smartshop.log("info", "available currency: %s=%q", name, tostring(value))
     end

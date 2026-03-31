@@ -23,15 +23,15 @@ You should have received a copy of the GNU Lesser General Public
 License along with this software; if not, see <https://www.gnu.org/licenses/>.
 ]=]
 
-local S = minetest.get_translator("areas")
+local S = core.get_translator("areas")
 
-minetest.register_privilege(
+core.register_privilege(
     "protect_command",
     "[SBZ] Can use /protect command (protections without protectors), admins should give to trusted players/people who need."
 )
 
 -- disallow /protect for sbz
-minetest.register_chatcommand("protect", {
+core.register_chatcommand("protect", {
     params = S("<AreaName>"),
     description = S("Protect your own area"),
     privs = { [areas.config.self_protection_privilege] = true, protect_command = true },
@@ -40,16 +40,16 @@ minetest.register_chatcommand("protect", {
         local pos1, pos2 = areas:getPos(name)
         if not (pos1 and pos2) then return false, S("You need to select an area first.") end
 
-        minetest.log(
+        core.log(
             "action",
             "/protect invoked, owner="
                 .. name
                 .. " AreaName="
                 .. param
                 .. " StartPos="
-                .. minetest.pos_to_string(pos1)
+                .. core.pos_to_string(pos1)
                 .. " EndPos="
-                .. minetest.pos_to_string(pos2)
+                .. core.pos_to_string(pos2)
         )
 
         local canAdd, errMsg = areas:canPlayerAddArea(pos1, pos2, name)
@@ -62,7 +62,7 @@ minetest.register_chatcommand("protect", {
     end,
 })
 
-minetest.register_chatcommand("set_owner", {
+core.register_chatcommand("set_owner", {
     params = S("<PlayerName>") .. " " .. S("<AreaName>"),
     description = S(
         "Protect an area between two positions and give"
@@ -80,7 +80,7 @@ minetest.register_chatcommand("set_owner", {
 
         if not areas:player_exists(ownerName) then return false, S('The player "@1" does not exist.', ownerName) end
 
-        minetest.log(
+        core.log(
             "action",
             name
                 .. " runs /set_owner. Owner = "
@@ -88,15 +88,15 @@ minetest.register_chatcommand("set_owner", {
                 .. " AreaName = "
                 .. areaName
                 .. " StartPos = "
-                .. minetest.pos_to_string(pos1)
+                .. core.pos_to_string(pos1)
                 .. " EndPos = "
-                .. minetest.pos_to_string(pos2)
+                .. core.pos_to_string(pos2)
         )
 
         local id = areas:add(ownerName, areaName, pos1, pos2, nil)
         areas:save()
 
-        minetest.chat_send_player(
+        core.chat_send_player(
             ownerName,
             S("You have been granted control over area #@1. " .. "Type /list_areas to show your areas.", id)
         )
@@ -104,7 +104,7 @@ minetest.register_chatcommand("set_owner", {
     end,
 })
 
-minetest.register_chatcommand("add_owner", {
+core.register_chatcommand("add_owner", {
     params = S("<ParentID>") .. " " .. S("<PlayerName>") .. " " .. S("<AreaName>"),
     description = S(
         "Give a player access to a sub-area between two"
@@ -115,7 +115,7 @@ minetest.register_chatcommand("add_owner", {
         local pid, ownerName, areaName = param:match("^(%d+) ([^ ]+) (.+)$")
 
         if not pid then
-            minetest.chat_send_player(name, S("Invalid usage, see /help @1.", "add_owner"))
+            core.chat_send_player(name, S("Invalid usage, see /help @1.", "add_owner"))
             return
         end
 
@@ -124,7 +124,7 @@ minetest.register_chatcommand("add_owner", {
 
         if not areas:player_exists(ownerName) then return false, S('The player "@1" does not exist.', ownerName) end
 
-        minetest.log(
+        core.log(
             "action",
             name
                 .. " runs /add_owner. Owner = "
@@ -156,7 +156,7 @@ minetest.register_chatcommand("add_owner", {
         local id = areas:add(ownerName, areaName, pos1, pos2, pid)
         areas:save()
 
-        minetest.chat_send_player(
+        core.chat_send_player(
             ownerName,
             S("You have been granted control over area #@1. " .. "Type /list_areas to show your areas.", id)
         )
@@ -164,7 +164,7 @@ minetest.register_chatcommand("add_owner", {
     end,
 })
 
-minetest.register_chatcommand("rename_area", {
+core.register_chatcommand("rename_area", {
     params = S("<ID>") .. " " .. S("<newName>"),
     description = S("Rename an area that you own"),
     func = function(name, param)
@@ -182,7 +182,7 @@ minetest.register_chatcommand("rename_area", {
     end,
 })
 
-minetest.register_chatcommand("find_areas", {
+core.register_chatcommand("find_areas", {
     params = "<regexp>",
     description = S("Find areas using a Lua regular expression"),
     privs = areas.adminPrivs,
@@ -209,11 +209,11 @@ minetest.register_chatcommand("find_areas", {
     end,
 })
 
-minetest.register_chatcommand("list_areas", {
+core.register_chatcommand("list_areas", {
     params = S("[<name>]"),
     description = S("List your areas. Admins can list all areas or those of a specific player."),
     func = function(name, param)
-        local admin = minetest.check_player_privs(name, areas.adminPrivs)
+        local admin = core.check_player_privs(name, areas.adminPrivs)
         local admin_show_summary = admin
         local owner_name = name
 
@@ -255,7 +255,7 @@ minetest.register_chatcommand("list_areas", {
     end,
 })
 
-minetest.register_chatcommand("recursive_remove_areas", {
+core.register_chatcommand("recursive_remove_areas", {
     params = S("<ID>"),
     description = S("Recursively remove areas using an ID"),
     func = function(name, param)
@@ -272,7 +272,7 @@ minetest.register_chatcommand("recursive_remove_areas", {
     end,
 })
 
-minetest.register_chatcommand("remove_area", {
+core.register_chatcommand("remove_area", {
     params = S("<ID>"),
     description = S("Remove an area using an ID"),
     func = function(name, param)
@@ -289,7 +289,7 @@ minetest.register_chatcommand("remove_area", {
     end,
 })
 
-minetest.register_chatcommand("change_owner", {
+core.register_chatcommand("change_owner", {
     params = S("<ID>") .. " " .. S("<NewOwner>"),
     description = S("Change the owner of an area using its ID"),
     func = function(name, param)
@@ -304,7 +304,7 @@ minetest.register_chatcommand("change_owner", {
         end
         areas.areas[id].owner = newOwner
         areas:save()
-        minetest.chat_send_player(
+        core.chat_send_player(
             newOwner,
             S('@1 has given you control over the area "@2" (ID @3).', name, areas.areas[id].name, id)
         )
@@ -312,7 +312,7 @@ minetest.register_chatcommand("change_owner", {
     end,
 })
 
-minetest.register_chatcommand("area_open", {
+core.register_chatcommand("area_open", {
     params = S("<ID>"),
     description = S("Toggle an area open (anyone can interact) or closed"),
     func = function(name, param)
@@ -331,7 +331,7 @@ minetest.register_chatcommand("area_open", {
 })
 
 if areas.factions_available then
-    minetest.register_chatcommand("area_faction_open", {
+    core.register_chatcommand("area_faction_open", {
         params = S("<ID> [faction_name]"),
         description = S("Toggle an area open/closed for members in your faction."),
         func = function(name, param)
@@ -369,7 +369,7 @@ if areas.factions_available then
     })
 end
 
-minetest.register_chatcommand("move_area", {
+core.register_chatcommand("move_area", {
     params = S("<ID>"),
     description = S("Move (or resize) an area to the current positions."),
     privs = areas.adminPrivs,
@@ -390,11 +390,11 @@ minetest.register_chatcommand("move_area", {
     end,
 })
 
-minetest.register_chatcommand("area_info", {
+core.register_chatcommand("area_info", {
     description = S("Get information about area configuration and usage."),
     func = function(name, param)
         local lines = {}
-        local privs = minetest.get_player_privs(name)
+        local privs = core.get_player_privs(name)
 
         -- Short (and fast to access) names
         local cfg = areas.config
@@ -458,7 +458,7 @@ minetest.register_chatcommand("area_info", {
     end,
 })
 
-minetest.register_chatcommand("areas_cleanup", {
+core.register_chatcommand("areas_cleanup", {
     description = S("Removes all ownerless areas"),
     privs = areas.adminPrivs,
     func = function()

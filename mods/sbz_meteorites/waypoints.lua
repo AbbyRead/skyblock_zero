@@ -67,13 +67,13 @@ function sbz_api.waypoint_update(player)
     end
 end
 
-minetest.register_on_joinplayer(sbz_api.waypoint_update)
+core.register_on_joinplayer(sbz_api.waypoint_update)
 
 --Update waypoints for all players
 function sbz_api.waypoint_update_all()
-    for i, player in ipairs(minetest.get_connected_players()) do
+    for i, player in ipairs(core.get_connected_players()) do
         sbz_api.waypoint_update(player)
     end
 end
 
-minetest.register_globalstep(sbz_api.waypoint_update_all)
+core.register_globalstep(sbz_api.waypoint_update_all)

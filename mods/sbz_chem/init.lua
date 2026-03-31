@@ -1,4 +1,4 @@
-local modpath = minetest.get_modpath("sbz_chem")
+local modpath = core.get_modpath("sbz_chem")
 
 dofile(modpath .. "/fluids.lua")
 dofile(modpath .. "/elements.lua")

@@ -116,7 +116,7 @@ player_monoids.fly = monoid({
     identity = false,
     apply = function(can_fly, player)
         local p_name = player:get_player_name()
-        local privs = minetest.get_player_privs(p_name)
+        local privs = core.get_player_privs(p_name)
 
         if can_fly then
             privs.fly = true
@@ -124,7 +124,7 @@ player_monoids.fly = monoid({
             privs.fly = nil
         end
 
-        minetest.set_player_privs(p_name, privs)
+        core.set_player_privs(p_name, privs)
     end,
 })
 
@@ -143,7 +143,7 @@ player_monoids.noclip = monoid({
     identity = false,
     apply = function(can_noclip, player)
         local p_name = player:get_player_name()
-        local privs = minetest.get_player_privs(p_name)
+        local privs = core.get_player_privs(p_name)
 
         if can_noclip then
             privs.noclip = true
@@ -151,7 +151,7 @@ player_monoids.noclip = monoid({
             privs.noclip = nil
         end
 
-        minetest.set_player_privs(p_name, privs)
+        core.set_player_privs(p_name, privs)
     end,
 })
 

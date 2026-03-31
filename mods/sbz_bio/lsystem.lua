@@ -308,7 +308,7 @@ local function mutate_dna(dna, random, rate)
 end
 
 local function hash_dna(dna)
-    return minetest.sha1(dna)
+    return core.sha1(dna)
 end
 
 sbz_api.spawn_tree = lsystem

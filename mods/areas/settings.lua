@@ -1,4 +1,4 @@
-local world_path = minetest.get_worldpath()
+local world_path = core.get_worldpath()
 
 areas.config = {}
 
@@ -6,15 +6,15 @@ local function setting(name, tp, default)
     local full_name = "areas." .. name
     local value
     if tp == "bool" then
-        value = minetest.settings:get_bool(full_name)
-        default = value == nil and minetest.is_yes(default)
+        value = core.settings:get_bool(full_name)
+        default = value == nil and core.is_yes(default)
     elseif tp == "string" then
-        value = minetest.settings:get(full_name)
+        value = core.settings:get(full_name)
     elseif tp == "v3f" then
-        value = minetest.setting_get_pos(full_name)
-        default = value == nil and minetest.string_to_pos(default)
+        value = core.setting_get_pos(full_name)
+        default = value == nil and core.string_to_pos(default)
     elseif tp == "float" or tp == "int" then
-        value = tonumber(minetest.settings:get(full_name))
+        value = tonumber(core.settings:get(full_name))
         local v, other = default:match("^(%S+) (.+)")
         default = value == nil and tonumber(other and v or default)
     else

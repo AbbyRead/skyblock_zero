@@ -308,7 +308,7 @@ Arguments:
 --]]
 function unified_inventory.move_match(player, src_list, dst_list, match_table, amount)
     local inv = player:get_inventory()
-    local item_drop = minetest.item_drop
+    local item_drop = core.item_drop
     local src_dst_list = { src_list, dst_list }
     local dst_src_list = { dst_list, src_list }
 

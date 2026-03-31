@@ -1,4 +1,4 @@
-local modpath = minetest.get_modpath("sbz_resources")
+local modpath = core.get_modpath("sbz_resources")
 
 -- dofiles
 dofile(modpath .. "/basic_resources.lua")

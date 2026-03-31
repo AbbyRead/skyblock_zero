@@ -2,7 +2,7 @@ local api = smartshop.api
 
 local table_insert = table.insert
 
-local get_objects_in_area = minetest.get_objects_in_area
+local get_objects_in_area = core.get_objects_in_area
 
 local escape_texture = futil.escape_texture
 local get_wield_image = futil.get_wield_image

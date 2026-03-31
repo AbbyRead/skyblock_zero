@@ -24,11 +24,11 @@ License along with this software; if not, see <https://www.gnu.org/licenses/>.
 ]=]
 
 -- This is inspired by the landrush mod by Bremaweb
-local S = minetest.get_translator("areas")
+local S = core.get_translator("areas")
 areas.hud = {}
 areas.hud.refresh = 0
 
-minetest.register_globalstep(function(dtime)
+core.register_globalstep(function(dtime)
     areas.hud.refresh = areas.hud.refresh + dtime
     if areas.hud.refresh > areas.config["tick"] then
         areas.hud.refresh = 0
@@ -36,7 +36,7 @@ minetest.register_globalstep(function(dtime)
         return
     end
 
-    for _, player in pairs(minetest.get_connected_players()) do
+    for _, player in pairs(core.get_connected_players()) do
         local name = player:get_player_name()
         local pos = vector.round(player:get_pos())
         pos = vector.apply(pos, function(p)
@@ -93,7 +93,7 @@ minetest.register_globalstep(function(dtime)
             hud = {}
             areas.hud[name] = hud
             hud.areasId = player:hud_add({
-                [minetest.features.hud_def_type_field and "type" or "hud_elem_type"] = "text", -- compatible with older versions
+                [core.features.hud_def_type_field and "type" or "hud_elem_type"] = "text", -- compatible with older versions
                 name = "Areas",
                 number = 0xFFFFFF,
                 position = { x = 0, y = 1 },
@@ -111,6 +111,6 @@ minetest.register_globalstep(function(dtime)
     end
 end)
 
-minetest.register_on_leaveplayer(function(player)
+core.register_on_leaveplayer(function(player)
     areas.hud[player:get_player_name()] = nil
 end)

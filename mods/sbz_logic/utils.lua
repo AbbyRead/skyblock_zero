@@ -24,7 +24,7 @@ function logic.add_to_link(link, value)
 end
 
 function logic.range_check(luac_pos, pos2)
-    local M = minetest.get_meta
+    local M = core.get_meta
     local ret_value = true
     local meta = M(luac_pos)
     local linking_range = meta:get_int("linking_range")
@@ -33,12 +33,12 @@ function logic.range_check(luac_pos, pos2)
         for k, v in pairs(pos2) do
             ret_value = ret_value
                 and logic.in_square_radius(luac_pos, v, linking_range)
-                and not minetest.is_protected(v, owner)
+                and not core.is_protected(v, owner)
         end
     else
         ret_value = ret_value
             and logic.in_square_radius(luac_pos, pos2, linking_range)
-            and not minetest.is_protected(pos2, owner)
+            and not core.is_protected(pos2, owner)
     end
     return ret_value
 end

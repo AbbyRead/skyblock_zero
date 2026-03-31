@@ -21,14 +21,14 @@ function util.error(messagefmt, ...)
 end
 
 function util.string_to_pos(pos_as_string)
-    -- can't just use minetest.string_to_pos, for sake of backward compatibility
+    -- can't just use core.string_to_pos, for sake of backward compatibility
     if not pos_as_string or type(pos_as_string) ~= "string" then return nil end
     local x, y, z = pos_as_string:match("^%s*%(?%s*(%-?%d+)[%s,]+(%-?%d+)[%s,]+(%-?%d+)%s*%)?%s*$")
     if x and y and z then return v_new(tonumber(x), tonumber(y), tonumber(z)) end
 end
 
 function util.player_is_admin(player_or_name)
-    return minetest.check_player_privs(player_or_name, { [smartshop.settings.admin_shop_priv] = true })
+    return core.check_player_privs(player_or_name, { [smartshop.settings.admin_shop_priv] = true })
 end
 
 function util.check_shop_add_remainder(shop, remainder)

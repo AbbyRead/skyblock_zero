@@ -143,7 +143,7 @@ function areas:canInteract(pos, name)
     if priv_cache[name] == true then
         return true
     elseif priv_cache[name] == nil then
-        priv_cache[name] = minetest.check_player_privs(name, self.adminPrivs)
+        priv_cache[name] = core.check_player_privs(name, self.adminPrivs)
         if priv_cache[name] then return true end
     end
 
@@ -197,7 +197,7 @@ end
 -- @return Boolean indicating whether the player can interact in that area.
 -- @return Un-owned intersecting area ID, if found.
 function areas:canInteractInArea(pos1, pos2, name, allow_open)
-    if name and minetest.check_player_privs(name, self.adminPrivs) then return true end
+    if name and core.check_player_privs(name, self.adminPrivs) then return true end
     self:sortPos(pos1, pos2)
 
     -- Intersecting non-owned area ID, if found.

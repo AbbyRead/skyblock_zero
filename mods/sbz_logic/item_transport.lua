@@ -49,10 +49,10 @@ local function transport_items_inner(pos, e) -- e=event
     table.foreachi(take_from, function(v)
         local node = sbz_api.get_or_load_node(v)
         if not node then return end
-        local node_def = minetest.registered_nodes[node.name]
+        local node_def = core.registered_nodes[node.name]
         if not node_def then return end
         if not node_def.tube then return end
-        local meta = minetest.get_meta(v)
+        local meta = core.get_meta(v)
         local inv = meta:get_inventory()
         local list = node_def.tube.input_inventory
         if not list then return end
@@ -83,14 +83,14 @@ local function transport_items_inner(pos, e) -- e=event
 
                 if filter.groups then
                     if type(filter.groups) == "string" then
-                        if minetest.get_item_group(stack_name, filter.groups) == 0 then return end
+                        if core.get_item_group(stack_name, filter.groups) == 0 then return end
                     elseif type(filter.groups) == "table" then
                         for _, group in ipairs(filter.groups) do -- ipairs only does array keys
                             assert(
                                 type(group) == "string",
                                 'Individual group must be string if in format {"group1", "group2", ... ,"groupn"}'
                             )
-                            if minetest.get_item_group(stack_name, group) == 0 then return end
+                            if core.get_item_group(stack_name, group) == 0 then return end
                         end
                         for group, value in pairs(filter.groups) do -- does all keys
                             if type(group) == "string" then
@@ -98,7 +98,7 @@ local function transport_items_inner(pos, e) -- e=event
                                     type(value) == "number",
                                     "Value must be a number if groups are in format of {['group_1'] = 3, ['group_n'] = 5}"
                                 )
-                                if minetest.get_item_group(stack_name, group) ~= value then return end
+                                if core.get_item_group(stack_name, group) ~= value then return end
                             end
                         end
                     end
@@ -136,7 +136,7 @@ local function transport_items_inner(pos, e) -- e=event
 
     local position_index = 1
     local cache = {}
-    local hash = minetest.hash_node_position
+    local hash = core.hash_node_position
 
     local take_out_and_put_to = function(
         put_pos,
@@ -199,7 +199,7 @@ local function transport_items_inner(pos, e) -- e=event
 
         if cache[hash(put_pos)] == nil then
             local node = core.get_node(put_pos)
-            local node_def = minetest.registered_nodes[node.name]
+            local node_def = core.registered_nodes[node.name]
             if node_def == nil then
                 error("Detected an unknown node")
                 return

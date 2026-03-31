@@ -1,4 +1,4 @@
-local S = minetest.get_translator("travelnet")
+local S = core.get_translator("travelnet")
 
 local player_formspec_data = travelnet.player_formspec_data
 
@@ -28,8 +28,8 @@ function travelnet.formspecs.error_message(options)
 			button[3.5,2.5;1.0,0.5;back;%s]
 			button[6.8,2.5;1.0,0.5;station_exit;%s]
 		]]):format(
-        minetest.formspec_escape(options.title or S("Error")),
-        minetest.formspec_escape(options.message or "- nothing -"),
+        core.formspec_escape(options.title or S("Error")),
+        core.formspec_escape(options.message or "- nothing -"),
         S("Back"),
         S("Exit")
     )
@@ -54,15 +54,15 @@ function travelnet.formspecs.edit_travelnet(options)
         S("Configure this travelnet station"),
         S("Remove station"),
         S("Name of this station:"),
-        minetest.formspec_escape(options.station_name or ""),
+        core.formspec_escape(options.station_name or ""),
         S('What do you call this place here? Example: "my first house", "mine", "shop"...'),
         S("Assign to network:"),
-        minetest.formspec_escape(
+        core.formspec_escape(
             travelnet.is_falsey_string(options.station_network) and travelnet.default_network or options.station_network
         ),
         S('You can have more than one network. If unsure, use "@1".', travelnet.default_network),
         S("Owned by:"),
-        minetest.formspec_escape(options.owner_name or ""),
+        core.formspec_escape(options.owner_name or ""),
         S("Unless you know what you are doing, leave this as is."),
         S("Save"),
         S("Exit")
@@ -82,7 +82,7 @@ function travelnet.formspecs.edit_elevator(options)
         S("Configure this elevator station"),
         S("Remove station"),
         S("Name of this station:"),
-        minetest.formspec_escape(options.station_name),
+        core.formspec_escape(options.station_name),
         S("Save"),
         S("Exit")
     )
@@ -106,11 +106,11 @@ function travelnet.formspecs.primary(options, player_name)
         tostring(options.height or 10),
         options.is_elevator and S("Elevator:") or S("Travelnet-Box:"),
         S("Name of this station:"),
-        minetest.formspec_escape(options.station_name or "?"),
+        core.formspec_escape(options.station_name or "?"),
         S("Assigned to Network:"),
-        minetest.formspec_escape(options.station_network or "?"),
+        core.formspec_escape(options.station_network or "?"),
         S("Owned by:"),
-        minetest.formspec_escape(options.owner_name or "?"),
+        core.formspec_escape(options.owner_name or "?"),
         S("Click on target to travel there:"),
         S("Exit")
     )
@@ -177,19 +177,19 @@ function travelnet.formspecs.primary(options, player_name)
                 .. ("button[%f,%f;1,0.5;target;%s]label[%f,%f;%s]"):format(
                     x,
                     y + 2.5,
-                    minetest.formspec_escape(tostring(network[k].nr)),
+                    core.formspec_escape(tostring(network[k].nr)),
                     x + 0.9,
                     y + 2.35,
                     k
                 )
         else
-            formspec = formspec .. ("button[%f,%f;4,0.5;target;%s]"):format(x, y + 2.5, minetest.formspec_escape(k))
+            formspec = formspec .. ("button[%f,%f;4,0.5;target;%s]"):format(x, y + 2.5, core.formspec_escape(k))
         end
 
         y = y + 1
     end
 
-    if player_name == options.owner_name or minetest.get_player_privs(player_name)[travelnet.attach_priv] then
+    if player_name == options.owner_name or core.get_player_privs(player_name)[travelnet.attach_priv] then
         formspec = formspec
             .. ([[
 				tooltip[move_up;Move the travelnet up in the list]
@@ -201,7 +201,7 @@ function travelnet.formspecs.primary(options, player_name)
 
     if
         player_name == options.owner_name
-        or minetest.get_player_privs(player_name)[travelnet.remove_priv]
+        or core.get_player_privs(player_name)[travelnet.remove_priv]
         or travelnet.allow_dig(
             player_name,
             options.owner_name,
@@ -216,19 +216,19 @@ function travelnet.formspecs.primary(options, player_name)
 
     if paging then
         if page_number > 2 then
-            formspec = formspec .. ("button[0,9.2;2,1;first_page;%s]"):format(minetest.formspec_escape(S("<<")))
+            formspec = formspec .. ("button[0,9.2;2,1;first_page;%s]"):format(core.formspec_escape(S("<<")))
         end
         if page_number > 1 then
-            formspec = formspec .. ("button[2,9.2;2,1;prev_page;%s]"):format(minetest.formspec_escape(S("<")))
+            formspec = formspec .. ("button[2,9.2;2,1;prev_page;%s]"):format(core.formspec_escape(S("<")))
         end
         formspec = formspec
-            .. ("label[5,9.4;%s]"):format(minetest.formspec_escape(S("Page @1/@2", page_number, pages)))
+            .. ("label[5,9.4;%s]"):format(core.formspec_escape(S("Page @1/@2", page_number, pages)))
             .. ("field[20,20;0.1,0.1;page_number;Page;%i]"):format(page_number)
         if page_number < pages then
-            formspec = formspec .. ("button[8,9.2;2,1;next_page;%s]"):format(minetest.formspec_escape(S(">")))
+            formspec = formspec .. ("button[8,9.2;2,1;next_page;%s]"):format(core.formspec_escape(S(">")))
         end
         if page_number < pages - 1 then
-            formspec = formspec .. ("button[10,9.2;2,1;last_page;%s]"):format(minetest.formspec_escape(S(">>")))
+            formspec = formspec .. ("button[10,9.2;2,1;last_page;%s]"):format(core.formspec_escape(S(">>")))
         end
     end
 

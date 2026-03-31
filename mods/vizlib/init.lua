@@ -27,6 +27,6 @@ vizlib.colors = {
     { name = "crimson", hex = "#ff0040" },
 }
 
-vizlib.default_color = minetest.settings:get("vizlib_default_color") or "#ff0000"
+vizlib.default_color = core.settings:get("vizlib_default_color") or "#ff0000"
 
-dofile(minetest.get_modpath("vizlib") .. "/api.lua")
+dofile(core.get_modpath("vizlib") .. "/api.lua")

@@ -68,7 +68,7 @@ sbz_api.move_node = function(A, B)
     if mesecon.is_mvps_stopper(nodeA, A, B) then return false end
 
     local nodeB = sbz_api.get_or_load_node(B)
-    local nodeBdef = minetest.registered_nodes[nodeB.name]
+    local nodeBdef = core.registered_nodes[nodeB.name]
     if not nodeBdef then return false end
 
     if nodeBdef.buildable_to == false then return false end
@@ -109,11 +109,11 @@ mesecon.register_on_mvps_move(function(moved_nodes)
     if #moved_nodes == 1 then
         for i = 1, #moved_nodes do
             local moved_node = moved_nodes[i]
-            minetest.after(0, function()
-                minetest.check_for_falling(moved_node.oldpos)
-                minetest.check_for_falling(moved_node.pos)
+            core.after(0, function()
+                core.check_for_falling(moved_node.oldpos)
+                core.check_for_falling(moved_node.pos)
             end)
-            local node_def = minetest.registered_nodes[moved_node.node.name]
+            local node_def = core.registered_nodes[moved_node.node.name]
             if node_def and node_def.mesecon and node_def.mesecon.on_mvps_move then
                 node_def.mesecon.on_mvps_move(moved_node.pos, moved_node.node, moved_node.oldpos, moved_node.meta)
             end

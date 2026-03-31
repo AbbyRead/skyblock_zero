@@ -5,10 +5,10 @@
 
 ---@class pipeworks
 pipeworks = {
-    worldpath = minetest.get_worldpath(),
-    modpath = minetest.get_modpath("pipeworks"),
+    worldpath = core.get_worldpath(),
+    modpath = core.get_modpath("pipeworks"),
     logger = function(msg)
-        minetest.log("action", "[pipeworks] " .. msg)
+        core.log("action", "[pipeworks] " .. msg)
     end,
     entity_update_interval = 0.1,
     use_real_entities = true,
@@ -32,4 +32,4 @@ dofile(pipeworks.modpath .. "/wielder.lua")
 dofile(pipeworks.modpath .. "/autocrafter.lua")
 dofile(pipeworks.modpath .. "/teleport_tube.lua")
 dofile(pipeworks.modpath .. "/pattern_storinator.lua")
-minetest.log("info", "Pipeworks loaded!")
+core.log("info", "Pipeworks loaded!")

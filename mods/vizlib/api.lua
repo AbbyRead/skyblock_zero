@@ -68,7 +68,7 @@ local function make_arc(arc, pos, radius, color, name, time, density)
     pos = vector.add(pos, vector.multiply(arc.pos, radius))
     local vel = vector.multiply(arc.vel, radius)
     local acc = vector.multiply(arc.acc, radius)
-    return minetest.add_particlespawner({
+    return core.add_particlespawner({
         playername = name,
         time = time,
         amount = math.ceil(radius * density * 6.0),
@@ -90,7 +90,7 @@ local function make_line(pos1, pos2, color, name, time, density)
     local dir = vector.direction(pos1, pos2)
     local vel = vector.multiply(dir, math.min(distance, 10.0))
     local expt = math.max(distance / 10.0, 1.0)
-    return minetest.add_particlespawner({
+    return core.add_particlespawner({
         playername = name,
         time = time,
         amount = math.ceil(math.min(distance, 10.0) * density * 3.0),
@@ -106,7 +106,7 @@ local function make_line(pos1, pos2, color, name, time, density)
 end
 
 local function make_point(pos, color, name, time, density)
-    return minetest.add_particlespawner({
+    return core.add_particlespawner({
         playername = name,
         time = time,
         amount = density * 2,
@@ -263,6 +263,6 @@ end
 function vizlib.erase_shape(shape)
     if type(shape) ~= "table" or not shape.ids then return end
     for _, id in pairs(shape.ids) do
-        minetest.delete_particlespawner(id)
+        core.delete_particlespawner(id)
     end
 end

@@ -23,7 +23,7 @@ You should have received a copy of the GNU Library General Public
 License along with this program.  If not, see <https://www.gnu.org/licenses/>.
 ]=]
 
-local S = minetest.get_translator("unified_inventory")
+local S = core.get_translator("unified_inventory")
 local ui = unified_inventory
 
 unified_inventory.register_category("organics", {
@@ -78,7 +78,7 @@ local function register_automatic_categorization()
     end
 
     -- Add items by item definition
-    for name, def in pairs(minetest.registered_items) do
+    for name, def in pairs(core.registered_items) do
         local group = def.groups or {}
         if not group.not_in_creative_inventory then
             if group.plant or group.burn or group.ui_bio or group.co2_source or group.soil or group.needs_co2 then

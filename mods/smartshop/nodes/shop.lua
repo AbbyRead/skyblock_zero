@@ -13,7 +13,7 @@ local smartshop_def = {
         choppy = 2,
         oddly_breakable_by_hand = 1,
         smartshop = 1,
-        not_in_creative_inventory = minetest.is_singleplayer() and 1 or 0,
+        not_in_creative_inventory = core.is_singleplayer() and 1 or 0,
     },
     drawtype = "nodebox",
     node_box = {
@@ -25,10 +25,10 @@ local smartshop_def = {
     sunlight_propagates = true,
     light_source = 10,
     on_construct = function(pos)
-        local node = minetest.get_node(pos)
+        local node = core.get_node(pos)
         if node.param2 >= 4 then
             node.param2 = node.param2 % 4
-            minetest.swap_node(pos, node)
+            core.swap_node(pos, node)
         end
     end,
     after_place_node = nodes.after_place_node,
@@ -46,7 +46,7 @@ local smartshop_def = {
         local shop = smartshop.api.get_object(pos)
         if not shop:is_owner(user) then return false end
         node.param2 = new_param2 % 4
-        minetest.swap_node(pos, node)
+        core.swap_node(pos, node)
         smartshop.api.clear_entities(pos)
         smartshop.api.update_entities(shop)
         return true
@@ -66,7 +66,7 @@ local function register_shop_variant(name, overrides)
         variant_def = smartshop_def
     end
 
-    minetest.register_node(name, variant_def)
+    core.register_node(name, variant_def)
     table.insert(smartshop.nodes.shop_node_names, name)
 end
 

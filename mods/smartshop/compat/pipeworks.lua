@@ -2,13 +2,13 @@
 local get_object = smartshop.api.get_object
 
 local function pipeworks_override(itemstring)
-    local def = minetest.registered_nodes[itemstring]
+    local def = core.registered_nodes[itemstring]
     local after_place_node = def.after_place_node
     local after_dig_node = def.after_dig_node
     local groups = table.copy(def.groups)
     groups.tubedevice = 1
     groups.tubedevice_receiver = 1
-    minetest.override_item(itemstring, {
+    core.override_item(itemstring, {
         groups = groups,
         after_place_node = function(pos, placer, itemstack)
             if after_place_node then after_place_node(pos, placer, itemstack) end

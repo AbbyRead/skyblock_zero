@@ -104,7 +104,7 @@ function logic.get_the_get_node_function(id)
         if not range_allowed then
             return false, "The node you are trying to get is too far away or is protected by someone else."
         end
-        return minetest.get_node(pos)
+        return core.get_node(pos)
     end)
 end
 
@@ -169,7 +169,7 @@ local function disk_get(stack, stack_name, slot, stack_meta, disk_name)
             punches_editor = stack_meta:get_int("override_editor") == 1,
             name = disk_name or stack_meta:get_string("description"),
             index = slot,
-            max = minetest.registered_craftitems[stack_name].can_hold,
+            max = core.registered_craftitems[stack_name].can_hold,
         }
     end
 end
@@ -365,7 +365,7 @@ function logic.get_env(initial_pos, initial_meta, id)
             local posdata = logic.id2pos[id]
             if not posdata then error(err_lc_should_be_off) end
             local abs_pos = vector.add(rpos, posdata.pos)
-            return minetest.is_protected(abs_pos, who or owner)
+            return core.is_protected(abs_pos, who or owner)
         end),
         full_traceback = debug.traceback,
         turn_on_machine = libf(function(rpos)
@@ -379,7 +379,7 @@ function logic.get_env(initial_pos, initial_meta, id)
                 return false, "Not a machine."
             end
             if not logic.range_check(pos, abs_pos) then return false, "Can't turn on that, outside of linking range" end
-            return sbz_api.force_turn_on(abs_pos, minetest.get_meta(abs_pos))
+            return sbz_api.force_turn_on(abs_pos, core.get_meta(abs_pos))
         end),
         turn_off_machine = libf(function(rpos)
             if not libox.type_vector(rpos) then return false, "Invalid position." end
@@ -394,7 +394,7 @@ function logic.get_env(initial_pos, initial_meta, id)
             if not logic.range_check(pos, abs_pos) then
                 return false, "Can't turn off that, outside of linking range"
             end
-            return sbz_api.force_turn_off(abs_pos, minetest.get_meta(abs_pos))
+            return sbz_api.force_turn_off(abs_pos, core.get_meta(abs_pos))
         end),
         read_mem = get_read_mem(id),
         write_mem = get_write_mem(id),

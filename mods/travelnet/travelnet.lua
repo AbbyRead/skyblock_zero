@@ -2,7 +2,7 @@ local default_travelnets = {
     {
         nodename = "travelnet:travelnet",
         color = "#ffffff",
-        light_source = minetest.LIGHT_MAX,
+        light_source = core.LIGHT_MAX,
         recipe = travelnet.travelnet_recipe,
     },
 }

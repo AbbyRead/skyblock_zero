@@ -1,5 +1,5 @@
-local get_node = minetest.get_node
-local swap_node = minetest.swap_node
+local get_node = core.get_node
+local swap_node = core.swap_node
 
 local S = smartshop.S
 local api = smartshop.api

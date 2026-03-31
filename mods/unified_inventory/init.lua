@@ -25,8 +25,8 @@ License along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 -- Unified Inventory
 
-local modpath = minetest.get_modpath(minetest.get_current_modname())
-local worldpath = minetest.get_worldpath()
+local modpath = core.get_modpath(core.get_current_modname())
+local worldpath = core.get_worldpath()
 
 -- Data tables definitions
 unified_inventory = {
@@ -60,19 +60,19 @@ unified_inventory = {
     default = "craft",
 
     -- "Lite" mode
-    lite_mode = minetest.settings:get_bool("unified_inventory_lite"),
+    lite_mode = core.settings:get_bool("unified_inventory_lite"),
 
     -- Items automatically added to categories based on item definitions
-    automatic_categorization = (minetest.settings:get_bool("unified_inventory_automatic_categorization") ~= false),
+    automatic_categorization = (core.settings:get_bool("unified_inventory_automatic_categorization") ~= false),
 
     -- Trash enabled
-    trash_enabled = (minetest.settings:get_bool("unified_inventory_trash") ~= false),
+    trash_enabled = (core.settings:get_bool("unified_inventory_trash") ~= false),
     imgscale = 1,
     list_img_offset = 0.13,
     --	standard_background = "bgcolor[#0000]background9[0,0;1,1;ui_formbg_9_sliced.png;true;16]",
     standard_background = "",
-    hide_disabled_buttons = minetest.settings:get_bool("unified_inventory_hide_disabled_buttons", false),
-    hide_uncraftable_items = minetest.settings:get_bool("unified_inventory_hide_uncraftable_items", false),
+    hide_disabled_buttons = core.settings:get_bool("unified_inventory_hide_disabled_buttons", false),
+    hide_uncraftable_items = core.settings:get_bool("unified_inventory_hide_uncraftable_items", false),
 
     version = 5 + math.pi, -- hehe!
 }

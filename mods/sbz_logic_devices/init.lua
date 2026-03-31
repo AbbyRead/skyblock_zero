@@ -1,4 +1,4 @@
-local MP = minetest.get_modpath("sbz_logic_devices")
+local MP = core.get_modpath("sbz_logic_devices")
 dofile(MP .. "/builder.lua")
 dofile(MP .. "/object_detector.lua")
 dofile(MP .. "/formspec_screen.lua")
@@ -7,7 +7,7 @@ dofile(MP .. "/signs_compat.lua")
 dofile(MP .. "/noteblock.lua")
 dofile(MP .. "/button.lua")
 
-local http = minetest.request_http_api()
+local http = core.request_http_api()
 if http ~= nil then loadfile(MP .. "/nic.lua")(http) end
 
 dofile(MP .. "/gpu.lua")

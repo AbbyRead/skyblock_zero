@@ -1,4 +1,4 @@
-local S = minetest.get_translator("areas")
+local S = core.get_translator("areas")
 
 --[[
 The logic concerning 'pos1', 'pos2' and the chat command '/area_pos' originate
@@ -24,11 +24,11 @@ end
 
 local parse_relative_pos
 
-if minetest.parse_relative_number then
+if core.parse_relative_number then
     parse_relative_pos = function(x_str, y_str, z_str, pos)
-        local x = pos and minetest.parse_relative_number(x_str, pos.x) or tonumber(x_str)
-        local y = pos and minetest.parse_relative_number(y_str, pos.y) or tonumber(y_str)
-        local z = pos and minetest.parse_relative_number(z_str, pos.z) or tonumber(z_str)
+        local x = pos and core.parse_relative_number(x_str, pos.x) or tonumber(x_str)
+        local y = pos and core.parse_relative_number(y_str, pos.y) or tonumber(y_str)
+        local z = pos and core.parse_relative_number(z_str, pos.z) or tonumber(z_str)
         if x and y and z then return vector.new(x, y, z) end
     end
 else
@@ -50,7 +50,7 @@ end
 
 local function area_pos_handler(name, param, nr)
     local pos
-    local player = minetest.get_player_by_name(name)
+    local player = core.get_player_by_name(name)
     if player then pos = vector.round(player:get_pos()) end
 
     -- Input parsing
@@ -70,10 +70,10 @@ local function area_pos_handler(name, param, nr)
     else
         areas:setPos2(name, pos)
     end
-    return true, S("Area position @1 set to @2", tostring(nr), minetest.pos_to_string(pos))
+    return true, S("Area position @1 set to @2", tostring(nr), core.pos_to_string(pos))
 end
 
-minetest.register_chatcommand("area_pos1", {
+core.register_chatcommand("area_pos1", {
     params = "[X Y Z|X,Y,Z|X, Y, Z]",
     description = S("Set area protection region position @1 to your" .. " location or the one specified", "1"),
     privs = {},
@@ -82,7 +82,7 @@ minetest.register_chatcommand("area_pos1", {
     end,
 })
 
-minetest.register_chatcommand("area_pos2", {
+core.register_chatcommand("area_pos2", {
     params = "[X Y Z|X,Y,Z|X, Y, Z]",
     description = S("Set area protection region position @1 to your" .. " location or the one specified", "2"),
     func = function(name, param)
@@ -90,7 +90,7 @@ minetest.register_chatcommand("area_pos2", {
     end,
 })
 
-minetest.register_chatcommand("area_pos", {
+core.register_chatcommand("area_pos", {
     params = "set/set1/set2/get",
     description = S(
         "Set area protection region, position 1, or position 2" .. " by punching nodes, or display the region"
@@ -108,12 +108,12 @@ minetest.register_chatcommand("area_pos", {
         elseif param == "get" then -- Display current area positions
             local pos1str, pos2str = S("Position @1:", " 1"), S("Position @1:", " 2")
             if areas.pos1[name] then
-                pos1str = pos1str .. minetest.pos_to_string(areas.pos1[name])
+                pos1str = pos1str .. core.pos_to_string(areas.pos1[name])
             else
                 pos1str = pos1str .. S("<not set>")
             end
             if areas.pos2[name] then
-                pos2str = pos2str .. minetest.pos_to_string(areas.pos2[name])
+                pos2str = pos2str .. core.pos_to_string(areas.pos2[name])
             else
                 pos2str = pos2str .. S("<not set>")
             end
@@ -173,18 +173,18 @@ function areas:setPos2(name, pos)
     end
 end
 
-minetest.register_on_punchnode(function(pos, node, puncher)
+core.register_on_punchnode(function(pos, node, puncher)
     local name = puncher:get_player_name()
     -- Currently setting position
     if name ~= "" and areas.set_pos[name] then
         if areas.set_pos[name] == "pos2" then
             areas:setPos2(name, pos)
             areas.set_pos[name] = nil
-            minetest.chat_send_player(name, S("Position @1 set to @2", "2", minetest.pos_to_string(pos)))
+            core.chat_send_player(name, S("Position @1 set to @2", "2", core.pos_to_string(pos)))
         else
             areas:setPos1(name, pos)
             areas.set_pos[name] = areas.set_pos[name] == "pos1" and "pos2" or nil
-            minetest.chat_send_player(name, S("Position @1 set to @2", "1", minetest.pos_to_string(pos)))
+            core.chat_send_player(name, S("Position @1 set to @2", "1", core.pos_to_string(pos)))
         end
     end
 end)
@@ -205,7 +205,7 @@ function areas:sortPos(pos1, pos2)
     return pos1, pos2
 end
 
-minetest.register_entity("areas:pos1", {
+core.register_entity("areas:pos1", {
     initial_properties = {
         visual = "cube",
         visual_size = { x = 1.1, y = 1.1 },
@@ -224,7 +224,7 @@ minetest.register_entity("areas:pos1", {
     },
 })
 
-minetest.register_entity("areas:pos2", {
+core.register_entity("areas:pos2", {
     initial_properties = {
         visual = "cube",
         visual_size = { x = 1.1, y = 1.1 },

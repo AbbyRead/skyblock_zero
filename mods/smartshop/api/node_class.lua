@@ -1,6 +1,6 @@
-local check_player_privs = minetest.check_player_privs
-local get_meta = minetest.get_meta
-local pos_to_string = minetest.pos_to_string
+local check_player_privs = core.check_player_privs
+local get_meta = core.get_meta
+local pos_to_string = core.pos_to_string
 
 local api = smartshop.api
 
@@ -21,7 +21,7 @@ function node_class:_init(pos)
     if not (pos.x and pos.y and pos.z) then error(dump(pos)) end
     self.pos = pos
     self.meta = get_meta(pos)
-    if not self.meta then smartshop.util.error("could not get node metadata @ %s", minetest.pos_to_string(pos)) end
+    if not self.meta then smartshop.util.error("could not get node metadata @ %s", core.pos_to_string(pos)) end
     inv_class._init(self, self.meta:get_inventory())
 end
 
@@ -59,7 +59,7 @@ function node_class:is_owner(player)
     elseif self:is_private() then
         return player_name == self:get_owner()
     else
-        return not minetest.is_protected(self.pos, player_name)
+        return not core.is_protected(self.pos, player_name)
     end
 end
 
@@ -174,8 +174,8 @@ function node_class:on_metadata_inventory_put(listname, index, stack, player)
         "%s put %q in %s @ %s",
         player:get_player_name(),
         stack:to_string(),
-        minetest.get_node(self.pos).name,
-        minetest.pos_to_string(self.pos)
+        core.get_node(self.pos).name,
+        core.pos_to_string(self.pos)
     )
 end
 
@@ -185,7 +185,7 @@ function node_class:on_metadata_inventory_take(listname, index, stack, player)
         "%s took %q from %s @ %s",
         player:get_player_name(),
         stack:to_string(),
-        minetest.get_node(self.pos).name,
-        minetest.pos_to_string(self.pos)
+        core.get_node(self.pos).name,
+        core.pos_to_string(self.pos)
     )
 end

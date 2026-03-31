@@ -1,8 +1,8 @@
 local S = wrench.translator
 
-local tool_uses = tonumber(minetest.settings:get("wrench.tool_uses")) or 100
+local tool_uses = tonumber(core.settings:get("wrench.tool_uses")) or 100
 
-minetest.register_tool("sbz_wrench:wrench", {
+core.register_tool("sbz_wrench:wrench", {
     description = S("Node Preserver"),
     info_extra = "From the mt-mods/wrench mod!",
     inventory_image = "wrench_tool.png",
@@ -12,7 +12,7 @@ minetest.register_tool("sbz_wrench:wrench", {
         if not picked_up then
             if err_msg then
                 local name = player:get_player_name()
-                minetest.chat_send_player(name, err_msg)
+                core.chat_send_player(name, err_msg)
             end
             return
         end

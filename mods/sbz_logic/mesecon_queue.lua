@@ -170,7 +170,7 @@ local function globalstep_func(dtime)
     end
 end
 
-minetest.register_globalstep(globalstep_func)
+core.register_globalstep(globalstep_func)
 
 function queue:execute(action)
     -- ignore if action queue function name doesn't exist,

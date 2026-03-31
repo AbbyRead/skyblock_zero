@@ -9,7 +9,7 @@ jumpdrive.fleet.update_formspec = function(meta)
 
     if meta:get_int("active") == 1 then
         local jump_index = meta:get_int("jump_index")
-        local jump_list = minetest.deserialize(meta:get_string("jump_list"))
+        local jump_list = core.deserialize(meta:get_string("jump_list"))
 
         meta:set_string("infotext", "Controller active: " .. jump_index .. "/" .. #jump_list)
 

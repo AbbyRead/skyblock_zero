@@ -1,9 +1,9 @@
-local MP = minetest.get_modpath("jumpdrive")
+local MP = core.get_modpath("jumpdrive")
 
-local has_locator_mod = minetest.get_modpath("locator")
-local has_pipeworks_mod = minetest.get_modpath("pipeworks")
-local has_sethome_mod = minetest.get_modpath("sethome")
-local has_areas_mod = minetest.get_modpath("areas")
+local has_locator_mod = core.get_modpath("locator")
+local has_pipeworks_mod = core.get_modpath("pipeworks")
+local has_sethome_mod = core.get_modpath("sethome")
+local has_areas_mod = core.get_modpath("areas")
 if core.get_modpath("travelnet") then dofile(MP .. "/compat/travelnet.lua") end
 if has_areas_mod then dofile(MP .. "/compat/areas.lua") end
 

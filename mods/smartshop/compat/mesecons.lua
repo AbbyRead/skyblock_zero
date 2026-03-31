@@ -7,11 +7,11 @@ local table_copy = table.copy
 --------------------
 
 local function mesecons_override(itemstring)
-    local def = minetest.registered_nodes[itemstring]
+    local def = core.registered_nodes[itemstring]
     local groups = table_copy(def.groups or {})
     local on_timer = def.on_timer
     groups.mesecon = 2
-    minetest.override_item(itemstring, {
+    core.override_item(itemstring, {
         groups = groups,
         on_timer = function(pos, elapsed)
             if on_timer then on_timer(pos, elapsed) end
@@ -105,7 +105,7 @@ end
 smartshop.api.register_on_purchase(function(player, shop, i)
     local pos = shop.pos
     mesecon.receptor_on(pos)
-    minetest.get_node_timer(pos):start(1)
+    core.get_node_timer(pos):start(1)
 
     local send = shop:get_send()
     if send then
@@ -113,7 +113,7 @@ smartshop.api.register_on_purchase(function(player, shop, i)
         local send_mesein = send:get_mesein()
         if send_mesein == 1 or send_mesein == 3 then
             mesecon.receptor_on(send_pos)
-            minetest.get_node_timer(send_pos):start(1)
+            core.get_node_timer(send_pos):start(1)
         end
     end
 
@@ -123,7 +123,7 @@ smartshop.api.register_on_purchase(function(player, shop, i)
         local refill_mesein = refill:get_mesein()
         if refill_mesein == 2 or refill_mesein == 3 then
             mesecon.receptor_on(refill_pos)
-            minetest.get_node_timer(refill_pos):start(1)
+            core.get_node_timer(refill_pos):start(1)
         end
     end
 end)

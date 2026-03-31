@@ -24,7 +24,7 @@ local BLOCKSIZE = 16
 
 -- convert node position --> block hash
 local function hash_blockpos(pos)
-    return minetest.hash_node_position({
+    return core.hash_node_position({
         x = math.floor(pos.x / BLOCKSIZE),
         y = math.floor(pos.y / BLOCKSIZE),
         z = math.floor(pos.z / BLOCKSIZE),
@@ -85,7 +85,7 @@ local function vm_get_or_create_entry(pos)
     local hash = hash_blockpos(pos)
     local tbl = vm_cache[hash]
     if not tbl then
-        tbl = { vm = minetest.get_voxel_manip(pos, pos), dirty = false }
+        tbl = { vm = core.get_voxel_manip(pos, pos), dirty = false }
         vm_cache[hash] = tbl
     end
     return tbl
@@ -94,7 +94,7 @@ end
 -- Gets the node at a given position during a VoxelManipulator-based
 -- transaction.
 function sbz_api.vm_get_node(pos)
-    local hash = minetest.hash_node_position(pos)
+    local hash = core.hash_node_position(pos)
     local node = vm_node_cache[hash]
     if not node then
         node = vm_get_or_create_entry(pos).vm:get_node_at(pos)
@@ -117,7 +117,7 @@ function sbz_api.vm_swap_node(pos, name, update_light)
     vm_update_light = vm_update_light or update_light ~= false
 
     local tbl = vm_get_or_create_entry(pos)
-    local hash = minetest.hash_node_position(pos)
+    local hash = core.hash_node_position(pos)
     local node = vm_node_cache[hash]
     if not node then
         node = tbl.vm:get_node_at(pos)
@@ -143,8 +143,8 @@ function sbz_api.get_node_force(pos)
         if node == nil then
             -- Node is not currently loaded; use a VoxelManipulator to prime
             -- the mapblock cache and try again.
-            minetest.get_voxel_manip(pos, pos)
-            node = minetest.get_node_or_nil(pos)
+            core.get_voxel_manip(pos, pos)
+            node = core.get_node_or_nil(pos)
         end
         return node
     end
@@ -170,6 +170,6 @@ function sbz_api.swap_node_force(pos, name, update_light)
         -- the old node table so we can preserve param2.
         local node = sbz_api.get_node_force(pos)
         node.name = name
-        minetest.swap_node(pos, node)
+        core.swap_node(pos, node)
     end
 end

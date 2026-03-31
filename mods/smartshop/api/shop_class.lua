@@ -1,8 +1,8 @@
-local get_node = minetest.get_node
-local parse_json = minetest.parse_json
-local pos_to_string = minetest.pos_to_string
-local swap_node = minetest.swap_node
-local write_json = minetest.write_json
+local get_node = core.get_node
+local parse_json = core.parse_json
+local pos_to_string = core.pos_to_string
+local swap_node = core.swap_node
+local write_json = core.write_json
 
 local S = smartshop.S
 local get_safe_short_description = futil.get_safe_short_description
@@ -170,7 +170,7 @@ end
 function shop_class:get_purchase_history()
     local history = self.meta:get("purchase_history")
     if history then
-        return minetest.deserialize(history) or { index = 0 }
+        return core.deserialize(history) or { index = 0 }
     else
         return { index = 0 }
     end
@@ -245,7 +245,7 @@ function shop_class:log_purchase(player, i, mechanic)
         }
     end
 
-    self.meta:set_string("purchase_history", minetest.serialize(history))
+    self.meta:set_string("purchase_history", core.serialize(history))
     self.meta:mark_as_private("purchase_history")
 end
 
@@ -444,7 +444,7 @@ end
 function shop_class:on_destruct()
     self:clear_entities()
     for _, itemstring in ipairs(self:get_refund()) do
-        minetest.add_item(self.pos, itemstring)
+        core.add_item(self.pos, itemstring)
     end
 end
 

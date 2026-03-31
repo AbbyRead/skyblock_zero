@@ -29,7 +29,7 @@ playereffects.inactive_effects = {}
 playereffects.last_effect_id = 0
 
 --[=[ Include settings ]=]
-dofile(minetest.get_modpath("playereffects") .. "/settings.lua")
+dofile(core.get_modpath("playereffects") .. "/settings.lua")
 
 -- defaults
 if playereffects.use_hud == nil then playereffects.use_hud = true end
@@ -38,19 +38,19 @@ if playereffects.autosave_time == nil then playereffects.autosave_time = 10 end
 
 --[=[ Load inactive_effects and last_effect_id from playereffects.mt, if this file exists  ]=]
 do
-    local filepath = minetest.get_worldpath() .. "/playereffects.mt"
+    local filepath = core.get_worldpath() .. "/playereffects.mt"
     local file = io.open(filepath, "r")
     if file then
-        minetest.log("action", "[playereffects] playereffects.mt opened.")
+        core.log("action", "[playereffects] playereffects.mt opened.")
         local string = file:read()
         io.close(file)
         if string ~= nil then
-            local savetable = minetest.deserialize(string)
+            local savetable = core.deserialize(string)
             playereffects.inactive_effects = savetable.inactive_effects
-            minetest.log("action", "[playereffects] playereffects.mt successfully read.")
-            minetest.log("verbose", "[playereffects] inactive_effects = " .. dump(playereffects.inactive_effects))
+            core.log("action", "[playereffects] playereffects.mt successfully read.")
+            core.log("verbose", "[playereffects] inactive_effects = " .. dump(playereffects.inactive_effects))
             playereffects.last_effect_id = savetable.last_effect_id
-            minetest.log("verbose", "[playereffects] last_effect_id = " .. dump(playereffects.last_effect_id))
+            core.log("verbose", "[playereffects] last_effect_id = " .. dump(playereffects.last_effect_id))
         end
     end
 end
@@ -95,7 +95,7 @@ function playereffects.register_effect_type(
     effect_type.repeat_interval = repeat_interval
 
     playereffects.effect_types[effect_type_id] = effect_type
-    minetest.log("action", "[playereffects] Effect type " .. effect_type_id .. " registered!")
+    core.log("action", "[playereffects] Effect type " .. effect_type_id .. " registered!")
 end
 
 function playereffects.apply_effect_type(effect_type_id, duration, player, repeat_interval_time_left)
@@ -107,7 +107,7 @@ function playereffects.apply_effect_type(effect_type_id, duration, player, repea
         end
     end
     if is_player == false then
-        minetest.log(
+        core.log(
             "error",
             "[playereffects] Attempted to apply effect type " .. effect_type_id .. " to a non-player!"
         )
@@ -127,7 +127,7 @@ function playereffects.apply_effect_type(effect_type_id, duration, player, repea
     if playereffects.effect_types[effect_type_id].repeat_interval == nil then
         local status = playereffects.effect_types[effect_type_id].apply(player)
         if status == false then
-            minetest.log(
+            core.log(
                 "action",
                 "[playereffects] Attempt to apply effect type "
                     .. effect_type_id
@@ -198,7 +198,7 @@ function playereffects.apply_effect_type(effect_type_id, duration, player, repea
     playereffects.effects[effect_id] = effect
 
     if repeat_interval ~= nil then
-        minetest.after(
+        core.after(
             repeat_interval_time_left,
             playereffects.repeater,
             effect_id,
@@ -207,7 +207,7 @@ function playereffects.apply_effect_type(effect_type_id, duration, player, repea
             playereffects.effect_types[effect_type_id].apply
         )
     else
-        minetest.after(duration, function(effect_id)
+        core.after(duration, function(effect_id)
             playereffects.cancel_effect(effect_id)
         end, effect_id)
     end
@@ -228,7 +228,7 @@ function playereffects.repeater(effect_id, repetitions, player, apply)
             local repeat_interval = playereffects.effect_types[effect.effect_type_id].repeat_interval
             effect.repeat_interval_time_left = repeat_interval
             effect.repeat_interval_start_time = os.time()
-            minetest.after(repeat_interval, playereffects.repeater, effect_id, repetitions, player, apply)
+            core.after(repeat_interval, playereffects.repeater, effect_id, repetitions, player, apply)
         end
     end
 end
@@ -272,7 +272,7 @@ end
 function playereffects.cancel_effect(effect_id)
     local effect = playereffects.effects[effect_id]
     if effect ~= nil then
-        local player = minetest.get_player_by_name(effect.playername)
+        local player = core.get_player_by_name(effect.playername)
         local hudinfo = playereffects.hudinfos[effect.playername][effect_id]
         if hudinfo ~= nil then
             if hudinfo.text_id ~= nil then player:hud_remove(hudinfo.text_id) end
@@ -285,7 +285,7 @@ function playereffects.cancel_effect(effect_id)
 end
 
 function playereffects.get_player_effects(playername)
-    if minetest.get_player_by_name(playername) ~= nil then
+    if core.get_player_by_name(playername) ~= nil then
         local effects = {}
         for k, v in pairs(playereffects.effects) do
             if v.playername == playername then table.insert(effects, v) end
@@ -342,22 +342,22 @@ function playereffects.save_to_file()
     savetable.inactive_effects = inactive_effects
     savetable.last_effect_id = playereffects.last_effect_id
 
-    local savestring = minetest.serialize(savetable)
+    local savestring = core.serialize(savetable)
 
-    local filepath = minetest.get_worldpath() .. "/playereffects.mt"
+    local filepath = core.get_worldpath() .. "/playereffects.mt"
     local file = io.open(filepath, "w")
     if file then
         file:write(savestring)
         io.close(file)
-        minetest.log("info", "[playereffects] Wrote playereffects data into " .. filepath .. ".")
+        core.log("info", "[playereffects] Wrote playereffects data into " .. filepath .. ".")
     else
-        minetest.log("error", "[playereffects] Failed to write playereffects data into " .. filepath .. ".")
+        core.log("error", "[playereffects] Failed to write playereffects data into " .. filepath .. ".")
     end
 end
 
 --[=[ Callbacks ]=]
 --[[ Cancel all effects on player death ]]
-minetest.register_on_dieplayer(function(player)
+core.register_on_dieplayer(function(player)
     local effects = playereffects.get_player_effects(player:get_player_name())
     for e = 1, #effects do
         if playereffects.effect_types[effects[e].effect_type_id].cancel_on_death == true then
@@ -366,7 +366,7 @@ minetest.register_on_dieplayer(function(player)
     end
 end)
 
-minetest.register_on_leaveplayer(function(player)
+core.register_on_leaveplayer(function(player)
     local leave_time = os.time()
     local playername = player:get_player_name()
     local effects = playereffects.get_player_effects(playername)
@@ -383,12 +383,12 @@ minetest.register_on_leaveplayer(function(player)
     end
 end)
 
-minetest.register_on_shutdown(function()
-    minetest.log("info", "[playereffects] Server shuts down. Rescuing data into playereffects.mt")
+core.register_on_shutdown(function()
+    core.log("info", "[playereffects] Server shuts down. Rescuing data into playereffects.mt")
     playereffects.save_to_file()
 end)
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
     local playername = player:get_player_name()
 
     -- load all the effects again (if any)
@@ -408,14 +408,14 @@ end)
 
 playereffects.globalstep_timer = 0
 playereffects.autosave_timer = 0
-minetest.register_globalstep(function(dtime)
+core.register_globalstep(function(dtime)
     playereffects.globalstep_timer = playereffects.globalstep_timer + dtime
     playereffects.autosave_timer = playereffects.autosave_timer + dtime
     -- Update HUDs of all players, modified in sbz so that it updates faster
     if playereffects.globalstep_timer >= 0.1 then
         playereffects.globalstep_timer = 0
 
-        local players = minetest.get_connected_players()
+        local players = core.get_connected_players()
         for p = 1, #players do
             playereffects.hud_update(players[p])
         end
@@ -423,7 +423,7 @@ minetest.register_globalstep(function(dtime)
     -- Autosave into file
     if playereffects.use_autosave == true and playereffects.autosave_timer >= playereffects.autosave_time then
         playereffects.autosave_timer = 0
-        minetest.log("info", "[playereffects] Autosaving mod data to playereffects.mt ...")
+        core.log("info", "[playereffects] Autosaving mod data to playereffects.mt ...")
         playereffects.save_to_file()
     end
 end)

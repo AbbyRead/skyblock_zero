@@ -1,11 +1,11 @@
 local v_add = vector.add
 local v_mul = vector.multiply
 
-local add_entity = minetest.add_entity
-local get_node = minetest.get_node
-local pos_to_string = minetest.pos_to_string
-local serialize = minetest.serialize
-local deserialize = minetest.deserialize
+local add_entity = core.add_entity
+local get_node = core.get_node
+local pos_to_string = core.pos_to_string
+local serialize = core.serialize
+local deserialize = core.deserialize
 
 local ss_error = smartshop.util.error
 
@@ -21,7 +21,7 @@ local element_offset = {
     vector.new(0.1, 0, 0),
 }
 
-minetest.register_entity("smartshop:quad_upright_sprite", {
+core.register_entity("smartshop:quad_upright_sprite", {
     initial_properties = {
         hp_max = 1,
         visual = "upright_sprite",

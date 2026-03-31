@@ -1,6 +1,6 @@
 local f = string.format
-local F = minetest.formspec_escape
-local show_formspec = minetest.show_formspec
+local F = core.formspec_escape
+local show_formspec = core.show_formspec
 
 local S = smartshop.S
 local api = smartshop.api
@@ -30,10 +30,10 @@ end
 function api.close_formspec(player)
     local player_name = player:get_player_name()
     pos_by_player_name[player_name] = nil
-    minetest.close_formspec(player_name, "smartshop:form")
+    core.close_formspec(player_name, "smartshop:form")
 end
 
-minetest.register_on_leaveplayer(function(player)
+core.register_on_leaveplayer(function(player)
     api.close_formspec(player)
 end)
 
@@ -48,7 +48,7 @@ function api.on_player_receive_fields(player, formname, fields)
     end
 end
 
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
     return api.on_player_receive_fields(player, formname, fields)
 end)
 
@@ -182,7 +182,7 @@ function api.build_client_formspec(shop)
                 )
             else
                 local item_name = give_stack:get_name()
-                local def = minetest.registered_items[item_name]
+                local def = core.registered_items[item_name]
                 local description
                 if def then
                     description = def.short_description or def.description or def.name
@@ -219,7 +219,7 @@ function api.build_client_formspec(shop)
                 )
             else
                 local item_name = pay_stack:get_name()
-                local def = minetest.registered_items[item_name]
+                local def = core.registered_items[item_name]
                 local description
                 if def then
                     description = def.short_description or def.description or def.name

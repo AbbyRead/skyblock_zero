@@ -25,7 +25,7 @@ limitations under the License.
 -- Any documentation here are internal details, please avoid using them in your
 -- mod.
 
-local modpath = minetest.get_modpath(minetest.get_current_modname()) .. "/"
+local modpath = core.get_modpath(core.get_current_modname()) .. "/"
 
 player_monoids = {}
 
@@ -67,7 +67,7 @@ local function monoid(def)
 
     setmetatable(mon, mon_meta)
 
-    minetest.register_on_leaveplayer(function(player)
+    core.register_on_leaveplayer(function(player)
         local p_name = player:get_player_name()
         p_map[p_name] = nil
         v_cache[p_name] = nil

@@ -1,6 +1,6 @@
 local logic = sbz_api.logic
 
-local M = minetest.get_meta
+local M = core.get_meta
 local libox_coroutine = libox.coroutine
 local active_sandboxes = libox_coroutine.active_sandboxes
 
@@ -93,7 +93,7 @@ end
 -- stuff that happens after the run
 
 ---@type function, function
-local transport_items = loadfile(minetest.get_modpath("sbz_logic") .. "/item_transport.lua")()
+local transport_items = loadfile(core.get_modpath("sbz_logic") .. "/item_transport.lua")()
 
 logic.post_runs = {
     ["wait"] = {

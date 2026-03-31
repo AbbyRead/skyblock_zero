@@ -1,4 +1,4 @@
-if minetest.get_modpath("default") then
+if core.get_modpath("default") then
     local default_fences = {
         "default:fence_wood",
         "default:fence_acacia_wood",
@@ -8,22 +8,22 @@ if minetest.get_modpath("default") then
     }
 
     for _, n in ipairs(default_fences) do
-        minetest.override_item(n, {
+        core.override_item(n, {
             check_for_pole = true,
         })
     end
 end
 
-if minetest.get_modpath("cottages") then
-    local cbox = table.copy(minetest.registered_items["cottages:table"].node_box)
-    minetest.override_item("cottages:table", {
+if core.get_modpath("cottages") then
+    local cbox = table.copy(core.registered_items["cottages:table"].node_box)
+    core.override_item("cottages:table", {
         check_for_pole = true,
         selection_box = cbox,
     })
 end
 
-if minetest.get_modpath("prefab_redo") then
-    minetest.override_item("prefab_redo:concrete_railing", {
+if core.get_modpath("prefab_redo") then
+    core.override_item("prefab_redo:concrete_railing", {
         check_for_pole = true,
         selection_box = {
             type = "connected",
@@ -37,7 +37,7 @@ if minetest.get_modpath("prefab_redo") then
     })
 end
 
-if minetest.get_modpath("streetspoles") then
+if core.get_modpath("streetspoles") then
     local htj_north = {
         [1] = true,
         [3] = true,
@@ -110,7 +110,7 @@ if minetest.get_modpath("streetspoles") then
         [15] = true,
     }
 
-    minetest.override_item("streets:bigpole", {
+    core.override_item("streets:bigpole", {
         check_for_pole = function(pos, node, def, ppos, pnode, pdef)
             if
                 pnode.param2 < 4
@@ -145,7 +145,7 @@ if minetest.get_modpath("streetspoles") then
         end,
     })
 
-    minetest.override_item("streets:bigpole_tjunction", {
+    core.override_item("streets:bigpole_tjunction", {
         check_for_pole = function(pos, node, def, ppos, pnode, pdef)
             if def.paramtype2 == "wallmounted" then
                 if
@@ -192,8 +192,8 @@ if minetest.get_modpath("streetspoles") then
     })
 end
 
-if minetest.get_modpath("streetlamps") then
-    minetest.override_item("streets:streetlamp_basic_top_on", {
+if core.get_modpath("streetlamps") then
+    core.override_item("streets:streetlamp_basic_top_on", {
         selection_box = {
             type = "fixed",
             fixed = {

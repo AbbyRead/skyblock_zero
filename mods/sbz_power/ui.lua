@@ -98,7 +98,7 @@ local function bar(consumed, max, x, y, w, h, title, tooltip_text)
         y,
         w,
         h + title_off,
-        minetest.formspec_escape(tooltip_text),
+        core.formspec_escape(tooltip_text),
         w,
         h + title_off, -- first box
         small_x - offd,

@@ -1,25 +1,25 @@
 -- This file contains functions to convert from
 -- the old areas format and other compatability code.
-local S = minetest.get_translator("areas")
+local S = core.get_translator("areas")
 
-minetest.register_chatcommand("legacy_load_areas", {
+core.register_chatcommand("legacy_load_areas", {
     params = S("<version>"),
     description = S("Loads, converts, and saves the areas from" .. " a legacy save file."),
     privs = { areas = true, server = true },
     func = function(name, param)
-        minetest.chat_send_player(name, S("Converting areas…"))
+        core.chat_send_player(name, S("Converting areas…"))
         local version = tonumber(param)
         if version == 0 then
             local err = areas:node_ownership_load()
             if err then
-                minetest.chat_send_player(name, S("Error loading legacy file: @1", err))
+                core.chat_send_player(name, S("Error loading legacy file: @1", err))
                 return
             end
         else
-            minetest.chat_send_player(name, S("Invalid version number. (0 allowed)"))
+            core.chat_send_player(name, S("Invalid version number. (0 allowed)"))
             return
         end
-        minetest.chat_send_player(name, S("Legacy file loaded."))
+        core.chat_send_player(name, S("Legacy file loaded."))
 
         for k, area in pairs(areas.areas) do
             -- New position format
@@ -37,15 +37,15 @@ minetest.register_chatcommand("legacy_load_areas", {
             -- Remove ID
             area.id = nil
         end
-        minetest.chat_send_player(name, S("Table format updated."))
+        core.chat_send_player(name, S("Table format updated."))
 
         areas:save()
-        minetest.chat_send_player(name, S("Converted areas saved. Done."))
+        core.chat_send_player(name, S("Converted areas saved. Done."))
     end,
 })
 
 function areas:node_ownership_load()
-    local filename = minetest.get_worldpath() .. "/owners.tbl"
+    local filename = core.get_worldpath() .. "/owners.tbl"
     local tables, err
     tables, err = loadfile(filename)
     if err then return err end
@@ -79,7 +79,7 @@ end
 
 -- Checks if a node is owned by you
 function areas.isNodeOwner(pos, name)
-    if minetest.check_player_privs(name, areas.adminPrivs) then return true end
+    if core.check_player_privs(name, areas.adminPrivs) then return true end
     for id, area in pairs(areas:getAreasAtPos(pos)) do
         if name == area.owner then return true end
     end
