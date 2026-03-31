@@ -468,7 +468,6 @@ It might behave weirdly with super powered lamps, be aware of that.
 ### Meta
 
 Requires: qid_phlogiston_fuser
-
 <!-- ## Clay
 
 ### Text
@@ -478,7 +477,6 @@ Clay is a precursor. It has no particular use.
 ### Meta
 
 Requires: qid_crusher, qid_liquid_water -->
-
 ## Firmament
 ### ID: qid_firmament
 

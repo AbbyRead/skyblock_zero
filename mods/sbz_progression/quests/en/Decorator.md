@@ -118,7 +118,6 @@ Requires: qid_a_bigger_platform, qid_matter_plates
 
 ## Emitter Imitators
 ### ID: qid_emitter_imitators
-
 ### Text
 
 Emitter Imitators are decorative nodes providing light.  
@@ -203,7 +202,7 @@ More fancy traditional bricks to build with.
 
 ### Meta
 
-Requires: qid_clay
+Requires: qid_dirt
 
 ## Mystery Terrarium
 ### ID: qid_mystery_terrarium
