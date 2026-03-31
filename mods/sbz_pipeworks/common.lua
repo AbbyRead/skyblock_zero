@@ -7,30 +7,32 @@ if core.get_modpath("unified_inventory") or not core.settings:get_bool("creative
     pipeworks.expect_infinite_stacks = false
 end
 
+-- stylua: ignore
 pipeworks.meseadjlist = {
-    { x = 0, y = 0, z = 1 },
-    { x = 0, y = 0, z = -1 },
-    { x = 0, y = 1, z = 0 },
-    { x = 0, y = -1, z = 0 },
-    { x = 1, y = 0, z = 0 },
-    { x = -1, y = 0, z = 0 },
+    { x =  0, y =  0, z =  1 },
+    { x =  0, y =  0, z = -1 },
+    { x =  0, y =  1, z =  0 },
+    { x =  0, y = -1, z =  0 },
+    { x =  1, y =  0, z =  0 },
+    { x = -1, y =  0, z =  0 },
 }
 
+-- stylua: ignore
 pipeworks.rules_all = {
-    { x = 0, y = 0, z = 1 },
-    { x = 0, y = 0, z = -1 },
-    { x = 1, y = 0, z = 0 },
-    { x = -1, y = 0, z = 0 },
-    { x = 0, y = 1, z = 1 },
-    { x = 0, y = 1, z = -1 },
-    { x = 1, y = 1, z = 0 },
-    { x = -1, y = 1, z = 0 },
-    { x = 0, y = -1, z = 1 },
-    { x = 0, y = -1, z = -1 },
-    { x = 1, y = -1, z = 0 },
-    { x = -1, y = -1, z = 0 },
-    { x = 0, y = 1, z = 0 },
-    { x = 0, y = -1, z = 0 },
+    { x =  0, y =  0, z =  1 },
+    { x =  0, y =  0, z = -1 },
+    { x =  1, y =  0, z =  0 },
+    { x = -1, y =  0, z =  0 },
+    { x =  0, y =  1, z =  1 },
+    { x =  0, y =  1, z = -1 },
+    { x =  1, y =  1, z =  0 },
+    { x = -1, y =  1, z =  0 },
+    { x =  0, y = -1, z =  1 },
+    { x =  0, y = -1, z = -1 },
+    { x =  1, y = -1, z =  0 },
+    { x = -1, y = -1, z =  0 },
+    { x =  0, y =  1, z =  0 },
+    { x =  0, y = -1, z =  0 },
 }
 
 pipeworks.button_off = {

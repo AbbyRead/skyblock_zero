@@ -28,12 +28,14 @@ jumpdrive.simulate_jump = function(pos, player, show_marker)
     local target_pos1 = vector.subtract(targetPos, radius_vector)
     local target_pos2 = vector.add(targetPos, radius_vector)
 
+    -- stylua: ignore start
     local x_overlap = (target_pos1.x <= source_pos2.x and target_pos1.x >= source_pos1.x)
-        or (target_pos2.x <= source_pos2.x and target_pos2.x >= source_pos1.x)
+                   or (target_pos2.x <= source_pos2.x and target_pos2.x >= source_pos1.x)
     local y_overlap = (target_pos1.y <= source_pos2.y and target_pos1.y >= source_pos1.y)
-        or (target_pos2.y <= source_pos2.y and target_pos2.y >= source_pos1.y)
+                   or (target_pos2.y <= source_pos2.y and target_pos2.y >= source_pos1.y)
     local z_overlap = (target_pos1.z <= source_pos2.z and target_pos1.z >= source_pos1.z)
-        or (target_pos2.z <= source_pos2.z and target_pos2.z >= source_pos1.z)
+                   or (target_pos2.z <= source_pos2.z and target_pos2.z >= source_pos1.z)
+    -- stylua: ignore stop
 
     if x_overlap and y_overlap and z_overlap then
         return false, S("Error: jump into itself! extend your jump target")
@@ -168,15 +170,16 @@ jumpdrive.execute_jump = function(pos, player)
     core.log("action", "[jumpdrive] jump took " .. time_micros .. " us")
 
     -- show animation in source
+    -- stylua: ignore
     core.add_particlespawner({
         amount = 200,
         time = 2,
         minpos = source_pos1,
         maxpos = source_pos2,
         minvel = { x = -2, y = -2, z = -2 },
-        maxvel = { x = 2, y = 2, z = 2 },
+        maxvel = { x =  2, y =  2, z =  2 },
         minacc = { x = -3, y = -3, z = -3 },
-        maxacc = { x = 3, y = 3, z = 3 },
+        maxacc = { x =  3, y =  3, z =  3 },
         minexptime = 0.1,
         maxexptime = 5,
         minsize = 1,
@@ -186,15 +189,16 @@ jumpdrive.execute_jump = function(pos, player)
     })
 
     -- show animation in target
+    -- stylua: ignore
     core.add_particlespawner({
         amount = 200,
         time = 2,
         minpos = target_pos1,
         maxpos = target_pos2,
         minvel = { x = -2, y = -2, z = -2 },
-        maxvel = { x = 2, y = 2, z = 2 },
+        maxvel = { x =  2, y =  2, z =  2 },
         minacc = { x = -3, y = -3, z = -3 },
-        maxacc = { x = 3, y = 3, z = 3 },
+        maxacc = { x =  3, y =  3, z =  3 },
         minexptime = 0.1,
         maxexptime = 5,
         minsize = 1,

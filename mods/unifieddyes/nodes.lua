@@ -55,14 +55,15 @@ core.register_node(
         info_extra = "It's a line on the ground",
         groups = { matter = 1, antimatter = 1, charged = 1 },
         connects_to = { "unifieddyes:colorium_ground_line" },
+        -- stylua: ignore
         node_box = {
             type = "connected",
-            fixed = { -full_m_width, -full, -full_m_width, full_m_width, full_m_height, full_m_width },
-            connect_top = { -full_m_width, -full, -full_m_width, full_m_width, full, full_m_width },
-            connect_front = { -full_m_width, -full, -full, full_m_width, full_m_height, full_m_width },
-            connect_back = { -full_m_width, -full, -full_m_width, full_m_width, full_m_height, full },
-            connect_left = { -full, -full, -full_m_width, full_m_width, full_m_height, full_m_width },
-            connect_right = { -full_m_width, -full, -full_m_width, full, full_m_height, full_m_width },
+            fixed         = { -full_m_width, -full, -full_m_width, full_m_width, full_m_height, full_m_width },
+            connect_top   = { -full_m_width, -full, -full_m_width, full_m_width, full,          full_m_width },
+            connect_front = { -full_m_width, -full, -full,         full_m_width, full_m_height, full_m_width },
+            connect_back  = { -full_m_width, -full, -full_m_width, full_m_width, full_m_height, full         },
+            connect_left  = { -full,         -full, -full_m_width, full_m_width, full_m_height, full_m_width },
+            connect_right = { -full_m_width, -full, -full_m_width, full,         full_m_height, full_m_width },
         },
     })
 )

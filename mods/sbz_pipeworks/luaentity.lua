@@ -282,11 +282,12 @@ function luaentity.add_entity(pos, name)
 
     luaentity.entities_index = index
 
+    -- stylua: ignore
     local entity = {
         name = name,
         _id = index,
         _pos = vector.new(pos),
-        _velocity = { x = 0, y = 0, z = 0 },
+        _velocity     = { x = 0, y = 0, z = 0 },
         _acceleration = { x = 0, y = 0, z = 0 },
         _attached_entities = {},
     }

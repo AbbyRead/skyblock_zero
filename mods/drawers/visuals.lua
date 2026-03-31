@@ -135,24 +135,25 @@ function drawers.spawn_visuals(pos)
         local fdir2
         local fdir3
         local fdir4
+        -- stylua: ignore
         if facedir(node.param2) == 2 then
-            fdir1 = vector.new(-bdir.x + 0.5, 0.5, -bdir.z)
-            fdir2 = vector.new(-bdir.x - 0.5, 0.5, -bdir.z)
+            fdir1 = vector.new(-bdir.x + 0.5,  0.5, -bdir.z)
+            fdir2 = vector.new(-bdir.x - 0.5,  0.5, -bdir.z)
             fdir3 = vector.new(-bdir.x + 0.5, -0.5, -bdir.z)
             fdir4 = vector.new(-bdir.x - 0.5, -0.5, -bdir.z)
         elseif facedir(node.param2) == 0 then
-            fdir1 = vector.new(-bdir.x - 0.5, 0.5, -bdir.z)
-            fdir2 = vector.new(-bdir.x + 0.5, 0.5, -bdir.z)
+            fdir1 = vector.new(-bdir.x - 0.5,  0.5, -bdir.z)
+            fdir2 = vector.new(-bdir.x + 0.5,  0.5, -bdir.z)
             fdir3 = vector.new(-bdir.x - 0.5, -0.5, -bdir.z)
             fdir4 = vector.new(-bdir.x + 0.5, -0.5, -bdir.z)
         elseif facedir(node.param2) == 1 then
-            fdir1 = vector.new(-bdir.x, 0.5, -bdir.z + 0.5)
-            fdir2 = vector.new(-bdir.x, 0.5, -bdir.z - 0.5)
+            fdir1 = vector.new(-bdir.x,  0.5, -bdir.z + 0.5)
+            fdir2 = vector.new(-bdir.x,  0.5, -bdir.z - 0.5)
             fdir3 = vector.new(-bdir.x, -0.5, -bdir.z + 0.5)
             fdir4 = vector.new(-bdir.x, -0.5, -bdir.z - 0.5)
         else
-            fdir1 = vector.new(-bdir.x, 0.5, -bdir.z - 0.5)
-            fdir2 = vector.new(-bdir.x, 0.5, -bdir.z + 0.5)
+            fdir1 = vector.new(-bdir.x,  0.5, -bdir.z - 0.5)
+            fdir2 = vector.new(-bdir.x,  0.5, -bdir.z + 0.5)
             fdir3 = vector.new(-bdir.x, -0.5, -bdir.z - 0.5)
             fdir4 = vector.new(-bdir.x, -0.5, -bdir.z + 0.5)
         end

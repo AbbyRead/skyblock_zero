@@ -31,13 +31,14 @@ local hash = core.hash_node_position
 
 local stack = {}
 
+-- stylua: ignore
 local wallmounted_to_dir = {
-    [0] = { x = 0, y = 1, z = 0 },
-    [1] = { x = 0, y = -1, z = 0 },
-    [2] = { x = 1, y = 0, z = 0 },
-    [3] = { x = -1, y = 0, z = 0 },
-    [4] = { x = 0, y = 0, z = 1 },
-    [5] = { x = 0, y = 0, z = -1 },
+    [0] = { x =  0,  y =  1,  z =  0 },
+    [1] = { x =  0,  y = -1,  z =  0 },
+    [2] = { x =  1,  y =  0,  z =  0 },
+    [3] = { x = -1,  y =  0,  z =  0 },
+    [4] = { x =  0,  y =  0,  z =  1 },
+    [5] = { x =  0,  y =  0,  z = -1 },
 }
 
 local function iter_around(pos, rope, filter_logic, added_priority, seen, net_id)
@@ -445,15 +446,16 @@ listring[]
             tubedevice_receiver = 1,
             tubedevice = 1,
         },
+        -- stylua: ignore
         node_box = {
             type = "connected",
             disconnected = wire(wire_size),
-            connect_top = wire(wire_size, "top"),
+            connect_top    = wire(wire_size, "top"),
             connect_bottom = wire(wire_size, "bottom"),
-            connect_front = wire(wire_size, "front"),
-            connect_back = wire(wire_size, "back"),
-            connect_left = wire(wire_size, "left"),
-            connect_right = wire(wire_size, "right"),
+            connect_front  = wire(wire_size, "front"),
+            connect_back   = wire(wire_size, "back"),
+            connect_left   = wire(wire_size, "left"),
+            connect_right  = wire(wire_size, "right"),
         },
         use_texture_alpha = "clip",
         tube = {

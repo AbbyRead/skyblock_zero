@@ -40,15 +40,15 @@ do -- Drawer node box scope
     local trim_thickness = 1 / 16 -- trim thickness
     local H = 0.5 -- center to edge is half (8/16)
     local T = H - trim_thickness -- center to trim is 7/16
-
+    -- stylua: ignore
     drawers.node_box_simple = {
-        --  { x1, y1, z1, x2, y2, z2 }
-        --  --------------------------
-        { -H, -H, -T, H, H, H }, -- main block, slightly inset block
-        { -H, -H, -H, -T, H, -T }, -- left-side   16th-of-node sized bar
-        { T, -H, -H, H, H, -T }, -- right-side  16th-of-node sized bar
-        { -T, T, -H, T, H, -T }, -- top-side    16th-of-node sized bar
-        { -T, -H, -H, T, -T, -T }, -- bottom-side 16th-of-node sized bar
+    --  { x1, y1, z1, x2, y2, z2 }
+    --  --------------------------
+        { -H, -H, -T,  H,  H,  H }, -- main block, slightly inset block
+        { -H, -H, -H, -T,  H, -T }, -- left-side   16th-of-node sized bar
+        {  T, -H, -H,  H,  H, -T }, -- right-side  16th-of-node sized bar
+        { -T,  T, -H,  T,  H, -T }, -- top-side    16th-of-node sized bar
+        { -T, -H, -H,  T, -T, -T }, -- bottom-side 16th-of-node sized bar
     }
 end
 
@@ -58,13 +58,14 @@ drawers.drawer_formspec = "size[9,6.7]"
     .. "listring[context;upgrades]"
     .. "listring[current_player;main]"
 
+-- stylua: ignore
 local neighbor_node_offsets = {
-    { x = 1, y = 0, z = 0 }, -- East
-    { x = -1, y = 0, z = 0 }, -- West
-    { x = 0, y = 1, z = 0 }, -- Up
-    { x = 0, y = -1, z = 0 }, -- Down
-    { x = 0, y = 0, z = 1 }, -- North
-    { x = 0, y = 0, z = -1 }, -- South
+    { x =  1,  y =  0,  z =  0 }, -- East
+    { x = -1,  y =  0,  z =  0 }, -- West
+    { x =  0,  y =  1,  z =  0 }, -- Up
+    { x =  0,  y = -1,  z =  0 }, -- Down
+    { x =  0,  y =  0,  z =  1 }, -- North
+    { x =  0,  y =  0,  z = -1 }, -- South
 }
 
 -- construct drawer

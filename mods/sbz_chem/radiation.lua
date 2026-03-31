@@ -339,14 +339,15 @@ core.register_node("sbz_chem:radioactive_water", {
     drowning = 6,
 })
 
+-- stylua: ignore
 local positions = {
-    { -1, 1, -1 },
-    { 0, 1, -1 },
-    { -1, 1, 0 },
+    { -1,  1, -1 },
+    {  0,  1, -1 },
+    { -1,  1,  0 },
 
-    { 1, 1, 1 },
-    { 0, 1, 1 },
-    { 1, 1, 0 },
+    {  1,  1,  1 },
+    {  0,  1,  1 },
+    {  1,  1,  0 },
 }
 
 core.register_abm({

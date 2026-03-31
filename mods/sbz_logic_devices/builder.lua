@@ -203,14 +203,15 @@ listring[]
         local idef = core.registered_items
 
         local vn = vector.new
+        -- stylua: ignore
         local valid_dirs = {
-            ["up"] = vn(0, 1, 0),
-            ["down"] = vn(0, -1, 0),
-            ["east"] = vn(1, 0, 0),
-            ["west"] = vn(-1, 0, 0),
-            ["south"] = vn(0, 0, -1),
-            ["north"] = vn(0, 0, 1),
-            ["no_dir"] = vn(0, 0, 0),
+            ["up"]     = vn(  0,  1,  0 ),
+            ["down"]   = vn(  0, -1,  0 ),
+            ["east"]   = vn(  1,  0,  0 ),
+            ["west"]   = vn( -1,  0,  0 ),
+            ["south"]  = vn(  0,  0, -1 ),
+            ["north"]  = vn(  0,  0,  1 ),
+            ["no_dir"] = vn(  0,  0,  0 ),
         }
 
         local function inner_loop(i)

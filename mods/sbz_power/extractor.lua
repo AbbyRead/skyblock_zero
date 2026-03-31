@@ -36,15 +36,16 @@ sbz_api.register_machine("sbz_power:simple_matter_extractor", {
         if inv:room_for_item("main", itemstack) then
             inv:add_item("main", itemstack)
 
+            -- stylua: ignore
             core.add_particlespawner({
                 amount = 10,
                 time = 1,
                 minpos = { x = pos.x - 0.5, y = pos.y - 0.5, z = pos.z - 0.5 },
                 maxpos = { x = pos.x + 0.5, y = pos.y + 0.5, z = pos.z + 0.5 },
                 minvel = { x = -2, y = -2, z = -2 },
-                maxvel = { x = 2, y = 2, z = 2 },
-                minacc = { x = 0, y = 0, z = 0 },
-                maxacc = { x = 0, y = 0, z = 0 },
+                maxvel = { x =  2, y =  2, z =  2 },
+                minacc = { x =  0, y =  0, z =  0 },
+                maxacc = { x =  0, y =  0, z =  0 },
                 minexptime = 5,
                 maxexptime = 10,
                 minsize = 0.5,
@@ -118,15 +119,16 @@ sbz_api.register_machine("sbz_power:advanced_matter_extractor", {
         if inv:room_for_item("main", itemstack) then
             inv:add_item("main", itemstack)
 
+            -- stylua: ignore
             core.add_particlespawner({
                 amount = 10,
                 time = 1,
                 minpos = { x = pos.x - 0.5, y = pos.y - 0.5, z = pos.z - 0.5 },
                 maxpos = { x = pos.x + 0.5, y = pos.y + 0.5, z = pos.z + 0.5 },
                 minvel = { x = -2, y = -2, z = -2 },
-                maxvel = { x = 2, y = 2, z = 2 },
-                minacc = { x = 0, y = 0, z = 0 },
-                maxacc = { x = 0, y = 0, z = 0 },
+                maxvel = { x =  2, y =  2, z =  2 },
+                minacc = { x =  0, y =  0, z =  0 },
+                maxacc = { x =  0, y =  0, z =  0 },
                 minexptime = 5,
                 maxexptime = 10,
                 minsize = 0.5,

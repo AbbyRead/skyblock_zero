@@ -38,13 +38,14 @@ core.register_node("sbz_power:starlight_catcher", {
     on_destruct = remove_nets,
 })
 
+-- stylua: ignore
 local wallmounted_to_dir = {
-    [0] = { 0, 1, 0 },
-    { 0, -1, 0 },
-    { 1, 0, 0 },
-    { -1, 0, 0 },
-    { 0, 0, 1 },
-    { 0, 0, -1 },
+    [0] = {  0,  1,  0 },
+          {  0, -1,  0 },
+          {  1,  0,  0 },
+          { -1,  0,  0 },
+          {  0,  0,  1 },
+          {  0,  0, -1 },
 }
 
 -- i attempted to optimize this function as much as i possibly could

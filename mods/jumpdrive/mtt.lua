@@ -1,13 +1,17 @@
+-- stylua: ignore start
 local pos1 = { x = -50, y = -10, z = -50 }
-local pos2 = { x = 50, y = 50, z = 50 }
+local pos2 = { x =  50, y =  50, z =  50 }
+-- stylua: ignore stop
 
 mtt.emerge_area(pos1, pos2)
 
 mtt.register("basic move-test", function(callback)
-    local source_pos1 = { x = 0, y = 0, z = 0 }
-    local source_pos2 = { x = 5, y = 5, z = 5 }
+    -- stylua: ignore start
+    local source_pos1 = { x =  0, y =  0, z =  0 }
+    local source_pos2 = { x =  5, y =  5, z =  5 }
     local target_pos1 = { x = 10, y = 10, z = 10 }
     local target_pos2 = { x = 15, y = 15, z = 15 }
+    -- stylua: ignore stop
 
     core.get_voxel_manip(source_pos1, source_pos1)
     local src_node = core.get_node(source_pos1)

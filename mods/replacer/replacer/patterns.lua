@@ -60,13 +60,14 @@ function replacer.patterns.field_position(pos, data)
         and rp.node_translucent(rp.get_node(vector_add(data.above, pos)).name) ~= data.right_clicked
 end -- field_position
 
+-- stylua: ignore
 replacer.patterns.offsets_touch = {
-    { x = -1, y = 0, z = 0 },
-    { x = 1, y = 0, z = 0 },
-    { x = 0, y = -1, z = 0 },
-    { x = 0, y = 1, z = 0 },
-    { x = 0, y = 0, z = -1 },
-    { x = 0, y = 0, z = 1 },
+    { x = -1, y =  0, z =  0 },
+    { x =  1, y =  0, z =  0 },
+    { x =  0, y = -1, z =  0 },
+    { x =  0, y =  1, z =  0 },
+    { x =  0, y =  0, z = -1 },
+    { x =  0, y =  0, z =  1 },
 }
 
 -- 3x3x3 hollow cube

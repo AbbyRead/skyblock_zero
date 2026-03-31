@@ -267,16 +267,17 @@ local function make_display_nodebox(horizontal_reach, vertical_reach)
     -- The four vertical slabs form the sides of the bounding box,
     -- the two flat slabs cap it at top and bottom, and the small cube
     -- surrounds the protector node itself at the origin.
-    return {
-        { -HR, -VR, -HR, -HR, VR, HR }, -- west
-        { -HR, -VR, HR, HR, VR, HR }, -- north
-        { HR, -VR, -HR, HR, VR, HR }, -- east
-        { -HR, -VR, -HR, HR, VR, -HR }, -- south
-        { -HR, VR, -HR, HR, VR, HR }, -- top
-        { -HR, -VR, -HR, HR, -VR, HR }, -- bottom
-        -- center cube surrounding the protector node itself
-        { -0.55, -0.55, -0.55, 0.55, 0.55, 0.55 },
-    }
+    -- stylua: ignore
+	return {
+		{ -HR,  -VR,  -HR,  -HR,   VR,   HR }, -- west
+		{ -HR,  -VR,   HR,   HR,   VR,   HR }, -- north
+		{  HR,  -VR,  -HR,   HR,   VR,   HR }, -- east
+		{ -HR,  -VR,  -HR,   HR,   VR,  -HR }, -- south
+		{ -HR,   VR,  -HR,   HR,   VR,   HR }, -- top
+		{ -HR,  -VR,  -HR,   HR,  -VR,   HR }, -- bottom
+		-- center cube surrounding the protector node itself
+		{ -0.55, -0.55, -0.55, 0.55, 0.55, 0.55 },
+	}
 end
 
 local area_protector_sounds = {

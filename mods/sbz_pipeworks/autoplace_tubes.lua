@@ -171,13 +171,14 @@ local function tube_autoroute(pos)
     local nctr = core.get_node(pos)
     if not is_tube(nctr.name) then return end
 
+    -- stylua: ignore
     local adjustments = {
-        { x = -1, y = 0, z = 0 },
-        { x = 1, y = 0, z = 0 },
-        { x = 0, y = -1, z = 0 },
-        { x = 0, y = 1, z = 0 },
-        { x = 0, y = 0, z = -1 },
-        { x = 0, y = 0, z = 1 },
+        { x = -1, y =  0, z =  0 },
+        { x =  1, y =  0, z =  0 },
+        { x =  0, y = -1, z =  0 },
+        { x =  0, y =  1, z =  0 },
+        { x =  0, y =  0, z = -1 },
+        { x =  0, y =  0, z =  1 },
     }
     -- xm = 1, xp = 2, ym = 3, yp = 4, zm = 5, zp = 6
 

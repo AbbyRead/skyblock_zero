@@ -34,13 +34,14 @@ end
 -- remove_items(pos,node,stack,dir,count) removes count items and returns them
 -- both optional w/ sensible defaults and fallback to normal allow_* function
 
+-- stylua: ignore
 local default_adjlist = {
-    { x = 0, y = 0, z = 1 },
-    { x = 0, y = 0, z = -1 },
-    { x = 0, y = 1, z = 0 },
-    { x = 0, y = -1, z = 0 },
-    { x = 1, y = 0, z = 0 },
-    { x = -1, y = 0, z = 0 },
+    { x =  0, y =  0, z =  1 },
+    { x =  0, y =  0, z = -1 },
+    { x =  0, y =  1, z =  0 },
+    { x =  0, y = -1, z =  0 },
+    { x =  1, y =  0, z =  0 },
+    { x = -1, y =  0, z =  0 },
 }
 
 function pipeworks.notvel(tbl, vel)
