@@ -3,10 +3,7 @@ local S = core.get_translator(core.get_current_modname())
 sbz_api.multiblocks = {}
 local multiblocks = sbz_api.multiblocks
 
-
-function multiblocks.register_multiblock(def)
-
-end
+function multiblocks.register_multiblock(def) end
 
 -- validate and link
 --[[
@@ -49,9 +46,7 @@ function multiblocks.rotate_schematic(schem, dir)
     local newdata = {}
     for k, v in pairs(schem.data) do
         -- yup simple
-        newdata[
-        h(vector.rotate(core.get_position_from_hash(k), angles))
-        ] = v
+        newdata[h(vector.rotate(core.get_position_from_hash(k), angles))] = v
     end
     schem.data = newdata
     return schem
@@ -62,7 +57,7 @@ local h = core.hash_node_position
 function multiblocks.form_multiblock(pos, schem)
     local schemdata = schem.data
     local returns = {
-        success = true
+        success = true,
     }
 
     local limits = {}
@@ -74,8 +69,7 @@ function multiblocks.form_multiblock(pos, schem)
         if not node then
             return {
                 success = false,
-                errmsg =
-                "Congratulations! You got a very rare error, are you proud of yourself... for trying to form a multiblock in un-generated terrain/world border hoping it would crash the game"
+                errmsg = "Congratulations! You got a very rare error, are you proud of yourself... for trying to form a multiblock in un-generated terrain/world border hoping it would crash the game",
             }
         end
         if schem.categories[node_match] then
@@ -99,31 +93,27 @@ function multiblocks.form_multiblock(pos, schem)
         if not matches then
             local error_specifics = "??"
             if type(node_match) == "string" then
-                error_specifics = "At the position: " ..
-                    vector.to_string(ipos) .. " there should have been a node with technical name of \"" .. node_match ..
-                    "\", but you placed \"" .. node.name .. "\" instead"
+                error_specifics = "At the position: "
+                    .. vector.to_string(ipos)
+                    .. ' there should have been a node with technical name of "'
+                    .. node_match
+                    .. '", but you placed "'
+                    .. node.name
+                    .. '" instead'
             else
-                error_specifics = "At the position: " ..
-                    vector.to_string(ipos) ..
-                    " you got something wrong. Read the manual for instructions on how to build the multiblock."
+                error_specifics = "At the position: "
+                    .. vector.to_string(ipos)
+                    .. " you got something wrong. Read the manual for instructions on how to build the multiblock."
             end
             return {
                 success = false,
-                errmsg = [[Multiblock not complete! ]] .. error_specifics
+                errmsg = [[Multiblock not complete! ]] .. error_specifics,
             }
         end
-        if node.name == schem.item_input then
-            returns.item_input = ipos
-        end
-        if node.name == schem.item_output then
-            returns.item_output = ipos
-        end
-        if node.name == schem.power_port then
-            returns.power_port = ipos
-        end
-        if schem.limits[node.name] then
-            limits[node.name] = (limits[node.name] or 0) + 1
-        end
+        if node.name == schem.item_input then returns.item_input = ipos end
+        if node.name == schem.item_output then returns.item_output = ipos end
+        if node.name == schem.power_port then returns.power_port = ipos end
+        if schem.limits[node.name] then limits[node.name] = (limits[node.name] or 0) + 1 end
         -- if it can't wallshare check if its occupied
         if core.get_item_group(node.name, "wallsharing") ~= 1 then
             local meta = core.get_meta(ipos)
@@ -131,8 +121,9 @@ function multiblocks.form_multiblock(pos, schem)
             if controller_pos and core.hash_node_position(controller_pos) ~= core.hash_node_position(ipos) then
                 return {
                     success = false,
-                    errmsg = "Cannot wallshare with " .. node.name .. ", other controller is at " ..
-                        vector.to_string(controller_pos) .. ", problematic position: " .. vector.to_string(ipos)
+                    errmsg = "Cannot wallshare with " .. node.name .. ", other controller is at " .. vector.to_string(
+                        controller_pos
+                    ) .. ", problematic position: " .. vector.to_string(ipos),
                 }
             end
         end
@@ -143,12 +134,12 @@ function multiblocks.form_multiblock(pos, schem)
         if (limits[name] or 0) < limit.min then
             return {
                 success = false,
-                errmsg = "You have to have at least " .. limit.min .. " node(s) of " .. name
+                errmsg = "You have to have at least " .. limit.min .. " node(s) of " .. name,
             }
         elseif (limits[name] or 0) > limit.max then
             return {
                 success = false,
-                errmsg = "You can only have " .. limit.max .. " node(s) of " .. name
+                errmsg = "You can only have " .. limit.max .. " node(s) of " .. name,
             }
         end
     end
@@ -176,16 +167,12 @@ function multiblocks.break_multiblock(pos, schem)
         if core.get_item_group(node.name, "wallsharing") == 1 then
             local controller_positions = core.deserialize(meta:get_string("controller_positions")) or {}
             for k, v in ipairs(controller_positions) do
-                if h(v) == h(pos) then
-                    table.remove(controller_positions, k)
-                end
+                if h(v) == h(pos) then table.remove(controller_positions, k) end
             end
             meta:set_string("controller_positions", core.serialize(controller_positions))
         else
             local controller_pos = vector.from_string(meta:get_string("controller_pos"))
-            if controller_pos and vector.equals(controller_pos, pos) then
-                meta:set_string("controller_pos", "")
-            end
+            if controller_pos and vector.equals(controller_pos, pos) then meta:set_string("controller_pos", "") end
         end
         -- if core.get_item_group(node.name, "multiblock_controller") == 1 then
         --     core.registered_nodes[node.name].on_multiblock_break(pos, meta)
@@ -246,14 +233,12 @@ core.register_chatcommand("build_multiblock", {
     privs = {
         ["server"] = true,
     },
-    params = "<pos | \"here\">",
+    params = '<pos | "here">',
     func = function(name, param)
         local player = core.get_player_by_name(name)
         if not player then return false end
         local pos = vector.from_string(param)
-        if pos == nil then
-            pos = player:get_pos()
-        end
+        if pos == nil then pos = player:get_pos() end
         local node = core.get_node(pos)
         local nodename = node.name
         local reg = core.registered_nodes[nodename]
@@ -264,9 +249,7 @@ core.register_chatcommand("build_multiblock", {
             for k, v in pairs(schem.data) do
                 local node_pos = uh(k)
                 local node_name = v
-                if not core.registered_nodes[node_name] then
-                    node_name = schem.categories[node_name].default
-                end
+                if not core.registered_nodes[node_name] then node_name = schem.categories[node_name].default end
                 core.set_node(vector.add(node_pos, pos), { name = node_name })
             end
             return true, "Done (But this doesn't guarantee a valid multiblock.)"

@@ -41,28 +41,31 @@ local function edit_text(t)
     t = string.gsub(t, "%$MAIN_MS_LIMIT%$", f(logic.main_limit))
     t = string.gsub(t, "%$COMBINED_MS_LIMIT%$", f(logic.combined_limit))
     t = string.gsub(t, "%$MAIN_RAM_LIMIT%$", f((logic.max_ram / 1024) * 1000)) -- *1000 added to bypass f()
-    t = string.gsub(t, "%$C1", string.char(1))                               -- needed because core hypertext is weird
+    t = string.gsub(t, "%$C1", string.char(1)) -- needed because core hypertext is weird
     t = string.gsub(t, "%$AUTOHOOK_ENABLED%$", libox.has_autohook and "Enabled" or "Disabled")
     return t
 end
 
 for _, v in pairs(sbz_api.help_pages_by_index) do
-    local f = assert(io.open(P .. v .. ".txt", "r"),
-        "dude no you arent cool, dont delete random files you think are 'unimportant' but turn out to be actually required... or you are a dev, in that case, hi :D - frog here")
+    local f = assert(
+        io.open(P .. v .. ".txt", "r"),
+        "dude no you arent cool, dont delete random files you think are 'unimportant' but turn out to be actually required... or you are a dev, in that case, hi :D - frog here"
+    )
     local tex = f:read("*a")
     f:close()
     sbz_api.help_pages[v] = edit_text(tex)
 end
 
 local function gen_page(meta)
-    local idx = meta:get_int "index"
+    local idx = meta:get_int("index")
     if idx == 0 then idx = 1 end
     local help_pages_index = {}
     for i, index in ipairs(sbz_api.help_pages_by_index) do
         help_pages_index[i] = core.formspec_escape(index)
     end
     local fs = {
-        string.format([[
+        string.format(
+            [[
         formspec_version[7]
         size[20,20]
         container[0.2,0.2]
@@ -73,7 +76,7 @@ local function gen_page(meta)
             table.concat(help_pages_index, ","),
             idx,
             core.formspec_escape(sbz_api.help_pages[sbz_api.help_pages_by_index[idx]])
-        )
+        ),
     }
 
     return table.concat(fs, "")
@@ -111,20 +114,20 @@ core.register_node("sbz_logic:knowledge_station", {
             to_player = player_name,
             gain = 1,
         })
-    end
+    end,
 })
 
 do -- Knowledge Station recipe scope
-    local Knowledge_Station = 'sbz_logic:knowledge_station'
-    local St = 'sbz_resources:stone'
-    local Lu = 'sbz_resources:luanium'
-    local CF = 'sbz_power:simple_charged_field'
+    local Knowledge_Station = "sbz_logic:knowledge_station"
+    local St = "sbz_resources:stone"
+    local Lu = "sbz_resources:luanium"
+    local CF = "sbz_power:simple_charged_field"
     core.register_craft({
         output = Knowledge_Station,
         recipe = {
             { St, Lu, St },
             { St, CF, St },
             { St, St, St },
-        }
+        },
     })
 end

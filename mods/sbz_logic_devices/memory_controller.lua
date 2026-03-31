@@ -20,7 +20,7 @@ core.register_node("sbz_logic_devices:memcontroller", {
     info_extra = {
         "Holds " .. (size_limit / 1024 ^ 3) .. "mb",
         "Capable of compressing data",
-        "Limited to " .. (lag_limit) .. "ms/s",
+        "Limited to " .. lag_limit .. "ms/s",
     },
     tiles = {
         "memcontroller_top.png",
@@ -31,8 +31,13 @@ core.register_node("sbz_logic_devices:memcontroller", {
     node_box = {
         type = "fixed",
         fixed = {
-            -0.5, -0.5, -0.5, 0.5, 0, 0.5 -- slab
-        }
+            -0.5,
+            -0.5,
+            -0.5,
+            0.5,
+            0,
+            0.5, -- slab
+        },
     },
     paramtype = "light",
     groups = { ui_logic = 1, matter = 1, charged = 1 },
@@ -55,7 +60,8 @@ core.register_node("sbz_logic_devices:memcontroller", {
         local INDEX = core.deserialize(meta:get_string("INDEX"))
         if type(INDEX) ~= "table" then -- corrupted, just reset meta
             meta:from_table({})
-            meta:set_string("INDEX", core.serialize(table.copy(default_index_state))); meta:mark_as_private("INDEX")
+            meta:set_string("INDEX", core.serialize(table.copy(default_index_state)))
+            meta:mark_as_private("INDEX")
             INDEX = default_index_state
         end
 
@@ -66,21 +72,21 @@ core.register_node("sbz_logic_devices:memcontroller", {
 
             if msg.type == "get" then
                 if not entry then
-                    notify {
+                    notify({
                         type = "get",
                         data = nil,
-                    }
+                    })
                 else
                     if entry.compressed then
-                        notify {
+                        notify({
                             type = msg.type,
-                            data = decompress(meta:get_string(internal_name))
-                        }
+                            data = decompress(meta:get_string(internal_name)),
+                        })
                     else
-                        notify {
+                        notify({
                             type = msg.type,
-                            data = meta:get_string(internal_name)
-                        }
+                            data = meta:get_string(internal_name),
+                        })
                     end
                 end
             elseif msg.type == "set" or msg.type == "setc" then
@@ -88,26 +94,22 @@ core.register_node("sbz_logic_devices:memcontroller", {
                 local value = msg.value
                 if type(value) ~= "string" then return end
                 local old_size = 0
-                if entry then
-                    old_size = entry.size
-                end
+                if entry then old_size = entry.size end
 
-                if should_compress then
-                    value = compress(value)
-                end
+                if should_compress then value = compress(value) end
 
                 local new_size = #msg.key + #value
 
                 if (INDEX.size - old_size + new_size) > size_limit then
-                    notify {
+                    notify({
                         type = msg.type,
-                        error = "Can't fit data in memory controller."
-                    }
+                        error = "Can't fit data in memory controller.",
+                    })
                 else
                     -- data can be fit, initiate
-                    notify {
-                        type = msg.type
-                    }
+                    notify({
+                        type = msg.type,
+                    })
                     INDEX[internal_name] = {
                         size = new_size,
                         compressed = should_compress,
@@ -119,16 +121,17 @@ core.register_node("sbz_logic_devices:memcontroller", {
                     meta:mark_as_private(internal_name)
                 end
             elseif msg.type == "del" then
-                notify { type = msg.type }
+                notify({ type = msg.type })
                 index_dirty = true
                 INDEX[internal_name] = nil
                 meta:set_string(internal_name, "")
             end
         else
             if msg.type == "reset" then
-                notify { type = msg.type }
+                notify({ type = msg.type })
                 meta:from_table({})
-                meta:set_string("INDEX", core.serialize(table.copy(default_index_state))); meta:mark_as_private("INDEX")
+                meta:set_string("INDEX", core.serialize(table.copy(default_index_state)))
+                meta:mark_as_private("INDEX")
                 INDEX = default_index_state
             end
         end
@@ -143,7 +146,7 @@ core.register_node("sbz_logic_devices:memcontroller", {
     end,
 })
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     type = "ele_fab",
     items = {
         "sbz_resources:lua_chip 6",
@@ -152,4 +155,4 @@ unified_inventory.register_craft {
     output = "sbz_logic_devices:memcontroller",
     width = 2,
     height = 1,
-}
+})

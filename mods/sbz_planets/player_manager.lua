@@ -13,7 +13,7 @@ core.register_globalstep(function(dtime)
 
             if next(planets) ~= nil then -- Translates to: If the amount of planets that the player is inside of isn't zero
                 local _, planet = next(planets)
-                local data = assert(core.deserialize(planet.data), 'Something went horribly wrong')
+                local data = assert(core.deserialize(planet.data), "Something went horribly wrong")
                 local type = data[1]
                 local type_def = sbz_api.planets.types[type]
                 if type_def.light and not sbz_api.forced_light[v:get_player_name()] then
@@ -22,12 +22,12 @@ core.register_globalstep(function(dtime)
 
                 if type_def.invert_chance then -- Anticolorium planets! yey
                     local should_invert = data[2] % type_def.invert_chance == 0
-                    if should_invert then player_monoids.saturation:add_change(v, -1, 'sbz_planets:saturation') end
-                    unlock_achievement(v:get_player_name(), 'AntiColorium Planets')
+                    if should_invert then player_monoids.saturation:add_change(v, -1, "sbz_planets:saturation") end
+                    unlock_achievement(v:get_player_name(), "AntiColorium Planets")
                 end
             else
                 if not sbz_api.forced_light[v:get_player_name()] then v:override_day_night_ratio(0) end
-                player_monoids.saturation:del_change(v, 'sbz_planets:saturation')
+                player_monoids.saturation:del_change(v, "sbz_planets:saturation")
             end
         end
     end

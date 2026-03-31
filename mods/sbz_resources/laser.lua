@@ -7,12 +7,13 @@ local power_per_1_use = 50
 
 core.register_tool("sbz_resources:laser_weapon", {
     description = S("Laser"),
-    info_extra = core.colorize("#ffff00", S("Ability: Fire (Left-Click)")) .. S(" Fire a laserbeam which destroys meteorites and damages players."),
+    info_extra = core.colorize("#ffff00", S("Ability: Fire (Left-Click)"))
+        .. S(" Fire a laserbeam which destroys meteorites and damages players."),
     inventory_image = "laser_pointer.png",
     groups = { disable_repair = 1, power_tool = 1 },
     wear_represents = "power",
     on_use = function(stack, player, original_pointed)
-        if stack:get_wear() < (65535) then
+        if stack:get_wear() < 65535 then
             stack:set_wear(math.min(65535, stack:get_wear() + (65535 / max_wear)))
 
             local eye_pos = sbz_api.get_pos_with_eye_height(player)
@@ -23,11 +24,11 @@ core.register_tool("sbz_resources:laser_weapon", {
             local ray = core.raycast(vector.add(eye_pos, vector.multiply(look_dir, 2)), end_pos, true, false)
 
             core.sound_play(
-                { name = 'gen_laser_pew', gain = 0.5, pitch = sound_pitch, fade = 3.0 },
+                { name = "gen_laser_pew", gain = 0.5, pitch = sound_pitch, fade = 3.0 },
                 { pos = sound_pos, max_hear_distance = 8 }
             )
             core.sound_play(
-                { name = 'gen_laser_pew', gain = 0.5, pitch = sound_pitch, fade = 3.0 },
+                { name = "gen_laser_pew", gain = 0.5, pitch = sound_pitch, fade = 3.0 },
                 { pos = end_pos, max_hear_distance = 8 }
             )
 
@@ -38,9 +39,7 @@ core.register_tool("sbz_resources:laser_weapon", {
                     local luaentity = ref:get_luaentity()
                     if luaentity and luaentity.name == "sbz_meteorites:meteorite" then
                         core.after(0.1, function()
-                            if ref and ref:is_valid() then
-                                sbz_api.meteorite_explode(ref:get_pos(), luaentity.type)
-                            end
+                            if ref and ref:is_valid() then sbz_api.meteorite_explode(ref:get_pos(), luaentity.type) end
                         end)
                     end
                     if ref:is_player() then
@@ -57,12 +56,12 @@ core.register_tool("sbz_resources:laser_weapon", {
                 end
             until not pointed
 
-            core.add_particlespawner {
-                pos     = eye_pos + look_dir * 2,
+            core.add_particlespawner({
+                pos = eye_pos + look_dir * 2,
                 texture = "star.png^[colorize:red",
-                time    = 0.8,
-                size    = 3,
-                amount  = 5000,
+                time = 0.8,
+                size = 3,
+                amount = 5000,
                 exptime = 10,
                 attract = {
                     kind = "point",
@@ -70,10 +69,10 @@ core.register_tool("sbz_resources:laser_weapon", {
                     strength = 0.8,
                     die_on_contact = true,
                 },
-                glow    = 14,
-            }
+                glow = 14,
+            })
         end
-        core.sound_play({ name = 'foley_dud_click' }, { pos = player.pos, max_hear_distance = 8 })
+        core.sound_play({ name = "foley_dud_click" }, { pos = player.pos, max_hear_distance = 8 })
 
         return stack
     end,
@@ -87,16 +86,16 @@ core.register_tool("sbz_resources:laser_weapon", {
 })
 
 do -- Laser recipe scope
-    local Laser = 'sbz_resources:laser_weapon'
-    local EC = 'sbz_resources:emittrium_circuit'
-    local AB = 'sbz_power:advanced_battery'
-    local RM = 'sbz_resources:reinforced_matter'
+    local Laser = "sbz_resources:laser_weapon"
+    local EC = "sbz_resources:emittrium_circuit"
+    local AB = "sbz_power:advanced_battery"
+    local RM = "sbz_resources:reinforced_matter"
     core.register_craft({
         output = Laser,
         recipe = {
             { EC },
             { AB },
             { RM },
-        }
+        },
     })
 end

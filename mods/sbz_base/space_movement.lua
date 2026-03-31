@@ -25,15 +25,13 @@ core.register_chatcommand("space", {
     privs = { space = true }, -- must have "space" priv
     func = function(name)
         local player = core.get_player_by_name(name)
-        if not player then
-            return false, "Player not online"
-        end
+        if not player then return false, "Player not online" end
 
         local enabled = not is_space_enabled(player)
         set_space_enabled(player, enabled)
 
         return true, "Space mode: " .. (enabled and "ON" or "OFF")
-    end
+    end,
 })
 
 local function space_movement_step()
@@ -41,12 +39,10 @@ local function space_movement_step()
         local controls = player:get_player_control()
         local name = player:get_player_name()
 
-        if controls.jump and controls.aux1
-                and is_space_enabled(player)
-                and not sbz_api.jetpack_users[name] then
-            player_monoids.gravity:add_change(player, 0, 'sbz_api:space_movement')
+        if controls.jump and controls.aux1 and is_space_enabled(player) and not sbz_api.jetpack_users[name] then
+            player_monoids.gravity:add_change(player, 0, "sbz_api:space_movement")
         else
-            player_monoids.gravity:del_change(player, 'sbz_api:space_movement')
+            player_monoids.gravity:del_change(player, "sbz_api:space_movement")
         end
     end
 end

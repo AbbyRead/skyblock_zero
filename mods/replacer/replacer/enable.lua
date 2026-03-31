@@ -27,16 +27,14 @@ replacer.alias_map = {}
 --    user's inventory, register like so:
 --    r.register_exception('mobs:cobweb', 'mobs:cobweb')
 function replacer.register_exception(node_name, drop_name, callback)
-	if r.exception_map[node_name] then
-		r.log('warning', rb.log_reg_exception_override:format(node_name))
-	end
-	r.exception_map[node_name] = drop_name
-	r.log('info', rb.log_reg_exception:format(node_name, drop_name))
+    if r.exception_map[node_name] then r.log("warning", rb.log_reg_exception_override:format(node_name)) end
+    r.exception_map[node_name] = drop_name
+    r.log("info", rb.log_reg_exception:format(node_name, drop_name))
 
-	if 'function' ~= type(callback) then return end
+    if "function" ~= type(callback) then return end
 
-	r.exception_callbacks[node_name] = callback
-	r.log('info', rb.log_reg_exception_callback:format(node_name))
+    r.exception_callbacks[node_name] = callback
+    r.log("info", rb.log_reg_exception_callback:format(node_name))
 end -- register_exception
 
 -- sometimes you want a reverse exception, for that you use:
@@ -46,11 +44,9 @@ end -- register_exception
 -- register like so:
 -- replacer.register_non_creative_alias('vines:jungle_middle', 'vines:jungle_end')
 function replacer.register_non_creative_alias(name_sibling, name_placed)
-	if r.alias_map[name_sibling] then
-		r.log('warning', rb.log_reg_alias_override:format(name_sibling))
-	end
-	r.alias_map[name_sibling] = name_placed
-	r.log('info', rb.log_reg_alias:format(name_sibling, name_placed))
+    if r.alias_map[name_sibling] then r.log("warning", rb.log_reg_alias_override:format(name_sibling)) end
+    r.alias_map[name_sibling] = name_placed
+    r.log("info", rb.log_reg_alias:format(name_sibling, name_placed))
 end -- register_non_creative_alias
 
 -- The callback will be called when setting replacer and *none* of these
@@ -70,12 +66,14 @@ end -- register_non_creative_alias
 --   although, at that point you might as well just give users creative.
 -- the callback signature is f(node, player, pointed_thing)
 function replacer.register_set_enabler(callback)
-	if 'function' ~= type(callback) then
-		r.log('error', rb.log_reg_set_callback_fail)
-		return
-	end
+    if "function" ~= type(callback) then
+        r.log("error", rb.log_reg_set_callback_fail)
+        return
+    end
 
-	table.insert(r.enable_set_callbacks, callback)
+    table.insert(r.enable_set_callbacks, callback)
 end -- register_set_enabler
 
-function replacer.yes() return true end
+function replacer.yes()
+    return true
+end

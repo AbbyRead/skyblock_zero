@@ -1,9 +1,7 @@
 sbz_api.logic = {
     log = function(msg)
-        if sbz_api.debug then
-            core.log("action", ("[sbz_logic] %s"):format(msg))
-        end
-    end
+        if sbz_api.debug then core.log("action", ("[sbz_logic] %s"):format(msg)) end
+    end,
 }
 
 sbz_logic = sbz_api.logic
@@ -20,7 +18,6 @@ dofile(MP .. "/link_tool.lua")
 dofile(MP .. "/env.lua")
 dofile(MP .. "/sandbox.lua")
 dofile(MP .. "/code_disks.lua")
-
 
 sbz_api.register_stateful_machine("sbz_logic:lua_controller", {
     tiles = { "luacontroller_top.png", "luacontroller_top.png", "luacontroller.png" },
@@ -57,9 +54,7 @@ sbz_api.register_stateful_machine("sbz_logic:lua_controller", {
                 local same_upgrade_count = 0
                 local inv = meta:get_inventory()
                 for i, inv_stack in ipairs(inv:get_list("upgrades")) do
-                    if inv_stack:get_name() == stackname then
-                        same_upgrade_count = same_upgrade_count + 1
-                    end
+                    if inv_stack:get_name() == stackname then same_upgrade_count = same_upgrade_count + 1 end
                 end
                 if same_upgrade_count < def.same_upgrade_max then
                     return stack:get_count()
@@ -78,9 +73,7 @@ sbz_api.register_stateful_machine("sbz_logic:lua_controller", {
             local def = stack:get_definition()
             def.action_reset(stack, pos, meta)
             for i, inv_stack in ipairs(inv:get_list("upgrades")) do
-                if inv_stack:get_name() == stack:get_name() then
-                    def.action_in(inv_stack, pos, meta)
-                end
+                if inv_stack:get_name() == stack:get_name() then def.action_in(inv_stack, pos, meta) end
             end
         end
     end,
@@ -91,9 +84,7 @@ sbz_api.register_stateful_machine("sbz_logic:lua_controller", {
             local def = stack:get_definition()
             def.action_reset(stack, pos, meta)
             for i, inv_stack in ipairs(inv:get_list("upgrades")) do
-                if inv_stack:get_name() == stack:get_name() then
-                    def.action_in(inv_stack, pos, meta)
-                end
+                if inv_stack:get_name() == stack:get_name() then def.action_in(inv_stack, pos, meta) end
             end
         end
     end,
@@ -103,9 +94,7 @@ sbz_api.register_stateful_machine("sbz_logic:lua_controller", {
 
     allow_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
         if to_list == "disks" and from_list == "disks" then return 0 end
-        if to_list == "upgrades" and from_list == "disks" then
-            return 0
-        end
+        if to_list == "upgrades" and from_list == "disks" then return 0 end
         return count
     end,
 
@@ -131,14 +120,21 @@ sbz_api.register_stateful_machine("sbz_logic:lua_controller", {
             local meta = core.get_meta(pos)
             local fs = meta:get_string("formspec")
             if fs == "" then
-                sbz_api.displayDialogLine(clicker:get_player_name(),
-                    "Punch a basic editor disk to the luacontroller to use the editor.")
+                sbz_api.displayDialogLine(
+                    clicker:get_player_name(),
+                    "Punch a basic editor disk to the luacontroller to use the editor."
+                )
             end
         end
     end,
     on_receive_fields = logic.on_receive_fields,
     groups = {
-        sbz_luacontroller = 1, matter = 1, ui_logic = 1, tubedevice = 1, tubedevice_receiver = 1, sbz_machine_subticking = 1
+        sbz_luacontroller = 1,
+        matter = 1,
+        ui_logic = 1,
+        tubedevice = 1,
+        tubedevice_receiver = 1,
+        sbz_machine_subticking = 1,
     },
     tube = {
         input_inventory = "disks",
@@ -158,13 +154,16 @@ sbz_api.register_stateful_machine("sbz_logic:lua_controller", {
         connect_sides = { left = 1, right = 1, back = 1, front = 1, top = 1, bottom = 1 },
     },
 }, {
-    light_source = 14
+    light_source = 14,
 })
 
 mesecon.register_on_mvps_move(function(moved)
     for i = 1, #moved do
         local moved_node = moved[i]
-        if moved_node.node.name == "sbz_logic:lua_controller_on" or moved_node.node.name == "sbz_logic:lua_controller_off" then
+        if
+            moved_node.node.name == "sbz_logic:lua_controller_on"
+            or moved_node.node.name == "sbz_logic:lua_controller_off"
+        then
             core.after(0, function()
                 local mnode = core.get_node(moved_node.pos).name
                 if mnode == "sbz_logic:lua_controller_on" or mnode == "sbz_logic:lua_controller_off" then
@@ -173,8 +172,9 @@ mesecon.register_on_mvps_move(function(moved)
 
                     for k, more_links in pairs(links) do
                         for kk, link in pairs(more_links) do
-                            more_links[kk] = vector.copy(link) - vector.copy(moved_node.oldpos) +
-                                vector.copy(moved_node.pos)
+                            more_links[kk] = vector.copy(link)
+                                - vector.copy(moved_node.oldpos)
+                                + vector.copy(moved_node.pos)
                         end
                     end
 
@@ -187,20 +187,19 @@ mesecon.register_on_mvps_move(function(moved)
 end)
 
 do -- Lua Controller recipe scope
-    local Lua_Controller = 'sbz_logic:lua_controller'
-    local LC = 'sbz_resources:lua_chip'
-    local DD = 'sbz_logic:data_disk'
-    local RS = 'sbz_resources:ram_stick_1mb'
-    local WC = 'sbz_resources:warp_crystal'
-    core.register_craft {
+    local Lua_Controller = "sbz_logic:lua_controller"
+    local LC = "sbz_resources:lua_chip"
+    local DD = "sbz_logic:data_disk"
+    local RS = "sbz_resources:ram_stick_1mb"
+    local WC = "sbz_resources:warp_crystal"
+    core.register_craft({
         output = Lua_Controller,
         recipe = {
             { LC, DD, LC },
             { LC, RS, LC },
             { LC, WC, LC },
-        }
-    }
+        },
+    })
 end
-
 
 dofile(MP .. "/knowledge.lua")

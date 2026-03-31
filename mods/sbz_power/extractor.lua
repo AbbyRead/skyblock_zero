@@ -11,32 +11,32 @@ local formspec = [[
         listring[]
    ]]
 
-sbz_api.register_machine('sbz_power:simple_matter_extractor', {
+sbz_api.register_machine("sbz_power:simple_matter_extractor", {
     description = S("Simple Matter Extractor"),
     sounds = sbz_audio.matter(),
-    tiles = { 'simple_matter_extractor.png' },
+    tiles = { "simple_matter_extractor.png" },
     groups = { matter = 1, sbz_machine = 1, pipe_connects = 1 },
     sunlight_propagates = true,
     walkable = true,
     on_rightclick = function(pos, node, player, pointed_thing)
-        core.get_meta(pos):set_string('formspec', formspec)
+        core.get_meta(pos):set_string("formspec", formspec)
     end,
     on_construct = function(pos)
         local meta = core.get_meta(pos)
         local inv = meta:get_inventory()
-        inv:set_size('main', 1)
-        meta:set_string('formspec', formspec)
+        inv:set_size("main", 1)
+        meta:set_string("formspec", formspec)
     end,
     action = function(pos, node, meta, supply, demand)
         local inv = meta:get_inventory()
 
-        local itemstack = ItemStack 'sbz_resources:matter_dust'
+        local itemstack = ItemStack("sbz_resources:matter_dust")
         itemstack:set_count(1)
 
-        if inv:room_for_item('main', itemstack) then
-            inv:add_item('main', itemstack)
+        if inv:room_for_item("main", itemstack) then
+            inv:add_item("main", itemstack)
 
-            core.add_particlespawner {
+            core.add_particlespawner({
                 amount = 10,
                 time = 1,
                 minpos = { x = pos.x - 0.5, y = pos.y - 0.5, z = pos.z - 0.5 },
@@ -51,21 +51,21 @@ sbz_api.register_machine('sbz_power:simple_matter_extractor', {
                 maxsize = 1.0,
                 collisiondetection = false,
                 vertical = false,
-                texture = 'matter_dust.png',
+                texture = "matter_dust.png",
                 glow = 10,
-            }
+            })
         end
     end,
     action_interval = 5,
     power_needed = 3,
-    output_inv = 'main',
+    output_inv = "main",
 })
 
 do -- Simple Matter Extractor recipe scope
-    local Simple_Matter_Extractor = 'sbz_power:simple_matter_extractor'
-    local CD = 'sbz_resources:core_dust'
-    local MB = 'sbz_resources:matter_blob'
-    local MA = 'sbz_resources:matter_annihilator'
+    local Simple_Matter_Extractor = "sbz_power:simple_matter_extractor"
+    local CD = "sbz_resources:core_dust"
+    local MB = "sbz_resources:matter_blob"
+    local MA = "sbz_resources:matter_annihilator"
     core.register_craft({
         output = Simple_Matter_Extractor,
         recipe = {
@@ -85,21 +85,21 @@ local advanced_formspec = [[
         listring[]
    ]]
 
-sbz_api.register_machine('sbz_power:advanced_matter_extractor', {
+sbz_api.register_machine("sbz_power:advanced_matter_extractor", {
     description = S("Advanced Matter Extractor"),
     sounds = sbz_audio.matter(),
-    tiles = { 'advanced_matter_extractor.png' },
+    tiles = { "advanced_matter_extractor.png" },
     groups = { matter = 1, sbz_machine = 1, pipe_connects = 1 },
     sunlight_propagates = true,
     walkable = true,
     on_rightclick = function(pos, node, player, pointed_thing)
-        core.get_meta(pos):set_string('formspec', advanced_formspec)
+        core.get_meta(pos):set_string("formspec", advanced_formspec)
     end,
     on_construct = function(pos)
         local meta = core.get_meta(pos)
         local inv = meta:get_inventory()
-        inv:set_size('main', 3)
-        meta:set_string('formspec', advanced_formspec)
+        inv:set_size("main", 3)
+        meta:set_string("formspec", advanced_formspec)
     end,
     action = function(pos, node, meta)
         local inv = meta:get_inventory()
@@ -107,18 +107,18 @@ sbz_api.register_machine('sbz_power:advanced_matter_extractor', {
         local itemstack
         if math.random(25) == 1 then
             -- 1/25 chance to create core_dust
-            itemstack = ItemStack 'sbz_resources:core_dust'
+            itemstack = ItemStack("sbz_resources:core_dust")
             itemstack:set_count(1)
         else
             -- 24/25 chance to create matter_dust
-            itemstack = ItemStack 'sbz_resources:matter_dust'
+            itemstack = ItemStack("sbz_resources:matter_dust")
             itemstack:set_count(3)
         end
 
-        if inv:room_for_item('main', itemstack) then
-            inv:add_item('main', itemstack)
+        if inv:room_for_item("main", itemstack) then
+            inv:add_item("main", itemstack)
 
-            core.add_particlespawner {
+            core.add_particlespawner({
                 amount = 10,
                 time = 1,
                 minpos = { x = pos.x - 0.5, y = pos.y - 0.5, z = pos.z - 0.5 },
@@ -133,21 +133,21 @@ sbz_api.register_machine('sbz_power:advanced_matter_extractor', {
                 maxsize = 1.0,
                 collisiondetection = false,
                 vertical = false,
-                texture = 'matter_dust.png',
+                texture = "matter_dust.png",
                 glow = 10,
-            }
+            })
         end
     end,
     power_needed = 5,
     action_interval = 5,
-    output_inv = 'main',
+    output_inv = "main",
 })
 
 do -- Advanced Matter Extractor recipe scope
-    local Advanced_Matter_Extractor = 'sbz_power:advanced_matter_extractor'
-    local MA = 'sbz_resources:matter_annihilator'
-    local MB = 'sbz_resources:matter_blob'
-    local SM = 'sbz_power:simple_matter_extractor'
+    local Advanced_Matter_Extractor = "sbz_power:advanced_matter_extractor"
+    local MA = "sbz_resources:matter_annihilator"
+    local MB = "sbz_resources:matter_blob"
+    local SM = "sbz_power:simple_matter_extractor"
     core.register_craft({
         output = Advanced_Matter_Extractor,
         recipe = {

@@ -7,9 +7,9 @@ minetest.register_on_mods_loaded(function()
             on_logic_send = function(pos, msg, _)
                 if type(msg) ~= "string" then return end
                 signs_lib.update_sign(pos, {
-                    text = msg
+                    text = msg,
                 })
-            end
+            end,
         })
     end, false)
 end)

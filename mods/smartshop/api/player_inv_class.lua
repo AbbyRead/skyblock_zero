@@ -11,11 +11,11 @@ smartshop.player_inv_class = player_inv_class
 --------------------
 
 function player_inv_class:_init(player)
-	self.player = player
-	self.name = player:get_player_name()
-	inv_class._init(self, player:get_inventory())
+    self.player = player
+    self.name = player:get_player_name()
+    inv_class._init(self, player:get_inventory())
 end
 
 function smartshop.api.get_player_inv(player, strict_meta)
-	return player_inv_class(player, strict_meta)
+    return player_inv_class(player, strict_meta)
 end

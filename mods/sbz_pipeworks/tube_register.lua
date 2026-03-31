@@ -21,10 +21,12 @@ local texture_mt = {
     __index = function(table, key)
         local size, idx = #table, tonumber(key)
         if size > 0 then -- avoid endless loops with empty tables
-            while idx > size do idx = idx - size end
+            while idx > size do
+                idx = idx - size
+            end
             return table[idx]
         end
-    end
+    end,
 }
 
 local register_one_tube = function(name, tname, dropname, desc, plain, noctrs, special, connects)
@@ -53,18 +55,42 @@ local register_one_tube = function(name, tname, dropname, desc, plain, noctrs, s
         outimgs[vti[v]] = ends[v]
     end
 
-    local tgroups = { matter = 2, snappy = 3, tube = 1, tubedevice = 1, not_in_creative_inventory = 1, dig_generic = 4, axey = 1, handy = 1, pickaxey = 1, habitat_conducts = 1 }
+    local tgroups = {
+        matter = 2,
+        snappy = 3,
+        tube = 1,
+        tubedevice = 1,
+        not_in_creative_inventory = 1,
+        dig_generic = 4,
+        axey = 1,
+        handy = 1,
+        pickaxey = 1,
+        habitat_conducts = 1,
+    }
     local tubedesc = string.format("%s %s", desc, dump(connects))
     local wscale = { x = 1, y = 1, z = 1 }
 
     if #connects == 0 then
-        tgroups = { matter = 2, snappy = 3, tube = 1, tubedevice = 1, dig_generic = 4, axey = 1, handy = 1, pickaxey = 1, habitat_conducts = 1 }
+        tgroups = {
+            matter = 2,
+            snappy = 3,
+            tube = 1,
+            tubedevice = 1,
+            dig_generic = 4,
+            axey = 1,
+            handy = 1,
+            pickaxey = 1,
+            habitat_conducts = 1,
+        }
         tubedesc = desc
         outboxes = pipeworks.tube_short
         outimgs = {
-            plain[1], plain[1],
-            plain[1], plain[1],
-            plain[1], plain[1]
+            plain[1],
+            plain[1],
+            plain[1],
+            plain[1],
+            plain[1],
+            plain[1],
         }
     end
 
@@ -86,7 +112,7 @@ local register_one_tube = function(name, tname, dropname, desc, plain, noctrs, s
         paramtype2 = "facedir",
         node_box = {
             type = "fixed",
-            fixed = outboxes
+            fixed = outboxes,
         },
         groups = tgroups,
         is_ground_content = false,
@@ -101,13 +127,22 @@ local register_one_tube = function(name, tname, dropname, desc, plain, noctrs, s
         },
         on_punch = function(pos, node, player, pointed)
             local playername = player:get_player_name()
-            if core.is_protected(pos, playername) and not core.check_player_privs(playername, { protection_bypass = true }) then
+            if
+                core.is_protected(pos, playername)
+                and not core.check_player_privs(playername, { protection_bypass = true })
+            then
                 return core.node_punch(pos, node, player, pointed)
             end
             if pipeworks.check_and_wear_hammer(player) then
                 local wieldname = player:get_wielded_item():get_name()
-                pipeworks.logger(string.format("%s struck a tube at %s with %s to break it.", playername,
-                    core.pos_to_string(pos), wieldname))
+                pipeworks.logger(
+                    string.format(
+                        "%s struck a tube at %s with %s to break it.",
+                        playername,
+                        core.pos_to_string(pos),
+                        wieldname
+                    )
+                )
                 pipeworks.break_tube(pos)
             end
             return core.node_punch(pos, node, player, pointed)
@@ -124,7 +159,7 @@ local register_one_tube = function(name, tname, dropname, desc, plain, noctrs, s
             pipeworks.scan_for_tube_objects(pos)
         end,
         tubenumber = tonumber(tname),
-        sounds = sbz_audio.matter()
+        sounds = sbz_audio.matter(),
     }
 
     if special == nil then special = {} end
@@ -150,12 +185,22 @@ end
 
 local register_all_tubes = function(name, desc, plain, noctrs, special)
     -- 6d tubes: uses only 10 nodes instead of 64, but the textures must be rotated
-    local cconnects = { {}, { 1 }, { 1, 2 }, { 1, 3 }, { 1, 3, 5 }, { 1, 2, 3 }, { 1, 2, 3, 5 }, { 1, 2, 3, 4 }, { 1, 2, 3, 4, 5 }, { 1, 2, 3, 4, 5, 6 } }
+    local cconnects = {
+        {},
+        { 1 },
+        { 1, 2 },
+        { 1, 3 },
+        { 1, 3, 5 },
+        { 1, 2, 3 },
+        { 1, 2, 3, 5 },
+        { 1, 2, 3, 4 },
+        { 1, 2, 3, 4, 5 },
+        { 1, 2, 3, 4, 5, 6 },
+    }
     for index, connects in ipairs(cconnects) do
         register_one_tube(name, tostring(index), "1", desc, plain, noctrs, special, connects)
     end
 end
-
 
 pipeworks.register_tube = function(name, def)
     register_all_tubes(name, def.description, def.plain, def.noctr, def.node_def)

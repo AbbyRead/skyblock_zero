@@ -5,21 +5,21 @@ local function get_nearby_player(pos)
 end
 
 sbz_api.meteorite_node_types = {
-        matter_blob = { 'sbz_meteorites:meteoric_matter', 'sbz_meteorites:meteoric_metal' },
-        emitter = { 'sbz_meteorites:meteoric_emittrium', 'sbz_meteorites:meteoric_metal' },
-        antimatter_blob = { 'sbz_meteorites:meteoric_antimatter', 'sbz_meteorites:meteoric_antimatter' },
-        strange_blob = { 'sbz_resources:strange_blob', 'sbz_resources:strange_blob' },
+    matter_blob = { "sbz_meteorites:meteoric_matter", "sbz_meteorites:meteoric_metal" },
+    emitter = { "sbz_meteorites:meteoric_emittrium", "sbz_meteorites:meteoric_metal" },
+    antimatter_blob = { "sbz_meteorites:meteoric_antimatter", "sbz_meteorites:meteoric_antimatter" },
+    strange_blob = { "sbz_resources:strange_blob", "sbz_resources:strange_blob" },
 }
 
 local function meteorite_explode(pos, type)
     --breaking nodes
-    sbz_api.explode(pos, 8, 0.9, false, '.meteorite')
+    sbz_api.explode(pos, 8, 0.9, false, ".meteorite")
     --placing nodes
-    local protected = core.is_protected(pos, '.meteorite')
+    local protected = core.is_protected(pos, ".meteorite")
     if not protected and is_air(pos) then
         core.set_node(
             pos,
-            { name = type == 'antimatter_blob' and 'sbz_meteorites:antineutronium' or 'sbz_meteorites:neutronium' }
+            { name = type == "antimatter_blob" and "sbz_meteorites:antineutronium" or "sbz_meteorites:neutronium" }
         )
     end
 
@@ -42,7 +42,7 @@ local function meteorite_explode(pos, type)
         end
     end
     --particle effects
-    core.add_particlespawner {
+    core.add_particlespawner({
         time = 0.1,
         amount = 2000 / (protected and 5 or 1),
         pos = pos,
@@ -51,38 +51,38 @@ local function meteorite_explode(pos, type)
         glow = 14,
         exptime = { min = 2, max = 5 },
         size = { min = 3, max = 6 },
-        texture = 'meteorite_trail_' .. type .. '.png',
-        animation = { type = 'vertical_frames', aspect_width = 4, aspect_height = 4, length = -1 },
+        texture = "meteorite_trail_" .. type .. ".png",
+        animation = { type = "vertical_frames", aspect_width = 4, aspect_height = 4, length = -1 },
         attract = {
-            kind = 'point',
+            kind = "point",
             origin = pos,
             strength = { min = -4, max = 0 },
         },
-    }
+    })
     local forward = vector.new(1, 0, 0)
     local up = vector.new(0, 1, 0)
 
     for _ = 1, 500 / (protected and 5 or 1) do
         local dir = vector.rotate_around_axis(forward, up, math.random() * 2 * math.pi)
         local expiry = math.random() * 3 + 2
-        core.add_particle {
+        core.add_particle({
             pos = pos + dir,
             velocity = dir * (5 + math.random()),
             drag = vector.new(0.2, 0.2, 0.2),
             glow = 14,
             expirationtime = expiry,
             size = math.random() * 3 + 3,
-            texture = 'meteorite_trail_' .. type .. '.png^[colorize:#aaaaaa:alpha',
-            animation = { type = 'vertical_frames', aspect_width = 4, aspect_height = 4, length = expiry },
-        }
+            texture = "meteorite_trail_" .. type .. ".png^[colorize:#aaaaaa:alpha",
+            animation = { type = "vertical_frames", aspect_width = 4, aspect_height = 4, length = expiry },
+        })
     end
 end
 
 sbz_api.meteorite_explode = meteorite_explode
 
-core.register_entity('sbz_meteorites:meteorite', {
+core.register_entity("sbz_meteorites:meteorite", {
     initial_properties = {
-        visual = 'cube',
+        visual = "cube",
         visual_size = { x = 2, y = 2 },
         automatic_rotate = 0.2,
         glow = 14,
@@ -98,10 +98,10 @@ core.register_entity('sbz_meteorites:meteorite', {
 
         self.object:set_rotation(vector.new(math.random() * 2, math.random(), math.random() * 2) * math.pi)
 
-        if staticdata and staticdata ~= '' then --not new, just unpack staticdata
+        if staticdata and staticdata ~= "" then --not new, just unpack staticdata
             self.type = staticdata
         else --new entity, initialise stuff
-            local types = { 'matter_blob', 'emitter', 'antimatter_blob', 'strange_blob' }
+            local types = { "matter_blob", "emitter", "antimatter_blob", "strange_blob" }
             local pos = self.object:get_pos()
 
             if vector.in_area(pos, vector.new(-100, -100, -100), vector.new(100, 100, 100)) then
@@ -120,12 +120,12 @@ core.register_entity('sbz_meteorites:meteorite', {
             self.object:set_velocity(1.5 * vector.normalize(target:get_pos() - pos + offset))
         end
 
-        local texture = self.type .. '.png^meteorite.png'
+        local texture = self.type .. ".png^meteorite.png"
 
-        self.object:set_properties { textures = { texture, texture, texture, texture, texture, texture } }
-        self.object:set_armor_groups { immortal = 1 }
+        self.object:set_properties({ textures = { texture, texture, texture, texture, texture, texture } })
+        self.object:set_armor_groups({ immortal = 1 })
         self.sound = core.sound_play(
-            { name = 'rocket-loop-99748', gain = 0.15, fade = 0.1 },
+            { name = "rocket-loop-99748", gain = 0.15, fade = 0.1 },
             { object = self.object, max_hear_distance = 100, loop = true }
         )
         self.waypoint = nil
@@ -147,10 +147,10 @@ core.register_entity('sbz_meteorites:meteorite', {
             for y = -1, 1 do
                 for z = -1, 1 do
                     local node = core.get_node(pos + vector.new(x, y, z)).name
-                    if node ~= 'ignore' and node ~= 'air' and node ~= 'sbz_power:funny_air' then --colliding with something, should explode
+                    if node ~= "ignore" and node ~= "air" and node ~= "sbz_power:funny_air" then --colliding with something, should explode
                         meteorite_explode(pos, self.type)
                         core.sound_play(
-                            { name = 'distant-explosion-47562', gain = 0.4 },
+                            { name = "distant-explosion-47562", gain = 0.4 },
                             { pos = self.object:get_pos(), max_hear_distance = 300 }
                         )
                         self.object:remove()
@@ -161,7 +161,7 @@ core.register_entity('sbz_meteorites:meteorite', {
         end
 
         --the stopping moving bug seems to be it hitting unloaded chunks
-        core.add_particlespawner {
+        core.add_particlespawner({
             time = dtime,
             amount = 1,
             pos = { min = pos - diag, max = pos + diag },
@@ -170,9 +170,9 @@ core.register_entity('sbz_meteorites:meteorite', {
             glow = 14,
             exptime = { min = 10, max = 20 },
             size = { min = 2, max = 4 },
-            texture = 'meteorite_trail_' .. self.type .. '.png',
-            animation = { type = 'vertical_frames', aspect_width = 4, aspect_height = 4, length = -1 },
-        }
+            texture = "meteorite_trail_" .. self.type .. ".png",
+            animation = { type = "vertical_frames", aspect_width = 4, aspect_height = 4, length = -1 },
+        })
         self.time_since = (self.time_since or 0) + dtime
         if self.waypoint and self.time_since >= 2 then
             sbz_api.remove_waypoint(self.waypoint)
@@ -183,9 +183,9 @@ core.register_entity('sbz_meteorites:meteorite', {
     show_waypoint = function(self)
         if not self.waypoint then
             self.waypoint = sbz_api.set_waypoint(self.object:get_pos(), {
-                name = '',
+                name = "",
                 dist = 10,
-                image = 'visualiser_trail.png^[verticalframe:3:0',
+                image = "visualiser_trail.png^[verticalframe:3:0",
             })
         end
         self.time_since = 0
@@ -197,10 +197,10 @@ local function meteorite_player_collision(dtime)
     for _, ref in pairs(core.get_connected_players()) do
         for obj in core.objects_inside_radius(ref:get_pos(), 1) do
             local lt = obj:get_luaentity()
-            if lt and lt.name == 'sbz_meteorites:meteorite' then
+            if lt and lt.name == "sbz_meteorites:meteorite" then
                 meteorite_explode(obj:get_pos(), lt.type)
                 core.sound_play(
-                    { name = 'distant-explosion-47562', gain = 0.4 },
+                    { name = "distant-explosion-47562", gain = 0.4 },
                     { pos = obj:get_pos(), max_hear_distance = 300 }
                 )
                 obj:remove()

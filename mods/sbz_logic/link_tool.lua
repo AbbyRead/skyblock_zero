@@ -15,7 +15,7 @@ function logic.happy_particles(pos)
         texture = "vizlib_particle.png^[colorize:green:255",
         glow = 14,
         pos = pos,
-        vel = { min = -vel, max = vel }
+        vel = { min = -vel, max = vel },
     })
 end
 
@@ -27,7 +27,7 @@ local function render_individual_link(pos, name)
             dist = 0,
             max_dist = 100,
             precision = 0,
-            image = "visualiser_trail.png^[verticalframe:3:0"
+            image = "visualiser_trail.png^[verticalframe:3:0",
         })
     else
         for k, v in pairs(pos) do
@@ -59,7 +59,7 @@ local function render_links(dtime)
                         player = v,
                         color = "blue",
                         infinite = false,
-                        time = render_links_delay + 0.1
+                        time = render_links_delay + 0.1,
                     })
                 end
                 local links = minetest.deserialize(linked_meta:get_string("links"))
@@ -93,20 +93,18 @@ local function try_to_link_to_luac(stack, pos, placer)
 end
 
 local function err_link_invalid(placer)
-    minetest.chat_send_player(placer:get_player_name(),
-        "Link is invalid, please link the luacontroller linker to a luacontroller again.")
+    minetest.chat_send_player(
+        placer:get_player_name(),
+        "Link is invalid, please link the luacontroller linker to a luacontroller again."
+    )
 end
 
 local function make_link(meta, pos, placer)
     local linked = meta:get_string("linked")
     local linked_pos = vector.from_string(linked)
-    if not linked_pos then
-        return err_link_invalid(placer)
-    end
+    if not linked_pos then return err_link_invalid(placer) end
     local linked_node = sbz_api.get_node_force(linked_pos)
-    if not linked_node then
-        return err_link_invalid(placer)
-    end
+    if not linked_node then return err_link_invalid(placer) end
     linked_node = linked_node.name
 
     local ndef = minetest.registered_nodes[linked_node]
@@ -126,7 +124,7 @@ local function make_link(meta, pos, placer)
         return
     end
 
-    local name = meta:get_string "name"
+    local name = meta:get_string("name")
     if name == "" then
         minetest.chat_send_player(placer:get_player_name(), "You need to set a name first (Left click)")
         return
@@ -142,9 +140,7 @@ local function make_link(meta, pos, placer)
     local names = {}
     for lname, lpos in pairs(links) do
         for lname_2, lpos_2 in ipairs(lpos) do
-            if vector.equals(pos, lpos_2) then
-                names[#names + 1] = { lname, lname_2 }
-            end
+            if vector.equals(pos, lpos_2) then names[#names + 1] = { lname, lname_2 } end
         end
     end
     if #names >= 2 then
@@ -168,14 +164,10 @@ local function make_link(meta, pos, placer)
 end
 
 minetest.register_on_player_receive_fields(function(player, formname, fields)
-    if formname ~= "sbz_logic:luacontroller_linker_form" then
-        return
-    end
+    if formname ~= "sbz_logic:luacontroller_linker_form" then return end
     local name = fields.set_name
     local wield_item = player:get_wielded_item()
-    if wield_item:get_name() ~= "sbz_logic:luacontroller_linker" then
-        return true, "sus"
-    end
+    if wield_item:get_name() ~= "sbz_logic:luacontroller_linker" then return true, "sus" end
 
     wield_item:get_meta():set_string("name", (name or ""):trim())
     if player:get_meta():get_string("target") then
@@ -188,7 +180,6 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
     return true
 end)
 
-
 minetest.register_craftitem("sbz_logic:luacontroller_linker", {
     description = "Luacontroller Linker",
     short_description = "Luacontroller Linker",
@@ -196,7 +187,7 @@ minetest.register_craftitem("sbz_logic:luacontroller_linker", {
         "Right click: ask for a name, if a block is pointed to, link the block",
         "Left click: use the previous name, and link the block",
         "Aux1 + right click/left click: link to that luacontroller",
-        "If you hold it, it should show all the links and the luacontroller's radius"
+        "If you hold it, it should show all the links and the luacontroller's radius",
     },
     inventory_image = "luacontroller_linker.png",
     range = 10,
@@ -209,8 +200,11 @@ minetest.register_craftitem("sbz_logic:luacontroller_linker", {
         end
         if placer:get_player_control().aux1 == false then
             local target = pointed.under
-            minetest.show_formspec(placer:get_player_name(), "sbz_logic:luacontroller_linker_form",
-                "field[set_name;The name of the link;]")
+            minetest.show_formspec(
+                placer:get_player_name(),
+                "sbz_logic:luacontroller_linker_form",
+                "field[set_name;The name of the link;]"
+            )
             if pointed.type ~= "node" then
                 placer:get_meta():set_string("target", "")
                 return
@@ -241,15 +235,15 @@ minetest.register_craftitem("sbz_logic:luacontroller_linker", {
 })
 
 do -- Luacontroller Linker recipe scope
-    local Luacontroller_Linker = 'sbz_logic:luacontroller_linker'
-    local CC = 'sbz_resources:compressed_core_dust'
-    local WC = 'sbz_resources:warp_crystal'
+    local Luacontroller_Linker = "sbz_logic:luacontroller_linker"
+    local CC = "sbz_resources:compressed_core_dust"
+    local WC = "sbz_resources:warp_crystal"
     core.register_craft({
         output = Luacontroller_Linker,
         recipe = {
             { CC, CC, CC },
             { CC, WC, CC },
             { CC, CC, CC },
-        }
+        },
     })
 end

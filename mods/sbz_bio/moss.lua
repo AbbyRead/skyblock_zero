@@ -3,10 +3,10 @@ local S = core.get_translator(core.get_current_modname())
 core.register_node("sbz_bio:moss", {
     description = S("Moss"),
     sounds = {
-        footstep = { name = 'foley_leaf_step', gain = 0.1, pitch = 0.5 },
-        dig      = { name = 'foley_leaf_step', gain = 0.3, pitch = 0.4 },
-        dug      = { name = 'foley_leaf_step', gain = 0.5, pitch = 0.5 },
-        place    = { name = 'foley_leaf_step', gain = 0.2, pitch = 0.5 },
+        footstep = { name = "foley_leaf_step", gain = 0.1, pitch = 0.5 },
+        dig = { name = "foley_leaf_step", gain = 0.3, pitch = 0.4 },
+        dug = { name = "foley_leaf_step", gain = 0.5, pitch = 0.5 },
+        place = { name = "foley_leaf_step", gain = 0.2, pitch = 0.5 },
     },
     drawtype = "signlike",
     tiles = { "moss.png" },
@@ -18,7 +18,15 @@ core.register_node("sbz_bio:moss", {
     paramtype2 = "wallmounted",
     walkable = false,
     buildable_to = true,
-    groups = { matter = 3, oddly_breakable_by_hand = 3, burn = 2, habitat_conducts = 1, transparent = 1, attached_node = 1, explody = 100 },
+    groups = {
+        matter = 3,
+        oddly_breakable_by_hand = 3,
+        burn = 2,
+        habitat_conducts = 1,
+        transparent = 1,
+        attached_node = 1,
+        explody = 100,
+    },
     spread = function(start_pos) -- janky
         local nearest_water = is_node_within_radius(start_pos, "group:water", 1)
         if nearest_water then
@@ -39,16 +47,16 @@ core.register_node("sbz_bio:moss", {
         else
             return false
         end
-    end
+    end,
 })
 
 core.register_node("sbz_bio:algae", {
     description = S("Algae"),
     sounds = {
-        footstep = { name = 'foley_leaf_step', gain = 0.1, pitch = 0.5 },
-        dig      = { name = 'foley_leaf_step', gain = 0.3, pitch = 0.4 },
-        dug      = { name = 'foley_leaf_step', gain = 0.5, pitch = 0.5 },
-        place    = { name = 'foley_leaf_step', gain = 0.2, pitch = 0.5 },
+        footstep = { name = "foley_leaf_step", gain = 0.1, pitch = 0.5 },
+        dig = { name = "foley_leaf_step", gain = 0.3, pitch = 0.4 },
+        dug = { name = "foley_leaf_step", gain = 0.5, pitch = 0.5 },
+        place = { name = "foley_leaf_step", gain = 0.2, pitch = 0.5 },
     },
     floodable = true,
     drawtype = "signlike",
@@ -76,7 +84,7 @@ core.register_node("sbz_bio:algae", {
             end
             if spread >= 2 then break end
         end
-    end
+    end,
 })
 
 core.register_abm({
@@ -95,7 +103,7 @@ core.register_abm({
                 core.set_node(pos - dir, { name = "sbz_bio:moss", param2 = i })
             end
         end
-    end
+    end,
 })
 
 core.register_abm({
@@ -110,5 +118,5 @@ core.register_abm({
                 core.set_node(pos, { name = "sbz_bio:algae", param2 = 1 })
             end
         end
-    end
+    end,
 })

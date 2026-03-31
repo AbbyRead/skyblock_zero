@@ -57,7 +57,7 @@ end)
 -- Ok now random elements
 
 sbz_api.ui.box = function(x, y, w, h)
-    return ('box[%s,%s;%s,%s;]'):format(x, y, w, h)
+    return ("box[%s,%s;%s,%s;]"):format(x, y, w, h)
 end
 
 --- Issue: it is different for each player
@@ -74,37 +74,37 @@ end
 --- BECAUSE LUANTI FOR SOME REASON CANNOT DO THAT
 --- ok so the width is in pixels
 sbz_api.ui.box_shadow = function(x, y, w, h, width)
-    local wx, wy = width * sbz_api.ui.pixel_size 'x', width * sbz_api.ui.pixel_size 'y'
+    local wx, wy = width * sbz_api.ui.pixel_size("x"), width * sbz_api.ui.pixel_size("y")
     x = x - wx
     y = y - wy
     w = w + (wx * 2)
     h = h + (wy * 2)
-    return ('box[%s,%s;%s,%s;]'):format(x, y, w, h)
+    return ("box[%s,%s;%s,%s;]"):format(x, y, w, h)
 end
 
 sbz_api.ui.field = function(x, y, w, h, name, label, default)
-    local extra = ''
+    local extra = ""
     if colors.box then
-        extra = extra .. ('style[%s;%s]'):format(name, 'border=false')
-        extra = extra .. ('box[%s,%s;%s,%s;]'):format(x, y, w, h)
+        extra = extra .. ("style[%s;%s]"):format(name, "border=false")
+        extra = extra .. ("box[%s,%s;%s,%s;]"):format(x, y, w, h)
     end
-    return extra .. ('field[%s,%s;%s,%s;%s;%s;%s]'):format(x, y, w, h, name, label, core.formspec_escape(default))
+    return extra .. ("field[%s,%s;%s,%s;%s;%s;%s]"):format(x, y, w, h, name, label, core.formspec_escape(default))
 end
 
 sbz_api.ui.wrap = {
-    center = '<center>%s</center>',
-    big = '<big>%s</big>',
+    center = "<center>%s</center>",
+    big = "<big>%s</big>",
 }
 ---@param wrap string|nil
 sbz_api.ui.hypertext = function(x, y, w, h, name, text, wrap)
     local prepend = sbz_api.get_hypertext_prepend(player, theme, config)
-    wrap = wrap or '%s'
-    return ('hypertext[%s,%s;%s,%s;%s;%s]'):format(x, y, w, h, name, prepend .. wrap:format(core.formspec_escape(text)))
+    wrap = wrap or "%s"
+    return ("hypertext[%s,%s;%s,%s;%s;%s]"):format(x, y, w, h, name, prepend .. wrap:format(core.formspec_escape(text)))
 end
 
 sbz_api.ui.big_hypertext = function(x, y, w, h, name, text)
     local prepend = sbz_api.get_hypertext_prepend(player, theme, config)
-    return ('hypertext[%s,%s;%s,%s;%s;%s]'):format(
+    return ("hypertext[%s,%s;%s,%s;%s;%s]"):format(
         x,
         y,
         w,
@@ -118,7 +118,7 @@ sbz_api.ui.scrollbar = function(x, y, w, h, orientation, name, value) -- MAY GET
     -- Also, scrollbars look scary
     -- Just look at the amount of stuff thats like... required here
     -- i like having a function for scary
-    return ('scrollbar[%s,%s;%s,%s;%s;%s;%s]'):format(x, y, w, h, orientation, name, value)
+    return ("scrollbar[%s,%s;%s,%s;%s;%s;%s]"):format(x, y, w, h, orientation, name, value)
 end
 
 -- WINDOW STUFF!
@@ -135,5 +135,5 @@ button[%s,0.2;1,1;try_quit;X]
 end
 
 sbz_api.ui.window_end = function()
-    return 'container_end[]'
+    return "container_end[]"
 end -- for completeness

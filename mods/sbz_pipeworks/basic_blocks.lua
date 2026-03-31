@@ -11,45 +11,49 @@ local function item_sorter_formspec(pos)
     local meta = core.get_meta(pos)
     local buttons_formspec = ""
     for i = 0, 5 do
-        buttons_formspec = buttons_formspec .. fs_helpers.cycling_button(meta,
-            "image_button[9," .. (i + (i * 0.25) + 0.5) .. ";1,0.6", "l" .. (i + 1) .. "s",
-            {
-                pipeworks.button_off,
-                pipeworks.button_on
-            }
-        )
+        buttons_formspec = buttons_formspec
+            .. fs_helpers.cycling_button(
+                meta,
+                "image_button[9," .. (i + (i * 0.25) + 0.5) .. ";1,0.6",
+                "l" .. (i + 1) .. "s",
+                {
+                    pipeworks.button_off,
+                    pipeworks.button_on,
+                }
+            )
     end
-    meta:set_string("formspec",
-        "formspec_version[2]" ..
-        "size[10.2,13]" ..
-        "list[context;line1;1.5,0.25;6,1;]" ..
-        "list[context;line2;1.5,1.50;6,1;]" ..
-        "list[context;line3;1.5,2.75;6,1;]" ..
-        "list[context;line4;1.5,4.00;6,1;]" ..
-        "list[context;line5;1.5,5.25;6,1;]" ..
-        "list[context;line6;1.5,6.50;6,1;]" ..
-        "box[0.22,0.25;1,1;white]" ..
-        "box[0.22,1.50;1,1;black]" ..
-        "box[0.22,2.75;1,1;green]" ..
-        "box[0.22,4.00;1,1;yellow]" ..
-        "box[0.22,5.25;1,1;blue]" ..
-        "box[0.22,6.50;1,1;red]" ..
-        buttons_formspec ..
-        --"list[current_player;main;0,8;8,4;]" ..
-        pipeworks.fs_helpers.get_inv(8) ..
-        "listring[current_player;main]" ..
-        "listring[current_player;main]" ..
-        "listring[context;line1]" ..
-        "listring[current_player;main]" ..
-        "listring[context;line2]" ..
-        "listring[current_player;main]" ..
-        "listring[context;line3]" ..
-        "listring[current_player;main]" ..
-        "listring[context;line4]" ..
-        "listring[current_player;main]" ..
-        "listring[context;line5]" ..
-        "listring[current_player;main]" ..
-        "listring[context;line6]"
+    meta:set_string(
+        "formspec",
+        "formspec_version[2]"
+            .. "size[10.2,13]"
+            .. "list[context;line1;1.5,0.25;6,1;]"
+            .. "list[context;line2;1.5,1.50;6,1;]"
+            .. "list[context;line3;1.5,2.75;6,1;]"
+            .. "list[context;line4;1.5,4.00;6,1;]"
+            .. "list[context;line5;1.5,5.25;6,1;]"
+            .. "list[context;line6;1.5,6.50;6,1;]"
+            .. "box[0.22,0.25;1,1;white]"
+            .. "box[0.22,1.50;1,1;black]"
+            .. "box[0.22,2.75;1,1;green]"
+            .. "box[0.22,4.00;1,1;yellow]"
+            .. "box[0.22,5.25;1,1;blue]"
+            .. "box[0.22,6.50;1,1;red]"
+            .. buttons_formspec
+            --"list[current_player;main;0,8;8,4;]" ..
+            .. pipeworks.fs_helpers.get_inv(8)
+            .. "listring[current_player;main]"
+            .. "listring[current_player;main]"
+            .. "listring[context;line1]"
+            .. "listring[current_player;main]"
+            .. "listring[context;line2]"
+            .. "listring[current_player;main]"
+            .. "listring[context;line3]"
+            .. "listring[current_player;main]"
+            .. "listring[context;line4]"
+            .. "listring[current_player;main]"
+            .. "listring[context;line5]"
+            .. "listring[current_player;main]"
+            .. "listring[context;line6]"
     )
 end
 
@@ -85,8 +89,7 @@ core.register_node("pipeworks:item_sorter", {
                 local reg_node = core.registered_nodes[node.name]
                 if meta:get_int("l" .. i .. "s") == 1 and reg_node then
                     local tube_def = reg_node.tube
-                    if not tube_def or not tube_def.can_insert or
-                        tube_def.can_insert(npos, node, stack, vect) then
+                    if not tube_def or not tube_def.can_insert or tube_def.can_insert(npos, node, stack, vect) then
                         local invname = "line" .. i
                         local is_empty = true
                         for _, st in ipairs(inv:get_list(invname)) do
@@ -108,7 +111,7 @@ core.register_node("pipeworks:item_sorter", {
             return (foundn > 0) and found or tbl
         end,
         connect_sides = { front = 1, back = 1, left = 1, right = 1, top = 1, bottom = 1 },
-        priority = 120
+        priority = 120,
     },
     on_construct = function(pos)
         local meta = core.get_meta(pos)
@@ -132,10 +135,7 @@ core.register_node("pipeworks:item_sorter", {
     end,
     on_punch = item_sorter_formspec,
     on_receive_fields = function(pos, formname, fields, sender)
-        if (fields.quit and not fields.key_enter_field)
-            or not pipeworks.may_configure(pos, sender) then
-            return
-        end
+        if (fields.quit and not fields.key_enter_field) or not pipeworks.may_configure(pos, sender) then return end
         fs_helpers.on_receive_fields(pos, fields)
         item_sorter_formspec(pos)
     end,
@@ -172,22 +172,20 @@ core.register_node("pipeworks:item_sorter", {
         end
     end,
     after_dig_node = pipeworks.after_dig,
-
 })
 
 do -- Item Sorter recipe scope
-    local Item_Sorter = 'pipeworks:item_sorter'
-    local II = 'sbz_chem:invar_ingot'
-    local BT = 'pipeworks:tube_1' -- ("Basic Tube" in-game)
-    local SC = 'sbz_resources:simple_circuit'
+    local Item_Sorter = "pipeworks:item_sorter"
+    local II = "sbz_chem:invar_ingot"
+    local BT = "pipeworks:tube_1" -- ("Basic Tube" in-game)
+    local SC = "sbz_resources:simple_circuit"
     core.register_craft({
         output = Item_Sorter,
         recipe = {
             { II, BT, II },
             { BT, SC, BT },
-            { II, BT, II }
-
-        }
+            { II, BT, II },
+        },
     })
 end
 
@@ -207,25 +205,24 @@ core.register_node("pipeworks:item_void", {
             return ItemStack("")
         end,
         connect_sides = { left = 1, right = 1, front = 1, back = 1, top = 1, bottom = 1 },
-        priority = 1
+        priority = 1,
     },
     after_place_node = pipeworks.after_place,
     after_dig_node = pipeworks.after_dig,
 })
 
 do -- Item Void recipe scope
-    local Item_Void = 'pipeworks:item_void'
+    local Item_Void = "pipeworks:item_void"
     local amount = 1
-    local MB = 'sbz_resources:matter_blob'
-    local BT = 'pipeworks:tube_1' -- ("Basic Tube" in-game)
-    local MA = 'sbz_resources:matter_annihilator'
+    local MB = "sbz_resources:matter_blob"
+    local BT = "pipeworks:tube_1" -- ("Basic Tube" in-game)
+    local MA = "sbz_resources:matter_annihilator"
     core.register_craft({
-        output = Item_Void .. ' ' .. tostring(amount),
+        output = Item_Void .. " " .. tostring(amount),
         recipe = {
             { MB, BT, MB },
             { BT, MA, BT },
-            { MB, BT, MB }
-
-        }
+            { MB, BT, MB },
+        },
     })
 end

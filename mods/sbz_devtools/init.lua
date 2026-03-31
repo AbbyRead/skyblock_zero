@@ -17,7 +17,7 @@ core.register_chatcommand("dev_givequest", {
             unlock_achievement(name, param)
             core.chat_send_player(name, S("Gave you the achievement with the name ") .. '"' .. param .. '".')
         end
-    end
+    end,
 })
 
 core.register_chatcommand("dev_revokequest", {
@@ -35,12 +35,12 @@ core.register_chatcommand("dev_revokequest", {
             revoke_achievement(name, param)
             core.chat_send_player(name, S("Revoked the achievement with the name ") .. '"' .. param .. '".')
         end
-    end
+    end,
 })
 
 core.register_chatcommand("dev_hotbar", {
     description = S("Set hotbar slot count - for debugging only"),
-    params = '<count>',
+    params = "<count>",
     privs = { ["server"] = true },
 
     func = function(name, param)
@@ -53,7 +53,7 @@ core.register_chatcommand("dev_hotbar", {
         else
             return false, S("Player not found.")
         end
-    end
+    end,
 })
 
 core.register_chatcommand("dev_platform", {
@@ -80,17 +80,17 @@ core.register_chatcommand("dev_platform", {
         else
             return false, S("Player not found.")
         end
-    end
+    end,
 })
 
 core.register_chatcommand("dev_close", {
-    description = S("Get the 8 closest unique nodes within a distance of 32 and receive them as items - for debugging only"),
+    description = S(
+        "Get the 8 closest unique nodes within a distance of 32 and receive them as items - for debugging only"
+    ),
     privs = { ["server"] = true },
     func = function(name)
         local player = core.get_player_by_name(name)
-        if not player then
-            return false, S("Player not found!")
-        end
+        if not player then return false, S("Player not found!") end
 
         local pos = vector.round(player:get_pos())
         local unique_nodes = {}
@@ -109,9 +109,7 @@ core.register_chatcommand("dev_close", {
                             goto continue
                         end
 
-                        if found_nodes >= 8 then
-                            break
-                        end
+                        if found_nodes >= 8 then break end
 
                         local node_pos = vector.add(pos, { x = x, y = y, z = z })
                         local node = core.get_node(node_pos)
@@ -126,25 +124,17 @@ core.register_chatcommand("dev_close", {
 
                         ::continue::
                     end
-                    if found_nodes >= 8 then
-                        break
-                    end
+                    if found_nodes >= 8 then break end
                 end
-                if found_nodes >= 8 then
-                    break
-                end
+                if found_nodes >= 8 then break end
             end
-            if found_nodes >= 8 then
-                break
-            end
+            if found_nodes >= 8 then break end
         end
 
-        if found_nodes == 0 then
-            return false, S("No unique nodes found within 32 blocks.")
-        end
+        if found_nodes == 0 then return false, S("No unique nodes found within 32 blocks.") end
 
         return true, PS("Given @1 unique node.", "Given @2 unique nodes.", found_nodes, tostring(found_nodes))
-    end
+    end,
 })
 
 -- this is such a zander thing to do lmfao
@@ -153,16 +143,14 @@ core.register_chatcommand("dev_clear", {
     privs = { ["server"] = true },
     func = function(name)
         local player = core.get_player_by_name(name)
-        if not player then
-            return false, S("Player not found!")
-        end
+        if not player then return false, S("Player not found!") end
 
         local inventory = player:get_inventory()
         inventory:set_list("main", {})
         inventory:set_list("craft", {})
 
         return true, S("Inventory cleared.")
-    end
+    end,
 })
 
 core.register_chatcommand("dev_toggle_libox", {
@@ -171,7 +159,7 @@ core.register_chatcommand("dev_toggle_libox", {
     func = function()
         libox.disabled = not libox.disabled
         return true, "Status: " .. dump(libox.disabled)
-    end
+    end,
 })
 
 sbz_api.forced_light = {}
@@ -180,30 +168,27 @@ core.register_chatcommand("dev_light", {
     privs = { ["server"] = true },
     func = function(name)
         local player = core.get_player_by_name(name)
-        if not player then
-            return false, S("Player not found!")
-        end
+        if not player then return false, S("Player not found!") end
         sbz_api.forced_light[name] = true
         player:override_day_night_ratio(1)
-    end
+    end,
 })
 
 core.register_chatcommand("dev_craft", {
-    description =
-    S("Fake a craft, used for quest testing, param should be an item name or \"item\" to specify wielded item's name"),
+    description = S(
+        'Fake a craft, used for quest testing, param should be an item name or "item" to specify wielded item\'s name'
+    ),
     privs = { ["server"] = true },
     func = function(name, param)
         local player = core.get_player_by_name(name)
-        if not player then
-            return false, S("Player not found!")
-        end
+        if not player then return false, S("Player not found!") end
 
         if param == "item" or param == "" then param = player:get_wielded_item():get_name() end
 
         for k, v in pairs(core.registered_on_crafts) do
             v(ItemStack(param), player)
         end
-    end
+    end,
 })
 
 core.register_chatcommand("dev_regen", {
@@ -212,28 +197,27 @@ core.register_chatcommand("dev_regen", {
     privs = { ["server"] = true },
     func = function(name, param)
         local player = core.get_player_by_name(name)
-        if not player then
-            return false, S("Player not found!")
-        end
+        if not player then return false, S("Player not found!") end
 
         local radius = tonumber(param) or 1
 
-        core.delete_area(vector.subtract(player:get_pos(), vector.new(radius, radius, radius)),
-            vector.add(player:get_pos(), vector.new(radius, radius, radius)))
+        core.delete_area(
+            vector.subtract(player:get_pos(), vector.new(radius, radius, radius)),
+            vector.add(player:get_pos(), vector.new(radius, radius, radius))
+        )
         return true, S("Area re-generated!")
-    end
+    end,
 })
 
 core.register_chatcommand("dev_mapblocks", {
-    description =
-    S("Sends you all the mapblocks in the radius. RADIUS IS IN MAPBLOCKS!! may not work... in singleplayer at least"),
+    description = S(
+        "Sends you all the mapblocks in the radius. RADIUS IS IN MAPBLOCKS!! may not work... in singleplayer at least"
+    ),
     params = "[radius]",
     privs = { ["server"] = true },
     func = function(name, param)
         local player = core.get_player_by_name(name)
-        if not player then
-            return false, S("Player not found!")
-        end
+        if not player then return false, S("Player not found!") end
 
         local radius = tonumber(param) or 1
         local playerpos = vector.apply(player:get_pos() / 16, math.floor)
@@ -246,7 +230,7 @@ core.register_chatcommand("dev_mapblocks", {
         end
 
         return true, S("Area sent!")
-    end
+    end,
 })
 core.register_chatcommand("dev_fast_habitats", {
     description = S("Toggles making habitats fast, don't use this in a server"),
@@ -254,7 +238,7 @@ core.register_chatcommand("dev_fast_habitats", {
     privs = { ["server"] = true },
     func = function(name, param)
         sbz_api.accelerated_habitats = not sbz_api.accelerated_habitats
-    end
+    end,
 })
 
 core.register_chatcommand("dev_toggle_pvp", {
@@ -263,13 +247,11 @@ core.register_chatcommand("dev_toggle_pvp", {
     privs = { ["server"] = true },
     func = function(name, param)
         core.settings:set("enable_pvp", core.is_yes(param) and "true" or "false")
-    end
+    end,
 })
 
 core.register_chatcommand("dev_test_rain", {
     description = S("Test rain particles <remove later>"),
     privs = { ["server"] = true },
-    func = function(name, param)
-
-    end
+    func = function(name, param) end,
 })

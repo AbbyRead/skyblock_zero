@@ -1,19 +1,15 @@
 local function matrix_transform_2x2(mat, x, y)
-    return mat[1][1] * x + mat[1][2] * y,
-        mat[2][1] * x + mat[2][2] * y
+    return mat[1][1] * x + mat[1][2] * y, mat[2][1] * x + mat[2][2] * y
 end
 
 local function matrix_transform_3x3(mat, x, y)
     local z = mat[3][1] * x + mat[3][2] * y + mat[3][3]
     if z == 0 then z = 1 end
 
-    return (mat[1][1] * x + mat[1][2] * y + mat[1][3]) / z,
-        (mat[2][1] * x + mat[2][2] * y + mat[2][3]) / z
+    return (mat[1][1] * x + mat[1][2] * y + mat[1][3]) / z, (mat[2][1] * x + mat[2][2] * y + mat[2][3]) / z
 end
 
-
 local rounding_function = math.round
-
 
 local default_color = minetest.colorspec_to_bytes("black"):sub(1, 3)
 --m* = max *
@@ -22,7 +18,20 @@ local default_color = minetest.colorspec_to_bytes("black"):sub(1, 3)
 -- and mx2 = biggest newx
 -- basically mx* is a square definining the extent of the operation
 local function transform_buffer(
-    buffer, matrix, x1, y1, x2, y2, mx1, my1, mx2, my2, transparent_color, origin_x, origin_y, is_matrix_2x2
+    buffer,
+    matrix,
+    x1,
+    y1,
+    x2,
+    y2,
+    mx1,
+    my1,
+    mx2,
+    my2,
+    transparent_color,
+    origin_x,
+    origin_y,
+    is_matrix_2x2
 )
     local transformations = {}
     local xsize = buffer.xsize
@@ -35,8 +44,10 @@ local function transform_buffer(
             nx = rounding_function(nx) + origin_x
             ny = rounding_function(ny) + origin_y
             transformations[#transformations + 1] = {
-                x, y,
-                nx, ny
+                x,
+                y,
+                nx,
+                ny,
             }
         end
     end
@@ -52,16 +63,12 @@ local function transform_buffer(
         local x, y = v[1], v[2]
         local new_pixel = real_buffer[(ny - 1) * xsize + nx]
 
-        changed_to_transparent[#changed_to_transparent + 1] =
-        {
+        changed_to_transparent[#changed_to_transparent + 1] = {
             (y - 1) * xsize + x,
-            transparent_color or default_color
+            transparent_color or default_color,
         }
 
-        if not (
-                nx < mx1 or nx > mx2
-                or ny < my1 or ny > my2
-            ) then
+        if not (nx < mx1 or nx > mx2 or ny < my1 or ny > my2) then
             changed_norm[#changed_norm + 1] = { (y - 1) * xsize + x, new_pixel }
         end
     end
@@ -79,14 +86,13 @@ end
 -- https://www.youtube.com/watch?v=KuXjwB4LzSA
 -- (didnt use any code from it, just used it to understand the concept)
 local function convolution_matrix(buffer, matrix, x1, y1, x2, y2)
-    local matrix_sizex         = #matrix
-    local matrix_sizey         = #matrix[1]
-    local buffer_sizex         = buffer.xsize
-    local buffer_sizey         = buffer.ysize
-    local real_buffer          = buffer.buffer
+    local matrix_sizex = #matrix
+    local matrix_sizey = #matrix[1]
+    local buffer_sizex = buffer.xsize
+    local buffer_sizey = buffer.ysize
+    local real_buffer = buffer.buffer
 
     local buffer_modifications = {}
-
 
     local halfy = math.floor(matrix_sizey / 2)
     local halfx = math.floor(matrix_sizex / 2)
@@ -112,7 +118,8 @@ local function convolution_matrix(buffer, matrix, x1, y1, x2, y2)
             g = math.min(255, math.abs(g))
             b = math.min(255, math.abs(b))
             buffer_modifications[#buffer_modifications + 1] = {
-                (y - 1) * buffer_sizex + x, string.char(r) .. string.char(g) .. string.char(b)
+                (y - 1) * buffer_sizex + x,
+                string.char(r) .. string.char(g) .. string.char(b),
             }
         end
     end

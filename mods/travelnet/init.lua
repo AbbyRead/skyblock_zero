@@ -25,21 +25,23 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 -- Required to save the travelnet data properly in all cases
 if not minetest.safe_file_write then
-	error("[Mod travelnet] Your Minetest version is no longer supported. (version < 0.4.17)")
+    error("[Mod travelnet] Your Minetest version is no longer supported. (version < 0.4.17)")
 end
 
 travelnet = {
-	-- some players seem to be confused with entering network names at first; provide them
-	-- with a default name
-	default_network = "net1"
+    -- some players seem to be confused with entering network names at first; provide them
+    -- with a default name
+    default_network = "net1",
 }
 
-travelnet.log = function(c, msg) minetest.log(c, "[travelnet] " .. msg) end
+travelnet.log = function(c, msg)
+    minetest.log(c, "[travelnet] " .. msg)
+end
 travelnet.player_formspec_data = {}
 travelnet.path = minetest.get_modpath(minetest.get_current_modname())
 
 local function mod_dofile(filename)
-	dofile(travelnet.path .. "/" .. filename .. ".lua")
+    dofile(travelnet.path .. "/" .. filename .. ".lua")
 end
 
 -- privs
@@ -72,21 +74,19 @@ mod_dofile("chat")
 mod_dofile("on_receive_fields")
 
 -- meta-formspec migration lbm
-if travelnet.travelnet_cleanup_lbm then
-	mod_dofile("migrate_formspecs_lbm")
-end
+if travelnet.travelnet_cleanup_lbm then mod_dofile("migrate_formspecs_lbm") end
 
 -- invisible node to place inside top of travelnet box and elevator
 minetest.register_node("travelnet:hidden_top", {
-	drawtype = "airlike",
-	paramtype = "light",
-	sunlight_propagates = true,
-	walkable = false,
-	pointable = false,
-	diggable = false,
-	groups = { not_in_creative_inventory = 1 },
-	is_ground_content = false,
-	drop = "",
+    drawtype = "airlike",
+    paramtype = "light",
+    sunlight_propagates = true,
+    walkable = false,
+    pointable = false,
+    diggable = false,
+    groups = { not_in_creative_inventory = 1 },
+    is_ground_content = false,
+    drop = "",
 })
 --[[
 this may create bugs
@@ -95,58 +95,55 @@ if minetest.get_modpath("mesecons_mvps") then
 end
 ]]
 if travelnet.travelnet_effect_enabled then
-	minetest.register_entity("travelnet:effect", {
-		hp_max = 1,
-		physical = false,
-		weight = 5,
-		collisionbox = { -0.4, -0.5, -0.4, 0.4, 1.5, 0.4 },
-		visual = "upright_sprite",
-		visual_size = { x = 1, y = 2 },
-		textures = { "travelnet_flash.png" }, -- number of required textures depends on visual
-		spritediv = { x = 1, y = 1 },
-		initial_sprite_basepos = { x = 0, y = 0 },
-		is_visible = true,
-		makes_footstep_sound = false,
-		automatic_rotate = true,
+    minetest.register_entity("travelnet:effect", {
+        hp_max = 1,
+        physical = false,
+        weight = 5,
+        collisionbox = { -0.4, -0.5, -0.4, 0.4, 1.5, 0.4 },
+        visual = "upright_sprite",
+        visual_size = { x = 1, y = 2 },
+        textures = { "travelnet_flash.png" }, -- number of required textures depends on visual
+        spritediv = { x = 1, y = 1 },
+        initial_sprite_basepos = { x = 0, y = 0 },
+        is_visible = true,
+        makes_footstep_sound = false,
+        automatic_rotate = true,
 
-		anz_rotations = 0,
+        anz_rotations = 0,
 
-		on_step = function(self)
-			-- this is supposed to be more flickering than smooth animation
-			self.object:set_yaw(self.object:get_yaw() + 1)
-			self.anz_rotations = self.anz_rotations + 1
-			-- eventually self-destruct
-			if self.anz_rotations > 15 then
-				self.object:remove()
-			end
-		end
-	})
+        on_step = function(self)
+            -- this is supposed to be more flickering than smooth animation
+            self.object:set_yaw(self.object:get_yaw() + 1)
+            self.anz_rotations = self.anz_rotations + 1
+            -- eventually self-destruct
+            if self.anz_rotations > 15 then self.object:remove() end
+        end,
+    })
 end
-
 
 if travelnet.travelnet_enabled then
-	-- register-functions for travelnet nodes
-	mod_dofile("register_travelnet")
-	-- default travelnet registrations
-	mod_dofile("travelnet")
+    -- register-functions for travelnet nodes
+    mod_dofile("register_travelnet")
+    -- default travelnet registrations
+    mod_dofile("travelnet")
 end
 if travelnet.elevator_enabled then
-	mod_dofile("elevator") -- allows up/down transfers only
+    mod_dofile("elevator") -- allows up/down transfers only
 end
 if travelnet.doors_enabled then
-	-- doors that open and close automaticly when the travelnet or elevator is used
-	mod_dofile("doors")
+    -- doors that open and close automaticly when the travelnet or elevator is used
+    mod_dofile("doors")
 end
 
 if travelnet.enable_abm then
-	-- restore travelnet data when players pass by broken networks
-	mod_dofile("restore_network_via_abm")
+    -- restore travelnet data when players pass by broken networks
+    mod_dofile("restore_network_via_abm")
 end
 
 -- upon server start, read the savefile
 travelnet.player_formspec_data = nil
 
 if minetest.get_modpath("mtt") and mtt.enabled then
-	mod_dofile("mtt")
-	mod_dofile("persistence.spec")
+    mod_dofile("mtt")
+    mod_dofile("persistence.spec")
 end

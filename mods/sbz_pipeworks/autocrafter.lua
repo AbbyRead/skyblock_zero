@@ -1,4 +1,4 @@
-local S = core.get_translator 'pipeworks'
+local S = core.get_translator("pipeworks")
 -- cache some recipe data to avoid calling the slow function
 -- core.get_craft_result() every second
 local autocrafterCache = {}
@@ -20,7 +20,7 @@ end
 local function get_item_info(stack)
     local name = stack:get_name()
     local def = core.registered_items[name]
-    local description = def and def.description or S 'Unknown item'
+    local description = def and def.description or S("Unknown item")
     return description, name
 end
 
@@ -41,7 +41,7 @@ local function get_matching_craft(output_name, example_recipe)
         for recipe_item_name, _ in pairs(index_recipe) do
             if index_example[recipe_item_name] then
                 score = score + 1
-            elseif recipe_item_name:sub(1, 6) == 'group:' then
+            elseif recipe_item_name:sub(1, 6) == "group:" then
                 group = recipe_item_name:sub(7)
                 for example_item_name, _ in pairs(index_example) do
                     if core.get_item_group(example_item_name, group) ~= 0 then
@@ -65,12 +65,12 @@ local function get_craft(pos, inventory, hash)
     local craft = autocrafterCache[hash]
     if craft then return craft end
 
-    local example_recipe = inventory:get_list 'recipe'
-    local output, decremented_input = core.get_craft_result {
-        method = 'normal',
+    local example_recipe = inventory:get_list("recipe")
+    local output, decremented_input = core.get_craft_result({
+        method = "normal",
         width = 3,
         items = example_recipe,
-    }
+    })
 
     local recipe = example_recipe
     if output and not output.item:is_empty() then
@@ -92,7 +92,7 @@ local h = core.hash_node_position
 
 local function reserve_slots(pos, meta)
     local inv = meta:get_inventory()
-    local recipe_inv = inv:get_list 'recipe'
+    local recipe_inv = inv:get_list("recipe")
     local reserved_slots = {}
     for i = 1, 9 do
         reserved_slots[i] = recipe_inv[i]:get_name()
@@ -116,7 +116,7 @@ local function reserved_items_formspec(pos)
     local reserved_slots = get_reserved_slots_or_reserve_them(pos)
     for i = 1, 9 do
         local name = reserved_slots[i]
-        fs[#fs + 1] = string.format('item_image[%s,%s;1,1;%s]', offset[1], offset[2], name)
+        fs[#fs + 1] = string.format("item_image[%s,%s;1,1;%s]", offset[1], offset[2], name)
         offset[1] = offset[1] + 1.25
     end
     return table.concat(fs)
@@ -136,9 +136,9 @@ local function calculate_consumption(inv_index, consumption_with_groups)
     -- This is done to avoid consuming a non-group item which
     -- is also in a group
     for key, count in pairs(consumption_with_groups) do
-        if key:sub(1, 6) == 'group:' then
+        if key:sub(1, 6) == "group:" then
             -- build table with group recipe items while looping
-            grouped_ingredients[key] = key:sub(7):split ','
+            grouped_ingredients[key] = key:sub(7):split(",")
         else
             -- if the item to consume doesn't exist in inventory
             -- or not enough of them, abort crafting
@@ -224,10 +224,10 @@ local function autocraft(inventory, craft)
     local out_items = count_index(craft.decremented_input)
     out_items[output:get_name()] = (out_items[output:get_name()] or 0) + output:get_count()
 
-    if not has_room_for_output(inventory:get_list 'dst', out_items) then return false end
+    if not has_room_for_output(inventory:get_list("dst"), out_items) then return false end
 
     -- check if we have enough material available
-    local inv_index = count_index(inventory:get_list 'src')
+    local inv_index = count_index(inventory:get_list("src"))
     local consumption = calculate_consumption(inv_index, craft.consumption)
     if not consumption then return false end
 
@@ -235,17 +235,17 @@ local function autocraft(inventory, craft)
     for itemname, number in pairs(consumption) do
         -- We have to do that since remove_item does not work if count > stack_max
         for _ = 1, number do
-            inventory:remove_item('src', ItemStack(itemname))
+            inventory:remove_item("src", ItemStack(itemname))
         end
     end
 
     -- craft the result into the dst inventory and add any "replacements" as well
-    inventory:add_item('dst', output)
+    inventory:add_item("dst", output)
     local leftover
     for i = 1, 9 do
-        leftover = inventory:add_item('dst', craft.decremented_input[i])
+        leftover = inventory:add_item("dst", craft.decremented_input[i])
         if leftover and not leftover:is_empty() then
-            core.log('warning', "[pipeworks] autocrafter didn't " .. 'calculate output space correctly.')
+            core.log("warning", "[pipeworks] autocrafter didn't " .. "calculate output space correctly.")
         end
     end
     return true
@@ -261,13 +261,13 @@ local function run_autocrafter(pos)
     local output_item = craft.output.item
     -- only use crafts that have an actual result
     if output_item:is_empty() then
-        meta:set_string('infotext', S 'unconfigured Autocrafter: unknown recipe')
+        meta:set_string("infotext", S("unconfigured Autocrafter: unknown recipe"))
         return false
     end
     local success = autocraft(inventory, craft)
     if not success then return false end
     core.sound_play(
-        { name = 'mix_ambiguous_machine_mild', gain = 1.0, pitch = 1.0, fade = 10.0 },
+        { name = "mix_ambiguous_machine_mild", gain = 1.0, pitch = 1.0, fade = 10.0 },
         { pos = pos, max_hear_distance = 8.0 }
     )
     return true
@@ -280,14 +280,14 @@ local function after_recipe_change(pos, inventory)
     local meta = core.get_meta(pos)
     autocrafterCache[hash] = nil
     -- if we emptied the grid, there's no point in keeping it running or cached
-    if inventory:is_empty 'recipe' then
-        inventory:set_stack('output', 1, '')
+    if inventory:is_empty("recipe") then
+        inventory:set_stack("output", 1, "")
         return
     end
     local craft = get_craft(pos, inventory, hash)
     local output_item = craft.output.item
     local description, name = get_item_info(output_item)
-    inventory:set_stack('output', 1, output_item)
+    inventory:set_stack("output", 1, output_item)
     reserve_slots(pos, meta)
 end
 
@@ -298,27 +298,27 @@ end
 local function normalize(item_list)
     for i = 1, #item_list do
         local name = item_list[i]
-        if not core.registered_items[name] then item_list[i] = '' end
+        if not core.registered_items[name] then item_list[i] = "" end
     end
     return item_list
 end
 
 local function on_output_change(pos, inventory, stack)
     if not stack then
-        inventory:set_list('output', {})
-        inventory:set_list('recipe', {})
+        inventory:set_list("output", {})
+        inventory:set_list("recipe", {})
     else
         local input = core.get_craft_recipe(stack:get_name())
-        if not input.items or input.type ~= 'normal' then return end
+        if not input.items or input.type ~= "normal" then return end
 
         local items, width = normalize(input.items), input.width
         local item_idx, width_idx = 1, 1
         for i = 1, 9 do
             if width_idx <= width then
-                inventory:set_stack('recipe', i, items[item_idx])
+                inventory:set_stack("recipe", i, items[item_idx])
                 item_idx = item_idx + 1
             else
-                inventory:set_stack('recipe', i, ItemStack '')
+                inventory:set_stack("recipe", i, ItemStack(""))
             end
             width_idx = (width_idx < 3) and (width_idx + 1) or 1
         end
@@ -332,56 +332,56 @@ end
 -- after this
 local function update_meta(pos, meta)
     reserve_slots(pos, meta)
-    local fs = 'formspec_version[7]'
-        .. 'size[11.4,11]'
-        .. 'list[context;recipe;0.22,0.22;3,3;]'
-        .. 'image[4,1.45;1,1;[combine:16x16^[noalpha^[colorize:#141318:255]'
-        .. 'list[context;output;4,1.45;1,1;]'
-        .. 'item_image[4,2.7;1,1;sbz_resources:simple_crafting_processor]'
-        .. 'list[context;processor;4,2.7;1,1;]'
-        .. 'list[context;dst;5.28,0.22;4,3;]'
+    local fs = "formspec_version[7]"
+        .. "size[11.4,11]"
+        .. "list[context;recipe;0.22,0.22;3,3;]"
+        .. "image[4,1.45;1,1;[combine:16x16^[noalpha^[colorize:#141318:255]"
+        .. "list[context;output;4,1.45;1,1;]"
+        .. "item_image[4,2.7;1,1;sbz_resources:simple_crafting_processor]"
+        .. "list[context;processor;4,2.7;1,1;]"
+        .. "list[context;dst;5.28,0.22;4,3;]"
         .. reserved_items_formspec(pos)
-        .. 'list[context;src;0.22,4.3;9,1;]'
+        .. "list[context;src;0.22,4.3;9,1;]"
         .. pipeworks.fs_helpers.get_inv(6)
-        .. 'listring[current_player;main]'
-        .. 'listring[context;src]'
-        .. 'listring[current_player;main]'
-        .. 'listring[context;dst]'
-        .. 'listring[current_player;main]'
-    meta:set_string('formspec', fs)
+        .. "listring[current_player;main]"
+        .. "listring[context;src]"
+        .. "listring[current_player;main]"
+        .. "listring[context;dst]"
+        .. "listring[current_player;main]"
+    meta:set_string("formspec", fs)
 
     -- toggling the button doesn't quite call for running a recipe change check
     -- so instead we run a minimal version for infotext setting only
     -- this might be more written code, but actually executes less
-    local output = meta:get_inventory():get_stack('output', 1)
-    local processor = meta:get_inventory():get_stack('processor', 1)
+    local output = meta:get_inventory():get_stack("output", 1)
+    local processor = meta:get_inventory():get_stack("processor", 1)
     if output:is_empty() then -- doesn't matter if paused or not
-        meta:set_string('infotext', S 'unconfigured Autocrafter')
+        meta:set_string("infotext", S("unconfigured Autocrafter"))
         return false
     elseif processor:is_empty() then
-        meta:set_string('infotext', S 'No crafting processor.')
+        meta:set_string("infotext", S("No crafting processor."))
         return false
     end
 
     local description, name = get_item_info(output)
     local infotext = S("'@1' Autocrafter (@2)", description, name)
 
-    meta:set_string('infotext', infotext)
+    meta:set_string("infotext", infotext)
     return true
 end
 
-local inv_cache = sbz_api.make_cache 'inv_cache' -- USE ONLY inv_cache.data, nothing else, as it wont get cleared that way
-local list_cache = sbz_api.make_cache('list_cache', 0, true)
+local inv_cache = sbz_api.make_cache("inv_cache") -- USE ONLY inv_cache.data, nothing else, as it wont get cleared that way
+local list_cache = sbz_api.make_cache("list_cache", 0, true)
 
 -- crafting processors & stats
 -- might want to introduce a register_crafting_processor function sometime
 -- WARN: sbz_api.crafting_processor_stats moved to sbz_resources/processors_and_circuits.lua and this depends on them
 
-core.register_node('pipeworks:autocrafter', {
-    description = S 'Autocrafter',
+core.register_node("pipeworks:autocrafter", {
+    description = S("Autocrafter"),
     sounds = sbz_audio.matter(),
-    drawtype = 'normal',
-    tiles = { 'autocrafter.png' },
+    drawtype = "normal",
+    tiles = { "autocrafter.png" },
     groups = {
         matter = 2,
         snappy = 3,
@@ -411,7 +411,7 @@ core.register_node('pipeworks:autocrafter', {
 
             local src_list = list_cache.data[h(pos)]
             if not src_list then
-                list_cache.data[h(pos)] = inv:get_list 'src'
+                list_cache.data[h(pos)] = inv:get_list("src")
                 src_list = list_cache.data[h(pos)]
             end
 
@@ -422,11 +422,11 @@ core.register_node('pipeworks:autocrafter', {
                 if slots[i] == stack_name then
                     that_stack = src_list[i]
                     new_count = that_stack:get_count() + stack:get_count()
-                    if that_stack:get_name() == '' then that_stack:set_name(stack_name) end
+                    if that_stack:get_name() == "" then that_stack:set_name(stack_name) end
                     -- BUGFIX #167
                     -- that_stack will still be empty if it's a tool for some reason?
                     -- weird
-                    if that_stack:get_name() == stack_name or that_stack:get_name() == '' then
+                    if that_stack:get_name() == stack_name or that_stack:get_name() == "" then
                         leftover = math.max(0, new_count - stack_max)
                         that_stack:set_count(new_count - leftover)
                         that_stack:set_name(stack_name)
@@ -437,7 +437,7 @@ core.register_node('pipeworks:autocrafter', {
                     end
                 end
             end
-            inv:set_list('src', src_list)
+            inv:set_list("src", src_list)
             return stack
         end,
         can_insert = function(pos, node, stack, direction)
@@ -450,8 +450,8 @@ core.register_node('pipeworks:autocrafter', {
             local compare_stack = ItemStack(stack)
             for i = 1, 9 do
                 if slots[i] == stack:get_name() then
-                    local that_stack = inv:get_stack('src', i)
-                    if that_stack:get_name() == '' then that_stack:set_count(0) end -- FIX #189
+                    local that_stack = inv:get_stack("src", i)
+                    if that_stack:get_name() == "" then that_stack:set_count(0) end -- FIX #189
                     local leftover = that_stack:add_item(stack):get_count()
                     compare_stack:set_count(leftover)
                 end
@@ -459,7 +459,7 @@ core.register_node('pipeworks:autocrafter', {
 
             return compare_stack:get_count() == 0
         end,
-        input_inventory = 'dst',
+        input_inventory = "dst",
         connect_sides = {
             left = 1,
             right = 1,
@@ -473,11 +473,11 @@ core.register_node('pipeworks:autocrafter', {
     on_construct = function(pos)
         local meta = core.get_meta(pos)
         local inv = meta:get_inventory()
-        inv:set_size('src', 9)
-        inv:set_size('recipe', 3 * 3)
-        inv:set_size('dst', 4 * 3)
-        inv:set_size('output', 1)
-        inv:set_size('processor', 1)
+        inv:set_size("src", 9)
+        inv:set_size("recipe", 3 * 3)
+        inv:set_size("dst", 4 * 3)
+        inv:set_size("output", 1)
+        inv:set_size("processor", 1)
         update_meta(pos, meta)
     end,
     on_rightclick = function(pos)
@@ -497,19 +497,17 @@ core.register_node('pipeworks:autocrafter', {
 
             -- Try to give to player
             if digger then
-                stack = digger:get_inventory():add_item('main', stack)
+                stack = digger:get_inventory():add_item("main", stack)
                 -- returns empty stack if successful
             end
 
             -- Drop any leftovers on the ground
-            if not stack:is_empty() then
-                core.add_item(pos, stack)
-            end
+            if not stack:is_empty() then core.add_item(pos, stack) end
         end
 
         -- Transfer all actual items to player or drop
         --  (prioritizing what's likely more important)
-        for _, listname in ipairs({ 'processor', 'dst', 'src' }) do
+        for _, listname in ipairs({ "processor", "dst", "src" }) do
             for i = 1, contents:get_size(listname) do
                 give_or_drop(listname, i)
             end
@@ -525,22 +523,22 @@ core.register_node('pipeworks:autocrafter', {
         list_cache.data[h(pos)] = nil
         if not pipeworks.may_configure(pos, player) then return 0 end
         local inv = core.get_meta(pos):get_inventory()
-        if listname == 'recipe' then
+        if listname == "recipe" then
             stack:set_count(1)
             inv:set_stack(listname, index, stack)
             after_recipe_change(pos, inv)
             return 0
-        elseif listname == 'output' then
+        elseif listname == "output" then
             on_output_change(pos, inv, stack)
             return 0
-        elseif listname == 'src' then
+        elseif listname == "src" then
             local meta = core.get_meta(pos)
             local reserved_slot = get_reserved_slots_or_reserve_them(pos)
             if not reserved_slot then return stack:get_count() end
             local stack_name = stack:get_name()
             if stack_name ~= reserved_slot[index] then return 0 end
-        elseif listname == 'processor' then
-            local stack = inv:get_stack('processor', 1)
+        elseif listname == "processor" then
+            local stack = inv:get_stack("processor", 1)
             if stack:get_count() == 0 then
                 return 1
             else
@@ -553,9 +551,9 @@ core.register_node('pipeworks:autocrafter', {
         list_cache.data[h(pos)] = nil
         if not pipeworks.may_configure(pos, player) then
             core.log(
-                'action',
+                "action",
                 string.format(
-                    '%s attempted to take from ' .. 'autocrafter at %s',
+                    "%s attempted to take from " .. "autocrafter at %s",
                     player:get_player_name(),
                     core.pos_to_string(pos)
                 )
@@ -563,11 +561,11 @@ core.register_node('pipeworks:autocrafter', {
             return 0
         end
         local inv = core.get_meta(pos):get_inventory()
-        if listname == 'recipe' then
-            inv:set_stack(listname, index, ItemStack '')
+        if listname == "recipe" then
+            inv:set_stack(listname, index, ItemStack(""))
             after_recipe_change(pos, inv)
             return 0
-        elseif listname == 'output' then
+        elseif listname == "output" then
             on_output_change(pos, inv, nil)
             return 0
         end
@@ -579,17 +577,17 @@ core.register_node('pipeworks:autocrafter', {
         local inv = core.get_meta(pos):get_inventory()
         local stack = inv:get_stack(from_list, from_index)
 
-        if to_list == 'output' then
+        if to_list == "output" then
             on_output_change(pos, inv, stack)
             return 0
-        elseif from_list == 'output' then
+        elseif from_list == "output" then
             on_output_change(pos, inv, nil)
-            if to_list ~= 'recipe' then return 0 end -- else fall through to recipe list handling
+            if to_list ~= "recipe" then return 0 end -- else fall through to recipe list handling
         end
 
-        if from_list == 'recipe' or to_list == 'recipe' then
-            if from_list == 'recipe' then inv:set_stack(from_list, from_index, ItemStack '') end
-            if to_list == 'recipe' then
+        if from_list == "recipe" or to_list == "recipe" then
+            if from_list == "recipe" then inv:set_stack(from_list, from_index, ItemStack("")) end
+            if to_list == "recipe" then
                 stack:set_count(1)
                 inv:set_stack(to_list, to_index, stack)
             end
@@ -597,7 +595,7 @@ core.register_node('pipeworks:autocrafter', {
             return 0
         end
 
-        if to_list == 'src' then
+        if to_list == "src" then
             local meta = core.get_meta(pos)
             local reserved_slot = get_reserved_slots_or_reserve_them(pos)
             if not reserved_slot then return stack:get_count() end
@@ -606,13 +604,13 @@ core.register_node('pipeworks:autocrafter', {
         end
         return count
     end,
-    info_extra = 'Requires a crafting processor to work.',
+    info_extra = "Requires a crafting processor to work.",
     action = function(pos, node, meta, supply, demand)
         local inv = meta:get_inventory()
-        local processor_stack = inv:get_stack('processor', 1)
+        local processor_stack = inv:get_stack("processor", 1)
 
         if processor_stack:is_empty() then
-            meta:set_string('infotext', 'No crafting processor.')
+            meta:set_string("infotext", "No crafting processor.")
             return 0
         end
 
@@ -620,7 +618,7 @@ core.register_node('pipeworks:autocrafter', {
         local stats = sbz_api.crafting_processor_stats[item_name]
 
         if not stats then
-            meta:set_string('infotext', 'This item is not a crafting processor.')
+            meta:set_string("infotext", "This item is not a crafting processor.")
             return 0
         end
 
@@ -628,7 +626,7 @@ core.register_node('pipeworks:autocrafter', {
         local power_demand = stats.power
 
         if supply < power_demand then
-            meta:set_string('infotext', 'Not enough power (' .. supply .. '/' .. power_demand .. ')')
+            meta:set_string("infotext", "Not enough power (" .. supply .. "/" .. power_demand .. ")")
             return 0
         end
 
@@ -643,7 +641,7 @@ core.register_node('pipeworks:autocrafter', {
         end
 
         if not gi or (gi == 1 and broken) then
-            meta:set_string('infotext', "Can't craft (check recipe/output)")
+            meta:set_string("infotext", "Can't craft (check recipe/output)")
             return 0
         end
 
@@ -656,21 +654,21 @@ core.register_node('pipeworks:autocrafter', {
         if max_crafts > 0 then usage_percent = math.floor((crafts_succeeded / max_crafts) * 100) end
 
         local infotext = string.format(
-            'Active, consuming %d power. | CPU Usage: %d%% (%d/%d)',
+            "Active, consuming %d power. | CPU Usage: %d%% (%d/%d)",
             power_demand,
             usage_percent,
             crafts_succeeded,
             max_crafts
         )
-        meta:set_string('infotext', infotext)
+        meta:set_string("infotext", infotext)
 
         return power_demand
     end,
     on_logic_send = function(pos, msg, from_pos)
         local ok, faulty = libox.type_check(msg, {
-            { libox.type 'string', libox.type 'string', libox.type 'string' },
-            { libox.type 'string', libox.type 'string', libox.type 'string' },
-            { libox.type 'string', libox.type 'string', libox.type 'string' },
+            { libox.type("string"), libox.type("string"), libox.type("string") },
+            { libox.type("string"), libox.type("string"), libox.type("string") },
+            { libox.type("string"), libox.type("string"), libox.type("string") },
         })
         if not ok then return end
 
@@ -688,18 +686,18 @@ core.register_node('pipeworks:autocrafter', {
 
         local meta = core.get_meta(pos)
         local inv = meta:get_inventory()
-        inv:set_list('recipe', list)
+        inv:set_list("recipe", list)
         after_recipe_change(pos, inv)
         update_meta(pos, meta)
     end,
 })
 
 do -- Autocrafter recipe scope
-    local Autocrafter = 'pipeworks:autocrafter'
-    local RA = 'sbz_resources:robotic_arm'
-    local EC = 'sbz_resources:emittrium_circuit'
-    local TA = 'sbz_chem:titanium_alloy_ingot'
-    local Ne = 'sbz_meteorites:neutronium'
+    local Autocrafter = "pipeworks:autocrafter"
+    local RA = "sbz_resources:robotic_arm"
+    local EC = "sbz_resources:emittrium_circuit"
+    local TA = "sbz_chem:titanium_alloy_ingot"
+    local Ne = "sbz_meteorites:neutronium"
     core.register_craft({
         output = Autocrafter,
         recipe = {
@@ -711,17 +709,17 @@ do -- Autocrafter recipe scope
 end
 
 -- legacy compatibility
-core.register_lbm {
-    label = 'Upgrade autocrafters, and give them a free processor',
-    name = 'pipeworks:update_autocrafters',
-    nodenames = { 'pipeworks:autocrafter' },
+core.register_lbm({
+    label = "Upgrade autocrafters, and give them a free processor",
+    name = "pipeworks:update_autocrafters",
+    nodenames = { "pipeworks:autocrafter" },
     action = function(pos, node, dtime_s)
         local meta = core.get_meta(pos)
         local inv = meta:get_inventory()
-        local has_processor = inv:get_size 'processor' ~= 0
+        local has_processor = inv:get_size("processor") ~= 0
         if not has_processor then
-            inv:set_size('processor', 1)
-            inv:set_stack('processor', 1, 'sbz_resources:simple_crafting_processor 1')
+            inv:set_size("processor", 1)
+            inv:set_stack("processor", 1, "sbz_resources:simple_crafting_processor 1")
         end
     end,
-}
+})

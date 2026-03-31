@@ -9,9 +9,7 @@ core.register_globalstep(function(dtime)
             local pos = obj:get_pos()
             local node = core.get_node(pos)
             local def = core.registered_nodes[node.name]
-            if def and def.sbz_player_inside then
-                def.sbz_player_inside(pos, obj)
-            end
+            if def and def.sbz_player_inside then def.sbz_player_inside(pos, obj) end
         end
     end
 end)

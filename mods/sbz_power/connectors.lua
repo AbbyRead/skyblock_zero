@@ -14,8 +14,8 @@ core.register_node("sbz_power:connector_off", {
     node_box = {
         type = "fixed",
         fixed = {
-            { -0.25, -0.5, -0.25, 0.25, 0.5, 0.25 }
-        }
+            { -0.25, -0.5, -0.25, 0.25, 0.5, 0.25 },
+        },
     },
     tiles = {
         "switch_end.png",
@@ -23,7 +23,7 @@ core.register_node("sbz_power:connector_off", {
         "switch_off.png",
         "switch_off.png",
         "switch_off.png",
-        "switch_off.png"
+        "switch_off.png",
     },
     connects_to = { "sbz_power:power_pipe", "group:sbz_machine" },
     on_rightclick = function(pos, node, person)
@@ -56,12 +56,19 @@ core.register_node("sbz_power:connector_on", {
     paramtype2 = "wallmounted",
     sunlight_propagates = true,
     light_source = 5,
-    groups = { pipe_connects = 1, sbz_connector = 1, matter = 1, cracky = 3, not_in_creative_inventory = 1, pipe_conducts = 0 },
+    groups = {
+        pipe_connects = 1,
+        sbz_connector = 1,
+        matter = 1,
+        cracky = 3,
+        not_in_creative_inventory = 1,
+        pipe_conducts = 0,
+    },
     node_box = {
         type = "fixed",
         fixed = {
-            { -0.25, -0.5, -0.25, 0.25, 0.5, 0.25 }
-        }
+            { -0.25, -0.5, -0.25, 0.25, 0.5, 0.25 },
+        },
     },
     drop = "sbz_power:connector_off",
     tiles = {
@@ -70,7 +77,7 @@ core.register_node("sbz_power:connector_on", {
         "switch_on.png",
         "switch_on.png",
         "switch_on.png",
-        "switch_on.png"
+        "switch_on.png",
     },
     connects_to = { "sbz_power:power_pipe", "group:sbz_machine" },
     on_rightclick = function(pos, node, person)
@@ -112,19 +119,18 @@ core.register_node("sbz_power:connector_on", {
             end
         end, true)
     end,
-
 })
 
 do -- Connector recipe scope
-    local Connector = 'sbz_power:connector_off'
-    local EC = 'sbz_resources:emittrium_circuit'
-    local PC = 'sbz_power:power_pipe' -- ("Emittrium Power Cable" in-game)
-    local RM = 'sbz_resources:reinforced_matter'
+    local Connector = "sbz_power:connector_off"
+    local EC = "sbz_resources:emittrium_circuit"
+    local PC = "sbz_power:power_pipe" -- ("Emittrium Power Cable" in-game)
+    local RM = "sbz_resources:reinforced_matter"
     core.register_craft({
         output = Connector,
         recipe = {
-            { '', EC, '' },
-            { PC, RM, PC }
-        }
+            { "", EC, "" },
+            { PC, RM, PC },
+        },
     })
 end

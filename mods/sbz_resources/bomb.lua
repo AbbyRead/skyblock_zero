@@ -23,7 +23,7 @@ core.register_entity("sbz_resources:bomb_stick_entity", {
     },
     on_activate = function(self, staticdata, dtime_s)
         staticdata = core.deserialize(staticdata)
-        self.object:set_armor_groups { matter = 100, antimatter = 100 }
+        self.object:set_armor_groups({ matter = 100, antimatter = 100 })
         self.owner = staticdata.owner
         self.direction = staticdata.direction
         self.object:set_acceleration(vector.new(0, -sbz_api.gravity, 0))
@@ -37,14 +37,14 @@ core.register_entity("sbz_resources:bomb_stick_entity", {
         detonate(self.object, self.owner)
     end,
     on_step = function(self, dtime, moveresult)
-        if moveresult.collides then
-            detonate(self.object, self.owner)
-        end
-    end
+        if moveresult.collides then detonate(self.object, self.owner) end
+    end,
 })
 
 core.register_craftitem("sbz_resources:bomb_stick", {
-    description = S("TNT Stick\n") .. core.colorize("#ffff00", S("Ability: Throw (Left-Click)")) .. S(" Throw the TNT Stick, which will explode when it lands."),
+    description = S("TNT Stick\n") .. core.colorize("#ffff00", S("Ability: Throw (Left-Click)")) .. S(
+        " Throw the TNT Stick, which will explode when it lands."
+    ),
     wield_scale = { x = 1, y = 1, z = 2.5 },
     wield_image = "bomb_stick_wield.png",
     inventory_image = "bomb_stick_inv.png",
@@ -54,23 +54,24 @@ core.register_craftitem("sbz_resources:bomb_stick", {
         core.add_entity(
             vector.add(sbz_api.get_pos_with_eye_height(placer), vector.multiply(look_dir, 0.05)),
             "sbz_resources:bomb_stick_entity",
-            core.serialize { owner = name, direction = look_dir, vel = placer:get_velocity() })
+            core.serialize({ owner = name, direction = look_dir, vel = placer:get_velocity() })
+        )
         stack:set_count(stack:get_count() - 1)
         return stack
-    end
+    end,
 })
 
-sbz_api.recipe.register_craft {
+sbz_api.recipe.register_craft({
     type = "compressing",
     output = "sbz_resources:bomb",
-    items = { "sbz_resources:bomb_stick 9" }
-}
+    items = { "sbz_resources:bomb_stick 9" },
+})
 
-sbz_api.recipe.register_craft {
+sbz_api.recipe.register_craft({
     type = "compressing",
     output = "sbz_resources:bomb_stick",
-    items = { "sbz_bio:pyrograss 9" }
-}
+    items = { "sbz_bio:pyrograss 9" },
+})
 
 local time = 3
 -- now... the radius.... since its crafted from 9 bomb sticks
@@ -95,7 +96,7 @@ core.register_entity("sbz_resources:bomb_entity", {
             "bomb.png^[brighten",
         },
         static_save = false,
-        pointable = true
+        pointable = true,
     },
 
     on_activate = function(self, staticdata)
@@ -112,9 +113,7 @@ core.register_entity("sbz_resources:bomb_entity", {
             -- TODO: maybe make slippery nodes do less friction?
             self.object:set_velocity(self.object:get_velocity() * friction)
         end
-        if self.time <= 0 then
-            bomb_detonate(self.object, self.owner)
-        end
+        if self.time <= 0 then bomb_detonate(self.object, self.owner) end
     end,
 })
 
@@ -123,14 +122,14 @@ core.register_node("sbz_resources:bomb", {
     tiles = {
         "bomb_top.png",
         "bomb_top.png",
-        "bomb.png"
+        "bomb.png",
     },
     groups = { matter = 1, explody = 10 },
     sounds = {
-        footstep = { name = 'gen_full_container_thunk', gain = 0.2, pitch = 0.5, fade = 0.0 },
-        dig      = { name = 'gen_pew_waveform', gain = 0.2, pitch = 0.1, fade = 5.0 },
-        dug      = { name = 'gen_pew_flange', gain = 1.0, pitch = 1.0, fade = 10.0 },
-        place    = { name = 'gen_full_container_thunk', gain = 0.7, pitch = 1.0, fade = 0.0 },
+        footstep = { name = "gen_full_container_thunk", gain = 0.2, pitch = 0.5, fade = 0.0 },
+        dig = { name = "gen_pew_waveform", gain = 0.2, pitch = 0.1, fade = 5.0 },
+        dug = { name = "gen_pew_flange", gain = 1.0, pitch = 1.0, fade = 10.0 },
+        place = { name = "gen_full_container_thunk", gain = 0.7, pitch = 1.0, fade = 0.0 },
     },
     on_rightclick = function(pos, node, player)
         if core.is_protected(pos, player:get_player_name()) then
@@ -147,13 +146,11 @@ core.register_node("sbz_resources:bomb", {
         })
     end,
     on_blast = function(pos, power, original_pos, owner, r)
-        if core.is_protected(pos, owner) then
-            return
-        end
+        if core.is_protected(pos, owner) then return end
 
         core.remove_node(pos)
         core.add_entity(pos, "sbz_resources:bomb_entity", owner)
-    end
+    end,
 })
 
 local function fission_bomb_detonate(obj, owner)
@@ -177,7 +174,7 @@ core.register_entity("sbz_resources:fission_bomb_entity", {
             "fission_bomb.png^[brighten",
         },
         static_save = false,
-        pointable = true
+        pointable = true,
     },
 
     on_activate = function(self, staticdata)
@@ -196,9 +193,7 @@ core.register_entity("sbz_resources:fission_bomb_entity", {
             self.object:set_velocity(self.object:get_velocity() * 0.9)
         end
 
-        if self.time <= 0 then
-            fission_bomb_detonate(self.object, self.owner)
-        end
+        if self.time <= 0 then fission_bomb_detonate(self.object, self.owner) end
     end,
 })
 
@@ -207,22 +202,20 @@ core.register_node("sbz_resources:fission_bomb", {
     tiles = {
         "fission_bomb_top.png",
         "fission_bomb_top.png",
-        "fission_bomb.png"
+        "fission_bomb.png",
     },
     groups = { matter = 1, explody = 100 },
     sounds = {
-        footstep = { name = 'gen_full_container_thunk', gain = 0.2, pitch = 0.5 },
-        dig      = { name = 'gen_pew_waveform', gain = 0.2, pitch = 0.1 },
-        dug      = { name = 'gen_pew_flange', gain = 1.0, pitch = 1.0 },
-        place    = { name = 'gen_full_container_thunk', gain = 0.7, pitch = 1.0 },
+        footstep = { name = "gen_full_container_thunk", gain = 0.2, pitch = 0.5 },
+        dig = { name = "gen_pew_waveform", gain = 0.2, pitch = 0.1 },
+        dug = { name = "gen_pew_flange", gain = 1.0, pitch = 1.0 },
+        place = { name = "gen_full_container_thunk", gain = 0.7, pitch = 1.0 },
     },
 
     on_rightclick = function(pos, node, player)
         local name = player:get_player_name()
 
-        if core.is_protected(pos, name) then
-            return core.record_protection_violation(pos, name)
-        end
+        if core.is_protected(pos, name) then return core.record_protection_violation(pos, name) end
 
         core.remove_node(pos)
         core.add_entity(pos, "sbz_resources:fission_bomb_entity", name)
@@ -240,7 +233,7 @@ core.register_node("sbz_resources:fission_bomb", {
 
         core.remove_node(pos)
         core.add_entity(pos, "sbz_resources:fission_bomb_entity", owner)
-    end
+    end,
 })
 
 core.register_craft({
@@ -248,6 +241,6 @@ core.register_craft({
     recipe = {
         { "sbz_resources:bomb", "sbz_chem:lead_block", "sbz_resources:bomb" },
         { "sbz_resources:heating_element", "sbz_chem:plutonium_fuel_rod", "sbz_resources:heating_element" },
-        { "sbz_resources:bomb", "sbz_chem:lead_block", "sbz_resources:bomb" }
-    }
+        { "sbz_resources:bomb", "sbz_chem:lead_block", "sbz_resources:bomb" },
+    },
 })

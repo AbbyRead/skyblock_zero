@@ -1,16 +1,16 @@
 if not pipeworks.tptube then
-	minetest.log("warning", "[jumpdrive] pipeworks teleport patch not applied, tp-tubes don't work as expected!")
-	return
+    minetest.log("warning", "[jumpdrive] pipeworks teleport patch not applied, tp-tubes don't work as expected!")
+    return
 end
 
 local is_compatible = pipeworks.tptube and pipeworks.tptube.remove_tube
 if not is_compatible then
-	minetest.log("warning", "[jumpdrive] tp-tube api not comptible, consider upgrading the pipeworks mod")
+    minetest.log("warning", "[jumpdrive] tp-tube api not comptible, consider upgrading the pipeworks mod")
 end
 
 function jumpdrive.teleporttube_compat(from, to)
-	-- no
-	--[[
+    -- no
+    --[[
 	if not is_compatible then
 		return
 	end

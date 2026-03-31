@@ -18,9 +18,11 @@ end
 minetest.register_on_mods_loaded(function()
     for k, v in pairs(minetest.registered_nodes) do
         if minetest.get_item_group(k, "public") < 1 then
-            local move, put, take, receive_fields = v.allow_metadata_inventory_move or nop1,
+            local move, put, take, receive_fields =
+                v.allow_metadata_inventory_move or nop1,
                 v.allow_metadata_inventory_put or nop2,
-                v.allow_metadata_inventory_take or nop2, v.on_receive_fields or function(...) end
+                v.allow_metadata_inventory_take or nop2,
+                v.on_receive_fields or function(...) end
 
             local is_put_nop = v.allow_metadata_inventory_put == nil
             local tube_def = v.tube

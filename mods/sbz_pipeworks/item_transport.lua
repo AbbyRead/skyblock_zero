@@ -1,12 +1,12 @@
 local luaentity = pipeworks.luaentity
-local enable_max_limit = minetest.settings:get_bool 'pipeworks_enable_items_per_tube_limit'
-local max_tube_limit = tonumber(minetest.settings:get 'pipeworks_max_items_per_tube') or 30
+local enable_max_limit = minetest.settings:get_bool("pipeworks_enable_items_per_tube_limit")
+local max_tube_limit = tonumber(minetest.settings:get("pipeworks_max_items_per_tube")) or 30
 if enable_max_limit == nil then enable_max_limit = true end
 
 function pipeworks.tube_inject_item(pos, start_pos, velocity, item, owner)
     -- Take item in any format
     local stack = ItemStack(item)
-    local obj = luaentity.add_entity(pos, 'pipeworks:tubed_item')
+    local obj = luaentity.add_entity(pos, "pipeworks:tubed_item")
     obj:set_item(stack:to_string())
     obj.start_pos = vector.copy(start_pos)
     obj:set_velocity(velocity)
@@ -62,7 +62,7 @@ minetest.register_globalstep(function(dtime)
 
     local count = 0
     for _, entity in pairs(luaentity.entities) do
-        if entity.name == 'pipeworks:tubed_item' then
+        if entity.name == "pipeworks:tubed_item" then
             local h = minetest.hash_node_position(vector.round(entity._pos))
             if h ~= nil and not minetest.is_nan(h) then
                 count = count + 1
@@ -76,7 +76,7 @@ minetest.register_globalstep(function(dtime)
         local to_remove = (count - too_many_entities)
         local removed = 0
         for _, entity in pairs(luaentity.entities) do
-            if entity.name == 'pipeworks:tubed_item' then entity:remove() end
+            if entity.name == "pipeworks:tubed_item" then entity:remove() end
             removed = removed + 1
             if removed >= to_remove then break end
         end
@@ -90,9 +90,9 @@ end)
 function pipeworks.break_tube(pos)
     local node = minetest.get_node(pos)
     local meta = minetest.get_meta(pos)
-    meta:set_string('the_tube_was', minetest.serialize(node))
-    minetest.swap_node(pos, { name = 'pipeworks:broken_tube_1' })
-    core.get_meta(pos):set_string('infotext', 'Broken Tube')
+    meta:set_string("the_tube_was", minetest.serialize(node))
+    minetest.swap_node(pos, { name = "pipeworks:broken_tube_1" })
+    core.get_meta(pos):set_string("infotext", "Broken Tube")
     pipeworks.scan_for_tube_objects(pos)
 end
 
@@ -102,11 +102,11 @@ local crunch_tube = function(pos, cnode, cmeta)
         local itemcount = tube_item_count[h] or 0
         if itemcount > max_tube_limit then
             pipeworks.logger(
-                'Warning - a tube at '
+                "Warning - a tube at "
                     .. minetest.pos_to_string(pos)
-                    .. ' broke due to too many items ('
+                    .. " broke due to too many items ("
                     .. itemcount
-                    .. ')'
+                    .. ")"
             )
             pipeworks.break_tube(pos)
         end
@@ -126,9 +126,9 @@ local function go_next_compat(pos, cnode, cmeta, cycledir, vel, stack, owner, ta
     if def and def.tube and def.tube.can_go then
         can_go = def.tube.can_go(pos, cnode, vel, stack, tags)
     else
-        local adjlist_string = minetest.get_meta(pos):get_string 'adjlist'
+        local adjlist_string = minetest.get_meta(pos):get_string("adjlist")
         local adjlist
-        if adjlist_string ~= '' then
+        if adjlist_string ~= "" then
             adjlist = adjlist_cache[adjlist_string]
             if not adjlist then
                 adjlist_cache[adjlist_string] = core.deserialize(adjlist_string)
@@ -154,7 +154,7 @@ local function go_next_compat(pos, cnode, cmeta, cycledir, vel, stack, owner, ta
         local reg_node = minetest.registered_nodes[node.name]
         if reg_node then
             local tube_def = reg_node.tube
-            local tubedevice = minetest.get_item_group(node.name, 'tubedevice')
+            local tubedevice = minetest.get_item_group(node.name, "tubedevice")
             local tube_priority = (tube_def and tube_def.priority) or 100
             if tubedevice > 0 and tube_priority >= max_priority then
                 if not tube_def or not tube_def.can_insert or tube_def.can_insert(npos, node, stack, vect, owner) then
@@ -189,7 +189,7 @@ end
 --	then deletes itself (i.e. the original item stack).
 local function go_next(pos, velocity, stack, owner, tags)
     local cnode = minetest.get_node(pos)
-    if cnode.name == 'ignore' then return false, velocity, nil end
+    if cnode.name == "ignore" then return false, velocity, nil end
     local cmeta = minetest.get_meta(pos)
     local speed = math.abs(velocity.x + velocity.y + velocity.z)
     if speed == 0 then speed = 1 end
@@ -208,7 +208,7 @@ local function go_next(pos, velocity, stack, owner, tags)
     -- an integer counter is kept in each pipe's metadata,
     -- which allows tracking which output was previously chosen.
     -- note reliance on get_int returning 0 for uninitialised.
-    local cycledir = cmeta:get_int 'tubedir'
+    local cycledir = cmeta:get_int("tubedir")
 
     -- pulled out and factored out into go_next_compat() above.
     -- n is the new value of the cycle counter.
@@ -216,18 +216,18 @@ local function go_next(pos, velocity, stack, owner, tags)
 
     -- if not using output cycling,
     -- don't update the field so it stays the same for the next item.
-    if pipeworks.enable_cyclic_mode then cmeta:set_int('tubedir', n) end
+    if pipeworks.enable_cyclic_mode then cmeta:set_int("tubedir", n) end
     return found, new_velocity, multimode
 end
 
-minetest.register_entity('pipeworks:tubed_item', {
+minetest.register_entity("pipeworks:tubed_item", {
     initial_properties = {
         hp_max = 1,
         physical = false,
         collisionbox = { 0.1, 0.1, 0.1, 0.1, 0.1, 0.1 },
-        visual = 'wielditem',
+        visual = "wielditem",
         visual_size = { x = pipeworks.tube_size, y = pipeworks.tube_size },
-        textures = { '' },
+        textures = { "" },
         spritediv = { x = 1, y = 1 },
         initial_sprite_basepos = { x = 0, y = 0 },
         is_visible = false,
@@ -250,19 +250,19 @@ minetest.register_entity('pipeworks:tubed_item', {
 			item_type = minetest.registered_items[itemname].type
 		end
 		--]]
-        self.object:set_properties {
+        self.object:set_properties({
             is_visible = true,
             textures = { stack:get_name() },
-        }
+        })
 
         local def = stack:get_definition()
-        self.object:set_yaw((def and def.type == 'node') and 0 or math.pi * 0.25)
+        self.object:set_yaw((def and def.type == "node") and 0 or math.pi * 0.25)
     end,
 
     get_staticdata = luaentity.get_staticdata,
     on_activate = function(self, staticdata) -- Legacy code, should be replaced later by luaentity.on_activate
-        if staticdata == '' or staticdata == nil then return end
-        if staticdata == 'toremove' then
+        if staticdata == "" or staticdata == nil then return end
+        if staticdata == "toremove" then
             self.object:remove()
             return
         end
@@ -272,24 +272,24 @@ minetest.register_entity('pipeworks:tubed_item', {
     end,
 })
 
-minetest.register_entity('pipeworks:color_entity', {
+minetest.register_entity("pipeworks:color_entity", {
     initial_properties = {
         hp_max = 1,
         physical = false,
         collisionbox = { 0.1, 0.1, 0.1, 0.1, 0.1, 0.1 },
-        visual = 'cube',
+        visual = "cube",
         visual_size = { x = 3.5, y = 3.5, z = 3.5 }, -- todo: find correct size
-        textures = { '' },
+        textures = { "" },
         is_visible = false,
     },
 
     physical_state = false,
 
     from_data = function(self, color)
-        local t = 'pipeworks_color_' .. color .. '.png'
+        local t = "pipeworks_color_" .. color .. ".png"
         local prop = {
             is_visible = true,
-            visual = 'cube',
+            visual = "cube",
             textures = { t, t, t, t, t, t }, -- todo: textures
         }
         self.object:set_properties(prop)
@@ -302,11 +302,11 @@ minetest.register_entity('pipeworks:color_entity', {
 -- see below for usage:
 -- determine if go_next returned a multi-mode set.
 local is_multimode = function(v)
-    return (type(v) == 'table') and v.__multimode
+    return (type(v) == "table") and v.__multimode
 end
 
-luaentity.register_entity('pipeworks:tubed_item', {
-    itemstring = '',
+luaentity.register_entity("pipeworks:tubed_item", {
+    itemstring = "",
     item_entity = nil,
     color_entity = nil,
     color = nil,
@@ -318,7 +318,7 @@ luaentity.register_entity('pipeworks:tubed_item', {
         if self.itemstring == itemstring then return end
         if self.item_entity then self:remove_attached_entity(self.item_entity) end
         self.itemstring = itemstring
-        self.item_entity = self:add_attached_entity('pipeworks:tubed_item', itemstring)
+        self.item_entity = self:add_attached_entity("pipeworks:tubed_item", itemstring)
     end,
 
     set_color = function(self, color)
@@ -326,7 +326,7 @@ luaentity.register_entity('pipeworks:tubed_item', {
         self.color = color
         if self.color_entity then self:remove_attached_entity(self.color_entity) end
         if color then
-            self.color_entity = self:add_attached_entity('pipeworks:color_entity', color)
+            self.color_entity = self:add_attached_entity("pipeworks:color_entity", color)
         else
             self.color_entity = nil
         end
@@ -361,7 +361,7 @@ luaentity.register_entity('pipeworks:tubed_item', {
 
         pipeworks.load_position(self.start_pos)
         local node = minetest.get_node(self.start_pos)
-        if minetest.get_item_group(node.name, 'tubedevice_receiver') == 1 then
+        if minetest.get_item_group(node.name, "tubedevice_receiver") == 1 then
             local oldstack = stack
             local leftover
             local def = minetest.registered_nodes[node.name]
@@ -404,12 +404,12 @@ luaentity.register_entity('pipeworks:tubed_item', {
         local rev_vel = vector.multiply(velocity, -1)
         local rev_dir = vector.direction(self.start_pos, vector.add(self.start_pos, rev_vel))
         local rev_node = minetest.get_node(vector.round(vector.add(self.start_pos, rev_dir)))
-        local tube_present = minetest.get_item_group(rev_node.name, 'tubedevice') == 1
+        local tube_present = minetest.get_item_group(rev_node.name, "tubedevice") == 1
         if not found_next then
             if
                 pipeworks.drop_on_routing_fail
                 or not tube_present
-                or minetest.get_item_group(rev_node.name, 'tube') ~= 1
+                or minetest.get_item_group(rev_node.name, "tube") ~= 1
             then
                 -- Using add_item instead of item_drop since this makes pipeworks backward
                 -- compatible with Minetest 0.4.13.
@@ -444,16 +444,16 @@ luaentity.register_entity('pipeworks:tubed_item', {
     end,
 })
 
-if minetest.get_modpath 'mesecons_mvps' then
-    mesecon.register_mvps_unmov 'pipeworks:tubed_item'
-    mesecon.register_mvps_unmov 'pipeworks:color_entity'
+if minetest.get_modpath("mesecons_mvps") then
+    mesecon.register_mvps_unmov("pipeworks:tubed_item")
+    mesecon.register_mvps_unmov("pipeworks:color_entity")
     mesecon.register_on_mvps_move(function(moved_nodes)
         local moved = {}
         for _, n in ipairs(moved_nodes) do
             moved[minetest.hash_node_position(n.oldpos)] = vector.subtract(n.pos, n.oldpos)
         end
         for _, entity in pairs(luaentity.entities) do
-            if entity.name == 'pipeworks:tubed_item' then
+            if entity.name == "pipeworks:tubed_item" then
                 local pos = entity:get_pos()
                 local rpos = vector.round(pos)
                 local dir = moved[minetest.hash_node_position(rpos)]

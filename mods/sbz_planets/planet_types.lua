@@ -46,7 +46,7 @@ local is_in_pyrograss_list = {
 
 local has_rings = sbz_api.planets.has_rings
 
-sbz_api.planets.register_type {
+sbz_api.planets.register_type({
     name = "Dwarf Planet",
     radius = { min = 50, max = 100 },
     gravity = 1,
@@ -63,12 +63,10 @@ sbz_api.planets.register_type {
             for y = minp.y, maxp.y do
                 local vi = area:index(minp.x, y, z)
                 for x = minp.x, maxp.x do
-                    if vector.distance(vector.new(x, y, z), center) <= prad - (shapenoise[ni]) then
+                    if vector.distance(vector.new(x, y, z), center) <= prad - shapenoise[ni] then
                         -- rewriting of https://github.com/gaelysam/valleys_mapgen/blob/9a672a7a2beca2baf9f4bc99a1fb2707c02a90f7/mapgen.lua#L409 i guess(?)
                         local n1, n2 = math.abs(cave1noise[ni]) < 0.07, math.abs(cave2noise[ni]) < 0.07
-                        if not (n1 and n2) then
-                            data[vi] = c_dwarf
-                        end
+                        if not (n1 and n2) then data[vi] = c_dwarf end
                     end
 
                     vi = vi + 1
@@ -76,10 +74,10 @@ sbz_api.planets.register_type {
                 end
             end
         end
-    end
-}
+    end,
+})
 
-sbz_api.planets.register_type {
+sbz_api.planets.register_type({
     name = "Dead Planet",
     radius = { min = 120, max = 500 },
     gravity = 1,
@@ -116,7 +114,6 @@ sbz_api.planets.register_type {
             end
         end
 
-
         local function mapgen(x, y, z)
             local xyzvec = vector.new(x, y, z)
             local dist_to_center = vector.distance(xyzvec, center)
@@ -124,15 +121,13 @@ sbz_api.planets.register_type {
                 -- rewriting of https://github.com/gaelysam/valleys_mapgen/blob/9a672a7a2beca2baf9f4bc99a1fb2707c02a90f7/mapgen.lua#L409 i guess(?)
                 data[vi] = c_stone
                 local n1, n2 = math.abs(cave1noise[ni]) < 0.07, math.abs(cave2noise[ni]) < 0.07
-                if (n1 and n2) and not (dist_to_center <= (prad / 4.5)) then
-                    data[vi] = c_air
-                end
+                if (n1 and n2) and not (dist_to_center <= (prad / 4.5)) then data[vi] = c_air end
 
                 if data[vi] == c_stone then
                     -- do the geology stuff
                     -- THE CORE
                     if dist_to_center <= prad / 5 then
-                        if dist_to_center <= prad / 8 then   -- Dead core
+                        if dist_to_center <= prad / 8 then -- Dead core
                             data[vi] = c_dead_core
                         elseif geology_noise[ni] > 0.35 then -- nickel
                             data[vi] = c_nickel_fluid
@@ -140,11 +135,11 @@ sbz_api.planets.register_type {
                             data[vi] = c_iron_fluid
                         end
                     elseif dist_to_center >= prad - 21 and dist_to_center <= prad + 20 then -- surface, not mountains
-                        if geology_noise[ni] > 0.6 then                                     -- normal sand
+                        if geology_noise[ni] > 0.6 then -- normal sand
                             data[vi] = c_sand
-                        elseif geology_noise[ni] > 0.3 then                                 -- gravel
+                        elseif geology_noise[ni] > 0.3 then -- gravel
                             data[vi] = c_gravel
-                        elseif geology_noise[ni] > 0.1 then                                 -- sand shades
+                        elseif geology_noise[ni] > 0.1 then -- sand shades
                             if geology_noise[ni] > 0.2 then
                                 data[vi] = c_white_sand
                             elseif geology_noise[ni] > 0.15 then
@@ -175,12 +170,20 @@ sbz_api.planets.register_type {
                     local v = vector.new(x, y, z)
                     local dist = vector.distance(v, center)
                     mapgen(x, y, z)
-                    if should_have_rings and dist >= (rrad - (width + 5)) and dist <= (rrad + width + 5) and random_noise[ni] > 0.95 then
+                    if
+                        should_have_rings
+                        and dist >= (rrad - (width + 5))
+                        and dist <= (rrad + width + 5)
+                        and random_noise[ni] > 0.95
+                    then
                         -- very simple, just gravel
 
                         -- ok now the math is not so simple... crap...
                         v = vector.add(center, vector.rotate(vector.subtract(v, center), angles))
-                        if (math.sqrt((v.x - center.x) ^ 2 + (v.y - center.y) ^ 2) - rrad) ^ 2 + (v.z - center.z) ^ 2 <= width ^ 2 then
+                        if
+                            (math.sqrt((v.x - center.x) ^ 2 + (v.y - center.y) ^ 2) - rrad) ^ 2 + (v.z - center.z) ^ 2
+                            <= width ^ 2
+                        then
                             data[vi] = c_gravel
                         end
                     end
@@ -189,11 +192,11 @@ sbz_api.planets.register_type {
                 end
             end
         end
-    end
-}
+    end,
+})
 
 local param2_data = {}
-sbz_api.planets.register_type {
+sbz_api.planets.register_type({
     name = "Ice Planet",
     radius = { min = 80, max = 420 },
     gravity = 1,
@@ -230,7 +233,6 @@ sbz_api.planets.register_type {
             end
         end
 
-
         local function mapgen(x, y, z)
             local xyzvec = vector.new(x, y, z)
             local dist_to_center = vector.distance(xyzvec, center)
@@ -240,15 +242,13 @@ sbz_api.planets.register_type {
                 -- rewriting of https://github.com/gaelysam/valleys_mapgen/blob/9a672a7a2beca2baf9f4bc99a1fb2707c02a90f7/mapgen.lua#L409 i guess(?)
                 data[vi] = c_stone
                 local n1, n2 = math.abs(cave1noise[ni]) < 0.07, math.abs(cave2noise[ni]) < 0.07
-                if (n1 and n2) and not (dist_to_center <= (prad / 4.5)) then
-                    data[vi] = c_air
-                end
+                if (n1 and n2) and not (dist_to_center <= (prad / 4.5)) then data[vi] = c_air end
 
                 if data[vi] == c_stone then
                     -- do the geology stuff
                     -- THE CORE
                     if dist_to_center <= prad / 4.5 then
-                        if dist_to_center <= prad / 7 then   -- Ice core
+                        if dist_to_center <= prad / 7 then -- Ice core
                             data[vi] = c_ice_core
                         elseif geology_noise[ni] > 0.35 then -- nickel
                             data[vi] = c_silicon_fluid
@@ -256,9 +256,9 @@ sbz_api.planets.register_type {
                             data[vi] = c_cobalt_fluid
                         end
                     elseif dist_to_center >= prad - 21 and dist_to_center <= prad + 20 then -- surface, not mountains
-                        if geology_noise[ni] < 0.4 and stone_type_noise[ni] > 0.4 then      -- gravel
+                        if geology_noise[ni] < 0.4 and stone_type_noise[ni] > 0.4 then -- gravel
                             data[vi] = c_gravel
-                        elseif geology_noise[ni] > 0.4 then                                 -- ice
+                        elseif geology_noise[ni] > 0.4 then -- ice
                             data[vi] = c_ice
                         else
                             if dist_to_center >= radius_value - 5 then
@@ -287,12 +287,20 @@ sbz_api.planets.register_type {
                     local v = vector.new(x, y, z)
                     local dist = vector.distance(v, center)
                     mapgen(x, y, z)
-                    if should_have_rings and dist >= (rrad - (width + 5)) and dist <= (rrad + width + 5) and random_noise[ni] > 0.95 then
+                    if
+                        should_have_rings
+                        and dist >= (rrad - (width + 5))
+                        and dist <= (rrad + width + 5)
+                        and random_noise[ni] > 0.95
+                    then
                         -- very simple, just gravel
 
                         -- ok now the math is not so simple... crap...
                         v = vector.add(center, vector.rotate(vector.subtract(v, center), angles))
-                        if (math.sqrt((v.x - center.x) ^ 2 + (v.y - center.y) ^ 2) - rrad) ^ 2 + (v.z - center.z) ^ 2 <= width ^ 2 then
+                        if
+                            (math.sqrt((v.x - center.x) ^ 2 + (v.y - center.y) ^ 2) - rrad) ^ 2 + (v.z - center.z) ^ 2
+                            <= width ^ 2
+                        then
                             data[vi] = c_gravel
                         end
                     end
@@ -302,15 +310,15 @@ sbz_api.planets.register_type {
             end
         end
 
-
         vm:get_param2_data(param2_data)
         -- now... spawning the snow will be hard...
         local sidelen = maxp.x - minp.x + 1
         for z = minp.z, maxp.z do
             for x = minp.x, maxp.x do
                 for y = maxp.y - 1, minp.y, -1 do
-                    ni = math.abs(z - minp.z - 1) * sidelen ^ 2 + math.abs(y - minp.y - 1) * sidelen +
-                        math.abs(x - minp.x)
+                    ni = math.abs(z - minp.z - 1) * sidelen ^ 2
+                        + math.abs(y - minp.y - 1) * sidelen
+                        + math.abs(x - minp.x)
                     vi = area:index(x, y, z)
                     local node = data[vi]
 
@@ -331,8 +339,8 @@ sbz_api.planets.register_type {
             end
         end
         vm:set_param2_data(param2_data)
-    end
-}
+    end,
+})
 
 local c_colorium_core = c("sbz_bio:colorium_emitter")
 local c_water = c("sbz_planets:water_source_nofall")
@@ -340,8 +348,7 @@ local c_pyrograss_dirt = c("sbz_bio:dirt_with_grass")
 local c_dirt = c("sbz_bio:dirt")
 local c_sapling = c("sbz_planets:colorium_mapgen_sapling")
 
-
-sbz_api.planets.register_type {
+sbz_api.planets.register_type({
     name = "Colorium Planet",
     radius = { min = 600, max = 800 },
     gravity = 1,
@@ -379,7 +386,6 @@ sbz_api.planets.register_type {
             end
         end
 
-
         local function mapgen(x, y, z)
             local xyzvec = vector.new(x, y, z)
             local dist_to_center = vector.distance(xyzvec, center)
@@ -387,15 +393,13 @@ sbz_api.planets.register_type {
                 -- rewriting of https://github.com/gaelysam/valleys_mapgen/blob/9a672a7a2beca2baf9f4bc99a1fb2707c02a90f7/mapgen.lua#L409 i guess(?)
                 data[vi] = c_stone
                 local n1, n2 = math.abs(cave1noise[ni]) < 0.07, math.abs(cave2noise[ni]) < 0.07
-                if (n1 and n2) and not (dist_to_center <= (prad / 4.5)) then
-                    data[vi] = c_air
-                end
+                if (n1 and n2) and not (dist_to_center <= (prad / 4.5)) then data[vi] = c_air end
 
                 if data[vi] == c_stone then
                     -- do the geology stuff
                     -- THE CORE
                     if dist_to_center <= prad / 5 then
-                        if dist_to_center <= prad / 8 then   -- Dead core
+                        if dist_to_center <= prad / 8 then -- Dead core
                             data[vi] = c_colorium_core
                         elseif geology_noise[ni] > 0.35 then -- nickel
                             data[vi] = c_nickel_fluid
@@ -403,9 +407,9 @@ sbz_api.planets.register_type {
                             data[vi] = c_iron_fluid
                         end
                     elseif dist_to_center >= prad - 21 and dist_to_center <= prad + 20 then -- surface, not mountains
-                        if dist_to_center <= prad then                                      -- sand level
+                        if dist_to_center <= prad then -- sand level
                             data[vi] = c_sand
-                        else                                                                -- land!
+                        else -- land!
                             data[vi] = c_dirt
                         end
                     else
@@ -430,12 +434,20 @@ sbz_api.planets.register_type {
                     local v = vector.new(x, y, z)
                     local dist = vector.distance(v, center)
                     mapgen(x, y, z)
-                    if should_have_rings and dist >= (rrad - (width + 5)) and dist <= (rrad + width + 5) and random_noise[ni] > 0.95 then
+                    if
+                        should_have_rings
+                        and dist >= (rrad - (width + 5))
+                        and dist <= (rrad + width + 5)
+                        and random_noise[ni] > 0.95
+                    then
                         -- very simple, just gravel
 
                         -- ok now the math is not so simple... crap...
                         v = vector.add(center, vector.rotate(vector.subtract(v, center), angles))
-                        if (math.sqrt((v.x - center.x) ^ 2 + (v.y - center.y) ^ 2) - rrad) ^ 2 + (v.z - center.z) ^ 2 <= width ^ 2 then
+                        if
+                            (math.sqrt((v.x - center.x) ^ 2 + (v.y - center.y) ^ 2) - rrad) ^ 2 + (v.z - center.z) ^ 2
+                            <= width ^ 2
+                        then
                             data[vi] = c_gravel
                         end
                     end
@@ -451,8 +463,9 @@ sbz_api.planets.register_type {
             for x = minp.x, maxp.x do
                 local nplaced = 0
                 for y = maxp.y, minp.y - 1, -1 do
-                    ni = math.abs(z - minp.z - 1) * sidelen ^ 2 + math.abs(y - minp.y - 1) * sidelen +
-                        math.abs(x - minp.x)
+                    ni = math.abs(z - minp.z - 1) * sidelen ^ 2
+                        + math.abs(y - minp.y - 1) * sidelen
+                        + math.abs(x - minp.x)
                     vi = area:index(x, y, z)
                     local node = data[vi]
                     if node == c_dirt and nplaced < 1 then
@@ -460,23 +473,20 @@ sbz_api.planets.register_type {
                         nplaced = nplaced + 1
                     end
 
-                    if node ~= c_air and not is_in_pyrograss_list[node] then
-                        nplaced = nplaced + math.huge
-                    end
-                    if node == c_pyrograss_dirt and nplaced > 1 then
-                        data[vi] = c_dirt
-                    end
+                    if node ~= c_air and not is_in_pyrograss_list[node] then nplaced = nplaced + math.huge end
+                    if node == c_pyrograss_dirt and nplaced > 1 then data[vi] = c_dirt end
                 end
             end
         end
-
 
         for z = minp.z, maxp.z do
             for x = minp.x, maxp.x do
                 for y = maxp.y, minp.y - 1, -1 do
                     vi = area:index(x, y, z)
-                    ni = 1 + math.abs(z - minp.z - 1) * sidelen ^ 2 + math.abs(y - minp.y - 1) * sidelen +
-                        math.abs(x - minp.x)
+                    ni = 1
+                        + math.abs(z - minp.z - 1) * sidelen ^ 2
+                        + math.abs(y - minp.y - 1) * sidelen
+                        + math.abs(x - minp.x)
 
                     if data[vi] == c_pyrograss_dirt and math.abs(random_noise[ni]) < 0.2 then
                         local index
@@ -489,11 +499,9 @@ sbz_api.planets.register_type {
                         data[area:index(x, y + 1, z)] = c_sapling
                     end
 
-                    if data[vi] ~= c_air then
-                        break
-                    end
+                    if data[vi] ~= c_air then break end
                 end
             end
         end
-    end
-}
+    end,
+})

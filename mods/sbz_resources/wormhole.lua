@@ -40,7 +40,7 @@ core.register_tool("sbz_resources:wormhole", {
         local player_name = user:get_player_name()
 
         if def and def.on_rightclick then
-            local fake_pointed = {type="node", under=target_pos, above=target_pos}
+            local fake_pointed = { type = "node", under = target_pos, above = target_pos }
             def.on_rightclick(target_pos, node, user, itemstack, fake_pointed)
         end
 
@@ -64,14 +64,14 @@ core.register_craftitem("sbz_resources:unrefined_firmament", {
     stack_max = 256,
 })
 
-sbz_api.recipe.register_craft {
-    output = 'sbz_resources:unrefined_firmament',
-    type = 'centrifuging',
+sbz_api.recipe.register_craft({
+    output = "sbz_resources:unrefined_firmament",
+    type = "centrifuging",
     chance = 1,
     items = {
-        'sbz_resources:dust',
+        "sbz_resources:dust",
     },
-}
+})
 
 core.register_craftitem("sbz_resources:gravitational_lens", {
     description = S("Gravitational Lens"),
@@ -80,17 +80,17 @@ core.register_craftitem("sbz_resources:gravitational_lens", {
 })
 
 do -- Gravitational Lens recipe scope
-    local Gravitational_Lens = 'sbz_resources:gravitational_lens'
-    local EG = 'sbz_resources:emittrium_glass'
-    local GA = 'sbz_meteorites:gravitational_attractor'
-    local GR = 'sbz_meteorites:gravitational_repulsor'
+    local Gravitational_Lens = "sbz_resources:gravitational_lens"
+    local EG = "sbz_resources:emittrium_glass"
+    local GA = "sbz_meteorites:gravitational_attractor"
+    local GR = "sbz_meteorites:gravitational_repulsor"
     core.register_craft({
         output = Gravitational_Lens,
         recipe = {
             { EG, EG, EG },
             { GA, EG, GR },
-            { EG, EG, EG }
-        }
+            { EG, EG, EG },
+        },
     })
 end
 
@@ -100,7 +100,7 @@ core.register_craftitem("sbz_resources:refined_firmament", {
     stack_max = 256,
 })
 
-sbz_api.recipe.register_craft {
+sbz_api.recipe.register_craft({
     output = "sbz_resources:refined_firmament",
     type = "blast_furnace",
     items = {
@@ -108,9 +108,9 @@ sbz_api.recipe.register_craft {
         "sbz_resources:gravitational_lens",
         "",
     },
-}
+})
 
-sbz_api.recipe.register_craft {
+sbz_api.recipe.register_craft({
     output = "sbz_resources:wormhole",
     type = "blast_furnace",
     items = {
@@ -118,4 +118,4 @@ sbz_api.recipe.register_craft {
         "sbz_instatube:instantinium 24",
         "sbz_resources:phlogiston_blob 24",
     },
-}
+})

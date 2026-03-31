@@ -192,25 +192,25 @@ end
 
 local rad_dmg_mult_sqrt = math.sqrt(1 / rad_dmg_cutoff)
 local function dmg_abm(pos, node)
-    local strength = core.get_item_group(node.name, 'radioactive')
-        + (core.get_item_group(node.name, 'weak_radioactive') / 100)
+    local strength = core.get_item_group(node.name, "radioactive")
+        + (core.get_item_group(node.name, "weak_radioactive") / 100)
     local max_dist = math.min(strength * rad_dmg_mult_sqrt, 10)
     for _, o in pairs(core.get_objects_inside_radius(pos, max_dist + abdomen_offset)) do
         if (o:is_player()) and o:get_hp() > 0 then dmg_object(pos, o, strength) end
     end
 end
 
-if core.settings:get_bool('enable_damage') then
+if core.settings:get_bool("enable_damage") then
     core.register_abm({
-        label = 'Radiation damage',
-        nodenames = { 'group:radioactive' },
+        label = "Radiation damage",
+        nodenames = { "group:radioactive" },
         interval = 1,
         chance = 1,
         action = dmg_abm,
     })
     core.register_abm({
-        label = 'Radiation damage (Weak, mostly radon)',
-        nodenames = { 'group:weak_radioactive' },
+        label = "Radiation damage (Weak, mostly radon)",
+        nodenames = { "group:weak_radioactive" },
         interval = 1,
         chance = 3,
         action = dmg_abm,
@@ -218,14 +218,14 @@ if core.settings:get_bool('enable_damage') then
 end
 
 -- RADON!!!
-core.register_node('sbz_chem:radon', {
+core.register_node("sbz_chem:radon", {
     description = S("radon"),
-    drawtype = 'glasslike',
-    paramtype = 'light',
-    drop = '',
-    tiles = { 'radon.png' },
+    drawtype = "glasslike",
+    paramtype = "light",
+    drop = "",
+    tiles = { "radon.png" },
     light_source = 10,
-    use_texture_alpha = 'blend',
+    use_texture_alpha = "blend",
     diggable = false,
     groups = {
         not_in_creative_inventory = 1,
@@ -233,7 +233,7 @@ core.register_node('sbz_chem:radon', {
         explody = 10000, --[[weak_radioactive = 50,--]]
     }, -- not radioactive so that maybe its more performant?
     sunlight_propagates = true,
-    post_effect_color = '#6abe3032',
+    post_effect_color = "#6abe3032",
     post_effect_color_shaded = true,
     walkable = false,
     buildable_to = true,
@@ -248,17 +248,17 @@ do
     local should_go_away_with_chance = true -- optimize, sorry that its weird in a do-block like this
     local function radon_move_filter(pos)
         local nn = core.get_node(pos).name
-        if core.get_item_group(nn, 'radioactive') > 0 or core.get_item_group(nn, 'weak_radioactive') > 0 then
+        if core.get_item_group(nn, "radioactive") > 0 or core.get_item_group(nn, "weak_radioactive") > 0 then
             should_go_away_with_chance = false
         end
-        if core.get_item_group(nn, 'airlike') == 1 or nn == 'air' then return pos end
+        if core.get_item_group(nn, "airlike") == 1 or nn == "air" then return pos end
     end
 
     -- 20% chance of going away each move if not surrounded by radioactivity
     core.register_abm({
-        label = 'Radon gas move',
-        nodenames = { 'sbz_chem:radon' },
-        neighbors = { 'air', 'group:airlike' },
+        label = "Radon gas move",
+        nodenames = { "sbz_chem:radon" },
+        neighbors = { "air", "group:airlike" },
         interval = 1,
         chance = 1,
         action = function(spos, node)
@@ -277,17 +277,17 @@ end
 
 local radon_spawn_filter = function(pos)
     local nn = core.get_node(pos).name
-    if core.get_item_group(nn, 'airlike') == 1 or nn == 'air' then return { pos = pos, type = 'air' } end
-    if nn == 'sbz_resources:water_source' then return { pos = pos, type = 'water' } end
+    if core.get_item_group(nn, "airlike") == 1 or nn == "air" then return { pos = pos, type = "air" } end
+    if nn == "sbz_resources:water_source" then return { pos = pos, type = "water" } end
 end
 
 core.register_abm({
-    label = 'Radon gas/water spawn (by group:radioactive)',
-    nodenames = { 'group:radioactive' },
+    label = "Radon gas/water spawn (by group:radioactive)",
+    nodenames = { "group:radioactive" },
     interval = 1,
     chance = 1,
     action = function(spos, node)
-        local radioactive_group = core.get_item_group(node.name, 'radioactive')
+        local radioactive_group = core.get_item_group(node.name, "radioactive")
         local num_radon = 0
         if radioactive_group >= 5 then
             num_radon = math.floor(radioactive_group / 5)
@@ -306,35 +306,35 @@ core.register_abm({
         for i = 1, num_radon do
             local data = target_nodes[math.random(1, #target_nodes)]
             local node_to_place
-            if data.type == 'air' then
-                node_to_place = 'sbz_chem:radon'
-            elseif data.type == 'water' then
-                node_to_place = 'sbz_chem:radioactive_water'
+            if data.type == "air" then
+                node_to_place = "sbz_chem:radon"
+            elseif data.type == "water" then
+                node_to_place = "sbz_chem:radioactive_water"
             end
             core.set_node(data.pos, { name = node_to_place })
         end
     end,
 })
 
-local water_color = '#6abe3032'
+local water_color = "#6abe3032"
 
-core.register_node('sbz_chem:radioactive_water', {
+core.register_node("sbz_chem:radioactive_water", {
     description = S("bad water, unhealthy even"),
-    drawtype = 'liquid',
+    drawtype = "liquid",
     tiles = {
-        { name = 'water.png^[multiply:' .. water_color .. '^[opacity:200', backface_culling = false },
-        { name = 'water.png^[multiply:' .. water_color .. '^[opacity:200', backface_culling = true },
+        { name = "water.png^[multiply:" .. water_color .. "^[opacity:200", backface_culling = false },
+        { name = "water.png^[multiply:" .. water_color .. "^[opacity:200", backface_culling = true },
     },
-    use_texture_alpha = 'blend',
+    use_texture_alpha = "blend",
     groups = { liquid = 3, habitat_conducts = 1, not_in_creative_inventory = 1, weak_radioactive = 80 },
     light_source = 14,
     post_effect_color = water_color,
     post_effect_color_shaded = true,
-    paramtype = 'light',
+    paramtype = "light",
     walkable = false,
     pointable = false,
     buildable_to = true,
-    drop = '',
+    drop = "",
     liquid_viscosity = 1,
     drowning = 6,
 })
@@ -350,21 +350,21 @@ local positions = {
 }
 
 core.register_abm({
-    label = 'Radioactive water move',
-    nodenames = { 'sbz_chem:radioactive_water' },
-    neighbors = { 'air', 'sbz_resources:water_source', 'sbz_chem:radioactive_water' },
+    label = "Radioactive water move",
+    nodenames = { "sbz_chem:radioactive_water" },
+    neighbors = { "air", "sbz_resources:water_source", "sbz_chem:radioactive_water" },
     interval = 2,
     chance = 1,
     action = function(spos, node)
         local uppos = vector.new(spos.x, spos.y + 1, spos.z)
         local upnode = core.get_node(uppos)
         if
-            upnode.name == 'air'
-            or core.get_item_group(upnode.name, 'airlike') > 0
-            or upnode.name == 'sbz_bio:algae'
+            upnode.name == "air"
+            or core.get_item_group(upnode.name, "airlike") > 0
+            or upnode.name == "sbz_bio:algae"
         then
-            core.set_node(spos, { name = 'sbz_resources:water_source' })
-            core.set_node(uppos, { name = 'sbz_chem:radon' })
+            core.set_node(spos, { name = "sbz_resources:water_source" })
+            core.set_node(uppos, { name = "sbz_chem:radon" })
             return
         end
 
@@ -376,8 +376,8 @@ core.register_abm({
                 vec = vector.add(vector.copy(spos), vector.new(0, 1, 0))
             end
 
-            if core.get_node(vec).name == 'sbz_resources:water_source' then
-                core.set_node(spos, { name = 'sbz_resources:water_source' })
+            if core.get_node(vec).name == "sbz_resources:water_source" then
+                core.set_node(spos, { name = "sbz_resources:water_source" })
                 core.after(0, function()
                     core.set_node(vec, node)
                 end)

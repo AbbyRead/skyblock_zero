@@ -46,29 +46,29 @@ signs_lib.register_sign("sbz_decor:matter_sign", {
 })
 
 do -- Matter Sign recipe scope
-    local Matter_Sign = 'sbz_decor:matter_sign'
+    local Matter_Sign = "sbz_decor:matter_sign"
     local AD = "sbz_resources:antimatter_dust"
-    local MB = 'sbz_resources:matter_blob'
+    local MB = "sbz_resources:matter_blob"
     core.register_craft({
         output = Matter_Sign,
         recipe = {
             { AD, AD, AD },
             { AD, MB, AD },
             { AD, AD, AD },
-        }
+        },
     })
 end
 
 do -- Antimatter Sign recipe scope
-    local Antimatter_Sign = 'sbz_decor:antimatter_sign'
+    local Antimatter_Sign = "sbz_decor:antimatter_sign"
     local MD = "sbz_resources:matter_dust"
-    local AB = 'sbz_resources:antimatter_blob'
+    local AB = "sbz_resources:antimatter_blob"
     core.register_craft({
         output = Antimatter_Sign,
         recipe = {
             { MD, MD, MD },
             { MD, AB, MD },
             { MD, MD, MD },
-        }
+        },
     })
 end

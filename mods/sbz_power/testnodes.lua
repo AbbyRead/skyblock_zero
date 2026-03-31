@@ -11,5 +11,5 @@ sbz_api.register_machine("sbz_power:testmach", {
         times[h(pos)] = core.get_us_time()
         return 0
     end,
-    groups = { matter = 1, not_in_creative_inventory = 1 }
+    groups = { matter = 1, not_in_creative_inventory = 1 },
 })

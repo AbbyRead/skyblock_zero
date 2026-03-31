@@ -15,15 +15,19 @@ core.register_node("sbz_planets:planet_teleporter", {
             core.chat_send_player(clicker_name, S("You must be holding a warp crystal for this to work."))
             return stack
         end
-        core.sound_play({ name = 'gen_teleport_warp_woosh' }, { pos = clicker.pos })
+        core.sound_play({ name = "gen_teleport_warp_woosh" }, { pos = clicker.pos })
         local id = math.random(0, sbz_api.planets.num_planets)
         local content = sbz_api.planets.area:get_area(id, true, true)
         local data = core.deserialize(content.data)
         local pos_to_tp_to = (vector.subtract(content.max, content.min) / 2) + content.min
         pos_to_tp_to.y = content.max.y + 60
         if not vector.in_area(pos_to_tp_to, -mg_vector, mg_vector) then
-            core.chat_send_player(clicker_name,
-                S("Oops, the crystal broke, please insert another one. [What actually happened was that the planet teleporter tried to teleport you out of this world. Hello if you are seeing this - you must be very lucky.]"))
+            core.chat_send_player(
+                clicker_name,
+                S(
+                    "Oops, the crystal broke, please insert another one. [What actually happened was that the planet teleporter tried to teleport you out of this world. Hello if you are seeing this - you must be very lucky.]"
+                )
+            )
             stack:take_item(1)
             return stack
         end
@@ -34,20 +38,20 @@ core.register_node("sbz_planets:planet_teleporter", {
         core.chat_send_player(clicker_name, S("You have been teleported to the planet. Please wait and fall a bit."))
         stack:take_item(1)
         return stack
-    end
+    end,
 })
 
 do -- Planet Teleporter recipe scope
-    local Planet_Teleporter = 'sbz_planets:planet_teleporter'
-    local MB = 'sbz_resources:matter_blob'
-    local PC = 'sbz_resources:prediction_circuit'
-    local Ph = 'sbz_resources:phlogiston_circuit'
+    local Planet_Teleporter = "sbz_planets:planet_teleporter"
+    local MB = "sbz_resources:matter_blob"
+    local PC = "sbz_resources:prediction_circuit"
+    local Ph = "sbz_resources:phlogiston_circuit"
     core.register_craft({
         output = Planet_Teleporter,
         recipe = {
             { MB, PC, MB },
             { PC, Ph, PC },
             { MB, PC, MB },
-        }
+        },
     })
 end

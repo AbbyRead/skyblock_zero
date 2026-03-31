@@ -24,7 +24,7 @@ local S = core.get_translator(core.get_current_modname())
 --- === CONFIGURATION === ---
 ---======================----
 
-local mapgen_limit = assert(tonumber(core.settings:get 'mapgen_limit') - 200) -- mapgen_limit is not entirely accurate
+local mapgen_limit = assert(tonumber(core.settings:get("mapgen_limit")) - 200) -- mapgen_limit is not entirely accurate
 local rooms_y_level = -20000
 
 local room_size = vector.new(16, 16, 16)
@@ -73,29 +73,29 @@ local room_container_links = {}
 -- WARN: saving of areas may be unreliable and is relying on experimental luanti stuff (areastore:to_file), have backups!
 
 local WP = core.get_worldpath()
-local save_path = WP .. '/sbz_area_containers_'
+local save_path = WP .. "/sbz_area_containers_"
 
 local function save()
-    room_areastore:to_file(save_path .. 'areastore') -- i am not using core.serialize on areastore:to_string because that will uhh, that may 2x the file size probably and take too long
+    room_areastore:to_file(save_path .. "areastore") -- i am not using core.serialize on areastore:to_string because that will uhh, that may 2x the file size probably and take too long
     local data = { player_container_ids = player_container_ids, room_container_links = room_container_links }
     local serialized = core.serialize(data)
-    if not core.safe_file_write(save_path .. 'data', serialized) then
-        core.log('error', 'Failed to save sbz_area_containers rooms!')
+    if not core.safe_file_write(save_path .. "data", serialized) then
+        core.log("error", "Failed to save sbz_area_containers rooms!")
     end
 end
 
 local function load()
-    local room_areastore_path = save_path .. 'areastore'
+    local room_areastore_path = save_path .. "areastore"
     if not core.path_exists(room_areastore_path) then return end
     room_areastore:from_file(room_areastore_path)
-    local data_file_path = save_path .. 'data'
+    local data_file_path = save_path .. "data"
     local data_file, errmsg = io.open(data_file_path)
     if not data_file then
         -- both should be available, not one or the other.
-        core.log('error', 'Failed to open ' .. data_file_path .. ': ' .. errmsg)
+        core.log("error", "Failed to open " .. data_file_path .. ": " .. errmsg)
         return
     end
-    local data = core.deserialize(data_file:read '*a')
+    local data = core.deserialize(data_file:read("*a"))
     data_file:close()
 
     if data then
@@ -145,7 +145,7 @@ local function get_new_room_pos()
             room_size
         )
         ---@diagnostic disable-next-line: param-type-mismatch
-        if not (next(room_areastore:get_areas_for_pos(pos, false, false)) or core.is_protected(pos, '')) then break end
+        if not (next(room_areastore:get_areas_for_pos(pos, false, false)) or core.is_protected(pos, "")) then break end
     end
     if not pos then return false end
     return pos
@@ -156,16 +156,16 @@ local function is_connected_id(id)
     if link == nil then return false end
     local pos = core.get_position_from_hash(link)
     if pos == nil then return false end
-    if sbz_api.get_or_load_node(pos).name ~= 'sbz_area_containers:room_container' then return false end
+    if sbz_api.get_or_load_node(pos).name ~= "sbz_area_containers:room_container" then return false end
     local meta = core.get_meta(pos)
-    if meta:get_int 'id' ~= id then return false end
+    if meta:get_int("id") ~= id then return false end
     return true
 end
 
 function sbz_area_containers.new_room(player_name)
     local container_ids = player_container_ids[player_name] or {}
     if #container_ids >= max_areas_per_player then
-        core.chat_send_player(player_name, (S('You may only have %s areas')):format(max_areas_per_player))
+        core.chat_send_player(player_name, (S("You may only have %s areas")):format(max_areas_per_player))
         return false
     end
 
@@ -178,7 +178,7 @@ function sbz_area_containers.new_room(player_name)
     local pos = get_new_room_pos()
     if not pos then return false end
     local maxpos = vector.subtract(vector.add(pos, room_size), 1)
-    local id = room_areastore:insert_area(pos, maxpos, '')
+    local id = room_areastore:insert_area(pos, maxpos, "")
     player_container_ids[player_name] = container_ids
     container_ids[#container_ids + 1] = id
 
@@ -187,13 +187,13 @@ function sbz_area_containers.new_room(player_name)
         for y = pos.y, maxpos.y do
             for x = pos.x, maxpos.x do
                 if x == pos.x or x == maxpos.x or y == pos.y or y == maxpos.y or z == pos.z or z == maxpos.z then
-                    core.set_node(vector.new(x, y, z), { name = 'sbz_area_containers:wall' })
+                    core.set_node(vector.new(x, y, z), { name = "sbz_area_containers:wall" })
                 end
             end
         end
     end
-    core.set_node(vector.add(pos, room_exit_pos), { name = 'sbz_area_containers:room_exit' })
-    core.set_node(vector.add(pos, room_power_input_pos), { name = 'sbz_area_containers:power_input' })
+    core.set_node(vector.add(pos, room_exit_pos), { name = "sbz_area_containers:room_exit" })
+    core.set_node(vector.add(pos, room_power_input_pos), { name = "sbz_area_containers:power_input" })
 
     return id
 end
@@ -202,7 +202,7 @@ function sbz_area_containers.teleport_to_room(player, id)
     local room = room_areastore:get_area(id, true, false)
     if not room then return end
 
-    local entrypoints_in_room = core.find_nodes_in_area(room.min, room.max, 'sbz_area_containers:entry_point')
+    local entrypoints_in_room = core.find_nodes_in_area(room.min, room.max, "sbz_area_containers:entry_point")
     if #entrypoints_in_room > 0 then
         for _, pos in pairs(entrypoints_in_room) do
             if
@@ -248,58 +248,58 @@ end
 ----=============----
 
 core.register_node(
-    'sbz_area_containers:wall',
-    unifieddyes.def {
+    "sbz_area_containers:wall",
+    unifieddyes.def({
         diggable = false,
-        paramtype = 'light',
-        paramtype2 = 'color',
+        paramtype = "light",
+        paramtype2 = "color",
         light_source = 8,
         groups = { not_in_creative_inventory = 1 },
         tiles = {
-            { name = 'room_container_wall.png', align_style = 'world', scale = 16 },
+            { name = "room_container_wall.png", align_style = "world", scale = 16 },
         },
         sounds = {
-            footstep = { name = 'gen_doot_small', gain = 0.1, pitch = 0.2, fade = 0.0 },
-            dig      = { name = 'gen_doh_wew', gain = 1.0, pitch = 1.0, fade = 0.0 },
-            dug      = { name = 'gen_bong', gain = 1.0, pitch = 1.0, fade = 0.0 },
-            place    = { name = 'gen_boop', gain = 1.0, pitch = 1.0, fade = 0.0 },
+            footstep = { name = "gen_doot_small", gain = 0.1, pitch = 0.2, fade = 0.0 },
+            dig = { name = "gen_doh_wew", gain = 1.0, pitch = 1.0, fade = 0.0 },
+            dug = { name = "gen_bong", gain = 1.0, pitch = 1.0, fade = 0.0 },
+            place = { name = "gen_boop", gain = 1.0, pitch = 1.0, fade = 0.0 },
         },
-    }
+    })
 )
 core.register_node(
-    'sbz_area_containers:room_exit',
-    unifieddyes.def {
-        tiles = { 'room_container_exit.png' },
-        paramtype = 'light',
+    "sbz_area_containers:room_exit",
+    unifieddyes.def({
+        tiles = { "room_container_exit.png" },
+        paramtype = "light",
         light_source = 14,
         diggable = false,
         groups = { not_in_creative_inventory = 1 },
         sounds = {
-            footstep = { name = 'gen_doot_small', gain = 0.1, pitch = 0.2, fade = 0.0 },
-            dig      = { name = 'gen_doh_wew', gain = 1.0, pitch = 1.0, fade = 0.0 },
-            dug      = { name = 'gen_bong', gain = 1.0, pitch = 1.0, fade = 0.0 },
-            place    = { name = 'gen_boop', gain = 1.0, pitch = 1.0, fade = 0.0 },
+            footstep = { name = "gen_doot_small", gain = 0.1, pitch = 0.2, fade = 0.0 },
+            dig = { name = "gen_doh_wew", gain = 1.0, pitch = 1.0, fade = 0.0 },
+            dug = { name = "gen_bong", gain = 1.0, pitch = 1.0, fade = 0.0 },
+            place = { name = "gen_boop", gain = 1.0, pitch = 1.0, fade = 0.0 },
         },
         on_rightclick = function(pos, _, clicker)
             sbz_area_containers.exit_room(pos, clicker)
         end,
-    }
+    })
 )
 
 core.register_node(
-    'sbz_area_containers:power_input',
-    unifieddyes.def {
-        paramtype2 = 'color',
-        paramtype = 'light',
+    "sbz_area_containers:power_input",
+    unifieddyes.def({
+        paramtype2 = "color",
+        paramtype = "light",
         light_source = 14,
         diggable = false,
         groups = { pipe_connects = 1, pipe_conducts = 1, sbz_power_teleporter = 1, not_in_creative_inventory = 1 },
-        tiles = { 'room_container_power_io.png' },
+        tiles = { "room_container_power_io.png" },
         sounds = {
-            footstep = { name = 'gen_doot_small', gain = 0.1, pitch = 0.2, fade = 0.0 },
-            dig      = { name = 'gen_doh_wew', gain = 1.0, pitch = 1.0, fade = 0.0 },
-            dug      = { name = 'gen_bong', gain = 1.0, pitch = 1.0, fade = 0.0 },
-            place    = { name = 'gen_boop', gain = 1.0, pitch = 1.0, fade = 0.0 },
+            footstep = { name = "gen_doot_small", gain = 0.1, pitch = 0.2, fade = 0.0 },
+            dig = { name = "gen_doh_wew", gain = 1.0, pitch = 1.0, fade = 0.0 },
+            dug = { name = "gen_bong", gain = 1.0, pitch = 1.0, fade = 0.0 },
+            place = { name = "gen_boop", gain = 1.0, pitch = 1.0, fade = 0.0 },
         },
         _sbz_power_teleport = function(pos)
             local ids = room_areastore:get_areas_for_pos(pos, true, false)
@@ -311,59 +311,61 @@ core.register_node(
 
             return vector.add(room.min, room_power_input_pos)
         end,
-    }
+    })
 )
 
 core.register_node(
-    'sbz_area_containers:entry_point',
-    unifieddyes.def {
+    "sbz_area_containers:entry_point",
+    unifieddyes.def({
         description = S("Room Container Entry Point"),
-        info_extra = S("This block decides where you spawn in a room.\nRight-click to exit a room.\nIf you have multiple of these in a room, one of them will be chosen."), -- block not node hehe, im a little rebel :3
-        paramtype = 'light',
+        info_extra = S(
+            "This block decides where you spawn in a room.\nRight-click to exit a room.\nIf you have multiple of these in a room, one of them will be chosen."
+        ), -- block not node hehe, im a little rebel :3
+        paramtype = "light",
         light_source = 14,
         groups = { matter = 1 },
-        paramtype2 = 'color',
-        tiles = { 'room_container_entry_point.png' },
+        paramtype2 = "color",
+        tiles = { "room_container_entry_point.png" },
         sounds = {
-            footstep = { name = 'gen_doot_small', gain = 0.1, pitch = 0.2, fade = 0.0 },
-            dig      = { name = 'gen_muffled_boop_short', gain = 1.0, pitch = 1.0, fade = 0.0 },
-            dug      = { name = 'mix_crunch_zap_short', gain = 1.0, pitch = 1.0, fade = 0.0 },
-            place    = { name = 'gen_boop', gain = 0.5, pitch = 0.5, fade = 0.0 },
+            footstep = { name = "gen_doot_small", gain = 0.1, pitch = 0.2, fade = 0.0 },
+            dig = { name = "gen_muffled_boop_short", gain = 1.0, pitch = 1.0, fade = 0.0 },
+            dug = { name = "mix_crunch_zap_short", gain = 1.0, pitch = 1.0, fade = 0.0 },
+            place = { name = "gen_boop", gain = 0.5, pitch = 0.5, fade = 0.0 },
         },
         on_rightclick = function(pos, _, clicker)
             sbz_area_containers.exit_room(pos, clicker)
         end,
-    }
+    })
 )
 
-core.register_node('sbz_area_containers:room_container', {
+core.register_node("sbz_area_containers:room_container", {
     description = S("Room Container"),
-    tiles = { 'room_container.png' },
-    paramtype = 'light',
+    tiles = { "room_container.png" },
+    paramtype = "light",
     light_source = 14,
     groups = { matter = 1, pipe_connects = 1, pipe_conducts = 1, sbz_power_teleporter = 1 },
     sounds = {
-        footstep = { name = 'gen_doot_small', gain = 0.1, pitch = 0.2, fade = 0.0 },
-        dig      = { name = 'gen_muffled_boop_short', gain = 1.0, pitch = 1.0, fade = 0.0 },
-        dug      = { name = 'mix_crunch_zap_short', gain = 1.0, pitch = 1.0, fade = 0.0 },
-        place    = { name = 'gen_boop', gain = 0.5, pitch = 0.5, fade = 0.0 },
+        footstep = { name = "gen_doot_small", gain = 0.1, pitch = 0.2, fade = 0.0 },
+        dig = { name = "gen_muffled_boop_short", gain = 1.0, pitch = 1.0, fade = 0.0 },
+        dug = { name = "mix_crunch_zap_short", gain = 1.0, pitch = 1.0, fade = 0.0 },
+        place = { name = "gen_boop", gain = 0.5, pitch = 0.5, fade = 0.0 },
     },
-    connects_to = { 'sbz_power:power_pipe', 'group:sbz_machine' },
+    connects_to = { "sbz_power:power_pipe", "group:sbz_machine" },
     after_place_node = function(pos, placer)
         local meta = core.get_meta(pos)
         local id = sbz_area_containers.new_room(placer:get_player_name())
         if id ~= false then
-            meta:set_int('linked', 1)
+            meta:set_int("linked", 1)
             -- meta:set_string('infotext', 'Linked with room #' .. id) -- not useful
             room_container_links[id] = core.hash_node_position(pos)
-            meta:set_int('id', id)
+            meta:set_int("id", id)
         else
-            meta:set_string('infotext', 'Something went wrong when creating the room, so this points to nothing')
+            meta:set_string("infotext", "Something went wrong when creating the room, so this points to nothing")
         end
     end,
     on_rightclick = function(pos, _, clicker)
         local meta = core.get_meta(pos)
-        if meta:get_int 'linked' == 1 then sbz_area_containers.teleport_to_room(clicker, meta:get_int 'id') end
+        if meta:get_int("linked") == 1 then sbz_area_containers.teleport_to_room(clicker, meta:get_int("id")) end
     end,
     on_movenode = function(oldpos, pos)
         local oldhash = core.hash_node_position(oldpos)
@@ -377,8 +379,8 @@ core.register_node('sbz_area_containers:room_container', {
 
     _sbz_power_teleport = function(pos)
         local meta = core.get_meta(pos)
-        if meta:get_int 'linked' ~= 1 then return end
-        local id = meta:get_int 'id'
+        if meta:get_int("linked") ~= 1 then return end
+        local id = meta:get_int("id")
         local room = room_areastore:get_area(id, true, false)
         if not room then return end
         return vector.add(room.min, room_power_input_pos)
@@ -386,36 +388,36 @@ core.register_node('sbz_area_containers:room_container', {
 })
 
 do -- Area Container Room Container recipe scope
-    local Room_Container = 'sbz_area_containers:room_container'
-    local BS = 'sbz_resources:black_sand'
-    local WS = 'sbz_bio:warpshroom'
-    local SI = 'sbz_chem:silver_ingot'
-    core.register_craft {
+    local Room_Container = "sbz_area_containers:room_container"
+    local BS = "sbz_resources:black_sand"
+    local WS = "sbz_bio:warpshroom"
+    local SI = "sbz_chem:silver_ingot"
+    core.register_craft({
         output = Room_Container,
         recipe = {
             { BS, WS, BS },
             { WS, SI, WS },
             { BS, WS, BS },
         },
-    }
+    })
 end
 
 do -- Area Container Entry Point recipe scope
-    local Entry_Point = 'sbz_area_containers:entry_point'
-    local BS = 'sbz_resources:black_sand'
-    local MB = 'sbz_resources:matter_blob'
-    local WS = 'sbz_bio:warpshroom'
-    core.register_craft {
+    local Entry_Point = "sbz_area_containers:entry_point"
+    local BS = "sbz_resources:black_sand"
+    local MB = "sbz_resources:matter_blob"
+    local WS = "sbz_bio:warpshroom"
+    core.register_craft({
         output = Entry_Point,
         recipe = {
             { BS, MB, BS },
             { MB, WS, MB },
             { BS, MB, BS },
         },
-    }
+    })
 end
 
-mesecon.register_mvps_stopper('sbz_area_containers:wall')
-mesecon.register_mvps_stopper('sbz_area_containers:power_input')
-mesecon.register_mvps_stopper('sbz_area_containers:room_exit')
+mesecon.register_mvps_stopper("sbz_area_containers:wall")
+mesecon.register_mvps_stopper("sbz_area_containers:power_input")
+mesecon.register_mvps_stopper("sbz_area_containers:room_exit")
 -- entry point does not need to be a stopper

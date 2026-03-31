@@ -8,62 +8,62 @@ local S = core.get_translator(core.get_current_modname())
 local fs_helpers = pipeworks.fs_helpers
 
 local function set_filter_formspec(meta)
-    local size = '10.2,11'
+    local size = "10.2,11"
 
-    local formspec = 'formspec_version[2]'
-        .. 'size[10.2,11]'
+    local formspec = "formspec_version[2]"
+        .. "size[10.2,11]"
         .. pipeworks.fs_helpers.get_prepends(size)
-        .. 'item_image[0.22,0.22;1,1;pipeworks:automatic_filter_injector]'
-        .. 'label[1.22,0.72;Automatic Filter-Injector]'
-        .. 'label[0.22,1.5;Prefer item types:]'
-        .. 'list[context;main;0.22,1.75;8,2;]'
+        .. "item_image[0.22,0.22;1,1;pipeworks:automatic_filter_injector]"
+        .. "label[1.22,0.72;Automatic Filter-Injector]"
+        .. "label[0.22,1.5;Prefer item types:]"
+        .. "list[context;main;0.22,1.75;8,2;]"
         .. fs_helpers.cycling_button(
             meta,
-            'button[0.22,4.5;4,1',
-            'slotseq_mode',
-            { 'Sequence slots\nby Priority', 'Sequence slots\nRandomly', 'Sequence slots\nby Rotation' }
+            "button[0.22,4.5;4,1",
+            "slotseq_mode",
+            { "Sequence slots\nby Priority", "Sequence slots\nRandomly", "Sequence slots\nby Rotation" }
         )
         .. fs_helpers.cycling_button(
             meta,
-            'button[' .. (10.2 - 0.22 - 4) .. ',4.5;4,1',
-            'exmatch_mode',
-            { 'Exact match - off', 'Exact match - on', 'Threshold' }
+            "button[" .. (10.2 - 0.22 - 4) .. ",4.5;4,1",
+            "exmatch_mode",
+            { "Exact match - off", "Exact match - on", "Threshold" }
         )
         .. pipeworks.fs_helpers.get_inv(6)
-        .. 'listring[]'
+        .. "listring[]"
 
-    meta:set_string('formspec', formspec)
+    meta:set_string("formspec", formspec)
 end
 
 local animation_def = {
-    type = 'vertical_frames',
+    type = "vertical_frames",
     aspect_w = 16,
     aspect_h = 16,
     length = 1,
 }
 
-core.register_node('pipeworks:automatic_filter_injector', {
+core.register_node("pipeworks:automatic_filter_injector", {
     description = S("Automatic Filter-Injector"),
     sounds = sbz_audio.matter(),
-    info_extra = 'Pushes items out of containers.',
+    info_extra = "Pushes items out of containers.",
     tiles = {
-        { name = 'filter_side.png^[transformFX', animation = animation_def },
-        { name = 'filter_side.png^[transformFX', animation = animation_def },
-        'filter_output.png',
-        'filter_input.png',
-        { name = 'filter_side.png', animation = animation_def },
-        { name = 'filter_side.png^[transformFX', animation = animation_def },
+        { name = "filter_side.png^[transformFX", animation = animation_def },
+        { name = "filter_side.png^[transformFX", animation = animation_def },
+        "filter_output.png",
+        "filter_input.png",
+        { name = "filter_side.png", animation = animation_def },
+        { name = "filter_side.png^[transformFX", animation = animation_def },
     },
-    paramtype2 = 'facedir',
+    paramtype2 = "facedir",
     groups = { matter = 1, sbz_machine = 1, pipe_connects = 1, pipe_conducts = 1 },
     on_construct = function(pos)
         local meta = core.get_meta(pos)
         local inv = meta:get_inventory()
-        inv:set_size('main', 8 * 2)
+        inv:set_size("main", 8 * 2)
         set_filter_formspec(meta)
     end,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
-        core.get_meta(pos):set_string('owner', placer:get_player_name())
+        core.get_meta(pos):set_string("owner", placer:get_player_name())
 
         if pointed_thing and pointed_thing.above then
             local face = vector.subtract(pointed_thing.above, pointed_thing.under)
@@ -79,15 +79,15 @@ core.register_node('pipeworks:automatic_filter_injector', {
     allow_metadata_inventory_put = function(pos, listname, index, stack, player)
         if not pipeworks.may_configure(pos, player) then return 0 end
         local inv = core.get_meta(pos):get_inventory()
-        inv:set_stack('main', index, stack)
+        inv:set_stack("main", index, stack)
         return 0
     end,
     allow_metadata_inventory_take = function(pos, listname, index, stack, player)
         if not pipeworks.may_configure(pos, player) then return 0 end
         local inv = core.get_meta(pos):get_inventory()
-        local fake_stack = inv:get_stack('main', index)
+        local fake_stack = inv:get_stack("main", index)
         fake_stack:take_item(stack:get_count())
-        inv:set_stack('main', index, fake_stack)
+        inv:set_stack("main", index, fake_stack)
         return 0
     end,
     allow_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
@@ -105,14 +105,14 @@ core.register_node('pipeworks:automatic_filter_injector', {
     end,
     action = function(pos, node, meta, supply, demand)
         if supply < demand + 1 then
-            meta:set_string('infotext', 'Not enough power')
+            meta:set_string("infotext", "Not enough power")
             return 1
         end
-        meta:set_string('infotext', 'Working')
+        meta:set_string("infotext", "Working")
 
         node = core.get_node(pos)
         local inv = meta:get_inventory()
-        local owner = meta:get_string 'owner'
+        local owner = meta:get_string("owner")
         local fake_player = fakelib.create_player(owner)
         local dir = pipeworks.facedir_to_right_dir(node.param2)
 
@@ -120,13 +120,13 @@ core.register_node('pipeworks:automatic_filter_injector', {
         local from_node = sbz_api.get_or_load_node(from_pos)
 
         if not from_node then
-            meta:set_string('infotext', "Can't pull from that node, there is no node there???")
+            meta:set_string("infotext", "Can't pull from that node, there is no node there???")
             return 1
         end
 
         local from_def = core.registered_nodes[from_node.name]
         if not from_def or not from_def.tube then
-            meta:set_string('infotext', "Can't pull from that node :/ - No behavior for tube interaction defined.")
+            meta:set_string("infotext", "Can't pull from that node :/ - No behavior for tube interaction defined.")
             return 1
         end
         local from_tube = table.copy(from_def.tube)
@@ -136,7 +136,7 @@ core.register_node('pipeworks:automatic_filter_injector', {
         local to_node = sbz_api.get_or_load_node(topos)
 
         if not to_node then
-            meta:set_string('infotext', "Can't push to that node - that node does not exist.")
+            meta:set_string("infotext", "Can't push to that node - that node does not exist.")
             return 1
         end
         local to_def = core.registered_nodes[to_node.name]
@@ -144,42 +144,42 @@ core.register_node('pipeworks:automatic_filter_injector', {
         if
             not to_def
             or not (
-                core.get_item_group(to_node.name, 'tube') == 1
-                or core.get_item_group(to_node.name, 'tubedevice') == 1
-                or core.get_item_group(to_node.name, 'tubedevice_receiver') == 1
+                core.get_item_group(to_node.name, "tube") == 1
+                or core.get_item_group(to_node.name, "tubedevice") == 1
+                or core.get_item_group(to_node.name, "tubedevice_receiver") == 1
             )
         then
-            meta:set_string('infotext', "Can't push to that node")
+            meta:set_string("infotext", "Can't push to that node")
             return 1
         end
 
         if not from_tube.input_inventory then
             meta:set_string(
-                'infotext',
-                "Can't pull from that node :/ - No input inventory in definition. (" .. from_node.name .. ')'
+                "infotext",
+                "Can't pull from that node :/ - No input inventory in definition. (" .. from_node.name .. ")"
             )
             return 1
         end
 
         local filters = {}
 
-        for _, filter_stack in ipairs(inv:get_list 'main') do
+        for _, filter_stack in ipairs(inv:get_list("main")) do
             local filter_name = filter_stack:get_name()
             local filter_count = filter_stack:get_count()
-            if filter_name ~= '' then table.insert(filters, { name = filter_name, count = filter_count }) end
+            if filter_name ~= "" then table.insert(filters, { name = filter_name, count = filter_count }) end
         end
 
-        if #filters == 0 then table.insert(filters, '') end
+        if #filters == 0 then table.insert(filters, "") end
 
-        local slotseq_mode = meta:get_int 'slotseq_mode'
-        local exmatch_mode = meta:get_int 'exmatch_mode'
+        local slotseq_mode = meta:get_int("slotseq_mode")
+        local exmatch_mode = meta:get_int("exmatch_mode")
 
         local from_inv
         if from_tube.return_input_invref then
             from_inv = from_tube.return_input_invref(from_pos, from_node, dir, owner)
             if not from_inv then
                 meta:set_string(
-                    'infotext',
+                    "infotext",
                     "Can't pull from that node yet. (May be dependant on direction or node state.)"
                 )
                 return 1
@@ -195,8 +195,8 @@ core.register_node('pipeworks:automatic_filter_injector', {
             if not from_inv_name or not from_inv:get_list(from_inv_name) then return end
             for spos, stack in ipairs(from_inv:get_list(from_inv_name)) do
                 local matches
-                if filter_for == '' then
-                    matches = stack:get_name() ~= ''
+                if filter_for == "" then
+                    matches = stack:get_name() ~= ""
                 else
                     local f_name = filter_for.name
                     local f_group = filter_for.group
@@ -209,7 +209,7 @@ core.register_node('pipeworks:automatic_filter_injector', {
                         and (
                             not f_group -- If there's a group filter,
                             or (
-                                type(f_group) == 'string' --  it must be a string
+                                type(f_group) == "string" --  it must be a string
                                 and core.get_item_group( --  and it must match.
                                         stack:get_name(),
                                         f_group
@@ -220,22 +220,22 @@ core.register_node('pipeworks:automatic_filter_injector', {
                         and (
                             not f_wear -- If there's a wear filter:
                             or (
-                                type(f_wear) == 'number' --  If it's a number,
+                                type(f_wear) == "number" --  If it's a number,
                                 and stack:get_wear() == f_wear
                             ) --   it must match.
                             or (
-                                type(f_wear) == 'table' --  If it's a table:
+                                type(f_wear) == "table" --  If it's a table:
                                 and (
                                     not f_wear[1] --   If there's a lower bound,
                                     or (
-                                        type(f_wear[1]) == 'number' --    it must be a number
+                                        type(f_wear[1]) == "number" --    it must be a number
                                         and f_wear[1] <= stack:get_wear()
                                     )
                                 ) --    and it must be <= the actual wear.
                                 and (
                                     not f_wear[2] --   If there's an upper bound
                                     or (
-                                        type(f_wear[2]) == 'number' --    it must be a number
+                                        type(f_wear[2]) == "number" --    it must be a number
                                         and stack:get_wear() < f_wear[2]
                                     )
                                 )
@@ -245,7 +245,7 @@ core.register_node('pipeworks:automatic_filter_injector', {
                         and (
                             not f_metadata -- If there's a metadata filter,
                             or (
-                                type(f_metadata) == 'string' --  it must be a string
+                                type(f_metadata) == "string" --  it must be a string
                                 and stack:get_metadata() == f_metadata
                             )
                         ) --  and it must match.
@@ -261,7 +261,7 @@ core.register_node('pipeworks:automatic_filter_injector', {
                     sposes[i] = t
                 end
             elseif slotseq_mode == 2 then
-                local head_pos = meta:get_int 'slotseq_index'
+                local head_pos = meta:get_int("slotseq_index")
 
                 local shifted = {}
 
@@ -296,7 +296,7 @@ core.register_node('pipeworks:automatic_filter_injector', {
                     if exmatch_mode == 0 then break end
                 end
             end
-            if slotseq_mode == 2 then meta:set_int('slotseq_index', meta:get_int 'slotseq_index' + 1) end
+            if slotseq_mode == 2 then meta:set_int("slotseq_index", meta:get_int("slotseq_index") + 1) end
             local item
             if taken == 0 then return false end
             if filter_for.count and (exmatch_mode == 2) then
@@ -357,15 +357,12 @@ core.register_node('pipeworks:automatic_filter_injector', {
             item:set_count(real_taken)
 
             if
-                core.get_item_group(to_node.name, 'tubedevice_receiver') == 1
-                and core.get_item_group(to_node.name, 'tubedevice_use_item_entities') == 0
+                core.get_item_group(to_node.name, "tubedevice_receiver") == 1
+                and core.get_item_group(to_node.name, "tubedevice_use_item_entities") == 0
             then
                 item = to_def.tube.insert_object(topos, to_node, item, vel, owner)
                 from_inv:add_item(from_inv_name, item)
-                core.sound_play(
-                    { name = 'mix_afi_transfer', gain = 0.5 },
-                    { pos = pos, max_hear_distance = 8 }
-                )
+                core.sound_play({ name = "mix_afi_transfer", gain = 0.5 }, { pos = pos, max_hear_distance = 8 })
                 return true
             end
 
@@ -379,7 +376,8 @@ core.register_node('pipeworks:automatic_filter_injector', {
 
         for _, from_inv_name in
             ipairs(
-                type(from_tube.input_inventory) == 'table' and from_tube.input_inventory or { from_tube.input_inventory }
+                type(from_tube.input_inventory) == "table" and from_tube.input_inventory
+                    or { from_tube.input_inventory }
             )
         do
             local done = false
@@ -398,14 +396,14 @@ core.register_node('pipeworks:automatic_filter_injector', {
 })
 
 do -- Automatic Filter Injector recipe scope
-    local AFI = 'pipeworks:automatic_filter_injector'
+    local AFI = "pipeworks:automatic_filter_injector"
     local amount = 4
     local MB = "sbz_resources:matter_blob"
     local RA = "sbz_resources:robotic_arm"
     local RC = "sbz_resources:retaining_circuit"
     local BT = "pipeworks:tube_1" -- ("Basic Tube" in-game)
     core.register_craft({
-        output = AFI .. ' ' .. tostring(amount),
+        output = AFI .. " " .. tostring(amount),
         recipe = {
             { MB, MB, MB },
             { RA, RC, BT },

@@ -10,9 +10,9 @@ smartshop.tmp_inv_class = tmp_inv_class
 --------------------
 
 function tmp_inv_class:_init(inv)
-	inv_class._init(self, clone_fake_inventory(inv))
+    inv_class._init(self, clone_fake_inventory(inv))
 end
 
 function tmp_inv_class:destroy()
-	self.inv = nil
+    self.inv = nil
 end

@@ -25,7 +25,7 @@ limitations under the License.
 -- Any documentation here are internal details, please avoid using them in your
 -- mod.
 
-local modpath = minetest.get_modpath(minetest.get_current_modname()) .. '/'
+local modpath = minetest.get_modpath(minetest.get_current_modname()) .. "/"
 
 player_monoids = {}
 
@@ -131,5 +131,5 @@ function mon_meta:value(player)
     return self.value_cache[p_name] or self.def.identity
 end
 
-dofile(modpath .. 'standard_monoids.lua')
-dofile(modpath .. 'test.lua')
+dofile(modpath .. "standard_monoids.lua")
+dofile(modpath .. "test.lua")

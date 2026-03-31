@@ -69,7 +69,7 @@ local function cmpAny(t1, t2)
 end
 
 sbz_api.queue = {
-    funcs = {}
+    funcs = {},
 }
 
 -- localize for speed
@@ -95,14 +95,13 @@ function queue:add_action(pos, func, params, time, overwritecheck, priority)
         params = table.copy(params or {}),
         time = time,
         owcheck = (overwritecheck and table.copy(overwritecheck)) or nil,
-        priority = priority
+        priority = priority,
     }
 
     -- check if old action has to be overwritten / removed:
     if overwritecheck then
         for i, ac in ipairs(self.actions) do
-            if vector.equals(pos, ac.pos)
-                and cmpAny(overwritecheck, ac.owcheck) then
+            if vector.equals(pos, ac.pos) and cmpAny(overwritecheck, ac.owcheck) then
                 -- remove the old action
                 table.remove(self.actions, i)
                 break
@@ -176,9 +175,7 @@ minetest.register_globalstep(globalstep_func)
 function queue:execute(action)
     -- ignore if action queue function name doesn't exist,
     -- (e.g. in case the action queue savegame was written by an old mesecons version)
-    if self.funcs[action.func] then
-        self.funcs[action.func](action.pos, unpack(action.params))
-    end
+    if self.funcs[action.func] then self.funcs[action.func](action.pos, unpack(action.params)) end
 end
 
 -- Store and read the ActionQueue to / from a file

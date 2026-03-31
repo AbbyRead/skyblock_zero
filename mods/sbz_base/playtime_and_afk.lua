@@ -36,11 +36,11 @@ local function afk_globalstep(dtime)
         end
         if sbz_api.is_afk(name) then
             obj:set_nametag_attributes({
-                bgcolor = "yellow#55"
+                bgcolor = "yellow#55",
             })
         else
             obj:set_nametag_attributes({
-                bgcolor = "white#00"
+                bgcolor = "white#00",
             })
         end
     end
@@ -54,7 +54,6 @@ end)
 core.register_on_leaveplayer(function(ObjectRef, timed_out)
     afkp[ObjectRef:get_player_name()] = nil
 end)
-
 
 local modstorage = core.get_mod_storage()
 local timer = 0
@@ -93,14 +92,18 @@ core.register_chatcommand("playtime", {
     privs = {},
     func = function(name, param)
         local player = name
-        if #param ~= 0 and param ~= " " then
-            player = param
-        end
-        core.chat_send_player(name, (S("%s's playtime: %s\n%s's afk time: %s\n%s's afk and playtime: %s")):format(
-            player, get_time(modstorage:get_int(player .. "_playtime")),
-            player, get_time(modstorage:get_int(player .. "_afk_playtime")),
-            player, get_time(modstorage:get_int(player .. "_playtime") + modstorage:get_int(player .. "_afk_playtime"))
-        ))
+        if #param ~= 0 and param ~= " " then player = param end
+        core.chat_send_player(
+            name,
+            (S("%s's playtime: %s\n%s's afk time: %s\n%s's afk and playtime: %s")):format(
+                player,
+                get_time(modstorage:get_int(player .. "_playtime")),
+                player,
+                get_time(modstorage:get_int(player .. "_afk_playtime")),
+                player,
+                get_time(modstorage:get_int(player .. "_playtime") + modstorage:get_int(player .. "_afk_playtime"))
+            )
+        )
     end,
 })
 
@@ -111,5 +114,5 @@ core.register_chatcommand("afk", {
     func = function(name)
         afkp[name].action = 0
         return true, S("You became afk")
-    end
+    end,
 })

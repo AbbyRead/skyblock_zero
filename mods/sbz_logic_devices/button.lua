@@ -15,9 +15,9 @@ core.register_node("sbz_logic_devices:button", {
     node_box = {
         type = "fixed",
         fixed = {
-            { -0.375,  -0.375,  0.3125, 0.375,  0.375,  0.5 },    -- NodeBox1
+            { -0.375, -0.375, 0.3125, 0.375, 0.375, 0.5 }, -- NodeBox1
             { -0.3125, -0.3125, 0.1875, 0.3125, 0.3125, 0.3125 }, -- NodeBox2
-        }
+        },
     },
     paramtype2 = "facedir",
     paramtype = "light",
@@ -53,14 +53,22 @@ core.register_node("sbz_logic_devices:button", {
         else
             m:set_string("infotext", "No luacontroller is subscribed to this button")
         end
-    end
+    end,
 })
 
 local function toint(x)
-    if x == true then return 1 elseif x == false then return 0 end
+    if x == true then
+        return 1
+    elseif x == false then
+        return 0
+    end
 end
 local function tobool(x)
-    if x == 0 then return false elseif x == 1 then return true end
+    if x == 0 then
+        return false
+    elseif x == 1 then
+        return true
+    end
 end
 
 sbz_api.register_stateful("sbz_logic_devices:toggle", {
@@ -81,7 +89,7 @@ sbz_api.register_stateful("sbz_logic_devices:toggle", {
         type = "fixed",
         fixed = {
             { -0.375, -0.375, 0.3125, 0.375, 0.375, 0.5 }, -- NodeBox1
-        }
+        },
     },
     sounds = sbz_audio.machine(),
     paramtype2 = "facedir",
@@ -114,29 +122,29 @@ sbz_api.register_stateful("sbz_logic_devices:toggle", {
 
         "button_side.png",
         "toggle_on.png",
-    }
+    },
 })
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     type = "ele_fab",
     items = {
         "sbz_chem:bronze_ingot 1",
         "sbz_chem:silicon_ingot 1",
-        "sbz_resources:matter_plate 1"
+        "sbz_resources:matter_plate 1",
     },
     output = "sbz_logic_devices:button 4",
     width = 2,
     height = 2,
-}
+})
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     type = "ele_fab",
     items = {
         "sbz_chem:nickel_ingot 1",
         "sbz_chem:silicon_ingot 1",
-        "sbz_resources:matter_plate 1"
+        "sbz_resources:matter_plate 1",
     },
     output = "sbz_logic_devices:toggle 4",
     width = 2,
     height = 2,
-}
+})

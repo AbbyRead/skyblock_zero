@@ -14,10 +14,7 @@ function logic.send_l(pos, thing, from_pos)
         return false, ("Whatever you are sending is way too large (%s/%s bytes)"):format(cost, send_max_cost)
     end
     local range_allowed = logic.range_check(from_pos, pos)
-    if not range_allowed then
-        return false, "The position you are sending to is too far away or is protected."
-    end
-
+    if not range_allowed then return false, "The position you are sending to is too far away or is protected." end
 
     if not pos.x then
         for _, v in pairs(pos) do
@@ -38,13 +35,15 @@ end
 sbz_api.queue:add_function("logic_send", function(pos, msg, from_pos)
     local node_at_pos = (sbz_api.get_node_force(pos) or { name = "Less lines of code" }).name
     local ndef = minetest.registered_nodes[node_at_pos]
-    if ndef and ndef.on_logic_send then
-        ndef.on_logic_send(pos, msg, from_pos)
-    end
+    if ndef and ndef.on_logic_send then ndef.on_logic_send(pos, msg, from_pos) end
 end)
 
 function logic.get_notify(to_pos, from_pos)
-    if to_pos == nil then return function() return false end end
+    if to_pos == nil then
+        return function()
+            return false
+        end
+    end
     return function(msg)
         return logic.send(to_pos, msg, from_pos)
     end

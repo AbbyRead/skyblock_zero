@@ -24,22 +24,22 @@ core.register_node("sbz_logic_devices:nic", {
         "nic_side.png",
         "nic_side.png",
         "nic_side.png",
-        "nic_side.png"
+        "nic_side.png",
     },
     drawtype = "nodebox",
     node_box = {
         type = "fixed",
         fixed = {
-            { -0.5,    -0.5,   -0.5,    0.5,     -0.3125, 0.5 },     -- NodeBox1
-            { -0.4375, -0.5,   0.3125,  -0.3125, 0.4375,  0.4375 },  -- NodeBox2
-            { -0.4375, -0.5,   -0.4375, -0.3125, 0.4375,  -0.3125 }, -- NodeBox6
-            { 0.3125,  -0.5,   -0.4375, 0.4375,  0.4375,  -0.3125 }, -- NodeBox8
-            { 0.3125,  -0.5,   0.3125,  0.4375,  0.4375,  0.4375 },  -- NodeBox11
-            { -0.5,    0.3125, 0.25,    -0.25,   0.5,     0.5 },     -- NodeBox14
-            { 0.25,    0.3125, 0.25,    0.5,     0.5,     0.5 },     -- NodeBox16
-            { 0.25,    0.3125, -0.5,    0.5,     0.5,     -0.25 },   -- NodeBox18
-            { -0.5,    0.3125, -0.5,    -0.25,   0.5,     -0.25 },   -- NodeBox19
-        }
+            { -0.5, -0.5, -0.5, 0.5, -0.3125, 0.5 }, -- NodeBox1
+            { -0.4375, -0.5, 0.3125, -0.3125, 0.4375, 0.4375 }, -- NodeBox2
+            { -0.4375, -0.5, -0.4375, -0.3125, 0.4375, -0.3125 }, -- NodeBox6
+            { 0.3125, -0.5, -0.4375, 0.4375, 0.4375, -0.3125 }, -- NodeBox8
+            { 0.3125, -0.5, 0.3125, 0.4375, 0.4375, 0.4375 }, -- NodeBox11
+            { -0.5, 0.3125, 0.25, -0.25, 0.5, 0.5 }, -- NodeBox14
+            { 0.25, 0.3125, 0.25, 0.5, 0.5, 0.5 }, -- NodeBox16
+            { 0.25, 0.3125, -0.5, 0.5, 0.5, -0.25 }, -- NodeBox18
+            { -0.5, 0.3125, -0.5, -0.25, 0.5, -0.25 }, -- NodeBox19
+        },
     },
     paramtype = "light",
     sunlight_propagates = true,
@@ -71,28 +71,28 @@ core.register_node("sbz_logic_devices:nic", {
         if type(url) ~= "string" then return end
 
         http.fetch({
-                url = url,
-                timeout = 5,
-                user_agent = "Minetest Digilines Modem" -- keep the digistuff user agent
-            },
-            function(res)
-                if type(res.data) == "string" and parse_json then
-                    -- parse json data and replace payload
-                    res.data = core.parse_json(res.data)
-                end
-                sbz_logic.send(from_pos, res, pos)
-            end)
-    end
+            url = url,
+            timeout = 5,
+            user_agent = "Minetest Digilines Modem", -- keep the digistuff user agent
+        }, function(res)
+            if type(res.data) == "string" and parse_json then
+                -- parse json data and replace payload
+                res.data = core.parse_json(res.data)
+            end
+            sbz_logic.send(from_pos, res, pos)
+        end)
+    end,
 })
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     type = "ele_fab",
     items = {
         "sbz_resources:warp_crystal 4",
         "sbz_resources:lua_chip 5",
         "sbz_chem:silicon_ingot 3",
-        "sbz_chem:invar_ingot 20"
+        "sbz_chem:invar_ingot 20",
     },
-    width = 2, height = 2,
-    output = "sbz_logic_devices:nic"
-}
+    width = 2,
+    height = 2,
+    output = "sbz_logic_devices:nic",
+})

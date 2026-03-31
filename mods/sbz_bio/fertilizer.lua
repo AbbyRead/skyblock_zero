@@ -2,11 +2,10 @@ local S = core.get_translator(core.get_current_modname())
 
 local sprouts = {
     "sbz_bio:pyrograss_1",
-    "sbz_bio:stemfruit_plant_1"
+    "sbz_bio:stemfruit_plant_1",
 }
 
 local up = vector.new(0, 1, 0)
-
 
 local fert_use = function(itemstack, user, pointed)
     if pointed.type ~= "node" then return end
@@ -16,8 +15,8 @@ local fert_use = function(itemstack, user, pointed)
     local name = node.name
     local def = core.registered_nodes[node.name] or {}
 
-
-    if core.get_item_group(name, "soil") > 0
+    if
+        core.get_item_group(name, "soil") > 0
         and core.registered_nodes[core.get_node(pos + up).name].buildable_to
         and core.get_item_group(name, "fertilizer_no_sprout") <= 0
     then
@@ -34,11 +33,12 @@ local fert_use = function(itemstack, user, pointed)
     end
     itemstack:take_item()
     core.sound_play({
-        name = 'gen_subtle_fart', {
+        name = "gen_subtle_fart",
+        {
             pos = pos,
             gain = 1.0,
-            pitch = 1.0
-        }
+            pitch = 1.0,
+        },
     })
     return itemstack
 end
@@ -51,11 +51,11 @@ core.register_craftitem("sbz_bio:fertilizer", {
 })
 
 do -- Fertilizer recipe scope
-    local Fertilizer = 'sbz_bio:fertilizer'
-    local Al = 'sbz_bio:algae'
+    local Fertilizer = "sbz_bio:fertilizer"
+    local Al = "sbz_bio:algae"
     core.register_craft({
-        type = 'shapeless',
+        type = "shapeless",
         output = Fertilizer,
-        recipe = { Al, Al, Al }
+        recipe = { Al, Al, Al },
     })
 end

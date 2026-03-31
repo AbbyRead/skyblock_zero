@@ -64,7 +64,7 @@ local monoid = player_monoids.make_monoid
 
 -- Speed monoid. Effect values are speed multipliers. Must be nonnegative
 -- numbers.
-player_monoids.speed = monoid {
+player_monoids.speed = monoid({
     combine = mult,
     fold = mult_fold,
     identity = 1,
@@ -73,11 +73,11 @@ player_monoids.speed = monoid {
         ov.speed = multiplier
         player:set_physics_override(ov)
     end,
-}
+})
 
 -- Jump monoid. Effect values are jump multipliers. Must be nonnegative
 -- numbers.
-player_monoids.jump = monoid {
+player_monoids.jump = monoid({
     combine = mult,
     fold = mult_fold,
     identity = 1,
@@ -86,10 +86,10 @@ player_monoids.jump = monoid {
         ov.jump = multiplier
         player:set_physics_override(ov)
     end,
-}
+})
 
 -- Gravity monoid. Effect values are gravity multipliers.
-player_monoids.gravity = monoid {
+player_monoids.gravity = monoid({
     combine = mult,
     fold = mult_fold,
     identity = 1,
@@ -98,11 +98,11 @@ player_monoids.gravity = monoid {
         ov.gravity = multiplier
         player:set_physics_override(ov)
     end,
-}
+})
 
 -- Fly ability monoid. The values are booleans, which are combined by or. A true
 -- value indicates having the ability to fly.
-player_monoids.fly = monoid {
+player_monoids.fly = monoid({
     combine = function(p, q)
         return p or q
     end,
@@ -126,10 +126,10 @@ player_monoids.fly = monoid {
 
         minetest.set_player_privs(p_name, privs)
     end,
-}
+})
 
 -- Noclip ability monoid. Works the same as fly monoid.
-player_monoids.noclip = monoid {
+player_monoids.noclip = monoid({
     combine = function(p, q)
         return p or q
     end,
@@ -153,38 +153,38 @@ player_monoids.noclip = monoid {
 
         minetest.set_player_privs(p_name, privs)
     end,
-}
+})
 
 local def_col_scale = { x = 0.3, y = 1, z = 0.3 }
 
 -- Collisionbox scaling factor. Values are a vector of x, y, z multipliers.
-player_monoids.collisionbox = monoid {
+player_monoids.collisionbox = monoid({
     combine = v_mult,
-    fold = v_mult_fold { x = 1, y = 1, z = 1 },
+    fold = v_mult_fold({ x = 1, y = 1, z = 1 }),
     identity = { x = 1, y = 1, z = 1 },
     apply = function(multiplier, player)
         local v = vector.multiply(def_col_scale, multiplier)
 
-        player:set_properties {
+        player:set_properties({
             collisionbox = { -v.x, -v.y, -v.z, v.z, v.y, v.z },
-        }
+        })
     end,
-}
+})
 
-player_monoids.visual_size = monoid {
+player_monoids.visual_size = monoid({
     combine = v_mult,
-    fold = v_mult_fold { x = 1, y = 1 },
+    fold = v_mult_fold({ x = 1, y = 1 }),
     identity = { x = 1, y = 1 },
     apply = function(multiplier, player)
-        player:set_properties {
+        player:set_properties({
             visual_size = multiplier,
-        }
+        })
     end,
-}
+})
 
 -- added in sbz:
 -- Air Acceleration - Effect values are acceleration_air multipliers.
-player_monoids.acceleration_air = monoid {
+player_monoids.acceleration_air = monoid({
     combine = mult,
     fold = mult_fold,
     identity = 1,
@@ -193,10 +193,10 @@ player_monoids.acceleration_air = monoid {
         ov.acceleration_air = multiplier
         player:set_physics_override(ov)
     end,
-}
+})
 
 -- Also added in sbz: saturation monoid, does exactly what you think it does
-player_monoids.saturation = monoid {
+player_monoids.saturation = monoid({
     combine = mult,
     fold = mult_fold,
     identity = 1,
@@ -205,4 +205,4 @@ player_monoids.saturation = monoid {
         lighting.saturation = multiplier
         player:set_lighting(lighting)
     end,
-}
+})

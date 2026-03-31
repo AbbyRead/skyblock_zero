@@ -8,8 +8,6 @@ unified_inventory.register_craft_type("punching", {
     uses_crafting_grid = false,
 })
 
-
-
 -- The Core
 -- The basis of all progression
 -- Core Drops
@@ -19,41 +17,41 @@ core.register_craftitem("sbz_resources:core_dust", {
     stack_max = 256,
 })
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     output = "sbz_resources:core_dust",
     type = "punching",
     items = {
-        "sbz_resources:the_core"
-    }
-}
+        "sbz_resources:the_core",
+    },
+})
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     output = "sbz_resources:core_dust",
     type = "punching",
     items = {
-        "sbz_resources:emitter"
-    }
-}
+        "sbz_resources:emitter",
+    },
+})
 
 core.register_craftitem("sbz_resources:matter_dust", {
     description = S("Matter Dust"),
     inventory_image = "matter_dust.png",
     stack_max = 256,
 })
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     output = "sbz_resources:matter_dust",
     type = "punching",
     items = {
-        "sbz_resources:the_core"
-    }
-}
-unified_inventory.register_craft {
+        "sbz_resources:the_core",
+    },
+})
+unified_inventory.register_craft({
     output = "sbz_resources:matter_dust",
     type = "punching",
     items = {
-        "sbz_resources:emitter"
-    }
-}
+        "sbz_resources:emitter",
+    },
+})
 
 core.register_craftitem("sbz_resources:charged_particle", {
     description = S("Charged Particle"),
@@ -61,20 +59,20 @@ core.register_craftitem("sbz_resources:charged_particle", {
     stack_max = 256,
 })
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     output = "sbz_resources:charged_particle",
     type = "punching",
     items = {
-        "sbz_resources:the_core"
-    }
-}
-unified_inventory.register_craft {
+        "sbz_resources:the_core",
+    },
+})
+unified_inventory.register_craft({
     output = "sbz_resources:charged_particle",
     type = "punching",
     items = {
-        "sbz_resources:emitter"
-    }
-}
+        "sbz_resources:emitter",
+    },
+})
 
 -- Other Items
 core.register_craftitem("sbz_resources:antimatter_dust", {
@@ -84,23 +82,23 @@ core.register_craftitem("sbz_resources:antimatter_dust", {
 })
 
 do -- Antimatter Dust recipe scope
-    local Antimatter_Dust = 'sbz_resources:antimatter_dust'
-    local CD = 'sbz_resources:core_dust'
-    local MD = 'sbz_resources:matter_dust'
+    local Antimatter_Dust = "sbz_resources:antimatter_dust"
+    local CD = "sbz_resources:core_dust"
+    local MD = "sbz_resources:matter_dust"
     core.register_craft({
-        type = 'shapeless',
+        type = "shapeless",
         output = Antimatter_Dust,
-        recipe = { CD, MD }
+        recipe = { CD, MD },
     })
 end
 
 do -- Matter Dust recipe scope
-    local Matter_Dust = 'sbz_resources:matter_dust'
-    local CD = 'sbz_resources:core_dust'
-    local AD = 'sbz_resources:antimatter_dust'
+    local Matter_Dust = "sbz_resources:matter_dust"
+    local CD = "sbz_resources:core_dust"
+    local AD = "sbz_resources:antimatter_dust"
     core.register_craft({
-        type = 'shapeless',
+        type = "shapeless",
         output = Matter_Dust,
-        recipe = { CD, AD }
+        recipe = { CD, AD },
     })
 end

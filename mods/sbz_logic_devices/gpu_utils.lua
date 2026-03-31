@@ -3,7 +3,6 @@ local function format_color(c)
     return string.sub(core.colorspec_to_bytes(c) or core.colorspec_to_bytes("black"), 1, 3)
 end
 
-
 local function explodebits(input, count)
     local output = {}
     count = count or 8
@@ -44,9 +43,7 @@ local function rgbtohsv(r, g, b)
         hue = hue / 360
     end
     local sat = 0
-    if max > 0 then
-        sat = delta / max
-    end
+    if max > 0 then sat = delta / max end
     return { r = math.floor(hue * 255), g = math.floor(sat * 255), b = math.floor(max * 255) }
 end
 
@@ -126,7 +123,9 @@ local function bitwiseblend(srcr, dstr, srcg, dstg, srcb, dstb, mode)
         end
     end
     return {
-        r = implodebits(drbits), g = implodebits(dgbits), b = implodebits(dbbits)
+        r = implodebits(drbits),
+        g = implodebits(dgbits),
+        b = implodebits(dbbits),
     }
 end
 
@@ -138,9 +137,7 @@ local function blend(src, dst, mode, transparent)
     local dstg = dst:byte(2)
     local dstb = dst:byte(3)
     local op = "normal"
-    if type(mode) == "string" then
-        op = string.lower(mode)
-    end
+    if type(mode) == "string" then op = string.lower(mode) end
     if op == "normal" then
         return src
     elseif op == "nop" then
@@ -167,22 +164,11 @@ local function blend(src, dst, mode, transparent)
         local g = math.min(255, (srcg + dstg) / 2)
         local b = math.min(255, (srcb + dstb) / 2)
         return format_color({ r = r, g = g, b = b })
-    elseif op == "and"
-        or op == "or"
-        or op == "xor"
-        or op == "xnor"
-        or op == "not"
-        or op == "nand"
-        or op == "nor"
-    then
+    elseif op == "and" or op == "or" or op == "xor" or op == "xnor" or op == "not" or op == "nand" or op == "nor" then
         return format_color(bitwiseblend(srcr, dstr, srcg, dstg, srcb, dstb, op))
-    elseif op == "tohsv"
-        or op == "rgbtohsv"
-    then
+    elseif op == "tohsv" or op == "rgbtohsv" then
         return format_color(rgbtohsv(srcr, srcg, srcb))
-    elseif op == "torgb"
-        or op == "hsvtorgb"
-    then
+    elseif op == "torgb" or op == "hsvtorgb" then
         return format_color(hsvtorgb(srcr, srcg, srcb))
     end
 

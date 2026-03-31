@@ -5,25 +5,21 @@ core.register_node("sbz_logic_devices:object_detector", {
     info_extra = ("Has a radius of %s"):format(R),
 
     tiles = {
-        "object_detector.png"
+        "object_detector.png",
     },
     groups = {
         matter = 1,
-        ui_logic = 1
+        ui_logic = 1,
     },
     sounds = sbz_audio.machine(),
     on_logic_send = function(pos, msg, from_pos)
         local settings = {
             inventories = true,
-            props = true
+            props = true,
         }
         if type(msg) == "table" then
-            if type(msg.inventories) == "boolean" then
-                settings.inventories = msg.inventories
-            end
-            if type(msg.props) == "boolean" then
-                settings.props = msg.props
-            end
+            if type(msg.inventories) == "boolean" then settings.inventories = msg.inventories end
+            if type(msg.props) == "boolean" then settings.props = msg.props end
         end
 
         local result = {}
@@ -39,7 +35,7 @@ core.register_node("sbz_logic_devices:object_detector", {
                         dir = v:get_look_dir(),
                         pitch = v:get_look_vertical(),
                         yaw = v:get_look_horizontal(),
-                        fov = v:get_fov()
+                        fov = v:get_fov(),
                     },
                     control = v:get_player_control(),
                     physics = v:get_physics_override(),
@@ -77,7 +73,6 @@ core.register_node("sbz_logic_devices:object_detector", {
                     yaw = obj:get_yaw(),
                     texture_mod = obj:get_texture_mod(),
                     name = obj:get_luaentity().name,
-
                 }
             end
         end
@@ -90,15 +85,15 @@ core.register_node("sbz_logic_devices:object_detector", {
 })
 
 do -- Object Detector recipe scope
-    local Object_Detector = 'sbz_logic_devices:object_detector'
-    local Lu = 'sbz_resources:luanium'
-    local MR = 'sbz_meteorites:meteorite_radar'
+    local Object_Detector = "sbz_logic_devices:object_detector"
+    local Lu = "sbz_resources:luanium"
+    local MR = "sbz_meteorites:meteorite_radar"
     core.register_craft({
         output = Object_Detector,
         recipe = {
             { Lu, Lu, Lu },
             { Lu, MR, Lu },
             { Lu, Lu, Lu },
-        }
+        },
     })
 end

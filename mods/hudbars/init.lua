@@ -1,4 +1,4 @@
-local S = minetest.get_translator 'hudbars'
+local S = minetest.get_translator("hudbars")
 local NS = function(s)
     return s
 end
@@ -7,9 +7,9 @@ end
 -- versions of minetest
 local hud_def_type_field
 if minetest.features.hud_def_type_field then
-    hud_def_type_field = 'type'
+    hud_def_type_field = "type"
 else
-    hud_def_type_field = 'hud_elem_type'
+    hud_def_type_field = "hud_elem_type"
 end
 
 hb = {}
@@ -26,11 +26,11 @@ hb.settings = {}
 
 function hb.load_setting(sname, stype, defaultval, valid_values)
     local sval
-    if stype == 'string' then
+    if stype == "string" then
         sval = minetest.settings:get(sname)
-    elseif stype == 'bool' then
+    elseif stype == "bool" then
         sval = minetest.settings:get_bool(sname)
-    elseif stype == 'number' then
+    elseif stype == "number" then
         sval = tonumber(minetest.settings:get(sname))
     end
     if sval ~= nil then
@@ -41,8 +41,8 @@ function hb.load_setting(sname, stype, defaultval, valid_values)
             end
             if not valid then
                 minetest.log(
-                    'error',
-                    '[hudbars] Invalid value for ' .. sname .. '! Using default value (' .. tostring(defaultval) .. ').'
+                    "error",
+                    "[hudbars] Invalid value for " .. sname .. "! Using default value (" .. tostring(defaultval) .. ")."
                 )
                 return defaultval
             else
@@ -57,27 +57,27 @@ function hb.load_setting(sname, stype, defaultval, valid_values)
 end
 
 -- Load default settings
-dofile(minetest.get_modpath 'hudbars' .. '/default_settings.lua')
+dofile(minetest.get_modpath("hudbars") .. "/default_settings.lua")
 
 local function player_exists(player)
     return player ~= nil and player:is_player()
 end
 
 local function make_label(format_string, format_string_config, label, start_value, max_value)
-    if hb.settings.hide_labels then return '' end
+    if hb.settings.hide_labels then return "" end
 
     local params = {}
     local order = format_string_config.order
     for o = 1, #order do
-        if order[o] == 'label' then
+        if order[o] == "label" then
             table.insert(params, label)
-        elseif order[o] == 'value' then
+        elseif order[o] == "value" then
             if format_string_config.format_value then
                 table.insert(params, string.format(format_string_config.format_value, start_value))
             else
                 table.insert(params, start_value)
             end
-        elseif order[o] == 'max_value' then
+        elseif order[o] == "max_value" then
             if format_string_config.format_max_value then
                 table.insert(params, string.format(format_string_config.format_max_value, max_value))
             else
@@ -101,7 +101,7 @@ function hb.value_to_barlength(value, max)
     if max == 0 then
         return 0
     else
-        if hb.settings.bar_type == 'progress_bar' then
+        if hb.settings.bar_type == "progress_bar" then
             local x
             if value < 0 then
                 x = -0.5
@@ -150,18 +150,18 @@ function hb.register_hudbar(
     format_string,
     format_string_config
 )
-    minetest.log('action', 'hb.register_hudbar: ' .. tostring(identifier))
+    minetest.log("action", "hb.register_hudbar: " .. tostring(identifier))
     local hudtable = {}
     local pos, offset
     local index = math.floor(hb.get_hudbar_position_index(identifier))
     hb.registered_slots[index] = true
-    if hb.settings.alignment_pattern == 'stack_up' then
+    if hb.settings.alignment_pattern == "stack_up" then
         pos = hb.settings.pos_left
         offset = {
             x = hb.settings.start_offset_left.x,
             y = hb.settings.start_offset_left.y - hb.settings.vmargin * index,
         }
-    elseif hb.settings.alignment_pattern == 'stack_down' then
+    elseif hb.settings.alignment_pattern == "stack_down" then
         pos = hb.settings.pos_left
         offset = {
             x = hb.settings.start_offset_left.x,
@@ -182,11 +182,11 @@ function hb.register_hudbar(
             }
         end
     end
-    if format_string == nil then format_string = NS '@1: @2/@3' end
+    if format_string == nil then format_string = NS("@1: @2/@3") end
     if format_string_config == nil then format_string_config = {} end
-    if format_string_config.order == nil then format_string_config.order = { 'label', 'value', 'max_value' } end
-    if format_string_config.format_value == nil then format_string_config.format_value = '%d' end
-    if format_string_config.format_max_value == nil then format_string_config.format_max_value = '%d' end
+    if format_string_config.order == nil then format_string_config.order = { "label", "value", "max_value" } end
+    if format_string_config.format_value == nil then format_string_config.format_value = "%d" end
+    if format_string_config.format_max_value == nil then format_string_config.format_max_value = "%d" end
 
     hudtable.add_all = function(player, hudtable, start_value, start_max, start_hidden)
         if start_value == nil then start_value = hudtable.default_start_value end
@@ -205,37 +205,37 @@ function hb.register_hudbar(
             iconscale = { x = 0, y = 0 }
             barnumber = 0
             bgiconnumber = 0
-            text = ''
+            text = ""
         else
             iconscale = { x = 1, y = 1 }
             barnumber = hb.value_to_barlength(start_value, start_max)
             bgiconnumber = hb.settings.statbar_length
             text = make_label(format_string, format_string_config, label, start_value, start_max)
         end
-        if hb.settings.bar_type == 'progress_bar' then
-            ids.bg = player:hud_add {
-                [hud_def_type_field] = 'image',
+        if hb.settings.bar_type == "progress_bar" then
+            ids.bg = player:hud_add({
+                [hud_def_type_field] = "image",
                 position = pos,
                 scale = bgscale,
-                text = 'hudbars_bar_background.png',
+                text = "hudbars_bar_background.png",
                 alignment = { x = 1, y = 1 },
                 offset = { x = offset.x - 1, y = offset.y - 1 },
                 z_index = 0,
-            }
+            })
             if textures.icon ~= nil then
-                ids.icon = player:hud_add {
-                    [hud_def_type_field] = 'image',
+                ids.icon = player:hud_add({
+                    [hud_def_type_field] = "image",
                     position = pos,
                     scale = iconscale,
                     text = textures.icon,
                     alignment = { x = -1, y = 1 },
                     offset = { x = offset.x - 3, y = offset.y },
                     z_index = 1,
-                }
+                })
             end
         end
         local bar_image, bgicon, bar_size
-        if hb.settings.bar_type == 'progress_bar' then
+        if hb.settings.bar_type == "progress_bar" then
             bar_image = textures.bar
             -- NOTE: Intentionally set to nil. For some reason, on some systems,
             -- the progress bar is displaced when the bar_size is set explicitly here.
@@ -244,13 +244,13 @@ function hb.register_hudbar(
             -- This section is a potential bug magnet, please watch with care!
             -- The size of the bar image is expected to be exactly 2×16 pixels.
             bar_size = nil
-        elseif hb.settings.bar_type == 'statbar_classic' or hb.settings.bar_type == 'statbar_modern' then
+        elseif hb.settings.bar_type == "statbar_classic" or hb.settings.bar_type == "statbar_modern" then
             bar_image = textures.icon
             bgicon = textures.bgicon
             bar_size = { x = 24, y = 24 }
         end
-        ids.bar = player:hud_add {
-            [hud_def_type_field] = 'statbar',
+        ids.bar = player:hud_add({
+            [hud_def_type_field] = "statbar",
             position = pos,
             text = bar_image,
             text2 = bgicon,
@@ -261,10 +261,10 @@ function hb.register_hudbar(
             direction = 0,
             size = bar_size,
             z_index = 1,
-        }
-        if hb.settings.bar_type == 'progress_bar' then
-            ids.text = player:hud_add {
-                [hud_def_type_field] = 'text',
+        })
+        if hb.settings.bar_type == "progress_bar" then
+            ids.text = player:hud_add({
+                [hud_def_type_field] = "text",
                 position = pos,
                 text = text,
                 alignment = { x = 1, y = 1 },
@@ -272,7 +272,7 @@ function hb.register_hudbar(
                 direction = 0,
                 offset = { x = offset.x + 2, y = offset.y - 1 },
                 z_index = 2,
-            }
+            })
         end
         -- Do not forget to update hb.get_hudbar_state if you add new fields to the state table
         state.hidden = start_hidden
@@ -281,28 +281,28 @@ function hb.register_hudbar(
         state.text = text
         state.barlength = hb.value_to_barlength(start_value, start_max)
 
-        local main_error_text = '[hudbars] Bad initial values of HUD bar identifier “'
+        local main_error_text = "[hudbars] Bad initial values of HUD bar identifier “"
             .. tostring(identifier)
-            .. '” for player '
+            .. "” for player "
             .. name
-            .. '. '
+            .. ". "
 
         if start_max < start_value then
             minetest.log(
-                'error',
+                "error",
                 main_error_text
-                    .. 'start_max ('
+                    .. "start_max ("
                     .. start_max
-                    .. ') is smaller than start_value ('
+                    .. ") is smaller than start_value ("
                     .. start_value
-                    .. ')!'
+                    .. ")!"
             )
         end
         if start_max < 0 then
-            minetest.log('error', main_error_text .. 'start_max (' .. start_max .. ') is smaller than 0!')
+            minetest.log("error", main_error_text .. "start_max (" .. start_max .. ") is smaller than 0!")
         end
         if start_value < 0 then
-            minetest.log('error', main_error_text .. 'start_value (' .. start_value .. ') is smaller than 0!')
+            minetest.log("error", main_error_text .. "start_value (" .. start_value .. ") is smaller than 0!")
         end
 
         hb.hudtables[identifier].hudids[name] = ids
@@ -377,14 +377,14 @@ function hb.change_hudbar(
         new_max_value = hudtable.hudstate[name].max
     end
 
-    if hb.settings.bar_type == 'progress_bar' then
+    if hb.settings.bar_type == "progress_bar" then
         if new_icon ~= nil and hudtable.hudids[name].icon ~= nil then
-            player:hud_change(hudtable.hudids[name].icon, 'text', new_icon)
+            player:hud_change(hudtable.hudids[name].icon, "text", new_icon)
         end
         if new_bgicon ~= nil and hudtable.hudids[name].bgicon ~= nil then
-            player:hud_change(hudtable.hudids[name].bgicon, 'text', new_bgicon)
+            player:hud_change(hudtable.hudids[name].bgicon, "text", new_bgicon)
         end
-        if new_bar ~= nil then player:hud_change(hudtable.hudids[name].bar, 'text', new_bar) end
+        if new_bar ~= nil then player:hud_change(hudtable.hudids[name].bar, "text", new_bar) end
         if new_label ~= nil then
             hudtable.label = new_label
             local new_text = make_label(
@@ -394,58 +394,58 @@ function hb.change_hudbar(
                 hudtable.hudstate[name].value,
                 hudtable.hudstate[name].max
             )
-            player:hud_change(hudtable.hudids[name].text, 'text', new_text)
+            player:hud_change(hudtable.hudids[name].text, "text", new_text)
         end
-        if new_text_color ~= nil then player:hud_change(hudtable.hudids[name].text, 'number', new_text_color) end
+        if new_text_color ~= nil then player:hud_change(hudtable.hudids[name].text, "number", new_text_color) end
     else
         if new_icon ~= nil and hudtable.hudids[name].bar ~= nil then
-            player:hud_change(hudtable.hudids[name].bar, 'text', new_icon)
+            player:hud_change(hudtable.hudids[name].bar, "text", new_icon)
         end
         if new_bgicon ~= nil and hudtable.hudids[name].bg ~= nil then
-            player:hud_change(hudtable.hudids[name].bg, 'text', new_bgicon)
+            player:hud_change(hudtable.hudids[name].bg, "text", new_bgicon)
         end
     end
 
-    local main_error_text = '[hudbars] Bad call to hb.change_hudbar, identifier: “'
+    local main_error_text = "[hudbars] Bad call to hb.change_hudbar, identifier: “"
         .. tostring(identifier)
-        .. '”, player name: “'
+        .. "”, player name: “"
         .. name
-        .. '”. '
+        .. "”. "
     if new_max_value < new_value then
         minetest.log(
-            'error',
+            "error",
             main_error_text
-                .. 'new_max_value ('
+                .. "new_max_value ("
                 .. new_max_value
-                .. ') is smaller than new_value ('
+                .. ") is smaller than new_value ("
                 .. new_value
-                .. ')!'
+                .. ")!"
         )
     end
     if new_max_value < 0 then
-        minetest.log('error', main_error_text .. 'new_max_value (' .. new_max_value .. ') is smaller than 0!')
+        minetest.log("error", main_error_text .. "new_max_value (" .. new_max_value .. ") is smaller than 0!")
     end
     if new_value < 0 then
-        minetest.log('error', main_error_text .. 'new_value (' .. new_value .. ') is smaller than 0!')
+        minetest.log("error", main_error_text .. "new_value (" .. new_value .. ") is smaller than 0!")
     end
 
     if hudtable.hudstate[name].hidden == false then
-        if max_changed and hb.settings.bar_type == 'progress_bar' then
+        if max_changed and hb.settings.bar_type == "progress_bar" then
             if hudtable.hudstate[name].max == 0 then
-                player:hud_change(hudtable.hudids[name].bg, 'scale', { x = 0, y = 0 })
+                player:hud_change(hudtable.hudids[name].bg, "scale", { x = 0, y = 0 })
             else
-                player:hud_change(hudtable.hudids[name].bg, 'scale', { x = 1, y = 1 })
+                player:hud_change(hudtable.hudids[name].bg, "scale", { x = 1, y = 1 })
             end
         end
 
         if value_changed or max_changed then
             local new_barlength = hb.value_to_barlength(new_value, new_max_value)
             if new_barlength ~= hudtable.hudstate[name].barlength then
-                player:hud_change(hudtable.hudids[name].bar, 'number', hb.value_to_barlength(new_value, new_max_value))
+                player:hud_change(hudtable.hudids[name].bar, "number", hb.value_to_barlength(new_value, new_max_value))
                 hudtable.hudstate[name].barlength = new_barlength
             end
 
-            if hb.settings.bar_type == 'progress_bar' then
+            if hb.settings.bar_type == "progress_bar" then
                 local new_text = make_label(
                     hudtable.format_string,
                     hudtable.format_string_config,
@@ -454,7 +454,7 @@ function hb.change_hudbar(
                     new_max_value
                 )
                 if new_text ~= hudtable.hudstate[name].text then
-                    player:hud_change(hudtable.hudids[name].text, 'text', new_text)
+                    player:hud_change(hudtable.hudids[name].text, "text", new_text)
                     hudtable.hudstate[name].text = new_text
                 end
             end
@@ -469,15 +469,15 @@ function hb.hide_hudbar(player, identifier)
     local hudtable = hb.get_hudtable(identifier)
     if hudtable == nil then return false end
     if hudtable.hudstate[name].hidden == true then return true end
-    if hb.settings.bar_type == 'progress_bar' then
+    if hb.settings.bar_type == "progress_bar" then
         if hudtable.hudids[name].icon ~= nil then
-            player:hud_change(hudtable.hudids[name].icon, 'scale', { x = 0, y = 0 })
+            player:hud_change(hudtable.hudids[name].icon, "scale", { x = 0, y = 0 })
         end
-        player:hud_change(hudtable.hudids[name].bg, 'scale', { x = 0, y = 0 })
-        player:hud_change(hudtable.hudids[name].text, 'text', '')
+        player:hud_change(hudtable.hudids[name].bg, "scale", { x = 0, y = 0 })
+        player:hud_change(hudtable.hudids[name].text, "text", "")
     end
-    player:hud_change(hudtable.hudids[name].bar, 'number', 0)
-    player:hud_change(hudtable.hudids[name].bar, 'item', 0)
+    player:hud_change(hudtable.hudids[name].bar, "number", 0)
+    player:hud_change(hudtable.hudids[name].bar, "item", 0)
     hudtable.hudstate[name].hidden = true
     return true
 end
@@ -490,23 +490,23 @@ function hb.unhide_hudbar(player, identifier)
     if hudtable.hudstate[name].hidden == false then return true end
     local value = hudtable.hudstate[name].value
     local max = hudtable.hudstate[name].max
-    if hb.settings.bar_type == 'progress_bar' then
+    if hb.settings.bar_type == "progress_bar" then
         if hudtable.hudids[name].icon ~= nil then
-            player:hud_change(hudtable.hudids[name].icon, 'scale', { x = 1, y = 1 })
+            player:hud_change(hudtable.hudids[name].icon, "scale", { x = 1, y = 1 })
         end
         if hudtable.hudstate[name].max ~= 0 then
-            player:hud_change(hudtable.hudids[name].bg, 'scale', { x = 1, y = 1 })
+            player:hud_change(hudtable.hudids[name].bg, "scale", { x = 1, y = 1 })
         end
         player:hud_change(
             hudtable.hudids[name].text,
-            'text',
+            "text",
             make_label(hudtable.format_string, hudtable.format_string_config, hudtable.label, value, max)
         )
-    elseif hb.settings.bar_type == 'statbar_modern' then
-        player:hud_change(hudtable.hudids[name].bar, 'scale', { x = 1, y = 1 })
+    elseif hb.settings.bar_type == "statbar_modern" then
+        player:hud_change(hudtable.hudids[name].bar, "scale", { x = 1, y = 1 })
     end
-    player:hud_change(hudtable.hudids[name].bar, 'number', hb.value_to_barlength(value, max))
-    player:hud_change(hudtable.hudids[name].bar, 'item', hb.value_to_barlength(max, max))
+    player:hud_change(hudtable.hudids[name].bar, "number", hb.value_to_barlength(value, max))
+    player:hud_change(hudtable.hudids[name].bar, "item", hb.value_to_barlength(max, max))
     hudtable.hudstate[name].hidden = false
     return true
 end
@@ -535,21 +535,21 @@ function hb.get_hudbar_identifiers()
 end
 
 --register built-in HUD bars
-if minetest.settings:get_bool 'enable_damage' or hb.settings.forceload_default_hudbars then
+if minetest.settings:get_bool("enable_damage") or hb.settings.forceload_default_hudbars then
     hb.register_hudbar(
-        'health',
+        "health",
         0xFFFFFF,
-        S 'Health',
-        { bar = 'hudbars_bar_health.png', icon = 'hudbars_icon_health.png', bgicon = 'hudbars_bgicon_health.png' },
+        S("Health"),
+        { bar = "hudbars_bar_health.png", icon = "hudbars_icon_health.png", bgicon = "hudbars_bgicon_health.png" },
         20,
         20,
         false
     )
     hb.register_hudbar(
-        'breath',
+        "breath",
         0xFFFFFF,
-        S 'Breath',
-        { bar = 'hudbars_bar_breath.png', icon = 'hudbars_icon_breath.png', bgicon = 'hudbars_bgicon_breath.png' },
+        S("Breath"),
+        { bar = "hudbars_bar_breath.png", icon = "hudbars_icon_breath.png", bgicon = "hudbars_bgicon_breath.png" },
         10,
         10,
         true
@@ -564,16 +564,16 @@ local function hide_builtin(player)
 end
 
 local function custom_hud(player)
-    if minetest.settings:get_bool 'enable_damage' or hb.settings.forceload_default_hudbars then
+    if minetest.settings:get_bool("enable_damage") or hb.settings.forceload_default_hudbars then
         local hide
-        if minetest.settings:get_bool 'enable_damage' then
+        if minetest.settings:get_bool("enable_damage") then
             hide = false
         else
             hide = true
         end
         local hp = player:get_hp()
         local hp_max = player:get_properties().hp_max
-        hb.init_hudbar(player, 'health', math.min(hp, hp_max), hp_max, hide)
+        hb.init_hudbar(player, "health", math.min(hp, hp_max), hp_max, hide)
         local breath = player:get_breath()
         local breath_max = player:get_properties().breath_max
         local hide_breath
@@ -582,41 +582,41 @@ local function custom_hud(player)
         else
             hide_breath = false
         end
-        hb.init_hudbar(player, 'breath', math.min(breath, breath_max), breath_max, hide_breath or hide)
+        hb.init_hudbar(player, "breath", math.min(breath, breath_max), breath_max, hide_breath or hide)
     end
 end
 
 local function update_health(player)
     local hp_max = player:get_properties().hp_max
     local hp = math.min(player:get_hp(), hp_max)
-    if hp >= hp_max and player:get_meta():get_int 'no_autohide_hp' == 0 then
-        hb.hide_hudbar(player, 'health')
+    if hp >= hp_max and player:get_meta():get_int("no_autohide_hp") == 0 then
+        hb.hide_hudbar(player, "health")
     else
-        hb.unhide_hudbar(player, 'health')
-        hb.change_hudbar(player, 'health', hp, hp_max)
+        hb.unhide_hudbar(player, "health")
+        hb.change_hudbar(player, "health", hp, hp_max)
     end
 end
 
 -- update built-in HUD bars
 local function update_hud(player)
     if not player_exists(player) then return end
-    if minetest.settings:get_bool 'enable_damage' then
-        if hb.settings.forceload_default_hudbars then hb.unhide_hudbar(player, 'health') end
+    if minetest.settings:get_bool("enable_damage") then
+        if hb.settings.forceload_default_hudbars then hb.unhide_hudbar(player, "health") end
         local breath_max = player:get_properties().breath_max
 
         local breath = player:get_breath()
 
         if breath >= breath_max and hb.settings.autohide_breath == true then
-            hb.hide_hudbar(player, 'breath')
+            hb.hide_hudbar(player, "breath")
         else
-            hb.unhide_hudbar(player, 'breath')
-            hb.change_hudbar(player, 'breath', math.min(breath, breath_max), breath_max)
+            hb.unhide_hudbar(player, "breath")
+            hb.change_hudbar(player, "breath", math.min(breath, breath_max), breath_max)
         end
         --health
         update_health(player)
     elseif hb.settings.forceload_default_hudbars then
-        hb.hide_hudbar(player, 'health')
-        hb.hide_hudbar(player, 'breath')
+        hb.hide_hudbar(player, "health")
+        hb.hide_hudbar(player, "breath")
     end
 end
 
@@ -626,7 +626,7 @@ end)
 
 minetest.register_on_respawnplayer(function(player)
     update_health(player)
-    hb.hide_hudbar(player, 'breath')
+    hb.hide_hudbar(player, "breath")
 end)
 
 minetest.register_on_joinplayer(function(player)
@@ -647,7 +647,7 @@ minetest.register_globalstep(function(dtime)
     if main_timer > hb.settings.tick or timer > 4 then
         if main_timer > hb.settings.tick then main_timer = 0 end
         -- only proceed if damage is enabled
-        if minetest.settings:get_bool 'enable_damage' or hb.settings.forceload_default_hudbars then
+        if minetest.settings:get_bool("enable_damage") or hb.settings.forceload_default_hudbars then
             for _, player in pairs(hb.players) do
                 -- update all hud elements
                 update_hud(player)

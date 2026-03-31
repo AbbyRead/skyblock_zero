@@ -28,9 +28,9 @@ local noises = {
             spread = { x = 64, y = 64, z = 64 },
             octaves = 3,
             persist = 0.5,
-            lacunarity = 2
+            lacunarity = 2,
         },
-        noise = {}
+        noise = {},
     },
     ["cave2"] = {
         np = {
@@ -40,7 +40,7 @@ local noises = {
             spread = { x = 64, y = 64, z = 64 },
             octaves = 3,
             persist = 0.5,
-            lacunarity = 2
+            lacunarity = 2,
         },
         noise = {},
     },
@@ -53,9 +53,9 @@ local noises = {
             spread = { x = 64, y = 64, z = 64 },
             octaves = 2,
             persist = 0.7,
-            lacunarity = 2
+            lacunarity = 2,
         },
-        noise = {}
+        noise = {},
     },
     stone_type = {
         np = {
@@ -65,9 +65,9 @@ local noises = {
             spread = { x = 80, y = 80, z = 80 },
             octaves = 2,
             persist = 0.7,
-            lacunarity = 2
+            lacunarity = 2,
         },
-        noise = {}
+        noise = {},
     },
     random = {
         np = {
@@ -77,9 +77,9 @@ local noises = {
             spread = { x = 1, y = 1, z = 1 },
             octaves = 1,
             persist = 0.7,
-            lacunarity = 2
+            lacunarity = 2,
         },
-        noise = {}
+        noise = {},
     },
 }
 
@@ -91,12 +91,9 @@ core.register_on_generated(function(vm, minp, maxp, seed)
     local t0 = os.clock()
     vm:get_data(data)
     local emin, emax = vm:get_emerged_area()
-    local area = VoxelArea:new { MinEdge = emin, MaxEdge = emax }
+    local area = VoxelArea:new({ MinEdge = emin, MaxEdge = emax })
 
-    if area:contains(0, 0, 0) then
-        data[area:index(0, 0, 0)] = c_core
-    end
-
+    if area:contains(0, 0, 0) then data[area:index(0, 0, 0)] = c_core end
 
     -- do the noise!!
     local sidelen = maxp.x - minp.x + 1

@@ -11,7 +11,6 @@ end
 
 local h = core.hash_node_position
 
-
 local remove_nets = function(pos)
     iterate_around_pos(pos, function(ipos, dir)
         if pos2network[h(ipos)] then
@@ -25,8 +24,7 @@ end
 core.register_node("sbz_power:starlight_catcher", {
     description = S("Starlight Catcher"),
     sounds = sbz_audio.matter(),
-    info_extra =
-    "For those who insist on starlight collectors.\n Generates energy and is less laggy in large quantities.\n It generates energy that can be converted to 1Cj/s. ",
+    info_extra = "For those who insist on starlight collectors.\n Generates energy and is less laggy in large quantities.\n It generates energy that can be converted to 1Cj/s. ",
     tiles = {
         "starlight_catcher_up.png",
         "starlight_catcher_side.png",
@@ -42,11 +40,11 @@ core.register_node("sbz_power:starlight_catcher", {
 
 local wallmounted_to_dir = {
     [0] = { 0, 1, 0 },
-    { 0,  -1, 0 },
-    { 1,  0,  0 },
-    { -1, 0,  0 },
-    { 0,  0,  1 },
-    { 0,  0,  -1 },
+    { 0, -1, 0 },
+    { 1, 0, 0 },
+    { -1, 0, 0 },
+    { 0, 0, 1 },
+    { 0, 0, -1 },
 }
 
 -- i attempted to optimize this function as much as i possibly could
@@ -83,7 +81,7 @@ local assemble_network = function(start_pos)
                     local ipos = {
                         x = dir[1] + pos.x,
                         y = dir[2] + pos.y,
-                        z = dir[3] + pos.z
+                        z = dir[3] + pos.z,
                     }
                     index = index + 1
                     stack[index] = ipos
@@ -100,8 +98,7 @@ end
 sbz_api.register_generator("sbz_power:photon_energy_converter", {
     description = S("Photon-Energy Converter"),
     sounds = sbz_audio.matter(),
-    info_extra =
-    "Converts energy provided by starlight catchers to cosmic joules.\nFor maximum possible lag-reduction during construction, place this component last. (So for about 10 000 starlight catchers, you should consider it.)",
+    info_extra = "Converts energy provided by starlight catchers to cosmic joules.\nFor maximum possible lag-reduction during construction, place this component last. (So for about 10 000 starlight catchers, you should consider it.)",
     tiles = {
         "photon_energy_converter.png",
     },
@@ -124,26 +121,26 @@ sbz_api.register_generator("sbz_power:photon_energy_converter", {
 })
 
 do -- Photon Energy Converter recipe scope
-    local Photon_Energy_Converter = 'sbz_power:photon_energy_converter'
-    local SC = 'sbz_power:starlight_catcher'
-    local SS = 'sbz_power:switching_station'
-    local EC = 'sbz_resources:emittrium_circuit'
+    local Photon_Energy_Converter = "sbz_power:photon_energy_converter"
+    local SC = "sbz_power:starlight_catcher"
+    local SS = "sbz_power:switching_station"
+    local EC = "sbz_resources:emittrium_circuit"
     core.register_craft({
-        type = 'shapeless',
+        type = "shapeless",
         output = Photon_Energy_Converter,
         recipe = { SC, SS, EC },
     })
 end
 
 do -- Starlight Catcher recipe scope
-    local Starlight_Catcher = 'sbz_power:starlight_catcher'
-    local SC = 'sbz_power:starlight_collector'
-    local PC = 'sbz_power:power_pipe' -- ("Emittrium Power Cable" in-game)
+    local Starlight_Catcher = "sbz_power:starlight_catcher"
+    local SC = "sbz_power:starlight_collector"
+    local PC = "sbz_power:power_pipe" -- ("Emittrium Power Cable" in-game)
     core.register_craft({
         output = Starlight_Catcher,
         recipe = {
             { SC, SC, SC },
             { PC, PC, PC },
-        }
+        },
     })
 end

@@ -35,25 +35,25 @@ end
 local function all_in_range(t, min, max)
     for k, v in pairs(t) do
         if type(v) == "number" then
-            if math.abs(v) < min or math.abs(v) > max and not core.is_nan(v) then
-                return false
-            end
+            if math.abs(v) < min or math.abs(v) > max and not core.is_nan(v) then return false end
         end
     end
     return true
 end
 
 local function is_valid_box(x)
-    return x == nil or (type(x) == "table"
-        and type(x[1]) == "number"
-        and type(x[2]) == "number"
-        and type(x[3]) == "number"
-        and type(x[4]) == "number"
-        and type(x[5]) == "number"
-        and type(x[6]) == "number"
-        and (type(x.rotate) == "boolean" or x.rotate == nil)
-        and all_in_range(x, 0, 5)
-    )
+    return x == nil
+        or (
+            type(x) == "table"
+            and type(x[1]) == "number"
+            and type(x[2]) == "number"
+            and type(x[3]) == "number"
+            and type(x[4]) == "number"
+            and type(x[5]) == "number"
+            and type(x[6]) == "number"
+            and (type(x.rotate) == "boolean" or x.rotate == nil)
+            and all_in_range(x, 0, 5)
+        )
 end
 
 local function type_any(x)
@@ -75,21 +75,37 @@ local function process_textures(og_textures)
                 v.align_style = nil
                 if v.animation then
                     if v.animation.type == "vertical_frames" then
-                        if libox.type_check(v.animation, {
+                        if
+                            libox.type_check(v.animation, {
                                 type = libox.type("string"),
-                                aspect_w = function(x) return type(x) == "number" and math.floor(x) == x and x > 1 end,
-                                aspect_h = function(x) return type(x) == "number" and math.floor(x) == x and x > 1 end,
-                                length = function(x) return type(x) == "number" and x > 0.1 end,
-                            }) == false then
+                                aspect_w = function(x)
+                                    return type(x) == "number" and math.floor(x) == x and x > 1
+                                end,
+                                aspect_h = function(x)
+                                    return type(x) == "number" and math.floor(x) == x and x > 1
+                                end,
+                                length = function(x)
+                                    return type(x) == "number" and x > 0.1
+                                end,
+                            }) == false
+                        then
                             v.animation = nil
                         end
                     elseif v.animation.type == "sheet_2d" then
-                        if libox.type_check(v.animation, {
+                        if
+                            libox.type_check(v.animation, {
                                 type = libox.type("string"),
-                                frames_w = function(x) return type(x) == "number" and math.floor(x) == x and x > 1 end,
-                                frames_h = function(x) return type(x) == "number" and math.floor(x) == x and x > 1 end,
-                                frame_length = function(x) return type(x) == "number" and x > 0.1 end,
-                            }) == false then
+                                frames_w = function(x)
+                                    return type(x) == "number" and math.floor(x) == x and x > 1
+                                end,
+                                frames_h = function(x)
+                                    return type(x) == "number" and math.floor(x) == x and x > 1
+                                end,
+                                frame_length = function(x)
+                                    return type(x) == "number" and x > 0.1
+                                end,
+                            }) == false
+                        then
                             v.animation = nil
                         end
                     else
@@ -105,7 +121,9 @@ end
 
 local function t_count(t)
     local x = 0
-    for _ in pairs(t) do x = x + 1 end
+    for _ in pairs(t) do
+        x = x + 1
+    end
     return x
 end
 
@@ -123,66 +141,77 @@ local function validate_object_properties(props, not_strict)
         -- no breath_max
         -- no zoom_fov
         -- no eye_height
-        physical = ton "boolean",
-        collide_with_objects = ton "boolean",
+        physical = ton("boolean"),
+        collide_with_objects = ton("boolean"),
         collisionbox = is_valid_box,
         selectionbox = is_valid_box,
-        pointable = ton "boolean",
+        pointable = ton("boolean"),
         visual = function(x)
-            return
-                x == nil or
-                x == "cube" or
-                x == "sprite" or
-                x == "upright_sprite" or
-                x == "mesh" or
-                x == "wielditem" or
-                x == "item"
+            return x == nil
+                or x == "cube"
+                or x == "sprite"
+                or x == "upright_sprite"
+                or x == "mesh"
+                or x == "wielditem"
+                or x == "item"
         end,
         visual_size = function(x)
-            return x == nil or (type(x) == "table"
-                and (type(x.x) == "number" or x.x == nil)
-                and (type(x.y) == "number" or x.y == nil)
-                and (type(x.z) == "number" or x.z == nil)
-                and all_in_range(x, 0, 20)
-            )
+            return x == nil
+                or (
+                    type(x) == "table"
+                    and (type(x.x) == "number" or x.x == nil)
+                    and (type(x.y) == "number" or x.y == nil)
+                    and (type(x.z) == "number" or x.z == nil)
+                    and all_in_range(x, 0, 20)
+                )
         end,
-        mesh = ton "string",
-        textures = ton "table",
-        colors = ton "table",
-        use_texture_alpha = ton "boolean",
+        mesh = ton("string"),
+        textures = ton("table"),
+        colors = ton("table"),
+        use_texture_alpha = ton("boolean"),
         spritediv = function(x)
-            return x == nil or (type(x) == "table"
-                and type(x.x) == "number"
-                and type(x.y) == "number"
-                and math.floor(x.x) == x.x
-                and math.floor(x.y) == x.y
-                and all_in_range(x, 1, 100)
-            )
+            return x == nil
+                or (
+                    type(x) == "table"
+                    and type(x.x) == "number"
+                    and type(x.y) == "number"
+                    and math.floor(x.x) == x.x
+                    and math.floor(x.y) == x.y
+                    and all_in_range(x, 1, 100)
+                )
         end,
         initial_sprite_basepos = function(x)
-            return x == nil or (type(x) == "table"
-                and type(x.x) == "number"
-                and type(x.y) == "number"
-                and math.floor(x.x) == x.x
-                and math.floor(x.y) == x.y
-                and all_in_range(x, 1, 100)
-            )
+            return x == nil
+                or (
+                    type(x) == "table"
+                    and type(x.x) == "number"
+                    and type(x.y) == "number"
+                    and math.floor(x.x) == x.x
+                    and math.floor(x.y) == x.y
+                    and all_in_range(x, 1, 100)
+                )
         end,
-        is_visible = ton "boolean",
-        makes_footstep_sound = ton "boolean",
-        automatic_rotate = ton "number",
-        stepheight = ton "number",
-        automatic_face_movement_dir = function(x) return x == nil or x == false or type(x) == "number" end,
-        automatic_face_movement_max_rotation_per_sec = ton "number",
-        backface_culling = ton "boolean",
-        glow = ton "number",
-        nametag = ton "string",
+        is_visible = ton("boolean"),
+        makes_footstep_sound = ton("boolean"),
+        automatic_rotate = ton("number"),
+        stepheight = ton("number"),
+        automatic_face_movement_dir = function(x)
+            return x == nil or x == false or type(x) == "number"
+        end,
+        automatic_face_movement_max_rotation_per_sec = ton("number"),
+        backface_culling = ton("boolean"),
+        glow = ton("number"),
+        nametag = ton("string"),
         nametag_color = type_any,
         nametag_bgcolor = type_any,
-        infotext = ton "string",
-        static_save = function(x) return x == false end,
-        damage_texture_modifier = function(x) return x == nil or type(x) == "string" end,
-        shaded = ton "boolean",
+        infotext = ton("string"),
+        static_save = function(x)
+            return x == false
+        end,
+        damage_texture_modifier = function(x)
+            return x == nil or type(x) == "string"
+        end,
+        shaded = ton("boolean"),
         -- no show_on_minimap
     }
     if not_strict then
@@ -194,8 +223,8 @@ local function validate_object_properties(props, not_strict)
     if not ok then return ok, errmsg end
 
     props.textures = process_textures(props.textures)
-    props.damage_texture_modifier = props.damage_texture_modifier and
-        transform_texture_name(props.damage_texture_modifier, true)
+    props.damage_texture_modifier = props.damage_texture_modifier
+        and transform_texture_name(props.damage_texture_modifier, true)
     return ok, errmsg
 end
 
@@ -208,7 +237,7 @@ core.register_entity("sbz_logic_devices:hologram", {
         self.parent = staticdata.parent
         self.id = staticdata.id
         self.object:set_properties(staticdata.properties)
-        self.object:set_armor_groups { matter = 100, antimatter = 100, hologram = 100, light = 100 }
+        self.object:set_armor_groups({ matter = 100, antimatter = 100, hologram = 100, light = 100 })
     end,
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
         local parent = self.parent
@@ -222,7 +251,7 @@ core.register_entity("sbz_logic_devices:hologram", {
                 tool_capabilities = tool_capabilities,
                 dir = dir,
                 damage = damage,
-                id = self.id
+                id = self.id,
             }, parent)
         end
     end,
@@ -234,7 +263,7 @@ core.register_entity("sbz_logic_devices:hologram", {
             sbz_logic.send(subscribed, {
                 type = "right_click",
                 clicker = clicker:get_player_name(),
-                id = self.id
+                id = self.id,
             }, parent)
         end
     end,
@@ -247,10 +276,7 @@ core.register_entity("sbz_logic_devices:hologram", {
         end
 
         local diff = vector.subtract(parent, self.object:get_pos())
-        if math.abs(diff.x) > range_max
-            or math.abs(diff.y) > range_max
-            or math.abs(diff.z) > range_max
-        then
+        if math.abs(diff.x) > range_max or math.abs(diff.y) > range_max or math.abs(diff.z) > range_max then
             local meta = core.get_meta(parent)
             local subscribed = vector.from_string(meta:get_string("subscribed"))
             sbz_logic.send(subscribed, {
@@ -267,12 +293,12 @@ core.register_entity("sbz_logic_devices:hologram", {
                 sbz_logic.send(subscribed, {
                     type = "collision_info",
                     id = self.id,
-                    moveresult = moveresult
+                    moveresult = moveresult,
                 })
             end
             self.get_collision_info = false
         end
-    end
+    end,
 })
 
 local function exec_command(pos, cmd, from_pos)
@@ -302,9 +328,7 @@ local function exec_command(pos, cmd, from_pos)
 
     -- clean up inactive objects
     for k, v in pairs(stuff.objects) do
-        if v:is_valid() == false then
-            stuff.objects[k] = nil
-        end
+        if v:is_valid() == false then stuff.objects[k] = nil end
     end
 
     if cmd.type == "object" then
@@ -314,40 +338,43 @@ local function exec_command(pos, cmd, from_pos)
         end
         local props_ok, props_errmsg = validate_object_properties(cmd)
         if not props_ok then
-            return notify {
+            return notify({
                 type = "error",
-                msg = "Invalid field in object properties: " .. props_errmsg
-            }
+                msg = "Invalid field in object properties: " .. props_errmsg,
+            })
         end
 
         if not vector.in_area(cmd.pos, -range_vec, range_vec) then
-            return notify {
+            return notify({
                 type = "error",
-                msg = "The object is out of range"
-            }
+                msg = "The object is out of range",
+            })
         end
 
         cmd.pos = vector.add(cmd.pos, pos)
 
         if t_count(stuff.objects) > objects_max_limit then
-            return notify {
+            return notify({
                 type = "error",
-                msg = "Too many objects, max: " .. objects_max_limit
-            }
+                msg = "Too many objects, max: " .. objects_max_limit,
+            })
         end
         -- alright, now the fun stuff
 
-
-        local obj = core.add_entity(cmd.pos, "sbz_logic_devices:hologram", core.serialize({
-            parent = pos,
-            properties = cmd,
-        }))
+        local obj = core.add_entity(
+            cmd.pos,
+            "sbz_logic_devices:hologram",
+            core.serialize({
+                parent = pos,
+                properties = cmd,
+            })
+        )
 
         if not obj then
-            return notify {
+            return notify({
                 type = "error",
-                msg = "Failed to spawn object"
-            }
+                msg = "Failed to spawn object",
+            })
         end
 
         stuff.objects[cmd.id] = obj
@@ -358,31 +385,32 @@ local function exec_command(pos, cmd, from_pos)
         end
     elseif cmd.type == "remove" and type(cmd.id) == "string" then
         if stuff.objects[cmd.id] then
-            if stuff.objects[cmd.id].remove then
-                stuff.objects[cmd.id]:remove()
-            end
+            if stuff.objects[cmd.id].remove then stuff.objects[cmd.id]:remove() end
             stuff.objects[cmd.id] = nil
         else
-            notify {
+            notify({
                 type = "error",
-                msg = "Invalid id in remove command"
-            }
+                msg = "Invalid id in remove command",
+            })
         end
     elseif cmd.type == "modify_object" then -- set acceleration n stuff like that... this wont be painful at all xD
         local id = cmd.id
         if type(id) ~= "string" then return end
 
-        if stuff.objects[id] == nil then return notify { type = "error", msg = "Invalid id in modify_object command" } end
+        if stuff.objects[id] == nil then
+            return notify({ type = "error", msg = "Invalid id in modify_object command" })
+        end
 
         local obj = stuff.objects[id]
 
         if cmd.set_properties then
             local ok, invalid_element = validate_object_properties(cmd.set_properties, true)
             if not ok then
-                notify {
+                notify({
                     type = "error",
-                    msg = "Invalid properties in modify_object set_properties table, problematic element: " .. invalid_element
-                }
+                    msg = "Invalid properties in modify_object set_properties table, problematic element: "
+                        .. invalid_element,
+                })
             end
             obj:set_properties(cmd.set_properties)
         end
@@ -393,10 +421,11 @@ local function exec_command(pos, cmd, from_pos)
                 bgcolor = type_any,
             })
             if not ok then
-                notify {
+                notify({
                     type = "error",
-                    msg = "Invalid properties in modify_object set_nametag_attributes table, problematic element: " .. invalid_element
-                }
+                    msg = "Invalid properties in modify_object set_nametag_attributes table, problematic element: "
+                        .. invalid_element,
+                })
             end
             obj:set_nametag_attributes(cmd.set_nametag_attributes)
         end
@@ -404,46 +433,43 @@ local function exec_command(pos, cmd, from_pos)
         if libox.type_vector(cmd.pos) then -- it will be relative
             local abs_pos = vector.add(pos, cmd.pos)
             if not vector.in_area(cmd.pos, -range_vec, range_vec) then
-                return notify {
+                return notify({
                     type = "error",
-                    msg = "The object is out of range"
-                }
+                    msg = "The object is out of range",
+                })
             end
             obj:set_pos(abs_pos)
         end
 
-        if libox.type_vector(cmd.velocity) then
-            obj:set_velocity(cmd.velocity)
-        end
+        if libox.type_vector(cmd.velocity) then obj:set_velocity(cmd.velocity) end
 
-        if libox.type_vector(cmd.rotation) then
-            obj:set_rotation(cmd.rotation)
-        end
+        if libox.type_vector(cmd.rotation) then obj:set_rotation(cmd.rotation) end
 
-        if libox.type_vector(cmd.acceleration) then
-            obj:set_acceleration(cmd.acceleration)
-        end
+        if libox.type_vector(cmd.acceleration) then obj:set_acceleration(cmd.acceleration) end
 
         if libox.type("string")(cmd.texture_mod) then
             obj:set_texture_mod(transform_texture_name(cmd.texture_mod, true))
         end
 
         local function type_bone_property(x)
-            return x == nil or libox.type_check(x, {
-                vec = libox.type_vector,
-                interpolation = type_or_nil("number"),
-                absolute = type_or_nil("boolean"),
-            })
+            return x == nil
+                or libox.type_check(x, {
+                    vec = libox.type_vector,
+                    interpolation = type_or_nil("number"),
+                    absolute = type_or_nil("boolean"),
+                })
         end
         if type(cmd.bone_override) == "table" then
-            if libox.type_check(cmd.bone_override, {
+            if
+                libox.type_check(cmd.bone_override, {
                     bone = libox.type("string"),
                     override = {
                         position = type_bone_property,
                         rotation = type_bone_property,
-                        scale = type_bone_property
-                    }
-                }) then
+                        scale = type_bone_property,
+                    },
+                })
+            then
                 obj:set_bone_override(cmd.bone_override)
             end
         end
@@ -451,9 +477,9 @@ local function exec_command(pos, cmd, from_pos)
         local id = cmd.id
         if type(id) ~= "string" then return end
 
-        if stuff.objects[id] == nil then return notify { type = "error", msg = "Invalid id in get_object command" } end
+        if stuff.objects[id] == nil then return notify({ type = "error", msg = "Invalid id in get_object command" }) end
         local obj = stuff.objects[id]
-        notify { -- the exact same format as object detector
+        notify({ -- the exact same format as object detector
             type = "get_object",
             id = id,
             is_player = false,
@@ -469,11 +495,11 @@ local function exec_command(pos, cmd, from_pos)
             yaw = obj:get_yaw(),
             texture_mod = obj:get_texture_mod(),
             name = obj:get_luaentity().name,
-        }
+        })
     elseif cmd.type == "get_collision_info" then
         local id = cmd.id
         if type(id) ~= "string" then return end
-        if stuff.objects[id] == nil then return notify { type = "error", msg = "Invalid id in get_object command" } end
+        if stuff.objects[id] == nil then return notify({ type = "error", msg = "Invalid id in get_object command" }) end
         local obj = stuff.objects[id]
 
         obj:get_luaentity().get_collision_info = true
@@ -482,7 +508,7 @@ local function exec_command(pos, cmd, from_pos)
         local t = libox.type
         local ton = type_or_nil
         local ok, invalid_element = libox.type_check(cmd, {
-            type = t "string",
+            type = t("string"),
             pos = function(x)
                 return libox.type_vector(x) and all_in_range(x, -range, range)
             end,
@@ -493,35 +519,35 @@ local function exec_command(pos, cmd, from_pos)
                 return x == nil or libox.type_vector(x) and all_in_range(x, -10, 10)
             end,
             expirationtime = function(x)
-                return x == nil or t "number" (x) and not core.is_nan(x) and x >= 0 and x <= 10
+                return x == nil or t("number")(x) and not core.is_nan(x) and x >= 0 and x <= 10
             end,
             size = function(x)
-                return x == nil or t "number" (x) and not core.is_nan(x) and x >= 0 and x <= 20
+                return x == nil or t("number")(x) and not core.is_nan(x) and x >= 0 and x <= 20
             end,
-            collisiondetection = ton "boolean",
-            collision_removal = ton "boolean",
-            object_collision = ton "boolean",
-            vertical = ton "boolean",
-            texture = t "string",
-            playername = ton "string",
+            collisiondetection = ton("boolean"),
+            collision_removal = ton("boolean"),
+            object_collision = ton("boolean"),
+            vertical = ton("boolean"),
+            texture = t("string"),
+            playername = ton("string"),
             glow = function(x)
-                return x == nil or t "number" (x) and x <= 14 and x >= 0
+                return x == nil or t("number")(x) and x <= 14 and x >= 0
             end,
             drag = function(x)
                 return x == nil or libox.type_vector(x) and all_in_range(x, -3, 100)
             end,
             jitter = function(x)
-                return x == nil or t "number" (x) and x >= -5 and x <= 5
+                return x == nil or t("number")(x) and x >= -5 and x <= 5
             end,
             bounce = function(x)
-                return x == nil or t "number" (x) and x >= 0 and x <= 1.5
+                return x == nil or t("number")(x) and x >= 0 and x <= 1.5
             end,
         })
         if not ok then
-            return notify {
+            return notify({
                 type = "error",
-                msg = "Invalid types, bad element: " .. invalid_element
-            }
+                msg = "Invalid types, bad element: " .. invalid_element,
+            })
         end
         cmd.pos = vector.add(cmd.pos, pos)
         cmd.texture = transform_texture_name(cmd.texture)
@@ -553,7 +579,7 @@ core.register_node("sbz_logic_devices:hologram_projector", {
     end,
 })
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     type = "ele_fab",
     items = {
         "sbz_resources:lua_chip 15",
@@ -564,4 +590,4 @@ unified_inventory.register_craft {
     output = "sbz_logic_devices:hologram_projector",
     width = 2,
     height = 2,
-}
+})

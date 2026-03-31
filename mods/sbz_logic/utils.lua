@@ -7,9 +7,7 @@ function logic.in_square_radius(pos1, pos2, rad)
     local a = math.abs
     local dx, dy, dz = a(x1 - x2), a(y1 - y2), a(z1 - z2)
 
-    if dx > rad or dy > rad or dz > rad then
-        return false
-    end
+    if dx > rad or dy > rad or dz > rad then return false end
     return true
 end
 
@@ -33,12 +31,14 @@ function logic.range_check(luac_pos, pos2)
     local owner = meta:get_string("owner")
     if not pos2.x then
         for k, v in pairs(pos2) do
-            ret_value = ret_value and logic.in_square_radius(luac_pos, v, linking_range)
+            ret_value = ret_value
+                and logic.in_square_radius(luac_pos, v, linking_range)
                 and not minetest.is_protected(v, owner)
         end
     else
-        ret_value = ret_value and logic.in_square_radius(luac_pos, pos2, linking_range) and
-            not minetest.is_protected(pos2, owner)
+        ret_value = ret_value
+            and logic.in_square_radius(luac_pos, pos2, linking_range)
+            and not minetest.is_protected(pos2, owner)
     end
     return ret_value
 end

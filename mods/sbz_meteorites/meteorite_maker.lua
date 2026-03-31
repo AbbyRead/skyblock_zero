@@ -9,8 +9,8 @@ local meteorite_recipes = {
             -- my reasoning
             -- iron and nickel are very dense
             -- 1 chemical, would be, in a very ideal scenario: 3 matter blobs
-            "sbz_chem:iron_ingot 50",        -- 150 matter blobs
-            "sbz_chem:nickel_ingot 50",      -- 150 matter blobs
+            "sbz_chem:iron_ingot 50", -- 150 matter blobs
+            "sbz_chem:nickel_ingot 50", -- 150 matter blobs
             "sbz_resources:matter_blob 800", -- 8 stacks
             -- around 1000 matter blobs
         },
@@ -24,13 +24,13 @@ local meteorite_recipes = {
             -- emitter meteorites are by far THE FASTEST to manufacture
             "sbz_resources:raw_emittrium 200",
             "sbz_resources:matter_blob 200",
-        }
+        },
     },
     {
         type = "antimatter_blob",
         requires = {
             "sbz_resources:antimatter_blob 1000", -- 1:1 with matter blobs        }
-        }
+        },
     },
 }
 
@@ -48,7 +48,8 @@ local function get_meteorite_maker_formspec(pos, meta, counts)
     if meta:get_string("type") ~= "" then
         discard_button = "button[0.4,0.4;3.6,1;discard;Discard]"
     else
-        choose_type = choose_type .. [[
+        choose_type = choose_type
+            .. [[
         container[0.2,0.2]
             box[0,0;6,3.4;#111111]
             button[0.2,0.2;3.6,1;type_matter;Matter]
@@ -127,7 +128,7 @@ core.register_entity("sbz_meteorites:emerging_meteorite", {
     end,
     on_punch = function(self)
         self.object:remove()
-    end
+    end,
 })
 
 local function split_stack_to_correct_items(stack)
@@ -168,7 +169,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
         inventory:set_size("main", 32)
         meta:set_string("type", "")
         meta:set_string("formspec", get_meteorite_maker_formspec(pos, meta))
-        meta:set_string("counts", core.serialize {})
+        meta:set_string("counts", core.serialize({}))
     end,
     autostate = true,
     action = function(pos, node, meta, supply, demand, dir)
@@ -226,10 +227,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
         for k, v in pairs(entities) do
             local luaentity = v:get_luaentity()
             if luaentity and luaentity.name == "sbz_meteorites:emerging_meteorite" then
-                if
-                    luaentity.origin and
-                    core.hash_node_position(luaentity.origin) == core.hash_node_position(pos)
-                then
+                if luaentity.origin and core.hash_node_position(luaentity.origin) == core.hash_node_position(pos) then
                     our_meteorite = v
                     break
                 end
@@ -237,10 +235,14 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
         end
 
         if our_meteorite == nil then
-            our_meteorite = core.add_entity(center_pos, "sbz_meteorites:emerging_meteorite", core.serialize {
-                origin = pos,
-                type = meta:get_string("type"),
-            })
+            our_meteorite = core.add_entity(
+                center_pos,
+                "sbz_meteorites:emerging_meteorite",
+                core.serialize({
+                    origin = pos,
+                    type = meta:get_string("type"),
+                })
+            )
             if our_meteorite == nil then
                 meta:set_string("infotext", "Failed to spawn meteorite")
                 return 0
@@ -259,11 +261,13 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
         -- min: 0.5, max: 2
         -- edit: nah, screw that min = 0.5, i will just make it math.min to 0.1
         local size_to_apply = math.max(0.3, (sum_current / sum_max) * 2)
-        our_meteorite:set_properties {
+        our_meteorite:set_properties({
             visual_size = {
-                x = size_to_apply, y = size_to_apply, z = size_to_apply
+                x = size_to_apply,
+                y = size_to_apply,
+                z = size_to_apply,
             },
-        }
+        })
 
         if size_to_apply == 2 then -- full
             our_meteorite:remove()
@@ -314,8 +318,8 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
             radius = {
                 min = 0.5,
                 max = 0.9,
-                bias = 1
-            }
+                bias = 1,
+            },
         })
 
         return added_any_items and power_consume or power_consume_when_holding_meteorite
@@ -354,19 +358,24 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
                 for item, v in pairs(counts) do
                     local items = split_stack_to_correct_items(ItemStack(item .. " " .. v.current))
                     for k, v in pairs(items) do
-                        core.item_drop(v, fakelib.create_player({
-                            name = "",
-                            direction = {
-                                x = 0, y = 1, z = 0
-                            }
-                        }), center_pos)
+                        core.item_drop(
+                            v,
+                            fakelib.create_player({
+                                name = "",
+                                direction = {
+                                    x = 0,
+                                    y = 1,
+                                    z = 0,
+                                },
+                            }),
+                            center_pos
+                        )
                     end
                 end
                 meta:set_string("type", "")
-                meta:set_string("counts", core.serialize {})
+                meta:set_string("counts", core.serialize({}))
 
                 -- and remove the meteorite entity
-
 
                 local entities = core.get_objects_inside_radius(center_pos, 1)
                 local our_meteorite = nil
@@ -375,8 +384,8 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
                     local luaentity = v:get_luaentity()
                     if luaentity and luaentity.name == "sbz_meteorites:emerging_meteorite" then
                         if
-                            luaentity.origin and
-                            core.hash_node_position(luaentity.origin) == core.hash_node_position(pos)
+                            luaentity.origin
+                            and core.hash_node_position(luaentity.origin) == core.hash_node_position(pos)
                         then
                             our_meteorite = v
                             break
@@ -387,8 +396,10 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
             end
         end
 
-        meta:set_string("formspec",
-            get_meteorite_maker_formspec(pos, meta, core.deserialize(meta:get_string("counts"))))
+        meta:set_string(
+            "formspec",
+            get_meteorite_maker_formspec(pos, meta, core.deserialize(meta:get_string("counts")))
+        )
     end,
     output_inv = "main",
     input_inv = "main",
@@ -408,18 +419,18 @@ mesecon.register_mvps_stopper("sbz_meteorites:meteorite_maker_off")
 mesecon.register_mvps_stopper("sbz_meteorites:meteorite_maker_on")
 
 do -- Meteorite Maker recipe scope
-    local Meteorite_Maker = 'sbz_meteorites:meteorite_maker'
-    local RA = 'sbz_resources:robotic_arm'
-    local EC = 'sbz_resources:emittrium_circuit'
-    local Ne = 'sbz_meteorites:neutronium'
-    local Au = 'pipeworks:autocrafter'
-    local St = 'sbz_resources:storinator'
+    local Meteorite_Maker = "sbz_meteorites:meteorite_maker"
+    local RA = "sbz_resources:robotic_arm"
+    local EC = "sbz_resources:emittrium_circuit"
+    local Ne = "sbz_meteorites:neutronium"
+    local Au = "pipeworks:autocrafter"
+    local St = "sbz_resources:storinator"
     core.register_craft({
         output = Meteorite_Maker,
         recipe = {
             { RA, EC, RA },
             { Ne, Ne, Ne },
             { Au, St, Au },
-        }
+        },
     })
 end

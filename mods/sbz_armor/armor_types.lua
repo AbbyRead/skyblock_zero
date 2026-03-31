@@ -15,10 +15,8 @@ local armor_types_to_names = {
     head = "Helmet",
     legs = "Leggings",
     feet = "Boots",
-    torso = "Chestplate"
+    torso = "Chestplate",
 }
-
-
 
 for armor_type, armor_name in pairs(armor_types_to_names) do
     armor.register("sbz_armor:admin_" .. armor_name:lower(), {
@@ -32,7 +30,14 @@ for armor_type, armor_name in pairs(armor_types_to_names) do
 end
 
 local function make_armor(
-    armor_type, armor_name, armor_internal_prefix, description, color, armor_groups, durability, material
+    armor_type,
+    armor_name,
+    armor_internal_prefix,
+    description,
+    color,
+    armor_groups,
+    durability,
+    material
 )
     armor.register(armor_internal_prefix .. armor_name:lower(), {
         description = description .. armor_name,
@@ -43,10 +48,10 @@ local function make_armor(
         custom_wear = false,
         durability = durability,
     })
-    core.register_craft {
+    core.register_craft({
         output = armor_internal_prefix .. armor_name:lower(),
-        recipe = recipes[armor_name:lower()](material)
-    }
+        recipe = recipes[armor_name:lower()](material),
+    })
 end
 
 for armor_type, armor_name in pairs(armor_types_to_names) do
@@ -77,12 +82,21 @@ for armor_type, armor_name in pairs(armor_types_to_names) do
     }, 8000, "sbz_power:reactor_shell")
 
     -- the extreme armors
-    make_armor(armor_type, armor_name, "sbz_armor:neutronium_", "Neutronium ", "#ffffff^[invert:rgb^[multiply:#c2ccd1", {
-        matter = 90,
-        antimatter = 0,
-        light = 99,
-        strange = 100,
-    }, 8000, "sbz_meteorites:neutronium")
+    make_armor(
+        armor_type,
+        armor_name,
+        "sbz_armor:neutronium_",
+        "Neutronium ",
+        "#ffffff^[invert:rgb^[multiply:#c2ccd1",
+        {
+            matter = 90,
+            antimatter = 0,
+            light = 99,
+            strange = 100,
+        },
+        8000,
+        "sbz_meteorites:neutronium"
+    )
 
     make_armor(armor_type, armor_name, "sbz_armor:antineutronium_", "Antineutronium ", "#c2ccd1^[invert:rgb", {
         matter = 0,
@@ -90,7 +104,6 @@ for armor_type, armor_name in pairs(armor_types_to_names) do
         light = 99,
         strange = 100,
     }, 8000, "sbz_meteorites:antineutronium")
-
 
     -- phlogiston armor
 
@@ -100,9 +113,7 @@ for armor_type, armor_name in pairs(armor_types_to_names) do
         inventory_image = ("(armor_%s_inv.png^[multiply:%s)"):format(armor_name:lower(), "#fe620b"),
         armor_texture = ("(armor_%s_body.png^[multiply:%s)"):format(armor_name:lower(), "#fe620b"),
         armor_groups = function(player, stack)
-            if stack:get_wear() == 65535 then
-                return {}
-            end
+            if stack:get_wear() == 65535 then return {} end
             return recipes.get_protection({
                 matter = 85,
                 antimatter = 85,
@@ -111,7 +122,14 @@ for armor_type, armor_name in pairs(armor_types_to_names) do
             }, armor_name:lower())
         end,
         on_punched = function(stack, data, player, hitter, time_from_last_punch, tool_capabilities, dir, damage)
-            stack:set_wear(math.min(65535, stack:get_wear() + ((65535 / 16000 --[[def.durability]]) * damage)))
+            stack:set_wear(math.min(
+                65535,
+                stack:get_wear() + (
+                        (
+                            65535 / 16000 --[[def.durability]]
+                        ) * damage
+                    )
+            ))
         end,
         -- 0.5 power/damage resisted
         on_place = sbz_api.on_place_recharge((16000 / 65535) * 0.5),
@@ -119,8 +137,8 @@ for armor_type, armor_name in pairs(armor_types_to_names) do
         durability = 16000, -- 16000 damage that can be handled by this armor, not used
     })
 
-    core.register_craft {
+    core.register_craft({
         output = "sbz_armor:phlogiston_" .. armor_name:lower(),
-        recipe = recipes[armor_name:lower()]("sbz_resources:phlogiston")
-    }
+        recipe = recipes[armor_name:lower()]("sbz_resources:phlogiston"),
+    })
 end

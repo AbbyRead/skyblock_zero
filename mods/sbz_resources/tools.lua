@@ -2,10 +2,10 @@ local S, PS = core.get_translator(core.get_current_modname())
 
 local index_adjustment = 1
 
-core.register_craftitem('sbz_resources:matter_annihilator', {
+core.register_craftitem("sbz_resources:matter_annihilator", {
     description = S("Matter Annihilator"),
-    inventory_image = 'matter_annihilator.png',
-                
+    inventory_image = "matter_annihilator.png",
+
     groups = { core_drop_multi = 1 },
     tool_capabilities = {
         full_punch_interval = 2.5,
@@ -25,30 +25,30 @@ core.register_craftitem('sbz_resources:matter_annihilator', {
     },
 
     sound = {
-        breaks        = { name = 'mix_small_poof', gain = 1.0, pitch = 1.0 },
-        punch_use     = { name = 'mix_tool_hit_wump', gain = 0.4, pitch = 1.0, fade = 5.0 },
-        punch_use_air = { name = 'mix_short_fwip', gain = 0.2, pitch = 1.5 },
+        breaks = { name = "mix_small_poof", gain = 1.0, pitch = 1.0 },
+        punch_use = { name = "mix_tool_hit_wump", gain = 0.4, pitch = 1.0, fade = 5.0 },
+        punch_use_air = { name = "mix_short_fwip", gain = 0.2, pitch = 1.5 },
     },
 })
 
 do -- Matter Annihilator recipe scope
-    local Matter_Annihilator = 'sbz_resources:matter_annihilator'
-    local AD = 'sbz_resources:antimatter_dust'
-    local MB = 'sbz_resources:matter_blob'
-    local CP = 'sbz_resources:charged_particle'
+    local Matter_Annihilator = "sbz_resources:matter_annihilator"
+    local AD = "sbz_resources:antimatter_dust"
+    local MB = "sbz_resources:matter_blob"
+    local CP = "sbz_resources:charged_particle"
     core.register_craft({
         output = Matter_Annihilator,
         recipe = {
-            { '', AD, '' },
+            { "", AD, "" },
             { MB, CP, MB },
-            { '', MB, '' },
+            { "", MB, "" },
         },
     })
 end
 
-core.register_craftitem('sbz_resources:antimatter_annihilator', {
+core.register_craftitem("sbz_resources:antimatter_annihilator", {
     description = S("Antimatter Annihilator"),
-    inventory_image = 'antimatter_annihilator.png',
+    inventory_image = "antimatter_annihilator.png",
 
     groups = { core_drop_multi = 1 },
     tool_capabilities = {
@@ -69,30 +69,30 @@ core.register_craftitem('sbz_resources:antimatter_annihilator', {
     },
 
     sound = {
-        breaks        = { name = 'mix_small_poof', gain = 1.0, pitch = 1.0 },
-        punch_use     = { name = 'mix_tool_hit_wump', gain = 0.4, pitch = 1.0, fade = 5.0 },
-        punch_use_air = { name = 'mix_short_fwip', gain = 0.2, pitch = 0.7 },
+        breaks = { name = "mix_small_poof", gain = 1.0, pitch = 1.0 },
+        punch_use = { name = "mix_tool_hit_wump", gain = 0.4, pitch = 1.0, fade = 5.0 },
+        punch_use_air = { name = "mix_short_fwip", gain = 0.2, pitch = 0.7 },
     },
 })
 
 do -- Antimatter Annihilator recipe scope
-    local Antimatter_Annihilator = 'sbz_resources:antimatter_annihilator'
-    local MD = 'sbz_resources:matter_dust'
-    local AB = 'sbz_resources:antimatter_blob'
-    local CP = 'sbz_resources:charged_particle'
+    local Antimatter_Annihilator = "sbz_resources:antimatter_annihilator"
+    local MD = "sbz_resources:matter_dust"
+    local AB = "sbz_resources:antimatter_blob"
+    local CP = "sbz_resources:charged_particle"
     core.register_craft({
         output = Antimatter_Annihilator,
         recipe = {
-            { '', MD, '' },
+            { "", MD, "" },
             { AB, CP, AB },
-            { '', AB, '' },
+            { "", AB, "" },
         },
     })
 end
 
-core.register_craftitem('sbz_resources:robotic_arm', {
+core.register_craftitem("sbz_resources:robotic_arm", {
     description = S("Robotic Arm"),
-    inventory_image = 'robotic_arm.png',
+    inventory_image = "robotic_arm.png",
     groups = { core_drop_multi = 2 },
     tool_capabilities = {
         full_punch_interval = 0.5,
@@ -112,18 +112,18 @@ core.register_craftitem('sbz_resources:robotic_arm', {
     },
 
     sound = {
-        breaks        = { name = 'mix_small_poof', gain = 1.0, pitch = 1.0 },
-        punch_use     = { name = 'mix_tool_hit_wump', gain = 0.4, pitch = 1.0, fade = 5.0 },
-        punch_use_air = { name = 'mix_short_fwip', gain = 0.3, pitch = 0.8 },
+        breaks = { name = "mix_small_poof", gain = 1.0, pitch = 1.0 },
+        punch_use = { name = "mix_tool_hit_wump", gain = 0.4, pitch = 1.0, fade = 5.0 },
+        punch_use_air = { name = "mix_short_fwip", gain = 0.3, pitch = 0.8 },
     },
 })
 
 do -- Robotic Arm recipe scope
-    local Robotic_Arm = 'sbz_resources:robotic_arm'
-    local MA = 'sbz_resources:matter_annihilator'
-    local II = 'sbz_chem:iron_ingot'
-    local RM = 'sbz_resources:reinforced_matter'
-    local EC = 'sbz_resources:emittrium_circuit'
+    local Robotic_Arm = "sbz_resources:robotic_arm"
+    local MA = "sbz_resources:matter_annihilator"
+    local II = "sbz_chem:iron_ingot"
+    local RM = "sbz_resources:reinforced_matter"
+    local EC = "sbz_resources:emittrium_circuit"
     core.register_craft({
         output = Robotic_Arm,
         recipe = {
@@ -167,19 +167,19 @@ local tool_caps = {
     },
 }
 
-core.register_tool('sbz_resources:drill', {
+core.register_tool("sbz_resources:drill", {
     description = S("Electric Drill"),
-    inventory_image = 'drill.png',
+    inventory_image = "drill.png",
     info_extra = {
-        S('Powered by electricity. Wear bar indicates the amount of charge left.'),
-        PS('@1 use', '@1 uses', drill_max_wear, tostring(drill_max_wear)),
+        S("Powered by electricity. Wear bar indicates the amount of charge left."),
+        PS("@1 use", "@1 uses", drill_max_wear, tostring(drill_max_wear)),
         S('"Place" it on a battery to re-charge it.'),
     },
     groups = { core_drop_multi = 4, disable_repair = 1, power_tool = 1 },
     tool_capabilities = tool_caps,
     after_use = function(stack, user, node, digparams)
         if stack:get_wear() >= 65500 then
-            stack:get_meta():set_tool_capabilities {}
+            stack:get_meta():set_tool_capabilities({})
             stack:set_wear(65500)
         else
             stack:add_wear_by_uses(drill_max_wear + digparams.wear)
@@ -194,30 +194,30 @@ core.register_tool('sbz_resources:drill', {
     ),
     powertool_charge = sbz_api.powertool_charge((drill_max_wear / 65535) * drill_power_per_1_use),
     charge_per_use = drill_power_per_1_use,
-    wear_represents = 'power',
+    wear_represents = "power",
 
-    wear_color = { color_stops = { [0] = 'lime' } },
+    wear_color = { color_stops = { [0] = "lime" } },
 
     sound = {
-        breaks        = { name = 'mix_small_poof', gain = 1.0, pitch = 1.0 },
-        punch_use     = { name = 'foley_drill_bang_short', gain = 0.5, pitch = 1.0, fade = 8.0 },
-        punch_use_air = { name = 'foley_drill_motor_burp', gain = 0.4, pitch = 1.0 },
+        breaks = { name = "mix_small_poof", gain = 1.0, pitch = 1.0 },
+        punch_use = { name = "foley_drill_bang_short", gain = 0.5, pitch = 1.0, fade = 8.0 },
+        punch_use_air = { name = "foley_drill_motor_burp", gain = 0.4, pitch = 1.0 },
     },
 })
 
 do -- Drill recipe scope
-    local Drill = 'sbz_resources:drill'
-    local TI = 'sbz_chem:titanium_ingot'
-    local RA = 'sbz_resources:robotic_arm'
-    local Ba = 'sbz_power:battery'
-    local RM = 'sbz_resources:reinforced_matter'
-    local EC = 'sbz_resources:emittrium_circuit'
+    local Drill = "sbz_resources:drill"
+    local TI = "sbz_chem:titanium_ingot"
+    local RA = "sbz_resources:robotic_arm"
+    local Ba = "sbz_power:battery"
+    local RM = "sbz_resources:reinforced_matter"
+    local EC = "sbz_resources:emittrium_circuit"
     core.register_craft({
         output = Drill,
         recipe = {
             { TI, RA, TI },
             { TI, Ba, TI },
             { RM, EC, RM },
-        }
+        },
     })
 end

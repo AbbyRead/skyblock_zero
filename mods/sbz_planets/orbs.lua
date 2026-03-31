@@ -13,15 +13,15 @@ core.register_craftitem("sbz_planets:dwarf_orb", {
 })
 
 do -- Dwarf Orb multiply recipe scope
-    local Dwarf_Orb = 'sbz_planets:dwarf_orb'
+    local Dwarf_Orb = "sbz_planets:dwarf_orb"
     local amount = 16
-    local Ne = 'sbz_meteorites:neutronium'
-    local Pe = 'sbz_resources:pebble'
+    local Ne = "sbz_meteorites:neutronium"
+    local Pe = "sbz_resources:pebble"
     local Dw = Dwarf_Orb
     core.register_craft({
-        type = 'shapeless',
-        output = Dwarf_Orb .. ' ' .. tostring(amount),
-        recipe = { Ne, Pe, Dw }
+        type = "shapeless",
+        output = Dwarf_Orb .. " " .. tostring(amount),
+        recipe = { Ne, Pe, Dw },
     })
 end
 
@@ -29,10 +29,13 @@ core.register_node("sbz_planets:dwarf_orb_ore", {
     description = S("Dwarf Orb Ore"),
     sounds = sbz_audio.matter(),
     groups = {
-        matter = 1, antimatter = 1, ore = 1, level = 2,
+        matter = 1,
+        antimatter = 1,
+        ore = 1,
+        level = 2,
     },
     drop = "sbz_planets:dwarf_orb",
-    tiles = { "stone.png^dwarf_orb.png" }
+    tiles = { "stone.png^dwarf_orb.png" },
 })
 
 core.register_node("sbz_planets:dwarf_stone", {
@@ -40,10 +43,10 @@ core.register_node("sbz_planets:dwarf_stone", {
     sounds = sbz_audio.matter(),
     tiles = { "stone.png" },
     groups = { matter = 1, charged = 1, moss_growable = 1, not_in_creative_inventory = 1, explody = 10 },
-    drop = "sbz_resources:stone"
+    drop = "sbz_resources:stone",
 })
 
-core.register_ore {
+core.register_ore({
     ore_type = "scatter",
     ore = "sbz_planets:dwarf_orb_ore",
     wherein = "sbz_planets:dwarf_stone",
@@ -51,4 +54,4 @@ core.register_ore {
     clust_scarcity = 16 ^ 3,
     clust_num_ores = 8,
     clust_size = 1,
-}
+})

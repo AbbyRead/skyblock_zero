@@ -27,15 +27,16 @@ local S = core.get_translator(core.get_current_modname())
 local fire_node = {
     description = S("Fire"),
     drawtype = "firelike",
-    tiles = { {
-        name = "fire.png",
-        animation = {
-            type = "vertical_frames",
-            aspect_w = 16,
-            aspect_h = 16,
-            length = 1
-        }
-    }
+    tiles = {
+        {
+            name = "fire.png",
+            animation = {
+                type = "vertical_frames",
+                aspect_w = 16,
+                aspect_h = 16,
+                length = 1,
+            },
+        },
     },
     paramtype = "light",
     light_source = core.LIGHT_MAX,
@@ -101,9 +102,7 @@ core.register_tool("sbz_bio:igniter", {
         if pointed_thing.type == "node" then
             local node_under = core.get_node(pointed_thing.under).name
             local nodedef = core.registered_nodes[node_under]
-            if not nodedef then
-                return
-            end
+            if not nodedef then return end
             if core.is_protected(pointed_thing.under, player_name) then
                 core.record_protection_violation(pointed_thing.under, player_name)
                 return
@@ -111,8 +110,10 @@ core.register_tool("sbz_bio:igniter", {
 
             if nodedef.on_ignite then
                 nodedef.on_ignite(pointed_thing.under, user)
-            elseif core.get_item_group(node_under, "burn") >= 1
-                and core.get_node(pointed_thing.above).name == "air" then
+            elseif
+                core.get_item_group(node_under, "burn") >= 1
+                and core.get_node(pointed_thing.above).name == "air"
+            then
                 if core.is_protected(pointed_thing.above, player_name) then
                     core.record_protection_violation(pointed_thing.above, player_name)
                     return
@@ -125,20 +126,20 @@ core.register_tool("sbz_bio:igniter", {
         itemstack:add_wear_by_uses(66)
 
         return itemstack
-    end
+    end,
 })
 
 do -- Igniter recipe scope
-    local Igniter = 'sbz_bio:igniter'
-    local Py = 'sbz_bio:pyrograss'
-    local MD = 'sbz_resources:matter_dust'
+    local Igniter = "sbz_bio:igniter"
+    local Py = "sbz_bio:pyrograss"
+    local MD = "sbz_resources:matter_dust"
     core.register_craft({
         output = Igniter,
         recipe = {
             { Py },
             { MD },
             { MD },
-        }
+        },
     })
 end
 
@@ -149,5 +150,5 @@ core.register_abm({
     nodenames = { "sbz_bio:fire" },
     action = function(pos)
         core.remove_node(pos)
-    end
+    end,
 })

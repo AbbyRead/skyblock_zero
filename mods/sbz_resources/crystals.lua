@@ -13,7 +13,7 @@ core.register_entity("sbz_resources:warp_crystal_entity", {
     },
     on_activate = function(self, staticdata, dtime_s)
         staticdata = core.deserialize(staticdata)
-        self.object:set_armor_groups { matter = 100, antimatter = 100 }
+        self.object:set_armor_groups({ matter = 100, antimatter = 100 })
         self.owner = staticdata.owner
         self.direction = staticdata.direction
         self.object:set_acceleration(vector.new(0, -sbz_api.gravity, 0))
@@ -54,7 +54,7 @@ core.register_entity("sbz_resources:warp_crystal_entity", {
                 self.object:remove()
             end
         end
-    end
+    end,
 })
 
 core.register_craftitem("sbz_resources:warp_crystal", {
@@ -68,7 +68,8 @@ core.register_craftitem("sbz_resources:warp_crystal", {
         local entity_obj = core.add_entity(
             vector.add(sbz_api.get_pos_with_eye_height(placer), vector.multiply(look_dir, 0.1)),
             "sbz_resources:warp_crystal_entity",
-            core.serialize { owner = name, direction = look_dir, vel = placer:get_velocity() })
+            core.serialize({ owner = name, direction = look_dir, vel = placer:get_velocity() })
+        )
         core.sound_play("gen_laser_pew", {
             object = entity_obj,
             pitch = 0.5,
@@ -76,14 +77,14 @@ core.register_craftitem("sbz_resources:warp_crystal", {
         })
         stack:set_count(stack:get_count() - 1)
         return stack
-    end
+    end,
 })
 
-sbz_api.recipe.register_craft {
+sbz_api.recipe.register_craft({
     type = "crystal_growing",
     output = "sbz_resources:warp_crystal",
-    items = { "sbz_bio:warpshroom 9" }
-}
+    items = { "sbz_bio:warpshroom 9" },
+})
 
 core.register_craftitem(":sbz_chem:uranium_crystal", {
     description = S("Uranium Crystal"),
@@ -101,23 +102,23 @@ core.register_craftitem(":sbz_chem:silicon_crystal", {
 })
 
 for k, v in pairs({ "powder", "ingot" }) do
-    sbz_api.recipe.register_craft {
+    sbz_api.recipe.register_craft({
         type = "crystal_growing",
         output = "sbz_chem:silicon_crystal",
-        items = { ("sbz_chem:silicon_%s 64"):format(v) }
-    }
+        items = { ("sbz_chem:silicon_%s 64"):format(v) },
+    })
 
-    sbz_api.recipe.register_craft {
+    sbz_api.recipe.register_craft({
         type = "crystal_growing",
         output = "sbz_chem:thorium_crystal",
-        items = { ("sbz_chem:thorium_%s 8"):format(v) }
-    }
+        items = { ("sbz_chem:thorium_%s 8"):format(v) },
+    })
 
-    sbz_api.recipe.register_craft {
+    sbz_api.recipe.register_craft({
         type = "crystal_growing",
         output = "sbz_chem:uranium_crystal",
-        items = { ("sbz_chem:uranium_%s 8"):format(v) }
-    }
+        items = { ("sbz_chem:uranium_%s 8"):format(v) },
+    })
 end
 
 -- TODO: make it actually shock,  by that i mean knock back you and give you shocked fx
@@ -126,8 +127,8 @@ core.register_craftitem("sbz_resources:shock_crystal", {
     inventory_image = "shock_crystal.png",
 })
 
-sbz_api.recipe.register_craft {
+sbz_api.recipe.register_craft({
     type = "crystal_growing",
     output = "sbz_resources:shock_crystal",
-    items = { "sbz_bio:shockshroom 9" }
-}
+    items = { "sbz_bio:shockshroom 9" },
+})

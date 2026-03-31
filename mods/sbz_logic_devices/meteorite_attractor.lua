@@ -31,8 +31,7 @@ sbz_api.register_machine("sbz_logic_devices:luanium_attractor", {
             return 0
         else
             if supply > demand + math.abs((attract * 10)) then
-                meta:set_string("infotext",
-                    "Working, power use: " .. math.abs(attract * 10) * 4 .. "Cj")
+                meta:set_string("infotext", "Working, power use: " .. math.abs(attract * 10) * 4 .. "Cj")
                 sbz_api.attract_meteorites(pos, dtime, attract)
             else
                 meta:set_string("infotext", "Not enough power")
@@ -40,21 +39,23 @@ sbz_api.register_machine("sbz_logic_devices:luanium_attractor", {
             return math.floor(math.abs(attract * 10))
         end
     end,
-    action = function() return 0 end,
+    action = function()
+        return 0
+    end,
 })
 
 do -- Luanium Attractor recipe scope
-    local Luanium_Attractor = 'sbz_logic_devices:luanium_attractor'
-    local Lu = 'sbz_resources:luanium'
-    local GA = 'sbz_meteorites:gravitational_attractor'
-    local LC = 'sbz_resources:lua_chip'
-    local GR = 'sbz_meteorites:gravitational_repulsor'
+    local Luanium_Attractor = "sbz_logic_devices:luanium_attractor"
+    local Lu = "sbz_resources:luanium"
+    local GA = "sbz_meteorites:gravitational_attractor"
+    local LC = "sbz_resources:lua_chip"
+    local GR = "sbz_meteorites:gravitational_repulsor"
     core.register_craft({
         output = Luanium_Attractor,
         recipe = {
             { Lu, GA, Lu },
             { Lu, LC, Lu },
             { Lu, GR, Lu },
-        }
+        },
     })
 end

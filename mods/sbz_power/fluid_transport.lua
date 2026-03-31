@@ -81,17 +81,17 @@ core.register_node("sbz_power:fluid_pipe", {
 })
 
 do -- Fluid Pipe recipe scope
-    local Fluid_Pipe = 'sbz_power:fluid_pipe'
+    local Fluid_Pipe = "sbz_power:fluid_pipe"
     local amount = 8
-    local BT = 'pipeworks:tube_1' -- ("Basic Tube" in-game)
-    local CC = 'sbz_resources:compressed_core_dust'
+    local BT = "pipeworks:tube_1" -- ("Basic Tube" in-game)
+    local CC = "sbz_resources:compressed_core_dust"
     core.register_craft({
-        output = Fluid_Pipe .. ' ' .. tostring(amount),
+        output = Fluid_Pipe .. " " .. tostring(amount),
         recipe = {
             { BT, BT, BT },
             { BT, CC, BT },
             { BT, BT, BT },
-        }
+        },
     })
 end
 
@@ -109,8 +109,10 @@ local function liquid_inv_add_item(inv, stack, on_update, pos)
     for i = 1, #inv do
         local inv_stack = inv[i]
         if
-            (inv_stack.name == stack.name or (inv_stack.name == "any" or (inv_stack.can_change_name and inv_stack.count == 0)))
-            and inv_stack.count < max_count_in_each_stack
+            (
+                inv_stack.name == stack.name
+                or (inv_stack.name == "any" or (inv_stack.can_change_name and inv_stack.count == 0))
+            ) and inv_stack.count < max_count_in_each_stack
         then
             local leftover = 0
             inv_stack.count = inv_stack.count + stack.count
@@ -122,9 +124,7 @@ local function liquid_inv_add_item(inv, stack, on_update, pos)
             changed = true
             if inv_stack.name == "any" then inv_stack.name = stack.name end
             if on_update then on_update(pos, inv) end
-            if stack.count == 0 then
-                break
-            end
+            if stack.count == 0 then break end
         end
     end
     return stack, changed
@@ -153,9 +153,7 @@ function fluid_transport.assemble_network(start_pos, frompos)
         local is_storing = core.get_item_group(node, "fluid_pipe_stores") == 1
 
         -- frompos may be nil, no check needed in that case
-        if is_storing and (not frompos or h(current_pos) ~= h(frompos)) then
-            net[#net + 1] = current_pos
-        end
+        if is_storing and (not frompos or h(current_pos) ~= h(frompos)) then net[#net + 1] = current_pos end
 
         if is_conducting then
             add_to_pos2network(current_pos, net_id)
@@ -173,13 +171,9 @@ end
 function fluid_transport.pump(start_pos, liquid_stack, frompos)
     local nets = pos2network[core.hash_node_position(start_pos)]
     local net
-    if nets then
-        net = networks[nets[1] or -1]
-    end
+    if nets then net = networks[nets[1] or -1] end
 
-    if not net or net.dirty then
-        net = networks[fluid_transport.assemble_network(start_pos, frompos)]
-    end
+    if not net or net.dirty then net = networks[fluid_transport.assemble_network(start_pos, frompos)] end
 
     local abort = false
     for _, current_pos in ipairs(net) do
@@ -188,14 +182,14 @@ function fluid_transport.pump(start_pos, liquid_stack, frompos)
         local meta = core.get_meta(current_pos)
         local liquid_inventory = core.deserialize(meta:get_string("liquid_inv"))
         local changed
-        liquid_stack, changed = liquid_inv_add_item(liquid_inventory, liquid_stack,
-            core.registered_nodes[node].on_liquid_inv_update, current_pos)
-        if liquid_stack.count == 0 then
-            abort = true
-        end
-        if changed then
-            meta:set_string("liquid_inv", core.serialize(liquid_inventory))
-        end
+        liquid_stack, changed = liquid_inv_add_item(
+            liquid_inventory,
+            liquid_stack,
+            core.registered_nodes[node].on_liquid_inv_update,
+            current_pos
+        )
+        if liquid_stack.count == 0 then abort = true end
+        if changed then meta:set_string("liquid_inv", core.serialize(liquid_inventory)) end
         if abort then break end
     end
     return liquid_stack
@@ -218,7 +212,7 @@ sbz_api.register_stateful_machine("sbz_power:pump", {
         "pump_output.png",
         "pump_input.png",
         { name = "pump_side.png^[transformFX", animation = animation_def },
-        { name = "pump_side.png",              animation = animation_def },
+        { name = "pump_side.png", animation = animation_def },
     },
     groups = { matter = 1, fluid_pipe_connects = 1, ui_fluid = 1 },
 
@@ -287,11 +281,12 @@ sbz_api.register_stateful_machine("sbz_power:pump", {
             if core.registered_nodes[fromnode].on_liquid_inv_update then
                 core.registered_nodes[fromnode].on_liquid_inv_update(
                     frompos,
-                    core.deserialize(core.get_meta(frompos):get_string("liquid_inv")))
+                    core.deserialize(core.get_meta(frompos):get_string("liquid_inv"))
+                )
             end
             return PUMP_CONSUMPTION
         end
-    end
+    end,
 }, {
     light_source = 3,
 }, {
@@ -300,16 +295,16 @@ sbz_api.register_stateful_machine("sbz_power:pump", {
         [2] = "pump_side.png^[verticalframe:15:1",
         [5] = "pump_side.png^[transformFX^[verticalframe:15:1",
         [6] = "pump_side.png^[verticalframe:15:1",
-    }
+    },
 })
 
 do -- Pump recipe scope
-    local Pump = 'sbz_power:pump_off'
-    local FP = 'sbz_power:fluid_pipe'
-    local AF = 'pipeworks:automatic_filter_injector'
+    local Pump = "sbz_power:pump_off"
+    local FP = "sbz_power:fluid_pipe"
+    local AF = "pipeworks:automatic_filter_injector"
     core.register_craft({
         output = Pump,
-        recipe = { { FP, AF, FP } }
+        recipe = { { FP, AF, FP } },
     })
 end
 
@@ -355,7 +350,7 @@ sbz_api.register_stateful_machine("sbz_power:creative_pump", {
         "creative_pump_side.png^[transformFX",
         "creative_pump_side.png",
     },
-    groups = {matter=1, fluid_pipe_connects=1, ui_fluid=1},
+    groups = { matter = 1, fluid_pipe_connects = 1, ui_fluid = 1 },
 
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         local node = core.get_node(pos)
@@ -373,8 +368,7 @@ sbz_api.register_stateful_machine("sbz_power:creative_pump", {
         meta:set_string("selected_liquid", liquid_list[1])
 
         -- placer may still be nil, it will be checked in the function
-        meta:set_string("formspec",
-            sbz_api.creative_pump_fs(placer, liquid_list, liquid_list[1], 1, true))
+        meta:set_string("formspec", sbz_api.creative_pump_fs(placer, liquid_list, liquid_list[1], 1, true))
     end,
 
     action = function(pos, node, meta, supply, demand)
@@ -397,7 +391,7 @@ sbz_api.register_stateful_machine("sbz_power:creative_pump", {
 
         local liquid = meta:get_string("selected_liquid")
         local flow = meta:get_int("flow")
-        local stack = {name=liquid, count=flow}
+        local stack = { name = liquid, count = flow }
 
         fluid_transport.pump(topos, stack)
 
@@ -407,17 +401,12 @@ sbz_api.register_stateful_machine("sbz_power:creative_pump", {
         end
 
         local def = core.registered_nodes[liquid]
-        meta:set_string("infotext",
-            "Pushing " .. sbz_api.human_readable_liquid(def, liquid))
+        meta:set_string("infotext", "Pushing " .. sbz_api.human_readable_liquid(def, liquid))
         return 0, true
     end,
 
     on_receive_fields = function(pos, _, fields, sender)
-        if (fields.quit and not fields.key_enter_field)
-            or not pipeworks.may_configure(pos, sender)
-        then
-            return
-        end
+        if (fields.quit and not fields.key_enter_field) or not pipeworks.may_configure(pos, sender) then return end
 
         local list = get_liquid_list()
 
@@ -425,8 +414,8 @@ sbz_api.register_stateful_machine("sbz_power:creative_pump", {
         local selected_liquid = meta:get_string("selected_liquid")
         local def = core.registered_nodes[selected_liquid]
 
-        for key,value in pairs(fields) do
-            local match1,match2 = key:match("^item_(.-)__(.*)")
+        for key, value in pairs(fields) do
+            local match1, match2 = key:match("^item_(.-)__(.*)")
             if match2 then
                 -- For security, check again if the node has the group we want
                 -- A non-existent mod/node will return 0 as well,
@@ -465,9 +454,10 @@ sbz_api.register_stateful_machine("sbz_power:creative_pump", {
             end
         end -- no else; allow scroll_value to be nil
 
-        meta:set_string("formspec", sbz_api.creative_pump_fs(
-            sender, list, selected_liquid, flow, is_open, scroll_value
-        ))
+        meta:set_string(
+            "formspec",
+            sbz_api.creative_pump_fs(sender, list, selected_liquid, flow, is_open, scroll_value)
+        )
     end,
 }, {
     light_source = 3,
@@ -487,14 +477,17 @@ core.register_node("sbz_power:fluid_tank", {
     },
     on_construct = function(pos)
         local meta = core.get_meta(pos)
-        meta:set_string("liquid_inv", core.serialize({
-            max_count_in_each_stack = 100, -- 100 buckets
-            [1] = {
-                name = "any",
-                count = 0,
-                can_change_name = true,
-            },
-        }))
+        meta:set_string(
+            "liquid_inv",
+            core.serialize({
+                max_count_in_each_stack = 100, -- 100 buckets
+                [1] = {
+                    name = "any",
+                    count = 0,
+                    can_change_name = true,
+                },
+            })
+        )
         meta:set_string("infotext", "Waiting for a liquid...")
     end,
     on_liquid_inv_update = function(pos, lqinv)
@@ -507,22 +500,22 @@ core.register_node("sbz_power:fluid_tank", {
         local desc = sbz_api.human_readable_liquid(def, lqinv[1].name)
         meta:set_string("infotext", ("Storing %s : %s/%s"):format(desc, lqinv[1].count, lqinv.max_count_in_each_stack))
         meta:set_string("formspec", sbz_api.liquid_storage_fs(lqinv[1].count, lqinv.max_count_in_each_stack))
-    end
+    end,
 })
 
 do -- Fluid Tank recipe scope
-    local Fluid_Tank = 'sbz_power:fluid_tank'
-    local FP = 'sbz_power:fluid_pipe'
-    local St = 'sbz_resources:storinator'
-    local RC = 'sbz_resources:retaining_circuit'
-    local CC = 'sbz_resources:compressed_core_dust'
+    local Fluid_Tank = "sbz_power:fluid_tank"
+    local FP = "sbz_power:fluid_pipe"
+    local St = "sbz_resources:storinator"
+    local RC = "sbz_resources:retaining_circuit"
+    local CC = "sbz_resources:compressed_core_dust"
     core.register_craft({
         output = Fluid_Tank,
         recipe = {
             { FP, St, FP },
             { FP, RC, FP },
-            { FP, CC, FP }
-        }
+            { FP, CC, FP },
+        },
     })
 end
 
@@ -538,14 +531,17 @@ sbz_api.register_stateful_machine("sbz_power:fluid_capturer", {
     groups = { matter = 1, fluid_pipe_connects = 1, fluid_pipe_stores = 1, ui_fluid = 1 },
     on_construct = function(pos)
         local meta = core.get_meta(pos)
-        meta:set_string("liquid_inv", core.serialize({
-            max_count_in_each_stack = 5,
-            [1] = {
-                name = "any",
-                count = 0,
-                can_change_name = false,
-            },
-        }))
+        meta:set_string(
+            "liquid_inv",
+            core.serialize({
+                max_count_in_each_stack = 5,
+                [1] = {
+                    name = "any",
+                    count = 0,
+                    can_change_name = false,
+                },
+            })
+        )
     end,
 
     action = function(pos, node, meta, supply, demand)
@@ -582,27 +578,26 @@ sbz_api.register_stateful_machine("sbz_power:fluid_capturer", {
         meta:set_string("liquid_inv", core.serialize(lqinv))
         return FLUID_CAPTURER_CONSUMPTION
     end,
-
 }, {
     tiles = {
         { name = "fluid_capturer_top.png", animation = animation_def },
-        [3] = { name = "fluid_capturer_side.png", animation = animation_def }
+        [3] = { name = "fluid_capturer_side.png", animation = animation_def },
     },
     light_source = 3,
 })
 
 do -- Fluid Capturer recipe scope
-    local Fluid_Capturer = 'sbz_power:fluid_capturer_off'
-    local EF = 'sbz_chem:empty_fluid_cell'
-    local FP = 'sbz_power:fluid_pipe'
-    local FT = 'sbz_power:fluid_tank'
+    local Fluid_Capturer = "sbz_power:fluid_capturer_off"
+    local EF = "sbz_chem:empty_fluid_cell"
+    local FP = "sbz_power:fluid_pipe"
+    local FT = "sbz_power:fluid_tank"
     core.register_craft({
         output = Fluid_Capturer,
         recipe = {
             { EF },
             { FP },
-            { FT }
-        }
+            { FT },
+        },
     })
 end
 
@@ -617,18 +612,23 @@ sbz_api.register_machine("sbz_power:fluid_cell_filler", {
     groups = { matter = 1, fluid_pipe_connects = 1, fluid_pipe_stores = 1, ui_fluid = 1 },
     on_construct = function(pos)
         local meta = core.get_meta(pos)
-        meta:set_string("liquid_inv", core.serialize({
-            max_count_in_each_stack = 5,
-            [1] = {
-                name = "any",
-                count = 0,
-                can_change_name = false,
-            },
-        }))
+        meta:set_string(
+            "liquid_inv",
+            core.serialize({
+                max_count_in_each_stack = 5,
+                [1] = {
+                    name = "any",
+                    count = 0,
+                    can_change_name = false,
+                },
+            })
+        )
         local inv = meta:get_inventory()
         inv:set_size("input", 1)
         inv:set_size("output", 1)
-        meta:set_string("formspec", [[
+        meta:set_string(
+            "formspec",
+            [[
 formspec_version[7]
 size[8.2,9]
 style_type[list;spacing=.2;size=.8]
@@ -637,13 +637,12 @@ list[context;input;2.5,2;1,1;]
 list[context;output;4.5,2;1,1;]
 list[current_player;main;0.2,5;8,4;]
 listring[context;input]listring[]
-    ]])
+    ]]
+        )
     end,
     allow_metadata_inventory_put = function(pos, listname, index, stack, player)
         if listname == "input" then
-            if stack:get_name() == "sbz_chem:empty_fluid_cell" then
-                return stack:get_count()
-            end
+            if stack:get_name() == "sbz_chem:empty_fluid_cell" then return stack:get_count() end
             return 0
         elseif listname == "output" then
             return 0
@@ -655,15 +654,11 @@ listring[context;input]listring[]
         insert_object = function(pos, node, stack, direction)
             local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
-            if stack:get_name() ~= "sbz_chem:empty_fluid_cell" then
-                return stack
-            end
+            if stack:get_name() ~= "sbz_chem:empty_fluid_cell" then return stack end
             return inv:add_item("input", stack)
         end,
         can_insert = function(pos, node, stack, direction)
-            if stack:get_name() ~= "sbz_chem:empty_fluid_cell" then
-                return false
-            end
+            if stack:get_name() ~= "sbz_chem:empty_fluid_cell" then return false end
             local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
 
@@ -677,8 +672,7 @@ listring[context;input]listring[]
     output_inv = "output",
     action = function(pos, node, meta, supply, demand)
         if supply < demand + FLUID_CELL_FILLER_CONSUMPTION then
-            meta:set_string("infotext", "Not enough power, needs " ..
-                FLUID_CELL_FILLER_CONSUMPTION)
+            meta:set_string("infotext", "Not enough power, needs " .. FLUID_CELL_FILLER_CONSUMPTION)
             return FLUID_CELL_FILLER_CONSUMPTION, false
         end
         local inv = meta:get_inventory()
@@ -719,13 +713,13 @@ listring[context;input]listring[]
 })
 
 do -- Fluid Cell Filler recipe scope
-    local Fluid_Cell_Filler = 'sbz_power:fluid_cell_filler'
-    local EF = 'sbz_chem:empty_fluid_cell'
-    local RA = 'sbz_resources:robotic_arm'
-    local FT = 'sbz_power:fluid_tank'
+    local Fluid_Cell_Filler = "sbz_power:fluid_cell_filler"
+    local EF = "sbz_chem:empty_fluid_cell"
+    local RA = "sbz_resources:robotic_arm"
+    local FT = "sbz_power:fluid_tank"
     core.register_craft({
         output = Fluid_Cell_Filler,
-        recipe = { { EF, RA, FT } }
+        recipe = { { EF, RA, FT } },
     })
 end
 
@@ -735,15 +729,12 @@ local function remove_all_nets_around(pos)
         local nets_at_hpos = pos2network[hpos]
         if nets_at_hpos then
             for k, v in ipairs(nets_at_hpos) do
-                if networks[v] then
-                    networks[v] = nil
-                end
+                if networks[v] then networks[v] = nil end
             end
         end
         pos2network[hpos] = nil
     end, true)
 end
-
 
 core.register_on_mods_loaded(function()
     for name, def in pairs(core.registered_nodes) do
@@ -758,7 +749,7 @@ core.register_on_mods_loaded(function()
                 on_destruct = function(pos)
                     remove_all_nets_around(pos)
                     if og_destruct then return og_destruct(pos) end
-                end
+                end,
             })
         end
     end

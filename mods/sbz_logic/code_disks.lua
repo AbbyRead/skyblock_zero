@@ -1,6 +1,5 @@
 local logic = sbz_api.logic
 
-
 minetest.register_craftitem("sbz_logic:data_disk", {
     description = "Empty Data Disk",
     info_extra = {
@@ -25,27 +24,24 @@ minetest.register_craftitem("sbz_logic:data_disk", {
 
         local deserialized = core.deserialize(stack_meta:get_string("data"))
         if type(deserialized) == "string" then
-            if override_editor then
-                logic.override_editor(target, deserialized)
-            end
-            if override_code then
-                logic.override_code(target, deserialized)
-            end
+            if override_editor then logic.override_editor(target, deserialized) end
+            if override_code then logic.override_code(target, deserialized) end
         end
     end,
     inventory_image = "data_disk.png",
     groups = { sbz_disk = 1, ui_logic = 1 },
 })
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     type = "ele_fab",
     width = 2,
     height = 1,
     output = "sbz_logic:data_disk",
     items = {
-        "sbz_resources:luanium 2", "sbz_resources:retaining_circuit 16"
-    }
-}
+        "sbz_resources:luanium 2",
+        "sbz_resources:retaining_circuit 16",
+    },
+})
 
 function logic.register_system_disk(name, desc, source, punch_editor, punch_code, craft)
     local def = {
@@ -69,14 +65,10 @@ function logic.register_system_disk(name, desc, source, punch_editor, punch_code
             local node = minetest.get_node(target)
             if minetest.get_item_group(node.name, "sbz_luacontroller") ~= 1 then return end
 
-            if punch_editor then
-                logic.override_editor(target, source)
-            end
-            if punch_code then
-                logic.override_code(target, source)
-            end
+            if punch_editor then logic.override_editor(target, source) end
+            if punch_code then logic.override_code(target, source) end
         end,
-        stack_max = 1
+        stack_max = 1,
     }
     minetest.register_craftitem(name, def)
     minetest.register_craft(craft)
@@ -86,12 +78,18 @@ local file = assert(io.open(minetest.get_modpath("sbz_logic") .. "/disks/default
 local default_editor_code = file:read("*a")
 file:close()
 
-logic.register_system_disk("sbz_logic:basic_editor_disk", "Basic Editor Disk\n(Go make your own editor!)",
+logic.register_system_disk(
+    "sbz_logic:basic_editor_disk",
+    "Basic Editor Disk\n(Go make your own editor!)",
     default_editor_code,
-    true, false, {
+    true,
+    false,
+    {
         type = "shapeless",
         output = "sbz_logic:basic_editor_disk",
         recipe = {
-            "sbz_logic:data_disk", "sbz_resources:matter_dust"
-        }
-    })
+            "sbz_logic:data_disk",
+            "sbz_resources:matter_dust",
+        },
+    }
+)

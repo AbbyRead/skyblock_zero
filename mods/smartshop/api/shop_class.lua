@@ -31,7 +31,7 @@ function shop_class:initialize_metadata(player)
     node_class.initialize_metadata(self, player)
 
     local player_name
-    if type(player) == 'string' then
+    if type(player) == "string" then
         player_name = player
     else
         player_name = player:get_player_name()
@@ -40,7 +40,7 @@ function shop_class:initialize_metadata(player)
     local is_admin = player_is_admin(player_name)
 
     self:set_upgraded()
-    self:set_infotext(S('Shop by: @1', player_name))
+    self:set_infotext(S("Shop by: @1", player_name))
     self:set_unlimited(is_admin)
     self:set_strict_meta(true)
     self:set_freebies(false)
@@ -50,10 +50,10 @@ function shop_class:initialize_inventory()
     node_class.initialize_inventory(self)
 
     local inv = self.inv
-    inv:set_size('main', 32)
+    inv:set_size("main", 32)
     for i = 1, 4 do
-        inv:set_size(('give%i'):format(i), 1)
-        inv:set_size(('pay%i'):format(i), 1)
+        inv:set_size(("give%i"):format(i), 1)
+        inv:set_size(("pay%i"):format(i), 1)
     end
 end
 
@@ -64,22 +64,22 @@ function shop_class:is_admin()
 end
 
 function shop_class:set_unlimited(value)
-    self.meta:set_int('unlimited', value and 1 or 0)
-    self.meta:mark_as_private 'unlimited'
+    self.meta:set_int("unlimited", value and 1 or 0)
+    self.meta:mark_as_private("unlimited")
 end
 
 function shop_class:is_unlimited()
-    return self.meta:get_int 'unlimited' == 1
+    return self.meta:get_int("unlimited") == 1
 end
 
 function shop_class:set_send_pos(send_pos)
-    local pos_as_string = send_pos and pos_to_string(send_pos) or ''
-    self.meta:set_string('item_send', pos_as_string)
-    self.meta:mark_as_private 'item_send'
+    local pos_as_string = send_pos and pos_to_string(send_pos) or ""
+    self.meta:set_string("item_send", pos_as_string)
+    self.meta:mark_as_private("item_send")
 end
 
 function shop_class:get_send_pos()
-    local string_as_pos = self.meta:get_string 'item_send'
+    local string_as_pos = self.meta:get_string("item_send")
     return string_to_pos(string_as_pos)
 end
 
@@ -98,13 +98,13 @@ function shop_class:get_send_inv()
 end
 
 function shop_class:set_refill_pos(refill_pos)
-    local pos_as_string = refill_pos and pos_to_string(refill_pos) or ''
-    self.meta:set_string('item_refill', pos_as_string)
-    self.meta:mark_as_private 'item_refill'
+    local pos_as_string = refill_pos and pos_to_string(refill_pos) or ""
+    self.meta:set_string("item_refill", pos_as_string)
+    self.meta:mark_as_private("item_refill")
 end
 
 function shop_class:get_refill_pos()
-    local string_as_pos = self.meta:get_string 'item_refill'
+    local string_as_pos = self.meta:get_string("item_refill")
     return string_to_pos(string_as_pos)
 end
 
@@ -123,35 +123,35 @@ function shop_class:get_refill_inv()
 end
 
 function shop_class:set_upgraded()
-    self.meta:set_string('upgraded', 'true')
-    self.meta:mark_as_private 'upgraded'
+    self.meta:set_string("upgraded", "true")
+    self.meta:mark_as_private("upgraded")
 end
 
 function shop_class:has_upgraded()
-    return self.meta:get 'upgraded' == 'true'
+    return self.meta:get("upgraded") == "true"
 end
 
 function shop_class:set_refund(refund)
     if table_is_empty(refund) then
-        self.meta:set_string('refund', '')
+        self.meta:set_string("refund", "")
     else
-        self.meta:set_string('refund', write_json(refund))
+        self.meta:set_string("refund", write_json(refund))
     end
-    self.meta:mark_as_private 'refund'
+    self.meta:mark_as_private("refund")
 end
 
 function shop_class:get_refund()
-    local refund = self.meta:get 'refund'
+    local refund = self.meta:get("refund")
     return (refund and parse_json(refund)) or {}
 end
 
 function shop_class:has_refund()
-    return not not self.meta:get 'refund'
+    return not not self.meta:get("refund")
 end
 
 function shop_class:set_strict_meta(value)
-    self.meta:set_int('strict_meta', value and 1 or 0)
-    self.meta:mark_as_private 'strict_meta'
+    self.meta:set_int("strict_meta", value and 1 or 0)
+    self.meta:mark_as_private("strict_meta")
 end
 
 function shop_class:is_strict_meta()
@@ -159,16 +159,16 @@ function shop_class:is_strict_meta()
 end
 
 function shop_class:set_freebies(value)
-    self.meta:set_int('freebies', value and 1 or 0)
-    self.meta:mark_as_private 'freebies'
+    self.meta:set_int("freebies", value and 1 or 0)
+    self.meta:mark_as_private("freebies")
 end
 
 function shop_class:allow_freebies()
-    return self.meta:get_int 'freebies' == 1
+    return self.meta:get_int("freebies") == 1
 end
 
 function shop_class:get_purchase_history()
-    local history = self.meta:get 'purchase_history'
+    local history = self.meta:get("purchase_history")
     if history then
         return minetest.deserialize(history) or { index = 0 }
     else
@@ -183,7 +183,7 @@ function shop_class:log_purchase(player, i, mechanic)
     local pay_stack = self:get_pay_stack(i)
 
     smartshop.log(
-        'action',
+        "action",
         "%s bought %q for %q from %s's shop @ %s via %s",
         player_name,
         give_stack:to_string(),
@@ -245,30 +245,30 @@ function shop_class:log_purchase(player, i, mechanic)
         }
     end
 
-    self.meta:set_string('purchase_history', minetest.serialize(history))
-    self.meta:mark_as_private 'purchase_history'
+    self.meta:set_string("purchase_history", minetest.serialize(history))
+    self.meta:mark_as_private("purchase_history")
 end
 
 --------------------
 
 function shop_class:get_pay_stack(i)
     local inv = self.inv
-    local listname = ('pay%i'):format(i)
+    local listname = ("pay%i"):format(i)
     return inv:get_stack(listname, 1)
 end
 
 function shop_class:get_give_stack(i)
     local inv = self.inv
-    local listname = ('give%i'):format(i)
+    local listname = ("give%i"):format(i)
     return inv:get_stack(listname, 1)
 end
 
 --------------------
 
 function shop_class:link_storage(storage, storage_type)
-    if storage_type == 'send' then
+    if storage_type == "send" then
         self:set_send_pos(storage.pos)
-    elseif storage_type == 'refill' then
+    elseif storage_type == "refill" then
         self:set_refill_pos(storage.pos)
     end
 
@@ -281,10 +281,10 @@ function shop_class:get_count(stack, kind)
     local match_meta = self:is_strict_meta()
     local count = node_class.get_count(self, stack, match_meta)
 
-    if kind == 'give' then
+    if kind == "give" then
         local refill = self:get_refill()
         if refill then count = count + refill:get_count(stack, match_meta) end
-    elseif kind == 'pay' then
+    elseif kind == "pay" then
         local send = self:get_send()
         if send then count = count + send:get_count(stack, match_meta) end
     end
@@ -296,14 +296,14 @@ function shop_class:get_all_counts(kind)
     local match_meta = self:is_strict_meta()
     local all_counts = node_class.get_all_counts(self, match_meta)
 
-    if kind == 'give' then
+    if kind == "give" then
         local refill = self:get_refill()
         if refill then
             for key, value in pairs(refill:get_all_counts(match_meta)) do
                 all_counts[key] = (all_counts[key] or 0) + value
             end
         end
-    elseif kind == 'pay' then
+    elseif kind == "pay" then
         local send = self:get_send()
         if send then
             for key, value in pairs(send:get_all_counts(match_meta)) do
@@ -330,7 +330,7 @@ end
 
 function shop_class:can_give_count(i)
     local stack = self:get_give_stack(i)
-    return self:get_count(stack, 'give')
+    return self:get_count(stack, "give")
 end
 
 function shop_class:pay_is_valid(i)
@@ -348,17 +348,17 @@ end
 
 function shop_class:has_pay(i, ignore_storage)
     local stack = self:get_pay_stack(i)
-    return self:contains_item(stack, 'pay', ignore_storage)
+    return self:contains_item(stack, "pay", ignore_storage)
 end
 
 function shop_class:has_pay_count(i)
     local stack = self:get_pay_stack(i)
-    return self:get_count(stack, 'pay')
+    return self:get_count(stack, "pay")
 end
 
 function shop_class:room_for_pay(i)
     local stack = self:get_pay_stack(i)
-    return self:room_for_item(stack, 'pay')
+    return self:room_for_item(stack, "pay")
 end
 
 function shop_class:can_exchange(i)
@@ -366,10 +366,10 @@ function shop_class:can_exchange(i)
     local tmp_inv = self:get_tmp_inv()
     local to_remove = self:get_give_stack(i)
     local count_to_remove = to_remove:get_count()
-    local removed = tmp_inv:remove_item(to_remove, 'give')
+    local removed = tmp_inv:remove_item(to_remove, "give")
     local success = count_to_remove == removed:get_count()
     local to_pay = self:get_pay_stack(i)
-    local leftover = tmp_inv:add_item(to_pay, 'pay')
+    local leftover = tmp_inv:add_item(to_pay, "pay")
     success = success and (leftover:get_count() == 0)
     self:destroy_tmp_inv(tmp_inv)
     return success
@@ -380,10 +380,10 @@ function shop_class:room_for_item(stack, kind)
 
     if node_class.room_for_item(self, stack) then return true end
 
-    if kind == 'give' then
+    if kind == "give" then
         local refill = self:get_refill()
         return refill and refill:room_for_item(stack)
-    elseif kind == 'pay' then
+    elseif kind == "pay" then
         local send = self:get_send()
         return send and send:room_for_item(stack)
     end
@@ -392,10 +392,10 @@ end
 function shop_class:add_item(stack, kind)
     if self:is_unlimited() then return ItemStack() end
 
-    if kind == 'give' then
+    if kind == "give" then
         local refill = self:get_refill()
         if refill and refill:room_for_item(stack) then return refill:add_item(stack) end
-    elseif kind == 'pay' then
+    elseif kind == "pay" then
         local send = self:get_send()
         if send and send:room_for_item(stack) then return send:add_item(stack) end
     end
@@ -411,10 +411,10 @@ function shop_class:contains_item(stack, kind, ignore_storage)
     if node_class.contains_item(self, stack, match_meta) then return true end
 
     if not ignore_storage then
-        if kind == 'give' then
+        if kind == "give" then
             local refill = self:get_refill()
             return refill and refill:contains_item(stack, match_meta)
-        elseif kind == 'pay' then
+        elseif kind == "pay" then
             local send = self:get_send()
             return send and send:contains_item(stack, match_meta)
         end
@@ -428,10 +428,10 @@ function shop_class:remove_item(stack, kind)
 
     local strict_meta = self:is_strict_meta()
 
-    if kind == 'give' then
+    if kind == "give" then
         local refill = self:get_refill()
         if refill and refill:contains_item(stack, strict_meta) then return refill:remove_item(stack, strict_meta) end
-    elseif kind == 'pay' then
+    elseif kind == "pay" then
         local send = self:get_send()
         if send and send:contains_item(stack, strict_meta) then return send:remove_item(stack, strict_meta) end
     end
@@ -480,7 +480,7 @@ end
 
 local function get_buy_index(pressed)
     for i = 1, 4 do
-        if pressed['buy' .. i .. 'a'] or pressed['buy' .. i .. 'b'] then return i end
+        if pressed["buy" .. i .. "a"] or pressed["buy" .. i .. "b"] then return i end
     end
 end
 
@@ -500,27 +500,27 @@ function shop_class:receive_fields(player, fields)
             self:show_formspec(player)
         elseif fields.tsend then
             api.close_formspec(player)
-            api.start_storage_linking(player, self, 'send')
+            api.start_storage_linking(player, self, "send")
         elseif fields.trefill then
             api.close_formspec(player)
-            api.start_storage_linking(player, self, 'refill')
+            api.start_storage_linking(player, self, "refill")
         elseif fields.customer then
             self:show_formspec(player, true)
         else
             if fields.is_unlimited and player_is_admin(player) then
-                self:set_unlimited(fields.is_unlimited == 'true')
+                self:set_unlimited(fields.is_unlimited == "true")
                 changed = true
             end
             if fields.strict_meta then
-                self:set_strict_meta(fields.strict_meta == 'true')
+                self:set_strict_meta(fields.strict_meta == "true")
                 changed = true
             end
             if fields.private then
-                self:set_private(fields.private == 'true')
+                self:set_private(fields.private == "true")
                 changed = true
             end
             if fields.freebies then
-                self:set_freebies(fields.freebies == 'true')
+                self:set_freebies(fields.freebies == "true")
                 changed = true
             end
         end
@@ -547,24 +547,24 @@ function shop_class:get_info_line(i)
     local description
 
     if self:is_strict_meta() then
-        description = get_safe_short_description(give):gsub('%%', '%%%%')
+        description = get_safe_short_description(give):gsub("%%", "%%%%")
     else
-        description = get_safe_short_description(give:get_name()):gsub('%%', '%%%%')
+        description = get_safe_short_description(give:get_name()):gsub("%%", "%%%%")
     end
 
     local count = give:get_count()
-    if count > 1 then description = ('%s*%i'):format(description, count) end
+    if count > 1 then description = ("%s*%i"):format(description, count) end
 
-    if self:is_unlimited() then return ('(∞) %s'):format(description) end
+    if self:is_unlimited() then return ("(∞) %s"):format(description) end
 
     local give_count = self:can_give_count(i)
     if give_count == 0 then return end
-    return ('(%i) %s'):format(give_count, description)
+    return ("(%i) %s"):format(give_count, description)
 end
 
 function shop_class:update_info()
     local owner = self:get_owner()
-    local lines = { S('(Smartshop by @1)', owner) }
+    local lines = { S("(Smartshop by @1)", owner) }
 
     local info_lines = {}
     for i = 1, 4 do
@@ -574,27 +574,27 @@ function shop_class:update_info()
 
     if #info_lines == 0 then
         local variant = self:compute_variant()
-        if variant == 'smartshop:shop_full' then
-            table.insert(lines, S 'This shop is over-full.')
-        elseif variant == 'smartshop:shop_empty' then
-            table.insert(lines, S 'This shop is sold out.')
+        if variant == "smartshop:shop_full" then
+            table.insert(lines, S("This shop is over-full."))
+        elseif variant == "smartshop:shop_empty" then
+            table.insert(lines, S("This shop is sold out."))
         else
-            table.insert(lines, S 'This shop is not configured.')
+            table.insert(lines, S("This shop is not configured."))
         end
     else
         table.insert_all(lines, info_lines)
     end
 
-    self:set_infotext(table.concat(lines, '\n'))
+    self:set_infotext(table.concat(lines, "\n"))
 end
 
 function shop_class:can_give(i, ignore_storage)
     local give = self:get_give_stack(i)
-    return self:contains_item(give, 'give', ignore_storage)
+    return self:contains_item(give, "give", ignore_storage)
 end
 
 function shop_class:compute_variant()
-    if self:is_unlimited() then return 'smartshop:shop_admin' end
+    if self:is_unlimited() then return "smartshop:shop_admin" end
 
     local n_total = 4
     local n_have_give = 0
@@ -613,18 +613,18 @@ function shop_class:compute_variant()
 
     if n_total == 0 then
         -- unconfigured shop
-        return 'smartshop:shop'
+        return "smartshop:shop"
     elseif n_have_give ~= n_total then
         -- something is sold out
-        return 'smartshop:shop_empty'
+        return "smartshop:shop_empty"
     elseif n_have_pay > 0 then
-        return 'smartshop:shop_used'
+        return "smartshop:shop_used"
     elseif n_can_exchange ~= n_total then
         -- something can't be bought
-        return 'smartshop:shop_full'
+        return "smartshop:shop_full"
     else
         -- shop is ready for use
-        return 'smartshop:shop'
+        return "smartshop:shop"
     end
 end
 
@@ -660,7 +660,7 @@ end
 function shop_class:allow_metadata_inventory_put(listname, index, stack, player)
     if node_class.allow_metadata_inventory_put(self, listname, index, stack, player) == 0 then
         return 0
-    elseif listname == 'main' then
+    elseif listname == "main" then
         return stack:get_count()
     else
         -- interacting with give/pay slots
@@ -686,14 +686,14 @@ end
 function shop_class:allow_metadata_inventory_take(listname, index, stack, player)
     if node_class.allow_metadata_inventory_take(self, listname, index, stack, player) == 0 then
         return 0
-    elseif listname == 'main' then
+    elseif listname == "main" then
         return stack:get_count()
     else
         local inv = self.inv
         local cur_stack = inv:get_stack(listname, index)
         local new_count = math.max(0, cur_stack:get_count() - stack:get_count())
         if new_count == 0 then
-            cur_stack = ItemStack ''
+            cur_stack = ItemStack("")
         else
             cur_stack:set_count(new_count)
         end
@@ -705,14 +705,14 @@ end
 function shop_class:allow_metadata_inventory_move(from_list, from_index, to_list, to_index, count, player)
     if node_class.allow_metadata_inventory_move(self, from_list, from_index, to_list, to_index, count, player) == 0 then
         return 0
-    elseif from_list == 'main' and to_list == 'main' then
+    elseif from_list == "main" and to_list == "main" then
         return count
-    elseif from_list == 'main' then
+    elseif from_list == "main" then
         local inv = self.inv
         local stack = inv:get_stack(from_list, from_index)
         stack:set_count(count)
         return self:allow_metadata_inventory_put(to_list, to_index, stack, player)
-    elseif to_list == 'main' then
+    elseif to_list == "main" then
         local inv = self.inv
         local stack = inv:get_stack(to_list, to_index)
         stack:set_count(count)
@@ -723,11 +723,11 @@ function shop_class:allow_metadata_inventory_move(from_list, from_index, to_list
 end
 
 function shop_class:on_metadata_inventory_put(listname, index, stack, player)
-    if listname == 'main' then node_class.on_metadata_inventory_put(self, listname, index, stack, player) end
+    if listname == "main" then node_class.on_metadata_inventory_put(self, listname, index, stack, player) end
 end
 
 function shop_class:on_metadata_inventory_take(listname, index, stack, player)
-    if listname == 'main' then node_class.on_metadata_inventory_take(self, listname, index, stack, player) end
+    if listname == "main" then node_class.on_metadata_inventory_take(self, listname, index, stack, player) end
 end
 
 --------------------

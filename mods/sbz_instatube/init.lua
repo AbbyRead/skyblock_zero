@@ -89,14 +89,14 @@ sbz_api.instatube.create_instatube_network = function(start_pos, ordering)
         if not seen[hash(pos)] then
             seen[hash(pos)] = true
             local node = get_or_load_node(pos)
-            local is_wire = IG(node.name, 'instatube') == 1
-            local is_receiver = IG(node.name, 'tubedevice') == 1
+            local is_wire = IG(node.name, "instatube") == 1
+            local is_receiver = IG(node.name, "tubedevice") == 1
             if is_wire then
                 local should_enqueue = true
 
                 if special_insert_logic[node.name] then
                     local val = special_insert_logic[node.name](pos, node, dir)
-                    if type(val) == 'table' then -- means its a teleport tube of some kind
+                    if type(val) == "table" then -- means its a teleport tube of some kind
                         if val.x then -- vector
                             rope = iter_around(val, rope, filter_logic, added_priority, seen, net_id)
                             seen[hash(val)] = true
@@ -132,8 +132,8 @@ sbz_api.instatube.create_instatube_network = function(start_pos, ordering)
                 local def = regnodes[node.name]
                 if not def.tube then
                     core.log(
-                        'error',
-                        'This node: '
+                        "error",
+                        "This node: "
                             .. node.name
                             .. " does have the tubedevice group but doesn't have a tube={} table, REPORT THIS AS A BUG IF YOU SEE THIS! (no need for extra steps, just send need the name of the node, and that it came from here)"
                     )
@@ -166,19 +166,19 @@ end
 local function wire(len, stretch_to)
     local full = 0.5
     local base_box = { -len, -len, -len, len, len, len }
-    if stretch_to == 'top' then
+    if stretch_to == "top" then
         base_box[5] = full
-    elseif stretch_to == 'bottom' then
+    elseif stretch_to == "bottom" then
         base_box[2] = -full
-    elseif stretch_to == 'front' then
+    elseif stretch_to == "front" then
         base_box[3] = -full
-    elseif stretch_to == 'back' then
+    elseif stretch_to == "back" then
         base_box[6] = full
-    elseif stretch_to == 'right' then
+    elseif stretch_to == "right" then
         base_box[4] = full
-    elseif stretch_to == 'left' then
+    elseif stretch_to == "left" then
         base_box[1] = -full
-    elseif stretch_to == 'left+right' then -- special :D
+    elseif stretch_to == "left+right" then -- special :D
         base_box[4] = full
         base_box[1] = -full
     end
@@ -203,9 +203,9 @@ local instatube_insert_object = function(pos, _, stack, _, owner, ordering)
         network = instatube.networks[net_id]
     end
     local machines = network.machines
-    if ordering == 'randomized' then
+    if ordering == "randomized" then
         table.shuffle(machines)
-    elseif ordering == 'cycle' then
+    elseif ordering == "cycle" then
         local meta = core.get_meta(pos)
         local shifted_table = {}
         local len = #machines
@@ -215,9 +215,9 @@ local instatube_insert_object = function(pos, _, stack, _, owner, ordering)
         end
         network.machines = shifted_table
         machines = shifted_table
-        local cycle = meta:get_int 'cycle'
-        meta:set_string('infotext', 'Cycle #' .. (cycle % len))
-        meta:set_int('cycle', (cycle + 1) % len)
+        local cycle = meta:get_int("cycle")
+        meta:set_string("infotext", "Cycle #" .. (cycle % len))
+        meta:set_int("cycle", (cycle + 1) % len)
     end
     -- next up... machines!
 
@@ -305,20 +305,20 @@ local wrap_instatube_insert_object = function(ordering)
 end
 
 core.register_node(
-    'sbz_instatube:instant_tube',
-    unifieddyes.def {
+    "sbz_instatube:instant_tube",
+    unifieddyes.def({
         description = S("Instatube"),
         sounds = sbz_audio.glass(),
-        connects_to = { 'sbz_instatube:instant_tube', 'group:tubedevice', 'pipeworks:automatic_filter_injector' },
-        info_extra = { 'Deliver items in record time! (Also less lag and less weird behavior!)' },
-        connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
-        paramtype2 = 'color',
+        connects_to = { "sbz_instatube:instant_tube", "group:tubedevice", "pipeworks:automatic_filter_injector" },
+        info_extra = { "Deliver items in record time! (Also less lag and less weird behavior!)" },
+        connect_sides = { "top", "bottom", "front", "left", "back", "right" },
+        paramtype2 = "color",
         light_source = 5,
-        tiles = { 'instatube.png' },
+        tiles = { "instatube.png" },
         after_place_node = pipeworks.after_place,
         after_dig_node = pipeworks.after_dig,
-        drawtype = 'nodebox',
-        paramtype = 'light',
+        drawtype = "nodebox",
+        paramtype = "light",
         sunlight_propagates = true,
 
         groups = {
@@ -332,42 +332,42 @@ core.register_node(
         },
 
         node_box = {
-            type = 'connected',
+            type = "connected",
             disconnected = wire(wire_size),
-            connect_top = wire(wire_size, 'top'),
-            connect_bottom = wire(wire_size, 'bottom'),
-            connect_front = wire(wire_size, 'front'),
-            connect_back = wire(wire_size, 'back'),
-            connect_left = wire(wire_size, 'left'),
-            connect_right = wire(wire_size, 'right'),
+            connect_top = wire(wire_size, "top"),
+            connect_bottom = wire(wire_size, "bottom"),
+            connect_front = wire(wire_size, "front"),
+            connect_back = wire(wire_size, "back"),
+            connect_left = wire(wire_size, "left"),
+            connect_right = wire(wire_size, "right"),
         },
-        use_texture_alpha = 'clip',
+        use_texture_alpha = "clip",
         tube = {
             connect_sides = { front = 1, back = 1, left = 1, right = 1, top = 1, bottom = 1 },
             insert_object = instatube_insert_object,
             can_insert = instatube_can_insert,
             priority = 75,
         },
-    }
+    })
 )
 
 core.register_node(
-    'sbz_instatube:one_way_instatube',
-    unifieddyes.def {
+    "sbz_instatube:one_way_instatube",
+    unifieddyes.def({
         description = S("One Way Instatube"),
         sounds = sbz_audio.glass(),
         tiles = {
-            'one_way_instatube.png^[transformFX',
-            'one_way_instatube.png^[transformFX',
-            'instatube.png',
-            'instatube.png',
-            'one_way_instatube.png',
-            'one_way_instatube.png^[transformFX',
+            "one_way_instatube.png^[transformFX",
+            "one_way_instatube.png^[transformFX",
+            "instatube.png",
+            "instatube.png",
+            "one_way_instatube.png",
+            "one_way_instatube.png^[transformFX",
         },
         light_source = 5,
-        drawtype = 'nodebox',
-        paramtype = 'light',
-        paramtype2 = 'colorfacedir',
+        drawtype = "nodebox",
+        paramtype = "light",
+        paramtype2 = "colorfacedir",
         after_place_node = pipeworks.after_place,
         after_dig_node = pipeworks.after_dig,
         groups = {
@@ -380,10 +380,10 @@ core.register_node(
             tubedevice = 1,
         },
         node_box = {
-            type = 'fixed',
-            fixed = wire(wire_size, 'left+right'),
+            type = "fixed",
+            fixed = wire(wire_size, "left+right"),
         },
-        use_texture_alpha = 'clip',
+        use_texture_alpha = "clip",
         tube = {
             connect_sides = { left = 1, right = 1 },
             can_go = function(pos, node, stack, velocity, owner)
@@ -398,34 +398,34 @@ core.register_node(
         on_rotate = function(pos, ...)
             return pipeworks.on_rotate(pos, ...)
         end,
-    }
+    })
 )
 -- i hope indexing this is faster than indexing node def
-special_insert_logic['sbz_instatube:one_way_instatube'] = function(pos, node, dir)
+special_insert_logic["sbz_instatube:one_way_instatube"] = function(pos, node, dir)
     return vector.equals(pipeworks.facedir_to_right_dir(node.param2), dir)
 end
 
 -- now the item filter
 
 core.register_node(
-    'sbz_instatube:item_filter',
-    unifieddyes.def {
+    "sbz_instatube:item_filter",
+    unifieddyes.def({
         description = S("Instatube Item Filter"),
-        connects_to = { 'group:tubedevice', 'pipeworks:automatic_filter_injector' },
-        connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
-        paramtype2 = 'color',
+        connects_to = { "group:tubedevice", "pipeworks:automatic_filter_injector" },
+        connect_sides = { "top", "bottom", "front", "left", "back", "right" },
+        paramtype2 = "color",
         light_source = 5,
-        tiles = { 'instatube_item_filter.png' },
+        tiles = { "instatube_item_filter.png" },
         after_place_node = pipeworks.after_place,
         after_dig_node = pipeworks.after_dig,
-        drawtype = 'nodebox',
-        paramtype = 'light',
+        drawtype = "nodebox",
+        paramtype = "light",
         sunlight_propagates = true,
         on_construct = function(pos)
             local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             meta:set_string(
-                'formspec',
+                "formspec",
                 [[
 formspec_version[8]
 size[10.2,8.2]
@@ -434,7 +434,7 @@ list[current_player;main;0.22,3;8,4;]
 listring[]
 ]]
             )
-            inv:set_size('filter', 5) -- only has virtual items, not real items
+            inv:set_size("filter", 5) -- only has virtual items, not real items
         end,
         groups = {
             matter = 1,
@@ -446,16 +446,16 @@ listring[]
             tubedevice = 1,
         },
         node_box = {
-            type = 'connected',
+            type = "connected",
             disconnected = wire(wire_size),
-            connect_top = wire(wire_size, 'top'),
-            connect_bottom = wire(wire_size, 'bottom'),
-            connect_front = wire(wire_size, 'front'),
-            connect_back = wire(wire_size, 'back'),
-            connect_left = wire(wire_size, 'left'),
-            connect_right = wire(wire_size, 'right'),
+            connect_top = wire(wire_size, "top"),
+            connect_bottom = wire(wire_size, "bottom"),
+            connect_front = wire(wire_size, "front"),
+            connect_back = wire(wire_size, "back"),
+            connect_left = wire(wire_size, "left"),
+            connect_right = wire(wire_size, "right"),
         },
-        use_texture_alpha = 'clip',
+        use_texture_alpha = "clip",
         tube = {
             connect_sides = { front = 1, back = 1, left = 1, right = 1, top = 1, bottom = 1 },
             insert_object = instatube_insert_object,
@@ -472,25 +472,25 @@ listring[]
         allow_metadata_inventory_take = function(pos, listname, index, stack, player)
             if not pipeworks.may_configure(pos, player) then return 0 end
             local inv = core.get_meta(pos):get_inventory()
-            inv:set_stack(listname, index, ItemStack '')
+            inv:set_stack(listname, index, ItemStack(""))
             return 0
         end,
         allow_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
             if not pipeworks.may_configure(pos, player) then return 0 end
             local inv = core.get_meta(pos):get_inventory()
-            inv:set_stack(from_list, from_index, ItemStack '')
+            inv:set_stack(from_list, from_index, ItemStack(""))
             return 0
         end,
-    }
+    })
 )
 
-local filtlist_cache = sbz_api.make_cache('filtlist_cache', 0)
+local filtlist_cache = sbz_api.make_cache("filtlist_cache", 0)
 
-instatube.special_filter_logic['sbz_instatube:item_filter'] = function(pos, node, dir, stack)
+instatube.special_filter_logic["sbz_instatube:item_filter"] = function(pos, node, dir, stack)
     local filtlist = filtlist_cache.data[hash(pos)]
     if not filtlist then
         local inv = core.get_meta(pos):get_inventory()
-        filtlist_cache.data[hash(pos)] = inv:get_list 'filter'
+        filtlist_cache.data[hash(pos)] = inv:get_list("filter")
         filtlist = filtlist_cache.data[hash(pos)]
         local fstack
         for i = 1, 5 do
@@ -512,19 +512,19 @@ instatube.special_filter_logic['sbz_instatube:item_filter'] = function(pos, node
 end
 
 core.register_node(
-    'sbz_instatube:high_priority_instant_tube',
-    unifieddyes.def {
+    "sbz_instatube:high_priority_instant_tube",
+    unifieddyes.def({
         description = S("High Priority Instatube"),
         sounds = sbz_audio.glass(),
-        connects_to = { 'group:tubedevice', 'pipeworks:automatic_filter_injector' },
-        connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
-        paramtype2 = 'color',
+        connects_to = { "group:tubedevice", "pipeworks:automatic_filter_injector" },
+        connect_sides = { "top", "bottom", "front", "left", "back", "right" },
+        paramtype2 = "color",
         light_source = 5,
-        tiles = { 'high_priority_instatube.png' },
+        tiles = { "high_priority_instatube.png" },
         after_place_node = pipeworks.after_place,
         after_dig_node = pipeworks.after_dig,
-        drawtype = 'nodebox',
-        paramtype = 'light',
+        drawtype = "nodebox",
+        paramtype = "light",
         sunlight_propagates = true,
 
         groups = {
@@ -538,40 +538,40 @@ core.register_node(
         },
 
         node_box = {
-            type = 'connected',
+            type = "connected",
             disconnected = wire(wire_size),
-            connect_top = wire(wire_size, 'top'),
-            connect_bottom = wire(wire_size, 'bottom'),
-            connect_front = wire(wire_size, 'front'),
-            connect_back = wire(wire_size, 'back'),
-            connect_left = wire(wire_size, 'left'),
-            connect_right = wire(wire_size, 'right'),
+            connect_top = wire(wire_size, "top"),
+            connect_bottom = wire(wire_size, "bottom"),
+            connect_front = wire(wire_size, "front"),
+            connect_back = wire(wire_size, "back"),
+            connect_left = wire(wire_size, "left"),
+            connect_right = wire(wire_size, "right"),
         },
-        use_texture_alpha = 'clip',
+        use_texture_alpha = "clip",
         tube = {
             connect_sides = { front = 1, back = 1, left = 1, right = 1, top = 1, bottom = 1 },
             insert_object = instatube_insert_object,
             priority = 150,
         },
-    }
+    })
 )
-instatube.special_priority['sbz_instatube:high_priority_instant_tube'] = 150
+instatube.special_priority["sbz_instatube:high_priority_instant_tube"] = 150
 
 core.register_node(
-    'sbz_instatube:low_priority_instant_tube',
-    unifieddyes.def {
+    "sbz_instatube:low_priority_instant_tube",
+    unifieddyes.def({
         description = S("Low Priority Instatube"),
         sounds = sbz_audio.glass(),
         info_extra = "Can't be used with normal tubes, but with instatubes it works fine.",
-        connects_to = { 'group:tubedevice', 'pipeworks:automatic_filter_injector' },
-        connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
-        paramtype2 = 'color',
+        connects_to = { "group:tubedevice", "pipeworks:automatic_filter_injector" },
+        connect_sides = { "top", "bottom", "front", "left", "back", "right" },
+        paramtype2 = "color",
         light_source = 5,
-        tiles = { 'low_priority_instatube.png' },
+        tiles = { "low_priority_instatube.png" },
         after_place_node = pipeworks.after_place,
         after_dig_node = pipeworks.after_dig,
-        drawtype = 'nodebox',
-        paramtype = 'light',
+        drawtype = "nodebox",
+        paramtype = "light",
         sunlight_propagates = true,
 
         groups = {
@@ -585,24 +585,24 @@ core.register_node(
         },
 
         node_box = {
-            type = 'connected',
+            type = "connected",
             disconnected = wire(wire_size),
-            connect_top = wire(wire_size, 'top'),
-            connect_bottom = wire(wire_size, 'bottom'),
-            connect_front = wire(wire_size, 'front'),
-            connect_back = wire(wire_size, 'back'),
-            connect_left = wire(wire_size, 'left'),
-            connect_right = wire(wire_size, 'right'),
+            connect_top = wire(wire_size, "top"),
+            connect_bottom = wire(wire_size, "bottom"),
+            connect_front = wire(wire_size, "front"),
+            connect_back = wire(wire_size, "back"),
+            connect_left = wire(wire_size, "left"),
+            connect_right = wire(wire_size, "right"),
         },
-        use_texture_alpha = 'clip',
+        use_texture_alpha = "clip",
         tube = {
             connect_sides = { front = 1, back = 1, left = 1, right = 1, top = 1, bottom = 1 },
             insert_object = instatube_insert_object,
             priority = -150,
         },
-    }
+    })
 )
-instatube.special_priority['sbz_instatube:low_priority_instant_tube'] = -150
+instatube.special_priority["sbz_instatube:low_priority_instant_tube"] = -150
 
 local function remove_all_nets_around(pos)
     iterate_around_pos(pos, function(ipos)
@@ -620,20 +620,20 @@ end
 
 sbz_api.instatube.remove_all_nets_around = remove_all_nets_around
 core.register_node(
-    'sbz_instatube:teleport_instant_tube',
-    unifieddyes.def {
+    "sbz_instatube:teleport_instant_tube",
+    unifieddyes.def({
         description = S("Teleport Instatube"),
         sounds = sbz_audio.glass(),
-        info_extra = { 'Links to all teleport tubes in a channel at once.' },
-        connects_to = { 'group:tubedevice', 'pipeworks:automatic_filter_injector' },
-        connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
-        paramtype2 = 'color',
+        info_extra = { "Links to all teleport tubes in a channel at once." },
+        connects_to = { "group:tubedevice", "pipeworks:automatic_filter_injector" },
+        connect_sides = { "top", "bottom", "front", "left", "back", "right" },
+        paramtype2 = "color",
         light_source = 5,
-        tiles = { 'teleport_instatube.png' },
+        tiles = { "teleport_instatube.png" },
         after_place_node = pipeworks.after_place,
         after_dig_node = pipeworks.after_dig,
-        drawtype = 'nodebox',
-        paramtype = 'light',
+        drawtype = "nodebox",
+        paramtype = "light",
         sunlight_propagates = true,
 
         groups = {
@@ -648,20 +648,20 @@ core.register_node(
         },
 
         node_box = {
-            type = 'connected',
+            type = "connected",
             disconnected = wire(wire_size),
-            connect_top = wire(wire_size, 'top'),
-            connect_bottom = wire(wire_size, 'bottom'),
-            connect_front = wire(wire_size, 'front'),
-            connect_back = wire(wire_size, 'back'),
-            connect_left = wire(wire_size, 'left'),
-            connect_right = wire(wire_size, 'right'),
+            connect_top = wire(wire_size, "top"),
+            connect_bottom = wire(wire_size, "bottom"),
+            connect_front = wire(wire_size, "front"),
+            connect_back = wire(wire_size, "back"),
+            connect_left = wire(wire_size, "left"),
+            connect_right = wire(wire_size, "right"),
         },
-        use_texture_alpha = 'clip',
+        use_texture_alpha = "clip",
         -- how convenient, almost like i modified pipeworks for this or something
         on_construct = function(pos)
             local meta = core.get_meta(pos)
-            meta:set_int('can_receive', 1) -- Enabled by default
+            meta:set_int("can_receive", 1) -- Enabled by default
             pipeworks.tptube.update_meta(meta)
         end,
         on_logic_send = function(pos, msg, sender)
@@ -678,13 +678,13 @@ core.register_node(
             insert_object = instatube_insert_object,
             priority = 80,
         },
-    }
+    })
 )
 
-instatube.special_insert_logic['sbz_instatube:teleport_instant_tube'] = function(pos)
+instatube.special_insert_logic["sbz_instatube:teleport_instant_tube"] = function(pos)
     local meta = core.get_meta(pos)
-    local channel = meta:get_string 'channel'
-    if channel == '' then return true end
+    local channel = meta:get_string("channel")
+    if channel == "" then return true end
     local receivers = pipeworks.tptube.get_receivers(pos, channel)
     if #receivers == 0 then return true end
     return receivers
@@ -692,28 +692,28 @@ end
 
 mesecon.register_on_mvps_move(function(moved_nodes)
     for _, n in ipairs(moved_nodes) do
-        if n.node.name == 'sbz_instatube:teleport_instant_tube' then
+        if n.node.name == "sbz_instatube:teleport_instant_tube" then
             local meta = core.get_meta(n.pos)
             pipeworks.tptube.remove_tube(n.oldpos)
-            pipeworks.tptube.set_tube(n.pos, meta:get_string 'channel', meta:get_int 'can_receive')
+            pipeworks.tptube.set_tube(n.pos, meta:get_string("channel"), meta:get_int("can_receive"))
         end
     end
 end)
 
 core.register_node(
-    'sbz_instatube:randomized_input_instant_tube',
-    unifieddyes.def {
+    "sbz_instatube:randomized_input_instant_tube",
+    unifieddyes.def({
         description = S("Randomized Input Instatube"),
         sounds = sbz_audio.glass(),
-        connects_to = { 'group:tubedevice', 'pipeworks:automatic_filter_injector' },
-        connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
-        paramtype2 = 'color',
+        connects_to = { "group:tubedevice", "pipeworks:automatic_filter_injector" },
+        connect_sides = { "top", "bottom", "front", "left", "back", "right" },
+        paramtype2 = "color",
         light_source = 5,
-        tiles = { 'randomized_input_instatube.png' },
+        tiles = { "randomized_input_instatube.png" },
         after_place_node = pipeworks.after_place,
         after_dig_node = pipeworks.after_dig,
-        drawtype = 'nodebox',
-        paramtype = 'light',
+        drawtype = "nodebox",
+        paramtype = "light",
         sunlight_propagates = true,
 
         groups = {
@@ -727,39 +727,39 @@ core.register_node(
         },
 
         node_box = {
-            type = 'connected',
+            type = "connected",
             disconnected = wire(wire_size),
-            connect_top = wire(wire_size, 'top'),
-            connect_bottom = wire(wire_size, 'bottom'),
-            connect_front = wire(wire_size, 'front'),
-            connect_back = wire(wire_size, 'back'),
-            connect_left = wire(wire_size, 'left'),
-            connect_right = wire(wire_size, 'right'),
+            connect_top = wire(wire_size, "top"),
+            connect_bottom = wire(wire_size, "bottom"),
+            connect_front = wire(wire_size, "front"),
+            connect_back = wire(wire_size, "back"),
+            connect_left = wire(wire_size, "left"),
+            connect_right = wire(wire_size, "right"),
         },
-        use_texture_alpha = 'clip',
+        use_texture_alpha = "clip",
         tube = {
             connect_sides = { front = 1, back = 1, left = 1, right = 1, top = 1, bottom = 1 },
-            insert_object = wrap_instatube_insert_object 'randomized',
+            insert_object = wrap_instatube_insert_object("randomized"),
             priority = 75,
         },
-    }
+    })
 )
 
 core.register_node(
-    'sbz_instatube:cycling_input_instant_tube',
-    unifieddyes.def {
+    "sbz_instatube:cycling_input_instant_tube",
+    unifieddyes.def({
         description = S("Cycling Input Instatube"),
         sounds = sbz_audio.glass(),
-        connects_to = { 'group:tubedevice', 'pipeworks:automatic_filter_injector' },
-        info_extra = { '' },
-        connect_sides = { 'top', 'bottom', 'front', 'left', 'back', 'right' },
-        paramtype2 = 'color',
+        connects_to = { "group:tubedevice", "pipeworks:automatic_filter_injector" },
+        info_extra = { "" },
+        connect_sides = { "top", "bottom", "front", "left", "back", "right" },
+        paramtype2 = "color",
         light_source = 5,
-        tiles = { 'cycling_input_instatube.png' },
+        tiles = { "cycling_input_instatube.png" },
         after_place_node = pipeworks.after_place,
         after_dig_node = pipeworks.after_dig,
-        drawtype = 'nodebox',
-        paramtype = 'light',
+        drawtype = "nodebox",
+        paramtype = "light",
         sunlight_propagates = true,
 
         groups = {
@@ -773,29 +773,29 @@ core.register_node(
         },
 
         node_box = {
-            type = 'connected',
+            type = "connected",
             disconnected = wire(wire_size),
-            connect_top = wire(wire_size, 'top'),
-            connect_bottom = wire(wire_size, 'bottom'),
-            connect_front = wire(wire_size, 'front'),
-            connect_back = wire(wire_size, 'back'),
-            connect_left = wire(wire_size, 'left'),
-            connect_right = wire(wire_size, 'right'),
+            connect_top = wire(wire_size, "top"),
+            connect_bottom = wire(wire_size, "bottom"),
+            connect_front = wire(wire_size, "front"),
+            connect_back = wire(wire_size, "back"),
+            connect_left = wire(wire_size, "left"),
+            connect_right = wire(wire_size, "right"),
         },
-        use_texture_alpha = 'clip',
+        use_texture_alpha = "clip",
         tube = {
             connect_sides = { front = 1, back = 1, left = 1, right = 1, top = 1, bottom = 1 },
-            insert_object = wrap_instatube_insert_object 'cycle',
+            insert_object = wrap_instatube_insert_object("cycle"),
             priority = 75,
         },
-    }
+    })
 )
 
-dofile(core.get_modpath 'sbz_instatube' .. '/recipes.lua')
+dofile(core.get_modpath("sbz_instatube") .. "/recipes.lua")
 
 core.register_on_mods_loaded(function()
     for name, def in pairs(core.registered_nodes) do
-        if core.get_item_group(name, 'instatube') > 0 or core.get_item_group(name, 'tubedevice') > 0 then
+        if core.get_item_group(name, "instatube") > 0 or core.get_item_group(name, "tubedevice") > 0 then
             local og_construct = def.on_construct
             local og_destruct = def.on_destruct
             local og_on_rotate = def.on_rotate
@@ -828,14 +828,14 @@ instatube.show_network = function(p1, p2, net)
         local p2n = pos2network[core.hash_node_position(p)]
         if p2n then
             for k, v in pairs(p2n) do
-                if v == net then core.add_entity(p, 'sbz_base:debug_entity') end
+                if v == net then core.add_entity(p, "sbz_base:debug_entity") end
             end
         end
     end
     local network = instatube.networks[net]
     if network then
         for k, v in pairs(network.machines) do
-            core.add_entity(v.pos, 'sbz_base:debug_entity', 'green')
+            core.add_entity(v.pos, "sbz_base:debug_entity", "green")
         end
     end
 end
@@ -894,13 +894,13 @@ button_exit[0,10;10,1;exit;Exit]
         table_text[#table_text + 1] = core.formspec_escape(vector.to_string(v.pos))
         table_text[#table_text + 1] = v.priority
     end
-    fs = string.format(fs, table.concat(dropdown_text, ','), dropdown_id, table.concat(table_text, ','))
-    core.show_formspec(username, 'sbz_instatube:dbg_tool_fs', fs)
+    fs = string.format(fs, table.concat(dropdown_text, ","), dropdown_id, table.concat(table_text, ","))
+    core.show_formspec(username, "sbz_instatube:dbg_tool_fs", fs)
 end
 
 core.register_on_player_receive_fields(function(player, formname, fields)
     local username = player:get_player_name()
-    if formname == 'sbz_instatube:dbg_tool_fs' and fsdata[username] then
+    if formname == "sbz_instatube:dbg_tool_fs" and fsdata[username] then
         if fields.nets and not fields.quit and not fields.exit then
             local net_id = tonumber(fields.nets)
             if not net_id then return end
@@ -910,11 +910,11 @@ core.register_on_player_receive_fields(function(player, formname, fields)
     end
 end)
 
-core.register_craftitem('sbz_instatube:dbg_tool', {
+core.register_craftitem("sbz_instatube:dbg_tool", {
     description = S("Instatube Debug Tool"),
     sounds = sbz_audio.glass(),
     info_extra = S("Shows all machines connected to instatube"),
-    inventory_image = 'instatube_debug_tool.png',
+    inventory_image = "instatube_debug_tool.png",
     stack_max = 1,
 
     on_use = function(stack, user, pointed)
@@ -944,8 +944,8 @@ core.register_craftitem('sbz_instatube:dbg_tool', {
     end,
 })
 
-core.register_craft {
-    type = 'shapeless',
-    output = 'sbz_instatube:dbg_tool',
-    recipe = { 'screwdriver:screwdriver', 'sbz_instatube:instant_tube' },
-}
+core.register_craft({
+    type = "shapeless",
+    output = "sbz_instatube:dbg_tool",
+    recipe = { "screwdriver:screwdriver", "sbz_instatube:instant_tube" },
+})

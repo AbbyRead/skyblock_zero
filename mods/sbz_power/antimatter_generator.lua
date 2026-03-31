@@ -11,10 +11,10 @@ local sounds = {}
 local fading_out = {}
 
 local HEAR_RADIUS = 16 -- nodes, true sphere
-local CYCLE = 1        -- seconds between per-player distance checks
+local CYCLE = 1 -- seconds between per-player distance checks
 
 local function sound_key(pos_key, player_name)
-    return pos_key .. '_' .. player_name
+    return pos_key .. "_" .. player_name
 end
 
 local function set_generator_active(pos, is_active)
@@ -61,18 +61,13 @@ local function update_player_sound(player)
             end
         elseif in_range then
             -- Player has entered range: start sound with fade-in.
-            local handle = core.sound_play(
-                { name = 'mix_hum_click_loop', pitch = 2.0, gain = 0.8, fade = 0.5 },
-                {
-                    pos = gpos,
-                    to_player = player_name,
-                    max_hear_distance = HEAR_RADIUS,
-                    loop = true,
-                }
-            )
-            if handle then
-                sounds[sk] = handle
-            end
+            local handle = core.sound_play({ name = "mix_hum_click_loop", pitch = 2.0, gain = 0.8, fade = 0.5 }, {
+                pos = gpos,
+                to_player = player_name,
+                max_hear_distance = HEAR_RADIUS,
+                loop = true,
+            })
+            if handle then sounds[sk] = handle end
         end
     end
 end
@@ -81,9 +76,7 @@ end
 local timer = 0
 core.register_globalstep(function(dtime)
     timer = timer + dtime
-    if timer < CYCLE then
-        return
-    end
+    if timer < CYCLE then return end
     timer = 0
     for _, player in ipairs(core.get_connected_players()) do
         update_player_sound(player)
@@ -106,31 +99,30 @@ core.register_on_leaveplayer(function(player)
     end
 end)
 
-
-sbz_api.register_stateful_generator('sbz_power:antimatter_generator', {
-    description = 'Antimatter Generator',
+sbz_api.register_stateful_generator("sbz_power:antimatter_generator", {
+    description = "Antimatter Generator",
     info_extra = {
-        'Generates 600 power',
-        'Needs 1 antimatter/s and 1 matter/s',
+        "Generates 600 power",
+        "Needs 1 antimatter/s and 1 matter/s",
     },
     groups = { matter = 1, pipe_connects = 1, disallow_pipeworks = 1, tubedevice = 1, tubedevice_receiver = 1 },
     tiles = {
-        'antimatter_gen_top.png',
-        'antimatter_gen_top.png',
-        'antimatter_gen_side.png',
+        "antimatter_gen_top.png",
+        "antimatter_gen_top.png",
+        "antimatter_gen_side.png",
     },
     sounds = sbz_audio.machine(),
-    input_inv = 'input',
-    output_inv = 'input',
+    input_inv = "input",
+    output_inv = "input",
     on_construct = function(pos)
         local meta = core.get_meta(pos)
         local inv = meta:get_inventory()
 
-        inv:set_size('antimatter', 1)
-        inv:set_size('matter', 1)
+        inv:set_size("antimatter", 1)
+        inv:set_size("matter", 1)
 
         meta:set_string(
-            'formspec',
+            "formspec",
             [[
 formspec_version[7]
 size[8.2,9]
@@ -152,12 +144,12 @@ list[current_player;main;0.2,5;8,4;]
         local inv = meta:get_inventory()
 
         if
-            inv:contains_item('matter', 'sbz_resources:matter_dust')
-            and inv:contains_item('antimatter', 'sbz_resources:antimatter_dust')
+            inv:contains_item("matter", "sbz_resources:matter_dust")
+            and inv:contains_item("antimatter", "sbz_resources:antimatter_dust")
         then
-            inv:remove_item('matter', 'sbz_resources:matter_dust')
-            inv:remove_item('antimatter', 'sbz_resources:antimatter_dust')
-            meta:set_string('infotext', 'Running')
+            inv:remove_item("matter", "sbz_resources:matter_dust")
+            inv:remove_item("antimatter", "sbz_resources:antimatter_dust")
+            meta:set_string("infotext", "Running")
             local def = {
                 amount = 25,
                 time = 1,
@@ -172,31 +164,31 @@ list[current_player;main;0.2,5;8,4;]
 
             set_generator_active(pos, true)
 
-            def.texture = 'antimatter_dust.png'
+            def.texture = "antimatter_dust.png"
             core.add_particlespawner(def)
 
-            def.texture = 'matter_dust.png'
+            def.texture = "matter_dust.png"
             core.add_particlespawner(def)
             return 600
         end
 
-        meta:set_string('infotext', "Can't react")
+        meta:set_string("infotext", "Can't react")
         set_generator_active(pos, false)
         return 0
     end,
     allow_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
-        local stackname = (core.get_inventory { type = 'player', name = player:get_player_name() })
+        local stackname = (core.get_inventory({ type = "player", name = player:get_player_name() }))
             :get_stack(from_list, from_index)
             :get_name()
 
-        if to_list == 'matter' then
-            if stackname == 'sbz_resources:matter_dust' then
+        if to_list == "matter" then
+            if stackname == "sbz_resources:matter_dust" then
                 return count
             else
                 return 0
             end
-        elseif to_list == 'antimatter' then
-            if stackname == 'sbz_resources:antimatter_dust' then
+        elseif to_list == "antimatter" then
+            if stackname == "sbz_resources:antimatter_dust" then
                 return count
             else
                 return 0
@@ -207,14 +199,14 @@ list[current_player;main;0.2,5;8,4;]
     allow_metadata_inventory_put = function(pos, listname, index, stack, player)
         local stackname = stack:get_name()
         local count = stack:get_count()
-        if listname == 'antimatter' then
-            if stackname == 'sbz_resources:antimatter_dust' then
+        if listname == "antimatter" then
+            if stackname == "sbz_resources:antimatter_dust" then
                 return count
             else
                 return 0
             end
-        elseif listname == 'matter' then
-            if stackname == 'sbz_resources:matter_dust' then
+        elseif listname == "matter" then
+            if stackname == "sbz_resources:matter_dust" then
                 return count
             else
                 return 0
@@ -227,10 +219,10 @@ list[current_player;main;0.2,5;8,4;]
             local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             local stackname = stack:get_name()
-            if stackname == 'sbz_resources:antimatter_dust' then
-                return inv:add_item('antimatter', stack)
-            elseif stackname == 'sbz_resources:matter_dust' then
-                return inv:add_item('matter', stack)
+            if stackname == "sbz_resources:antimatter_dust" then
+                return inv:add_item("antimatter", stack)
+            elseif stackname == "sbz_resources:matter_dust" then
+                return inv:add_item("matter", stack)
             end
             return stack
         end,
@@ -239,10 +231,10 @@ list[current_player;main;0.2,5;8,4;]
             local inv = meta:get_inventory()
             stack = stack:peek_item(10) --if can insert 10, then yeah... because 1 results in a mess
             local stackname = stack:get_name()
-            if stackname == 'sbz_resources:matter_dust' then
-                return inv:room_for_item('matter', stack)
-            elseif stackname == 'sbz_resources:antimatter_dust' then
-                return inv:room_for_item('antimatter', stack)
+            if stackname == "sbz_resources:matter_dust" then
+                return inv:room_for_item("matter", stack)
+            elseif stackname == "sbz_resources:antimatter_dust" then
+                return inv:room_for_item("antimatter", stack)
             end
             return false
         end,
@@ -250,11 +242,11 @@ list[current_player;main;0.2,5;8,4;]
     },
 }, {
     tiles = {
-        'antimatter_gen_top.png',
-        'antimatter_gen_top.png',
+        "antimatter_gen_top.png",
+        "antimatter_gen_top.png",
         {
-            name = 'antimatter_gen_side_on.png',
-            animation = { type = 'vertical_frames', aspect_w = 16, aspect_h = 16, length = 1.0 },
+            name = "antimatter_gen_side_on.png",
+            animation = { type = "vertical_frames", aspect_w = 16, aspect_h = 16, length = 1.0 },
         },
     },
     light_source = 14,
@@ -263,15 +255,15 @@ list[current_player;main;0.2,5;8,4;]
     end,
 })
 
-core.register_lbm {
-    label = 'Upgrade legacy antimatter generator',
-    name = 'sbz_power:antimatter_generator_upgrade_v1',
-    nodenames = { 'sbz_power:antimatter_generator' },
+core.register_lbm({
+    label = "Upgrade legacy antimatter generator",
+    name = "sbz_power:antimatter_generator_upgrade_v1",
+    nodenames = { "sbz_power:antimatter_generator" },
     action = function(pos, node, dtime_s)
         local meta = core.get_meta(pos)
 
         meta:set_string(
-            'formspec',
+            "formspec",
             [[
 formspec_version[7]
 size[8.2,9]
@@ -288,17 +280,17 @@ list[current_player;main;0.2,5;8,4;]
         )
         local inv = meta:get_inventory()
 
-        inv:set_size('antimatter', 1)
-        inv:set_size('matter', 1)
+        inv:set_size("antimatter", 1)
+        inv:set_size("matter", 1)
     end,
-}
+})
 
 do -- Antimatter Generator recipe scope
-    local Antimatter_Generator = 'sbz_power:antimatter_generator'
-    local RM = 'sbz_resources:reinforced_matter'
-    local MD = 'sbz_resources:matter_dust'
-    local Ne = 'sbz_meteorites:neutronium'
-    local AD = 'sbz_resources:antimatter_dust'
+    local Antimatter_Generator = "sbz_power:antimatter_generator"
+    local RM = "sbz_resources:reinforced_matter"
+    local MD = "sbz_resources:matter_dust"
+    local Ne = "sbz_meteorites:neutronium"
+    local AD = "sbz_resources:antimatter_dust"
     core.register_craft({
         output = Antimatter_Generator,
         recipe = {

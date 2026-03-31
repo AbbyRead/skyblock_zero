@@ -41,9 +41,7 @@ local function get_possible_recipe(list, rtype, inv)
                 break
             end
         end
-        if succ then
-            return v
-        end
+        if succ then return v end
     end
     return {}
 end
@@ -56,46 +54,44 @@ unified_inventory.register_craft_type("ele_fab", {
     dynamic_display_size = function(craft)
         return {
             width = craft.width,
-            height = craft.height
+            height = craft.height,
         }
     end,
     uses_crafting_grid = false,
 })
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     type = "ele_fab",
     output = "sbz_resources:luanium",
     items = {
         "sbz_chem:copper_ingot 8",
-        "sbz_chem:silicon_ingot 8"
+        "sbz_chem:silicon_ingot 8",
     },
     width = 2,
-    height = 1
-}
+    height = 1,
+})
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     type = "ele_fab",
     output = "sbz_resources:lua_chip",
     items = {
         "sbz_resources:luanium 4",
-        "sbz_resources:matter_plate 2"
+        "sbz_resources:matter_plate 2",
     },
     width = 2,
-    height = 1
-}
+    height = 1,
+})
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     type = "ele_fab",
     output = "sbz_resources:ram_stick_1mb",
     items = {
         "sbz_chem:gold_ingot 2",
-        "sbz_chem:silicon_ingot 2"
+        "sbz_chem:silicon_ingot 2",
     },
     width = 2,
-    height = 1
-}
-
-
+    height = 1,
+})
 
 local power_needed = 30
 
@@ -106,14 +102,16 @@ sbz_api.register_stateful_machine("sbz_power:ele_fab", {
     tiles = {
         "ele_fab_top.png",
         "ele_fab_top.png",
-        "ele_fab.png^[verticalframe:8:1"
+        "ele_fab.png^[verticalframe:8:1",
     },
     on_construct = function(pos)
         local meta = core.get_meta(pos)
         local inv = meta:get_inventory()
         inv:set_size("input", 4)
         inv:set_size("output", 1)
-        meta:set_string("formspec", [[
+        meta:set_string(
+            "formspec",
+            [[
 formspec_version[7]
 size[8.2,9]
 style_type[list;spacing=.2;size=.8]
@@ -121,7 +119,8 @@ list[context;output;6,2;1,1;]
 list[context;input;1,2;2,2;]
 list[current_player;main;0.2,5;8,4;]
 listring[current_player;main]listring[context;input]listring[current_player;main]listring[context;output]listring[current_player;main]
-]])
+]]
+        )
     end,
     autostate = true,
     action = function(pos, node, meta, supply, demand)
@@ -156,26 +155,26 @@ listring[current_player;main]listring[context;input]listring[current_player;main
     output_inv = "output",
     groups = {
         matter = 1,
-    }
+    },
 }, {
     light_source = 14,
     tiles = {
         [3] = { name = "ele_fab.png", animation = animation_def },
-    }
+    },
 })
 
 do -- Ele Fab recipe scope
-    local Ele_Fab = 'sbz_power:ele_fab'
-    local Ch = 'sbz_power:simple_charged_field'
-    local AP = 'sbz_resources:antimatter_plate'
-    local EC = 'sbz_resources:emittrium_circuit'
-    local EG = 'sbz_resources:emittrium_glass'
+    local Ele_Fab = "sbz_power:ele_fab"
+    local Ch = "sbz_power:simple_charged_field"
+    local AP = "sbz_resources:antimatter_plate"
+    local EC = "sbz_resources:emittrium_circuit"
+    local EG = "sbz_resources:emittrium_glass"
     core.register_craft({
         output = Ele_Fab,
         recipe = {
             { Ch, AP, Ch },
             { EC, EG, EC },
             { Ch, AP, Ch },
-        }
+        },
     })
 end

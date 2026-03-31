@@ -1,10 +1,10 @@
 local definition = {
-    name = 'luacontroller',
+    name = "luacontroller",
     nodes = {
         "sbz_logic:lua_controller_off",
         "sbz_logic:lua_controller_on",
     },
-    group = 'luacontroller',
+    group = "luacontroller",
     protection_bypass_read = "interact",
 }
 

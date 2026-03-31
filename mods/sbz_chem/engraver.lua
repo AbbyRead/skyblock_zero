@@ -1,9 +1,7 @@
 local S = core.get_translator(core.get_current_modname())
 
 local function allow_metadata_inventory_put(pos, listname, index, stack, player)
-    if listname == "dst" then
-        return 0
-    end
+    if listname == "dst" then return 0 end
     return stack:get_count()
 end
 
@@ -44,7 +42,9 @@ sbz_api.register_stateful_machine("sbz_chem:engraver", {
         inv:set_size("src", 2)
         inv:set_size("dst", 1)
 
-        meta:set_string("formspec", [[
+        meta:set_string(
+            "formspec",
+            [[
 formspec_version[7]
 size[8.2,9]
 style_type[list;spacing=.2;size=.8]
@@ -54,7 +54,8 @@ listring[]
 list[context;dst;4.5,1;2,2;]
 listring[current_player;main]
 listring[context;dst]
-    ]])
+    ]]
+        )
     end,
     after_place_node = pipeworks.after_place,
     after_dig_node = pipeworks.after_dig,
@@ -102,20 +103,19 @@ listring[context;dst]
     light_source = 14,
 })
 
-
 do -- Engraver recipe scope
-    local Engraver = 'sbz_chem:engraver'
-    local RM = 'sbz_resources:reinforced_matter'
-    local LW = 'sbz_resources:laser_weapon'
-    local EC = 'sbz_resources:emittrium_circuit'
-    local St = 'sbz_resources:storinator'
-    local Ne = 'sbz_meteorites:neutronium'
+    local Engraver = "sbz_chem:engraver"
+    local RM = "sbz_resources:reinforced_matter"
+    local LW = "sbz_resources:laser_weapon"
+    local EC = "sbz_resources:emittrium_circuit"
+    local St = "sbz_resources:storinator"
+    local Ne = "sbz_meteorites:neutronium"
     core.register_craft({
         output = Engraver,
         recipe = {
             { RM, LW, RM },
             { EC, St, EC },
             { Ne, Ne, Ne },
-        }
+        },
     })
 end

@@ -27,7 +27,7 @@ local function hash_blockpos(pos)
     return minetest.hash_node_position({
         x = math.floor(pos.x / BLOCKSIZE),
         y = math.floor(pos.y / BLOCKSIZE),
-        z = math.floor(pos.z / BLOCKSIZE)
+        z = math.floor(pos.z / BLOCKSIZE),
     })
 end
 

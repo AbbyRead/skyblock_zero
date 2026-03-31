@@ -12,7 +12,6 @@ sbz_api.delay_if_laggy = function(f)
     tasks[#tasks + 1] = f
 end
 
-
 core.register_globalstep(function(dtime)
     if dtime < laggy then
         local lag = 0 -- seconds
@@ -25,9 +24,7 @@ core.register_globalstep(function(dtime)
     else
         -- only execute one task... i know laggy
         local task = table.remove(tasks)
-        if task ~= nil then
-            task()
-        end
+        if task ~= nil then task() end
     end
 end)
 

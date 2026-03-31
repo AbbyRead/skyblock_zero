@@ -35,28 +35,36 @@ function sbz_api.waypoint_update(player)
         local pos, defs = unpack(v)
         local dist = vector.distance(player_pos, pos)
         if dist >= (defs.dist or 0) and dist <= (defs.max_dist or 1000) then
-            table.insert(player_huds[name], player:hud_add({
-                name = defs.name,
-                type = "waypoint",
-                offset = { x = 0, y = -60 },
-                z_index = -300,
-                precision = defs.precision or 1,
-                text = "m",
-                number = 0xcef0ff,
-                world_pos = pos
-            }))
-            if defs.image then
-                table.insert(player_huds[name], player:hud_add({
-                    type = "image_waypoint",
-                    scale = { x = 6, y = 6 },
+            table.insert(
+                player_huds[name],
+                player:hud_add({
+                    name = defs.name,
+                    type = "waypoint",
+                    offset = { x = 0, y = -60 },
                     z_index = -300,
-                    text = defs.image,
-                    world_pos = pos
-                }))
+                    precision = defs.precision or 1,
+                    text = "m",
+                    number = 0xcef0ff,
+                    world_pos = pos,
+                })
+            )
+            if defs.image then
+                table.insert(
+                    player_huds[name],
+                    player:hud_add({
+                        type = "image_waypoint",
+                        scale = { x = 6, y = 6 },
+                        z_index = -300,
+                        text = defs.image,
+                        world_pos = pos,
+                    })
+                )
             end
         end
     end
-    for i, id in ipairs(old_huds) do player:hud_remove(id) end
+    for i, id in ipairs(old_huds) do
+        player:hud_remove(id)
+    end
 end
 
 minetest.register_on_joinplayer(sbz_api.waypoint_update)

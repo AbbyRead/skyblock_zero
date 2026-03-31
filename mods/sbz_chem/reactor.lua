@@ -5,39 +5,38 @@ local S = core.get_translator(core.get_current_modname())
 core.register_craftitem("sbz_chem:thorium_fuel_rod", {
     groups = { chem_element = 1, fuel_rod = 1, radioactive = 1 },
     description = S("Thorium Fuel Rod"),
-    inventory_image = "fuel_rod.png^[multiply:#d633af"
+    inventory_image = "fuel_rod.png^[multiply:#d633af",
 })
 
-sbz_api.recipe.register_craft {
+sbz_api.recipe.register_craft({
     type = "compressing",
     output = "sbz_chem:thorium_fuel_rod",
-    items = { "sbz_chem:thorium_block 8" }
-}
+    items = { "sbz_chem:thorium_block 8" },
+})
 
 core.register_craftitem("sbz_chem:uranium_fuel_rod", {
     groups = { chem_element = 1, fuel_rod = 2, radioactive = 3 },
     description = S("Uranium Fuel Rod"),
-    inventory_image = "fuel_rod.png^[multiply:#47681e"
+    inventory_image = "fuel_rod.png^[multiply:#47681e",
 })
 
-sbz_api.recipe.register_craft {
+sbz_api.recipe.register_craft({
     type = "compressing",
     output = "sbz_chem:uranium_fuel_rod",
-    items = { "sbz_chem:uranium_block 8" }
-}
+    items = { "sbz_chem:uranium_block 8" },
+})
 
 core.register_craftitem("sbz_chem:plutonium_fuel_rod", {
     groups = { chem_element = 1, fuel_rod = 3, radioactive = 5 },
     description = S("Plutonium Fuel Rod"),
     info_extra = "Not for noobs...",
-    inventory_image = "fuel_rod.png^[multiply:#1d2aba"
+    inventory_image = "fuel_rod.png^[multiply:#1d2aba",
 })
-sbz_api.recipe.register_craft {
+sbz_api.recipe.register_craft({
     type = "compressing",
     output = "sbz_chem:plutonium_fuel_rod",
-    items = { "sbz_chem:plutonium_block 8" }
-}
-
+    items = { "sbz_chem:plutonium_block 8" },
+})
 
 local tier2power = {
     [1] = 800,
@@ -56,7 +55,7 @@ local explosion_particle_def = {
     texture = "reactor_explosion_particle.png^[multiply:lime",
     attract = {
         kind = "point",
-        strength = { min = -20, max = 0 }
+        strength = { min = -20, max = 0 },
     },
     acc = { x = 0, y = -3, z = 0 }, -- "gravity"
     collisiondetection = true,
@@ -85,21 +84,27 @@ sbz_api.register_stateful_generator("sbz_chem:nuclear_reactor", {
         inv:set_size("rods", 6)
         meta:set_int("rod_timer", 0)
         meta:set_int("rod_tier", 0)
-        meta:set_string("liquid_inv", core.serialize({
-            max_count_in_each_stack = 100,           -- 100 buckets
-            [1] = {
-                name = "sbz_resources:water_source", -- forced to be water
-                count = 0,
-                can_change_name = false,
-            },
-        }))
-        meta:set_string("formspec", "formspec_version[7]size[10.2,10.8]" ..
-            sbz_api.bar(0, 0, 0.2, 0.2, " Water Sources",
-                "Reactor Water Storage", "Don't let it get too low.") .. [[
+        meta:set_string(
+            "liquid_inv",
+            core.serialize({
+                max_count_in_each_stack = 100, -- 100 buckets
+                [1] = {
+                    name = "sbz_resources:water_source", -- forced to be water
+                    count = 0,
+                    can_change_name = false,
+                },
+            })
+        )
+        meta:set_string(
+            "formspec",
+            "formspec_version[7]size[10.2,10.8]"
+                .. sbz_api.bar(0, 0, 0.2, 0.2, " Water Sources", "Reactor Water Storage", "Don't let it get too low.")
+                .. [[
 list[context;rods;6.2,0.2;2,3;]
 list[current_player;main;0.2,5.4;8,4;]
 listring[]
-    ]])
+    ]]
+        )
     end,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         core.get_meta(pos):set_string("owner", placer:get_player_name())
@@ -107,13 +112,24 @@ listring[]
     end,
     on_liquid_inv_update = function(pos, lqinv)
         local meta = core.get_meta(pos)
-        meta:set_string("formspec", "formspec_version[7]size[10.2,10.8]" ..
-            sbz_api.bar(lqinv[1].count, lqinv.max_count_in_each_stack, 0.2, 0.2, " Water Sources",
-                "Reactor Water Storage", "Don't let it get too low.") .. [[
+        meta:set_string(
+            "formspec",
+            "formspec_version[7]size[10.2,10.8]"
+                .. sbz_api.bar(
+                    lqinv[1].count,
+                    lqinv.max_count_in_each_stack,
+                    0.2,
+                    0.2,
+                    " Water Sources",
+                    "Reactor Water Storage",
+                    "Don't let it get too low."
+                )
+                .. [[
 list[context;rods;6.2,0.2;2,3;]
 list[current_player;main;0.2,5.4;8,4;]
 listring[]
-    ]])
+    ]]
+        )
     end,
     autostate = true,
     action = function(pos, _, meta, supply, demand)
@@ -145,10 +161,15 @@ listring[]
             end
             local tier = core.get_item_group(rodstack:get_name(), "fuel_rod")
             -- mercy on noobs
-            if tier == 3 and count_nodes_within_radius(pos, "sbz_resources:water_source", 5) < ((9 * 9 * 9) - 1) / 2 then
+            if
+                tier == 3
+                and count_nodes_within_radius(pos, "sbz_resources:water_source", 5) < ((9 * 9 * 9) - 1) / 2
+            then
                 inv:add_item("rods", rodstack)
-                meta:set_string("infotext",
-                    "Not enough water near the reactor, either put more water near your reactor (needs a lot around the reactor) or don't use plutonium fuel rods.")
+                meta:set_string(
+                    "infotext",
+                    "Not enough water near the reactor, either put more water near your reactor (needs a lot around the reactor) or don't use plutonium fuel rods."
+                )
                 return 0
             end
             meta:set_int("rod_tier", tier)
@@ -163,7 +184,10 @@ listring[]
         if lqinv[1].count <= 0 then
             -- attempt to explode
             if tier == 1 then -- but thorium ones don't explode so just don't make them do anything.. so it just pauses
-                meta:set_string("infotext", "Out of water, but you have thorium fuel rods so the reactor didn't explode.")
+                meta:set_string(
+                    "infotext",
+                    "Out of water, but you have thorium fuel rods so the reactor didn't explode."
+                )
                 return 0
             end
             -- explode
@@ -206,22 +230,30 @@ listring[]
 
         -- great... now
         -- render formspec BEFORE consuming water cuz then it will never show that its 100% full
-        meta:set_string("formspec", "formspec_version[7]size[10.2,10.8]" ..
-            sbz_api.bar(lqinv[1].count, lqinv.max_count_in_each_stack, 0.2, 0.2, " Water Sources",
-                "Reactor Water Storage", "Don't let it get too low.") .. [[
+        meta:set_string(
+            "formspec",
+            "formspec_version[7]size[10.2,10.8]"
+                .. sbz_api.bar(
+                    lqinv[1].count,
+                    lqinv.max_count_in_each_stack,
+                    0.2,
+                    0.2,
+                    " Water Sources",
+                    "Reactor Water Storage",
+                    "Don't let it get too low."
+                )
+                .. [[
 list[context;rods;6.2,0.2;2,3;]
 list[current_player;main;0.2,5.4;8,4;]
 listring[]
-    ]])
+    ]]
+        )
         -- consume water
         lqinv[1].count = lqinv[1].count - 1
         meta:set_string("liquid_inv", core.serialize(lqinv))
 
-
-
         meta:set_int("rod_timer", rodtimer - 1)
-        meta:set_string("infotext",
-            string.format("Working, used: %.3f %%", (100 - (rodtimer / rod_duration) * 100)))
+        meta:set_string("infotext", string.format("Working, used: %.3f %%", (100 - (rodtimer / rod_duration) * 100)))
         return tier2power[tier]
     end,
 }, {
@@ -248,13 +280,15 @@ sbz_api.register_stateful_machine("sbz_chem:xray", {
         "xray_top.png",
         "xray_side.png",
     },
-    groups = { matter = 1, },
+    groups = { matter = 1 },
     sounds = sbz_audio.machine(),
     autostate = true,
     action = function(pos, _, meta, supply, demand)
         if supply < demand + xray_demand then
-            meta:set_string("infotext",
-                "Needs 1800 power. Maybe because of that this might be a little... dangerous... hmm.... no i'm sure it's nothing...")
+            meta:set_string(
+                "infotext",
+                "Needs 1800 power. Maybe because of that this might be a little... dangerous... hmm.... no i'm sure it's nothing..."
+            )
             return 0, false
         end
         meta:set_string("infotext", "On")
@@ -271,30 +305,30 @@ sbz_api.register_stateful_machine("sbz_chem:xray", {
 })
 
 do -- X-ray Emitter recipe scope
-    local Xray_Emitter = 'sbz_chem:xray_off'
-    local PB = 'sbz_chem:plutonium_block'
-    local PC = 'sbz_resources:phlogiston_circuit'
+    local Xray_Emitter = "sbz_chem:xray_off"
+    local PB = "sbz_chem:plutonium_block"
+    local PC = "sbz_resources:phlogiston_circuit"
     core.register_craft({
         output = Xray_Emitter,
         recipe = {
             { PB, PB, PB },
             { PB, PC, PB },
             { PB, PB, PB },
-        }
+        },
     })
 end
 
 do -- Nuclear Reactor recipe scope
-    local Nuclear_Reactor = 'sbz_chem:nuclear_reactor_off'
-    local SC = 'sbz_power:solid_charged_field'
-    local PC = 'sbz_resources:phlogiston_circuit'
-    local SN = 'sbz_resources:storinator_neutronium'
+    local Nuclear_Reactor = "sbz_chem:nuclear_reactor_off"
+    local SC = "sbz_power:solid_charged_field"
+    local PC = "sbz_resources:phlogiston_circuit"
+    local SN = "sbz_resources:storinator_neutronium"
     core.register_craft({
         output = Nuclear_Reactor,
         recipe = {
             { SC, PC, SC },
             { PC, SN, PC },
             { SC, PC, SC },
-        }
+        },
     })
 end

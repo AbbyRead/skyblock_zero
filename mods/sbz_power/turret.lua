@@ -12,26 +12,23 @@ core.register_entity("sbz_power:turret_entity", {
         textures = {
             "turret.png",
         },
-
     },
     on_activate = function(self)
-        self.object:set_armor_groups { no_move = 1, immortal = 1 }
+        self.object:set_armor_groups({ no_move = 1, immortal = 1 })
         local node = sbz_api.get_or_load_node(vector.round(self.object:get_pos())).name
-        if node ~= "sbz_power:turret" then
-            self.object:remove()
-        end
+        if node ~= "sbz_power:turret" then self.object:remove() end
     end,
     on_step = function(self, dtime)
         local pos = self.object:get_pos()
         local node = sbz_api.get_or_load_node(vector.round(pos)).name
-        if node ~= "sbz_power:turret" then
-            self.object:remove()
-        end
-    end
+        if node ~= "sbz_power:turret" then self.object:remove() end
+    end,
 })
 
 local function set_turret_formspec(meta)
-    meta:set_string("formspec", ([[
+    meta:set_string(
+        "formspec",
+        ([[
 formspec_version[7]
 size[8.2,7]
 tooltip[target_players;Targets all players, excluding you, and if the area is protected, then it excludes all the people
@@ -43,9 +40,10 @@ list[context;main;3.6,1.4;8,4;]
 list[current_player;main;0.2,2.6;8,4;]
 listring[]
 ]]):format(
-        meta:get_int("target_players") == 1 and "true" or "false",
-        meta:get_int("target_meteorites") == 1 and "true" or "false"
-    ))
+            meta:get_int("target_players") == 1 and "true" or "false",
+            meta:get_int("target_meteorites") == 1 and "true" or "false"
+        )
+    )
 end
 
 --- Side effect: creates turret entity when its not found
@@ -56,9 +54,7 @@ local function get_turret_entity(pos)
     local turret_entities = {}
     for k, v in pairs(entities) do
         if v:get_luaentity() then
-            if v:get_luaentity().name == "sbz_power:turret_entity" then
-                turret_entities[#turret_entities + 1] = v
-            end
+            if v:get_luaentity().name == "sbz_power:turret_entity" then turret_entities[#turret_entities + 1] = v end
         end
     end
     for id, turret in ipairs(turret_entities) do
@@ -102,9 +98,7 @@ sbz_api.register_machine("sbz_power:turret", {
         end
 
         local actual_range = range
-        if sbz_api.is_in_spawn_zone(pos) then
-            actual_range = 0.2 * actual_range
-        end
+        if sbz_api.is_in_spawn_zone(pos) then actual_range = 0.2 * actual_range end
         local targets_meteorites = meta:get_int("target_meteorites") == 1
         local targets_players = meta:get_int("target_players") == 1
         local target_list = {}
@@ -114,23 +108,28 @@ sbz_api.register_machine("sbz_power:turret", {
             if is_player then
                 if targets_players and sbz_api.line_of_sight(pos, obj:get_pos()) then
                     local pname = obj:get_player_name() or ""
-                    if (pname ~= meta:get_string("owner")) and (core.is_protected(pos, pname) or not core.is_protected(pos, " ")) then
+                    if
+                        (pname ~= meta:get_string("owner"))
+                        and (core.is_protected(pos, pname) or not core.is_protected(pos, " "))
+                    then
                         target_list[#target_list + 1] = obj
                     end
                 end
             else
                 local is_luaentity = obj:get_luaentity()
                 if targets_meteorites then
-                    if is_luaentity and obj:get_luaentity().name == "sbz_meteorites:meteorite" and sbz_api.line_of_sight(pos, obj:get_pos()) then
+                    if
+                        is_luaentity
+                        and obj:get_luaentity().name == "sbz_meteorites:meteorite"
+                        and sbz_api.line_of_sight(pos, obj:get_pos())
+                    then
                         target_list[#target_list + 1] = obj
                     end
                 end
             end
         end
         local warning_text = ""
-        if sbz_api.is_in_spawn_zone(pos) then
-            warning_text = "\nWarning: in spawn zone, 80% range reduction"
-        end
+        if sbz_api.is_in_spawn_zone(pos) then warning_text = "\nWarning: in spawn zone, 80% range reduction" end
         meta:set_string("infotext", "No targets nearby." .. warning_text)
         if #target_list > 0 then
             meta:set_string("infotext", "Active" .. warning_text)
@@ -162,8 +161,10 @@ sbz_api.register_machine("sbz_power:turret", {
                         list[index], powertool_cost = sdef.powertool_charge(stack, usable_power)
                     end
                     if powertool_cost ~= 0 then
-                        meta:set_string("infotext",
-                            "Working, and charging powertool: +" .. sbz_api.format_power(math.ceil(powertool_cost)))
+                        meta:set_string(
+                            "infotext",
+                            "Working, and charging powertool: +" .. sbz_api.format_power(math.ceil(powertool_cost))
+                        )
                     end
                     inv:set_list("main", list)
                     return math.ceil(power_use + powertool_cost)
@@ -186,9 +187,8 @@ sbz_api.register_machine("sbz_power:turret", {
             meta:set_int("target_meteorites", fields.target_meteorites == "true" and 1 or 0)
         end
         set_turret_formspec(meta)
-    end
+    end,
 })
-
 
 sbz_api.shoot_turret = function(pos, dir, owner)
     local meta = core.get_meta(pos)
@@ -198,7 +198,7 @@ sbz_api.shoot_turret = function(pos, dir, owner)
     if item:get_definition().on_use then
         -- now...  call on_use
         -- prepare fake player n crap yknow how it goes
-        local fakeplayer = fakelib.create_player {
+        local fakeplayer = fakelib.create_player({
             name = owner or "",
             position = pos,
             -- controls = maybe?,
@@ -207,7 +207,7 @@ sbz_api.shoot_turret = function(pos, dir, owner)
             wield_index = 1,
             -- what makes this different from the node breaker:
             direction = dir,
-        }
+        })
 
         local pointed = {
             above = pos,
@@ -230,17 +230,17 @@ sbz_api.shoot_turret = function(pos, dir, owner)
 end
 
 do -- Turret recipe scope
-    local Turret = 'sbz_power:turret'
-    local No = 'pipeworks:nodebreaker'
-    local MB = 'sbz_resources:matter_blob'
-    local PC = 'sbz_resources:prediction_circuit'
-    local An = 'sbz_meteorites:antineutronium'
+    local Turret = "sbz_power:turret"
+    local No = "pipeworks:nodebreaker"
+    local MB = "sbz_resources:matter_blob"
+    local PC = "sbz_resources:prediction_circuit"
+    local An = "sbz_meteorites:antineutronium"
     core.register_craft({
         output = Turret,
         recipe = {
             { No, No, No },
             { MB, PC, MB },
             { MB, An, MB },
-        }
+        },
     })
 end

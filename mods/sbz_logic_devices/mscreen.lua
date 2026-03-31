@@ -30,28 +30,26 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org/>
 ]]
 
-
 local DISP_MAX_RESOLUTION = 32
 local function remove_entity(pos)
     local entitiesNearby = core.get_objects_inside_radius(pos, 0.5)
     for _, i in pairs(entitiesNearby) do
-        if i:get_luaentity() and i:get_luaentity().name == "sbz_logic_devices:matrix_screen_entity" then
-            i:remove()
-        end
+        if i:get_luaentity() and i:get_luaentity().name == "sbz_logic_devices:matrix_screen_entity" then i:remove() end
     end
 end
 
 local function generate_texture(pos, serdata)
     --The data *should* always be valid, but it pays to double-check anyway due to how easily this could crash if something did go wrong
     if type(serdata) ~= "string" then
-        core.log("error",
-            "[sbz_logic_devices] Serialized display data appears to be missing at " .. core.pos_to_string(pos, 0))
+        core.log(
+            "error",
+            "[sbz_logic_devices] Serialized display data appears to be missing at " .. core.pos_to_string(pos, 0)
+        )
         return
     end
     local data = core.deserialize(serdata)
     if type(data) ~= "table" then
-        core.log("error",
-            "[sbz_logic_devices] Failed to deserialize display data at " .. core.pos_to_string(pos, 0))
+        core.log("error", "[sbz_logic_devices] Failed to deserialize display data at " .. core.pos_to_string(pos, 0))
         return
     end
     local bincolors = {}
@@ -61,8 +59,7 @@ local function generate_texture(pos, serdata)
     for y = 1, size do
         if type(data[y]) ~= "table" then data[y] = {} end
         for x = 1, size do
-            bincolors[index] = data[y][x] or
-                core.colorspec_to_bytes("black") -- ive optimized it a lil to not be a warcrime
+            bincolors[index] = data[y][x] or core.colorspec_to_bytes("black") -- ive optimized it a lil to not be a warcrime
             index = index + 1
         end
     end
@@ -97,13 +94,13 @@ core.register_entity("sbz_logic_devices:matrix_screen_entity", {
     initial_properties = {
         visual = "upright_sprite",
         physical = false,
-        collisionbox = { 0, 0, 0, 0, 0, 0, },
+        collisionbox = { 0, 0, 0, 0, 0, 0 },
         textures = { "blank.png^[invert:a" },
     },
     on_activate = function(self)
-        self.object:set_armor_groups {
+        self.object:set_armor_groups({
             jumpdrive_movable = 1,
-        }
+        })
     end,
 })
 
@@ -112,7 +109,8 @@ core.register_node("sbz_logic_devices:matrix_screen", {
     info_extra = {
         "Named that because it accepts a 2D matrix.",
         "Ok i just realised that techage had the exact same name, for a very similar thing... lol,\n but yea, this was forked from digiscreen. (But made better :>)",
-        "You can put a backlight behind... to... yea... have the screen be brighter" },
+        "You can put a backlight behind... to... yea... have the screen be brighter",
+    },
     tiles = {
         "blank.png^[invert:rgba^[colorize:grey",
         "blank.png^[invert:rgba^[colorize:grey",
@@ -205,15 +203,11 @@ core.register_node("sbz_logic_devices:matrix_screen", {
             return
         end
 
-        if type(msg) ~= "table" then
-            return
-        end
+        if type(msg) ~= "table" then return end
         local data = {}
 
-        local size = #msg;
-        if size == 0 then
-            return
-        end
+        local size = #msg
+        if size == 0 then return end
 
         for y = 1, size do
             data[y] = {}
@@ -221,16 +215,14 @@ core.register_node("sbz_logic_devices:matrix_screen", {
             for x = 1, size do
                 local v = msg[y][x]
                 local bytes = core.colorspec_to_bytes(v)
-                if bytes == nil then
-                    bytes = core.colorspec_to_bytes("black")
-                end
+                if bytes == nil then bytes = core.colorspec_to_bytes("black") end
                 data[y][x] = bytes
             end
         end
 
         meta:set_string("data", core.serialize(data))
         update_display(pos)
-    end
+    end,
 })
 
 core.register_lbm({
@@ -241,15 +233,15 @@ core.register_lbm({
     action = update_display,
 })
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     type = "ele_fab",
     items = {
         "sbz_resources:lua_chip 2",
         "unifieddyes:colorium 32",
         "sbz_resources:emittrium_circuit 8",
-        "sbz_resources:matter_plate 10"
+        "sbz_resources:matter_plate 10",
     },
     output = "sbz_logic_devices:matrix_screen",
     width = 2,
     height = 2,
-}
+})

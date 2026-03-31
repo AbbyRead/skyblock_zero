@@ -32,41 +32,38 @@ replacer.has_unified_inventory_mod = true
 replacer.has_xcompat_mod = false
 
 replacer.sounds = {
-	fail = { name = '' },
-	success = { name = '' },
+    fail = { name = "" },
+    success = { name = "" },
 }
 
 -- image mapping tables for replacer:inspect
 replacer.group_placeholder = {}
 replacer.image_replacements = {}
 
-
-local path = minetest.get_modpath('replacer') .. '/'
+local path = minetest.get_modpath("replacer") .. "/"
 
 -- strings for translation (inspect & replacer)
-dofile(path .. 'blabla.lua')
+dofile(path .. "blabla.lua")
 -- utilities (inspect & replacer)
-dofile(path .. 'utils.lua')
+dofile(path .. "utils.lua")
 -- more settings and functions
-dofile(path .. 'replacer/constrain.lua')
+dofile(path .. "replacer/constrain.lua")
 -- register set enable functions
-dofile(path .. 'replacer/enable.lua')
+dofile(path .. "replacer/enable.lua")
 
 -- loop through compat dir
-local path_compat = path .. 'compat/'
+local path_compat = path .. "compat/"
 for _, file in ipairs(minetest.get_dir_list(path_compat, false)) do
-	if file:find('^[^._].+[.]lua$') then
-		dofile(path_compat .. file)
-	end
+    if file:find("^[^._].+[.]lua$") then dofile(path_compat .. file) end
 end
 
-replacer.datastructures = dofile(path .. 'replacer/datastructures.lua')
-dofile(path .. 'replacer/formspecs.lua')
-dofile(path .. 'replacer/history.lua')
-dofile(path .. 'replacer/patterns.lua')
-dofile(path .. 'replacer/replacer.lua')
-dofile(path .. 'crafts.lua')
-dofile(path .. 'chat_commands.lua')
+replacer.datastructures = dofile(path .. "replacer/datastructures.lua")
+dofile(path .. "replacer/formspecs.lua")
+dofile(path .. "replacer/history.lua")
+dofile(path .. "replacer/patterns.lua")
+dofile(path .. "replacer/replacer.lua")
+dofile(path .. "crafts.lua")
+dofile(path .. "chat_commands.lua")
 --------------------------------------------------------------------------------
 --------------------------------------------------------------------------------
-print('[replacer] loaded')
+print("[replacer] loaded")

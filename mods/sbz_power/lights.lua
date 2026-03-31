@@ -17,7 +17,7 @@ sbz_api.register_stateful_machine("sbz_power:powered_lamp", {
             return cost, true
         end
     end,
-    groups = { matter = 1 }
+    groups = { matter = 1 },
 }, {
     light_source = 14,
 })
@@ -26,8 +26,7 @@ sbz_api.register_stateful_machine("sbz_power:powered_lamp", {
 -- i used that to help with the registration
 core.register_node("sbz_power:funny_air", {
     description = S("Funny air (YOU HACKER YOU!!!!)"),
-    info_extra =
-    "You weren't technically supposed to obtain this but you can, if you have added some mod soup on top of this.",
+    info_extra = "You weren't technically supposed to obtain this but you can, if you have added some mod soup on top of this.",
     drawtype = "airlike",
     paramtype = "light",
     -- drop = "" -- nope, intentionally commented out hehehehe, technic did the same thing, i mean this isnt a mod soup so you probably wont be able to obtain it but like yea, heheheheehe
@@ -45,7 +44,9 @@ core.register_node("sbz_power:funny_air", {
 })
 
 local size = {
-    x = 6, y = 6, z = 6
+    x = 6,
+    y = 6,
+    z = 6,
 }
 -- so 12x12x12 cube around the thing
 
@@ -113,34 +114,33 @@ sbz_api.register_stateful_machine("sbz_power:super_powered_lamp", {
     end,
     on_turn_off = undo_illuminate,
     after_dig_node = undo_illuminate,
-    groups = { matter = 1 }
+    groups = { matter = 1 },
 }, {
     light_source = 14,
 })
 
 do -- Powered Lamp recipe scope
-    local Powered_Lamp = 'sbz_power:powered_lamp_off'
-    local EG = 'sbz_resources:emittrium_glass'
-    local SC = 'sbz_resources:simple_circuit'
-    local AD = 'sbz_resources:antimatter_dust'
+    local Powered_Lamp = "sbz_power:powered_lamp_off"
+    local EG = "sbz_resources:emittrium_glass"
+    local SC = "sbz_resources:simple_circuit"
+    local AD = "sbz_resources:antimatter_dust"
     core.register_craft({
         output = Powered_Lamp,
-        recipe = { { EG, SC, AD },
-        }
+        recipe = { { EG, SC, AD } },
     })
 end
 
 do -- Super Powered Lamp recipe scope
-    local Super_Powered_Lamp = 'sbz_power:super_powered_lamp_off'
-    local SI = 'sbz_chem:silicon_ingot'
-    local AB = 'sbz_resources:antimatter_blob'
-    local EC = 'sbz_resources:emittrium_circuit'
+    local Super_Powered_Lamp = "sbz_power:super_powered_lamp_off"
+    local SI = "sbz_chem:silicon_ingot"
+    local AB = "sbz_resources:antimatter_blob"
+    local EC = "sbz_resources:emittrium_circuit"
     core.register_craft({
         output = Super_Powered_Lamp,
         recipe = {
             { SI, SI, SI },
             { AB, EC, AB },
             { SI, SI, SI },
-        }
+        },
     })
 end

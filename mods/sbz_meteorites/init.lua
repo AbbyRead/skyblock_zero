@@ -13,7 +13,7 @@ local function spawn_meteorite(pos)
                 if
                     vector.length(relative_pos) > 80
                     and vector.length(relative_pos) < 100
-                    and core.get_node(pos).name == 'air'
+                    and core.get_node(pos).name == "air"
                     and pos.y > y_min
                 then
                     success = true
@@ -24,21 +24,21 @@ local function spawn_meteorite(pos)
         end
     end
 
-    if pos then return core.add_entity(pos, 'sbz_meteorites:meteorite') end
+    if pos then return core.add_entity(pos, "sbz_meteorites:meteorite") end
 end
 
-core.register_chatcommand('spawn_meteorite', {
+core.register_chatcommand("spawn_meteorite", {
     params = '([<x> <y> <z>] | ["here"]) [number]',
     description = S("Attempts to spawn a meteorite somewhere."),
     privs = { give = true },
     func = function(name, param)
-        local split = string.split(param, ' ', false)
+        local split = string.split(param, " ", false)
         local num_of_meteorites = 1
         local pos = nil
         -- do not read below
-        if type(tonumber(split[1])) == 'number' and type(tonumber(split[2])) ~= 'number' then
+        if type(tonumber(split[1])) == "number" and type(tonumber(split[2])) ~= "number" then
             num_of_meteorites = math.max(1, tonumber(split[1]))
-        elseif split[1] == 'here' and core.get_player_by_name(name) then
+        elseif split[1] == "here" and core.get_player_by_name(name) then
             pos = core.get_player_by_name(name):get_pos()
             if tonumber(split[2]) ~= nil then num_of_meteorites = math.max(1, tonumber(split[2])) end
         else
@@ -57,7 +57,7 @@ core.register_chatcommand('spawn_meteorite', {
         end
         local mpos = vector.round(meteorite:get_pos())
         if num_of_meteorites == 1 then
-            core.chat_send_player(name, S("Spawned meteorite at ") .. mpos.x .. ' ' .. mpos.y .. ' ' .. mpos.z .. '.')
+            core.chat_send_player(name, S("Spawned meteorite at ") .. mpos.x .. " " .. mpos.y .. " " .. mpos.z .. ".")
         else
             core.chat_send_player(name, S("Spawned meteorites."))
         end
@@ -65,7 +65,7 @@ core.register_chatcommand('spawn_meteorite', {
 })
 
 local storage = core.get_mod_storage()
-local time_since = storage:get_float('time_since_last_spawn')
+local time_since = storage:get_float("time_since_last_spawn")
 
 local function meteorite_globalstep(dtime)
     time_since = time_since + dtime
@@ -79,16 +79,16 @@ local function meteorite_globalstep(dtime)
         --        end
         -- the above is a horrible idea that should never had entered production
     end
-    storage:set_float('time_since_last_spawn', time_since)
+    storage:set_float("time_since_last_spawn", time_since)
 end
 
 core.register_globalstep(meteorite_globalstep)
 
-local modpath = core.get_modpath('sbz_meteorites')
+local modpath = core.get_modpath("sbz_meteorites")
 
-dofile(modpath .. '/meteorite.lua')
-dofile(modpath .. '/nodes.lua')
-dofile(modpath .. '/attractor.lua')
-dofile(modpath .. '/waypoints.lua')
-dofile(modpath .. '/visualiser.lua')
-dofile(modpath .. '/meteorite_maker.lua')
+dofile(modpath .. "/meteorite.lua")
+dofile(modpath .. "/nodes.lua")
+dofile(modpath .. "/attractor.lua")
+dofile(modpath .. "/waypoints.lua")
+dofile(modpath .. "/visualiser.lua")
+dofile(modpath .. "/meteorite_maker.lua")

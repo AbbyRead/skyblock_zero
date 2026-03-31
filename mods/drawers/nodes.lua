@@ -29,7 +29,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ]]
 
-local S = core.get_translator('drawers')
+local S = core.get_translator("drawers")
 
 local function upgrade_desc(material, multiplier)
     return S("@1 Drawer Upgrade (@2x)", material, tostring(multiplier))
@@ -46,14 +46,14 @@ drawers.register_drawer("drawers:drawer", {
     tiles4 = drawers.node_tiles_front_other("drawers_matter_front_4.png", "drawers_matter.png"),
     groups = { matter = 1, oddly_breakable_by_hand = 2 },
     sounds = {
-        footstep = { name = 'gen_wump_wood', gain = 0.3, pitch = 0.5 },
-        dig      = { name = 'foley_wood_thud_shallow', gain = 0.6, pitch = 0.8 },
-        dug      = { name = 'mix_pack_it_in', gain = 1.0, pitch = 0.75 },
-        place    = { name = 'foley_wood_thud_thick', gain = 0.5, pitch = 1.0 }
+        footstep = { name = "gen_wump_wood", gain = 0.3, pitch = 0.5 },
+        dig = { name = "foley_wood_thud_shallow", gain = 0.6, pitch = 0.8 },
+        dug = { name = "mix_pack_it_in", gain = 1.0, pitch = 0.75 },
+        place = { name = "foley_wood_thud_thick", gain = 0.5, pitch = 1.0 },
     },
     drawer_stack_max_factor = 32, -- 4 * 8 normal chest size
     material = "sbz_resources:reinforced_matter",
-    info_extra = S("If you aren't seeing drawer visuals, try using /drawers_fix")
+    info_extra = S("If you aren't seeing drawer visuals, try using /drawers_fix"),
 })
 
 -- Register Drawer Connector ("Drawer Trim" from the original drawers mod)
@@ -64,16 +64,16 @@ drawers.register_connector("drawers:drawer_connector", {
     groups = {
         matter = 1,
         oddly_breakable_by_hand = 2,
-        drawer_connector = 1 -- Add this line
+        drawer_connector = 1, -- Add this line
     },
     sounds = {
-        footstep = { name = 'gen_wump_wood', gain = 0.3, pitch = 0.8 },
-        dig      = { name = 'foley_wood_thud_shallow', gain = 0.6, pitch = 1.2 },
-        dug      = { name = 'mix_pack_it_in', gain = 0.3, pitch = 1.2 },
-        place    = { name = 'foley_wood_thud_thick', gain = 0.3, pitch = 1.2 }
+        footstep = { name = "gen_wump_wood", gain = 0.3, pitch = 0.8 },
+        dig = { name = "foley_wood_thud_shallow", gain = 0.6, pitch = 1.2 },
+        dug = { name = "mix_pack_it_in", gain = 0.3, pitch = 1.2 },
+        place = { name = "foley_wood_thud_thick", gain = 0.3, pitch = 1.2 },
     },
     material = "sbz_resources:reinforced_matter",
-    info_extra = S("For use with the Drawer Controller; transfers items through it to adjacent drawers.")
+    info_extra = S("For use with the Drawer Controller; transfers items through it to adjacent drawers."),
 })
 
 -- Register drawer upgrades
@@ -82,14 +82,14 @@ drawers.register_drawer_upgrade("drawers:bronze_upgrade", {
     description = upgrade_desc(S("Bronze"), 2),
     inventory_image = "drawers_upgrade_bronze.png",
     groups = { drawer_upgrade = 100 },
-    recipe_item = "sbz_chem:bronze_ingot"
+    recipe_item = "sbz_chem:bronze_ingot",
 })
 
 drawers.register_drawer_upgrade("drawers:stemfruit_upgrade", {
     description = upgrade_desc(S("Stemfruit"), 3),
     inventory_image = "drawers_upgrade_stemfruit.png",
     groups = { drawer_upgrade = 200 },
-    recipe_item = "sbz_bio:stemfruit"
+    recipe_item = "sbz_bio:stemfruit",
 })
 
 drawers.register_drawer_upgrade("drawers:upgrade_colorium", {
@@ -104,7 +104,7 @@ drawers.register_drawer_upgrade("drawers:warpshroom_upgrade", {
     description = upgrade_desc(S("Warpshroom"), 8),
     inventory_image = "drawers_upgrade_warpshroom.png",
     groups = { drawer_upgrade = 700 },
-    recipe_item = "sbz_bio:warpshroom"
+    recipe_item = "sbz_bio:warpshroom",
 })
 
 -- TODO: DIAMOND UPGRADE in-between as 16x
@@ -113,7 +113,7 @@ drawers.register_drawer_upgrade("drawers:neutronium_upgrade", { -- neutronium is
     description = upgrade_desc(S("Neutronium"), 32),
     inventory_image = "drawers_upgrade_neutronium.png",
     groups = { drawer_upgrade = 3100 },
-    recipe_item = "sbz_meteorites:neutronium"
+    recipe_item = "sbz_meteorites:neutronium",
 })
 
 drawers.register_drawer_upgrade("drawers:infinite_upgrade", {
@@ -125,23 +125,23 @@ drawers.register_drawer_upgrade("drawers:infinite_upgrade", {
 
 -- Register drawer upgrade template
 
-core.register_craftitem('drawers:upgrade_template', {
-    description = S('Drawer Upgrade Template'),
-    inventory_image = 'drawers_upgrade_template.png'
+core.register_craftitem("drawers:upgrade_template", {
+    description = S("Drawer Upgrade Template"),
+    inventory_image = "drawers_upgrade_template.png",
 })
 
 do -- Drawer Upgrade Template recipe scope
-    local Drawer_Upgrade_Template = 'drawers:upgrade_template'
+    local Drawer_Upgrade_Template = "drawers:upgrade_template"
     local amount = 4
-    local GI = 'sbz_chem:gold_ingot'
-    local NI = 'sbz_chem:nickel_ingot'
-    local St = 'sbz_resources:storinator'
+    local GI = "sbz_chem:gold_ingot"
+    local NI = "sbz_chem:nickel_ingot"
+    local St = "sbz_resources:storinator"
     core.register_craft({
-        output = Drawer_Upgrade_Template .. ' ' .. tostring(amount),
+        output = Drawer_Upgrade_Template .. " " .. tostring(amount),
         recipe = {
             { GI, NI, GI },
             { NI, St, NI },
             { GI, NI, GI },
-        }
+        },
     })
 end

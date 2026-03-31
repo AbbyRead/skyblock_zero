@@ -42,7 +42,6 @@ local function save_tube(hash)
     storage:set_string(hash, serialize_tube(tube))
 end
 
-
 local function remove_tube(pos)
     local hash = hash_pos(pos)
     if tube_db[hash] then
@@ -62,7 +61,6 @@ local function read_tube_db()
     end
     tube_db.version = nil
 end
-
 
 local function on_update_channel(channel) -- for tptube instant tubes, and also delete senders that are not real
     --    local cache = receiver_cache[channel]
@@ -103,9 +101,7 @@ end
 local function get_receivers(pos, channel)
     local hash = hash_pos(pos)
     local cache = receiver_cache[channel] or {}
-    if cache[hash] then
-        return cache[hash]
-    end
+    if cache[hash] then return cache[hash] end
     local receivers = {}
     for key, val in pairs(tube_db) do
         if val.cr == 1 and val.channel == channel and not vector.equals(val, pos) then
@@ -123,22 +119,31 @@ local function get_receivers(pos, channel)
     return receivers
 end
 
-
-
 local help_text = minetest.formspec_escape(
-    S("Channels are public by default") .. "\n" ..
-    S("Use <player>:<channel> for fully private channels") .. "\n" ..
-    S("Use <player>;<channel> for private receivers")
+    S("Channels are public by default")
+        .. "\n"
+        .. S("Use <player>:<channel> for fully private channels")
+        .. "\n"
+        .. S("Use <player>;<channel> for private receivers")
 )
 
-local formspec = "formspec_version[2]size[8,4.4]" ..
-    "image[0.5,0.3;1,1;warp_crystal.png]" ..
-    "label[1.75,0.8;" .. S("Teleporting Tube") .. "]" ..
-    "field[0.5,1.7;5,0.8;channel;" .. S("Channel") .. ";${channel}]" ..
-    "button_exit[5.5,1.7;2,0.8;save;" .. S("Save") .. "]" ..
-    "label[6.5,0.6;" .. S("Receive") .. "]" ..
-    "label[0.5,2.8;" .. help_text .. "]"
-
+local formspec = "formspec_version[2]size[8,4.4]"
+    .. "image[0.5,0.3;1,1;warp_crystal.png]"
+    .. "label[1.75,0.8;"
+    .. S("Teleporting Tube")
+    .. "]"
+    .. "field[0.5,1.7;5,0.8;channel;"
+    .. S("Channel")
+    .. ";${channel}]"
+    .. "button_exit[5.5,1.7;2,0.8;save;"
+    .. S("Save")
+    .. "]"
+    .. "label[6.5,0.6;"
+    .. S("Receive")
+    .. "]"
+    .. "label[0.5,2.8;"
+    .. help_text
+    .. "]"
 
 local function update_meta(meta)
     local channel = meta:get_string("channel")
@@ -150,16 +155,20 @@ local function update_meta(meta)
         meta:set_string("infotext", S("Teleport Tube @1 on '@2'", desc, channel))
     end
     local state = cr and "on" or "off"
-    meta:set_string("formspec", formspec ..
-        "image_button[6.4,0.8;1,0.6;pipeworks_button_" .. state ..
-        ".png;cr_" .. state .. ";;;false;pipeworks_button_interm.png]")
+    meta:set_string(
+        "formspec",
+        formspec
+            .. "image_button[6.4,0.8;1,0.6;pipeworks_button_"
+            .. state
+            .. ".png;cr_"
+            .. state
+            .. ";;;false;pipeworks_button_interm.png]"
+    )
 end
 
 local function update_tube(pos, channel, cr, player_name)
     local meta = minetest.get_meta(pos)
-    if meta:get_string("channel") == channel and meta:get_int("can_receive") == cr then
-        return
-    end
+    if meta:get_string("channel") == channel and meta:get_int("can_receive") == cr then return end
     if channel == "" then
         meta:set_string("channel", "")
         meta:set_int("can_receive", cr)
@@ -169,12 +178,16 @@ local function update_tube(pos, channel, cr, player_name)
     local name, mode = channel:match("^([^:;]+)([:;])")
     if name and mode and name ~= player_name then
         if mode == ":" then
-            minetest.chat_send_player(player_name,
-                S("Sorry, channel '@1' is reserved for exclusive use by @2", channel, name))
+            minetest.chat_send_player(
+                player_name,
+                S("Sorry, channel '@1' is reserved for exclusive use by @2", channel, name)
+            )
             return
         elseif mode == ";" and cr ~= 0 then
-            minetest.chat_send_player(player_name,
-                S("Sorry, receiving from channel '@1' is reserved for @2", channel, name))
+            minetest.chat_send_player(
+                player_name,
+                S("Sorry, receiving from channel '@1' is reserved for @2", channel, name)
+            )
             return
         end
     end
@@ -187,9 +200,7 @@ local function update_tube(pos, channel, cr, player_name)
 end
 
 local function receive_fields(pos, _, fields, sender)
-    if not fields.channel or not pipeworks.may_configure(pos, sender) then
-        return
-    end
+    if not fields.channel or not pipeworks.may_configure(pos, sender) then return end
     local meta = minetest.get_meta(pos)
     local channel = fields.channel:trim()
     local cr = meta:get_int("can_receive")
@@ -208,21 +219,26 @@ local function can_go(pos, node, velocity, stack)
     velocity.z = 0
     local src_meta = minetest.get_meta(pos)
     local channel = src_meta:get_string("channel")
-    if channel == "" then
-        return {}
-    end
+    if channel == "" then return {} end
     local receivers = get_receivers(pos, channel)
-    if #receivers == 0 then
-        return {}
-    end
+    if #receivers == 0 then return {} end
     local target = receivers[math.random(1, #receivers)]
     if enable_logging then
         local src_owner = src_meta:get_string("owner")
         local dst_meta = minetest.get_meta(pos)
         local dst_owner = dst_meta:get_string("owner")
-        minetest.log("action", string.format("[pipeworks] %s teleported from %s (owner=%s) to %s (owner=%s) via %s",
-            stack:to_string(), minetest.pos_to_string(pos), src_owner, minetest.pos_to_string(target), dst_owner, channel
-        ))
+        minetest.log(
+            "action",
+            string.format(
+                "[pipeworks] %s teleported from %s (owner=%s) to %s (owner=%s) via %s",
+                stack:to_string(),
+                minetest.pos_to_string(pos),
+                src_owner,
+                minetest.pos_to_string(target),
+                dst_owner,
+                channel
+            )
+        )
     end
     pos.x = target.x
     pos.y = target.y
@@ -235,9 +251,7 @@ local function repair_tube(pos, node)
     pipeworks.scan_for_tube_objects(pos)
     local meta = minetest.get_meta(pos)
     local channel = meta:get_string("channel")
-    if channel ~= "" then
-        set_tube(pos, channel, meta:get_int("can_receive"))
-    end
+    if channel ~= "" then set_tube(pos, channel, meta:get_int("can_receive")) end
     update_meta(meta)
 end
 
@@ -247,9 +261,7 @@ local function logic_action(pos, msg, sender)
     if type(msg) == "string" then
         channel = msg
     elseif type(msg) == "table" then
-        if type(msg.channel) == "string" then
-            channel = msg.channel
-        end
+        if type(msg.channel) == "string" then channel = msg.channel end
         if msg.can_receive == 1 or msg.can_receive == true then
             can_receive = 1
         elseif msg.can_receive == 0 or msg.can_receive == false then
@@ -292,17 +304,17 @@ pipeworks.register_tube("pipeworks:teleport_tube", {
 })
 
 do -- Teleport Tube recipe scope
-    local Teleport_Tube = 'pipeworks:teleport_tube_1'
+    local Teleport_Tube = "pipeworks:teleport_tube_1"
     local amount = 8
-    local BT = 'pipeworks:tube_1' -- ("Basic Tube")
-    local WC = 'sbz_resources:warp_crystal'
+    local BT = "pipeworks:tube_1" -- ("Basic Tube")
+    local WC = "sbz_resources:warp_crystal"
     core.register_craft({
-        output = Teleport_Tube .. ' ' .. tostring(amount),
+        output = Teleport_Tube .. " " .. tostring(amount),
         recipe = {
             { BT, BT, BT },
             { BT, WC, BT },
             { BT, BT, BT },
-        }
+        },
     })
 end
 
@@ -320,7 +332,9 @@ end)
 pipeworks.tptube = {
     version = tube_db_version,
     hash = hash_pos,
-    get_db = function() return tube_db end,
+    get_db = function()
+        return tube_db
+    end,
     save_tube_db = save_tube_db,
     remove_tube = remove_tube,
     set_tube = set_tube,
@@ -328,9 +342,7 @@ pipeworks.tptube = {
     update_tube = update_tube,
     update_meta = function(meta, cr)
         -- Legacy behaviour
-        if cr ~= nil then
-            meta:set_int("can_receive", cr and 1 or 0)
-        end
+        if cr ~= nil then meta:set_int("can_receive", cr and 1 or 0) end
         update_meta(meta)
     end,
     receive_fields = receive_fields,
@@ -347,7 +359,5 @@ function pipeworks.tptube.restore(pos)
     local meta = core.get_meta(pos)
     local channel = meta:get_string("channel")
     local cr = meta:get_int("can_receive")
-    if channel ~= "" then
-        set_tube(pos, channel, cr)
-    end
+    if channel ~= "" then set_tube(pos, channel, cr) end
 end

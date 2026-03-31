@@ -1,176 +1,204 @@
 local S = core.get_translator(core.get_current_modname())
 
-core.register_craftitem('sbz_resources:simple_circuit', {
+core.register_craftitem("sbz_resources:simple_circuit", {
     description = S("Simple Circuit"),
-    inventory_image = 'simple_circuit.png',
+    inventory_image = "simple_circuit.png",
     stack_max = 256,
 })
 
 do -- Simple Circuit recipe scope
-    local Simple_Circuit = 'sbz_resources:simple_circuit'
+    local Simple_Circuit = "sbz_resources:simple_circuit"
     local amount = 2
-    local CD = 'sbz_resources:core_dust'
-    local MB = 'sbz_resources:matter_blob'
+    local CD = "sbz_resources:core_dust"
+    local MB = "sbz_resources:matter_blob"
     core.register_craft({
-        type = 'shapeless',
-        output = Simple_Circuit .. ' ' .. tostring(amount),
+        type = "shapeless",
+        output = Simple_Circuit .. " " .. tostring(amount),
         recipe = { CD, MB },
     })
 end
 
-core.register_craftitem('sbz_resources:retaining_circuit', {
+core.register_craftitem("sbz_resources:retaining_circuit", {
     description = S("Retaining Circuit"),
-    inventory_image = 'retaining_circuit.png',
+    inventory_image = "retaining_circuit.png",
     stack_max = 256,
 })
 
 do -- Retaining Circuit recipe scope
-    local Retaining_Circuit = 'sbz_resources:retaining_circuit'
-    local CP = 'sbz_resources:charged_particle'
-    local AD = 'sbz_resources:antimatter_dust'
-    local SC = 'sbz_resources:simple_circuit'
+    local Retaining_Circuit = "sbz_resources:retaining_circuit"
+    local CP = "sbz_resources:charged_particle"
+    local AD = "sbz_resources:antimatter_dust"
+    local SC = "sbz_resources:simple_circuit"
     core.register_craft({
-        type = 'shapeless',
+        type = "shapeless",
         output = Retaining_Circuit,
         recipe = { CP, AD, SC },
     })
 end
 
-core.register_craftitem('sbz_resources:emittrium_circuit', {
+core.register_craftitem("sbz_resources:emittrium_circuit", {
     description = S("Emittrium Circuit"),
-    inventory_image = 'emittrium_circuit.png',
+    inventory_image = "emittrium_circuit.png",
     stack_max = 256,
 })
 
 do -- Emittrium Circuit recipe scope
-    local Emittrium_Circuit = 'sbz_resources:emittrium_circuit'
-    local CP = 'sbz_resources:charged_particle'
-    local RC = 'sbz_resources:retaining_circuit'
-    local RE = 'sbz_resources:raw_emittrium'
-    local MP = 'sbz_resources:matter_plate'
+    local Emittrium_Circuit = "sbz_resources:emittrium_circuit"
+    local CP = "sbz_resources:charged_particle"
+    local RC = "sbz_resources:retaining_circuit"
+    local RE = "sbz_resources:raw_emittrium"
+    local MP = "sbz_resources:matter_plate"
     core.register_craft({
-        type = 'shapeless',
+        type = "shapeless",
         output = Emittrium_Circuit,
         recipe = { CP, RC, RE, MP },
     })
 end
 
-core.register_craftitem('sbz_resources:phlogiston_circuit', {
+core.register_craftitem("sbz_resources:phlogiston_circuit", {
     description = S("Phlogiston Circuit"),
-    inventory_image = 'phlogiston_circuit.png',
+    inventory_image = "phlogiston_circuit.png",
 })
 
 do -- Phlogiston Circuit recipe scope
-    local Phlogiston_Circuit = 'sbz_resources:phlogiston_circuit'
+    local Phlogiston_Circuit = "sbz_resources:phlogiston_circuit"
     local amount = 4
-    local EC = 'sbz_resources:emittrium_circuit'
-    local Ph = 'sbz_resources:phlogiston'
-    local CF = 'sbz_power:simple_charged_field'
-    local AB = 'sbz_resources:antimatter_blob'
-    local CC = 'sbz_resources:compressed_core_dust'
+    local EC = "sbz_resources:emittrium_circuit"
+    local Ph = "sbz_resources:phlogiston"
+    local CF = "sbz_power:simple_charged_field"
+    local AB = "sbz_resources:antimatter_blob"
+    local CC = "sbz_resources:compressed_core_dust"
     core.register_craft({
-        type = 'shapeless',
-        output = Phlogiston_Circuit .. ' ' .. tostring(amount),
+        type = "shapeless",
+        output = Phlogiston_Circuit .. " " .. tostring(amount),
         recipe = {
-            EC, EC, Ph,
-            EC, EC, Ph,
-            CF, AB, CC,
-        }
-    })
-end
-
--- used in meteorite radars and weapons
-core.register_craftitem('sbz_resources:prediction_circuit', {
-    description = S("Prediction Circuit"),
-    inventory_image = 'prediction_circuit.png',
-})
-
-do -- Prediction Circuit recipe scope
-    local Prediction_Circuit = 'sbz_resources:prediction_circuit'
-    local EC = 'sbz_resources:emittrium_circuit'
-    local TA = 'sbz_chem:titanium_alloy_ingot'
-    local RE = 'sbz_resources:raw_emittrium'
-    core.register_craft({
-        type = 'shapeless',
-        output = Prediction_Circuit,
-        recipe = {
-            EC, EC, TA,
-            RE, RE, RE,
-        }
-    })
-end
-
-core.register_craftitem('sbz_resources:simple_logic_circuit', {
-    description = S("Simple Logic Circuit"),
-    inventory_image = 'simple_logic_circuit.png',
-    stack_max = 256,
-})
-
-do -- Simple Logic Circuit recipe scope
-    local Simple_Logic_Circuit = 'sbz_resources:simple_logic_circuit'
-    local amount = 12
-    local Cl = 'sbz_bio:cleargrass'
-    local EC = 'sbz_resources:emittrium_circuit'
-    local Ra = 'sbz_bio:razorgrass'
-    core.register_craft({
-        type = 'shapeless',
-        output = Simple_Logic_Circuit .. ' ' .. tostring(amount),
-        recipe = {
-            Cl, Cl, Cl,
-            EC, EC, EC,
-            Ra, Ra, Ra,
+            EC,
+            EC,
+            Ph,
+            EC,
+            EC,
+            Ph,
+            CF,
+            AB,
+            CC,
         },
     })
 end
 
-core.register_craftitem('sbz_resources:simple_inverted_logic_circuit', {
+-- used in meteorite radars and weapons
+core.register_craftitem("sbz_resources:prediction_circuit", {
+    description = S("Prediction Circuit"),
+    inventory_image = "prediction_circuit.png",
+})
+
+do -- Prediction Circuit recipe scope
+    local Prediction_Circuit = "sbz_resources:prediction_circuit"
+    local EC = "sbz_resources:emittrium_circuit"
+    local TA = "sbz_chem:titanium_alloy_ingot"
+    local RE = "sbz_resources:raw_emittrium"
+    core.register_craft({
+        type = "shapeless",
+        output = Prediction_Circuit,
+        recipe = {
+            EC,
+            EC,
+            TA,
+            RE,
+            RE,
+            RE,
+        },
+    })
+end
+
+core.register_craftitem("sbz_resources:simple_logic_circuit", {
+    description = S("Simple Logic Circuit"),
+    inventory_image = "simple_logic_circuit.png",
+    stack_max = 256,
+})
+
+do -- Simple Logic Circuit recipe scope
+    local Simple_Logic_Circuit = "sbz_resources:simple_logic_circuit"
+    local amount = 12
+    local Cl = "sbz_bio:cleargrass"
+    local EC = "sbz_resources:emittrium_circuit"
+    local Ra = "sbz_bio:razorgrass"
+    core.register_craft({
+        type = "shapeless",
+        output = Simple_Logic_Circuit .. " " .. tostring(amount),
+        recipe = {
+            Cl,
+            Cl,
+            Cl,
+            EC,
+            EC,
+            EC,
+            Ra,
+            Ra,
+            Ra,
+        },
+    })
+end
+
+core.register_craftitem("sbz_resources:simple_inverted_logic_circuit", {
     description = S("Simple Inverted Logic Circuit"),
-    inventory_image = 'simple_inverting_circuit.png',
+    inventory_image = "simple_inverting_circuit.png",
     stack_max = 256,
 })
 
 do -- Simple Inverted Logic Circuit recipe scope
-    local Simple_Inverted_Logic_Circuit = 'sbz_resources:simple_inverted_logic_circuit'
-    local CC = 'sbz_resources:compressed_core_dust'
-    local SL = 'sbz_resources:simple_logic_circuit'
+    local Simple_Inverted_Logic_Circuit = "sbz_resources:simple_inverted_logic_circuit"
+    local CC = "sbz_resources:compressed_core_dust"
+    local SL = "sbz_resources:simple_logic_circuit"
     core.register_craft({
-        type = 'shapeless',
+        type = "shapeless",
         output = Simple_Inverted_Logic_Circuit,
         recipe = {
-            CC, CC, CC,
-            CC, SL, CC,
-            CC, CC, CC,
-        }
+            CC,
+            CC,
+            CC,
+            CC,
+            SL,
+            CC,
+            CC,
+            CC,
+            CC,
+        },
     })
 end
 
 do -- Simple Logic Circuit recipe scope
-    local Simple_Logic_Circuit = 'sbz_resources:simple_logic_circuit'
-    local CC = 'sbz_resources:compressed_core_dust'
-    local SI = 'sbz_resources:simple_inverted_logic_circuit'
+    local Simple_Logic_Circuit = "sbz_resources:simple_logic_circuit"
+    local CC = "sbz_resources:compressed_core_dust"
+    local SI = "sbz_resources:simple_inverted_logic_circuit"
     core.register_craft({
-        type = 'shapeless',
+        type = "shapeless",
         output = Simple_Logic_Circuit,
         recipe = {
-            CC, CC, CC,
-            CC, SI, CC,
-            CC, CC, CC,
-        }
+            CC,
+            CC,
+            CC,
+            CC,
+            SI,
+            CC,
+            CC,
+            CC,
+            CC,
+        },
     })
 end
 
 --- === PROCESSORS ===
 
-core.register_craftitem('sbz_resources:simple_processor', {
+core.register_craftitem("sbz_resources:simple_processor", {
     description = S("Simple Processor"),
-    inventory_image = 'simple_procesor.png', -- someone correct the typo lmfao
+    inventory_image = "simple_procesor.png", -- someone correct the typo lmfao
 })
 
-sbz_api.recipe.register_craft {
-    type = 'engraver',
-    output = 'sbz_resources:simple_processor',
-    items = { 'sbz_chem:silicon_crystal 8' },
-}
+sbz_api.recipe.register_craft({
+    type = "engraver",
+    output = "sbz_resources:simple_processor",
+    items = { "sbz_chem:silicon_crystal 8" },
+})
 
 -- crafting processors
 
@@ -183,25 +211,25 @@ DESIGN:
 5th tier: and should be doing something else
 ]]
 sbz_api.crafting_processor_stats = {
-    ['sbz_resources:simple_crafting_processor'] = { crafts = 1, power = 5 },
-    ['sbz_resources:fast_crafting_processor'] = { crafts = 8, power = 20 },
-    ['sbz_resources:very_fast_crafting_processor'] = { crafts = 32, power = 140 },
+    ["sbz_resources:simple_crafting_processor"] = { crafts = 1, power = 5 },
+    ["sbz_resources:fast_crafting_processor"] = { crafts = 8, power = 20 },
+    ["sbz_resources:very_fast_crafting_processor"] = { crafts = 32, power = 140 },
 
-    ['sbz_resources:extremely_fast_crafting_processor'] = { crafts = 128, power = 640 },
-    ['sbz_resources:instant_crafting_processor'] = { crafts = 100000, power = 800 },
+    ["sbz_resources:extremely_fast_crafting_processor"] = { crafts = 128, power = 640 },
+    ["sbz_resources:instant_crafting_processor"] = { crafts = 100000, power = 800 },
 }
 
-core.register_craftitem('sbz_resources:simple_crafting_processor', {
+core.register_craftitem("sbz_resources:simple_crafting_processor", {
     description = S("Simple Crafting Processor"),
-    info_extra = 'Crafts 1 item/s for 5Cj',
-    inventory_image = 'simple_crafting_processor.png',
+    info_extra = "Crafts 1 item/s for 5Cj",
+    inventory_image = "simple_crafting_processor.png",
 })
 
 do -- Simple Crafting Processor recipe scope
-    local Simple_Crafting_Processor = 'sbz_resources:simple_crafting_processor'
-    local MB = 'sbz_resources:matter_blob'
-    local EC = 'sbz_resources:emittrium_circuit'
-    local CI = 'sbz_chem:cobalt_ingot'
+    local Simple_Crafting_Processor = "sbz_resources:simple_crafting_processor"
+    local MB = "sbz_resources:matter_blob"
+    local EC = "sbz_resources:emittrium_circuit"
+    local CI = "sbz_chem:cobalt_ingot"
     core.register_craft({
         output = Simple_Crafting_Processor,
         recipe = {
@@ -212,10 +240,10 @@ do -- Simple Crafting Processor recipe scope
     })
 end
 
-core.register_craftitem('sbz_resources:fast_crafting_processor', {
+core.register_craftitem("sbz_resources:fast_crafting_processor", {
     description = S("Fast Crafting Processor"),
-    info_extra = 'Crafts 8 items/s for 20Cj',
-    inventory_image = 'quick_crafting_processor.png',
+    info_extra = "Crafts 8 items/s for 20Cj",
+    inventory_image = "quick_crafting_processor.png",
 })
 
 -- stylua: ignore start
@@ -297,21 +325,21 @@ end
 
 -- stylua: ignore end
 
-core.register_craftitem('sbz_resources:instant_crafting_processor', {
+core.register_craftitem("sbz_resources:instant_crafting_processor", {
     description = S("Instant Crafting Processor"),
-    inventory_image = 'creative_crafting_processor.png',
-    info_extra = 'Crafts 100000 items/s, consumes 800Cj.\nThe crafting recipe is a joke. You should not try to get it... but if you want to',
+    inventory_image = "creative_crafting_processor.png",
+    info_extra = "Crafts 100000 items/s, consumes 800Cj.\nThe crafting recipe is a joke. You should not try to get it... but if you want to",
 })
 core.register_alias(
-    'sbz_resources:omega_quantum_black_hole_whatever_crafting_processor',
-    'sbz_resources:instant_crafting_processor'
+    "sbz_resources:omega_quantum_black_hole_whatever_crafting_processor",
+    "sbz_resources:instant_crafting_processor"
 )
 
 -- deprecated stuff
-core.register_craftitem('sbz_resources:mosfet', {
+core.register_craftitem("sbz_resources:mosfet", {
     description = S("Metal-Oxide-Semiconductor Field-Effect Transistor (MOSFET)"),
-    info_extra = 'Deprecated. Throw it away.',
-    inventory_image = 'mosfet.png',
+    info_extra = "Deprecated. Throw it away.",
+    inventory_image = "mosfet.png",
     groups = { not_in_creative_inventory = 1 },
     stack_max = 1,
 })

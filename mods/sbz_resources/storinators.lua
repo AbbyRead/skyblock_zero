@@ -6,13 +6,10 @@ local function update_node_texture(pos)
     local inv = meta:get_inventory()
     local count = 0
 
-
     local list = inv:get_list("main")
     local invsize = #list
     for i = 1, invsize do
-        if not list[i]:is_empty() then
-            count = count + 1
-        end
+        if not list[i]:is_empty() then count = count + 1 end
     end
 
     local new_texture
@@ -33,14 +30,10 @@ local function update_node_texture(pos)
         new_texture = new_texture .. "_" .. storinator_upgrades[node.name]
     end
 
-    if core.get_item_group(node.name, "public") > 0 then
-        new_texture = new_texture .. "_public"
-    end
+    if core.get_item_group(node.name, "public") > 0 then new_texture = new_texture .. "_public" end
     local old_nodename = node.name
     node.name = "sbz_resources:" .. new_texture
-    if old_nodename ~= node.name then
-        core.swap_node(pos, node)
-    end
+    if old_nodename ~= node.name then core.swap_node(pos, node) end
 end
 
 local recipe_tail = "sbz_resources:storinator"
@@ -55,11 +48,9 @@ local function register_storinator(added_name, def)
         "storinator_side.png",
         "storinator_side.png",
         "storinator_side.png",
-        "storinator_empty.png"
+        "storinator_empty.png",
     }
-    if added_name == "" then
-        def.info_extra = "Like a chest"
-    end
+    if added_name == "" then def.info_extra = "Like a chest" end
     if def.brighten_base then
         for i = 1, 6 do
             def.tiles[i] = def.tiles[i] .. "^[colorize:white:20"
@@ -83,17 +74,10 @@ local function register_storinator(added_name, def)
                 def_copy.tiles[6] = def_copy.tiles[6] .. string.format("^[fill:1x1:%s,%s:#ac3232", 2, (j * 4) - 2)
             end
             local name = "sbz_resources:storinator"
-            if i ~= 1 then
-                name = name .. "_full_" .. (i - 1)
-            end
-            if #added_name ~= 0 then
-                name = name .. "_" .. added_name
-            end
+            if i ~= 1 then name = name .. "_full_" .. (i - 1) end
+            if #added_name ~= 0 then name = name .. "_" .. added_name end
 
-            if public == 1 then
-                name = name .. "_public"
-            end
-
+            if public == 1 then name = name .. "_public" end
 
             def_copy.groups.storinator = 1
             def_copy.groups.tubedevice = 1
@@ -108,12 +92,8 @@ local function register_storinator(added_name, def)
             def_copy.info_extra = def_copy.slots .. " Slots"
 
             local dropname = "sbz_resources:storinator"
-            if #added_name ~= 0 then
-                dropname = dropname .. "_" .. added_name
-            end
-            if public == 1 then
-                dropname = dropname .. "_public"
-            end
+            if #added_name ~= 0 then dropname = dropname .. "_" .. added_name end
+            if public == 1 then dropname = dropname .. "_public" end
 
             storinator_upgrades[name] = added_name
 
@@ -165,8 +145,10 @@ local function register_storinator(added_name, def)
                 -- 32 = 0.2 spacing, 2:1 slots
                 -- 64 = 0.2/2 spacing, 2:1 slots right?
 
-                meta:set_string("formspec",
-                    string.format([[
+                meta:set_string(
+                    "formspec",
+                    string.format(
+                        [[
 formspec_version[7]
 size[%s,%s]
 style_type[list;spacing=%s;size=%s]
@@ -174,11 +156,16 @@ list[context;main;0.2,0.2;%s,%s;]
 style_type[list;spacing=0.2;size=.8]
 list[current_player;main;0.2,%s;8,4;]
 listring[]
-                    ]] .. (def_copy.renaming_formspec or ""), def_copy.ui_size or 8.2, def_copy.ui_size_y or 9,
-                        def_copy.spacing or 0.2, def_copy.size or 0.8,
-                        8 + def_copy.level, 4 + def_copy.level,
+                    ]] .. (def_copy.renaming_formspec or ""),
+                        def_copy.ui_size or 8.2,
+                        def_copy.ui_size_y or 9,
+                        def_copy.spacing or 0.2,
+                        def_copy.size or 0.8,
+                        8 + def_copy.level,
+                        4 + def_copy.level,
                         5 + ((def.ui_size_y or 9) - 9)
-                    ))
+                    )
+                )
             end
             if public == 1 then
                 for kk, vv in ipairs(def_copy.tiles) do
@@ -192,41 +179,37 @@ listring[]
     end
 
     local dropname = "sbz_resources:storinator"
-    if #added_name ~= 0 then
-        dropname = dropname .. "_" .. added_name
-    end
+    if #added_name ~= 0 then dropname = dropname .. "_" .. added_name end
     dropname = dropname
 
-    core.register_craft {
+    core.register_craft({
         output = dropname .. "_public",
         type = "shapeless",
         recipe = {
-            dropname
-        }
-    }
+            dropname,
+        },
+    })
 
-    core.register_craft {
+    core.register_craft({
         output = dropname,
         type = "shapeless",
         recipe = {
-            dropname .. "_public"
-        }
-    }
+            dropname .. "_public",
+        },
+    })
 
     if not def.base then
-        core.register_craft {
+        core.register_craft({
             output = dropname,
             recipe = {
-                { "",           def.material, "" },
-                { def.material, recipe_tail,  def.material },
-                { "",           def.material, "" },
-            }
-        }
+                { "", def.material, "" },
+                { def.material, recipe_tail, def.material },
+                { "", def.material, "" },
+            },
+        })
         recipe_tail = dropname
     end
 end
-
-
 
 register_storinator("", {
     description = S("Storinator"),
@@ -292,24 +275,23 @@ register_storinator("neutronium", {
     ui_size = 9.2,
     ui_size_y = 11.5,
     allow_renaming = true,
-    renaming_formspec =
-    "field_enter_after_edit[rename;true]field[0.2,6.7;5,0.6;rename;Name of storinator;${infotext}]button[5.2,6.7;3,0.5;sort;Sort by name]",
+    renaming_formspec = "field_enter_after_edit[rename;true]field[0.2,6.7;5,0.6;rename;Name of storinator;${infotext}]button[5.2,6.7;3,0.5;sort;Sort by name]",
     groups = { matter = 1 },
     material = "sbz_meteorites:neutronium",
 })
 
 do -- Storinator recipe scope
-    local Storinator = 'sbz_resources:storinator'
-    local CF = 'sbz_power:simple_charged_field'
-    local MP = 'sbz_resources:matter_plate'
-    local RC = 'sbz_resources:retaining_circuit'
-    local SC = 'sbz_resources:simple_circuit'
+    local Storinator = "sbz_resources:storinator"
+    local CF = "sbz_power:simple_charged_field"
+    local MP = "sbz_resources:matter_plate"
+    local RC = "sbz_resources:retaining_circuit"
+    local SC = "sbz_resources:simple_circuit"
     core.register_craft({
         output = Storinator,
         recipe = {
             { CF, MP, RC },
             { MP, SC, MP },
-            { RC, MP, RC }
-        }
+            { RC, MP, RC },
+        },
     })
 end

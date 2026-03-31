@@ -23,24 +23,24 @@ You should have received a copy of the GNU Library General Public
 License along with this program.  If not, see <https://www.gnu.org/licenses/>.
 ]=]
 
-local S = core.get_translator 'unified_inventory'
+local S = core.get_translator("unified_inventory")
 local NS = function(s)
     return s
 end
 local F = core.formspec_escape
 local ui = unified_inventory
 
-core.register_privilege('creative', {
-    description = S 'Can use the creative inventory',
+core.register_privilege("creative", {
+    description = S("Can use the creative inventory"),
     give_to_singleplayer = false,
 })
 
-core.register_privilege('ui_full', {
-    description = S 'Forces Unified Inventory to be displayed in Full mode if Lite mode is configured globally',
+core.register_privilege("ui_full", {
+    description = S("Forces Unified Inventory to be displayed in Full mode if Lite mode is configured globally"),
     give_to_singleplayer = false,
 })
 
-local trash = core.create_detached_inventory('trash', {
+local trash = core.create_detached_inventory("trash", {
     --allow_put = function(inv, listname, index, stack, player)
     --	if ui.is_creative(player:get_player_name()) then
     --		return stack:get_count()
@@ -51,60 +51,60 @@ local trash = core.create_detached_inventory('trash', {
     on_put = function(inv, listname, index, stack, player)
         inv:set_stack(listname, index, nil)
         local player_name = player:get_player_name()
-        core.sound_play('trash', { to_player = player_name, gain = 1.0 })
+        core.sound_play("trash", { to_player = player_name, gain = 1.0 })
     end,
 })
-trash:set_size('main', 1)
+trash:set_size("main", 1)
 
-ui.register_button('craft', {
-    type = 'image',
-    image = 'ui_craft_icon.png',
-    tooltip = S 'Crafting Grid',
+ui.register_button("craft", {
+    type = "image",
+    image = "ui_craft_icon.png",
+    tooltip = S("Crafting Grid"),
 })
 
-ui.register_button('craftguide', {
-    type = 'image',
-    image = 'ui_craftguide_icon.png',
-    tooltip = S 'Crafting Guide',
+ui.register_button("craftguide", {
+    type = "image",
+    image = "ui_craftguide_icon.png",
+    tooltip = S("Crafting Guide"),
 })
 
-ui.register_button('clear_inv', {
-    type = 'image',
-    image = 'ui_trash_icon.png',
-    tooltip = S 'Clear inventory',
+ui.register_button("clear_inv", {
+    type = "image",
+    image = "ui_trash_icon.png",
+    tooltip = S("Clear inventory"),
     action = function(player)
         local player_name = player:get_player_name()
         if not ui.is_creative(player_name) then
             core.chat_send_player(
                 player_name,
                 S(
-                    'This button has been disabled outside'
-                        .. ' of creative mode to prevent'
-                        .. ' accidental inventory trashing.'
-                        .. '\nUse the trash slot instead.'
+                    "This button has been disabled outside"
+                        .. " of creative mode to prevent"
+                        .. " accidental inventory trashing."
+                        .. "\nUse the trash slot instead."
                 )
             )
             ui.set_inventory_formspec(player, ui.current_page[player_name])
             return
         end
-        player:get_inventory():set_list('main', {})
-        core.chat_send_player(player_name, S('Inventory cleared!'))
-        core.sound_play('trash_all', { to_player = player_name, gain = 1.0 })
+        player:get_inventory():set_list("main", {})
+        core.chat_send_player(player_name, S("Inventory cleared!"))
+        core.sound_play("trash_all", { to_player = player_name, gain = 1.0 })
     end,
     condition = function(player)
         return ui.is_creative(player:get_player_name())
     end,
 })
-ui.register_button('settings', {
-    type = 'image',
-    image = 'icon_settings.png',
-    tooltip = 'Player Settings',
+ui.register_button("settings", {
+    type = "image",
+    image = "icon_settings.png",
+    tooltip = "Player Settings",
     action = function(player)
         sbz_api.show_settings_formspec({}, player)
     end, -- sbz_api is not loaded yet
 })
 
-ui.register_page('craft', {
+ui.register_page("craft", {
     get_formspec = function(player, perplayer_formspec)
         local formheaderx = perplayer_formspec.form_header_x
         local formheadery = perplayer_formspec.form_header_y
@@ -115,24 +115,24 @@ ui.register_page('craft', {
         local formspec = {
             perplayer_formspec.standard_inv_bg,
             perplayer_formspec.craft_grid,
-            'label[' .. formheaderx .. ',' .. formheadery .. ';' .. F(S 'Crafting') .. ']',
+            "label[" .. formheaderx .. "," .. formheadery .. ";" .. F(S("Crafting")) .. "]",
             --			"listcolors[#00000000;#00000000]",
-            'listring[current_name;craft]',
-            'listring[current_player;main]',
+            "listring[current_name;craft]",
+            "listring[current_player;main]",
         }
         local n = #formspec + 1
 
         if ui.trash_enabled or ui.is_creative(player_name) or core.get_player_privs(player_name).give then
-            formspec[n] = string.format('label[%f,%f;%s]', craftx + 6.35, crafty + 2.3, F(S 'Trash:'))
+            formspec[n] = string.format("label[%f,%f;%s]", craftx + 6.35, crafty + 2.3, F(S("Trash:")))
             formspec[n + 1] = ui.make_trash_slot(craftx + 6.25, crafty + 2.5)
             n = n + 2
         end
 
         if ui.is_creative(player_name) then
             formspec[n] = ui.single_slot(craftx - 2.5, crafty + 2.5)
-            formspec[n + 1] = string.format('label[%f,%f;%s]', craftx - 2.4, crafty + 2.3, F(S 'Refill:'))
+            formspec[n + 1] = string.format("label[%f,%f;%s]", craftx - 2.4, crafty + 2.3, F(S("Refill:")))
             formspec[n + 2] = string.format(
-                'list[detached:%srefill;main;%f,%f;1,1;]',
+                "list[detached:%srefill;main;%f,%f;1,1;]",
                 F(player_name),
                 craftx - 2.5 + ui.list_img_offset,
                 crafty + 2.5 + ui.list_img_offset
@@ -151,35 +151,35 @@ ui.register_page('craft', {
 
 local function stack_image_button(x, y, w, h, buttonname_prefix, item)
     local name = item:get_name()
-    local description = item:get_meta():get_string 'description'
+    local description = item:get_meta():get_string("description")
     local show_is_group = false
     local displayitem = item:to_string()
     local selectitem = name
-    if name:sub(1, 6) == 'group:' then
+    if name:sub(1, 6) == "group:" then
         local group_name = name:sub(7)
         local group_item = ui.get_group_item(group_name)
         show_is_group = not group_item.sole
         displayitem = group_item.item or name
         selectitem = group_item.sole and displayitem or name
     end
-    local label = show_is_group and 'G' or ''
+    local label = show_is_group and "G" or ""
     -- Unique id to prevent tooltip being overridden
-    local id = string.format('%i%i_', x * 10, y * 10)
+    local id = string.format("%i%i_", x * 10, y * 10)
     local buttonname = F(id .. buttonname_prefix .. ui.mangle_for_formspec(selectitem))
     local button =
-        string.format('item_image_button[%f,%f;%f,%f;%s;%s;%s]', x, y, w, h, F(displayitem), buttonname, label)
+        string.format("item_image_button[%f,%f;%f,%f;%s;%s;%s]", x, y, w, h, F(displayitem), buttonname, label)
     if show_is_group then
         local groupstring, andcount = ui.extract_groupnames(name)
         local grouptip
         if andcount == 1 then
-            grouptip = S('Any item belonging to the @1 group', groupstring)
+            grouptip = S("Any item belonging to the @1 group", groupstring)
         elseif andcount > 1 then
-            grouptip = S('Any item belonging to the groups @1', groupstring)
+            grouptip = S("Any item belonging to the groups @1", groupstring)
         end
         grouptip = F(grouptip)
-        if andcount >= 1 then button = button .. string.format('tooltip[%s;%s]', buttonname, grouptip) end
-    elseif description ~= '' then
-        button = button .. string.format('tooltip[%s;%s]', buttonname, F(description))
+        if andcount >= 1 then button = button .. string.format("tooltip[%s;%s]", buttonname, grouptip) end
+    elseif description ~= "" then
+        button = button .. string.format("tooltip[%s;%s]", buttonname, F(description))
     end
     return button
 end
@@ -188,31 +188,31 @@ end
 -- Instead, use a dummy translation call so that it can be picked up by the
 -- static parsing of the translation string update script
 local recipe_text = {
-    recipe = NS 'Recipe @1 of @2',
-    usage = NS 'Usage @1 of @2',
+    recipe = NS("Recipe @1 of @2"),
+    usage = NS("Usage @1 of @2"),
 }
 local no_recipe_text = {
-    recipe = S 'No recipes',
-    usage = S 'No usages',
+    recipe = S("No recipes"),
+    usage = S("No usages"),
 }
 local role_text = {
-    recipe = S 'Result',
-    usage = S 'Ingredient',
+    recipe = S("Result"),
+    usage = S("Ingredient"),
 }
 local next_alt_text = {
-    recipe = S 'Show next recipe',
-    usage = S 'Show next usage',
+    recipe = S("Show next recipe"),
+    usage = S("Show next usage"),
 }
 local prev_alt_text = {
-    recipe = S 'Show previous recipe',
-    usage = S 'Show previous usage',
+    recipe = S("Show previous recipe"),
+    usage = S("Show previous usage"),
 }
 local other_dir = {
-    recipe = 'usage',
-    usage = 'recipe',
+    recipe = "usage",
+    usage = "recipe",
 }
 
-ui.register_page('craftguide', {
+ui.register_page("craftguide", {
     get_formspec = function(player, perplayer_formspec)
         local craftguidex = perplayer_formspec.craft_guide_x
         local craftguidey = perplayer_formspec.craft_guide_y
@@ -227,7 +227,7 @@ ui.register_page('craftguide', {
 
         local formspec = {
             perplayer_formspec.standard_inv_bg,
-            'label[' .. formheaderx .. ',' .. formheadery .. ';' .. F(S 'Crafting Guide') .. ']',
+            "label[" .. formheaderx .. "," .. formheadery .. ";" .. F(S("Crafting Guide")) .. "]",
             --			"listcolors[#00000000;#00000000]"
         }
 
@@ -241,13 +241,13 @@ ui.register_page('craftguide', {
 
         local desc = item_def.short_description or item_def.description
         if item_def and desc then
-            item_name_shown = S('@1 (@2)', desc, item_name)
+            item_name_shown = S("@1 (@2)", desc, item_name)
         else
             item_name_shown = item_name
         end
 
         local dir = ui.current_craft_direction[player_name]
-        local rdir = dir == 'recipe' and 'usage' or 'recipe'
+        local rdir = dir == "recipe" and "usage" or "recipe"
 
         local crafts = ui.crafts_for[dir][item_name]
         local alternate = ui.alternate[player_name]
@@ -259,7 +259,7 @@ ui.register_page('craftguide', {
         local has_give = player_privs.give or ui.is_creative(player_name)
 
         formspec[n] = string.format(
-            'image[%f,%f;%f,%f;ui_crafting_arrow.png]',
+            "image[%f,%f;%f,%f;ui_crafting_arrow.png]",
             craftguidearrowx,
             craftguidey,
             ui.imgscale,
@@ -267,7 +267,7 @@ ui.register_page('craftguide', {
         )
 
         formspec[n + 1] = string.format(
-            'textarea[%f,%f;10,1;;%s: %s;]',
+            "textarea[%f,%f;10,1;;%s: %s;]",
             perplayer_formspec.craft_guide_resultstr_x,
             perplayer_formspec.craft_guide_resultstr_y,
             F(role_text[dir]),
@@ -275,44 +275,44 @@ ui.register_page('craftguide', {
         )
         n = n + 2
 
-        local giveme_form = 'label['
+        local giveme_form = "label["
             .. (give_x + 0.1)
-            .. ','
+            .. ","
             .. (craftguidey + 2.7)
-            .. ';'
-            .. F(S 'Give me:')
-            .. ']'
-            .. 'button['
+            .. ";"
+            .. F(S("Give me:"))
+            .. "]"
+            .. "button["
             .. give_x
-            .. ','
+            .. ","
             .. (craftguidey + 2.9)
-            .. ';0.75,0.5;craftguide_giveme_1;1]'
-        if item_def.type ~= 'tool' then
+            .. ";0.75,0.5;craftguide_giveme_1;1]"
+        if item_def.type ~= "tool" then
             giveme_form = giveme_form
-                .. 'button['
+                .. "button["
                 .. (give_x + 0.8)
-                .. ','
+                .. ","
                 .. (craftguidey + 2.9)
-                .. ';0.75,0.5;craftguide_giveme_10;10]'
-                .. 'button['
+                .. ";0.75,0.5;craftguide_giveme_10;10]"
+                .. "button["
                 .. (give_x + 1.6)
-                .. ','
+                .. ","
                 .. (craftguidey + 2.9)
-                .. ';0.75,0.5;craftguide_giveme_99;99]'
+                .. ";0.75,0.5;craftguide_giveme_99;99]"
         end
 
         if not craft then
             -- No craft recipes available for this item.
-            formspec[n] = string.format('label[%f,%f;%s]', craftguidex + 2.5, craftguidey + 1.5, F(no_recipe_text[dir]))
-            local no_pos = dir == 'recipe' and (craftguidex + 2.5) or craftguideresultx
-            local item_pos = dir == 'recipe' and craftguideresultx or (craftguidex + 2.5)
-            formspec[n + 1] = 'image[' .. no_pos .. ',' .. craftguidey .. ';1.2,1.2;ui_no.png]'
+            formspec[n] = string.format("label[%f,%f;%s]", craftguidex + 2.5, craftguidey + 1.5, F(no_recipe_text[dir]))
+            local no_pos = dir == "recipe" and (craftguidex + 2.5) or craftguideresultx
+            local item_pos = dir == "recipe" and craftguideresultx or (craftguidex + 2.5)
+            formspec[n + 1] = "image[" .. no_pos .. "," .. craftguidey .. ";1.2,1.2;ui_no.png]"
             formspec[n + 2] = stack_image_button(
                 item_pos,
                 craftguidey,
                 1.2,
                 1.2,
-                'item_button_' .. other_dir[dir] .. '_',
+                "item_button_" .. other_dir[dir] .. "_",
                 ItemStack(item_name)
             )
             if has_give then formspec[n + 3] = giveme_form end
@@ -323,7 +323,7 @@ ui.register_page('craftguide', {
                 craftguidey,
                 1.2,
                 1.2,
-                'item_button_' .. rdir .. '_',
+                "item_button_" .. rdir .. "_",
                 ItemStack(craft.output)
             )
             n = n + 1
@@ -332,11 +332,11 @@ ui.register_page('craftguide', {
         local craft_type = ui.registered_craft_types[craft.type] or ui.craft_type_defaults(craft.type, {})
         if craft_type.icon then
             formspec[n] =
-                string.format('image[%f,%f;%f,%f;%s]', craftguidearrowx + 0.35, craftguidey, 0.5, 0.5, craft_type.icon)
+                string.format("image[%f,%f;%f,%f;%s]", craftguidearrowx + 0.35, craftguidey, 0.5, 0.5, craft_type.icon)
             n = n + 1
         end
         formspec[n] =
-            string.format('label[%f,%f;%s]', craftguidearrowx + 0.15, craftguidey + 1.4, F(craft_type.description))
+            string.format("label[%f,%f;%s]", craftguidearrowx + 0.15, craftguidey + 1.4, F(craft_type.description))
         n = n + 1
 
         local display_size = craft_type.dynamic_display_size and craft_type.dynamic_display_size(craft)
@@ -381,13 +381,13 @@ ui.register_page('craftguide', {
                             craftguidey - 1.25 + yof,
                             bsize,
                             bsize,
-                            'item_button_recipe_',
+                            "item_button_recipe_",
                             ItemStack(item)
                         )
                     else
                         -- Fake buttons just to make grid
                         formspec[n] = string.format(
-                            'image_button[%f,%f;%f,%f;ui_blank_image.png;;]',
+                            "image_button[%f,%f;%f,%f;ui_blank_image.png;;]",
                             xoffset - xof,
                             craftguidey - 1.25 + yof,
                             bsize,
@@ -400,31 +400,31 @@ ui.register_page('craftguide', {
         else
             -- Error
             formspec[n] =
-                string.format('label[2,%f;%s]', craftguidey, F(S 'This recipe is too@nlarge to be displayed.'))
+                string.format("label[2,%f;%s]", craftguidey, F(S("This recipe is too@nlarge to be displayed.")))
             n = n + 1
         end
 
         if craft_type.uses_crafting_grid and display_size.width <= 3 then
-            formspec[n] = 'label['
+            formspec[n] = "label["
                 .. (give_x + 0.1)
-                .. ','
+                .. ","
                 .. (craftguidey + 1.7)
-                .. ';'
-                .. F(S 'To craft grid:')
-                .. ']'
-            formspec[n + 1] = 'button[' .. give_x .. ',' .. (craftguidey + 1.9) .. ';0.75,0.5;craftguide_craft_1;1]'
-            formspec[n + 2] = 'button['
+                .. ";"
+                .. F(S("To craft grid:"))
+                .. "]"
+            formspec[n + 1] = "button[" .. give_x .. "," .. (craftguidey + 1.9) .. ";0.75,0.5;craftguide_craft_1;1]"
+            formspec[n + 2] = "button["
                 .. (give_x + 0.8)
-                .. ','
+                .. ","
                 .. (craftguidey + 1.9)
-                .. ';0.75,0.5;craftguide_craft_10;10]'
-            formspec[n + 3] = 'button['
+                .. ";0.75,0.5;craftguide_craft_10;10]"
+            formspec[n + 3] = "button["
                 .. (give_x + 1.6)
-                .. ','
+                .. ","
                 .. (craftguidey + 1.9)
-                .. ';0.75,0.5;craftguide_craft_max;'
-                .. F(S 'All')
-                .. ']'
+                .. ";0.75,0.5;craftguide_craft_max;"
+                .. F(S("All"))
+                .. "]"
             n = n + 4
         end
 
@@ -435,23 +435,23 @@ ui.register_page('craftguide', {
 
         if alternates and alternates > 1 then
             formspec[n] = string.format(
-                'label[%f,%f;%s]',
+                "label[%f,%f;%s]",
                 craftguidex + 4,
                 craftguidey + 2.3,
                 F(S(recipe_text[dir], alternate, alternates))
             )
             formspec[n + 1] = string.format(
-                'image_button[%f,%f;1.1,1.1;ui_dir_icon.png^\\[transformFX;alternate_prev;]',
+                "image_button[%f,%f;1.1,1.1;ui_dir_icon.png^\\[transformFX;alternate_prev;]",
                 craftguidearrowx + 0.2,
                 craftguidey + 2.6
             )
             formspec[n + 2] = string.format(
-                'image_button[%f,%f;1.1,1.1;ui_dir_icon.png;alternate;]',
+                "image_button[%f,%f;1.1,1.1;ui_dir_icon.png;alternate;]",
                 craftguidearrowx + 1.35,
                 craftguidey + 2.6
             )
-            formspec[n + 3] = 'tooltip[alternate_prev;' .. F(prev_alt_text[dir]) .. ']'
-            formspec[n + 4] = 'tooltip[alternate;' .. F(next_alt_text[dir]) .. ']'
+            formspec[n + 3] = "tooltip[alternate_prev;" .. F(prev_alt_text[dir]) .. "]"
+            formspec[n + 4] = "tooltip[alternate;" .. F(next_alt_text[dir]) .. "]"
         end
 
         return { formspec = table.concat(formspec) }
@@ -462,13 +462,13 @@ local function craftguide_giveme(player, formname, fields)
     local player_name = player:get_player_name()
     local player_privs = core.get_player_privs(player_name)
     if not player_privs.give and not ui.is_creative(player_name) then
-        core.log('action', '[unified_inventory] Denied give action to player ' .. player_name)
+        core.log("action", "[unified_inventory] Denied give action to player " .. player_name)
         return
     end
 
     local amount
     for k, v in pairs(fields) do
-        amount = k:match 'craftguide_giveme_(.*)'
+        amount = k:match("craftguide_giveme_(.*)")
         if amount then break end
     end
 
@@ -476,17 +476,17 @@ local function craftguide_giveme(player, formname, fields)
     if amount == 0 then return end
 
     local output = ui.current_item[player_name]
-    if (not output) or (output == '') then return end
+    if (not output) or (output == "") then return end
 
     local player_inv = player:get_inventory()
 
-    player_inv:add_item('main', { name = output, count = amount })
+    player_inv:add_item("main", { name = output, count = amount })
 end
 
 local function craftguide_craft(player, formname, fields)
     local amount
     for k, v in pairs(fields) do
-        amount = k:match 'craftguide_craft_(.*)'
+        amount = k:match("craftguide_craft_(.*)")
         if amount then break end
     end
     if not amount then return end
@@ -496,8 +496,8 @@ local function craftguide_craft(player, formname, fields)
 
     local player_name = player:get_player_name()
 
-    local output = ui.current_item[player_name] or ''
-    if output == '' then return end
+    local output = ui.current_item[player_name] or ""
+    if output == "" then return end
 
     local crafts = ui.crafts_for[ui.current_craft_direction[player_name]][output] or {}
     if #crafts == 0 then return end
@@ -507,28 +507,28 @@ local function craftguide_craft(player, formname, fields)
     local craft = crafts[alternate]
     if not craft.width then
         if not craft.output then
-            core.log('warning', '[unified_inventory] Craft has no output.')
+            core.log("warning", "[unified_inventory] Craft has no output.")
         else
-            core.log('warning', ("[unified_inventory] Craft for '%s' has no width."):format(craft.output))
+            core.log("warning", ("[unified_inventory] Craft for '%s' has no width."):format(craft.output))
         end
         return
     end
     if craft.width > 3 then return end
 
-    ui.craftguide_match_craft(player, 'main', 'craft', craft, amount)
+    ui.craftguide_match_craft(player, "main", "craft", craft, amount)
 
-    ui.set_inventory_formspec(player, 'craft')
+    ui.set_inventory_formspec(player, "craft")
 end
 
 core.register_on_player_receive_fields(function(player, formname, fields)
-    if formname ~= '' then return end
+    if formname ~= "" then return end
 
     for k, v in pairs(fields) do
-        if k:match 'craftguide_craft_' then
+        if k:match("craftguide_craft_") then
             craftguide_craft(player, formname, fields)
             return
         end
-        if k:match 'craftguide_giveme_' then
+        if k:match("craftguide_giveme_") then
             craftguide_giveme(player, formname, fields)
             return
         end

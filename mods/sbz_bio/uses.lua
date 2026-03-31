@@ -45,20 +45,20 @@ core.register_node("sbz_bio:rope", {
                 return
             end
         end
-    end
+    end,
 })
 
 do -- Rope recipe scope
-    local Rope = 'sbz_bio:rope'
+    local Rope = "sbz_bio:rope"
     local amount = 2
-    local Fi = 'sbz_bio:fiberweed'
-    local MD = 'sbz_resources:matter_dust'
+    local Fi = "sbz_bio:fiberweed"
+    local MD = "sbz_resources:matter_dust"
     core.register_craft({
-        output = Rope .. ' ' .. tostring(amount),
+        output = Rope .. " " .. tostring(amount),
         recipe = {
             { Fi },
             { MD },
-            { Fi }
-        }
+            { Fi },
+        },
     })
 end

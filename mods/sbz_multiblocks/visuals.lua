@@ -8,14 +8,14 @@ core.register_entity("sbz_multiblocks:nametag_workaround", {
         visual_size = { x = 0, y = 0, z = 0 },
         pointable = false,
         visual = "upright_sprite",
-        textures = { "blank.png", "blank.png", }
+        textures = { "blank.png", "blank.png" },
     },
     on_activate = function(self, staticdata)
-        self.object:set_properties { nametag = staticdata }
+        self.object:set_properties({ nametag = staticdata })
     end,
     on_detach = function(self, removal)
         self.object:remove()
-    end
+    end,
 })
 
 core.register_entity("sbz_multiblocks:node_ghost", {
@@ -53,39 +53,39 @@ core.register_entity("sbz_multiblocks:node_ghost", {
             textures[k] = v .. (staticdata.texmod or "")
         end
 
-
         local viz_size = { x = 0.9, y = 0.9, z = 0.9 }
-        if staticdata.render_slightly_bigger then
-            viz_size = { x = 1.2, y = 1.2, z = 1.2 }
-        end
-        self.object:set_properties {
+        if staticdata.render_slightly_bigger then viz_size = { x = 1.2, y = 1.2, z = 1.2 } end
+        self.object:set_properties({
             wield_item = staticdata.item_name,
             textures = textures,
             visual_size = viz_size,
-        }
+        })
         if not staticdata.no_nametag then
             local nametag = core.add_entity(
-                self.object:get_pos() - vector.new(0, 0.5, 0), "sbz_multiblocks:nametag_workaround",
+                self.object:get_pos() - vector.new(0, 0.5, 0),
+                "sbz_multiblocks:nametag_workaround",
                 def.short_description
             )
             nametag:set_attach(self.object, "", { x = 0, y = -10, z = 0 })
         end
         core.after(staticdata.expiration or 8, function()
-            if self.object:is_valid() then
-                self.object:remove()
-            end
+            if self.object:is_valid() then self.object:remove() end
         end)
     end,
 })
 
 function multiblocks.render_ghost(pos, itemname, render_slightly_bigger, no_nametag)
-    return core.add_entity(pos, "sbz_multiblocks:node_ghost", core.serialize {
-        item_name = itemname,
-        texmod = "^[opacity:120",
-        expiration = 8,
-        no_nametag = true, --no_nametag
-        render_slightly_bigger = render_slightly_bigger,
-    })
+    return core.add_entity(
+        pos,
+        "sbz_multiblocks:node_ghost",
+        core.serialize({
+            item_name = itemname,
+            texmod = "^[opacity:120",
+            expiration = 8,
+            no_nametag = true, --no_nametag
+            render_slightly_bigger = render_slightly_bigger,
+        })
+    )
 end
 
 function multiblocks.draw_schematic(start_pos, schematic)
@@ -112,8 +112,7 @@ function multiblocks.draw_schematic(start_pos, schematic)
                 elseif ndef.buildable_to == true then
                     render_slightly_bigger = false
                 end
-                multiblocks.render_ghost(pos, visual_item_name, render_slightly_bigger,
-                    type(node_match) == "function")
+                multiblocks.render_ghost(pos, visual_item_name, render_slightly_bigger, type(node_match) == "function")
             end
         end
     end

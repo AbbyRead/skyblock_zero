@@ -8,9 +8,7 @@ dofile(MP .. "/noteblock.lua")
 dofile(MP .. "/button.lua")
 
 local http = minetest.request_http_api()
-if http ~= nil then
-    loadfile(MP .. "/nic.lua")(http)
-end
+if http ~= nil then loadfile(MP .. "/nic.lua")(http) end
 
 dofile(MP .. "/gpu.lua")
 dofile(MP .. "/nodeDB.lua")

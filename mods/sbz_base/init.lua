@@ -1,15 +1,15 @@
-local S = core.get_translator('sbz_base')
+local S = core.get_translator("sbz_base")
 
 ---@diagnostic disable-next-line: lowercase-global
 sbz_api = {
     version = 45,
     is_version_dev = true,
     gravity = 9.8 / 2,
-    server_optimizations = (core.settings:get 'sbz_server_mode' or 'auto'),
+    server_optimizations = (core.settings:get("sbz_server_mode") or "auto"),
     deg2rad = math.pi / 180,
     rad2deg = 180 / math.pi,
     enable_switching_station_globalstep = true,
-    spawn_zone = core.settings:get 'spawn_zone_range' or 300,
+    spawn_zone = core.settings:get("spawn_zone_range") or 300,
     is_in_spawn_zone = function(pos) -- you can override
         -- check bounds
         local a = math.abs
@@ -19,16 +19,16 @@ sbz_api = {
         return false
     end,
     accelerated_habitats = false,
-    debug = core.settings:get_bool('sbz_debug', false),
+    debug = core.settings:get_bool("sbz_debug", false),
     logic_gate_linking_range = 15,
-    welcome_messages = core.settings:get_bool('sbz_welcome_message', true),
+    welcome_messages = core.settings:get_bool("sbz_welcome_message", true),
 }
 
-if sbz_api.server_optimizations == 'auto' then
+if sbz_api.server_optimizations == "auto" then
     sbz_api.server_optimizations = not core.is_singleplayer()
-elseif sbz_api.server_optimizations == 'on' then
+elseif sbz_api.server_optimizations == "on" then
     sbz_api.server_optimizations = true
-elseif sbz_api.server_optimizations == 'off' then
+elseif sbz_api.server_optimizations == "off" then
     sbz_api.server_optimizations = false
 end
 
@@ -45,30 +45,30 @@ Version: %s
 Dev: %s
 Server Optimizations: %s
 %s[0m
-]]):format('\x1b', sbz_api.version, sbz_api.is_version_dev and 'true' or 'false', sbz_api.server_optimizations, '\x1b'))
+]]):format("\x1b", sbz_api.version, sbz_api.is_version_dev and "true" or "false", sbz_api.server_optimizations, "\x1b"))
 
 sbz_api.get_version_string = function()
-    local gamename = S('Skyblock: Zero') .. ' '
-    local version_string = S('Release') .. ' ' .. sbz_api.version
-    if sbz_api.is_version_dev then version_string = version_string .. '-dev' end
+    local gamename = S("Skyblock: Zero") .. " "
+    local version_string = S("Release") .. " " .. sbz_api.version
+    if sbz_api.is_version_dev then version_string = version_string .. "-dev" end
 
-    if sbz_api.debug then version_string = version_string .. ' debug ' end
-    if sbz_api.server_optimizations then version_string = version_string .. ' server-optimized ' end
+    if sbz_api.debug then version_string = version_string .. " debug " end
+    if sbz_api.server_optimizations then version_string = version_string .. " server-optimized " end
 
-    return gamename .. '(' .. version_string .. ')'
+    return gamename .. "(" .. version_string .. ")"
 end
 
 sbz_api.get_simple_version_string = function()
-    return S('Skyblock: Zero (Release') .. ' ' .. sbz_api.version .. (sbz_api.is_version_dev and '-dev' or '') .. ')'
+    return S("Skyblock: Zero (Release") .. " " .. sbz_api.version .. (sbz_api.is_version_dev and "-dev" or "") .. ")"
 end
 
 -- /community is added here, because it's what a fork is likely to change
-core.register_chatcommand('community', {
-    privs = { ['interact'] = true }, -- useful in a server i guess? if someone has had their interact taken away, they might not have the best things to add to discussions
+core.register_chatcommand("community", {
+    privs = { ["interact"] = true }, -- useful in a server i guess? if someone has had their interact taken away, they might not have the best things to add to discussions
     func = function(name, param)
         core.show_formspec(
             name,
-            'sbz_base:blabla_does_not_matter_and_i_am_thankful_for_it',
+            "sbz_base:blabla_does_not_matter_and_i_am_thankful_for_it",
             [[
 formspec_version[8]
 size[15,5]
@@ -159,16 +159,16 @@ function iterate_around_radius(pos, func, rad)
 end
 
 core.register_on_newplayer(function(player)
-    player:set_pos { x = 0, y = 1, z = 0 }
+    player:set_pos({ x = 0, y = 1, z = 0 })
 
     local inv = player:get_inventory()
     local name = player:get_player_name()
     if inv then
-        if inv:contains_item('main', 'sbz_progression:questbook') then
-            sbz_api.displayDialogLine(name, S('You already had a questbook before joining.'))
+        if inv:contains_item("main", "sbz_progression:questbook") then
+            sbz_api.displayDialogLine(name, S("You already had a questbook before joining."))
         else
-            if inv:room_for_item('main', 'sbz_progression:questbook') then
-                inv:add_item('main', 'sbz_progression:questbook')
+            if inv:room_for_item("main", "sbz_progression:questbook") then
+                inv:add_item("main", "sbz_progression:questbook")
             else
                 sbz_api.displayDialogLine(name, S("Your inventory is full. Can't give you a questbook. Use /qb"))
             end
@@ -185,23 +185,23 @@ core.register_on_joinplayer(function(ref, last_login)
     ref:override_day_night_ratio(0)
 end)
 
-core.register_chatcommand('core', {
-    description = S('Go back to the core.'),
+core.register_chatcommand("core", {
+    description = S("Go back to the core."),
     privs = {},
     func = function(name, param)
-        core.get_player_by_name(name):set_pos { x = 0, y = 1, z = 0 }
+        core.get_player_by_name(name):set_pos({ x = 0, y = 1, z = 0 })
         sbz_api.displayDialogLine(name, S("Sent you back to the Core.")) -- "Sent" used in place of "Beamed" because not enough people watch Star Trek
     end,
 })
 
 -- bgm stuffs
 local bgm_sounds = {
-    'bgm1',
-    'bgm2',
-    'bgm3',
-    'bgm4',
-    'bgm5',
-    'bgm6',
+    "bgm1",
+    "bgm2",
+    "bgm3",
+    "bgm4",
+    "bgm5",
+    "bgm6",
 }
 local bgm_lengths = {
     280,
@@ -227,8 +227,8 @@ local function playRandomBGM(player)
     local sound_length = bgm_lengths[random_index]
     if handles[player_name] then core.sound_stop(handles[player_name]) end
 
-    local volume = player_meta:get_int 'bgm_volume' / 100
-    if volume == 0 and player_meta:get_int 'has_set_volume' == 0 then volume = 1 end
+    local volume = player_meta:get_int("bgm_volume") / 100
+    if volume == 0 and player_meta:get_int("has_set_volume") == 0 then volume = 1 end
 
     handles[player_name] = core.sound_play(sound_name, {
         to_player = player_name,
@@ -245,22 +245,22 @@ end
 
 sbz_api.bgm_handles = handles
 
-core.register_chatcommand('bgm_volume', {
+core.register_chatcommand("bgm_volume", {
     description = S("Adjusts volume of background music"),
-    params = '[volume, 0 to 200%]',
+    params = "[volume, 0 to 200%]",
     func = function(name, param)
         local volume = tonumber(param)
         if volume == nil or volume < 0 or volume > 200 then
             return false, S("Needs to be a number between 0 and 200, 100 is the default volume.")
         end
-        local player = core.get_player_by_name(name or '')
+        local player = core.get_player_by_name(name or "")
         if not player then return end
         local meta = player:get_meta()
-        meta:set_int('bgm_volume', volume)
-        meta:set_int('has_set_volume', 1)
+        meta:set_int("bgm_volume", volume)
+        meta:set_int("has_set_volume", 1)
         local handle = sbz_api.bgm_handles[player:get_player_name()]
         if handle then core.sound_fade(handle, 4, (volume / 100) + 0.001) end -- HACK: +0.001 so it doesn't delete the sound xDD
-        return true, S('Set the background volume to @1.', volume)
+        return true, S("Set the background volume to @1.", volume)
     end,
 })
 
@@ -274,7 +274,7 @@ core.register_on_joinplayer(function(player)
         core.chat_send_player(player_name, S("‼ reminder: If lose your Quest Book, use /qb to get it back."))
         core.chat_send_player(
             player_name,
-            '!! If you have any suggestions/bug reports to Skyblock Zero, see /community'
+            "!! If you have any suggestions/bug reports to Skyblock Zero, see /community"
         )
     end
 
@@ -282,54 +282,54 @@ core.register_on_joinplayer(function(player)
     playRandomBGM(player)
 
     -- disable the sun, moon, clouds, stars and sky
-    player:set_sky {
-        base_color = '#000000',
-        type = 'skybox',
-        textures = { 'sb_top.png', 'sb_bot.png', 'sb_front.png', 'sb_back.png', 'sb_right.png', 'sb_left.png' },
+    player:set_sky({
+        base_color = "#000000",
+        type = "skybox",
+        textures = { "sb_top.png", "sb_bot.png", "sb_front.png", "sb_back.png", "sb_right.png", "sb_left.png" },
         sky_color = {
-            day_sky = '#000000',
-            day_horizon = '#000000',
-            dawn_sky = '#000000',
-            dawn_horizon = '#000000',
-            night_sky = '#000000',
-            night_horizon = '#000000',
-            indoors = '#000000',
+            day_sky = "#000000",
+            day_horizon = "#000000",
+            dawn_sky = "#000000",
+            dawn_horizon = "#000000",
+            night_sky = "#000000",
+            night_horizon = "#000000",
+            indoors = "#000000",
         },
-    }
+    })
 
-    player:set_sun {
+    player:set_sun({
         visible = false,
         sunrise_visible = false,
-    }
+    })
 
-    player:set_moon {
+    player:set_moon({
         visible = false,
-    }
+    })
 
-    player:set_clouds {
+    player:set_clouds({
         density = 0,
-        color = '#00000000',
-        ambient = '#00000000',
-    }
+        color = "#00000000",
+        ambient = "#00000000",
+    })
 
-    player:set_stars {
+    player:set_stars({
         visible = false,
-    }
+    })
 
     -- set hotbar
-    player:hud_set_hotbar_image 'hotbar.png'
-    player:hud_set_hotbar_selected_image 'hotbar_selected.png'
+    player:hud_set_hotbar_image("hotbar.png")
+    player:hud_set_hotbar_selected_image("hotbar_selected.png")
 
-    player:set_physics_override {
+    player:set_physics_override({
         sneak_glitch = true, -- allow fun
-    }
+    })
 
     local pinfo = core.get_player_information(player:get_player_name())
     if pinfo.protocol_version < 44 then -- 44 = 5.9.0
         -- <b>bold</b> of me to be using hypertext haha
         core.show_formspec(
             player:get_player_name(),
-            '',
+            "",
             [[
 size[20,18]
 real_coordinates[true]
@@ -353,17 +353,17 @@ button_exit[0.2,16.2;19.6,1.5;exit;Continue to play]
 end)
 
 core.register_on_respawnplayer(function(ref)
-    ref:set_pos { x = 0, y = 2, z = 0 }
+    ref:set_pos({ x = 0, y = 2, z = 0 })
     return true
 end)
 
-core.register_chatcommand('killme', {
+core.register_chatcommand("killme", {
     description = S("Kills you."),
-    privs = { ['interact'] = true },
+    privs = { ["interact"] = true },
     func = function(name)
         local player = core.get_player_by_name(name)
-        if not player then return false, '???' end
-        player:set_hp(0, '/killme')
+        if not player then return false, "???" end
+        player:set_hp(0, "/killme")
     end,
 })
 
@@ -372,7 +372,7 @@ core.register_on_chat_message(function(name, message)
     local players = core.get_connected_players()
     if #players == 1 then
         sbz_api.displayDialogLine(name, S("You talk. But there is no one to listen."))
-        unlock_achievement(name, 'Desolate')
+        unlock_achievement(name, "Desolate")
     end
     return false
 end)
@@ -399,7 +399,7 @@ function is_air(pos)
     local node = core.get_node(pos).name
     local reg = core.registered_nodes[node]
     if not reg then return false end
-    return reg.air or reg.air_equivalent or node == 'air'
+    return reg.air or reg.air_equivalent or node == "air"
 end
 
 sbz_api.is_air = is_air
@@ -432,13 +432,13 @@ end
 
 function sbz_api.make_immutable(t)
     for k, v in pairs(t) do
-        if type(v) == 'table' then
+        if type(v) == "table" then
             sbz_api.make_immutable(v)
             local mt = table.copy(getmetatable(v) or {})
             if not mt.immutable then
                 mt.immutable = true
                 mt.newindex = function(t_, k_, v_)
-                    error('Immutable!', 2)
+                    error("Immutable!", 2)
                 end
                 mt.index = v
                 setmetatable(v, mt)
@@ -460,30 +460,30 @@ function sbz_api.get_or_load_node(pos)
     return core.get_node(pos)
 end
 
-local MP = core.get_modpath 'sbz_base'
+local MP = core.get_modpath("sbz_base")
 
-dofile(MP .. '/legacy.lua')
-dofile(MP .. '/override_for_areas.lua')
-dofile(MP .. '/override_descriptions.lua')
-dofile(MP .. '/vm.lua')
-dofile(MP .. '/queue.lua')
-dofile(MP .. '/override_for_other.lua')
-dofile(MP .. '/lag_delayer.lua')
-dofile(MP .. '/sbz_node_damage.lua')
-dofile(MP .. '/sbz_on_hover.lua')
-dofile(MP .. '/sbz_player_inside.lua')
-dofile(MP .. '/playtime_and_afk.lua')
-dofile(MP .. '/dwarf_orb_crafts.lua')
-dofile(MP .. '/toggle_areas_hud.lua')
-dofile(MP .. '/cache.lua')
-dofile(MP .. '/color.lua')
-dofile(MP .. '/recipe.lua')
-dofile(MP .. '/space_movement.lua')
-dofile(MP .. '/pick_block.lua')
+dofile(MP .. "/legacy.lua")
+dofile(MP .. "/override_for_areas.lua")
+dofile(MP .. "/override_descriptions.lua")
+dofile(MP .. "/vm.lua")
+dofile(MP .. "/queue.lua")
+dofile(MP .. "/override_for_other.lua")
+dofile(MP .. "/lag_delayer.lua")
+dofile(MP .. "/sbz_node_damage.lua")
+dofile(MP .. "/sbz_on_hover.lua")
+dofile(MP .. "/sbz_player_inside.lua")
+dofile(MP .. "/playtime_and_afk.lua")
+dofile(MP .. "/dwarf_orb_crafts.lua")
+dofile(MP .. "/toggle_areas_hud.lua")
+dofile(MP .. "/cache.lua")
+dofile(MP .. "/color.lua")
+dofile(MP .. "/recipe.lua")
+dofile(MP .. "/space_movement.lua")
+dofile(MP .. "/pick_block.lua")
 
 -- yeah you actually have to do this
 -- definition copied from mtg
-core.override_item('', {
+core.override_item("", {
     --    wield_scale = { x = 1, y = 1, z = 2.5 },
     tool_capabilities = {
         full_punch_interval = 0.9,
@@ -577,9 +577,7 @@ end
 local fib_cache = {}
 -- refer to: https://stackoverflow.com/questions/9600801/evenly-distributing-n-points-on-a-sphere
 local function fibonacci_sphere_points(samples)
-    if fib_cache[samples] then
-        return fib_cache[samples]
-    end
+    if fib_cache[samples] then return fib_cache[samples] end
 
     local points = {}
     local phi = math.pi * (3 - math.sqrt(5))
@@ -603,15 +601,16 @@ sbz_api._start_explosion = function(ctx)
 
     -- Damage & knockback to objects
     for _, obj in ipairs(core.get_objects_inside_radius(ctx.pos, math.sqrt(ctx.r))) do
-        if entity_count >= MAX_ENTITIES then
-            break
-        end
+        if entity_count >= MAX_ENTITIES then break end
         entity_count = entity_count + 1
 
         local dir = obj:get_pos() - ctx.pos
         local len = vector.length(dir)
 
-        if len == 0 then dir = vector.new(0, 1, 0) len = 0.01 end
+        if len == 0 then
+            dir = vector.new(0, 1, 0)
+            len = 0.01
+        end
 
         if sbz_api.can_move_object(obj:get_armor_groups()) then
             obj:add_velocity(vector.normalize(dir) * (ctx.r - len) * ctx.knockback_strength)
@@ -636,7 +635,7 @@ sbz_api._start_explosion = function(ctx)
     end
 
     if ctx.sound then
-        core.sound_play('gen_explosion_with_reverb', {
+        core.sound_play("gen_explosion_with_reverb", {
             gain = 2.5,
             max_hear_distance = ctx.r * ctx.r,
             pos = ctx.pos,
@@ -650,32 +649,25 @@ local function process_explosion_batch(ctx)
 
     while ctx.i <= ctx.total and processed < batch_size do
         local dir = ctx.ray_dirs[ctx.i]
-        local raycast = core.raycast(
-            ctx.pos,
-            ctx.pos + dir * ctx.r,
-            false,
-            true
-        )
+        local raycast = core.raycast(ctx.pos, ctx.pos + dir * ctx.r, false, true)
 
         local wear = 0
         for pointed in raycast do
-            if pointed.type == 'node' then
+            if pointed.type == "node" then
                 local target_pos = pointed.under
                 local nodename = core.get_node(target_pos).name
                 local ndef = core.registered_nodes[nodename]
                 if not ndef then break end
 
-                wear = wear + (1 / core.get_item_group(nodename, 'explody'))
+                wear = wear + (1 / core.get_item_group(nodename, "explody"))
                 --the explody group hence signifies roughly how many such nodes in a straight line it can break before stopping
                 --although this is very random
-                if wear > ctx.power or core.is_protected(target_pos, ctx.owner) then
-                    break
-                end
+                if wear > ctx.power or core.is_protected(target_pos, ctx.owner) then break end
 
                 if ndef.on_blast then
                     ndef.on_blast(target_pos, ctx.power, ctx.pos, ctx.owner, ctx.r)
                 else
-                    core.set_node(target_pos, { name = ndef._exploded or 'air' })
+                    core.set_node(target_pos, { name = ndef._exploded or "air" })
                 end
             end
         end
@@ -684,11 +676,9 @@ local function process_explosion_batch(ctx)
         processed = processed + 1
     end
 
-    if ctx.i <= ctx.total then
-        sbz_api.delay_if_laggy(function()
-            process_explosion_batch(ctx)
-        end)
-    end
+    if ctx.i <= ctx.total then sbz_api.delay_if_laggy(function()
+        process_explosion_batch(ctx)
+    end) end
 end
 
 --- Async is todo, and it wont be true async, just the function would be delayed, useful for something like a detonator
@@ -703,7 +693,7 @@ sbz_api.explode = function(pos, r, power, async, owner, extra_damage, knockback_
         pos = pos,
         r = r,
         power = power,
-        owner = owner or '',
+        owner = owner or "",
         extra_damage = extra_damage or power,
         knockback_strength = knockback_strength or 2.5,
         sound = sound,
@@ -726,7 +716,7 @@ end
 
 sbz_api.on_place_recharge = function(charge_per_1_wear, after)
     return function(stack, user, pointed)
-        if pointed.type ~= 'node' then return end
+        if pointed.type ~= "node" then return end
         local target = pointed.under
         if core.is_protected(target, user:get_player_name()) then
             return core.record_protection_violation(target, user:get_player_name())
@@ -734,7 +724,7 @@ sbz_api.on_place_recharge = function(charge_per_1_wear, after)
 
         local target_node = core.get_node(target)
         local target_node_name = target_node.name
-        if core.get_item_group(target_node_name, 'sbz_battery') == 0 then
+        if core.get_item_group(target_node_name, "sbz_battery") == 0 then
             sbz_api.on_place_precedence(function() end)(stack, user, pointed)
             return
         end
@@ -750,7 +740,7 @@ sbz_api.on_place_recharge = function(charge_per_1_wear, after)
         end
 
         local target_meta = core.get_meta(target)
-        local targets_power = target_meta:get_int 'power'
+        local targets_power = target_meta:get_int("power")
 
         local wear = stack:get_wear()
         -- wear repaired = min(wear calculation (may return bigger than wear), the entire wear)
@@ -759,7 +749,7 @@ sbz_api.on_place_recharge = function(charge_per_1_wear, after)
         targets_power = targets_power - (wear_repaired * charge_per_1_wear)
         local target_def = core.registered_nodes[target_node_name]
 
-        target_meta:set_int('power', targets_power)
+        target_meta:set_int("power", targets_power)
         target_def.action(target, target_node_name, target_meta, 0, wear_repaired * charge_per_1_wear)
 
         stack:set_wear((wear - wear_repaired))
@@ -803,32 +793,32 @@ end
 function sbz_api.benchmark(name, f)
     local t0 = os.clock()
     f()
-    core.debug(name .. ' TOOK: ' .. (os.clock() - t0) * 1000 .. 'ms')
+    core.debug(name .. " TOOK: " .. (os.clock() - t0) * 1000 .. "ms")
 end
 
-core.register_entity('sbz_base:debug_entity', {
+core.register_entity("sbz_base:debug_entity", {
     initial_properties = {
         static_save = false,
         pointable = false,
-        visual = 'cube',
+        visual = "cube",
         visual_size = { x = 1.2, y = 1.2, z = 1.2 },
         use_texture_alpha = true,
         glow = 14,
-        damage_texture_modifier = '',
+        damage_texture_modifier = "",
         shaded = false,
         backface_culling = true,
         textures = {
-            'matter_blob.png^[opacity:200',
-            'matter_blob.png^[opacity:200',
-            'matter_blob.png^[opacity:200',
-            'matter_blob.png^[opacity:200',
-            'matter_blob.png^[opacity:200',
-            'matter_blob.png^[opacity:200',
+            "matter_blob.png^[opacity:200",
+            "matter_blob.png^[opacity:200",
+            "matter_blob.png^[opacity:200",
+            "matter_blob.png^[opacity:200",
+            "matter_blob.png^[opacity:200",
+            "matter_blob.png^[opacity:200",
         },
     },
     on_activate = function(self, staticdata, dtime_s)
         if staticdata and #staticdata ~= 0 then
-            self.object:set_properties {
+            self.object:set_properties({
                 colors = {
                     staticdata,
                     staticdata,
@@ -837,7 +827,7 @@ core.register_entity('sbz_base:debug_entity', {
                     staticdata,
                     staticdata,
                 },
-            }
+            })
         end
         core.after(8, function()
             if self.object:is_valid() then self.object:remove() end
@@ -849,8 +839,8 @@ core.register_entity('sbz_base:debug_entity', {
 local old_handler = core.error_handler
 
 core.error_handler = function(error, stack_level)
-    return (old_handler(error, stack_level) or '')
-        .. ('\n==============\n%s\n=============='):format(sbz_api.get_version_string())
+    return (old_handler(error, stack_level) or "")
+        .. ("\n==============\n%s\n=============="):format(sbz_api.get_version_string())
 end
 
-core.log('action', S("Skyblock: Zero's Base Mod has finished loading."))
+core.log("action", S("Skyblock: Zero's Base Mod has finished loading."))

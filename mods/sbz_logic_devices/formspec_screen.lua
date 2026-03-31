@@ -14,8 +14,12 @@ core.register_node("sbz_logic_devices:formspec_screen", {
     node_box = {
         type = "fixed",
         fixed = {
-            -0.5, -8 / 16, -0.5,
-            0.5, -3 / 16, 0.5
+            -0.5,
+            -8 / 16,
+            -0.5,
+            0.5,
+            -3 / 16,
+            0.5,
         },
     },
     sounds = sbz_audio.machine(),
@@ -45,20 +49,20 @@ core.register_node("sbz_logic_devices:formspec_screen", {
         result.sender = sender:get_player_name()
 
         sbz_logic.send(send_to_pos, result, pos)
-    end
+    end,
 })
 
 do -- Formspec Screen recipe scope
-    local Formspec_Screen = 'sbz_logic_devices:formspec_screen'
-    local Lu = 'sbz_resources:luanium'
-    local MB = 'sbz_resources:matter_blob'
-    local DD = 'sbz_logic:data_disk'
+    local Formspec_Screen = "sbz_logic_devices:formspec_screen"
+    local Lu = "sbz_resources:luanium"
+    local MB = "sbz_resources:matter_blob"
+    local DD = "sbz_logic:data_disk"
     core.register_craft({
         output = Formspec_Screen,
         recipe = {
-            { '', Lu, '' },
+            { "", Lu, "" },
             { Lu, MB, Lu },
-            { '', DD, '' },
-        }
+            { "", DD, "" },
+        },
     })
 end

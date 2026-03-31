@@ -4,9 +4,7 @@ local safe_file_write = core.safe_file_write
 if safe_file_write == nil then
     safe_file_write = function(path, content)
         local file, err = io.open(path, "w")
-        if err then
-            return err
-        end
+        if err then return err end
         file:write(content)
         file:close()
     end

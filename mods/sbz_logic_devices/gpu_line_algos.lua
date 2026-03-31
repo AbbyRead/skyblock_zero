@@ -148,11 +148,11 @@ local function bresenham(buf_t, x1, y1, x2, y2, color)
         e2 = err + err
         if e2 > -dy then
             err = err - dy
-            x1  = x1 + sx
+            x1 = x1 + sx
         end
         if e2 < dx then
             err = err + dx
-            y1  = y1 + sy
+            y1 = y1 + sy
         end
         buf[((y1 - 1) * sizex) + x1] = color
     end

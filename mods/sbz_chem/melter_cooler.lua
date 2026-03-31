@@ -13,17 +13,15 @@ sbz_api.recipe.register_craft_type({
     type = "melting",
     description = S("Melting"),
     icon = "melter_front_off.png",
-    single = true
+    single = true,
 })
-
 
 sbz_api.recipe.register_craft_type({
     type = "cooling",
     description = S("Cooling"),
     icon = "cooler_front_off.png",
-    single = true
+    single = true,
 })
-
 
 for source, fluid_cell in pairs(sbz_api.sources2fluid_cells) do
     local def = core.registered_items[fluid_cell]
@@ -32,20 +30,18 @@ for source, fluid_cell in pairs(sbz_api.sources2fluid_cells) do
     local source_stack = ItemStack(def.liquid_form)
     source_stack:get_meta():set_string("count_meta", "1kL")
 
-    sbz_api.recipe.register_craft {
+    sbz_api.recipe.register_craft({
         type = "melting",
         output = source_stack,
-        items = { item }
-    }
+        items = { item },
+    })
 
-    sbz_api.recipe.register_craft {
+    sbz_api.recipe.register_craft({
         type = "cooling",
         output = item,
-        items = { source_stack }
-    }
+        items = { source_stack },
+    })
 end
-
-
 
 sbz_api.register_stateful_machine("sbz_chem:melter", {
     description = S("Melter"),
@@ -62,7 +58,7 @@ sbz_api.register_stateful_machine("sbz_chem:melter", {
         matter = 1,
         fluid_pipe_connects = 1,
         fluid_pipe_stores = 1,
-        ui_fluid = 1
+        ui_fluid = 1,
     },
     sounds = sbz_audio.machine(),
     paramtype2 = "4dir",
@@ -73,23 +69,29 @@ sbz_api.register_stateful_machine("sbz_chem:melter", {
         local inv = meta:get_inventory()
         inv:set_size("src", 1)
 
-        meta:set_string("liquid_inv", core.serialize({
-            max_count_in_each_stack = 10,
-            [1] = {
-                name = "any",
-                count = 0,
-                can_change_name = true,
-            },
-        }))
+        meta:set_string(
+            "liquid_inv",
+            core.serialize({
+                max_count_in_each_stack = 10,
+                [1] = {
+                    name = "any",
+                    count = 0,
+                    can_change_name = true,
+                },
+            })
+        )
 
-        meta:set_string("formspec", [[
+        meta:set_string(
+            "formspec",
+            [[
 formspec_version[7]
 size[8.2,9]
 style_type[list;spacing=.2;size=.8]
 list[current_player;main;0.2,5;8,4;]
 list[context;src;2.5,2;1,1;]
 listring[]
-    ]])
+    ]]
+        )
     end,
     after_place_node = pipeworks.after_place,
     autostate = true,
@@ -112,8 +114,10 @@ listring[]
             local slot = lqinv[1]
 
             if slot.name ~= out:get_name() and slot.name ~= "any" then
-                meta:set_string("infotext",
-                    "Cannot melt, there is already " .. slot.name .. " in the melter, have one melter for each metal.")
+                meta:set_string(
+                    "infotext",
+                    "Cannot melt, there is already " .. slot.name .. " in the melter, have one melter for each metal."
+                )
                 return 0
             end
 
@@ -162,7 +166,7 @@ sbz_api.register_stateful_machine("sbz_chem:cooler", {
         matter = 1,
         fluid_pipe_connects = 1,
         fluid_pipe_stores = 1,
-        ui_fluid = 1
+        ui_fluid = 1,
     },
     sounds = sbz_audio.machine(),
     paramtype2 = "4dir",
@@ -173,23 +177,29 @@ sbz_api.register_stateful_machine("sbz_chem:cooler", {
         local inv = meta:get_inventory()
         inv:set_size("dst", 1)
 
-        meta:set_string("liquid_inv", core.serialize({
-            max_count_in_each_stack = 10,
-            [1] = {
-                name = "any",
-                count = 0,
-                can_change_name = true,
-            },
-        }))
+        meta:set_string(
+            "liquid_inv",
+            core.serialize({
+                max_count_in_each_stack = 10,
+                [1] = {
+                    name = "any",
+                    count = 0,
+                    can_change_name = true,
+                },
+            })
+        )
 
-        meta:set_string("formspec", [[
+        meta:set_string(
+            "formspec",
+            [[
 formspec_version[7]
 size[8.2,9]
 style_type[list;spacing=.2;size=.8]
 list[current_player;main;0.2,5;8,4;]
 list[context;dst;4.5,2;1,1;]
 listring[]
-    ]])
+    ]]
+        )
     end,
     after_place_node = pipeworks.after_place,
     autostate = true,

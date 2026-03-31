@@ -19,13 +19,21 @@ core.register_node("sbz_logic_devices:node_db", {
         if type(msg.type) ~= "string" then return end
 
         if msg.type == "search" then
-            if not libox.type_check(msg, {
+            if
+                not libox.type_check(msg, {
                     type = libox.type("string"),
                     text = libox.type("string"),
-                    give_basic_def = function(x) return libox.type("boolean")(x) or x == nil end,
-                    max_results = function(x) return libox.type("number") or x == nil end,
-                    exclude_groups = function(x) return libox.type("table")(x) or x == nil end
-                }) then
+                    give_basic_def = function(x)
+                        return libox.type("boolean")(x) or x == nil
+                    end,
+                    max_results = function(x)
+                        return libox.type("number") or x == nil
+                    end,
+                    exclude_groups = function(x)
+                        return libox.type("table")(x) or x == nil
+                    end,
+                })
+            then
                 return
             end
 
@@ -38,17 +46,16 @@ core.register_node("sbz_logic_devices:node_db", {
                 for k, v in pairs(core.registered_items) do
                     local fit = true
                     for kk, vv in pairs(groups) do
-                        if core.get_item_group(k, vv) == 0 then
-                            fit = false
-                        end
+                        if core.get_item_group(k, vv) == 0 then fit = false end
                     end
-                    if fit == true then
-                        result[#result + 1] = k
-                    end
+                    if fit == true then result[#result + 1] = k end
                 end
             else
                 for k, v in pairs(core.registered_items) do
-                    if string.find(k, msg.text, 0, true) or string.find(v.short_description or v.description or "", msg.text, 0, true) then
+                    if
+                        string.find(k, msg.text, 0, true)
+                        or string.find(v.short_description or v.description or "", msg.text, 0, true)
+                    then
                         result[#result + 1] = k
                     end
                 end
@@ -64,16 +71,14 @@ core.register_node("sbz_logic_devices:node_db", {
                             fit = false
                         end
                     end
-                    if fit then
-                        new_result[#new_result + 1] = v
-                    end
+                    if fit then new_result[#new_result + 1] = v end
                 end
                 result = new_result
             end
-                
+
             local max_results = math.min(msg.max_results or MAX_RESULTS, MAX_RESULTS)
             if #result > max_results then
-                for i = max_results+1, #result do
+                for i = max_results + 1, #result do
                     result[i] = nil
                 end
             end
@@ -87,8 +92,16 @@ core.register_node("sbz_logic_devices:node_db", {
                         description = item.description,
                         short_description = item.short_description,
                         -- this is, what i would call, a "mess"
-                        image = item.inventory_image or item.wield_image or
-                            (type(item.tiles) == "table" and core.inventorycube(item.tiles[1] or "", item.tiles[3] or item.tiles[1] or "", item.tiles[5] or item.tiles[1] or ""))
+                        image = item.inventory_image
+                            or item.wield_image
+                            or (
+                                type(item.tiles) == "table"
+                                and core.inventorycube(
+                                    item.tiles[1] or "",
+                                    item.tiles[3] or item.tiles[1] or "",
+                                    item.tiles[5] or item.tiles[1] or ""
+                                )
+                            ),
                     }
                 end
             end
@@ -110,21 +123,21 @@ core.register_node("sbz_logic_devices:node_db", {
 
             sbz_logic.send(from_pos, unified_inventory.get_usage_list(msg.item), pos)
         end
-    end
+    end,
 })
 
 do -- Node DB recipe scope
-    local Node_DB = 'sbz_logic_devices:node_db'
-    local St = 'sbz_resources:stone'
-    local LC = 'sbz_resources:lua_chip'
-    local GI = 'sbz_chem:gold_ingot'
-    local KS = 'sbz_logic:knowledge_station'
+    local Node_DB = "sbz_logic_devices:node_db"
+    local St = "sbz_resources:stone"
+    local LC = "sbz_resources:lua_chip"
+    local GI = "sbz_chem:gold_ingot"
+    local KS = "sbz_logic:knowledge_station"
     core.register_craft({
         output = Node_DB,
         recipe = {
             { St, LC, St },
             { GI, KS, GI },
             { St, LC, St },
-        }
+        },
     })
 end

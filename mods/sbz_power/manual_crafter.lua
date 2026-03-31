@@ -8,19 +8,19 @@ local function validate_craft(pos)
     local meta = core.get_meta(pos)
     local inv = meta:get_inventory()
 
-    local configured_craft = inv:get_list 'configure_craft'
-    local out = core.get_craft_result {
+    local configured_craft = inv:get_list("configure_craft")
+    local out = core.get_craft_result({
         items = table.copy(configured_craft),
         width = 3,
-        method = 'normal',
-    }
-    inv:set_stack('configure_craft_output', 1, out.item)
+        method = "normal",
+    })
+    inv:set_stack("configure_craft_output", 1, out.item)
 end
 
 local function configure_from_craft_output(pos, user)
     local meta = core.get_meta(pos)
     local inv = meta:get_inventory()
-    local new_craft_output = inv:get_stack('configure_craft_output', 1)
+    local new_craft_output = inv:get_stack("configure_craft_output", 1)
     local recipes = core.get_all_craft_recipes(new_craft_output:get_name())
     if recipes == nil then
         notify(user:get_player_name(), "That item doesn't have any recipes.")
@@ -29,7 +29,7 @@ local function configure_from_craft_output(pos, user)
 
     local chosen_recipe
     for _, recipe in ipairs(recipes) do
-        if recipe.method == 'normal' then
+        if recipe.method == "normal" then
             chosen_recipe = recipe
             break
         end
@@ -40,8 +40,8 @@ local function configure_from_craft_output(pos, user)
         return false
     end
 
-    inv:set_list('configure_craft', table.copy(chosen_recipe.items))
-    inv:set_stack('configure_craft_output', 1, chosen_recipe.output) -- If there is something that gets you 2 circuits for example, this would make the crafter work
+    inv:set_list("configure_craft", table.copy(chosen_recipe.items))
+    inv:set_stack("configure_craft_output", 1, chosen_recipe.output) -- If there is something that gets you 2 circuits for example, this would make the crafter work
 
     -- notify(
     --     user:get_player_name(),
@@ -66,7 +66,7 @@ local function craft(user, meta)
     end
 
     local crafter_inv = meta:get_inventory()
-    local crafter_craft = crafter_inv:get_list 'configure_craft'
+    local crafter_craft = crafter_inv:get_list("configure_craft")
     local required_items = {}
     for i = 1, #crafter_craft do
         local name = crafter_craft[i]:get_name()
@@ -74,7 +74,7 @@ local function craft(user, meta)
     end
 
     local user_inv = user:get_inventory()
-    local user_list = user_inv:get_list 'main'
+    local user_list = user_inv:get_list("main")
 
     local items = {}
     for name, _ in pairs(required_items) do -- patch a funny loophole, where the for loop below that one below, and that one, won't run cuz items would be empty
@@ -86,7 +86,7 @@ local function craft(user, meta)
         if required_items[name] then items[name] = items[name] + user_list[i]:get_count() end
     end
 
-    local craft_result = (crafter_inv:get_list 'configure_craft_output')[1]
+    local craft_result = (crafter_inv:get_list("configure_craft_output"))[1]
     if craft_result:get_count() == 0 then return notify(user:get_player_name(), "Manual crafter isn't configured!") end
     local craft_result_max = craft_result:get_stack_max()
 
@@ -127,26 +127,26 @@ local function craft(user, meta)
 
             if stacks > 0 then
                 for _ = 1, stacks do
-                    user_inv:remove_item('main', name .. ' ' .. max_stack)
+                    user_inv:remove_item("main", name .. " " .. max_stack)
                 end
             end
-            if remaining > 0 then user_inv:remove_item('main', name .. ' ' .. remaining) end
+            if remaining > 0 then user_inv:remove_item("main", name .. " " .. remaining) end
         end
 
         items_crafted = can_craft * craft_result:get_count()
         local split_into = math.floor(items_crafted / craft_result_max)
         if split_into > 0 then
             for _ = 1, split_into do
-                user_inv:add_item('main', craft_result:get_name() .. ' ' .. craft_result_max)
+                user_inv:add_item("main", craft_result:get_name() .. " " .. craft_result_max)
             end
         end
 
         local remaining = items_crafted - (split_into * craft_result_max)
-        user_inv:add_item('main', craft_result:get_name() .. ' ' .. remaining)
+        user_inv:add_item("main", craft_result:get_name() .. " " .. remaining)
 
         notify(
             user:get_player_name(),
-            ('Crafted %s %s!'):format(craft_result:get_count() * can_craft, craft_result:get_name())
+            ("Crafted %s %s!"):format(craft_result:get_count() * can_craft, craft_result:get_name())
         )
     else
         notify(
@@ -156,18 +156,18 @@ local function craft(user, meta)
     end
 end
 
-core.register_node('sbz_power:manual_crafter', {
+core.register_node("sbz_power:manual_crafter", {
     description = S("Manual Crafter"),
-    info_extra = 'May be faster than navigating the inventory. See questbook for controls.',
-    tiles = { 'manual_crafter.png' },
+    info_extra = "May be faster than navigating the inventory. See questbook for controls.",
+    tiles = { "manual_crafter.png" },
     on_construct = function(pos)
         local meta = core.get_meta(pos)
         local inv = meta:get_inventory()
-        inv:set_size('configure_craft', 3 * 3)
-        inv:set_size('configure_craft_output', 1)
-        meta:set_int('configured', 0)
+        inv:set_size("configure_craft", 3 * 3)
+        inv:set_size("configure_craft_output", 1)
+        meta:set_int("configured", 0)
         meta:set_string(
-            'formspec',
+            "formspec",
             [[
                 formspec_version[8]
                 size[10.25,9.6]
@@ -193,11 +193,11 @@ core.register_node('sbz_power:manual_crafter', {
     end,
 
     allow_metadata_inventory_put = function(pos, listname, index, stack, player)
-        if listname == 'configure_craft' or listname == 'configure_craft_output' then
+        if listname == "configure_craft" or listname == "configure_craft_output" then
             local from_inv = core.get_meta(pos):get_inventory()
             stack:set_count(1)
             from_inv:set_stack(listname, index, stack)
-            if listname == 'configure_craft_output' then
+            if listname == "configure_craft_output" then
                 configure_from_craft_output(pos, player)
             else
                 validate_craft(pos)
@@ -207,20 +207,20 @@ core.register_node('sbz_power:manual_crafter', {
     end,
 
     allow_metadata_inventory_take = function(pos, listname, index, stack, player)
-        if listname == 'configure_craft' or listname == 'configure_craft_output' then
+        if listname == "configure_craft" or listname == "configure_craft_output" then
             local from_inv = core.get_meta(pos):get_inventory()
-            from_inv:set_stack(listname, index, '')
-            if listname == 'configure_craft_output' then
-                from_inv:set_list('configure_craft', {
-                    '',
-                    '',
-                    '',
-                    '',
-                    '',
-                    '',
-                    '',
-                    '',
-                    '',
+            from_inv:set_stack(listname, index, "")
+            if listname == "configure_craft_output" then
+                from_inv:set_list("configure_craft", {
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
                 })
             else
                 validate_craft(pos)
@@ -231,12 +231,12 @@ core.register_node('sbz_power:manual_crafter', {
 })
 
 do -- Manual Crafter recipe scope
-    local Manual_Crafter = 'sbz_power:manual_crafter'
-    local RE = 'sbz_resources:raw_emittrium'
-    local MB = 'sbz_resources:matter_blob'
-    local SC = 'sbz_resources:simple_circuit'
+    local Manual_Crafter = "sbz_power:manual_crafter"
+    local RE = "sbz_resources:raw_emittrium"
+    local MB = "sbz_resources:matter_blob"
+    local SC = "sbz_resources:simple_circuit"
     core.register_craft({
-        type = 'shaped',
+        type = "shaped",
         output = Manual_Crafter,
         recipe = {
             { RE, MB, RE },

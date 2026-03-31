@@ -16,9 +16,7 @@ core.register_globalstep(function(dtime)
                     local node = core.get_node(pointed_thing.under)
                     local def = core.registered_nodes[node.name]
                     if def then
-                        if def.sbz_on_hover then
-                            def.sbz_on_hover(pointed_thing, obj)
-                        end
+                        if def.sbz_on_hover then def.sbz_on_hover(pointed_thing, obj) end
                     end
                 end
             end

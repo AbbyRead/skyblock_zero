@@ -1,12 +1,9 @@
 -- like the digibuilder... but better... yea!
 -- more overpowered!!
 
-
 local power_per_action = 40
 local queue_max = 50
 local range = 20
-
-
 
 local function get_index(inv, item)
     if not inv:contains_item("main", item) then return false end
@@ -14,16 +11,16 @@ local function get_index(inv, item)
 
     for k, v in ipairs(list) do
         v:set_count(1) -- so that counts match, doesnt actually modify anything in the inventory, kinda wish it would ngl
-        v:set_wear(1)  -- so that wear matches
-        if item:equals(v) and item:is_known() then
-            return k
-        end
+        v:set_wear(1) -- so that wear matches
+        if item:equals(v) and item:is_known() then return k end
     end
     return false
 end
 
 local function build(pos, owner, def, param2, inv, index, dir)
-    if param2 ~= nil then if param2 < 0 or param2 > 255 then param2 = nil end end
+    if param2 ~= nil then
+        if param2 < 0 or param2 > 255 then param2 = nil end
+    end
     if not def.on_place then return end
 
     local player = fakelib.create_player({
@@ -54,13 +51,13 @@ end
 
 local function punch(pos, owner, def_target, inv, index, node, dir)
     if not def_target.on_punch then return end
-    local player = fakelib.create_player {
+    local player = fakelib.create_player({
         name = owner,
         inventory = inv,
         wield_list = "main",
         wield_index = index,
         position = pos,
-    }
+    })
 
     local pointed_thing = {
         above = pos,
@@ -75,8 +72,11 @@ end
 -- from pipeworks
 local function dont_wear_out(stack, old_stack, player, item_def)
     if stack:get_name() == old_stack:get_name() then
-        if stack:get_wear() ~= old_stack:get_wear() and stack:get_count() == old_stack:get_count()
-            and (item_def.wear_represents == nil or item_def.wear_represents == "mechanical_wear") then
+        if
+            stack:get_wear() ~= old_stack:get_wear()
+            and stack:get_count() == old_stack:get_count()
+            and (item_def.wear_represents == nil or item_def.wear_represents == "mechanical_wear")
+        then
             player:set_wielded_item(old_stack)
         end
     end
@@ -86,13 +86,13 @@ end
 local function dig(pos, owner, def_target, def_item, inv, index, node)
     if not def_target.on_dig then return end
 
-    local player = fakelib.create_player {
+    local player = fakelib.create_player({
         name = owner,
         inventory = inv,
         wield_list = "main",
         wield_index = index,
         position = pos,
-    }
+    })
     local stack = player:get_wielded_item()
     local old_stack = ItemStack(stack)
     local tool = stack:get_tool_capabilities()
@@ -108,13 +108,13 @@ end
 
 local function use(pos, owner, item_def, inv, index, dir)
     if not item_def.on_use then return end
-    local player = fakelib.create_player {
+    local player = fakelib.create_player({
         name = owner,
         inventory = inv,
         wield_list = "main",
         wield_index = index,
         position = pos,
-    }
+    })
 
     local pointed_thing = {
         above = pos,
@@ -158,21 +158,24 @@ sbz_api.register_machine("sbz_logic_devices:builder", {
         "Can build/break/dig/punch/see 50 nodes every 0.25 seconds...",
     },
     tiles = {
-        "lua_builder.png"
+        "lua_builder.png",
     },
     groups = { matter = 1, ui_logic = 1, sbz_machine_subticking = 1 },
     sounds = sbz_audio.machine(),
     on_construct = function(pos)
         local meta = core.get_meta(pos)
         meta:get_inventory():set_size("main", 32)
-        meta:set_string("formspec", [[
+        meta:set_string(
+            "formspec",
+            [[
 formspec_version[7]
 size[8.2,9]
 style_type[list;spacing=.2;size=.8]
 list[context;main;0.2,0.2;8,4;]
 list[current_player;main;0.2,5;8,4;]
 listring[]
-]])
+]]
+        )
     end,
     after_place_node = function(pos, placer)
         core.get_meta(pos):set_string("owner", placer:get_player_name())
@@ -184,14 +187,14 @@ listring[]
 
     input_inv = "main",
     output_inv = "main",
-    action = function() return 0 end,
+    action = function()
+        return 0
+    end,
     action_subtick = function(pos, _, meta, supply, demand)
         local net = supply - demand
         local queued_events = builder_queues[core.hash_node_position(pos)] or {}
-        local queue_can_handle = math.min(
-            math.min(queue_max, #queued_events),
-            math.max(0, math.floor(net / (queue_max * power_per_action)))
-        ) -- spagetti math
+        local queue_can_handle =
+            math.min(math.min(queue_max, #queued_events), math.max(0, math.floor(net / (queue_max * power_per_action)))) -- spagetti math
         local inv = meta:get_inventory()
 
         local owner = meta:get_string("owner")
@@ -215,12 +218,22 @@ listring[]
             local ok = libox.type_check(e, {
                 type = libox.type("string"),
                 pos = libox.type_vector,
-                pos2 = function(x) return x == nil or libox.type_vector(x) end,
-                item = function(x) return x == nil or libox.type("string")(x) end,
-                param2 = function(x) return x == nil and true or libox.type("number")(x) end,
+                pos2 = function(x)
+                    return x == nil or libox.type_vector(x)
+                end,
+                item = function(x)
+                    return x == nil or libox.type("string")(x)
+                end,
+                param2 = function(x)
+                    return x == nil and true or libox.type("number")(x)
+                end,
                 from_pos = libox.type_vector,
                 dir = function(x)
-                    if valid_dirs[x] or x == nil then return true else return false end
+                    if valid_dirs[x] or x == nil then
+                        return true
+                    else
+                        return false
+                    end
                 end,
             })
             if not ok then return end -- ha see, continue statement, lua has continue statements...!!!!
@@ -272,9 +285,14 @@ listring[]
             inner_loop(i)
         end
         builder_queues[core.hash_node_position(pos)] = nil
-        meta:set_string("infotext",
-            string.format("Lua Builder\nHandling: %s events\nConsuming: %s Cj", queue_can_handle,
-                queue_can_handle * power_per_action))
+        meta:set_string(
+            "infotext",
+            string.format(
+                "Lua Builder\nHandling: %s events\nConsuming: %s Cj",
+                queue_can_handle,
+                queue_can_handle * power_per_action
+            )
+        )
         return queue_can_handle * power_per_action
     end,
 
@@ -287,28 +305,28 @@ listring[]
                 builder_queues[core.hash_node_position(pos)] = queued_events
             end
         end
-    end
+    end,
 })
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     type = "ele_fab",
     output = "sbz_logic_devices:builder",
     items = {
         "pipeworks:puncher 4",
         "pipeworks:deployer 4",
         "pipeworks:nodebreaker 4",
-        "sbz_resources:luanium 32"
+        "sbz_resources:luanium 32",
     },
     width = 2,
     height = 2,
-}
+})
 
 mesecon.register_on_mvps_move(function(moved_nodes)
     for i = 1, #moved_nodes do
         local moved_node = moved_nodes[i]
         if builder_queues[core.hash_node_position(moved_node.oldpos)] then
-            builder_queues[core.hash_node_position(moved_node.pos)] = builder_queues
-                [core.hash_node_position(moved_node.oldpos)]
+            builder_queues[core.hash_node_position(moved_node.pos)] =
+                builder_queues[core.hash_node_position(moved_node.oldpos)]
             builder_queues[core.hash_node_position(moved_node.oldpos)] = nil
         end
     end

@@ -28,23 +28,16 @@ core.register_node("sbz_logic_devices:noteblock", {
             elseif type(cmd) == "table" then
                 if t(cmd.sound) ~= "string" then break end
 
-                for _, i in ipairs({ "pitch", "speed", "volume", "gain", }) do
-                    if t(cmd[i]) == "string" then
-                        cmd[i] = tonumber(cmd[i])
-                    end
+                for _, i in ipairs({ "pitch", "speed", "volume", "gain" }) do
+                    if t(cmd[i]) == "string" then cmd[i] = tonumber(cmd[i]) end
                 end
 
                 if not cmd.volume then cmd.volume = cmd.gain end
                 local volume = 1
-                if t(cmd.volume) == "number" then
-                    volume = math.max(0, math.min(1, cmd.volume))
-                end
+                if t(cmd.volume) == "number" then volume = math.max(0, math.min(1, cmd.volume)) end
                 if not cmd.pitch then cmd.pitch = cmd.speed end
                 local pitch = 1
-                if t(cmd.pitch) == "number" then
-                    pitch = math.max(0.05, math.min(10, cmd.pitch))
-                end
-
+                if t(cmd.pitch) == "number" then pitch = math.max(0.05, math.min(10, cmd.pitch)) end
 
                 local sound_spec = { name = cmd.sound, gain = volume }
                 local sound_param = { pos = pos, pitch = pitch, start_time = tonumber(cmd.start_time) }
@@ -53,7 +46,13 @@ core.register_node("sbz_logic_devices:noteblock", {
                     cmd.cut = math.min(cmd.cut, 10)
                     local handle = core.sound_play(sound_spec, sound_param, false)
                     core.after(cmd.cut, core.sound_stop, handle)
-                elseif t(cmd.fadestep) == "number" and t(cmd.fadegain) == "number" and cmd.fadegain >= 0 and type(cmd.fadestart) == "number" and cmd.fadestart >= 0 then
+                elseif
+                    t(cmd.fadestep) == "number"
+                    and t(cmd.fadegain) == "number"
+                    and cmd.fadegain >= 0
+                    and type(cmd.fadestart) == "number"
+                    and cmd.fadestart >= 0
+                then
                     local handle = core.sound_play(sound_spec, sound_param, false)
                     core.after(cmd.fadestart, core.sound_fade, handle, cmd.fadestep, cmd.fadegain)
                 else
@@ -61,18 +60,18 @@ core.register_node("sbz_logic_devices:noteblock", {
                 end
             end
         end
-    end
+    end,
 })
 
-unified_inventory.register_craft {
+unified_inventory.register_craft({
     type = "ele_fab",
     items = {
         "sbz_resources:lua_chip 2",
-        "sbz_chem:silicon_ingot 4",          -- quartz
+        "sbz_chem:silicon_ingot 4", -- quartz
         "sbz_resources:emittrium_circuit 8", -- lore: emittrium circuit makes sound
-        ""
+        "",
     },
     output = "sbz_logic_devices:noteblock",
     width = 2,
     height = 2,
-}
+})
