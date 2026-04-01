@@ -5,7 +5,6 @@ local on_join = core.register_on_joinplayer
 --- BGM
 receive(function(player, formname, fields)
     if formname ~= (base_formname .. "_bgm") then return end
-
     local scrollbar = core.explode_scrollbar_event(fields.bgm_slider)
     if scrollbar.type ~= "CHG" then return end
 
@@ -20,42 +19,64 @@ receive(function(player, formname, fields)
     sbz_api.show_settings_formspec(fields, player)
 end)
 
+local PREDICTED_ROW_MAX = 22
+local HOTBAR_ROW_SIZE = 22
+
+local function update_positions(player, rows)
+    if update_hudbar_positions then update_hudbar_positions(player, rows * HOTBAR_ROW_SIZE) end
+end
+
 --- HUD/Inventory settings
 receive(function(player, formname, fields)
     if formname ~= (base_formname .. "_hud") then return end
     if fields.quit then return end
 
-    local autohide_hp = fields.autohide_hp
-    local hotbar_size = fields.hotbar_size
-    local zoom_fov = fields.zoom_fov
+    local meta = player:get_meta()
+    local update_needed = false
+    local final_rows = meta:get_int("hotbar_rows") or 1
 
-    if autohide_hp == "true" or autohide_hp == "false" then
-        player:get_meta():set_int("no_autohide_hp", autohide_hp == "true" and 0 or 1)
+    if fields.autohide_hp then meta:set_int("no_autohide_hp", fields.autohide_hp == "true" and 0 or 1) end
+    if tonumber(fields.zoom_fov) then
+        local zoom = tonumber(fields.zoom_fov)
+        meta:set_float("zoom_fov", zoom)
+        player:set_properties({ zoom_fov = zoom })
     end
-    if tonumber(hotbar_size) then
-        hotbar_size = tonumber(hotbar_size)
-        hotbar_size = math.floor(sbz_api.clamp(hotbar_size, 1, 32))
-        player:hud_set_hotbar_itemcount(hotbar_size)
-        player:get_meta():set_int("hotbar_size", hotbar_size)
+
+    -- Manual click > Predictive slots
+    if fields.cb_double_row then
+        final_rows = (fields.cb_double_row == "true") and 2 or 1
+        update_needed = true
+    elseif fields.hotbar_size then
+        local size = tonumber(fields.hotbar_size)
+        if size then
+            size = math.floor(sbz_api.clamp(size, 1, 32))
+            meta:set_int("hotbar_size", size)
+            player:hud_set_hotbar_itemcount(size)
+            final_rows = (size > PREDICTED_ROW_MAX) and 2 or 1
+            update_needed = true
+        end
     end
-    if tonumber(zoom_fov) then
-        player:get_meta():set_float("zoom_fov", zoom_fov)
-        player:set_properties({ zoom_fov = zoom_fov })
+
+    if update_needed then
+        meta:set_int("hotbar_rows", final_rows)
+        update_positions(player, final_rows)
     end
+
     sbz_api.show_settings_formspec(fields, player)
 end)
 
---- Apply hotbar size
 on_join(function(player)
     local pm = player:get_meta()
-    if pm:get_int("hotbar_size") ~= 0 then player:hud_set_hotbar_itemcount(pm:get_int("hotbar_size")) end
-end)
+    local size = pm:get_int("hotbar_size")
+    if size > 0 then player:hud_set_hotbar_itemcount(size) end
 
--- Apply zoom fov on join
-on_join(function(player)
-    local zoom_fov = player:get_meta():get_float("zoom_fov")
-    if zoom_fov == 0 then zoom_fov = 15 end
-    player:set_properties({
-        zoom_fov = zoom_fov,
-    })
+    local zoom = pm:get_float("zoom_fov")
+    if zoom > 0 then player:set_properties({ zoom_fov = zoom }) end
+
+    local rows = pm:get_int("hotbar_rows")
+    if rows > 0 then
+        core.after(0.5, function()
+            if player:is_player() then update_positions(player, rows) end
+        end)
+    end
 end)

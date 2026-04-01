@@ -59,6 +59,73 @@ end
 -- Load default settings
 dofile(core.get_modpath("hudbars") .. "/default_settings.lua")
 
+local HOTBAR_ROW_SIZE = 22 -- max hotbar width in slots
+local HOTBAR_ROW_HEIGHT = 50 -- looks about right
+local BASE_OFFSET_Y = hb.settings.start_offset_left.y
+
+local function get_bar_y_offset(hotbar_size)
+    local rows = math.ceil(hotbar_size / HOTBAR_ROW_SIZE)
+    local extra_rows = math.max(0, rows - 1)
+    return BASE_OFFSET_Y - extra_rows * HOTBAR_ROW_HEIGHT
+end
+
+local function row_offset(base_y, idx)
+    local pattern = hb.settings.alignment_pattern
+    if pattern == "stack_up" then
+        return base_y - hb.settings.vmargin * idx
+    elseif pattern == "stack_down" then
+        return base_y + hb.settings.vmargin * idx
+    else
+        return base_y - hb.settings.vmargin * math.floor(idx / 2)
+    end
+end
+
+-- Push bars out away from the selected-item text if hotbar is double-decker
+local OFFSET_FROM_SI_TEXT = 100
+
+local function get_bar_x_push(hotbar_size)
+    local rows = math.ceil(hotbar_size / HOTBAR_ROW_SIZE)
+    return math.max(0, rows - 1) * OFFSET_FROM_SI_TEXT
+end
+
+function update_hudbar_positions(player, hotbar_size)
+    local new_y = get_bar_y_offset(hotbar_size)
+    local name = player:get_player_name()
+
+    for identifier, hudtable in pairs(hb.hudtables) do
+        local x_push = get_bar_x_push(hotbar_size)
+        local ids = hudtable.hudids[name]
+        if ids then
+            local new_offset_y = row_offset(new_y, hb.get_hudbar_position_index(identifier))
+
+            local base_elem_y
+            for _, hud_id in pairs(ids) do
+                local elem = player:hud_get(hud_id)
+                if elem and elem.offset then
+
+                    -- Conditionally assign a non-zero offset
+                    local is_text = (hud_id == ids.text)
+                    local is_bar = (hud_id == ids.bar)
+                    local text_nudge_y = is_text and 0 or 0
+                    local text_nudge_x = is_text and 3 or 0
+                    local bar_nudge_x = is_bar and 1 or 0
+
+                    local base_x = elem.offset.x < 0 and hb.settings.start_offset_left.x
+                        or hb.settings.start_offset_right.x
+                    local new_offset_x = base_x + (elem.offset.x < 0 and -x_push or x_push)
+
+                    base_elem_y = base_elem_y or elem.offset.y
+
+                    -- Apply fussy offsets
+                    player:hud_change(hud_id, "offset", {
+                        x = new_offset_x + text_nudge_x + bar_nudge_x,
+                        y = new_offset_y + (elem.offset.y - base_elem_y) + text_nudge_y,
+                    })
+                end
+            end
+        end
+    end
+end
 local function player_exists(player)
     return player ~= nil and player:is_player()
 end
