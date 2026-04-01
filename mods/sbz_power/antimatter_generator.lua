@@ -61,7 +61,7 @@ local function update_player_sound(player)
             end
         elseif in_range then
             -- Player has entered range: start sound with fade-in.
-            local handle = core.sound_play({ name = "mix_hum_click_loop", pitch = 2.0, gain = 0.8, fade = 0.5 }, {
+            local handle = core.sound_play({ name = "mix_hum_click_loop", pitch = 2.0, gain = 0.6, fade = 0.5 }, {
                 pos = gpos,
                 to_player = player_name,
                 max_hear_distance = HEAR_RADIUS,
