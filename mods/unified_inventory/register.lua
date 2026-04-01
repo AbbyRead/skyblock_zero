@@ -123,8 +123,8 @@ ui.register_page("craft", {
         local n = #formspec + 1
 
         if ui.trash_enabled or ui.is_creative(player_name) or core.get_player_privs(player_name).give then
-            formspec[n] = string.format("label[%f,%f;%s]", craftx + 6.35, crafty + 2.3, F(S("Trash")))
-            formspec[n + 1] = ui.make_trash_slot(craftx + 6.25, crafty + 2.5)
+            formspec[n] = string.format("label[%f,%f;%s]", craftx - 2.35, crafty + 0.3, F(S("Trash")))
+            formspec[n + 1] = ui.make_trash_slot(craftx - 2.5, crafty + 0.5)
             n = n + 2
         end
 
