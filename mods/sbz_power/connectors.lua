@@ -35,7 +35,7 @@ core.register_node("sbz_power:connector_off", {
                     sbz_api.get_switching_station_network(ipos).dirty = true
                 end
             end, true)
-            core.sound_play({ name = "door-lock-43124" }, { pos = pos }, true)
+            core.sound_play({ name = "foley_switch_toggle" }, { pos = pos }, true)
         end
     end,
     on_turn_on = function(pos)
@@ -89,7 +89,7 @@ core.register_node("sbz_power:connector_on", {
                     sbz_api.get_switching_station_network(ipos).dirty = true
                 end
             end, true)
-            core.sound_play({ name = "door-lock-43124" }, { pos = pos }, true)
+            core.sound_play({ name = "foley_switch_toggle", pitch = 0.7 }, { pos = pos }, true)
         end
     end,
     assemble = function(pos, node, dir, network, seen, parent_net_id)
