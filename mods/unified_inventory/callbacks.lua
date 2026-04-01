@@ -152,7 +152,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
         local paging_pitch = 1.0
         local paging_gain = 1.0
         if core.get_modpath("sbz_audio") then
-            paging_sound = "foley_page_turn"
+            paging_sound = "foley_click_generic"
             paging_gain = 0.6
         end
         core.sound_play({ name = paging_sound, gain = paging_gain, pitch = paging_pitch }, { to_player = player_name })
