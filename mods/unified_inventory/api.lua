@@ -444,6 +444,13 @@ function ui.make_trash_slot(xpos, ypos)
         .. ","
         .. (ypos + ui.list_img_offset)
         .. ";1,1;]"
+        .. ("tooltip[%f,%f;%f,%f;%s]"):format(
+            xpos,
+            ypos,
+            ui.imgscale,
+            ui.imgscale,
+            core.formspec_escape(S("Drop an item stack here to destroy it completely."))
+        )
 end
 
 function ui.make_inv_img_grid(xpos, ypos, width, height, bright)
