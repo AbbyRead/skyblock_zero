@@ -98,7 +98,7 @@
          * SwissalpS merged Sokomine's and HybridDog's versions
          * HybridDog added modes for creative mode
 20190628 * coil0 fixed issue by using buildable_to
-20171209 * Got rid of outdated core.env
+20171209 * Got rid of outdated minetest.env
          * Fixed error in protection function.
          * Fixed minor bugs.
          * Added blacklist
@@ -106,7 +106,7 @@
 20141001 * Added inspect-tool.
 20130112 * If digging the node was unsuccessful, then the replacement will now fail
            (instead of destroying the old node with its metadata; i.e. chests with content)
-20131120 * if the server version is new enough, core.is_protected is used
+20131120 * if the server version is new enough, minetest.is_protected is used
            in order to check if the replacement is allowed
 20130424 * param1 and param2 are now stored
          * hold sneak + right click to store new pattern

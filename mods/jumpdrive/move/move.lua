@@ -23,7 +23,7 @@ function jumpdrive.move(source_pos1, source_pos2, target_pos1, target_pos2)
     )
 
     -- step 1: copy via voxel manip
-    -- https://dev.core.net/VoxelManip#Examples
+    -- https://dev.minetest.net/VoxelManip#Examples
 
     -- delta between source and target
     local delta_vector = vector.subtract(target_pos1, source_pos1)
