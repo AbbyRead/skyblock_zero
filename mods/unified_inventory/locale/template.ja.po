@@ -182,11 +182,11 @@ msgid "Inventory cleared!"
 msgstr "インベントリを消去しました！"
 
 #: register.lua
-msgid "Trash:"
+msgid "Trash"
 msgstr "ゴミ箱:"
 
 #: register.lua
-msgid "Refill:"
+msgid "Refill"
 msgstr "補充:"
 
 #: register.lua

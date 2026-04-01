@@ -180,11 +180,11 @@ msgid "Inventory cleared!"
 msgstr ""
 
 #: register.lua
-msgid "Trash:"
+msgid "Trash"
 msgstr ""
 
 #: register.lua
-msgid "Refill:"
+msgid "Refill"
 msgstr ""
 
 #: register.lua

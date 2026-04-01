@@ -175,11 +175,11 @@ msgid "Inventory cleared!"
 msgstr ""
 
 #: mods/unified_inventory/register.lua:126
-msgid "Trash:"
+msgid "Trash"
 msgstr ""
 
 #: mods/unified_inventory/register.lua:133
-msgid "Refill:"
+msgid "Refill"
 msgstr ""
 
 #: mods/unified_inventory/register.lua:175

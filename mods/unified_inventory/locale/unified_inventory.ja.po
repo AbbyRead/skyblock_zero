@@ -178,11 +178,11 @@ msgid "Inventory cleared!"
 msgstr "インベントリを消去しました！"
 
 #: mods/unified_inventory/register.lua:126
-msgid "Trash:"
+msgid "Trash"
 msgstr "ゴミ箱:"
 
 #: mods/unified_inventory/register.lua:133
-msgid "Refill:"
+msgid "Refill"
 msgstr "補充:"
 
 #: mods/unified_inventory/register.lua:175
