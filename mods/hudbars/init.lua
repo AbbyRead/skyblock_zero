@@ -238,7 +238,7 @@ function hb.register_hudbar(
         if hb.settings.bar_type == "progress_bar" then
             bar_image = textures.bar
             bar_size = { x = 2, y = 16 }
-        elseif hb.settings.bar_type == 'statbar_classic' or hb.settings.bar_type == 'statbar_modern' then
+        elseif hb.settings.bar_type == "statbar_classic" or hb.settings.bar_type == "statbar_modern" then
             bar_image = textures.icon
             bgicon = textures.bgicon
             bar_size = { x = 24, y = 24 }
@@ -419,9 +419,7 @@ function hb.change_hudbar(
     if new_max_value < 0 then
         core.log("error", main_error_text .. "new_max_value (" .. new_max_value .. ") is smaller than 0!")
     end
-    if new_value < 0 then
-        core.log("error", main_error_text .. "new_value (" .. new_value .. ") is smaller than 0!")
-    end
+    if new_value < 0 then core.log("error", main_error_text .. "new_value (" .. new_value .. ") is smaller than 0!") end
 
     if hudtable.hudstate[name].hidden == false then
         if max_changed and hb.settings.bar_type == "progress_bar" then

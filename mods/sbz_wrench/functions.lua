@@ -79,9 +79,7 @@ local function get_data(stack)
     local meta = stack:get_meta()
     local data = meta:get("data")
     if not data then return nil end
-    if meta:get("wrench_compressed") == "true" then
-        data = core.decompress(core.decode_base64(data), "deflate")
-    end
+    if meta:get("wrench_compressed") == "true" then data = core.decompress(core.decode_base64(data), "deflate") end
     data = core.deserialize(data)
     if not data or not data.version or not data.name then return nil end
     return data

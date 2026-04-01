@@ -231,18 +231,13 @@ end
 local function transport_items(pos, e)
     local ok, errmsg = pcall(transport_items_inner, pos, e)
     if not ok then
-        sbz_api.queue:add_action(
-            pos,
-            "logic_wait",
+        sbz_api.queue:add_action(pos, "logic_wait", {
             {
-                {
-                    type = "error",
-                    error_type = "yield_error",
-                    errmsg = errmsg,
-                },
+                type = "error",
+                error_type = "yield_error",
+                errmsg = errmsg,
             },
-            0
-        )
+        }, 0)
     end
 end
 

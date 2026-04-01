@@ -84,7 +84,10 @@ return function(node_info, fields, player)
     travelnet.set_travelnets(owner_name, travelnets)
 
     return true,
-        { formspec = travelnet.formspecs.primary, options = {
-            station_name = fields.station_name,
-        } }
+        {
+            formspec = travelnet.formspecs.primary,
+            options = {
+                station_name = fields.station_name,
+            },
+        }
 end

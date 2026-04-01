@@ -374,11 +374,21 @@ local commands = {
             local src_buf = buffers[command.src]
             local dst_buf = buffers[command.dst]
             if src_buf == nil or dst_buf == nil then return end
-            local sx1, sy1, sx2, sy2 =
-                validate_area(src_buf, command.srcx, command.srcy, command.srcx + command.xsize, command.srcy + command.ysize)
+            local sx1, sy1, sx2, sy2 = validate_area(
+                src_buf,
+                command.srcx,
+                command.srcy,
+                command.srcx + command.xsize,
+                command.srcy + command.ysize
+            )
 
-            local dx1, dy1, dx2, dy2 =
-                validate_area(dst_buf, command.dstx, command.dsty, command.dstx + command.xsize, command.dsty + command.ysize)
+            local dx1, dy1, dx2, dy2 = validate_area(
+                dst_buf,
+                command.dstx,
+                command.dsty,
+                command.dstx + command.xsize,
+                command.dsty + command.ysize
+            )
 
             if (sx1 == nil) or (dx1 == nil) then return end
             local px1, px2

@@ -10,10 +10,7 @@ return function(node_info, fields, player)
         fields
         and (fields.move_up or fields.move_down)
         and not travelnet.is_falsey_string(node_info.props.owner_name)
-        and (
-            (node_info.props.owner_name == player_name)
-            or core.get_player_privs(player_name)[travelnet.attach_priv]
-        )
+        and ((node_info.props.owner_name == player_name) or core.get_player_privs(player_name)[travelnet.attach_priv])
     then
         local travelnets = travelnet.get_travelnets(node_info.props.owner_name)
         local network = travelnets[node_info.props.station_network]

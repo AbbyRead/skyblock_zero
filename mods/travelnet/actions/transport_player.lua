@@ -74,10 +74,7 @@ return function(node_info, fields, player)
 
     local tnode = core.get_node(target_pos)
     -- check if the box has at the other end has been removed.
-    if
-        core.get_item_group(tnode.name, "travelnet") == 0
-        and core.get_item_group(tnode.name, "elevator") == 0
-    then
+    if core.get_item_group(tnode.name, "travelnet") == 0 and core.get_item_group(tnode.name, "elevator") == 0 then
         -- provide information necessary to identify the removed box
         local oldmetadata = {
             fields = {

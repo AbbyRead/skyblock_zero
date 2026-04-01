@@ -65,10 +65,7 @@ end
 -- @return Whether the ID was valid.
 function areas:checkAreaStoreId(sid)
     if not sid then
-        core.log(
-            "error",
-            "AreaStore failed to find an ID for an " .. "area! Falling back to iterative area checking."
-        )
+        core.log("error", "AreaStore failed to find an ID for an " .. "area! Falling back to iterative area checking.")
         self.store = nil
         self.store_ids = nil
     end

@@ -105,15 +105,12 @@ function replacer.history.save(player)
     local t = {}
     for i, entry in ipairs(db) do
         if i > r.history_max then break end
-        t[i] = table.concat(
-            {
-                entry.node.name,
-                entry.node.param1,
-                entry.node.param2,
-                table.concat({ entry.mode.major, entry.mode.minor }, "."),
-            },
-            " "
-        )
+        t[i] = table.concat({
+            entry.node.name,
+            entry.node.param1,
+            entry.node.param2,
+            table.concat({ entry.mode.major, entry.mode.minor }, "."),
+        }, " ")
     end
     player:get_meta():set_string("replacer_his", table.concat(t, "||"))
     r.history.dirty[name] = nil

@@ -53,9 +53,9 @@ core.register_on_placenode(function(pos, newnode, placer, oldnode, itemstack, po
             param2 = newnode.param2 % 32
         end
 
-        if param2 and not (core.get_item_group(newnode.name, 'falling_node') == 1) then
+        if param2 and not (core.get_item_group(newnode.name, "falling_node") == 1) then
             core.swap_node(pos, { name = newnode.name, param2 = param2 })
-            core.get_meta(pos):set_int('palette_index', color)
+            core.get_meta(pos):set_int("palette_index", color)
         end
     end
 end)
@@ -71,22 +71,22 @@ local function node_dig_without_color(pos, node, digger)
     -- Copy pos because the callback could modify it
     if not def.diggable or (def.can_dig and not def.can_dig(vector.copy(pos), digger)) then
         core.log(
-            'info',
-            diggername .. ' tried to dig ' .. node.name .. ' which is not diggable ' .. core.pos_to_string(pos)
+            "info",
+            diggername .. " tried to dig " .. node.name .. " which is not diggable " .. core.pos_to_string(pos)
         )
         return false
     end
 
     if core.is_protected(pos, diggername) then
         core.log(
-            'action',
-            diggername .. ' tried to dig ' .. node.name .. ' at protected position ' .. core.pos_to_string(pos)
+            "action",
+            diggername .. " tried to dig " .. node.name .. " at protected position " .. core.pos_to_string(pos)
         )
         core.record_protection_violation(pos, diggername)
         return false
     end
 
-    core.log('action', diggername .. ' digs ' .. node.name .. ' at ' .. core.pos_to_string(pos))
+    core.log("action", diggername .. " digs " .. node.name .. " at " .. core.pos_to_string(pos))
 
     local wielded = digger and digger:get_wielded_item()
     local drops = { node.name } -- this is instead of asking minetest to generate the node drops
@@ -136,7 +136,7 @@ local function node_dig_without_color(pos, node, digger)
     core.remove_node(pos)
 
     -- Play sound if it was done by a player
-    if diggername ~= '' and def and def.sounds and def.sounds.dug then
+    if diggername ~= "" and def and def.sounds and def.sounds.dug then
         core.sound_play(def.sounds.dug, {
             pos = pos,
             exclude_player = diggername,
@@ -173,9 +173,9 @@ function unifieddyes.on_dig(pos, node, digger)
     if def.paramtype2 == "color" and param2 == 240 and def.palette == "unifieddyes_palette_extended.png" then
         del_color = true
     elseif
-        (def.paramtype2 == 'colorwallmounted' or def.paramtype2 == 'colorfacedir')
+        (def.paramtype2 == "colorwallmounted" or def.paramtype2 == "colorfacedir")
         and core.strip_param2_color(param2, def.paramtype2) == 0
-        and string.find(def.palette, 'unifieddyes_palette_')
+        and string.find(def.palette, "unifieddyes_palette_")
     then
         del_color = true
     end
@@ -220,7 +220,7 @@ function unifieddyes.generate_split_palette_nodes(name, def, drop)
             }
         end
 
-        core.register_node(':' .. name .. '_' .. color, def2)
+        core.register_node(":" .. name .. "_" .. color, def2)
     end
 end
 
@@ -249,10 +249,10 @@ local function register_c(craft, h, sat, val)
         color = hue -- if val is nil, then it's grey.
     end
 
-    local dye = 'dye:' .. color
+    local dye = "dye:" .. color
     local recipe = core.serialize(craft.recipe)
-    recipe = string.gsub(recipe, 'MAIN_DYE', dye)
-    recipe = string.gsub(recipe, 'NEUTRAL_NODE', craft.neutral_node)
+    recipe = string.gsub(recipe, "MAIN_DYE", dye)
+    recipe = string.gsub(recipe, "NEUTRAL_NODE", craft.neutral_node)
     local newrecipe = core.deserialize(recipe)
 
     local coutput = craft.output or ""
@@ -274,7 +274,7 @@ local function register_c(craft, h, sat, val)
 
     local colored_itemstack = unifieddyes.make_colored_itemstack(output, craft.palette, dye)
 
-    core.register_craft {
+    core.register_craft({
         output = colored_itemstack,
         type = craft.type,
         recipe = newrecipe,
@@ -362,7 +362,7 @@ function unifieddyes.fix_after_screwdriver_nsew(pos, node, user, mode, new_param
 end
 
 function unifieddyes.is_buildable_to(placer_name, ...)
-    for _, pos in ipairs { ... } do
+    for _, pos in ipairs({ ... }) do
         local node = core.get_node_or_nil(pos)
         local def = node and core.registered_nodes[node.name]
         if not (def and def.buildable_to) or core.is_protected(pos, placer_name) then return false end

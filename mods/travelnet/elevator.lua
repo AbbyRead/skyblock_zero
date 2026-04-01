@@ -145,10 +145,7 @@ core.register_node("travelnet:elevator", {
         local def = core.registered_nodes[node.name]
         -- leftover top nodes can be removed by placing a new elevator underneath
         if (not def or not def.buildable_to) and node.name ~= "travelnet:hidden_top" then
-            core.chat_send_player(
-                placer:get_player_name(),
-                S("Not enough vertical space to place the travelnet box!")
-            )
+            core.chat_send_player(placer:get_player_name(), S("Not enough vertical space to place the travelnet box!"))
             return
         end
         return core.item_place(itemstack, placer, pointed_thing)

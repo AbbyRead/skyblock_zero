@@ -124,7 +124,8 @@ for armor_type, armor_name in pairs(armor_types_to_names) do
         on_punched = function(stack, data, player, hitter, time_from_last_punch, tool_capabilities, dir, damage)
             stack:set_wear(math.min(
                 65535,
-                stack:get_wear() + (
+                stack:get_wear()
+                    + (
                         (
                             65535 / 16000 --[[def.durability]]
                         ) * damage
