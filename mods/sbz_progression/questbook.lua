@@ -147,7 +147,9 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
 
     local pal = sbz_api.ui.get_theme().palette or sbz_api.default_palette
 
-    local creative_mode = core.settings:get_bool("creative_mode") or core.get_player_privs(player_name).creative or false 
+    local creative_mode = core.settings:get_bool("creative_mode")
+        or core.get_player_privs(player_name).creative
+        or false
     for _, quest in ipairs(quests_to_show) do
         if quest.type == "quest" then
             if is_achievement_unlocked(player_name, quest.id) then
@@ -274,7 +276,7 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
                         or core.formspec_escape(
                             S(
                                 "@1Complete @2 to unlock.",
-                                (creative_mode and core.formspec_escape(selected_quest.text)..'\n' or ''),
+                                (creative_mode and core.formspec_escape(selected_quest.text) .. "\n" or ""),
                                 combineWithAnd(localized_requires(selected_quest.requires, lang))
                             )
                         )
@@ -304,7 +306,7 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
                         or core.formspec_escape(
                             S(
                                 "@1Complete @2 to unlock.",
-                                (creative_mode and core.formspec_escape(selected_quest.text)..'\n' or ''),
+                                (creative_mode and core.formspec_escape(selected_quest.text) .. "\n" or ""),
                                 combineWithAnd(localized_requires(selected_quest.requires, lang))
                             )
                         )

@@ -91,7 +91,7 @@ sbz_api.register_quest({
         .. "- jack-obrien\n"
         .. "- gamefreq0\n"
         .. "- F3mboyPhoenix\n"
-        .. "- Coma Berenices \"ad astra\"\n"
+        .. '- Coma Berenices "ad astra"\n'
         .. "\n"
         .. S("Submodule Contributors")
         .. "\n"
@@ -375,18 +375,21 @@ core.register_on_joinplayer(function(player)
 end)
 
 core.register_on_mods_loaded(function()
-	    local names = {}
-	    for _, quest in pairs(quests) do
-	        names[quest.id] = true
-	    end
-	    for _, quest in pairs(quests) do
-	        if quest.requires then
-	            for _, requirement in pairs(quest.requires) do
-	                assert(
-	                    names[requirement],
-	                    "Broken Quest Requirement:\n\tQuest: " .. quest.title .. "\n\tInvalid Requirement(s): " .. tostring(requirement)
-	                )
-	            end
-	        end
-	    end
-	end)
+    local names = {}
+    for _, quest in pairs(quests) do
+        names[quest.id] = true
+    end
+    for _, quest in pairs(quests) do
+        if quest.requires then
+            for _, requirement in pairs(quest.requires) do
+                assert(
+                    names[requirement],
+                    "Broken Quest Requirement:\n\tQuest: "
+                        .. quest.title
+                        .. "\n\tInvalid Requirement(s): "
+                        .. tostring(requirement)
+                )
+            end
+        end
+    end
+end)
