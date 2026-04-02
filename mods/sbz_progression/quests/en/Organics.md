@@ -25,7 +25,7 @@ The other preliminary we need before we can start growing plants is Glass. Thank
 
 ### Meta
 
-Requires: qid_antimatter, Obtain Emittrium
+Requires: qid_antimatter, qid_obtain_emittrium
 
 ## Dirt
 ### ID: qid_dirt

@@ -33,7 +33,7 @@ For example, if you have one area for plants, one area for manufacturing, cables
 
 ### Meta
 
-Requires: qid_matter_plates, Obtain Emittrium
+Requires: qid_matter_plates, qid_obtain_emittrium
 
 ## Starlight Collectors
 ### ID: qid_starlight_collectors
@@ -44,7 +44,7 @@ Starlight Collectors turn the light of stars into power for you to use. But the 
 
 ### Meta
 
-Requires: Obtain Emittrium
+Requires: qid_obtain_emittrium
 
 ## Starlight Catchers
 ### ID: qid_starlight_catchers
@@ -68,7 +68,7 @@ For some recipes related to storing or transferring power, you'll need Emittrium
 
 ### Meta
 
-Requires: qid_matter_plates, Obtain Emittrium, qid_retaining_circuits
+Requires: qid_matter_plates, qid_obtain_emittrium, qid_retaining_circuits
 
 ## Batteries
 ### ID: qid_batteries

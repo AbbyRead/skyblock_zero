@@ -93,7 +93,7 @@ If you are unable to place a matter blob next to the core, try sneaking while pl
 
 ### Meta
 
-Requires: Introduction
+Requires: qid_introduction
 
 ## Antimatter
 ### ID: qid_antimatter
@@ -105,7 +105,7 @@ Don't know how to craft it? The search bar in your inventory will help.
 
 ### Meta
 
-Requires: Introduction
+Requires: qid_introduction
 
 ## Annihilator
 ### ID: qid_annihilator
@@ -147,7 +147,7 @@ Generators use energy even when there's nothing connected to them. Since resourc
 
 ### Meta
 
-Requires: Introduction
+Requires: qid_introduction
 
 ## Matter Plates
 ### ID: qid_matter_plates

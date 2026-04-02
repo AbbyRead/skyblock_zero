@@ -16,7 +16,7 @@ You can also use them as a nice decorative block that won't explode to meteorite
 
 ### Meta
 
-Requires: Obtain Emittrium
+Requires: qid_obtain_emittrium
 
 ## Reactor Glass
 ### ID: qid_reactor_glass
