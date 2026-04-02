@@ -5,6 +5,10 @@
 
 This questline tells you all about status effects, **after** you get them :>
 
+### Meta
+
+Requires:
+
 ## Secret: Attracted
 ### ID: qid_secret_attracted
 

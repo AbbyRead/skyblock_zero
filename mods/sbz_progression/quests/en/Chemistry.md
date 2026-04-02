@@ -1,6 +1,12 @@
 # Questline: Chemistry
 ### ID: qid_ql_chemistry
 
+### Text
+
+### Meta
+
+Requires:
+
 ## Crusher
 ### ID: qid_crusher
 

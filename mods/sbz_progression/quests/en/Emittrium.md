@@ -5,6 +5,10 @@
 
 Emittrium is a very important material when working with Cosmic Joules. This questline will teach you all about it.
 
+### Meta
+
+Requires:
+
 ## Obtain Emittrium
 ### ID: qid_obtain_emittrium
 

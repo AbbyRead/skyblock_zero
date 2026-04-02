@@ -1,6 +1,12 @@
 # Questline: Meteorites
 ### ID: qid_ql_meteorites
 
+### Text
+
+### Meta
+
+Requires:
+
 ## Meteorites
 ### ID: qid_meteorites
 

@@ -1,6 +1,12 @@
 # Questline: Secrets
 ### ID: qid_ql_secrets
 
+### Text
+
+### Meta
+
+Requires:
+
 ## Secret: Emptiness
 ### ID: qid_emptiness
 
