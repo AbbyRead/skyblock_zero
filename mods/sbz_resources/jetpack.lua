@@ -53,6 +53,7 @@ core.register_tool("sbz_resources:jetpack", {
         if wear < 65535 then
             if jetpack_users[username] then
                 jetpack_users[username] = nil
+                stop_jetpack_sound(username)
             else
                 jetpack_users[username] = user:get_wield_index()
             end
