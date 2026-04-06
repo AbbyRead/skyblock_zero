@@ -181,6 +181,7 @@ function stairs.register(name, reg_def)
         core.register_node(variant, def_copy)
 
         -- Back-crafting recipes (lossless)
+        -- slabs cost 1 and give 2
         -- stylua: ignore
         if v == "slab" then
             core.register_craft({
@@ -188,37 +189,31 @@ function stairs.register(name, reg_def)
                 output = name,
                 recipe = { variant, variant },
             })
+        -- stair looks like 3/4ths but costs 1
         elseif v == "stair" then
             core.register_craft({
                 type = "shapeless",
-                output = name .. " 3",
+                output = name .. " 1",
                 recipe = {
-                    variant,
-                    variant,
-                    variant,
                     variant,
                 },
             })
+        -- stair_inner looks like 7/8ths but costs 1
         elseif v == "stair_inner" then
             core.register_craft({
                 type = "shapeless",
-                output = name .. " 7",
+                output = name .. " 1",
                 recipe = {
-                    variant, variant,
-                    variant, variant,
-                    variant, variant,
-                    variant, variant,
+                    variant,
                 },
             })
+        -- stair_outer looks like 5/8ths but costs 1
         elseif v == "stair_outer" then
             core.register_craft({
                 type = "shapeless",
-                output = name .. " 5",
+                output = name .. " 1",
                 recipe = {
-                    variant, variant,
-                    variant, variant,
-                    variant, variant,
-                    variant, variant,
+                    variant,
                 },
             })
         end
