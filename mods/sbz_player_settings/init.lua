@@ -71,9 +71,11 @@ local buttons = {
             )
 
             local pmeta = player:get_meta()
-            local volume = pmeta:get_int("bgm_volume")
+            local volume = 100 -- Default volume level (anything above only adjusts fade length)
 
-            table.insert(fs, "scrollbaroptions[min=0;max=200]")
+            if pmeta:get_int("has_set_volume") == 1 then volume = pmeta:get_int("bgm_volume") end
+            if volume > 100 then volume = 100 end
+            table.insert(fs, "scrollbaroptions[min=0;max=100]")
             table.insert(fs, sbz_api.ui.scrollbar(0.2, 1.5, w - 0.4, 0.5, "horizontal", "bgm_slider", volume))
             table.insert(fs, ("label[0.2,2.5;%s]"):format("Volume: " .. volume .. "%"))
 

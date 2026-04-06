@@ -10,7 +10,7 @@ receive(function(player, formname, fields)
     if scrollbar.type ~= "CHG" then return end
 
     local pmeta = player:get_meta()
-    local new_value = math.min(200, math.max(0, scrollbar.value))
+    local new_value = math.min(100, math.max(0, scrollbar.value))
     pmeta:set_int("bgm_volume", new_value)
     pmeta:set_int("has_set_volume", 1)
 

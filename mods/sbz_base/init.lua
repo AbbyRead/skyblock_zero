@@ -247,11 +247,11 @@ sbz_api.bgm_handles = handles
 
 core.register_chatcommand("bgm_volume", {
     description = S("Adjusts volume of background music"),
-    params = "[volume, 0 to 200%]",
+    params = "[volume, 0 to 100%]",
     func = function(name, param)
         local volume = tonumber(param)
-        if volume == nil or volume < 0 or volume > 200 then
-            return false, S("Needs to be a number between 0 and 200, 100 is the default volume.")
+        if volume == nil or volume < 0 or volume > 100 then
+            return false, S("Needs to be a number between 0 and 100, 100 is the default volume.")
         end
         local player = core.get_player_by_name(name or "")
         if not player then return end
