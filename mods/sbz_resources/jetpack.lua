@@ -73,7 +73,17 @@ core.register_on_leaveplayer(function(player)
         core.sound_stop(jetpack_sounds[name])
         jetpack_sounds[name] = nil
     end
-    jetpack_users[name] = nil
+
+    local jetpack_slot = jetpack_users[name]
+    if jetpack_slot then
+        jetpack_users[name] = nil
+
+        local stack = player:get_inventory():get_stack("main", jetpack_slot)
+        if stack and stack:get_name() == "sbz_resources:jetpack" then
+            edit_stack_image(name, stack)
+            player:get_inventory():set_stack("main", jetpack_slot, stack)
+        end
+    end
 end)
 
 local speed = player_monoids.speed
