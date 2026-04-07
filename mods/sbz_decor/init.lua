@@ -184,7 +184,7 @@ core.register_node(
     "sbz_decor:large_server_rack",
     unifieddyes.def({
         description = S("Large Server Rack"),
-        info_extra = "Just decoration.",
+        info_extra = S("Just decoration."),
         tiles = {
             { name = "large_server_rack_back.png" },
             { name = "large_server_rack_back.png" },

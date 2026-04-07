@@ -29,7 +29,7 @@ core.register_node(
             "blank.png^[invert:rgba",
         },
         light_source = 14,
-        info_extra = "A pure white colorable node.",
+        info_extra = S("A pure white colorable node."),
         groups = { matter = 1, antimatter = 1, charged = 1 },
     })
 )
@@ -52,7 +52,7 @@ core.register_node(
         paramtype = "light",
         sunlight_propagates = true,
         light_source = 14,
-        info_extra = "It's a line on the ground",
+        info_extra = S("It's a line on the ground"),
         groups = { matter = 1, antimatter = 1, charged = 1 },
         connects_to = { "unifieddyes:colorium_ground_line" },
         -- stylua: ignore
@@ -88,7 +88,7 @@ core.register_node(
         paramtype = "light",
         sunlight_propagates = true,
         light_source = 14,
-        info_extra = "Conducts power.",
+        info_extra = S("Conducts power."),
         groups = { matter = 1, antimatter = 1, charged = 1, pipe_conducts = 1 },
         connects_to = { "unifieddyes:colorium_ground_line", "unifieddyes:power_ground_line", "group:pipe_connects" },
         connect_sides = { "front", "left", "back", "right" },
@@ -126,7 +126,7 @@ core.register_node(
         paramtype = "light",
         use_texture_alpha = "clip",
         light_source = 14,
-        info_extra = "A what? Wait is this some sort of a joke...",
+        info_extra = S("A what? Wait is this some sort of a joke..."),
         groups = { matter = 3, antimatter = 1, charged = 1 },
     })
 )
@@ -148,7 +148,7 @@ core.register_node(
         paramtype = "light",
         use_texture_alpha = "blend",
         light_source = 14,
-        info_extra = "What???",
+        info_extra = S("What???"),
         post_effect_color = "#00000000",
         groups = { matter = 3, antimatter = 1, charged = 1 },
     })

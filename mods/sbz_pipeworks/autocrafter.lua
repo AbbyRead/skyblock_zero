@@ -604,7 +604,7 @@ core.register_node("pipeworks:autocrafter", {
         end
         return count
     end,
-    info_extra = "Requires a crafting processor to work.",
+    info_extra = S("Requires a crafting processor to work."),
     action = function(pos, node, meta, supply, demand)
         local inv = meta:get_inventory()
         local processor_stack = inv:get_stack("processor", 1)

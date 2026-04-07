@@ -2,7 +2,7 @@ local S = core.get_translator(core.get_current_modname())
 
 core.register_craftitem("sbz_resources:luanium", {
     description = S("Luanium"),
-    info_extra = "No, not moon matter",
+    info_extra = S("No, not moon matter"),
     inventory_image = "luanium.png",
     groups = { ui_logic = 1 },
 })

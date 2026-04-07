@@ -45,7 +45,7 @@ end
 
 sbz_api.register_stateful_machine("sbz_chem:melter", {
     description = S("Melter"),
-    info_extra = "Melts blocks into liquids",
+    info_extra = S("Melts blocks into liquids"),
     tiles = {
         "melter_top.png",
         "melter_top.png",
@@ -153,7 +153,7 @@ listring[]
 
 sbz_api.register_stateful_machine("sbz_chem:cooler", {
     description = S("Cooler"),
-    info_extra = "Cools down liquids into blocks",
+    info_extra = S("Cools down liquids into blocks"),
     tiles = {
         "cooler_top.png",
         "cooler_top.png",

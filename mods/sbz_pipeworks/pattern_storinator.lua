@@ -29,7 +29,7 @@ core.register_node(
     unifieddyes.def({
         description = S("Pattern Storinator"),
         sounds = sbz_audio.wood_planks(),
-        info_extra = "16 slots",
+        info_extra = S("16 slots"),
         groups = {
             tubedevice = 1,
             tubedevice_receiver = 1,

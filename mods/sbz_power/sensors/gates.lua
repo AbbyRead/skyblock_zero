@@ -73,7 +73,7 @@ sbz_api.register_stateful_machine(
     def({
         description = S("Buffer gate"),
         sounds = sbz_audio.matter(),
-        info_extra = "whats the use for this again...",
+        info_extra = S("whats the use for this again..."),
         tiles = {
             make_tex_off("buffer"),
         },

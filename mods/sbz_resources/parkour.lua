@@ -13,7 +13,7 @@ core.register_node(
     unifieddyes.def({
         description = S("Emittrium Block"),
         sounds = sbz_audio.matter(),
-        info_extra = "You should punch it, and place some close to each other.",
+        info_extra = S("You should punch it, and place some close to each other."),
         paramtype2 = "color",
         groups = { matter = 1 },
         tiles = { "emittrium_block.png" },

@@ -13,7 +13,7 @@ end
 
 sbz_api.register_stateful_machine("sbz_chem:high_power_electric_furnace", {
     description = S("High Power Electric Furnace"),
-    info_extra = "Consumes 30 power.",
+    info_extra = S("Consumes 30 power."),
     tiles = {
         "hpef_top.png",
         "hpef_top.png",

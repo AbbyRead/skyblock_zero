@@ -434,7 +434,7 @@ end
 
 core.register_node("sbz_bio:colorium_tree_core", {
     description = S("Colorium Tree Core"),
-    info_extra = "Contains the tree's dna.",
+    info_extra = S("Contains the tree's dna."),
     sounds = sbz_audio.wood_solid(),
     groups = {
         matter = 3,
@@ -499,7 +499,7 @@ sbz_api.recipe.register_craft({
 local power_needed = 85
 sbz_api.register_stateful_machine("sbz_bio:dna_extractor", {
     description = S("DNA Extractor"),
-    info_extra = "Copies DNA from tree cores, puts it into saplings",
+    info_extra = S("Copies DNA from tree cores, puts it into saplings"),
     paramtype2 = "facedir",
     tiles = {
         "dna_extractor_side.png",

@@ -564,7 +564,7 @@ core.register_node(
     unifieddyes.def({
         description = S("Low Priority Instatube"),
         sounds = sbz_audio.glass(),
-        info_extra = "Can't be used with normal tubes, but with instatubes it works fine.",
+        info_extra = S("Can't be used with normal tubes, but with instatubes it works fine."),
         connects_to = { "group:tubedevice", "pipeworks:automatic_filter_injector" },
         connect_sides = { "top", "bottom", "front", "left", "back", "right" },
         paramtype2 = "color",

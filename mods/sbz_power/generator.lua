@@ -142,7 +142,7 @@ sbz_api.register_generator("sbz_power:simple_charged_field", {
         })
         core.node_dig(pos, node, digger)
     end,
-    info_extra = "Decays after some time",
+    info_extra = S("Decays after some time"),
 })
 
 do -- Simple Charged Field recipe scope
@@ -265,7 +265,7 @@ core.register_abm({
 
 core.register_node("sbz_power:solid_charged_field", {
     description = S("Solid Charged Field"),
-    info_extra = "Used for protecting against radiation.",
+    info_extra = S("Used for protecting against radiation."),
     tiles = { "solid_charged_field.png" },
     groups = { dig_immediate = 2, matter = 1, explody = 5, charged = 1, charged_field = 1 },
     sunlight_propagates = true,
@@ -314,7 +314,7 @@ sbz_api.register_generator("sbz_power:starlight_collector", {
         if r == 1 then return 1 end
         return 0
     end,
-    info_extra = "Has a 1/3 Chance/Second to produce 1 power.",
+    info_extra = S("Has a 1/3 Chance/Second to produce 1 power."),
 })
 
 do -- Starlight Collector recipe scope

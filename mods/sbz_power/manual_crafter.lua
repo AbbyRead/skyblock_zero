@@ -158,7 +158,7 @@ end
 
 core.register_node("sbz_power:manual_crafter", {
     description = S("Manual Crafter"),
-    info_extra = "May be faster than navigating the inventory. See questbook for controls.",
+    info_extra = S("May be faster than navigating the inventory. See questbook for controls."),
     tiles = { "manual_crafter.png" },
     on_construct = function(pos)
         local meta = core.get_meta(pos)

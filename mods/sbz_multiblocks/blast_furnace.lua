@@ -403,7 +403,7 @@ core.register_node(
             matter = 1,
             wallsharing = 1,
         },
-        info_extra = "Nobody says that you can't use these as decoration...",
+        info_extra = S("Nobody says that you can't use these as decoration..."),
         drawtype = "glasslike_framed",
         paramtype = "light",
         paramtype2 = "color",
@@ -518,7 +518,7 @@ core.register_node(
     ud({
         description = S("Blast Furnace Item Input"),
         sounds = sbz_audio.machine(),
-        info_extra = "It will never clog the furnace just trust me, if it does somehow its a bug",
+        info_extra = S("It will never clog the furnace just trust me, if it does somehow its a bug"),
         groups = {
             matter = 1,
             tubedevice = 1,

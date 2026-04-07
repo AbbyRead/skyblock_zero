@@ -58,7 +58,7 @@ sbz_api.register_stateful_machine("sbz_chem:decay_accel", {
         dug = { name = "mix_machine_dug", gain = 1.0, pitch = 0.8, fade = 0.0 },
         place = { name = "foley_heavy_metal_ting", gain = 1.0, pitch = 0.8, fade = 0.0 },
     },
-    info_extra = "It doesn't just accelerate decay, it may throw in some neutrons.",
+    info_extra = S("It doesn't just accelerate decay, it may throw in some neutrons."),
     on_construct = function(pos)
         local meta = core.get_meta(pos)
         local inv = meta:get_inventory()

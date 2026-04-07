@@ -60,7 +60,7 @@ core.register_entity("sbz_resources:warp_crystal_entity", {
 core.register_craftitem("sbz_resources:warp_crystal", {
     description = S("Warp Crystal"),
     inventory_image = "warp_crystal.png",
-    info_extra = "You can throw it. Also if you throw it at an entity/player you will swap places.",
+    info_extra = S("You can throw it. Also if you throw it at an entity/player you will swap places."),
     on_use = function(stack, placer, pointed)
         local look_dir = placer:get_look_dir()
         local name = placer:get_player_name()

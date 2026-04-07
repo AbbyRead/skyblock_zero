@@ -53,7 +53,7 @@ local wire_size = 3 / 16
 core.register_node("sbz_power:fluid_pipe", {
     description = S("Fluid Pipe"),
     sounds = sbz_audio.glass(),
-    info_extra = "Transports liquid",
+    info_extra = S("Transports liquid"),
 
     connects_to = { "group:fluid_pipe_connects" },
     connect_sides = { "top", "bottom", "front", "left", "back", "right" },

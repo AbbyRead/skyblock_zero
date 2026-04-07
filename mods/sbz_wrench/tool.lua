@@ -4,7 +4,7 @@ local tool_uses = tonumber(core.settings:get("wrench.tool_uses")) or 100
 
 core.register_tool("sbz_wrench:wrench", {
     description = S("Node Preserver"),
-    info_extra = "From the mt-mods/wrench mod!",
+    info_extra = S("From the mt-mods/wrench mod!"),
     inventory_image = "wrench_tool.png",
     on_use = function(stack, player, pointed)
         if not player or not pointed or not pointed.under then return end

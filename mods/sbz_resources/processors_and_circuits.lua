@@ -221,7 +221,7 @@ sbz_api.crafting_processor_stats = {
 
 core.register_craftitem("sbz_resources:simple_crafting_processor", {
     description = S("Simple Crafting Processor"),
-    info_extra = "Crafts 1 item/s for 5Cj",
+    info_extra = S("Crafts 1 item/s for 5Cj"),
     inventory_image = "simple_crafting_processor.png",
 })
 
@@ -242,7 +242,7 @@ end
 
 core.register_craftitem("sbz_resources:fast_crafting_processor", {
     description = S("Fast Crafting Processor"),
-    info_extra = "Crafts 8 items/s for 20Cj",
+    info_extra = S("Crafts 8 items/s for 20Cj"),
     inventory_image = "quick_crafting_processor.png",
 })
 
@@ -267,7 +267,7 @@ core.register_alias('sbz_resources:quick_crafting_processor', 'sbz_resources:fas
 core.register_craftitem('sbz_resources:very_fast_crafting_processor', {
     description = S("Very Fast Crafting Processor"),
     inventory_image = 'accelerated_silicon_crafting_processor.png',
-    info_extra = "Crafts 32 items per second for 140 power."
+    info_extra = S("Crafts 32 items per second for 140 power.")
 })
 
 do -- Very Fast Crafting Processor recipe scope
@@ -288,7 +288,7 @@ end
 core.register_craftitem('sbz_resources:extremely_fast_crafting_processor', {
     description = S("Extremely Fast Crafting Processor"),
     inventory_image = 'quantum_crafting_processor.png',
-    info_extra = "Crafts 128 items/s and uses 640Cj. You shouldn't need this.",
+    info_extra = S("Crafts 128 items/s and uses 640Cj. You shouldn't need this."),
 })
 core.register_alias('sbz_resources:needlessly_expensive_crafting_processor','sbz_resources:extremely_fast_crafting_processor')
 
@@ -328,7 +328,7 @@ end
 core.register_craftitem("sbz_resources:instant_crafting_processor", {
     description = S("Instant Crafting Processor"),
     inventory_image = "creative_crafting_processor.png",
-    info_extra = "Crafts 100000 items/s, consumes 800Cj.\nThe crafting recipe is a joke. You should not try to get it... but if you want to",
+    info_extra = S("Crafts 100000 items/s, consumes 800Cj.\nThe crafting recipe is a joke. You should not try to get it... but if you want to"),
 })
 core.register_alias(
     "sbz_resources:omega_quantum_black_hole_whatever_crafting_processor",
@@ -338,7 +338,7 @@ core.register_alias(
 -- deprecated stuff
 core.register_craftitem("sbz_resources:mosfet", {
     description = S("Metal-Oxide-Semiconductor Field-Effect Transistor (MOSFET)"),
-    info_extra = "Deprecated. Throw it away.",
+    info_extra = S("Deprecated. Throw it away."),
     inventory_image = "mosfet.png",
     groups = { not_in_creative_inventory = 1 },
     stack_max = 1,

@@ -109,7 +109,7 @@ core.register_node(
         },
         paramtype = "light",
         sounds = sbz_audio.dirt(),
-        info_extra = "Spreads, same growth speed as dirt.",
+        info_extra = S("Spreads, same growth speed as dirt."),
         on_burn = function(pos)
             if is_air(vector.add(pos, vector.new(0, 1, 0))) then
                 core.set_node(pos, { name = "sbz_bio:dirt" })
@@ -134,7 +134,7 @@ sbz_api.register_stateful_machine(
         sounds = sbz_audio.machine(),
         autostate = true,
         info_power_consume = 40,
-        info_extra = "When powered, it's 5 times more powerful than regular dirt.",
+        info_extra = S("When powered, it's 5 times more powerful than regular dirt."),
         tiles = { "electric_soil_top.png", "electric_soil.png" },
         action = function(p, n, m, supply, demand)
             if supply < demand + 40 then

@@ -31,7 +31,7 @@ end
 core.register_node("sbz_power:reactor_shell", {
     description = S("Reactor Shell"),
     sounds = sbz_audio.machine(),
-    info_extra = "Used for the emittrium reactor",
+    info_extra = S("Used for the emittrium reactor"),
     tiles = {
         "reactor_shell.png",
         "blank.png^[invert:rgba^[multiply:#639bFF",
@@ -57,7 +57,7 @@ end
 
 core.register_node("sbz_power:reactor_glass", {
     description = S("Reactor Glass"),
-    info_extra = "Decorative; acts like a shell",
+    info_extra = S("Decorative; acts like a shell"),
     tiles = {
         "reactor_shell.png",
         "blank.png",
@@ -88,7 +88,7 @@ local reactor_shell = "blank.png^[invert:rgba^[multiply:#639bFF^reactor_shell.pn
 core.register_node("sbz_power:reactor_item_input", {
     description = S("Reactor Emittrium Input"),
     sounds = sbz_audio.machine(),
-    info_extra = "ONLY ONE can be used in an emittrium reactor, supplies emittrium to the reactor core",
+    info_extra = S("ONLY ONE can be used in an emittrium reactor, supplies emittrium to the reactor core"),
     groups = { matter = 1, reactor_shell = 1, tubedevice = 1, tubedevice_receiver = 1, explody = 1, charged = 1 },
 
     tiles = {
@@ -142,7 +142,7 @@ end
 sbz_api.register_stateful("sbz_power:reactor_core", {
     description = S("Reactor Core"),
     sounds = sbz_audio.machine(),
-    info_extra = "Don't let it explode!",
+    info_extra = S("Don't let it explode!"),
     tiles = {
         "reactor_core.png",
     },
@@ -371,7 +371,7 @@ end
 core.register_node("sbz_power:reactor_coolant_port", {
     description = S("Reactor Coolant Port"),
     sounds = sbz_audio.machine(),
-    info_extra = "Provide it water",
+    info_extra = S("Provide it water"),
     paramtype2 = "4dir",
     tiles = {
         reactor_shell,

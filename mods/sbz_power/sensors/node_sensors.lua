@@ -51,7 +51,7 @@ sbz_api.register_stateful_machine(
     unifieddyes.def({
         description = S("Light Sensor"),
         sounds = sbz_audio.matter(),
-        info_extra = "Doesn't emit light when turned on",
+        info_extra = S("Doesn't emit light when turned on"),
         tiles = {
             sbz_api.make_sensor_tex_off("light_sensor"),
         },

@@ -161,7 +161,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
     light_source = 0,
     description = S("Meteorite Maker"),
     sounds = sbz_audio.machine(),
-    info_extra = "Makes meteorites",
+    info_extra = S("Makes meteorites"),
 
     on_construct = function(pos)
         local meta = core.get_meta(pos)

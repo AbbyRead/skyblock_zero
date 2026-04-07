@@ -420,7 +420,7 @@ core.register_node(
         sunlight_propagates = true,
         groups = { matter = 1, transparent = 1, explody = 100, charged = 1 },
         sounds = sbz_audio.glass(),
-        info_extra = "Recipe requires cleargrass but it returns it back once you've crafted with it.",
+        info_extra = S("Recipe requires cleargrass but it returns it back once you've crafted with it."),
     })
 )
 
@@ -540,7 +540,7 @@ core.register_node("sbz_resources:gravel", {
 
 core.register_node("sbz_resources:dust", {
     description = S("Dust"),
-    info_extra = "Great for scaffolding (no seriously, you can climb it).\nIt is temporary, it will go away after some time.",
+    info_extra = S("Great for scaffolding (no seriously, you can climb it).\nIt is temporary, it will go away after some time."),
     tiles = { "dust.png" },
     groups = { matter = 1, charged = 1, sand = 1, explody = 40, soil = 2, oddly_breakable_by_hand = 1 },
     walkable = false,

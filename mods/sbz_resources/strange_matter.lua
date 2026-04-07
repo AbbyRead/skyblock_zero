@@ -7,7 +7,7 @@ core.register_craftitem("sbz_resources:strange_dust", {
 
 core.register_node("sbz_resources:strange_blob", {
     description = S("Strange Blob"),
-    info_extra = "It sure is strange looking",
+    info_extra = S("It sure is strange looking"),
     tiles = { "strange_blob.png" },
     groups = { matter = 1, antimatter = 1, strange = 1, explody = 100 },
     sounds = {
@@ -168,7 +168,7 @@ core.register_node(
         paramtype = "light",
         groups = { matter = 1, antimatter = 1, strange = 0, charged = 1, explody = 5 },
         light_source = 14,
-        info_extra = "Now i can enjoy the never-before seen green color with less of the... strange-ness...",
+        info_extra = S("Now i can enjoy the never-before seen green color with less of the... strange-ness..."),
     })
 )
 

@@ -2,7 +2,7 @@ local S = core.get_translator(core.get_current_modname())
 
 core.register_tool("sbz_resources:wormhole", {
     description = S("Wormhole"),
-    info_extra = "Left Click: Link, Right Click: Rightclick linked node",
+    info_extra = S("Left Click: Link, Right Click: Rightclick linked node"),
     inventory_image = "wormhole.png",
     stack_max = 1,
 

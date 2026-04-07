@@ -4,7 +4,7 @@ local S = core.get_translator(core.get_current_modname())
 core.register_craftitem("sbz_instatube:instantinium", {
     description = S("Instantinium"),
     inventory_image = "instantinium.png",
-    info_extra = "Takes a bit of time to cook up in the blast furnace",
+    info_extra = S("Takes a bit of time to cook up in the blast furnace"),
 })
 
 for _, v in pairs({ "powder", "ingot" }) do

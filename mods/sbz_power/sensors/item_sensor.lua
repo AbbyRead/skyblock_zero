@@ -47,7 +47,7 @@ sbz_api.register_stateful_machine(
     unifieddyes.def({
         description = S("Item Sensor"),
         sounds = sbz_audio.matter(),
-        info_extra = "Checks if a machine can be inserted to with an item.\nYou can use it to attempt to optimize your giant instatube set up i guess.",
+        info_extra = S("Checks if a machine can be inserted to with an item.\nYou can use it to attempt to optimize your giant instatube set up i guess."),
         tiles = {
             sbz_api.make_sensor_tex_off("item_sensor"),
         },

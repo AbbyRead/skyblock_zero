@@ -61,7 +61,7 @@ end)
 core.register_craftitem("sbz_bio:book", {
     description = S("Book"),
     inventory_image = "book.png",
-    info_extra = "You can write stuff in this!",
+    info_extra = S("You can write stuff in this!"),
     on_use = function(stack, user, pointed)
         if user.is_fake_player then return end
         local wield_index = user:get_wield_index()

@@ -33,7 +33,7 @@ end
 
 core.register_tool("sbz_resources:jetpack", {
     description = S("Jetpack"),
-    info_extra = "Idea originated from techage",
+    info_extra = S("Idea originated from techage"),
     inventory_image = "jetpack_off.png",
     stack_max = 1,
     tool_capabilities = {}, -- No specific tool capabilities, as it's not meant for digging

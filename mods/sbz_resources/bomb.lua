@@ -198,7 +198,7 @@ core.register_entity("sbz_resources:fission_bomb_entity", {
 })
 
 core.register_node("sbz_resources:fission_bomb", {
-    description = "Fission Bomb",
+    description = S("Fission Bomb"),
     tiles = {
         "fission_bomb_top.png",
         "fission_bomb_top.png",

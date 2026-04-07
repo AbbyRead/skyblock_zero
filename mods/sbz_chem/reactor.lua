@@ -29,7 +29,7 @@ sbz_api.recipe.register_craft({
 core.register_craftitem("sbz_chem:plutonium_fuel_rod", {
     groups = { chem_element = 1, fuel_rod = 3, radioactive = 5 },
     description = S("Plutonium Fuel Rod"),
-    info_extra = "Not for noobs...",
+    info_extra = S("Not for noobs..."),
     inventory_image = "fuel_rod.png^[multiply:#1d2aba",
 })
 sbz_api.recipe.register_craft({
