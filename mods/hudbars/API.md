@@ -36,7 +36,7 @@ To make a new HUD bar known to this mod, you need …
 ### Bar image
 The image for the bar will be repeated horizontally to denote the “value” of the HUD bar.
 It **must** be of size 2×16.
-If neccessary, the image will be split vertically in half, and only the left half of the image
+If necessary, the image will be split vertically in half, and only the left half of the image
 is displayed. So the final HUD bar will always be displayed on a per-pixel basis.
 
 The default bar images are single-colored, but you can use other styles as well, for instance,
@@ -155,7 +155,7 @@ such network optimization for the “styling” parameters, so keep this in mind
 You can also hide custom HUD bars, meaning they will not be displayed for a certain player. You can still
 use `hb.change_hudbar` on a hidden HUD bar, the new values will be correctly displayed after the HUD bar
 has been unhidden. Both functions will only call `hud_change` if there has been an actual change to avoid
-unneccessary traffic.
+unnecessary traffic.
 
 Note that the hidden state of a HUD bar will *not* be saved by this mod on server shutdown, so you may need
 to write your own routines for this or by setting the correct value for `start_hidden` when calling
@@ -202,7 +202,7 @@ hold by the table is only true for the moment you called this function. The fiel
 * `max`: Current maximum value of HUD bar.
 * `hidden`: Boolean denoting whether the HUD bar is hidden.
 * `barlength`: The length of the HUD bar in pixels. This field is meaningless if the HUD bar is currently hidden.
-* `text`: The text shown on the HUD bar. This fiels is meaningless if the HUD bar is currently hidden.
+* `text`: The text shown on the HUD bar. This fields is meaningless if the HUD bar is currently hidden.
 
 If the player does not exist, returns `nil` instead.
 
