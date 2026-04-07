@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_power")
 
 local function allow_metadata_inventory_put(pos, listname, index, stack, player)
     if listname == "dst" then return 0 end

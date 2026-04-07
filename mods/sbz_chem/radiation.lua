@@ -56,7 +56,7 @@ non-zero radiation resistance; anything with non-uniform geometry
 or complex internal structure should show no radiation resistance.
 Fractional resistance values are permitted.
 --]]
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_chem")
 local rad_resistance_node = {}
 local rad_resistance_group = {
     matter = 512,

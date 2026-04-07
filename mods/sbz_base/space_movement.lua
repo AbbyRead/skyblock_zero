@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_base")
 
 local timer_max = 0
 local timer = 0

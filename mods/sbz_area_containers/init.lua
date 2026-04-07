@@ -18,7 +18,7 @@
 
 -- This entire mod is contained within a single file, with sections being separated by comments
 
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_area_containers")
 
 ---======================----
 --- === CONFIGURATION === ---

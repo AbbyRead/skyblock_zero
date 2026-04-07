@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_meteorites")
 
 -- each meteorite should require something like 1 000 matter blobs
 

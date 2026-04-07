@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_resources")
 
 -- Here should be anything related to parkour.
 -- Like, even ladders.

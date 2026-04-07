@@ -1,6 +1,6 @@
 -- concept shamelessly borrowed from techage
 
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_power")
 
 local animation_def = {
     type = "vertical_frames",

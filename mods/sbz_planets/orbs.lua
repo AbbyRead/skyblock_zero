@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_planets")
 
 --[[
     Orb maker: needs all orbs to be crafted, makes orbs

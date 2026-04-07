@@ -3,7 +3,7 @@
 
 -- Patches: https://github.com/mt-mods/pipeworks/pull/154 by The4codeblocks (Heavily edited)
 
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_pipeworks")
 
 local fs_helpers = pipeworks.fs_helpers
 

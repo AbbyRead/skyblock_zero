@@ -1,7 +1,7 @@
 --
 -- tubetool:wand is in game tool that allows cloning pipeworks node data
 --
-local S = core.get_translator("copytool")
+local S = core.get_translator("metatool")
 
 local modpath = core.get_modpath("copytool")
 

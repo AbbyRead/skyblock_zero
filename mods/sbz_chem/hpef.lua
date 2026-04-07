@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_chem")
 
 -- these allow_metadata_* functions were taken from the mtg furnace
 local function allow_metadata_inventory_put(pos, listname, index, stack, player)

@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_power")
 
 sbz_api.register_machine("sbz_power:infinite_storinator", {
     description = S("Infinite Storinator (deprecated)"),

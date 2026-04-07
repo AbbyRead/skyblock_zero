@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_planets")
 
 local mg_limit = tonumber(core.settings:get("mapgen_limit")) or 31007
 local mg_vector = vector.new(mg_limit, mg_limit, mg_limit)

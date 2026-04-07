@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_bio")
 
 local action = function(pos, _, puncher)
     local itemstack = puncher:get_wielded_item()

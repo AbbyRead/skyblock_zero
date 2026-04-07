@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_armor")
 
 local armor = sbz_api.armor
 local recipes = armor.recipes

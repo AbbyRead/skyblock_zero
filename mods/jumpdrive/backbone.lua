@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("jumpdrive")
 
 core.register_node("jumpdrive:backbone", {
     description = S("Jumpdrive Backbone"),

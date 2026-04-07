@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_meteorites")
 
 sbz_api.register_machine("sbz_meteorites:meteorite_radar", {
     disallow_pipeworks = true,

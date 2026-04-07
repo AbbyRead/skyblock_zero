@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_chem")
 
 sbz_api.recipe.register_craft_type({
     type = "alloying",

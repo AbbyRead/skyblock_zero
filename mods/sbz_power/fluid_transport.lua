@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_power")
 
 -- "entirety of fluid transport in 1 file, seriously?... even in the sbz_power mod... like bro"
 -- - frog, writing to past self

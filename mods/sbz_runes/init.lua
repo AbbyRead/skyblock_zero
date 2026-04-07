@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_runes")
 
 core.register_craftitem("sbz_runes:meteoric_rune", {
     description = S("¤ Meteoric Rune\n") .. core.colorize(

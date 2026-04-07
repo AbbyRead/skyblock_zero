@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_power")
 
 -- This code is garbage, avoid it if you can
 -- Rewrite if you must

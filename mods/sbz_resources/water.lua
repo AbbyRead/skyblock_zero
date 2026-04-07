@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_resources")
 
 -- would slow you 0.8x
 playereffects.register_effect_type("wet", "Wet", "fx_wet.png", { "speed" }, function(player)

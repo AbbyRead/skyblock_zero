@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_bio")
 
 local up = vector.new(0, 1, 0)
 function sbz_api.plant_grow(next_stage)

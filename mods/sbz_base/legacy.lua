@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_base")
 
 -- local at_every_load = false -- for lbms if ever needed
 local function deprecate_entity(name)

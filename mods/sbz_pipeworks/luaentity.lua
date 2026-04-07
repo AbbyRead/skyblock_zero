@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_pipeworks")
 
 local max_entity_id = 1000000000000 -- If you need more, there's a problem with your code
 

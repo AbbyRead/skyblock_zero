@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_power")
 
 ---@type string|boolean|nil
 local unload_switching_stations = core.settings:get("sbz_switching_station_unload")

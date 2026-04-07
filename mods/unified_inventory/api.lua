@@ -23,7 +23,7 @@ You should have received a copy of the GNU Library General Public
 License along with this program.  If not, see <https://www.gnu.org/licenses/>.
 ]=]
 
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("unified_inventory")
 
 local F = core.formspec_escape
 local ui = unified_inventory

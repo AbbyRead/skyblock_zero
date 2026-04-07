@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_decor")
 
 signs_lib.register_sign("sbz_decor:antimatter_sign", {
     description = S("Antimatter Sign"),

@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_bio")
 
 core.register_craftitem("sbz_bio:screen_inverter_potion", {
     description = S("Potion of Inverting"),

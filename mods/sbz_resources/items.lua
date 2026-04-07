@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_resources")
 
 core.register_craftitem("sbz_resources:matter_plate", {
     description = S("Matter Plate"),

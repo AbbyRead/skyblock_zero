@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_power")
 
 local cost = 1
 sbz_api.register_stateful_machine("sbz_power:powered_lamp", {

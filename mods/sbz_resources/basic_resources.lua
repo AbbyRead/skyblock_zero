@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_resources")
 
 unified_inventory.register_craft_type("punching", {
     description = S("Punching"),

@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_multiblocks")
 
 local storage_per_node = 200 -- 5x5x5 25000 liquid sources
 -- That's a lot, and that's okay

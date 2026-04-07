@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_chem")
 
 -- Proper handling needed for actual looping of a 2-second audio clip
 local decay_sounds = {}

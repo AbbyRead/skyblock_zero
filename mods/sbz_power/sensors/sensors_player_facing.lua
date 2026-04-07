@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_power")
 
 -- "placer facing" = things like buttons
 -- Should have 2 nodes: a private variant, and a public variant.

@@ -23,7 +23,7 @@ You should have received a copy of the GNU General Public License along
 with this program; if not, see <https://www.gnu.org/licenses/>.
 ]=]
 
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("unifieddyes")
 
 local function sheet(t, sx, sy, x, y)
     return ("%s^[sheet:%sx%s:%s,%s"):format(t, sx, sy, x, y)

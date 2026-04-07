@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_pipeworks")
 
 local function check_and_act_if_filled(pos, meta, storage_or_inv, pattern)
     local storage

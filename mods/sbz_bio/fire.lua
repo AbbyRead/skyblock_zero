@@ -22,7 +22,7 @@ https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
 -- Flood flame function
 
 -- Flame nodes
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_bio")
 
 local fire_node = {
     description = S("Fire"),

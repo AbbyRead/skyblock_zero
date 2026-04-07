@@ -17,7 +17,7 @@ without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
 See the GNU Lesser General Public License for more details:
 https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
 ]]
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_bio")
 function sbz_api.can_tree_grow(pos)
     local node_under = core.get_node_or_nil({ x = pos.x, y = pos.y - 1, z = pos.z })
     if not node_under then return false end

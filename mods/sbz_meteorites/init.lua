@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_meteorites")
 
 local y_min = -300
 local function spawn_meteorite(pos)

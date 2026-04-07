@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_ui")
 
 -- This code is responsible for the player's formspec prepend
 -- And also for theming you know

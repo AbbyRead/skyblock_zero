@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_resources")
 
 local storinator_upgrades = {}
 local function update_node_texture(pos)
