@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -60,70 +60,70 @@ msgstr ""
 msgid "Platform spawned."
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:87
+#: mods/sbz_devtools/init.lua:88
 msgid "Get the 8 closest unique nodes within a distance of 32 and receive them as items - for debugging only"
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:92 mods/sbz_devtools/init.lua:157
-#: mods/sbz_devtools/init.lua:184 mods/sbz_devtools/init.lua:198
-#: mods/sbz_devtools/init.lua:216 mods/sbz_devtools/init.lua:235
+#: mods/sbz_devtools/init.lua:93 mods/sbz_devtools/init.lua:146
+#: mods/sbz_devtools/init.lua:171 mods/sbz_devtools/init.lua:184
+#: mods/sbz_devtools/init.lua:200 mods/sbz_devtools/init.lua:220
 msgid "Player not found!"
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:143
+#: mods/sbz_devtools/init.lua:134
 msgid "No unique nodes found within 32 blocks."
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:146
+#: mods/sbz_devtools/init.lua:136
 msgid "Given @1 unique node."
 msgid_plural "Given @2 unique nodes."
 msgstr[0] ""
 msgstr[1] ""
 
-#: mods/sbz_devtools/init.lua:152
+#: mods/sbz_devtools/init.lua:142
 msgid "Clears the player's inventory - for debugging only"
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:164
+#: mods/sbz_devtools/init.lua:152
 msgid "Inventory cleared."
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:169
+#: mods/sbz_devtools/init.lua:157
 msgid "Enables/Disables all lua sandboxing"
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:179
+#: mods/sbz_devtools/init.lua:167
 msgid "Makes it day only for you"
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:193
+#: mods/sbz_devtools/init.lua:179
 msgid "Fake a craft, used for quest testing, param should be an item name or \"item\" to specify wielded item's name"
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:210
+#: mods/sbz_devtools/init.lua:195
 msgid "Re-generate a mapblock (one that you are standing on)"
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:223
+#: mods/sbz_devtools/init.lua:208
 msgid "Area re-generated!"
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:229
+#: mods/sbz_devtools/init.lua:214
 msgid "Sends you all the mapblocks in the radius. RADIUS IS IN MAPBLOCKS!! may not work... in singleplayer at least"
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:248
+#: mods/sbz_devtools/init.lua:232
 msgid "Area sent!"
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:252
+#: mods/sbz_devtools/init.lua:236
 msgid "Toggles making habitats fast, don't use this in a server"
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:261
+#: mods/sbz_devtools/init.lua:245
 msgid "Toggle pvp, NEEDS SERVER RESTART, bad idea to use if you aren't a dev"
 msgstr ""
 
-#: mods/sbz_devtools/init.lua:270
+#: mods/sbz_devtools/init.lua:254
 msgid "Test rain particles <remove later>"
 msgstr ""

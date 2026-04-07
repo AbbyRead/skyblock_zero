@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -35,7 +35,7 @@ msgstr ""
 msgid "Compressing"
 msgstr ""
 
-#: mods/sbz_chem/compressor.lua:24
+#: mods/sbz_chem/compressor.lua:21
 msgid "Compressor"
 msgstr ""
 
@@ -55,31 +55,35 @@ msgstr ""
 msgid "Crystal Growing"
 msgstr ""
 
-#: mods/sbz_chem/crystal_grower.lua:71
+#: mods/sbz_chem/crystal_grower.lua:62
 msgid "Crystal Grower"
 msgstr ""
 
-#: mods/sbz_chem/decay_accel.lua:52
+#: mods/sbz_chem/decay_accel.lua:45
 msgid "Decay Accelerator"
+msgstr ""
+
+#: mods/sbz_chem/decay_accel.lua:61
+msgid "It doesn't just accelerate decay, it may throw in some neutrons."
 msgstr ""
 
 #: mods/sbz_chem/decay_chains.lua:12
 msgid "Decay Accelerating"
 msgstr ""
 
-#: mods/sbz_chem/engraver.lua:17
+#: mods/sbz_chem/engraver.lua:15
 msgid "Engraving"
 msgstr ""
 
-#: mods/sbz_chem/engraver.lua:23
+#: mods/sbz_chem/engraver.lua:21
 msgid "Engraver"
 msgstr ""
 
-#: mods/sbz_chem/fluids.lua:39
+#: mods/sbz_chem/fluids.lua:37
 msgid "Empty Fluid Cell (Empty)"
 msgstr ""
 
-#: mods/sbz_chem/fluids.lua:77
+#: mods/sbz_chem/fluids.lua:75
 msgid "Water Fluid Cell (H₂O)"
 msgstr ""
 
@@ -87,20 +91,32 @@ msgstr ""
 msgid "High Power Electric Furnace"
 msgstr ""
 
+#: mods/sbz_chem/hpef.lua:16
+msgid "Consumes 30 power."
+msgstr ""
+
 #: mods/sbz_chem/melter_cooler.lua:14
 msgid "Melting"
 msgstr ""
 
-#: mods/sbz_chem/melter_cooler.lua:22
+#: mods/sbz_chem/melter_cooler.lua:21
 msgid "Cooling"
 msgstr ""
 
-#: mods/sbz_chem/melter_cooler.lua:51
+#: mods/sbz_chem/melter_cooler.lua:47
 msgid "Melter"
 msgstr ""
 
-#: mods/sbz_chem/melter_cooler.lua:151
+#: mods/sbz_chem/melter_cooler.lua:48
+msgid "Melts blocks into liquids"
+msgstr ""
+
+#: mods/sbz_chem/melter_cooler.lua:155
 msgid "Cooler"
+msgstr ""
+
+#: mods/sbz_chem/melter_cooler.lua:156
+msgid "Cools down liquids into blocks"
 msgstr ""
 
 #: mods/sbz_chem/pebble_enhancer.lua:5
@@ -109,6 +125,10 @@ msgstr ""
 
 #: mods/sbz_chem/pebble_enhancer.lua:19
 msgid "Pebble Enhancer"
+msgstr ""
+
+#: mods/sbz_chem/pebble_enhancer.lua:20
+msgid "Makes shiny, potentially radioactive pebbles."
 msgstr ""
 
 #: mods/sbz_chem/radiation.lua:222
@@ -131,10 +151,14 @@ msgstr ""
 msgid "Plutonium Fuel Rod"
 msgstr ""
 
-#: mods/sbz_chem/reactor.lua:69
+#: mods/sbz_chem/reactor.lua:32
+msgid "Not for noobs..."
+msgstr ""
+
+#: mods/sbz_chem/reactor.lua:68
 msgid "Nuclear Reactor"
 msgstr ""
 
-#: mods/sbz_chem/reactor.lua:245
+#: mods/sbz_chem/reactor.lua:277
 msgid "X-ray Emitter"
 msgstr ""

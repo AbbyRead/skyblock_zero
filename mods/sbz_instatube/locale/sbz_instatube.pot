@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -15,62 +15,70 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: mods/sbz_instatube/init.lua:310
+#: mods/sbz_instatube/init.lua:311
 msgid "Instatube"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:357
+#: mods/sbz_instatube/init.lua:358
 msgid "One Way Instatube"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:413
+#: mods/sbz_instatube/init.lua:414
 msgid "Instatube Item Filter"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:517
+#: mods/sbz_instatube/init.lua:519
 msgid "High Priority Instatube"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:563
+#: mods/sbz_instatube/init.lua:565
 msgid "Low Priority Instatube"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:625
+#: mods/sbz_instatube/init.lua:567
+msgid "Can't be used with normal tubes, but with instatubes it works fine."
+msgstr ""
+
+#: mods/sbz_instatube/init.lua:627
 msgid "Teleport Instatube"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:706
+#: mods/sbz_instatube/init.lua:708
 msgid "Randomized Input Instatube"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:751
+#: mods/sbz_instatube/init.lua:753
 msgid "Cycling Input Instatube"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:856
+#: mods/sbz_instatube/init.lua:858
 msgid "Something went wrong."
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:861
+#: mods/sbz_instatube/init.lua:863
 msgid "That network no longer exists"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:886
+#: mods/sbz_instatube/init.lua:888
 msgid "The network you were looking at no longer exists"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:914
+#: mods/sbz_instatube/init.lua:916
 msgid "Instatube Debug Tool"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:916
+#: mods/sbz_instatube/init.lua:918
 msgid "Shows all machines connected to instatube"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:926
+#: mods/sbz_instatube/init.lua:928
 msgid "No instatube networks found."
 msgstr ""
 
 #: mods/sbz_instatube/recipes.lua:5
 msgid "Instantinium"
+msgstr ""
+
+#: mods/sbz_instatube/recipes.lua:7
+msgid "Takes a bit of time to cook up in the blast furnace"
 msgstr ""

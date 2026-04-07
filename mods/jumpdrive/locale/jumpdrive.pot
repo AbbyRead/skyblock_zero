@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -24,8 +24,16 @@ msgstr ""
 msgid "Jumpdrive coordinates"
 msgstr ""
 
-#: mods/jumpdrive/bookmark.lua:97
+#: mods/jumpdrive/bookmark.lua:90
 msgid "Invalid coordinates"
+msgstr ""
+
+#: mods/jumpdrive/common.lua:65
+msgid "Traveling too far without a Jumpdrive station."
+msgstr ""
+
+#: mods/jumpdrive/common.lua:68
+msgid "Traveling that deep is not supported yet"
 msgstr ""
 
 #: mods/jumpdrive/engine.lua:6
@@ -36,30 +44,37 @@ msgstr ""
 msgid "Jumpdrive Fleet Controller"
 msgstr ""
 
-#: mods/jumpdrive/fleet/fleet_controller.lua:136
+#: mods/jumpdrive/fleet/fleet_controller.lua:135
 msgid "Found @1 jumpdrive"
 msgid_plural "Found @2 jumpdrives"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mods/jumpdrive/fleet/fleet_controller.lua:158
+#: mods/jumpdrive/fleet/fleet_controller.lua:152
 msgid "Check passed for engine "
 msgstr ""
 
-#: mods/jumpdrive/fleet/fleet_controller.lua:166
+#: mods/jumpdrive/fleet/fleet_controller.lua:161
 msgid "Simulation successful"
 msgstr ""
 
-#: mods/jumpdrive/fleet/fleet_controller.lua:203
+#: mods/jumpdrive/fleet/fleet_controller.lua:198
 msgid "Jump executed in "
 msgstr ""
 
-#: mods/jumpdrive/fleet/fleet_controller.lua:208
+#: mods/jumpdrive/fleet/fleet_controller.lua:203
 msgid "Engine "
 msgstr ""
 
-#: mods/jumpdrive/fleet/fleet_controller.lua:208
+#: mods/jumpdrive/fleet/fleet_controller.lua:203
 msgid " failed with: "
+msgstr ""
+
+#: mods/jumpdrive/fleet/fleet_logic.lua:220
+#: mods/jumpdrive/fleet/fleet_logic.lua:233
+#: mods/jumpdrive/fleet/fleet_logic.lua:247
+#: mods/jumpdrive/fleet/fleet_logic.lua:264
+msgid "Operation not completed"
 msgstr ""
 
 #: mods/jumpdrive/jump.lua:9
@@ -74,43 +89,43 @@ msgstr ""
 msgid "Error: jump into itself! extend your jump target"
 msgstr ""
 
-#: mods/jumpdrive/jump.lua:60
+#: mods/jumpdrive/jump.lua:59
 msgid "Error: Can't jump node @ "
 msgstr ""
 
-#: mods/jumpdrive/jump.lua:64
+#: mods/jumpdrive/jump.lua:62
 msgid "Warning: Jump-target is in vacuum!"
 msgstr ""
 
-#: mods/jumpdrive/jump.lua:68
+#: mods/jumpdrive/jump.lua:66
 msgid "Error: Jump-target is in uncharted area!"
 msgstr ""
 
-#: mods/jumpdrive/jump.lua:72
+#: mods/jumpdrive/jump.lua:70
 msgid "Error: Jump-source is protected!"
 msgstr ""
 
-#: mods/jumpdrive/jump.lua:76
+#: mods/jumpdrive/jump.lua:74
 msgid "Error: Jump-target is protected!"
 msgstr ""
 
-#: mods/jumpdrive/jump.lua:82
+#: mods/jumpdrive/jump.lua:80
 msgid "Error: Jump-target is obstructed"
 msgstr ""
 
-#: mods/jumpdrive/jump.lua:91
+#: mods/jumpdrive/jump.lua:89
 msgid "Error: Preflight check failed!"
 msgstr ""
 
-#: mods/jumpdrive/jump.lua:93
+#: mods/jumpdrive/jump.lua:90
 msgid "Error: "
 msgstr ""
 
-#: mods/jumpdrive/jump.lua:110
+#: mods/jumpdrive/jump.lua:106
 msgid "Error: Not enough power: required:"
 msgstr ""
 
-#: mods/jumpdrive/jump.lua:111
+#: mods/jumpdrive/jump.lua:109
 msgid "power storage:"
 msgstr ""
 
@@ -118,7 +133,7 @@ msgstr ""
 msgid ", power from batteries (25% efficiency, so actual power use is 4x of this): "
 msgstr ""
 
-#: mods/jumpdrive/jump.lua:119
+#: mods/jumpdrive/jump.lua:120
 msgid "Info: Has to use @1 from your batteries. (25% efficiency)"
 msgstr ""
 

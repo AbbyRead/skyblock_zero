@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -27,7 +27,7 @@ msgstr ""
 msgid "Dwarf Orb Ore"
 msgstr ""
 
-#: mods/sbz_planets/orbs.lua:39
+#: mods/sbz_planets/orbs.lua:42
 msgid "Stone"
 msgstr ""
 
@@ -107,10 +107,10 @@ msgstr ""
 msgid "You must be holding a warp crystal for this to work."
 msgstr ""
 
-#: mods/sbz_planets/planet_teleporter.lua:26
+#: mods/sbz_planets/planet_teleporter.lua:28
 msgid "Oops, the crystal broke, please insert another one. [What actually happened was that the planet teleporter tried to teleport you out of this world. Hello if you are seeing this - you must be very lucky.]"
 msgstr ""
 
-#: mods/sbz_planets/planet_teleporter.lua:34
+#: mods/sbz_planets/planet_teleporter.lua:38
 msgid "You have been teleported to the planet. Please wait and fall a bit."
 msgstr ""

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -39,11 +39,15 @@ msgstr ""
 msgid "Autocrafter"
 msgstr ""
 
-#: mods/sbz_pipeworks/basic_blocks.lua:57
+#: mods/sbz_pipeworks/autocrafter.lua:607
+msgid "Requires a crafting processor to work."
+msgstr ""
+
+#: mods/sbz_pipeworks/basic_blocks.lua:61
 msgid "Item Sorter"
 msgstr ""
 
-#: mods/sbz_pipeworks/basic_blocks.lua:195
+#: mods/sbz_pipeworks/basic_blocks.lua:193
 msgid "Item Void"
 msgstr ""
 
@@ -87,7 +91,7 @@ msgstr ""
 msgid "This tube cannot be repaired."
 msgstr ""
 
-#: mods/sbz_pipeworks/common.lua:31
+#: mods/sbz_pipeworks/common.lua:49
 msgid "Allow splitting incoming stacks from tubes"
 msgstr ""
 
@@ -95,7 +99,11 @@ msgstr ""
 msgid "Automatic Filter-Injector"
 msgstr ""
 
-#: mods/sbz_pipeworks/luaentity.lua:440
+#: mods/sbz_pipeworks/filter_injector.lua:48
+msgid "Pushes items out of containers."
+msgstr ""
+
+#: mods/sbz_pipeworks/luaentity.lua:398
 msgid "Removes all tube entities, use when it lags"
 msgstr ""
 
@@ -103,51 +111,59 @@ msgstr ""
 msgid "Pattern Storinator"
 msgstr ""
 
-#: mods/sbz_pipeworks/teleport_tube.lua:129
+#: mods/sbz_pipeworks/pattern_storinator.lua:32
+msgid "16 slots"
+msgstr ""
+
+#: mods/sbz_pipeworks/teleport_tube.lua:123
 msgid "Channels are public by default"
 msgstr ""
 
-#: mods/sbz_pipeworks/teleport_tube.lua:130
+#: mods/sbz_pipeworks/teleport_tube.lua:125
 msgid "Use <player>:<channel> for fully private channels"
 msgstr ""
 
-#: mods/sbz_pipeworks/teleport_tube.lua:131
+#: mods/sbz_pipeworks/teleport_tube.lua:127
 msgid "Use <player>;<channel> for private receivers"
 msgstr ""
 
-#: mods/sbz_pipeworks/teleport_tube.lua:136
+#: mods/sbz_pipeworks/teleport_tube.lua:133
 msgid "Teleporting Tube"
 msgstr ""
 
-#: mods/sbz_pipeworks/teleport_tube.lua:137
+#: mods/sbz_pipeworks/teleport_tube.lua:136
 msgid "Channel"
 msgstr ""
 
-#: mods/sbz_pipeworks/teleport_tube.lua:138
+#: mods/sbz_pipeworks/teleport_tube.lua:139
 msgid "Save"
 msgstr ""
 
-#: mods/sbz_pipeworks/teleport_tube.lua:139
+#: mods/sbz_pipeworks/teleport_tube.lua:142
 msgid "Receive"
 msgstr ""
 
-#: mods/sbz_pipeworks/teleport_tube.lua:147
+#: mods/sbz_pipeworks/teleport_tube.lua:152
 msgid "Unconfigured Teleport Tube"
 msgstr ""
 
-#: mods/sbz_pipeworks/teleport_tube.lua:150
+#: mods/sbz_pipeworks/teleport_tube.lua:155
 msgid "Teleport Tube @1 on '@2'"
 msgstr ""
 
-#: mods/sbz_pipeworks/teleport_tube.lua:173
+#: mods/sbz_pipeworks/teleport_tube.lua:183
 msgid "Sorry, channel '@1' is reserved for exclusive use by @2"
 msgstr ""
 
-#: mods/sbz_pipeworks/teleport_tube.lua:177
+#: mods/sbz_pipeworks/teleport_tube.lua:189
 msgid "Sorry, receiving from channel '@1' is reserved for @2"
 msgstr ""
 
-#: mods/sbz_pipeworks/teleport_tube.lua:288
+#: mods/sbz_pipeworks/teleport_tube.lua:296
+msgid "Place a higher priority tube/machine next to a receiving teleport tube."
+msgstr ""
+
+#: mods/sbz_pipeworks/teleport_tube.lua:300
 msgid "Teleport Tube"
 msgstr ""
 

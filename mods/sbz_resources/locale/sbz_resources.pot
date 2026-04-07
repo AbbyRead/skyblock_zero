@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -20,75 +20,83 @@ msgstr ""
 msgid "Punching"
 msgstr ""
 
-#: mods/sbz_resources/basic_resources.lua:17
+#: mods/sbz_resources/basic_resources.lua:15
 msgid "Core Dust"
 msgstr ""
 
-#: mods/sbz_resources/basic_resources.lua:39
+#: mods/sbz_resources/basic_resources.lua:37
 msgid "Matter Dust"
 msgstr ""
 
-#: mods/sbz_resources/basic_resources.lua:59
+#: mods/sbz_resources/basic_resources.lua:57
 msgid "Charged Particle"
 msgstr ""
 
-#: mods/sbz_resources/basic_resources.lua:81
+#: mods/sbz_resources/basic_resources.lua:79
 msgid "Antimatter Dust"
 msgstr ""
 
-#: mods/sbz_resources/bomb.lua:47
+#: mods/sbz_resources/bomb.lua:45
 msgid "TNT Stick\n"
 msgstr ""
 
-#: mods/sbz_resources/bomb.lua:47
+#: mods/sbz_resources/bomb.lua:45
 msgid "Ability: Throw (Left-Click)"
 msgstr ""
 
-#: mods/sbz_resources/bomb.lua:47
+#: mods/sbz_resources/bomb.lua:46
 msgid " Throw the TNT Stick, which will explode when it lands."
 msgstr ""
 
-#: mods/sbz_resources/bomb.lua:122
+#: mods/sbz_resources/bomb.lua:121
 msgid "TNT"
+msgstr ""
+
+#: mods/sbz_resources/bomb.lua:201
+msgid "Fission Bomb"
 msgstr ""
 
 #: mods/sbz_resources/crystals.lua:61
 msgid "Warp Crystal"
 msgstr ""
 
-#: mods/sbz_resources/crystals.lua:89
+#: mods/sbz_resources/crystals.lua:63
+msgid "You can throw it. Also if you throw it at an entity/player you will swap places."
+msgstr ""
+
+#: mods/sbz_resources/crystals.lua:90
 msgid "Uranium Crystal"
 msgstr ""
 
-#: mods/sbz_resources/crystals.lua:94
+#: mods/sbz_resources/crystals.lua:95
 msgid "Thorium Crystal"
 msgstr ""
 
-#: mods/sbz_resources/crystals.lua:99
+#: mods/sbz_resources/crystals.lua:100
 msgid "Silicon Crystal"
 msgstr ""
 
-#: mods/sbz_resources/crystals.lua:125
+#: mods/sbz_resources/crystals.lua:126
 msgid "Shock Crystal"
 msgstr ""
 
-#: mods/sbz_resources/emitters.lua:60
+#: mods/sbz_resources/emitters.lua:56
 msgid "Emitter"
 msgstr ""
 
-#: mods/sbz_resources/emitters.lua:79
+#: mods/sbz_resources/emitters.lua:75
 msgid "Movable Emitter"
 msgstr ""
 
-#: mods/sbz_resources/emitters.lua:138
+#: mods/sbz_resources/emitters.lua:134
 msgid "Raw Emittrium"
 msgstr ""
 
-#: mods/sbz_resources/emitters.lua:203
+#: mods/sbz_resources/emitters.lua:197
 msgid "The Core"
 msgstr ""
 
-#: mods/sbz_resources/fireworks.lua:180
+#: mods/sbz_resources/fireworks.lua:183
 msgid "Firework"
 msgstr ""
 
@@ -112,24 +120,28 @@ msgstr ""
 msgid "Angel's Wing"
 msgstr ""
 
-#: mods/sbz_resources/items.lua:118
+#: mods/sbz_resources/items.lua:115
 msgid "Phlogiston"
 msgstr ""
 
-#: mods/sbz_resources/items.lua:123
+#: mods/sbz_resources/items.lua:120
 msgid "Phlogiston Blob"
 msgstr ""
 
-#: mods/sbz_resources/items.lua:143
+#: mods/sbz_resources/items.lua:140
 msgid "Heating Element"
 msgstr ""
 
-#: mods/sbz_resources/items.lua:163
+#: mods/sbz_resources/items.lua:160
 msgid "Sensor Casing Plate"
 msgstr ""
 
 #: mods/sbz_resources/jetpack.lua:35
 msgid "Jetpack"
+msgstr ""
+
+#: mods/sbz_resources/jetpack.lua:36
+msgid "Idea originated from techage"
 msgstr ""
 
 #: mods/sbz_resources/laser.lua:9
@@ -140,12 +152,16 @@ msgstr ""
 msgid "Ability: Fire (Left-Click)"
 msgstr ""
 
-#: mods/sbz_resources/laser.lua:10
+#: mods/sbz_resources/laser.lua:11
 msgid " Fire a laserbeam which destroys meteorites and damages players."
 msgstr ""
 
 #: mods/sbz_resources/logic_craftitems.lua:4
 msgid "Luanium"
+msgstr ""
+
+#: mods/sbz_resources/logic_craftitems.lua:5
+msgid "No, not moon matter"
 msgstr ""
 
 #: mods/sbz_resources/logic_craftitems.lua:10
@@ -164,88 +180,102 @@ msgstr ""
 msgid "Matter Platform"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:82
+#: mods/sbz_resources/nodes.lua:84
 msgid "Antimatter Blob"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:134
+#: mods/sbz_resources/nodes.lua:139
 msgid "Antimatter Platform"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:166
+#: mods/sbz_resources/nodes.lua:171
 msgid "Emitter Imitator"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:217
+#: mods/sbz_resources/nodes.lua:222
 msgid "Stone"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:254
+#: mods/sbz_resources/nodes.lua:259
 msgid "Reinforced Matter"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:276
+#: mods/sbz_resources/nodes.lua:281
 msgid "Reinforced Antimatter"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:356
+#: mods/sbz_resources/nodes.lua:358
 msgid "Emittrium Glass"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:384
+#: mods/sbz_resources/nodes.lua:386
 msgid "Colorium Glass"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:413
+#: mods/sbz_resources/nodes.lua:415
 msgid "Clear Colorium Glass"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:443
+#: mods/sbz_resources/nodes.lua:423
+msgid "Recipe requires cleargrass but it returns it back once you've crafted with it."
+msgstr ""
+
+#: mods/sbz_resources/nodes.lua:445
 msgid "Stained Colorium Glass"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:473
+#: mods/sbz_resources/nodes.lua:475
 msgid "Compressed Core Dust"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:511
+#: mods/sbz_resources/nodes.lua:513
 msgid "Sand"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:522
+#: mods/sbz_resources/nodes.lua:524
 msgid "Red Sand"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:531
+#: mods/sbz_resources/nodes.lua:533
 msgid "Gravel"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:540
+#: mods/sbz_resources/nodes.lua:542
 msgid "Dust"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:585
+#: mods/sbz_resources/nodes.lua:543
+msgid ""
+"Great for scaffolding (no seriously, you can climb it).\n"
+"It is temporary, it will go away after some time."
+msgstr ""
+
+#: mods/sbz_resources/nodes.lua:587
 msgid "Clay"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:596
+#: mods/sbz_resources/nodes.lua:598
 msgid "Bricks"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:623
+#: mods/sbz_resources/nodes.lua:625
 msgid "Dark Sand"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:633
+#: mods/sbz_resources/nodes.lua:635
 msgid "Black Sand"
 msgstr ""
 
-#: mods/sbz_resources/nodes.lua:643
+#: mods/sbz_resources/nodes.lua:645
 msgid "White Sand"
 msgstr ""
 
 #: mods/sbz_resources/parkour.lua:14
 msgid "Emittrium Block"
+msgstr ""
+
+#: mods/sbz_resources/parkour.lua:16
+msgid "You should punch it, and place some close to each other."
 msgstr ""
 
 #: mods/sbz_resources/processors_and_circuits.lua:4
@@ -264,71 +294,101 @@ msgstr ""
 msgid "Phlogiston Circuit"
 msgstr ""
 
-#: mods/sbz_resources/processors_and_circuits.lua:84
+#: mods/sbz_resources/processors_and_circuits.lua:90
 msgid "Prediction Circuit"
 msgstr ""
 
-#: mods/sbz_resources/processors_and_circuits.lua:104
+#: mods/sbz_resources/processors_and_circuits.lua:114
 msgid "Simple Logic Circuit"
 msgstr ""
 
-#: mods/sbz_resources/processors_and_circuits.lua:127
+#: mods/sbz_resources/processors_and_circuits.lua:143
 msgid "Simple Inverted Logic Circuit"
 msgstr ""
 
-#: mods/sbz_resources/processors_and_circuits.lua:165
+#: mods/sbz_resources/processors_and_circuits.lua:193
 msgid "Simple Processor"
 msgstr ""
 
-#: mods/sbz_resources/processors_and_circuits.lua:195
+#: mods/sbz_resources/processors_and_circuits.lua:223
 msgid "Simple Crafting Processor"
 msgstr ""
 
-#: mods/sbz_resources/processors_and_circuits.lua:216
+#: mods/sbz_resources/processors_and_circuits.lua:224
+msgid "Crafts 1 item/s for 5Cj"
+msgstr ""
+
+#: mods/sbz_resources/processors_and_circuits.lua:244
 msgid "Fast Crafting Processor"
 msgstr ""
 
-#: mods/sbz_resources/processors_and_circuits.lua:240
+#: mods/sbz_resources/processors_and_circuits.lua:245
+msgid "Crafts 8 items/s for 20Cj"
+msgstr ""
+
+#: mods/sbz_resources/processors_and_circuits.lua:268
 msgid "Very Fast Crafting Processor"
 msgstr ""
 
-#: mods/sbz_resources/processors_and_circuits.lua:261
+#: mods/sbz_resources/processors_and_circuits.lua:270
+msgid "Crafts 32 items per second for 140 power."
+msgstr ""
+
+#: mods/sbz_resources/processors_and_circuits.lua:289
 msgid "Extremely Fast Crafting Processor"
 msgstr ""
 
-#: mods/sbz_resources/processors_and_circuits.lua:301
+#: mods/sbz_resources/processors_and_circuits.lua:291
+msgid "Crafts 128 items/s and uses 640Cj. You shouldn't need this."
+msgstr ""
+
+#: mods/sbz_resources/processors_and_circuits.lua:329
 msgid "Instant Crafting Processor"
 msgstr ""
 
-#: mods/sbz_resources/processors_and_circuits.lua:312
+#: mods/sbz_resources/processors_and_circuits.lua:331
+msgid ""
+"Crafts 100000 items/s, consumes 800Cj.\n"
+"The crafting recipe is a joke. You should not try to get it... but if you want to"
+msgstr ""
+
+#: mods/sbz_resources/processors_and_circuits.lua:340
 msgid "Metal-Oxide-Semiconductor Field-Effect Transistor (MOSFET)"
 msgstr ""
 
-#: mods/sbz_resources/storinators.lua:187
+#: mods/sbz_resources/processors_and_circuits.lua:341
+msgid "Deprecated. Throw it away."
+msgstr ""
+
+#: mods/sbz_resources/storinators.lua:53
+msgid "Like a chest"
+msgstr ""
+
+#: mods/sbz_resources/storinators.lua:174
 msgid "Public "
 msgstr ""
 
-#: mods/sbz_resources/storinators.lua:232
+#: mods/sbz_resources/storinators.lua:215
 msgid "Storinator"
 msgstr ""
 
-#: mods/sbz_resources/storinators.lua:243
+#: mods/sbz_resources/storinators.lua:226
 msgid "Bronze Storinator"
 msgstr ""
 
-#: mods/sbz_resources/storinators.lua:253
+#: mods/sbz_resources/storinators.lua:236
 msgid "Stemfruit Storinator"
 msgstr ""
 
-#: mods/sbz_resources/storinators.lua:262
+#: mods/sbz_resources/storinators.lua:245
 msgid "Colorium Storinator"
 msgstr ""
 
-#: mods/sbz_resources/storinators.lua:274
+#: mods/sbz_resources/storinators.lua:257
 msgid "Warpshroom Storinator"
 msgstr ""
 
-#: mods/sbz_resources/storinators.lua:286
+#: mods/sbz_resources/storinators.lua:269
 msgid "Neutronium Storinator"
 msgstr ""
 
@@ -340,20 +400,28 @@ msgstr ""
 msgid "Strange Blob"
 msgstr ""
 
-#: mods/sbz_resources/strange_matter.lua:89
+#: mods/sbz_resources/strange_matter.lua:10
+msgid "It sure is strange looking"
+msgstr ""
+
+#: mods/sbz_resources/strange_matter.lua:87
 msgid "Strange Blob Cleaner"
 msgstr ""
 
-#: mods/sbz_resources/strange_matter.lua:91
+#: mods/sbz_resources/strange_matter.lua:89
 msgid "Restores what was.... done.... by strange blobs."
 msgstr ""
 
-#: mods/sbz_resources/strange_matter.lua:92
+#: mods/sbz_resources/strange_matter.lua:90
 msgid "\"Place\" it into a battery to charge."
 msgstr ""
 
-#: mods/sbz_resources/strange_matter.lua:167
+#: mods/sbz_resources/strange_matter.lua:165
 msgid "Stabilized Strange Blob"
+msgstr ""
+
+#: mods/sbz_resources/strange_matter.lua:171
+msgid "Now i can enjoy the never-before seen green color with less of the... strange-ness..."
 msgstr ""
 
 #: mods/sbz_resources/tools.lua:6
@@ -386,16 +454,20 @@ msgstr[1] ""
 msgid "\"Place\" it on a battery to re-charge it."
 msgstr ""
 
-#: mods/sbz_resources/water.lua:22
+#: mods/sbz_resources/water.lua:21
 msgid "Water Source"
 msgstr ""
 
-#: mods/sbz_resources/water.lua:69
+#: mods/sbz_resources/water.lua:78
 msgid "Flowing Water"
 msgstr ""
 
 #: mods/sbz_resources/wormhole.lua:4
 msgid "Wormhole"
+msgstr ""
+
+#: mods/sbz_resources/wormhole.lua:5
+msgid "Left Click: Link, Right Click: Rightclick linked node"
 msgstr ""
 
 #: mods/sbz_resources/wormhole.lua:62

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -27,39 +27,43 @@ msgstr ""
 msgid "Fire"
 msgstr ""
 
-#: mods/sbz_bio/fire.lua:96
+#: mods/sbz_bio/fire.lua:97
 msgid "Igniter"
 msgstr ""
 
-#: mods/sbz_bio/habitat.lua:207
+#: mods/sbz_bio/habitat.lua:208
 msgid "Habitat Regulator"
 msgstr ""
 
-#: mods/sbz_bio/habitat.lua:233
+#: mods/sbz_bio/habitat.lua:234
 msgid "CO2 Compactor"
 msgstr ""
 
-#: mods/sbz_bio/habitat.lua:235
+#: mods/sbz_bio/habitat.lua:236
 msgid "Stores 30 CO₂. Habitat regulator doesn't consider it a wall, but it can be passed through"
 msgstr ""
 
-#: mods/sbz_bio/misc.lua:4
+#: mods/sbz_bio/misc.lua:6
 msgid "Burner"
 msgstr ""
 
-#: mods/sbz_bio/misc.lua:72
+#: mods/sbz_bio/misc.lua:74
 msgid "Airlock"
 msgstr ""
 
-#: mods/sbz_bio/misc.lua:99
+#: mods/sbz_bio/misc.lua:101
 msgid "Basic Neutron Emitter"
+msgstr ""
+
+#: mods/sbz_bio/misc.lua:103
+msgid "Emits radiation, forces plants mutate."
 msgstr ""
 
 #: mods/sbz_bio/moss.lua:4
 msgid "Moss"
 msgstr ""
 
-#: mods/sbz_bio/moss.lua:46
+#: mods/sbz_bio/moss.lua:54
 msgid "Algae"
 msgstr ""
 
@@ -67,59 +71,63 @@ msgstr ""
 msgid "Paper"
 msgstr ""
 
-#: mods/sbz_bio/paper.lua:60
+#: mods/sbz_bio/paper.lua:62
 msgid "Book"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:272
+#: mods/sbz_bio/paper.lua:64
+msgid "You can write stuff in this!"
+msgstr ""
+
+#: mods/sbz_bio/plants.lua:271
 msgid "Pyrograss Plant"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:288
+#: mods/sbz_bio/plants.lua:287
 msgid "Pyrograss"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:322
+#: mods/sbz_bio/plants.lua:321
 msgid "Razorgrass Plant"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:354
+#: mods/sbz_bio/plants.lua:353
 msgid "Razorgrass"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:380
+#: mods/sbz_bio/plants.lua:379
 msgid "Cleargrass Plant"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:402
+#: mods/sbz_bio/plants.lua:401
 msgid "Cleargrass"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:418
+#: mods/sbz_bio/plants.lua:417
 msgid "Stemfruit Plant"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:430
+#: mods/sbz_bio/plants.lua:429
 msgid "Stemfruit"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:458
+#: mods/sbz_bio/plants.lua:457
 msgid "Warpshroom Plant"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:491
+#: mods/sbz_bio/plants.lua:490
 msgid "Warpshroom"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:546
+#: mods/sbz_bio/plants.lua:545
 msgid "Shockshroom Plant"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:562
+#: mods/sbz_bio/plants.lua:561
 msgid "Shockshroom"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:588
+#: mods/sbz_bio/plants.lua:587
 msgid "Fiberweed"
 msgstr ""
 
@@ -135,56 +143,72 @@ msgstr ""
 msgid " Inverts your screen colors."
 msgstr ""
 
-#: mods/sbz_bio/soil.lua:4
+#: mods/sbz_bio/soil.lua:6
 msgid "Dirt"
 msgstr ""
 
-#: mods/sbz_bio/soil.lua:53
+#: mods/sbz_bio/soil.lua:58
 msgid "Fertilized Dirt"
 msgstr ""
 
-#: mods/sbz_bio/soil.lua:66
+#: mods/sbz_bio/soil.lua:71
 msgid "Plants grow 2x faster than on dirt, on this soil."
 msgstr ""
 
-#: mods/sbz_bio/soil.lua:67
+#: mods/sbz_bio/soil.lua:72
 msgid "Fertilizer can't sprout plants on this soil."
 msgstr ""
 
-#: mods/sbz_bio/soil.lua:87
+#: mods/sbz_bio/soil.lua:95
 msgid "Dirt With Pyrograss"
 msgstr ""
 
-#: mods/sbz_bio/soil.lua:117
+#: mods/sbz_bio/soil.lua:112
+msgid "Spreads, same growth speed as dirt."
+msgstr ""
+
+#: mods/sbz_bio/soil.lua:128
 msgid "Electric Soil"
 msgstr ""
 
-#: mods/sbz_bio/trees.lua:218
+#: mods/sbz_bio/soil.lua:137
+msgid "When powered, it's 5 times more powerful than regular dirt."
+msgstr ""
+
+#: mods/sbz_bio/trees.lua:217
 msgid "Colorium Tree"
 msgstr ""
 
-#: mods/sbz_bio/trees.lua:243
+#: mods/sbz_bio/trees.lua:242
 msgid "Colorium Leaves"
 msgstr ""
 
-#: mods/sbz_bio/trees.lua:308
+#: mods/sbz_bio/trees.lua:307
 msgid "Colorium Sapling"
 msgstr ""
 
-#: mods/sbz_bio/trees.lua:340
+#: mods/sbz_bio/trees.lua:339
 msgid "Giant Colorium Sapling"
 msgstr ""
 
-#: mods/sbz_bio/trees.lua:391
+#: mods/sbz_bio/trees.lua:390
 msgid "Colorium Planks"
 msgstr ""
 
-#: mods/sbz_bio/trees.lua:437
+#: mods/sbz_bio/trees.lua:436
 msgid "Colorium Tree Core"
 msgstr ""
 
-#: mods/sbz_bio/trees.lua:502
+#: mods/sbz_bio/trees.lua:437
+msgid "Contains the tree's dna."
+msgstr ""
+
+#: mods/sbz_bio/trees.lua:501
 msgid "DNA Extractor"
+msgstr ""
+
+#: mods/sbz_bio/trees.lua:502
+msgid "Copies DNA from tree cores, puts it into saplings"
 msgstr ""
 
 #: mods/sbz_bio/uses.lua:4

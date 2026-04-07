@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -16,12 +16,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: mods/areasprotector/init.lua:104 mods/areasprotector/init.lua:109
-#: mods/areasprotector/init.lua:115 mods/areasprotector/init.lua:162
+#: mods/areasprotector/init.lua:103 mods/areasprotector/init.lua:109
+#: mods/areasprotector/init.lua:116 mods/areasprotector/init.lua:160
 msgid "You are not allowed to protect that area: "
 msgstr ""
 
-#: mods/areasprotector/init.lua:110
+#: mods/areasprotector/init.lua:109
 msgid "That name is obviously invalid."
 msgstr ""
 
@@ -29,24 +29,24 @@ msgstr ""
 msgid "You need to fill out the field with a name"
 msgstr ""
 
-#: mods/areasprotector/init.lua:120
+#: mods/areasprotector/init.lua:121
 msgid "Protector block sub-area"
 msgstr ""
 
-#: mods/areasprotector/init.lua:180
+#: mods/areasprotector/init.lua:178
 msgid "Protected by Protector Block"
 msgstr ""
 
-#: mods/areasprotector/init.lua:187
+#: mods/areasprotector/init.lua:186
 msgid "You are using too many protector blocks: this server allows you to use up to @1 protector block, and you already have @2."
 msgid_plural "You are using too many protector blocks: this server allows you to use up to @1 protector blocks, and you already have @2."
 msgstr[0] ""
 msgstr[1] ""
 
-#: mods/areasprotector/init.lua:289
+#: mods/areasprotector/init.lua:291
 msgid "Large Protector Block"
 msgstr ""
 
-#: mods/areasprotector/init.lua:314
+#: mods/areasprotector/init.lua:315
 msgid "Small Protector Block"
 msgstr ""

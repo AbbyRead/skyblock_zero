@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -66,7 +66,7 @@ msgstr ""
 msgid "This shop is not configured."
 msgstr ""
 
-#: mods/smartshop/api/storage_class.lua:40
+#: mods/smartshop/api/storage_class.lua:38
 msgid "External storage by: @1"
 msgstr ""
 
@@ -78,39 +78,39 @@ msgstr ""
 msgid "Punch a smartshop storage node to link @1 storage"
 msgstr ""
 
-#: mods/smartshop/api/storage_linking.lua:48
+#: mods/smartshop/api/storage_linking.lua:46
 msgid "You do not own this storage!"
 msgstr ""
 
-#: mods/smartshop/api/storage_linking.lua:50
+#: mods/smartshop/api/storage_linking.lua:48
 msgid "Storage is too far from shop to link!"
 msgstr ""
 
-#: mods/smartshop/api/storage_linking.lua:54
+#: mods/smartshop/api/storage_linking.lua:52
 msgid "@1 storage linked!"
 msgstr ""
 
-#: mods/smartshop/compat/currency.lua:191
+#: mods/smartshop/compat/currency.lua:179
 msgid "currency exchange"
 msgstr ""
 
-#: mods/smartshop/compat/mesecons.lua:53
+#: mods/smartshop/compat/mesecons.lua:51
 msgid "Don't send"
 msgstr ""
 
-#: mods/smartshop/compat/mesecons.lua:54
+#: mods/smartshop/compat/mesecons.lua:52
 msgid "Incoming"
 msgstr ""
 
-#: mods/smartshop/compat/mesecons.lua:55
+#: mods/smartshop/compat/mesecons.lua:53
 msgid "Outgoing"
 msgstr ""
 
-#: mods/smartshop/compat/mesecons.lua:56
+#: mods/smartshop/compat/mesecons.lua:54
 msgid "Both"
 msgstr ""
 
-#: mods/smartshop/compat/mesecons.lua:67
+#: mods/smartshop/compat/mesecons.lua:65
 msgid "When to send a mesecons signal"
 msgstr ""
 

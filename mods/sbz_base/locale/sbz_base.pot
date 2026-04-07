@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -48,7 +48,7 @@ msgid "Adjusts volume of background music"
 msgstr ""
 
 #: mods/sbz_base/init.lua:254
-msgid "Needs to be a number between 0 and 200, 100 is the default volume."
+msgid "Needs to be a number between 0 and 100, 100 is the default volume."
 msgstr ""
 
 #: mods/sbz_base/init.lua:263
@@ -71,7 +71,7 @@ msgstr ""
 msgid "You talk. But there is no one to listen."
 msgstr ""
 
-#: mods/sbz_base/init.lua:779
+#: mods/sbz_base/init.lua:846
 msgid "Skyblock: Zero's Base Mod has finished loading."
 msgstr ""
 
@@ -79,11 +79,60 @@ msgstr ""
 msgid "Deprecated item, throw away"
 msgstr ""
 
-#: mods/sbz_base/playtime_and_afk.lua:91
+#: mods/sbz_base/override_descriptions.lua:16
+msgid "Consumes @1 power"
+msgstr ""
+
+#: mods/sbz_base/override_descriptions.lua:19
+msgid "Generates @1 power"
+msgstr ""
+
+#: mods/sbz_base/override_descriptions.lua:22
+msgid "Stores @1"
+msgstr ""
+
+#: mods/sbz_base/override_descriptions.lua:25
+msgid "Tube priority: @1"
+msgstr ""
+
+#: mods/sbz_base/override_descriptions.lua:33
+msgid "Moss can grow on this node."
+msgstr ""
+
+#: mods/sbz_base/override_descriptions.lua:38
+msgid "Burn power: @1 CO₂"
+msgstr ""
+
+#: mods/sbz_base/override_descriptions.lua:42
+#, lua-format
+msgid "Can be eaten. %s HP"
+msgstr ""
+
+#: mods/sbz_base/override_descriptions.lua:49
+msgid "Immune to explosions."
+msgstr ""
+
+#: mods/sbz_base/override_descriptions.lua:51
+msgid "Immune to meteorite explosions. (But not stronger ones)"
+msgstr ""
+
+#: mods/sbz_base/override_descriptions.lua:65
+msgid "Logic builders or jumpdrives cannot move this node. (mvps stopper)"
+msgstr ""
+
+#: mods/sbz_base/override_descriptions.lua:68
+msgid "Light source: @1"
+msgstr ""
+
+#: mods/sbz_base/override_descriptions.lua:70
+msgid "Can be colored."
+msgstr ""
+
+#: mods/sbz_base/playtime_and_afk.lua:90
 msgid "Shows your, or other player's playtime."
 msgstr ""
 
-#: mods/sbz_base/playtime_and_afk.lua:99
+#: mods/sbz_base/playtime_and_afk.lua:98
 #, lua-format
 msgid ""
 "%s's playtime: %s\n"
@@ -91,11 +140,11 @@ msgid ""
 "%s's afk and playtime: %s"
 msgstr ""
 
-#: mods/sbz_base/playtime_and_afk.lua:108
+#: mods/sbz_base/playtime_and_afk.lua:111
 msgid "Set your status to afk (away from keyboard)"
 msgstr ""
 
-#: mods/sbz_base/playtime_and_afk.lua:113
+#: mods/sbz_base/playtime_and_afk.lua:116
 msgid "You became afk"
 msgstr ""
 
@@ -105,4 +154,8 @@ msgstr ""
 
 #: mods/sbz_base/space_movement.lua:24
 msgid "Toggle space movement"
+msgstr ""
+
+#: mods/sbz_base/toggle_areas_hud.lua:5
+msgid "Enables/Disables the areas hud. (Those are the areas that you see in your HUD when you enter a protected area.)"
 msgstr ""

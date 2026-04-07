@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -21,6 +21,10 @@ msgstr ""
 
 #: mods/sbz_meteorites/attractor.lua:142
 msgid "Gravitational Repulsor"
+msgstr ""
+
+#: mods/sbz_meteorites/attractor.lua:186
+msgid "Restore entities of meteorite repulsors/attractors"
 msgstr ""
 
 #: mods/sbz_meteorites/init.lua:32
@@ -39,8 +43,12 @@ msgstr ""
 msgid "Spawned meteorites."
 msgstr ""
 
-#: mods/sbz_meteorites/meteorite_maker.lua:161
+#: mods/sbz_meteorites/meteorite_maker.lua:162
 msgid "Meteorite Maker"
+msgstr ""
+
+#: mods/sbz_meteorites/meteorite_maker.lua:164
+msgid "Makes meteorites"
 msgstr ""
 
 #: mods/sbz_meteorites/nodes.lua:8
@@ -69,4 +77,8 @@ msgstr ""
 
 #: mods/sbz_meteorites/visualiser.lua:5
 msgid "Meteorite Radar"
+msgstr ""
+
+#: mods/sbz_meteorites/visualiser.lua:6
+msgid "Detects if meteorites are nearby. Uses 10Cj if there aren't, uses 40Cj if there are."
 msgstr ""

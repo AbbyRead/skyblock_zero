@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -24,13 +24,13 @@ msgstr ""
 msgid "Room Container Entry Point"
 msgstr ""
 
-#: mods/sbz_area_containers/init.lua:321
+#: mods/sbz_area_containers/init.lua:322
 msgid ""
 "This block decides where you spawn in a room.\n"
 "Right-click to exit a room.\n"
 "If you have multiple of these in a room, one of them will be chosen."
 msgstr ""
 
-#: mods/sbz_area_containers/init.lua:340
+#: mods/sbz_area_containers/init.lua:342
 msgid "Room Container"
 msgstr ""

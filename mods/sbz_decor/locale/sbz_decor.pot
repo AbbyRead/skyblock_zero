@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -17,6 +17,10 @@ msgstr ""
 
 #: mods/sbz_decor/cnc.lua:47
 msgid "CNC Machine"
+msgstr ""
+
+#: mods/sbz_decor/cnc.lua:48
+msgid "Use it to cut stairs/slabs out of nodes."
 msgstr ""
 
 #: mods/sbz_decor/init.lua:6
@@ -35,19 +39,23 @@ msgstr ""
 msgid "Factory Ventilator"
 msgstr ""
 
-#: mods/sbz_decor/init.lua:154
+#: mods/sbz_decor/init.lua:152
 msgid "Factory Warning"
 msgstr ""
 
-#: mods/sbz_decor/init.lua:170
+#: mods/sbz_decor/init.lua:168
 msgid "Mystery Terrarium"
 msgstr ""
 
-#: mods/sbz_decor/init.lua:188
+#: mods/sbz_decor/init.lua:186
 msgid "Large Server Rack"
 msgstr ""
 
-#: mods/sbz_decor/init.lua:246
+#: mods/sbz_decor/init.lua:187
+msgid "Just decoration."
+msgstr ""
+
+#: mods/sbz_decor/init.lua:244
 msgid "Matter Ladder"
 msgstr ""
 

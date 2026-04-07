@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -15,31 +15,31 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: mods/signs_lib/api.lua:824 mods/signs_lib/api.lua:994
+#: mods/signs_lib/api.lua:817 mods/signs_lib/api.lua:995
 msgid "Locked sign, owned by @1\n"
 msgstr ""
 
-#: mods/signs_lib/api.lua:1301
+#: mods/signs_lib/api.lua:1297
 msgid "Skims through all currently-loaded sign-bearing mapblocks, clears away any entities within each sign's node space, and regenerates their text entities, if any."
 msgstr ""
 
-#: mods/signs_lib/api.lua:1320
+#: mods/signs_lib/api.lua:1317
 msgid "There are no signs in the currently-loaded terrain."
 msgstr ""
 
-#: mods/signs_lib/api.lua:1326
+#: mods/signs_lib/api.lua:1324
 msgid "Found a total of @1 sign nodes across @2 blocks."
 msgstr ""
 
-#: mods/signs_lib/api.lua:1327
+#: mods/signs_lib/api.lua:1326
 msgid "Regenerating sign entities ..."
 msgstr ""
 
-#: mods/signs_lib/api.lua:1339
+#: mods/signs_lib/api.lua:1336
 msgid "Finished."
 msgstr ""
 
-#: mods/signs_lib/api.lua:1365
+#: mods/signs_lib/api.lua:1358
 msgid "Write"
 msgstr ""
 

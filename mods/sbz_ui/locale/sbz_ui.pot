@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -23,16 +23,16 @@ msgstr ""
 msgid "Theme Hue (a number from -180 to 180)"
 msgstr ""
 
-#: mods/sbz_ui/default_themes.lua:79 mods/sbz_ui/default_themes.lua:155
-#: mods/sbz_ui/default_themes.lua:252
+#: mods/sbz_ui/default_themes.lua:79 mods/sbz_ui/default_themes.lua:157
+#: mods/sbz_ui/default_themes.lua:254
 msgid "Force mono font"
 msgstr ""
 
-#: mods/sbz_ui/default_themes.lua:147
+#: mods/sbz_ui/default_themes.lua:148
 msgid "Theme inspired by https://tilde.team, This theme will most likely change a lot in the future. Some things may look ugly."
 msgstr ""
 
-#: mods/sbz_ui/default_themes.lua:245
+#: mods/sbz_ui/default_themes.lua:247
 msgid "Gruvbox colorscheme ported to sbz."
 msgstr ""
 

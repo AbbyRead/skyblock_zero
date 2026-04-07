@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -15,24 +15,28 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: mods/unified_inventory/api.lua:338 mods/unified_inventory/register.lua:118
+#: mods/unified_inventory/api.lua:318 mods/unified_inventory/register.lua:118
 msgid "Crafting"
 msgstr ""
 
-#: mods/unified_inventory/api.lua:354
+#: mods/unified_inventory/api.lua:335
 msgid "Mixing"
 msgstr ""
 
-#: mods/unified_inventory/api.lua:369
+#: mods/unified_inventory/api.lua:351
 msgid "Cooking"
 msgstr ""
 
-#: mods/unified_inventory/api.lua:377
+#: mods/unified_inventory/api.lua:358
 msgid "Digging"
 msgstr ""
 
-#: mods/unified_inventory/api.lua:384
+#: mods/unified_inventory/api.lua:365
 msgid "Digging (by chance)"
+msgstr ""
+
+#: mods/unified_inventory/api.lua:452
+msgid "Drop an item stack here to destroy it completely."
 msgstr ""
 
 #: mods/unified_inventory/category.lua:70
@@ -75,71 +79,71 @@ msgstr ""
 msgid "Luacontrollers"
 msgstr ""
 
-#: mods/unified_inventory/group.lua:37
+#: mods/unified_inventory/group.lua:35
 msgid " and "
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:178
+#: mods/unified_inventory/internal.lua:212
 msgid "Scroll categories left"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:184
+#: mods/unified_inventory/internal.lua:225
 msgid "Scroll categories right"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:204
+#: mods/unified_inventory/internal.lua:254
 msgid "Search"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:209
+#: mods/unified_inventory/internal.lua:262
 msgid "Reset search and display everything"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:214
+#: mods/unified_inventory/internal.lua:269
 msgid "Filter"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:225
+#: mods/unified_inventory/internal.lua:282
 msgid "First page"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:226
+#: mods/unified_inventory/internal.lua:283
 msgid "Back three pages"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:227
+#: mods/unified_inventory/internal.lua:284
 msgid "Back one page"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:228
+#: mods/unified_inventory/internal.lua:285
 msgid "Forward one page"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:229
+#: mods/unified_inventory/internal.lua:286
 msgid "Forward three pages"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:230
+#: mods/unified_inventory/internal.lua:287
 msgid "Last page"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:252
+#: mods/unified_inventory/internal.lua:313
 msgid "No matching items"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:254
+#: mods/unified_inventory/internal.lua:314
 msgid "No matches."
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:313
+#: mods/unified_inventory/internal.lua:370
 msgid "Page"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:313
+#: mods/unified_inventory/internal.lua:371
 msgid "@1 of @2"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:477
+#: mods/unified_inventory/internal.lua:515
 msgid "Unified Inventory: Your game version is too old and does not support the GUI requirements. You might experience visual issues."
 msgstr ""
 
@@ -172,6 +176,10 @@ msgstr ""
 
 #: mods/unified_inventory/register.lua:91
 msgid "Inventory cleared!"
+msgstr ""
+
+#: mods/unified_inventory/register.lua:101
+msgid "Player Settings"
 msgstr ""
 
 #: mods/unified_inventory/register.lua:126

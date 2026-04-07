@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -19,31 +19,73 @@ msgstr ""
 msgid "Blast Furnace"
 msgstr ""
 
-#: mods/sbz_multiblocks/blast_furnace.lua:165
+#: mods/sbz_multiblocks/blast_furnace.lua:49
+#: mods/sbz_multiblocks/blast_furnace.lua:249
+#: mods/sbz_multiblocks/blast_furnace.lua:261
+msgid "Regular"
+msgstr ""
+
+#: mods/sbz_multiblocks/blast_furnace.lua:176
 msgid "Blast Furnace Controller"
 msgstr ""
 
-#: mods/sbz_multiblocks/blast_furnace.lua:377
+#: mods/sbz_multiblocks/blast_furnace.lua:245
+msgid "Alloyer"
+msgstr ""
+
+#: mods/sbz_multiblocks/blast_furnace.lua:247
+msgid "Blast"
+msgstr ""
+
+#: mods/sbz_multiblocks/blast_furnace.lua:400
 msgid "Blast Furnace Casing"
 msgstr ""
 
-#: mods/sbz_multiblocks/blast_furnace.lua:397
+#: mods/sbz_multiblocks/blast_furnace.lua:406
+msgid "Nobody says that you can't use these as decoration..."
+msgstr ""
+
+#: mods/sbz_multiblocks/blast_furnace.lua:423
 msgid "Blast Furnace Heater"
 msgstr ""
 
-#: mods/sbz_multiblocks/blast_furnace.lua:424
+#: mods/sbz_multiblocks/blast_furnace.lua:453
 msgid "Blast Furnace Power Port"
 msgstr ""
 
-#: mods/sbz_multiblocks/blast_furnace.lua:478
+#: mods/sbz_multiblocks/blast_furnace.lua:519
 msgid "Blast Furnace Item Input"
 msgstr ""
 
-#: mods/sbz_multiblocks/blast_furnace.lua:546
+#: mods/sbz_multiblocks/blast_furnace.lua:521
+msgid "It will never clog the furnace just trust me, if it does somehow its a bug"
+msgstr ""
+
+#: mods/sbz_multiblocks/blast_furnace.lua:590
 msgid "Blast Furnace Item Output"
 msgstr ""
 
-#: mods/sbz_multiblocks/init.lua:245
+#: mods/sbz_multiblocks/init.lua:72
+msgid "Congratulations! You got a very rare error, are you proud of yourself... for trying to form a multiblock in un-generated terrain/world border hoping it would crash the game"
+msgstr ""
+
+#: mods/sbz_multiblocks/init.lua:96 mods/sbz_multiblocks/init.lua:104
+msgid "At the position: "
+msgstr ""
+
+#: mods/sbz_multiblocks/init.lua:124
+msgid "Cannot wallshare with "
+msgstr ""
+
+#: mods/sbz_multiblocks/init.lua:137
+msgid "You have to have at least "
+msgstr ""
+
+#: mods/sbz_multiblocks/init.lua:142
+msgid "You can only have "
+msgstr ""
+
+#: mods/sbz_multiblocks/init.lua:232
 msgid "Build out a multiblock controller's build plan"
 msgstr ""
 

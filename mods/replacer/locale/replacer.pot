@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -15,367 +15,367 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: mods/replacer/blabla.lua:27
+#: mods/replacer/blabla.lua:29
 msgid "History"
 msgstr ""
 
-#: mods/replacer/blabla.lua:28
+#: mods/replacer/blabla.lua:30
 msgid "Choose mode"
 msgstr ""
 
-#: mods/replacer/blabla.lua:29
+#: mods/replacer/blabla.lua:31
 msgid "Both"
 msgstr ""
 
-#: mods/replacer/blabla.lua:30
+#: mods/replacer/blabla.lua:32
 msgid "Node"
 msgstr ""
 
-#: mods/replacer/blabla.lua:31
+#: mods/replacer/blabla.lua:33
 msgid "Rotation"
 msgstr ""
 
-#: mods/replacer/blabla.lua:32
+#: mods/replacer/blabla.lua:34
 msgid "Replace node and apply orientation."
 msgstr ""
 
-#: mods/replacer/blabla.lua:33
+#: mods/replacer/blabla.lua:35
 msgid "Replace node without changing orientation."
 msgstr ""
 
-#: mods/replacer/blabla.lua:34
+#: mods/replacer/blabla.lua:36
 msgid "Apply orientation without changing node type."
 msgstr ""
 
-#: mods/replacer/blabla.lua:35
+#: mods/replacer/blabla.lua:37
 msgid "Single"
 msgstr ""
 
-#: mods/replacer/blabla.lua:36
+#: mods/replacer/blabla.lua:38
 msgid "Field"
 msgstr ""
 
-#: mods/replacer/blabla.lua:37
+#: mods/replacer/blabla.lua:39
 msgid "Crust"
 msgstr ""
 
-#: mods/replacer/blabla.lua:38
+#: mods/replacer/blabla.lua:40
 msgid "Replace single node."
 msgstr ""
 
-#: mods/replacer/blabla.lua:39
+#: mods/replacer/blabla.lua:42
 msgid "Left click: Replace field of nodes of a kind where a translucent node is in front of it.@nRight click: Replace field of air where no translucent node is behind the air."
 msgstr ""
 
-#: mods/replacer/blabla.lua:42
+#: mods/replacer/blabla.lua:47
 msgid "Left click: Replace nodes which touch another one of its kind and a translucent node, e.g. air.@nRight click: Replace air nodes which touch the crust."
 msgstr ""
 
-#: mods/replacer/blabla.lua:45
+#: mods/replacer/blabla.lua:51
 msgid "Target node not yet loaded. Please wait a moment for the server to catch up."
 msgstr ""
 
-#: mods/replacer/blabla.lua:47
+#: mods/replacer/blabla.lua:52
 msgid "Nothing to replace."
 msgstr ""
 
-#: mods/replacer/blabla.lua:48
+#: mods/replacer/blabla.lua:53
 msgid "Not enough charge to use this mode."
 msgstr ""
 
-#: mods/replacer/blabla.lua:49
+#: mods/replacer/blabla.lua:54
 msgid "Aborted, too many nodes detected."
 msgstr ""
 
-#: mods/replacer/blabla.lua:50
+#: mods/replacer/blabla.lua:55
 msgid "Error: No node selected."
 msgstr ""
 
-#: mods/replacer/blabla.lua:51
+#: mods/replacer/blabla.lua:56
 msgid "Node replacement tool"
 msgstr ""
 
-#: mods/replacer/blabla.lua:52
+#: mods/replacer/blabla.lua:57
 msgid "Node replacement tool (technic)"
 msgstr ""
 
-#: mods/replacer/blabla.lua:56
+#: mods/replacer/blabla.lua:61
 msgid "Time-limit reached."
 msgstr ""
 
-#: mods/replacer/blabla.lua:59
+#: mods/replacer/blabla.lua:64
 msgid "(chat|audio) (0|1)"
 msgstr ""
 
-#: mods/replacer/blabla.lua:60
+#: mods/replacer/blabla.lua:66
 msgid ""
 "Toggles verbosity.\n"
 "chat: When on, messages are posted to chat.\n"
 "audio: When off, replacer is silent."
 msgstr ""
 
-#: mods/replacer/blabla.lua:62
+#: mods/replacer/blabla.lua:67
 msgid "Player not found"
 msgstr ""
 
-#: mods/replacer/blabla.lua:63
+#: mods/replacer/blabla.lua:68
 msgid "Player meta not existent"
 msgstr ""
 
-#: mods/replacer/blabla.lua:74
+#: mods/replacer/blabla.lua:77
 msgid "Minor modes are disabled on this server."
 msgstr ""
 
-#: mods/replacer/blabla.lua:75
+#: mods/replacer/blabla.lua:78
 msgid "<no positional information>"
 msgstr ""
 
-#: mods/replacer/blabla.lua:76
+#: mods/replacer/blabla.lua:79
 msgid "days"
 msgstr ""
 
-#: mods/replacer/blabla.lua:79
+#: mods/replacer/blabla.lua:82
 msgid ""
 "Inspection Tool\n"
 "Use to inspect target node or entity.\n"
 "Place to inspect the adjacent node."
 msgstr ""
 
-#: mods/replacer/blabla.lua:81
+#: mods/replacer/blabla.lua:83
 msgid "This is a broken object. We have no further information about it. It is located"
 msgstr ""
 
-#: mods/replacer/blabla.lua:82
+#: mods/replacer/blabla.lua:84
 msgid "owned, protected and locked"
 msgstr ""
 
-#: mods/replacer/blabla.lua:83
+#: mods/replacer/blabla.lua:85
 msgid "owned and protected"
 msgstr ""
 
-#: mods/replacer/blabla.lua:84
+#: mods/replacer/blabla.lua:86
 msgid "owned and locked"
 msgstr ""
 
-#: mods/replacer/blabla.lua:85
+#: mods/replacer/blabla.lua:87
 msgid "This is an object"
 msgstr ""
 
-#: mods/replacer/blabla.lua:86
+#: mods/replacer/blabla.lua:88
 msgid "WARNING: You can't dig this node. It is protected."
 msgstr ""
 
-#: mods/replacer/blabla.lua:87
+#: mods/replacer/blabla.lua:89
 msgid "INFO: You can dig this node, others can't."
 msgstr ""
 
-#: mods/replacer/blabla.lua:88
+#: mods/replacer/blabla.lua:90
 msgid "~ no description provided ~"
 msgstr ""
 
-#: mods/replacer/blabla.lua:89
+#: mods/replacer/blabla.lua:91
 msgid "~ no node description provided ~"
 msgstr ""
 
-#: mods/replacer/blabla.lua:90
+#: mods/replacer/blabla.lua:92
 msgid "~ no item description provided ~"
 msgstr ""
 
-#: mods/replacer/blabla.lua:91
+#: mods/replacer/blabla.lua:93
 msgid "Name:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:92
+#: mods/replacer/blabla.lua:94
 msgid "Exit"
 msgstr ""
 
-#: mods/replacer/blabla.lua:93
+#: mods/replacer/blabla.lua:95
 msgid "This is:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:94
+#: mods/replacer/blabla.lua:96
 msgid "previous recipe"
 msgstr ""
 
-#: mods/replacer/blabla.lua:95
+#: mods/replacer/blabla.lua:97
 msgid "next recipe"
 msgstr ""
 
-#: mods/replacer/blabla.lua:96
+#: mods/replacer/blabla.lua:98
 msgid "No recipes."
 msgstr ""
 
-#: mods/replacer/blabla.lua:97
+#: mods/replacer/blabla.lua:99
 msgid "Drops on dig:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:98
+#: mods/replacer/blabla.lua:100
 msgid "nothing."
 msgstr ""
 
-#: mods/replacer/blabla.lua:99
+#: mods/replacer/blabla.lua:101
 msgid "May drop on dig:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:100
+#: mods/replacer/blabla.lua:102
 msgid "This can be used as a fuel."
 msgstr ""
 
-#: mods/replacer/blabla.lua:101
+#: mods/replacer/blabla.lua:103
 msgid "Error: Unknown recipe."
 msgstr ""
 
-#: mods/replacer/blabla.lua:105
+#: mods/replacer/blabla.lua:107
 msgid "scoop up"
 msgstr ""
 
-#: mods/replacer/blabla.lua:106
+#: mods/replacer/blabla.lua:108
 msgid "pour out"
 msgstr ""
 
-#: mods/replacer/blabla.lua:107
+#: mods/replacer/blabla.lua:109
 msgid "filling"
 msgstr ""
 
-#: mods/replacer/blabla.lua:108
+#: mods/replacer/blabla.lua:110
 msgid "(Functions may exist that change attributes and conditions of mobs)"
 msgstr ""
 
-#: mods/replacer/blabla.lua:109
+#: mods/replacer/blabla.lua:111
 msgid "Is of type"
 msgstr ""
 
-#: mods/replacer/blabla.lua:110
+#: mods/replacer/blabla.lua:112
 msgid "Is loyal to owner."
 msgstr ""
 
-#: mods/replacer/blabla.lua:111
+#: mods/replacer/blabla.lua:113
 msgid "Likes to attack:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:112
+#: mods/replacer/blabla.lua:114
 msgid "Follows players holding:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:113
+#: mods/replacer/blabla.lua:115
 msgid "May drop:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:114
+#: mods/replacer/blabla.lua:116
 msgid "Can shoot missiles."
 msgstr ""
 
-#: mods/replacer/blabla.lua:115
+#: mods/replacer/blabla.lua:117
 msgid "Can breed."
 msgstr ""
 
-#: mods/replacer/blabla.lua:116
+#: mods/replacer/blabla.lua:118
 msgid "Spawns on:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:117
+#: mods/replacer/blabla.lua:119
 msgid "with neighbours:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:118
+#: mods/replacer/blabla.lua:120
 msgid "Placed:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:119
+#: mods/replacer/blabla.lua:121
 msgid "Digs:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:120
+#: mods/replacer/blabla.lua:122
 msgid "Inflicted:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:121
+#: mods/replacer/blabla.lua:123
 msgid "Punched:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:122
+#: mods/replacer/blabla.lua:124
 msgid "XP:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:123
+#: mods/replacer/blabla.lua:125
 msgid "Deaths:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:124
+#: mods/replacer/blabla.lua:126
 msgid "Played:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:125
+#: mods/replacer/blabla.lua:127
 msgid "Is currently on a mission."
 msgstr ""
 
-#: mods/replacer/blabla.lua:126
+#: mods/replacer/blabla.lua:128
 msgid "You don't have any common channels."
 msgstr ""
 
-#: mods/replacer/blabla.lua:127
+#: mods/replacer/blabla.lua:129
 msgid "You are both on these channels:"
 msgstr ""
 
-#: mods/replacer/blabla.lua:128
+#: mods/replacer/blabla.lua:130
 msgid "Is wearing:"
 msgstr ""
 
-#: mods/replacer/replacer/constrain.lua:59
+#: mods/replacer/replacer/constrain.lua:58
 msgid "Replacing nodes of type \"@1\" is not allowed on this server. Replacement failed."
 msgstr ""
 
-#: mods/replacer/replacer/constrain.lua:63
+#: mods/replacer/replacer/constrain.lua:62
 msgid "Protected at @1"
 msgstr ""
 
-#: mods/replacer/replacer/replacer.lua:140
+#: mods/replacer/replacer/replacer.lua:136
 msgid "You have no further \"@1\". Replacement failed."
 msgstr ""
 
-#: mods/replacer/replacer/replacer.lua:146
+#: mods/replacer/replacer/replacer.lua:140
 msgid "Unknown node: \"@1\""
 msgstr ""
 
-#: mods/replacer/replacer/replacer.lua:150
+#: mods/replacer/replacer/replacer.lua:142
 msgid "Unknown node to place: \"@1\""
 msgstr ""
 
-#: mods/replacer/replacer/replacer.lua:161
+#: mods/replacer/replacer/replacer.lua:151
 msgid "Could not dig \"@1\" properly."
 msgstr ""
 
-#: mods/replacer/replacer/replacer.lua:175
+#: mods/replacer/replacer/replacer.lua:167
 msgid "Could not place \"@1\"."
 msgstr ""
 
-#: mods/replacer/replacer/replacer.lua:242
+#: mods/replacer/replacer/replacer.lua:225
 msgid "Error: \"@1\" is not a node."
 msgstr ""
 
-#: mods/replacer/replacer/replacer.lua:468
+#: mods/replacer/replacer/replacer.lua:438
 msgid "@1 nodes replaced."
 msgstr ""
 
-#: mods/replacer/replacer/replacer.lua:507
-#: mods/replacer/replacer/replacer.lua:513
+#: mods/replacer/replacer/replacer.lua:474
+#: mods/replacer/replacer/replacer.lua:479
 msgid "Mode changed to @1: @2"
 msgstr ""
 
-#: mods/replacer/replacer/replacer.lua:552
+#: mods/replacer/replacer/replacer.lua:513
 msgid "Placing nodes of type \"@1\" is not allowed on this server."
 msgstr ""
 
-#: mods/replacer/replacer/replacer.lua:652
+#: mods/replacer/replacer/replacer.lua:612
 msgid "Failed to set replacer to \"@1\". If there was one in your inventory, then maybe."
 msgstr ""
 
-#: mods/replacer/replacer/replacer.lua:663
+#: mods/replacer/replacer/replacer.lua:623
 msgid ""
 "Node replacement tool set to:\n"
 "@1."
 msgstr ""
 
-#: mods/replacer/replacer/replacer.lua:685
+#: mods/replacer/replacer/replacer.lua:645
 msgid "Bulk Placer Tool"
 msgstr ""

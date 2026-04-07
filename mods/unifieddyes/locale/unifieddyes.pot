@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-03-30 14:53-0700\n"
+"POT-Creation-Date: 2026-04-06 23:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: mods/unifieddyes/airbrush.lua:168
+#: mods/unifieddyes/airbrush.lua:181
 msgid "Coloring Tool"
 msgstr ""
 
@@ -31,18 +31,38 @@ msgstr ""
 msgid "Colorium Blob"
 msgstr ""
 
+#: mods/unifieddyes/nodes.lua:32
+msgid "A pure white colorable node."
+msgstr ""
+
 #: mods/unifieddyes/nodes.lua:46
 msgid "Colorium Ground Line"
 msgstr ""
 
-#: mods/unifieddyes/nodes.lua:73
+#: mods/unifieddyes/nodes.lua:55
+msgid "It's a line on the ground"
+msgstr ""
+
+#: mods/unifieddyes/nodes.lua:74
 msgid "Power Ground Line"
 msgstr ""
 
-#: mods/unifieddyes/nodes.lua:119
+#: mods/unifieddyes/nodes.lua:91
+msgid "Conducts power."
+msgstr ""
+
+#: mods/unifieddyes/nodes.lua:120
 msgid "Antiblock"
 msgstr ""
 
-#: mods/unifieddyes/nodes.lua:136
+#: mods/unifieddyes/nodes.lua:129
+msgid "A what? Wait is this some sort of a joke..."
+msgstr ""
+
+#: mods/unifieddyes/nodes.lua:137
 msgid "Airlike Antiblock"
+msgstr ""
+
+#: mods/unifieddyes/nodes.lua:151
+msgid "What???"
 msgstr ""
