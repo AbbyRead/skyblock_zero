@@ -37,7 +37,10 @@ The following licenses are used within this work.
 
 ### Images and Textures
 
-`menu/background.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+`menu/background.jpg` Copyright (C) 2026 AbbyRead. CC BY-SA 4.0.
+- based on a menu/background.png Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+- updated to a screenshot using the new texture.
+- still a jpeg, now just not hiding it anymore.  Live your truth, background.jpg!
 
 `menu/icon.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
