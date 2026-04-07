@@ -98,7 +98,7 @@ ui.register_button("clear_inv", {
 ui.register_button("settings", {
     type = "image",
     image = "icon_settings.png",
-    tooltip = "Player Settings",
+    tooltip = S("Player Settings"),
     action = function(player)
         sbz_api.show_settings_formspec({}, player)
     end, -- sbz_api is not loaded yet

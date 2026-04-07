@@ -46,7 +46,7 @@ label[6.25,3.3;4]
         return fs
     else
         local furnace_mode = meta:get_string("furnace_mode")
-        if furnace_mode == "" then furnace_mode = "Regular" end
+        if furnace_mode == "" then furnace_mode = S("Regular") end
         local fs = ([[
 formspec_version[7]
 size[10.2,12]
@@ -242,11 +242,11 @@ core.register_node(
                     local furnace_mode = meta:get_string("furnace_mode")
                     local set_furnace_mode
                     if furnace_mode == "" or furnace_mode == "Regular" then
-                        set_furnace_mode = "Alloyer"
+                        set_furnace_mode = S("Alloyer")
                     elseif furnace_mode == "Alloyer" then
-                        set_furnace_mode = "Blast"
+                        set_furnace_mode = S("Blast")
                     elseif furnace_mode == "Blast" then
-                        set_furnace_mode = "Regular"
+                        set_furnace_mode = S("Regular")
                     end
                     meta:set_string("furnace_mode", set_furnace_mode)
                 end
@@ -258,7 +258,7 @@ core.register_node(
             local num_of_heater_rows = meta:get_int("num_of_heater_rows")
             local efficiency = num_of_heater_rows * 9 -- each heater is like a furnace
             local mode = meta:get_string("furnace_mode")
-            if mode == "" then mode = "Regular" end
+            if mode == "" then mode = S("Regular") end
             local inventory = meta:get_inventory()
 
             local out

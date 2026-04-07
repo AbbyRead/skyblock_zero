@@ -14,24 +14,24 @@
     each armor piece overrides the player skin
     each armor piece is visible, in a interface inventory
 ]]
-
+local S = core.get_translator("sbz_armor")
 local armor = {
     piece_types = {
         by_id = {},
         by_name = {},
     },
 
-    -- matter weaponery: standard swords n crap
-    -- light weaponery: lasers, fairly easy to make them not effective, hard to completely get rid of
-    -- antimatter weaponery: more powerful than matter, get your armor
-    -- strange weaponery: either it kills you instantly, or it does no damage
+    -- matter weaponry: standard swords n crap
+    -- light weaponry: lasers, fairly easy to make them not effective, hard to completely get rid of
+    -- antimatter weaponry: more powerful than matter, get your armor
+    -- strange weaponry: either it kills you instantly, or it does no damage
     -- force: explosions or charges
     armor_groups = { fall_damage_add_percent = -100, matter = 100, light = 100, antimatter = 100, strange = 100 },
     armor_group_descriptions = {
-        matter = "Matter Protection",
-        light = "Laser Protection",
-        antimatter = "Antimatter Protection",
-        strange = "Strange Protection",
+        matter = S("Matter Protection"),
+        light = S("Laser Protection"),
+        antimatter = S("Antimatter Protection"),
+        strange = S("Strange Protection"),
     },
 }
 
@@ -92,21 +92,21 @@ armor.load_armor_pieces = function(ref, data)
 end
 
 armor.pieces_to_inventory = function(data, inv)
-    local mainlist = inv:get_list("main")
+    local main_list = inv:get_list("main")
     for id, piece_def in pairs(piece_types.by_id) do
         if not data[piece_def.name] then
-            mainlist[id] = ItemStack("")
+            main_list[id] = ItemStack("")
         else
-            mainlist[id] = ItemStack(data[piece_def.name])
+            main_list[id] = ItemStack(data[piece_def.name])
         end
     end
-    inv:set_list("main", mainlist)
+    inv:set_list("main", main_list)
 end
 
 armor.pieces_from_inventory = function(ref, inv)
     local data = {}
-    local mainlist = inv:get_list("main")
-    for _, piece_stack in pairs(mainlist) do
+    local main_list = inv:get_list("main")
+    for _, piece_stack in pairs(main_list) do
         local def = piece_stack:get_definition()
         if def.armor_type then data[def.armor_type] = piece_stack:to_string() end
     end
@@ -272,7 +272,7 @@ armor.register_piecetype({ -- boots
 unified_inventory.register_button("armor", {
     type = "image",
     image = "armor_icon.png",
-    tooltip = "Armor",
+    tooltip = S("Armor"),
 })
 
 -- todo: bars for what is protected against, and

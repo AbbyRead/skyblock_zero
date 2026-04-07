@@ -45,7 +45,7 @@ core.register_node(
     sbz_api.add_tube_support({
         _after_dig_drop = false, -- To prevent duping
         description = S("CNC Machine"),
-        info = "Use it to cut stairs/slabs out of nodes.",
+        info = S("Use it to cut stairs/slabs out of nodes."),
         tiles = { "cnc_top.png", "cnc_top.png", "cnc_side.png" },
         groups = { matter = 1 },
         sounds = sbz_audio.machine(),

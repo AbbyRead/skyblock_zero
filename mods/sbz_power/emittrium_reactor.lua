@@ -471,7 +471,7 @@ local function core_tick(pos)
                     if nodes.power == nil then
                         nodes.power = vec
                     else
-                        err = "You can't have more than 1 power port"
+                        err = S("You can't have more than 1 power port")
                     end
                     --                elseif node == "sbz_power:reactor_core" then
                     --                    err = "What is a core doing in your reactor shell?"
@@ -481,19 +481,19 @@ local function core_tick(pos)
                     if nodes.info == nil then
                         nodes.info = vec
                     else
-                        err = "You can't have more than 1 infoscreen"
+                        err = S("You can't have more than 1 infoscreen")
                     end
                 elseif node == "sbz_power:reactor_item_input" then
                     if nodes.emittrium == nil then
                         nodes.emittrium = vec
                     else
-                        err = "You can't have more than 1 Emittrium Input"
+                        err = S("You can't have more than 1 Emittrium Input")
                     end
                 elseif node == "sbz_power:reactor_coolant_port" then
                     if nodes.coolant == nil then
                         nodes.coolant = vec
                     else
-                        err = "You can't have more than 1 coolant port"
+                        err = S("You can't have more than 1 coolant port")
                     end
                 end
                 nodes.n_shells = nodes.n_shells + core.get_item_group(node, "reactor_shell")
@@ -501,13 +501,13 @@ local function core_tick(pos)
         end
     end
     if nodes.n_shells ~= 27 then
-        err = "Not enough shells/glass"
+        err = S("Not enough shells/glass")
         sbz_api.turn_off(pos)
     end
 
-    if nodes.emittrium == nil then err = "No emittrium input?" end
-    if nodes.coolant == nil then err = "No coolant input?" end
-    if nodes.power == nil then err = "No power input/output?" end
+    if nodes.emittrium == nil then err = S("No emittrium input?") end
+    if nodes.coolant == nil then err = S("No coolant input?") end
+    if nodes.power == nil then err = S("No power input/output?") end
 
     if nodes.info == nil then
         core.chat_send_player(
@@ -525,7 +525,7 @@ local function core_tick(pos)
         if tickcount == 0 then
             local newcount = emittrium_stack:get_count() - 16
             if newcount < 0 then
-                err = "Not enough emittrium"
+                err = S("Not enough emittrium")
                 meta:set_int("tickcount", CONSUME_EMITTRIUM_EVERY_X_SEC) -- resets
             else
                 emittrium_stack:set_count(emittrium_stack:get_count() - 16)

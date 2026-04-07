@@ -217,7 +217,7 @@ jumpdrive.fleet.logic_effector = function(pos, msg, from_pos)
         if jumpdrive.fleet.is_active(pos) then
             notify({
                 success = false,
-                msg = "Operation not completed",
+                msg = S("Operation not completed"),
             })
             return
         end
@@ -230,7 +230,7 @@ jumpdrive.fleet.logic_effector = function(pos, msg, from_pos)
         if jumpdrive.fleet.is_active(pos) then
             notify({
                 success = false,
-                msg = "Operation not completed",
+                msg = S("Operation not completed"),
             })
             return
         end
@@ -244,7 +244,7 @@ jumpdrive.fleet.logic_effector = function(pos, msg, from_pos)
         if jumpdrive.fleet.is_active(pos) then
             return notify({
                 success = false,
-                msg = "Operation not completed",
+                msg = S("Operation not completed"),
             })
         end
 
@@ -261,7 +261,7 @@ jumpdrive.fleet.logic_effector = function(pos, msg, from_pos)
         if jumpdrive.fleet.is_active(pos) then
             notify({
                 success = false,
-                msg = "Operation not completed",
+                msg = S("Operation not completed"),
             })
             return
         end

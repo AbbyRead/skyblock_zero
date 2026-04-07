@@ -9,7 +9,7 @@
 |        |                   |
 +--------+-------------------+
 --]]
-
+local S = core.get_translator("sbz_player_settings")
 local mp = core.get_modpath(core.get_current_modname())
 dofile(mp .. "/theming_settings.lua")
 dofile(mp .. "/apply.lua")
@@ -21,12 +21,12 @@ size[26,20]
 
 local buttons = {
     {
-        display_name = "Themes",
+        display_name = S("Themes"),
         name = "themes",
         get_formspec = sbz_api.get_theme_settings_ui,
     },
     {
-        display_name = "HUD/Inventory",
+        display_name = S("HUD/Inventory"),
         name = "hud",
         get_formspec = function(player, _)
             local fs = {
@@ -59,7 +59,7 @@ local buttons = {
         end,
     },
     {
-        display_name = "BGM volume",
+        display_name = S("BGM volume"),
         name = "bgm",
         get_formspec = function(player, _)
             local fs = {}

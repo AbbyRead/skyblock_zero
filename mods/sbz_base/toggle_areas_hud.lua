@@ -1,7 +1,8 @@
+local S = core.get_translator("sbz_base")
 sbz_api.disabled_areas_hud = {} -- t[name] = status
 
 core.register_chatcommand("toggle_areas_hud", {
-    description = "Enables/Disables the areas hud. (Those are the areas that you see in your HUD when you enter a protected area.)",
+    description = S("Enables/Disables the areas hud. (Those are the areas that you see in your HUD when you enter a protected area.)"),
 
     func = function(name)
         sbz_api.disabled_areas_hud[name] = not sbz_api.disabled_areas_hud[name]

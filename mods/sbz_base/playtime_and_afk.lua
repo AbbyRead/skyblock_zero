@@ -1,4 +1,4 @@
-local S = core.get_translator(core.get_current_modname())
+local S = core.get_translator("sbz_base")
 
 local inaction_treshold = 5 * 60
 sbz_api.afk_players = setmetatable({}, {

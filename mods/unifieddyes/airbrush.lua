@@ -178,7 +178,7 @@ local function color_block(stack, player, pointed)
 end
 
 core.register_tool("unifieddyes:coloring_tool", {
-    description = "Coloring Tool",
+    description = S("Coloring Tool"),
     inventory_image = "color_tool.png",
     liquids_pointable = false, -- colorable liquids probably wont exist but they would be funny
     light_source = 14,

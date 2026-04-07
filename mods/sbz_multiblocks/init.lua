@@ -69,7 +69,7 @@ function multiblocks.form_multiblock(pos, schem)
         if not node then
             return {
                 success = false,
-                errmsg = "Congratulations! You got a very rare error, are you proud of yourself... for trying to form a multiblock in un-generated terrain/world border hoping it would crash the game",
+                errmsg = S("Congratulations! You got a very rare error, are you proud of yourself... for trying to form a multiblock in un-generated terrain/world border hoping it would crash the game"),
             }
         end
         if schem.categories[node_match] then
@@ -93,7 +93,7 @@ function multiblocks.form_multiblock(pos, schem)
         if not matches then
             local error_specifics = "??"
             if type(node_match) == "string" then
-                error_specifics = "At the position: "
+                error_specifics = S("At the position: ")
                     .. vector.to_string(ipos)
                     .. ' there should have been a node with technical name of "'
                     .. node_match
@@ -101,7 +101,7 @@ function multiblocks.form_multiblock(pos, schem)
                     .. node.name
                     .. '" instead'
             else
-                error_specifics = "At the position: "
+                error_specifics = S("At the position: ")
                     .. vector.to_string(ipos)
                     .. " you got something wrong. Read the manual for instructions on how to build the multiblock."
             end
@@ -121,7 +121,7 @@ function multiblocks.form_multiblock(pos, schem)
             if controller_pos and core.hash_node_position(controller_pos) ~= core.hash_node_position(ipos) then
                 return {
                     success = false,
-                    errmsg = "Cannot wallshare with " .. node.name .. ", other controller is at " .. vector.to_string(
+                    errmsg = S("Cannot wallshare with ") .. node.name .. ", other controller is at " .. vector.to_string(
                         controller_pos
                     ) .. ", problematic position: " .. vector.to_string(ipos),
                 }
@@ -134,12 +134,12 @@ function multiblocks.form_multiblock(pos, schem)
         if (limits[name] or 0) < limit.min then
             return {
                 success = false,
-                errmsg = "You have to have at least " .. limit.min .. " node(s) of " .. name,
+                errmsg = S("You have to have at least ") .. limit.min .. " node(s) of " .. name,
             }
         elseif (limits[name] or 0) > limit.max then
             return {
                 success = false,
-                errmsg = "You can only have " .. limit.max .. " node(s) of " .. name,
+                errmsg = S("You can only have ") .. limit.max .. " node(s) of " .. name,
             }
         end
     end

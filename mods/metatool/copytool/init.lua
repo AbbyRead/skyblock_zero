@@ -12,7 +12,7 @@ local recipe = {
 
 local tool = metatool:register_tool("copytool", {
     description = S("Copy Tool"),
-    name = "CopyTool",
+    name = S("CopyTool"),
     texture = "copytool_wand.png",
     recipe = recipe,
 })

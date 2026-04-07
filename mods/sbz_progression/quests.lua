@@ -58,7 +58,7 @@ sbz_api.register_quest({
     id = "qid_credits",
     type = "secret",
     istoplevel = true,
-    title = "Credits",
+    title = S("Credits"),
     text = S(
         "Thank you for playing Skyblock: Zero. "
             .. "You demonstrated extreme logical thinking skills, planning skills, and invested probably at least a couple of hours into our game. "

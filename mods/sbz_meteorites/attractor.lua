@@ -181,9 +181,9 @@ function sbz_api.get_attraction(pos1, pos2)
     return vector.normalize(dir) * (length ~= 0 and (length ^ -2) or 0)
 end
 
--- If for whatever reason the repulsors/attractors entities dissapeared:
+-- If for whatever reason the repulsors/attractors entities disappeared:
 core.register_lbm({
-    label = "Restore entities of meteorite repulsors/attractors",
+    label = S("Restore entities of meteorite repulsors/attractors"),
     name = "sbz_meteorites:restore_attractors_repulsors",
     nodenames = { "sbz_meteorites:gravitational_attractor", "sbz_meteorites:gravitational_repulsor" },
     run_at_every_load = true,

@@ -12,10 +12,10 @@ local admin_armor_protect = {
 }
 
 local armor_types_to_names = {
-    head = "Helmet",
-    legs = "Leggings",
-    feet = "Boots",
-    torso = "Chestplate",
+    head = S("Helmet"),
+    legs = S("Leggings"),
+    feet = S("Boots"),
+    torso = S("Chestplate"),
 }
 
 for armor_type, armor_name in pairs(armor_types_to_names) do

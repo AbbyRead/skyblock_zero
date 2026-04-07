@@ -5,7 +5,7 @@ local charged_particle_power = 36
 -- 30*10 => 300 power per core dust
 -- 36*10 => 360 power per charged particle
 sbz_api.register_stateful_generator("sbz_power:simple_charge_generator", {
-    description = "Simple Charge Generator",
+    description = S("Simple Charge Generator"),
     sounds = sbz_audio.machine(),
     tiles = { "simple_charge_generator_off.png" },
 
@@ -171,7 +171,7 @@ end
 
 if not sbz_api.server_optimizations then
     core.register_abm({
-        label = "Simple Charged Field Particles",
+        label = S("Simple Charged Field Particles"),
         nodenames = { "sbz_power:simple_charged_field" },
         interval = 1,
         chance = 1,
@@ -199,7 +199,7 @@ if not sbz_api.server_optimizations then
 end
 
 core.register_abm({
-    label = "Simple Charged Field Decay",
+    label = S("Simple Charged Field Decay"),
     nodenames = { "sbz_power:simple_charged_field" },
     interval = 100,
     chance = 10,
@@ -250,7 +250,7 @@ core.register_node("sbz_power:charged_field_residue", {
     end,
 })
 core.register_abm({
-    label = "Charged Field Residue Decay",
+    label = S("Charged Field Residue Decay"),
     nodenames = { "sbz_power:charged_field_residue" },
     interval = 100,
     chance = 10,
@@ -287,7 +287,7 @@ sbz_api.recipe.register_craft({
 
 -- Starlight Collector
 sbz_api.register_generator("sbz_power:starlight_collector", {
-    description = "Starlight Collector",
+    description = S("Starlight Collector"),
     sounds = sbz_audio.matter(),
     drawtype = "nodebox",
     tiles = {
@@ -334,7 +334,7 @@ end
 
 if not sbz_api.server_optimizations then
     core.register_abm({
-        label = "Starlight Collector Particles",
+        label = S("Starlight Collector Particles"),
         nodenames = { "sbz_power:starlight_collector" },
         interval = 1,
         chance = 0.5,
@@ -362,7 +362,7 @@ if not sbz_api.server_optimizations then
 end
 
 sbz_api.register_generator("sbz_power:creative_generator", {
-    description = "Creative Generator",
+    description = S("Creative Generator"),
     sounds = sbz_audio.machine(),
     tiles = {
         {

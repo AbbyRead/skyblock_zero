@@ -94,7 +94,7 @@ core.register_globalstep(function(dtime)
             areas.hud[name] = hud
             hud.areasId = player:hud_add({
                 [core.features.hud_def_type_field and "type" or "hud_elem_type"] = "text", -- compatible with older versions
-                name = "Areas",
+                name = S("Areas"),
                 number = 0xFFFFFF,
                 position = { x = 0, y = 1 },
                 offset = { x = 8, y = -8 },

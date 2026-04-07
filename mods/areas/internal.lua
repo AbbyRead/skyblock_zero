@@ -376,11 +376,11 @@ function areas:_checkHierarchy()
             local instruction
             if #list == 1 then
                 -- Trivial case, can be resolved in-place
-                instruction = "The issue was corrected automatically."
+                instruction = S("The issue was corrected automatically.")
                 area_1.parent = nil
                 needs_save = true
             else
-                instruction = "Please resolve this conflict manually. Expect issues."
+                instruction = S("Please resolve this conflict manually. Expect issues.")
             end
 
             core.log(
