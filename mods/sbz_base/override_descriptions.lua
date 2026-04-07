@@ -13,18 +13,16 @@ core.register_on_mods_loaded(function()
         local new_desc = { og_desc }
 
         if v.power_needed or v.info_power_needed or v.info_power_consume then
-            new_desc[#new_desc + 1] = S("Consumes ")
-                .. (v.power_needed or v.info_power_needed or v.info_power_consume)
-                .. " power"
+            new_desc[#new_desc + 1] = S("Consumes @1 power", (v.power_needed or v.info_power_needed or v.info_power_consume))
         end
         if v.power_generated or v.info_generated then
-            new_desc[#new_desc + 1] = "Generates " .. (v.power_generated or v.info_generated) .. " power"
+            new_desc[#new_desc + 1] = S("Generates @1 power", (v.power_generated or v.info_generated))
         end
 
-        if v.battery_max then new_desc[#new_desc + 1] = "Stores " .. sbz_api.format_power(v.battery_max) end
+        if v.battery_max then new_desc[#new_desc + 1] = S("Stores @1", sbz_api.format_power(v.battery_max)) end
 
         if v.tube then
-            if v.tube.priority then new_desc[#new_desc + 1] = "Tube priority: " .. v.tube.priority end
+            if v.tube.priority then new_desc[#new_desc + 1] = S("Tube priority: @1", v.tube.priority) end
         end
 
         local explody = false
@@ -37,11 +35,11 @@ core.register_on_mods_loaded(function()
                 new_desc[#new_desc + 1] =
                     "This chemical is disabled.\nThis means that you won't be able to obtain it anymore, but it may receive a use in the future."
             end
-            if v.groups.burn ~= nil then new_desc[#new_desc + 1] = "Burn power: " .. v.groups.burn .. " CO₂" end
+            if v.groups.burn ~= nil then new_desc[#new_desc + 1] = S("Burn power: @1 CO₂", v.groups.burn) end
             if v.groups.eat then
                 local sign = "+"
                 if v.groups.eat < 0 then sign = "" end -- tostring(-x) does that automatically,
-                new_desc[#new_desc + 1] = ("Can be eaten. %s HP"):format(sign .. v.groups.eat)
+                new_desc[#new_desc + 1] = string.format(S("Can be eaten. %s HP"), sign .. v.groups.eat)
             end
 
             if v.groups.explody then explody = true end
@@ -67,7 +65,7 @@ core.register_on_mods_loaded(function()
             new_desc[#new_desc + 1] = S("Logic builders or jumpdrives cannot move this node. (mvps stopper)")
         end
 
-        if v.light_source and v.light_source ~= 0 then new_desc[#new_desc + 1] = "Light source: " .. v.light_source end
+        if v.light_source and v.light_source ~= 0 then new_desc[#new_desc + 1] = S("Light source: @1", v.light_source) end
 
         if palettes[v.palette or ""] then new_desc[#new_desc + 1] = S("Can be colored.") end
 
