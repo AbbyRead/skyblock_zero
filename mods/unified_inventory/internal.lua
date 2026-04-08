@@ -37,13 +37,17 @@ local ui = unified_inventory
 -- an encoding that avoids all formspec metacharacters.
 
 function ui.mangle_for_formspec(str)
+    -- gsub here finds the any character non-alphanumeric character and uses an anonymous replacement function
     return string.gsub(str, "([^A-Za-z0-9])", function(c)
+        -- The replacement function replaces the character found with it's byte value in decimal, surrounded by underscores
         return string.format("_%d_", string.byte(c))
     end)
 end
 
 function ui.demangle_for_formspec(str)
+    -- gsub here finds underscore-delimited digits and uses an anonymous replacement function
     return string.gsub(str, "_([0-9]+)_", function(v)
+        -- The replacement function re-encodes the unwrapped string of digits as a character byte
         return string.char(v)
     end)
 end
@@ -58,20 +62,20 @@ function ui.get_per_player_formspec(player_name)
 end
 
 -- Creates an item image or regular image button with a tooltip
-local function formspec_button(ui_peruser, name, image, offset, pos, scale, label)
+local function formspec_button(player_ui, name, image, offset, pos, scale, label)
     local element = "image_button"
     if core.registered_items[image] then
         element = "item_image_button"
     elseif image:find(":", 1, true) then
         image = "unknown_item.png"
     end
-    local spc = (1 - scale) * ui_peruser.btn_size / 2
-    local size = ui_peruser.btn_size * scale
+    local spacing = (1 - scale) * player_ui.btn_size / 2
+    local size = player_ui.btn_size * scale
     return string.format(
         "%s[%f,%f;%f,%f;%s;%s;]",
         element,
-        (offset.x or offset[1]) + (ui_peruser.btn_spc * (pos.x or pos[1])) + spc,
-        (offset.y or offset[2]) + (ui_peruser.btn_spc * (pos.y or pos[2])) + spc,
+        (offset.x or offset[1]) + (player_ui.btn_spc * (pos.x or pos[1])) + spacing,
+        (offset.y or offset[2]) + (player_ui.btn_spc * (pos.y or pos[2])) + spacing,
         size,
         size,
         image,
@@ -99,7 +103,7 @@ local function formspec_tab_buttons(player, formspec, style)
 
     formspec[n] = ("scroll_container[%g,%g;%g,%g;tabbtnscroll;vertical]"):format(
         style.main_button_x,
-        style.main_button_y, -- position
+        style.main_button_y,   -- position
         style.main_button_cols * style.btn_spc,
         style.main_button_rows -- size
     )
@@ -139,57 +143,57 @@ local function formspec_tab_buttons(player, formspec, style)
     if needs_scrollbar then
         local total_rows = math.ceil(#filtered_inv_buttons / style.main_button_cols)
         formspec[n + 1] = ("scrollbaroptions[max=%i;arrows=hide]"):format(
-            -- This calculation is not 100% accurate but "good enough"
+        -- This calculation is not 100% accurate but "good enough"
             (total_rows - style.main_button_rows) * style.btn_spc * 10
         )
         formspec[n + 2] = ("scrollbar[%g,%g;0.4,%g;vertical;tabbtnscroll;0]"):format(
             style.main_button_x + style.main_button_cols * style.btn_spc - 0.1, -- x pos
-            style.main_button_y, -- y pos
-            style.main_button_rows * style.btn_spc -- height
+            style.main_button_y,                                                -- y pos
+            style.main_button_rows * style.btn_spc                              -- height
         )
         formspec[n + 3] = "scrollbaroptions[max=1000;arrows=default]"
     end
 end
 
 -- Add category GUI elements (top right)
-local function formspec_add_categories(player, formspec, ui_peruser)
+local function formspec_add_categories(player, formspec, player_ui)
     local player_name = player:get_player_name()
     local n = #formspec + 1
 
     local categories_pos = {
-        ui_peruser.page_x,
-        ui_peruser.page_y - ui_peruser.btn_spc - 1.1,
+        player_ui.page_x,
+        player_ui.page_y - player_ui.btn_spc - 1.1,
     }
     local categories_scroll_pos = {
-        ui_peruser.page_x,
-        ui_peruser.form_header_y - 0.2,
+        player_ui.page_x,
+        player_ui.form_header_y - 0.2,
     }
     sbz_api.ui.set_player(player)
     formspec[n] = sbz_api.ui.box(
-        ui_peruser.page_x - 0.15,
+        player_ui.page_x - 0.15,
         categories_scroll_pos[2],
-        (ui_peruser.btn_spc * ui_peruser.pagecols) + 0.2,
+        (player_ui.btn_spc * player_ui.pagecols) + 0.2,
         1
     )
     n = n + 1
     sbz_api.ui.del_player(player)
 
     -- formspec[n] = string.format("label[%f,%f;%s]",
-    -- 	ui_peruser.page_x,
-    -- 	ui_peruser.form_header_y + (ui_peruser.is_lite_mode and 0.3 or 0.2), F(S("Category:")))
+    -- 	player_ui.page_x,
+    -- 	player_ui.form_header_y + (player_ui.is_lite_mode and 0.3 or 0.2), F(S("Category:")))
     -- n = n + 1
 
     local scroll_offset = 0
     local category_count = #ui.category_list
-    if category_count > ui_peruser.pagecols then scroll_offset = ui.current_category_scroll[player_name] end
+    if category_count > player_ui.pagecols then scroll_offset = ui.current_category_scroll[player_name] end
 
     for index, category in ipairs(ui.category_list) do
         local column = index - scroll_offset
-        if column > 0 and column <= ui_peruser.pagecols then
+        if column > 0 and column <= player_ui.pagecols then
             local scale = 0.8
             if ui.current_category[player_name] == category.name then scale = 1 end
             formspec[n] = formspec_button(
-                ui_peruser,
+                player_ui,
                 "category_" .. category.name,
                 category.symbol,
                 categories_pos,
@@ -200,34 +204,34 @@ local function formspec_add_categories(player, formspec, ui_peruser)
             n = n + 1
         end
     end
-    --	if category_count > ui_peruser.pagecols and scroll_offset > 0 then
+    --	if category_count > player_ui.pagecols and scroll_offset > 0 then
     -- prev
     formspec[n] = formspec_button(
-        ui_peruser,
+        player_ui,
         "prev_category",
         "ui_dir_icon.png^[transformFX",
         categories_scroll_pos,
-        { ui_peruser.pagecols - 1.3, 1 },
+        { player_ui.pagecols - 1.3, 1 },
         0.5,
         S("Scroll categories left")
     )
     n = n + 1
     -- end
-    -- if category_count > ui_peruser.pagecols and category_count - scroll_offset > ui_peruser.pagecols then
+    -- if category_count > player_ui.pagecols and category_count - scroll_offset > player_ui.pagecols then
     -- next
     formspec[n] = formspec_button(
-        ui_peruser,
+        player_ui,
         "next_category",
         "ui_dir_icon.png",
         categories_scroll_pos,
-        { ui_peruser.pagecols - 0.8, 1 },
+        { player_ui.pagecols - 0.8, 1 },
         0.5,
         S("Scroll categories right")
     )
     -- end
 end
 
-local function formspec_add_search_box(player, formspec, ui_peruser)
+local function formspec_add_search_box(player, formspec, player_ui)
     local player_name = player:get_player_name()
     local n = #formspec + 1
 
@@ -235,10 +239,10 @@ local function formspec_add_search_box(player, formspec, ui_peruser)
 
     sbz_api.ui.set_player(player)
     formspec[n + 1] = sbz_api.ui.field(
-        ui_peruser.page_buttons_x,
-        ui_peruser.page_buttons_y,
-        ui_peruser.searchwidth - 0.1,
-        ui_peruser.btn_size,
+        player_ui.page_buttons_x,
+        player_ui.page_buttons_y,
+        player_ui.searchwidth - 0.1,
+        player_ui.btn_size,
         "searchbox",
         "",
         F(ui.current_searchbox[player_name])
@@ -246,60 +250,106 @@ local function formspec_add_search_box(player, formspec, ui_peruser)
     sbz_api.ui.del_player(player)
     formspec[n + 2] = string.format(
         "image_button[%f,%f;%f,%f;ui_search_icon.png;searchbutton;]",
-        ui_peruser.page_buttons_x + ui_peruser.searchwidth,
-        ui_peruser.page_buttons_y,
-        ui_peruser.btn_size,
-        ui_peruser.btn_size
+        player_ui.page_buttons_x + player_ui.searchwidth,
+        player_ui.page_buttons_y,
+        player_ui.btn_size,
+        player_ui.btn_size
     )
     formspec[n + 3] = "tooltip[searchbutton;" .. F(S("Search")) .. "]"
     formspec[n + 4] = string.format(
         "image_button[%f,%f;%f,%f;ui_reset_icon.png;searchresetbutton;]",
-        ui_peruser.page_buttons_x + ui_peruser.searchwidth + ui_peruser.btn_spc,
-        ui_peruser.page_buttons_y,
-        ui_peruser.btn_size,
-        ui_peruser.btn_size
+        player_ui.page_buttons_x + player_ui.searchwidth + player_ui.btn_spc,
+        player_ui.page_buttons_y,
+        player_ui.btn_size,
+        player_ui.btn_size
     )
     formspec[n + 5] = "tooltip[searchresetbutton;" .. F(S("Reset search and display everything")) .. "]"
 
+    --==== Sorting Options B===D--
+
+    local az_overlay = ""
+    local id_overlay = ""
+
+    -- Shade inactive button
+    if ui.sort_alphabetically[player_name] then
+        id_overlay = "^[hsl:0:-50:-50"
+    else
+        az_overlay = "^[hsl:0:-50:-50"
+    end
+
+    local az_overl
+
+    -- A-Z Sorting (positioned right of the search reset button)
+    formspec[n + 6] = string.format(
+        "image_button[%f,%f;%f,%f;%s;sbz_az_sort;]",
+        player_ui.page_buttons_x + player_ui.searchwidth + (player_ui.btn_spc * 2),
+        player_ui.page_buttons_y,
+        player_ui.btn_size,
+        player_ui.btn_size,
+        "sbz_az_sort_icon.png" .. az_overlay
+    )
+    formspec[n + 7] = "tooltip[sbz_az_sort;" .. F(S("Sort by Name, A-Z")) .. "]"
+
     if ui.activefilter[player_name] ~= "" then
-        formspec[n + 6] = string.format(
+        formspec[n + 8] = string.format(
             "label[%f,%f;%s: %s]",
-            ui_peruser.page_x,
-            ui_peruser.page_y - 0.25,
+            player_ui.page_x,
+            player_ui.page_y - 0.25,
+            F(S("Filter")),
+            F(ui.activefilter[player_name])
+        )
+    end
+
+    -- Technical Sorting (positioned below a-z sorting button)
+    formspec[n + 8] = string.format(
+        "image_button[%f,%f;%f,%f;%s;sbz_id_sort;]",
+        player_ui.page_buttons_x + player_ui.searchwidth + (player_ui.btn_spc * 2),
+        player_ui.page_buttons_y + player_ui.btn_spc,
+        player_ui.btn_size,
+        player_ui.btn_size,
+        "sbz_id_sort_icon.png" .. id_overlay
+    )
+    formspec[n + 9] = "tooltip[sbz_id_sort;" .. F(S("Sort by Item ID (mod:item)")) .. "]"
+
+    if ui.activefilter[player_name] ~= "" then
+        formspec[n + 10] = string.format(
+            "label[%f,%f;%s: %s]",
+            player_ui.page_x,
+            player_ui.page_y - 0.25,
             F(S("Filter")),
             F(ui.activefilter[player_name])
         )
     end
 end
 
-local function formspec_add_item_browser(player, formspec, ui_peruser)
+local function formspec_add_item_browser(player, formspec, player_ui)
     local player_name = player:get_player_name()
     local n = #formspec + 1
 
     -- Controls to flip items pages
 
-    local btnlist = {
-        { "ui_skip_icon.png^[transformFX", "start_list", S("First page") },
-        { "ui_double_icon.png^[transformFX", "rewind3", S("Back three pages") },
-        { "ui_dir_icon.png^[transformFX", "rewind1", S("Back one page") },
-        { "ui_dir_icon.png", "forward1", S("Forward one page") },
-        { "ui_double_icon.png", "forward3", S("Forward three pages") },
-        { "ui_skip_icon.png", "end_list", S("Last page") },
+    local button_list = {
+        { "ui_skip_icon.png^[transformFX",   "start_list", S("First page") },
+        { "ui_double_icon.png^[transformFX", "rewind3",    S("Back three pages") },
+        { "ui_dir_icon.png^[transformFX",    "rewind1",    S("Back one page") },
+        { "ui_dir_icon.png",                 "forward1",   S("Forward one page") },
+        { "ui_double_icon.png",              "forward3",   S("Forward three pages") },
+        { "ui_skip_icon.png",                "end_list",   S("Last page") },
     }
 
-    if ui_peruser.is_lite_mode then
-        btnlist[2] = nil
-        btnlist[5] = nil
+    if player_ui.is_lite_mode then
+        button_list[2] = nil
+        button_list[5] = nil
     end
 
     local bn = 0
-    for _, b in pairs(btnlist) do
+    for _, b in pairs(button_list) do
         formspec[n] = string.format(
             "image_button[%f,%f;%f,%f;%s;%s;]",
-            ui_peruser.page_buttons_x + ui_peruser.btn_spc * bn,
-            ui_peruser.page_buttons_y + ui_peruser.btn_spc,
-            ui_peruser.btn_size,
-            ui_peruser.btn_size,
+            player_ui.page_buttons_x + player_ui.btn_spc * bn,
+            player_ui.page_buttons_y + player_ui.btn_spc,
+            player_ui.btn_size,
+            player_ui.btn_size,
             b[1],
             b[2]
         )
@@ -311,27 +361,27 @@ local function formspec_add_item_browser(player, formspec, ui_peruser)
     -- Items list
     if #ui.filtered_items_list[player_name] == 0 then
         local no_matches = S("No matching items")
-        if ui_peruser.is_lite_mode then no_matches = S("No matches.") end
+        if player_ui.is_lite_mode then no_matches = S("No matches.") end
 
-        formspec[n] = "label[" .. ui_peruser.page_x .. "," .. (ui_peruser.page_y + 0.15) .. ";" .. F(no_matches) .. "]"
+        formspec[n] = "label[" .. player_ui.page_x .. "," .. (player_ui.page_y + 0.15) .. ";" .. F(no_matches) .. "]"
         return
     end
 
     local dir = ui.active_search_direction[player_name]
     local list_index = ui.current_index[player_name]
-    local page2 = math.floor(list_index / ui_peruser.items_per_page + 1)
-    local pagemax = math.floor((#ui.filtered_items_list[player_name] - 1) / ui_peruser.items_per_page + 1)
-    for y = 0, ui_peruser.pagerows - 1 do
-        for x = 0, ui_peruser.pagecols - 1 do
+    local current_page_number = math.floor(list_index / player_ui.items_per_page + 1)
+    local total_pages = math.floor((#ui.filtered_items_list[player_name] - 1) / player_ui.items_per_page + 1)
+    for y = 0, player_ui.pagerows - 1 do
+        for x = 0, player_ui.pagecols - 1 do
             local name = ui.filtered_items_list[player_name][list_index]
             local item = core.registered_items[name]
             if item then
                 -- Clicked on current item: Flip crafting direction
                 if name == ui.current_item[player_name] then
-                    local cdir = ui.current_craft_direction[player_name]
-                    if cdir == "recipe" then
+                    local clicked_dir = ui.current_craft_direction[player_name]
+                    if clicked_dir == "recipe" then
                         dir = "usage"
-                    elseif cdir == "usage" then
+                    elseif clicked_dir == "usage" then
                         dir = "recipe"
                     end
                 else
@@ -341,10 +391,10 @@ local function formspec_add_item_browser(player, formspec, ui_peruser)
 
                 local button_name = "item_button_" .. dir .. "_" .. ui.mangle_for_formspec(name)
                 formspec[n] = ("item_image_button[%f,%f;%f,%f;%s;%s;]"):format(
-                    ui_peruser.page_x + x * ui_peruser.btn_spc,
-                    ui_peruser.page_y + y * ui_peruser.btn_spc,
-                    ui_peruser.btn_size,
-                    ui_peruser.btn_size,
+                    player_ui.page_x + x * player_ui.btn_spc,
+                    player_ui.page_y + y * player_ui.btn_spc,
+                    player_ui.btn_size,
+                    player_ui.btn_size,
                     name,
                     button_name
                 )
@@ -364,11 +414,11 @@ local function formspec_add_item_browser(player, formspec, ui_peruser)
     n = n - 1
     formspec[n] = string.format(
         "image_button[%f,%f;%f,0.4;;no_bg;%s: %s;false;false;]",
-        ui_peruser.page_buttons_x,
-        ui_peruser.page_buttons_y + ui_peruser.btn_spc * 2 - 0.1,
-        ui_peruser.btn_spc * (bn - 1) + ui_peruser.btn_size,
+        player_ui.page_buttons_x,
+        player_ui.page_buttons_y + player_ui.btn_spc * 2 - 0.1,
+        player_ui.btn_spc * (bn - 1) + player_ui.btn_size,
         F(S("Page")),
-        S("@1 of @2", page2, pagemax)
+        S("@1 of @2", current_page_number, total_pages)
     )
 end
 
@@ -376,41 +426,41 @@ function ui.get_formspec(player, page)
     if not player then return "" end
 
     local player_name = player:get_player_name()
-    local ui_peruser = ui.get_per_player_formspec(player_name)
+    local player_ui = ui.get_per_player_formspec(player_name)
 
     ui.current_page[player_name] = page
-    local pagedef = ui.pages[page]
+    local page_def = ui.pages[page]
 
-    if not pagedef then
+    if not page_def then
         return "" -- Invalid page name
     end
-    if pagedef.formspec_prepend == nil then pagedef.formspec_prepend = true end
+    if page_def.formspec_prepend == nil then page_def.formspec_prepend = true end
     local fs = {
         "formspec_version[7]",
-        "size[" .. ui_peruser.formw .. "," .. ui_peruser.formh .. "]",
-        pagedef.formspec_prepend and "" or "no_prepend[]",
+        "size[" .. player_ui.formw .. "," .. player_ui.formh .. "]",
+        page_def.formspec_prepend and "" or "no_prepend[]",
         ui.standard_background,
     }
 
     local perplayer_formspec = ui.get_per_player_formspec(player_name)
-    local fsdata = pagedef.get_formspec(player, perplayer_formspec)
+    local fs_data = page_def.get_formspec(player, perplayer_formspec)
 
-    fs[#fs + 1] = fsdata.formspec
+    fs[#fs + 1] = fs_data.formspec
 
-    formspec_tab_buttons(player, fs, ui_peruser)
+    formspec_tab_buttons(player, fs, player_ui)
 
-    if fsdata.draw_inventory ~= false then
+    if fs_data.draw_inventory ~= false then
         -- Player inventory
         --		fs[#fs + 1] = "listcolors[#00000000;#00000000]"
 
-        fs[#fs + 1] = ui_peruser.standard_inv
+        fs[#fs + 1] = player_ui.standard_inv
     end
 
-    if fsdata.draw_item_list == false then return table.concat(fs, "") end
+    if fs_data.draw_item_list == false then return table.concat(fs, "") end
 
-    formspec_add_categories(player, fs, ui_peruser)
-    formspec_add_search_box(player, fs, ui_peruser)
-    formspec_add_item_browser(player, fs, ui_peruser)
+    formspec_add_categories(player, fs, player_ui)
+    formspec_add_search_box(player, fs, player_ui)
+    formspec_add_item_browser(player, fs, player_ui)
 
     return table.concat(fs)
 end
@@ -425,77 +475,112 @@ function ui.is_itemdef_listable(def)
         and def.description ~= ""
 end
 
---apply filter to the inventory list (create filtered copy of full one)
+-- Apply filter to the inventory list (create filtered copy of full one)
 function ui.apply_filter(player, filter, search_dir)
     if not player then return false end
     local player_name = player:get_player_name()
 
-    -- Whether to show uncraftable items
-    local fprefilter = function(_)
+    -- Get player language
+    local info = core.get_player_information(player_name)
+    local lang = (info and info.lang_code and info.lang_code ~= "") and info.lang_code or "en"
+
+    -- Helper for Translation and Cleaning
+    local function get_safe_desc(item_def, l_code)
+        if not item_def or not item_def.description then return "" end
+        local d = item_def.description
+        if core.get_translated_string then d = core.get_translated_string(l_code, d) end
+        d = d:match("^(.-),%s*state:") or d
+        return core.strip_escapes(d):match("^%s*(.-)%s*$")
+    end
+
+    -- Setup filters
+    local pre_filter_fn = function(_)
         return true
     end
     if ui.hide_uncraftable_items and not ui.is_creative(player_name) then
-        fprefilter = function(name)
+        pre_filter_fn = function(name)
             return ui.get_recipe_list(name)
         end
     end
 
     local registered_items = core.registered_items
-    local lfilter = string.lower(filter)
-    local ffilter
+    local filter_text_lower = string.lower(filter)
+    local match_filter_fn
 
-    if lfilter:sub(1, 6) == "group:" then
+    if filter_text_lower:sub(1, 6) == "group:" then
         -- Group filter: all groups of the item must match
-        local groups = lfilter:sub(7):split(",")
-        ffilter = function(name)
+        local groups = filter_text_lower:sub(7):split(",")
+        match_filter_fn = function(name)
             local def = registered_items[name]
             if not def then return false end
-
             for _, group in ipairs(groups) do
                 if not def.groups[group] or def.groups[group] <= 0 then return false end
             end
             return true
         end
     else
-        -- Name filter: fuzzy match item names and descriptions
-        local player_info = core.get_player_information(player_name)
-        local lang = player_info and player_info.lang_code or ""
-
-        ffilter = function(name)
+        -- Name filter: fuzzy match technical name and cleaned description
+        match_filter_fn = function(name)
             local def = registered_items[name]
             if not def then return false end
 
-            local lname = string.lower(name)
-            local ldesc = string.lower(def.description)
-            local llocaldesc = core.get_translated_string
-                and string.lower(core.get_translated_string(lang, def.description))
-            return string.find(lname, lfilter, 1, true)
-                or string.find(ldesc, lfilter, 1, true)
-                or llocaldesc and string.find(llocaldesc, lfilter, 1, true)
+            local item_name_lower = name:lower()
+            local clean_desc = get_safe_desc(def, lang):lower()
+
+            return item_name_lower:find(filter_text_lower, 1, true) or clean_desc:find(filter_text_lower, 1, true)
         end
     end
 
+    -- Populate List
     local filtered_items = {}
 
     local category = ui.current_category[player_name] or "all"
     if category == "all" then
         for _, name in ipairs(ui.items_list) do
-            if fprefilter(name) and ffilter(name) then table.insert(filtered_items, name) end
+            if pre_filter_fn(name) and match_filter_fn(name) then table.insert(filtered_items, name) end
         end
     elseif category == "uncategorized" then
         for _, name in ipairs(ui.items_list) do
-            if not ui.find_category(name) and fprefilter(name) and ffilter(name) then
+            if not ui.find_category(name) and pre_filter_fn(name) and match_filter_fn(name) then
                 table.insert(filtered_items, name)
             end
         end
     else
         -- Any other category is selected
-        for name, exists in pairs(ui.registered_category_items[category]) do
-            if exists and fprefilter(name) and ffilter(name) then table.insert(filtered_items, name) end
+        local cat_items = ui.registered_category_items[category] or {}
+        for name, exists in pairs(cat_items) do
+            if exists and pre_filter_fn(name) and match_filter_fn(name) then table.insert(filtered_items, name) end
         end
     end
-    table.sort(filtered_items)
 
+    -- Sort by localized item name (description)
+    if ui.sort_alphabetically[player_name] then
+        local helper = {}
+        for i, name in ipairs(filtered_items) do
+            local def = registered_items[name]
+            local display_name = get_safe_desc(def, lang)
+            if display_name == "" then display_name = name end
+
+            helper[i] = {
+                name = name,
+                sort_key = display_name:lower(),
+            }
+        end
+
+        table.sort(helper, function(a, b)
+            if a.sort_key ~= b.sort_key then return a.sort_key < b.sort_key end
+            return a.name < b.name -- fallback to ID sort for identical names
+        end)
+
+        for i = 1, #helper do
+            filtered_items[i] = helper[i].name
+        end
+    else
+        -- Default sort method (mod:item)
+        table.sort(filtered_items)
+    end
+
+    -- Finalize
     ui.filtered_items_list_size[player_name] = #filtered_items
     ui.filtered_items_list[player_name] = filtered_items
     ui.current_index[player_name] = 1
@@ -513,7 +598,7 @@ core.register_on_joinplayer(function(player)
             player_name,
             S(
                 "Unified Inventory: Your game version is too old"
-                    .. " and does not support the GUI requirements. You might experience visual issues."
+                .. " and does not support the GUI requirements. You might experience visual issues."
             )
         )
     end

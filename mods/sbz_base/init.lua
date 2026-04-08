@@ -860,4 +860,4 @@ core.error_handler = function(error, stack_level)
         .. ("\n==============\n%s\n=============="):format(sbz_api.get_version_string())
 end
 
-core.log("action", S("Skyblock: Zero's Base Mod has finished loading."))
+core.log("action", "Skyblock: Zero's Base Mod has finished loading.")

@@ -132,12 +132,29 @@ ui.register_page("craft", {
             formspec[n] = ui.single_slot(craftx - 2.5, crafty + 2.5)
             formspec[n + 1] = string.format("label[%f,%f;%s]", craftx - 2.4, crafty + 2.3, F(S("Refill")))
             formspec[n + 2] = string.format(
-                "list[detached:%srefill;main;%f,%f;1,1;]",
+                "list[detached:%s_refill_slot;main;%f,%f;1,1;]",
                 F(player_name),
                 craftx - 2.5 + ui.list_img_offset,
                 crafty + 2.5 + ui.list_img_offset
             )
         end
+
+        -- Lookup slot
+        local slot_x = perplayer_formspec.craft_x + 6.25
+        local slot_y = perplayer_formspec.craft_y + 2.5
+        formspec[#formspec + 1] = ui.single_slot(slot_x, slot_y)
+            .. ("image[%f,%f;1.2,1.2;sbz_lookup_slot_icon.png]"):format(slot_x + 0.0321, slot_y)
+            .. ("list[detached:%s_lookup_slot;main;%f,%f;1,1;]"):format(
+                core.formspec_escape(player_name),
+                slot_x + ui.list_img_offset,
+                slot_y + ui.list_img_offset
+            )
+            .. ("tooltip[%f,%f;%f,%f;%s]"):format(
+                slot_x, slot_y,
+                ui.imgscale, ui.imgscale,
+                core.formspec_escape(S("Drop an item here to look up its recipes."))
+            )
+
         return { formspec = table.concat(formspec) }
     end,
 })

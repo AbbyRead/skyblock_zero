@@ -75,6 +75,8 @@ unified_inventory = {
     hide_uncraftable_items = core.settings:get_bool("unified_inventory_hide_uncraftable_items", false),
 
     version = 5 + math.pi, -- hehe!
+
+    sort_alphabetically = {},
 }
 
 local ui = unified_inventory

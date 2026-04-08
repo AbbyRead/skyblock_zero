@@ -1,5 +1,55 @@
 local ui = unified_inventory
 
+-- Lazy set for fast UI item lookups
+local ui_items_set = nil
+local function get_ui_items_set()
+    if ui_items_set then return ui_items_set end
+    ui_items_set = {}
+    for _, name in ipairs(ui.items_list) do
+        ui_items_set[name] = true
+    end
+    return ui_items_set
+end
+
+local function is_safe_ui_item(itemname)
+    if not itemname or itemname == "" or itemname == "unknown" then return false end
+    return get_ui_items_set()[itemname] == true
+end
+
+local function lookup_item(player, itemname)
+    local player_name = player:get_player_name()
+    ui.current_item[player_name] = itemname
+    ui.alternate[player_name] = 1
+    ui.set_inventory_formspec(player, "craftguide")
+    core.sound_play("ui_click", { to_player = player_name, gain = 0.1 })
+end
+
+local function create_lookup_inv(player)
+    local player_name = player:get_player_name()
+    local inv = core.create_detached_inventory(player_name .. "_lookup_slot", {
+        allow_put = function(inv, listname, index, stack, player)
+            return stack:get_count()
+        end,
+        allow_take = function(inv, listname, index, stack, player)
+            return 0
+        end,
+        on_put = function(inv, listname, index, stack, player)
+            inv:set_stack(listname, index, nil)
+            player:get_inventory():add_item("main", stack)
+
+            local name = stack:get_name()
+            if is_safe_ui_item(name) then
+                lookup_item(player, name)
+            else
+                ui.set_inventory_formspec(player, "craft")
+            end
+        end,
+    }, player_name)
+    inv:set_size("main", 1)
+end
+
+local ui = unified_inventory
+
 local function default_refill(stack)
     stack:set_count(stack:get_stack_max())
     local itemdef = core.registered_items[stack:get_name()]
@@ -24,7 +74,7 @@ core.register_on_joinplayer(function(player)
     unified_inventory.current_craft_direction[player_name] = "recipe"
 
     -- Refill slot
-    local refill = core.create_detached_inventory(player_name .. "refill", {
+    local refill = core.create_detached_inventory(player_name .. "_refill_slot", {
         allow_put = function(inv, listname, index, stack, player)
             if unified_inventory.is_creative(player_name) then
                 return stack:get_count()
@@ -40,6 +90,7 @@ core.register_on_joinplayer(function(player)
         end,
     }, player_name)
     refill:set_size("main", 1)
+    create_lookup_inv(player)
 end)
 
 core.register_on_mods_loaded(function()
@@ -94,6 +145,22 @@ core.register_on_player_receive_fields(function(player, formname, fields)
     if formname ~= "" then return end
 
     receive_fields_searchbox(player, formname, fields)
+
+    if fields.sbz_az_sort then
+        local player_name = player:get_player_name()
+        unified_inventory.sort_alphabetically[player_name] = true
+        core.sound_play("foley_click_generic", { to_player = player_name, gain = 0.1 })
+        unified_inventory.apply_filter(player, unified_inventory.activefilter[player_name] or "", 0)
+        return
+    end
+
+    if fields.sbz_id_sort then
+        local player_name = player:get_player_name()
+        unified_inventory.sort_alphabetically[player_name] = false
+        core.sound_play("foley_click_generic", { to_player = player_name, gain = 0.1 })
+        unified_inventory.apply_filter(player, "", 0)
+        return
+    end
 
     local player_name = player:get_player_name()
 
@@ -220,5 +287,6 @@ end)
 core.register_on_leaveplayer(function(player)
     local player_name = player:get_player_name()
     core.remove_detached_inventory(player_name .. "_bags")
-    core.remove_detached_inventory(player_name .. "refill")
+    core.remove_detached_inventory(player_name .. "_refill_slot")
+    core.remove_detached_inventory(player_name .. "_lookup_slot")
 end)

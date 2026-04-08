@@ -55,6 +55,12 @@ License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
   - Copyright (C) 2026 corpserot. CC BY-SA 4.0.
 
+`textures/sbz_az_sort_icon.png` Copyright (C) 2026 AbbyRead. CC0.
+
+`textures/sbz_id_sort_icon.png` Copyright (C) 2026 AbbyRead. CC0.
+
+`textures/sbz_lookup_slot_icon.png` Copyright (C) 2026 AbbyRead. CC0.
+
 ## Sounds and SFX
 Because there was no author information of the person responsible for editing these sounds, these edits are considered technical changes until the author present themselves and clarify this inaccuracy.
 
