@@ -110,6 +110,9 @@ core.register_node("sbz_power:reactor_item_input", {
     end,
     tube = {
         insert_object = function(pos, node, stack, direction, owner)
+            if stack:get_name() ~= "sbz_resources:raw_emittrium" then
+                return stack
+            end
             local inv = core.get_meta(pos):get_inventory()
             return inv:add_item("main", stack)
         end,
