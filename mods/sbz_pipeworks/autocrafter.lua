@@ -447,17 +447,28 @@ core.register_node("pipeworks:autocrafter", {
             if slots == nil then return false end
             if not slots[stack:get_name()] then return false end
             -- next up, check if we actually can insert
-            local compare_stack = ItemStack(stack)
+            local ingred_name = stack:get_name()
+
+            local leftover_stack = ItemStack(stack)
             for i = 1, 9 do
-                if slots[i] == stack:get_name() then
-                    local that_stack = inv:get_stack("src", i)
-                    if that_stack:get_name() == "" then that_stack:set_count(0) end -- FIX #189
-                    local leftover = that_stack:add_item(stack):get_count()
-                    compare_stack:set_count(leftover)
+                if slots[i] == ingred_name then
+                    local ingred_stack = inv:get_stack("src", i)
+                    if ingred_stack:get_name() == "" or not (ingred_stack:get_count() > 0) then
+                        -- is empty. think this keeps the fix for #189
+                        leftover_stack:set_count(0)
+                        -- done: we can insert the whole stack here
+                        break
+                    end
+                    if ingred_stack:get_name() == ingred_name then
+                        leftover_stack = ingred_stack:add_item(leftover_stack)
+                        -- stack depleted
+                        if leftover_stack:get_count() <= 0 then break end
+                    end
                 end
             end
+            local insertable_count = stack:get_count() - leftover_stack:get_count()
 
-            return compare_stack:get_count() == 0
+            return insertable_count > 0, insertable_count
         end,
         input_inventory = "dst",
         connect_sides = {
