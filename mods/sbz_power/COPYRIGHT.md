@@ -273,3 +273,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 - Derivative asset for Skyblock: Zero.
   - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
   - Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+
+`sounds/sbz_amgen_loop.ogg`
+- edited, bespoke foley recording by AbbyRead. CC0 v1.0.

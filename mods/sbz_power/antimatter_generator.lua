@@ -27,7 +27,8 @@ local function set_generator_active(pos, is_active)
             local player_name = player:get_player_name()
             local sk = sound_key(key, player_name)
             if sounds[sk] then
-                core.sound_fade(sounds[sk], -1.2, 0.0)
+                core.log("verbose", "[amgen] fading out sound for " .. player_name .. " at " .. core.pos_to_string(pos))
+                core.sound_fade(sounds[sk], 1.2, 0.0)
                 fading_out[sk] = sounds[sk]
                 sounds[sk] = nil
             end
@@ -43,6 +44,7 @@ local function update_player_sound(player)
 
     for key, gpos in pairs(active_generators) do
         local sk = sound_key(key, player_name)
+        local in_range = vector.distance(ppos, gpos) <= HEAR_RADIUS
 
         -- Clean up any completed fade-out from the previous cycle.
         if fading_out[sk] then
@@ -50,24 +52,28 @@ local function update_player_sound(player)
             fading_out[sk] = nil
         end
 
-        local in_range = vector.distance(ppos, gpos) <= HEAR_RADIUS
-
         if sounds[sk] then
             -- Sound already playing: fade out if player has left range.
             if not in_range then
-                core.sound_fade(sounds[sk], -1.2, 0.0)
+                core.log("verbose", "[amgen] " .. player_name .. " left range of generator at " .. core.pos_to_string(gpos) .. ", fading out")
+                core.sound_fade(sounds[sk], 1.2, 0.0)
                 fading_out[sk] = sounds[sk]
                 sounds[sk] = nil
             end
         elseif in_range then
             -- Player has entered range: start sound with fade-in.
-            local handle = core.sound_play({ name = "mix_hum_click_loop", pitch = 2.0, gain = 0.6, fade = 0.5 }, {
-                pos = gpos,
-                to_player = player_name,
-                max_hear_distance = HEAR_RADIUS,
-                loop = true,
-            })
-            if handle then sounds[sk] = handle end
+            core.log("verbose", "[amgen] " .. player_name .. " entered range of generator at " .. core.pos_to_string(gpos) .. ", starting sound")
+            local handle = core.sound_play({ name = "sbz_amgen_loop", gain = 1.0, fade = 0.5 }, {
+                    pos = gpos,
+                    to_player = player_name,
+                    max_hear_distance = HEAR_RADIUS,
+                    loop = true,
+                })
+                if handle then
+                    sounds[sk] = handle
+                else
+                    core.log("warning", "[amgen] sound_play returned nil for " .. player_name .. " at " .. core.pos_to_string(gpos))
+            end
         end
     end
 end
@@ -137,6 +143,9 @@ list[context;antimatter;5.8,2;1,1;]
 list[current_player;main;0.2,5;8,4;]
 ]]
         )
+    end,
+    on_destruct = function(pos)
+        set_generator_active(pos, false)
     end,
 
     autostate = true,
