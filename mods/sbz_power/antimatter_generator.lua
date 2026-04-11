@@ -2,11 +2,14 @@
 -- Per-antimatter-generator, per-player sound tracking.
 --
 -- active_generators: set of position hashes for generators currently running.
+-- was_active: tracks previous state per generator to detect genuine transitions.
 -- sounds: map of (pos_key .. "_" .. player_name) -> sound handle.
 -- fading_out: map of (pos_key .. "_" .. player_name) -> sound handle currently
 --             fading out, pending cleanup on the next cycle.
 --
+
 local active_generators = {}
+local was_active = {}
 local sounds = {}
 local fading_out = {}
 
@@ -19,7 +22,13 @@ end
 
 local function set_generator_active(pos, is_active)
     local key = core.hash_node_position(pos)
+
+    -- Only act on genuine state transitions.
+    if was_active[key] == is_active then return end
+    was_active[key] = is_active
+
     if is_active then
+        core.log("verbose", "[amgen] generator became active at " .. core.pos_to_string(pos))
         active_generators[key] = pos
     else
         -- Fade out sound for all players currently hearing this generator.
@@ -33,8 +42,15 @@ local function set_generator_active(pos, is_active)
                 sounds[sk] = nil
             end
         end
+        core.log("verbose", "[amgen] generator became inactive at " .. core.pos_to_string(pos))
         active_generators[key] = nil
     end
+end
+
+local function cleanup_generator(pos)
+    local key = core.hash_node_position(pos)
+    was_active[key] = nil
+    set_generator_active(pos, false)
 end
 
 -- Update sounds for a single player across all active generators.
@@ -48,6 +64,7 @@ local function update_player_sound(player)
 
         -- Clean up any completed fade-out from the previous cycle.
         if fading_out[sk] then
+            core.log("verbose", "[amgen] stopping completed fade-out for " .. player_name .. " at " .. core.pos_to_string(gpos))
             core.sound_stop(fading_out[sk])
             fading_out[sk] = nil
         end
@@ -92,6 +109,7 @@ end)
 -- Stop and clean up all sounds for a player when they leave.
 core.register_on_leaveplayer(function(player)
     local player_name = player:get_player_name()
+    core.log("verbose", "[amgen] player " .. player_name .. " left, cleaning up sounds")
     for key, _ in pairs(active_generators) do
         local sk = sound_key(key, player_name)
         if sounds[sk] then
@@ -145,7 +163,8 @@ list[current_player;main;0.2,5;8,4;]
         )
     end,
     on_destruct = function(pos)
-        set_generator_active(pos, false)
+        core.log("verbose", "[amgen] inactive node destroyed at " .. core.pos_to_string(pos) .. ", ensuring cleanup")
+        cleanup_generator(pos)
     end,
 
     autostate = true,
@@ -260,7 +279,8 @@ list[current_player;main;0.2,5;8,4;]
     },
     light_source = 14,
     on_destruct = function(pos)
-        set_generator_active(pos, false)
+        core.log("verbose", "[amgen] active node destroyed at " .. core.pos_to_string(pos) .. ", cleaning up sounds")
+        cleanup_generator(pos)
     end,
 })
 
