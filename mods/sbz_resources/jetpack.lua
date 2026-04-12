@@ -89,6 +89,9 @@ end)
 
 local speed = player_monoids.speed
 core.register_globalstep(function(dtime)
+    local gravity = vector.new(0, -9.81, 0)
+    -- local gravity = vector.new(0, -sbz_api.gravity, 0)
+
     for player in pairs(jetpack_users) do
         local real_player = core.get_player_by_name(player)
         if real_player and real_player:is_valid() then
@@ -148,24 +151,34 @@ core.register_globalstep(function(dtime)
             real_player:get_inventory():set_stack("main", slot, jetpack_item)
             if num_particles ~= 0 then
                 -- make a effect
+
                 local vel = real_player:get_velocity()
-                vel = vector.subtract(vector.zero(), vel)
+                local vel_within = vector.new(2, 2, 2)
+                -- I don't know why this works but with vel/accel already relative
+                -- to the player (attached), you also add the player's velocity
+                -- on top of that, and that stops it from lagging behind
+                -- (jetpack particles to the nostrils)
+                -- when player y-velocity is ~ -20 or faster
+                local particle_vel = -jetpack_velocity + vel:multiply(vector.new(0, 1, 0))
 
                 core.add_particlespawner({
                     amount = num_particles,
                     time = dtime,
                     texture = "star.png",
+                    attached = real_player,
                     texpool = {
                         "star.png^[colorize:red",
                         "star.png^[colorize:blue",
                         "star.png^[colorize:green",
                     },
+                    -- space!!
+                    drag = 0,
                     exptime = { min = 1, max = 2 },
-                    vel = { min = vector.new(-2, -2, -2), max = vector.new(2, 2, 2) },
-                    acc = { min = vel, max = vel * 5 },
+                    -- relative to the player's
+                    vel = { min = particle_vel - vel_within, max = particle_vel + vel_within },
+                    acc = gravity,
                     radius = { min = 0.1, max = 0.3, bias = 1 },
                     glow = 14,
-                    pos = real_player:get_pos(),
                 })
             end
         else
