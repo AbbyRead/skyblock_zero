@@ -295,6 +295,7 @@ core.register_on_joinplayer(function(player)
             night_horizon = "#000000",
             indoors = "#000000",
         },
+        auto_dim_skybox = false
     })
 
     player:set_sun({
