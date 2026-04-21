@@ -328,7 +328,9 @@ end
 core.register_craftitem("sbz_resources:instant_crafting_processor", {
     description = S("Instant Crafting Processor"),
     inventory_image = "creative_crafting_processor.png",
-    info_extra = S("Crafts 100000 items/s, consumes 800Cj.\nThe crafting recipe is a joke. You should not try to get it... but if you want to"),
+    info_extra = S(
+        "Crafts 100000 items/s, consumes 800Cj.\nThe crafting recipe is a joke. You should not try to get it... but if you want to"
+    ),
 })
 core.register_alias(
     "sbz_resources:omega_quantum_black_hole_whatever_crafting_processor",

@@ -102,7 +102,6 @@ function update_hudbar_positions(player, hotbar_size)
             for _, hud_id in pairs(ids) do
                 local elem = player:hud_get(hud_id)
                 if elem and elem.offset then
-
                     -- Conditionally assign a non-zero offset
                     local is_text = (hud_id == ids.text)
                     local is_bar = (hud_id == ids.bar)

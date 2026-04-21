@@ -13,7 +13,8 @@ core.register_on_mods_loaded(function()
         local new_desc = { og_desc }
 
         if v.power_needed or v.info_power_needed or v.info_power_consume then
-            new_desc[#new_desc + 1] = S("Consumes @1 power", (v.power_needed or v.info_power_needed or v.info_power_consume))
+            new_desc[#new_desc + 1] =
+                S("Consumes @1 power", (v.power_needed or v.info_power_needed or v.info_power_consume))
         end
         if v.power_generated or v.info_generated then
             new_desc[#new_desc + 1] = S("Generates @1 power", (v.power_generated or v.info_generated))
@@ -65,7 +66,9 @@ core.register_on_mods_loaded(function()
             new_desc[#new_desc + 1] = S("Logic builders or jumpdrives cannot move this node. (mvps stopper)")
         end
 
-        if v.light_source and v.light_source ~= 0 then new_desc[#new_desc + 1] = S("Light source: @1", v.light_source) end
+        if v.light_source and v.light_source ~= 0 then
+            new_desc[#new_desc + 1] = S("Light source: @1", v.light_source)
+        end
 
         if palettes[v.palette or ""] then new_desc[#new_desc + 1] = S("Can be colored.") end
 

@@ -64,7 +64,10 @@ local function update_player_sound(player)
 
         -- Clean up any completed fade-out from the previous cycle.
         if fading_out[sk] then
-            core.log("verbose", "[amgen] stopping completed fade-out for " .. player_name .. " at " .. core.pos_to_string(gpos))
+            core.log(
+                "verbose",
+                "[amgen] stopping completed fade-out for " .. player_name .. " at " .. core.pos_to_string(gpos)
+            )
             core.sound_stop(fading_out[sk])
             fading_out[sk] = nil
         end
@@ -72,24 +75,41 @@ local function update_player_sound(player)
         if sounds[sk] then
             -- Sound already playing: fade out if player has left range.
             if not in_range then
-                core.log("verbose", "[amgen] " .. player_name .. " left range of generator at " .. core.pos_to_string(gpos) .. ", fading out")
+                core.log(
+                    "verbose",
+                    "[amgen] "
+                        .. player_name
+                        .. " left range of generator at "
+                        .. core.pos_to_string(gpos)
+                        .. ", fading out"
+                )
                 core.sound_fade(sounds[sk], 1.2, 0.0)
                 fading_out[sk] = sounds[sk]
                 sounds[sk] = nil
             end
         elseif in_range then
             -- Player has entered range: start sound with fade-in.
-            core.log("verbose", "[amgen] " .. player_name .. " entered range of generator at " .. core.pos_to_string(gpos) .. ", starting sound")
+            core.log(
+                "verbose",
+                "[amgen] "
+                    .. player_name
+                    .. " entered range of generator at "
+                    .. core.pos_to_string(gpos)
+                    .. ", starting sound"
+            )
             local handle = core.sound_play({ name = "sbz_amgen_loop", gain = 1.0, fade = 0.5 }, {
-                    pos = gpos,
-                    to_player = player_name,
-                    max_hear_distance = HEAR_RADIUS,
-                    loop = true,
-                })
-                if handle then
-                    sounds[sk] = handle
-                else
-                    core.log("warning", "[amgen] sound_play returned nil for " .. player_name .. " at " .. core.pos_to_string(gpos))
+                pos = gpos,
+                to_player = player_name,
+                max_hear_distance = HEAR_RADIUS,
+                loop = true,
+            })
+            if handle then
+                sounds[sk] = handle
+            else
+                core.log(
+                    "warning",
+                    "[amgen] sound_play returned nil for " .. player_name .. " at " .. core.pos_to_string(gpos)
+                )
             end
         end
     end

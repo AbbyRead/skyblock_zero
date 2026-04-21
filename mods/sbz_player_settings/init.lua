@@ -29,31 +29,33 @@ local buttons = {
         display_name = S("HUD/Inventory"),
         name = "hud",
         get_formspec = function(player, _)
-        local meta = player:get_meta()
-        -- Get the current state (default to 1 row if not set)
-        local is_double = meta:get_int("hotbar_rows") == 2 and "true" or "false"
+            local meta = player:get_meta()
+            -- Get the current state (default to 1 row if not set)
+            local is_double = meta:get_int("hotbar_rows") == 2 and "true" or "false"
 
-        local fs = {
-            sbz_api.ui.box(0.4, 0.4, 19, 19.2),
-            "container[0.6,1]",
+            local fs = {
+                sbz_api.ui.box(0.4, 0.4, 19, 19.2),
+                "container[0.6,1]",
 
-            ("checkbox[0,0;autohide_hp;Autohide HP;%s]"):format(meta:get_int("no_autohide_hp") == 1 and "false" or "true"),
+                ("checkbox[0,0;autohide_hp;Autohide HP;%s]"):format(
+                    meta:get_int("no_autohide_hp") == 1 and "false" or "true"
+                ),
 
-            -- Hotbar Size field
-            "field_close_on_enter[hotbar_size;false]",
-            "field_enter_after_edit[hotbar_size;true]",
-            sbz_api.ui.field(0, 1.5, 5, 1, "hotbar_size", "Hotbar Slots", player:hud_get_hotbar_itemcount()),
+                -- Hotbar Size field
+                "field_close_on_enter[hotbar_size;false]",
+                "field_enter_after_edit[hotbar_size;true]",
+                sbz_api.ui.field(0, 1.5, 5, 1, "hotbar_size", "Hotbar Slots", player:hud_get_hotbar_itemcount()),
 
-            -- Specify if hotbar is double (since that's a client-side detail unavailable to the server)
-            ("checkbox[6,2.0;cb_double_row;Raise Damage/Breath Bars;%s]"):format(is_double),
+                -- Specify if hotbar is double (since that's a client-side detail unavailable to the server)
+                ("checkbox[6,2.0;cb_double_row;Raise Damage/Breath Bars;%s]"):format(is_double),
 
-            "field_close_on_enter[zoom_fov;false]",
-            "field_enter_after_edit[zoom_fov;true]",
-            sbz_api.ui.field(0, 3.5, 8, 1, "zoom_fov", "Zoom FOV", player:get_properties().zoom_fov),
+                "field_close_on_enter[zoom_fov;false]",
+                "field_enter_after_edit[zoom_fov;true]",
+                sbz_api.ui.field(0, 3.5, 8, 1, "zoom_fov", "Zoom FOV", player:get_properties().zoom_fov),
 
-            "container_end[]",
-        }
-        return table.concat(fs)
+                "container_end[]",
+            }
+            return table.concat(fs)
         end,
     },
     {

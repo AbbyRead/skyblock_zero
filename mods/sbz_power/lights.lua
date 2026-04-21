@@ -26,7 +26,9 @@ sbz_api.register_stateful_machine("sbz_power:powered_lamp", {
 -- i used that to help with the registration
 core.register_node("sbz_power:funny_air", {
     description = S("Funny air (YOU HACKER YOU!!!!)"),
-    info_extra = S("You weren't technically supposed to obtain this but you can, if you have added some mod soup on top of this."),
+    info_extra = S(
+        "You weren't technically supposed to obtain this but you can, if you have added some mod soup on top of this."
+    ),
     drawtype = "airlike",
     paramtype = "light",
     -- drop = "" -- nope, intentionally commented out hehehehe, technic did the same thing, i mean this isnt a mod soup so you probably wont be able to obtain it but like yea, heheheheehe

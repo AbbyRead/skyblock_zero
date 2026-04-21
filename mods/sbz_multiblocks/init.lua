@@ -69,7 +69,9 @@ function multiblocks.form_multiblock(pos, schem)
         if not node then
             return {
                 success = false,
-                errmsg = S("Congratulations! You got a very rare error, are you proud of yourself... for trying to form a multiblock in un-generated terrain/world border hoping it would crash the game"),
+                errmsg = S(
+                    "Congratulations! You got a very rare error, are you proud of yourself... for trying to form a multiblock in un-generated terrain/world border hoping it would crash the game"
+                ),
             }
         end
         if schem.categories[node_match] then
@@ -121,9 +123,12 @@ function multiblocks.form_multiblock(pos, schem)
             if controller_pos and core.hash_node_position(controller_pos) ~= core.hash_node_position(ipos) then
                 return {
                     success = false,
-                    errmsg = S("Cannot wallshare with ") .. node.name .. ", other controller is at " .. vector.to_string(
-                        controller_pos
-                    ) .. ", problematic position: " .. vector.to_string(ipos),
+                    errmsg = S("Cannot wallshare with ")
+                        .. node.name
+                        .. ", other controller is at "
+                        .. vector.to_string(controller_pos)
+                        .. ", problematic position: "
+                        .. vector.to_string(ipos),
                 }
             end
         end
