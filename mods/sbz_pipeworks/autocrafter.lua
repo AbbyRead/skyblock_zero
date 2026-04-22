@@ -661,6 +661,8 @@ core.register_node("pipeworks:autocrafter", {
             crafts_succeeded = gi - 1 -- last craft failed
         end
 
+        if crafts_succeeded > 0 then list_cache.data[h(pos)] = inv:get_list("src") end
+
         local usage_percent = 0
         if max_crafts > 0 then usage_percent = math.floor((crafts_succeeded / max_crafts) * 100) end
 
