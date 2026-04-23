@@ -6,7 +6,7 @@ local function transform_texture_name(tex, is_incomplete)
         addon = "x.png" -- dummy
     end
     if type(tex) == "string" then
-        local texmod = pcall(modlib.core.texmod.read_string, addon .. tex, true) -- literally the only reason i went out of my way to use modlib lol, this hopefully SHOULDNT crash clients (should throw an error)
+        local texmod = pcall(modlib.minetest.texmod.read_string, addon .. tex, true) -- literally the only reason i went out of my way to use modlib lol, this hopefully SHOULDNT crash clients (should throw an error)
         if texmod == false then
             return ""
         else
