@@ -86,7 +86,7 @@ end
 
 local function load()
     local room_areastore_path = save_path .. "areastore"
---     if not core.path_exists(room_areastore_path) then return end
+    if not core.path_exists(room_areastore_path) then return end
     room_areastore:from_file(room_areastore_path)
     local data_file_path = save_path .. "data"
     local data_file, errmsg = io.open(data_file_path)
