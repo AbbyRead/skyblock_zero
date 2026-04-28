@@ -25,12 +25,13 @@ local S = core.get_translator("sbz_area_containers")
 ---======================----
 
 local mapgen_limit = assert(tonumber(core.settings:get("mapgen_limit")) - 200) -- mapgen_limit is not entirely accurate
-local rooms_y_level = -20000
+local rooms_y_level = -15000
+local min_rooms_y_level = -28000
 
-local room_size = vector.new(16, 16, 16)
-local room_exit_pos = vector.new(2, 2, 0)
-local room_power_input_pos = vector.new(room_size.x - 3, 2, 0)
-local room_spawn_pos = vector.new(2, 1, 1)
+local base_room_size = vector.new(16, 16, 16)
+local base_room_exit_pos = vector.new(2, 2, 0)
+local base_room_power_input_pos = vector.new(base_room_size.x - 3, 2, 0)
+local base_room_spawn_pos = vector.new(2, 1, 1)
 local save_interval = 100 -- in seconds
 local max_areas_per_player = 100
 
@@ -56,19 +57,18 @@ end
 
 -- Area in the world reserved for rooms
 local room_world_area = {
-    min = vector.new(-mapgen_limit, -mapgen_limit, -mapgen_limit),
+    min = vector.new(-mapgen_limit, min_rooms_y_level, -mapgen_limit),
     max = vector.new(mapgen_limit, rooms_y_level, mapgen_limit),
 }
-room_world_area.min = multiply_vector(vector.floor(divide_vector(room_world_area.min, room_size)), room_size)
-room_world_area.max = multiply_vector(vector.floor(divide_vector(room_world_area.max, room_size)), room_size)
+
 
 ---======================----
 -- === SAVING/LOADING === ---
 ---======================----
 
-local room_areastore = AreaStore()
-local player_container_ids = {}
-local room_container_links = {}
+room_areastore = AreaStore()
+player_container_ids = {}
+room_container_links = {}
 
 -- WARN: saving of areas may be unreliable and is relying on experimental luanti stuff (areastore:to_file), have backups!
 
@@ -86,7 +86,7 @@ end
 
 local function load()
     local room_areastore_path = save_path .. "areastore"
-    if not core.path_exists(room_areastore_path) then return end
+--     if not core.path_exists(room_areastore_path) then return end
     room_areastore:from_file(room_areastore_path)
     local data_file_path = save_path .. "data"
     local data_file, errmsg = io.open(data_file_path)
@@ -133,8 +133,9 @@ function sbz_api.activate_safetynet(player_name, pos)
     return true
 end
 
-local function get_new_room_pos()
+local function get_new_room_pos(room_world_area, room_size)
     local pos
+
 
     for _ = 1, 10 do
         pos = multiply_vector(
@@ -156,13 +157,30 @@ local function is_connected_id(id)
     if link == nil then return false end
     local pos = core.get_position_from_hash(link)
     if pos == nil then return false end
-    if sbz_api.get_or_load_node(pos).name ~= "sbz_area_containers:room_container" then return false end
+    if core.get_item_group(sbz_api.get_or_load_node(pos).name, "container_link") ~= 1 then return false end
     local meta = core.get_meta(pos)
     if meta:get_int("id") ~= id then return false end
     return true
 end
 
-function sbz_area_containers.new_room(player_name)
+function sbz_area_containers.new_room(player_name, data)
+
+    local room_size = data.room_size
+    local room_spawn_pos = data.room_spawn_pos
+
+    local room_world_area = {
+    min = vector.new(-mapgen_limit, min_rooms_y_level, -mapgen_limit),
+    max = vector.new(mapgen_limit, rooms_y_level, mapgen_limit),
+    }
+    room_world_area.min = multiply_vector(vector.floor(divide_vector(room_world_area.min, room_size)), room_size)
+    room_world_area.max = multiply_vector(vector.floor(divide_vector(room_world_area.max, room_size)), room_size)
+
+
+--     if any of theese are nil they should not spawn
+    local room_exit_pos = data.room_exit_pos
+    local room_power_input_pos = data.room_power_input_pos
+
+
     local container_ids = player_container_ids[player_name] or {}
     if #container_ids >= max_areas_per_player then
         core.chat_send_player(player_name, (S("You may only have %s areas")):format(max_areas_per_player))
@@ -175,7 +193,7 @@ function sbz_area_containers.new_room(player_name)
         if not is_connected_id(id) then return id end -- recycled! (the user will be surprised if we don't document this xD)
     end
 
-    local pos = get_new_room_pos()
+    local pos = get_new_room_pos(room_world_area, room_size)
     if not pos then return false end
     local maxpos = vector.subtract(vector.add(pos, room_size), 1)
     local id = room_areastore:insert_area(pos, maxpos, "")
@@ -192,13 +210,16 @@ function sbz_area_containers.new_room(player_name)
             end
         end
     end
-    core.set_node(vector.add(pos, room_exit_pos), { name = "sbz_area_containers:room_exit" })
-    core.set_node(vector.add(pos, room_power_input_pos), { name = "sbz_area_containers:power_input" })
-
+    if room_exit_pos ~= nil then
+        core.set_node(vector.add(pos, room_exit_pos), { name = "sbz_area_containers:room_exit" })
+    end
+    if room_power_input_pos ~= nil then
+        core.set_node(vector.add(pos, room_power_input_pos), { name = "sbz_area_containers:power_input" })
+    end
     return id
 end
 
-function sbz_area_containers.teleport_to_room(player, id)
+function sbz_area_containers.teleport_to_room(player, id, room_size,room_spawn_pos)
     local room = room_areastore:get_area(id, true, false)
     if not room then return end
 
@@ -343,7 +364,7 @@ core.register_node("sbz_area_containers:room_container", {
     tiles = { "room_container.png" },
     paramtype = "light",
     light_source = 14,
-    groups = { matter = 1, pipe_connects = 1, pipe_conducts = 1, sbz_power_teleporter = 1 },
+    groups = { matter = 1, pipe_connects = 1, pipe_conducts = 1, sbz_power_teleporter = 1 ,container_link = 1},
     sounds = {
         footstep = { name = "gen_doot_small", gain = 0.1, pitch = 0.2, fade = 0.0 },
         dig = { name = "gen_muffled_boop_short", gain = 1.0, pitch = 1.0, fade = 0.0 },
@@ -353,7 +374,8 @@ core.register_node("sbz_area_containers:room_container", {
     connects_to = { "sbz_power:power_pipe", "group:sbz_machine" },
     after_place_node = function(pos, placer)
         local meta = core.get_meta(pos)
-        local id = sbz_area_containers.new_room(placer:get_player_name())
+        local data = { room_size = base_room_size , room_exit_pos = base_room_exit_pos , room_power_input_pos = base_room_power_input_pos , room_spawn_pos = base_room_spawn_pos}
+        local id = sbz_area_containers.new_room(placer:get_player_name(), data)
         if id ~= false then
             meta:set_int("linked", 1)
             -- meta:set_string('infotext', 'Linked with room #' .. id) -- not useful
@@ -365,7 +387,7 @@ core.register_node("sbz_area_containers:room_container", {
     end,
     on_rightclick = function(pos, _, clicker)
         local meta = core.get_meta(pos)
-        if meta:get_int("linked") == 1 then sbz_area_containers.teleport_to_room(clicker, meta:get_int("id")) end
+        if meta:get_int("linked") == 1 then sbz_area_containers.teleport_to_room(clicker, meta:get_int("id"), base_room_size, base_room_spawn_pos) end
     end,
     on_movenode = function(oldpos, pos)
         local oldhash = core.hash_node_position(oldpos)
@@ -386,6 +408,10 @@ core.register_node("sbz_area_containers:room_container", {
         return vector.add(room.min, room_power_input_pos)
     end,
 })
+
+
+
+
 
 do -- Area Container Room Container recipe scope
     local Room_Container = "sbz_area_containers:room_container"
@@ -421,3 +447,4 @@ mesecon.register_mvps_stopper("sbz_area_containers:wall")
 mesecon.register_mvps_stopper("sbz_area_containers:power_input")
 mesecon.register_mvps_stopper("sbz_area_containers:room_exit")
 -- entry point does not need to be a stopper
+
