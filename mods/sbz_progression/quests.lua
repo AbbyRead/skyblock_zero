@@ -79,7 +79,7 @@ sbz_api.register_quest({
         .. "- theidealist\n"
         .. "- birdlover32767\n"
         .. '- ACorp "0 coolant - not great, not terrible"\n'
-        .. "- lnee\n"
+        .. '- lnee "Don\'t balance out the fun in a game."\n'
         .. "- The4codeblocks\n"
         .. "- watilin\n"
         .. "- Aredron\n"
