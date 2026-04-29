@@ -200,12 +200,16 @@ function sbz_area_containers.new_room(player_name, data)
     player_container_ids[player_name] = container_ids
     container_ids[#container_ids + 1] = id
 
-    core.load_area(pos, maxpos)
-    for z = pos.z, maxpos.z do
-        for y = pos.y, maxpos.y do
-            for x = pos.x, maxpos.x do
-                if x == pos.x or x == maxpos.x or y == pos.y or y == maxpos.y or z == pos.z or z == maxpos.z then
-                    core.set_node(vector.new(x, y, z), { name = "sbz_area_containers:wall" })
+    if data.generate_area ~= nil then data.generate_area(pos, maxpos) end
+
+    if data.generate_walls ~= false then
+        core.load_area(pos, maxpos)
+        for z = pos.z, maxpos.z do
+            for y = pos.y, maxpos.y do
+                for x = pos.x, maxpos.x do
+                    if x == pos.x or x == maxpos.x or y == pos.y or y == maxpos.y or z == pos.z or z == maxpos.z then
+                        core.set_node(vector.new(x, y, z), { name = "sbz_area_containers:wall" })
+                    end
                 end
             end
         end
