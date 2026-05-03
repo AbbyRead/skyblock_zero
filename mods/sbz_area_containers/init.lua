@@ -1,6 +1,7 @@
 --[[
     sbz_area_containers - Implements "area containers" for Skyblock: Zero
     Copyright (C) 2026 frogTheSecond
+    Copyright (C) 2026 lnee
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -66,9 +67,11 @@ local room_world_area = {
 -- === SAVING/LOADING === ---
 ---======================----
 
-room_areastore = AreaStore()
-player_container_ids = {}
-room_container_links = {}
+sbz_room_containers = {
+    room_areastore = AreaStore(),
+    player_container_ids = {},
+    room_container_links = {},
+}
 
 -- WARN: saving of areas may be unreliable and is relying on experimental luanti stuff (areastore:to_file), have backups!
 
@@ -76,8 +79,8 @@ local WP = core.get_worldpath()
 local save_path = WP .. "/sbz_area_containers_"
 
 local function save()
-    room_areastore:to_file(save_path .. "areastore") -- i am not using core.serialize on areastore:to_string because that will uhh, that may 2x the file size probably and take too long
-    local data = { player_container_ids = player_container_ids, room_container_links = room_container_links }
+    sbz_room_containers.room_areastore:to_file(save_path .. "areastore") -- i am not using core.serialize on areastore:to_string because that will uhh, that may 2x the file size probably and take too long
+    local data = { player_container_ids = sbz_room_containers.player_container_ids, room_container_links = sbz_room_containers.room_container_links }
     local serialized = core.serialize(data)
     if not core.safe_file_write(save_path .. "data", serialized) then
         core.log("error", "Failed to save sbz_area_containers rooms!")
@@ -87,7 +90,7 @@ end
 local function load()
     local room_areastore_path = save_path .. "areastore"
     if not core.path_exists(room_areastore_path) then return end
-    room_areastore:from_file(room_areastore_path)
+    sbz_room_containers.room_areastore:from_file(room_areastore_path)
     local data_file_path = save_path .. "data"
     local data_file, errmsg = io.open(data_file_path)
     if not data_file then
@@ -99,8 +102,8 @@ local function load()
     data_file:close()
 
     if data then
-        player_container_ids = data.player_container_ids
-        room_container_links = data.room_container_links
+        sbz_room_containers.player_container_ids = data.player_container_ids
+        sbz_room_containers.room_container_links = data.room_container_links
     end
 end
 load()
@@ -122,13 +125,13 @@ end)
 
 ---@diagnostic disable-next-line: lowercase-global
 sbz_area_containers = {}
-sbz_area_containers.areasstore = room_areastore
-sbz_area_containers.player_container_ids = player_container_ids
+sbz_area_containers.areasstore = sbz_room_containers.room_areastore
+sbz_area_containers.player_container_ids = sbz_room_containers.player_container_ids
 
 local old_activate_safetynet = sbz_api.activate_safetynet
 function sbz_api.activate_safetynet(player_name, pos)
     if old_activate_safetynet(player_name, pos) == false then return false end
-    local rooms = room_areastore:get_areas_for_pos(pos, false, false)
+    local rooms = sbz_room_containers.room_areastore:get_areas_for_pos(pos, false, false)
     if next(rooms) then return false end
     return true
 end
@@ -146,14 +149,14 @@ local function get_new_room_pos(room_world_area, room_size)
             room_size
         )
         ---@diagnostic disable-next-line: param-type-mismatch
-        if not (next(room_areastore:get_areas_for_pos(pos, false, false)) or core.is_protected(pos, "")) then break end
+        if not (next(sbz_room_containers.room_areastore:get_areas_for_pos(pos, false, false)) or core.is_protected(pos, "")) then break end
     end
     if not pos then return false end
     return pos
 end
 
 local function is_connected_id(id)
-    local link = room_container_links[id]
+    local link = sbz_room_containers.room_container_links[id]
     if link == nil then return false end
     local pos = core.get_position_from_hash(link)
     if pos == nil then return false end
@@ -181,7 +184,7 @@ function sbz_area_containers.new_room(player_name, data)
     local room_power_input_pos = data.room_power_input_pos
 
 
-    local container_ids = player_container_ids[player_name] or {}
+    local container_ids = sbz_room_containers.player_container_ids[player_name] or {}
     if #container_ids >= max_areas_per_player then
         core.chat_send_player(player_name, (S("You may only have %s areas")):format(max_areas_per_player))
         return false
@@ -196,19 +199,19 @@ function sbz_area_containers.new_room(player_name, data)
     local pos = get_new_room_pos(room_world_area, room_size)
     if not pos then return false end
     local maxpos = vector.subtract(vector.add(pos, room_size), 1)
-    local id = room_areastore:insert_area(pos, maxpos, "")
-    player_container_ids[player_name] = container_ids
+    local id = sbz_room_containers.room_areastore:insert_area(pos, maxpos, "")
+    sbz_room_containers.player_container_ids[player_name] = container_ids
     container_ids[#container_ids + 1] = id
 
     if data.generate_area ~= nil then data.generate_area(pos, maxpos) end
 
-    if data.generate_walls ~= false then
+    if data.wall_block ~= nil then
         core.load_area(pos, maxpos)
         for z = pos.z, maxpos.z do
             for y = pos.y, maxpos.y do
                 for x = pos.x, maxpos.x do
                     if x == pos.x or x == maxpos.x or y == pos.y or y == maxpos.y or z == pos.z or z == maxpos.z then
-                        core.set_node(vector.new(x, y, z), { name = "sbz_area_containers:wall" })
+                        core.set_node(vector.new(x, y, z), { name = data.wall_block })
                     end
                 end
             end
@@ -223,24 +226,26 @@ function sbz_area_containers.new_room(player_name, data)
     return id
 end
 
-function sbz_area_containers.teleport_to_room(player, id, room_size,room_spawn_pos)
-    local room = room_areastore:get_area(id, true, false)
+function sbz_area_containers.teleport_to_room(player, id, room_size,room_spawn_pos , entry_point)
+    local room = sbz_room_containers.room_areastore:get_area(id, true, false)
     if not room then return end
 
-    local entrypoints_in_room = core.find_nodes_in_area(room.min, room.max, "sbz_area_containers:entry_point")
-    if #entrypoints_in_room > 0 then
-        for _, pos in pairs(entrypoints_in_room) do
-            if
-                sbz_api.is_air(vector.add(pos, vector.new(0, 1, 0)))
-                and sbz_api.is_air(vector.add(pos, vector.new(0, 2, 0)))
-                and sbz_api.is_air(vector.add(pos, vector.new(0, 3, 0)))
-            then
-                player:set_pos(vector.add(pos, vector.new(0, 1, 0)))
-                return
+--     if there is no entry point set don't try to teleport to one
+    if entry_point ~= nil then
+        local entrypoints_in_room = core.find_nodes_in_area(room.min, room.max, entry_point)
+        if #entrypoints_in_room > 0 then
+            for _, pos in pairs(entrypoints_in_room) do
+                if
+                    sbz_api.is_air(vector.add(pos, vector.new(0, 1, 0)))
+                    and sbz_api.is_air(vector.add(pos, vector.new(0, 2, 0)))
+                    and sbz_api.is_air(vector.add(pos, vector.new(0, 3, 0)))
+                then
+                    player:set_pos(vector.add(pos, vector.new(0, 1, 0)))
+                    return
+                end
             end
         end
     end
-
     local relative_spawn_pos, i, success = room_spawn_pos, 0, false
     local room_min_pos = room.min
 
@@ -259,11 +264,11 @@ function sbz_area_containers.teleport_to_room(player, id, room_size,room_spawn_p
 end
 
 function sbz_area_containers.exit_room(pos, player)
-    local ids = room_areastore:get_areas_for_pos(pos, true, false)
+    local ids = sbz_room_containers.room_areastore:get_areas_for_pos(pos, true, false)
     if not next(ids) then return end
     local id = next(ids) -- if there are multiple ids the code has a problem, i won't concern myself with such things hovewer
 
-    local pos = core.get_position_from_hash(room_container_links[id])
+    local pos = core.get_position_from_hash(sbz_room_containers.room_container_links[id])
     if not pos then return end
     player:set_pos(vector.add(pos, vector.new(0, 1, 0)))
 end
@@ -327,7 +332,7 @@ core.register_node(
             place = { name = "gen_boop", gain = 1.0, pitch = 1.0, fade = 0.0 },
         },
         _sbz_power_teleport = function(pos)
-            local ids = room_areastore:get_areas_for_pos(pos, true, false)
+            local ids = sbz_room_containers.room_areastore:get_areas_for_pos(pos, true, false)
             if not next(ids) then return end
             local id, room = next(ids)
 
@@ -378,12 +383,19 @@ core.register_node("sbz_area_containers:room_container", {
     connects_to = { "sbz_power:power_pipe", "group:sbz_machine" },
     after_place_node = function(pos, placer)
         local meta = core.get_meta(pos)
-        local data = { room_size = base_room_size , room_exit_pos = base_room_exit_pos , room_power_input_pos = base_room_power_input_pos , room_spawn_pos = base_room_spawn_pos}
+        local data = {
+            room_size = base_room_size,
+            room_exit_pos = base_room_exit_pos,
+            room_power_input_pos = base_room_power_input_pos,
+            room_spawn_pos = base_room_spawn_pos,
+            wall_block = "sbz_area_containers:wall",
+
+        }
         local id = sbz_area_containers.new_room(placer:get_player_name(), data)
         if id ~= false then
             meta:set_int("linked", 1)
             -- meta:set_string('infotext', 'Linked with room #' .. id) -- not useful
-            room_container_links[id] = core.hash_node_position(pos)
+            sbz_room_containers.room_container_links[id] = core.hash_node_position(pos)
             meta:set_int("id", id)
         else
             meta:set_string("infotext", "Something went wrong when creating the room, so this points to nothing")
@@ -391,13 +403,13 @@ core.register_node("sbz_area_containers:room_container", {
     end,
     on_rightclick = function(pos, _, clicker)
         local meta = core.get_meta(pos)
-        if meta:get_int("linked") == 1 then sbz_area_containers.teleport_to_room(clicker, meta:get_int("id"), base_room_size, base_room_spawn_pos) end
+        if meta:get_int("linked") == 1 then sbz_area_containers.teleport_to_room(clicker, meta:get_int("id"), base_room_size, base_room_spawn_pos , "sbz_area_containers:entry_point") end
     end,
     on_movenode = function(oldpos, pos)
         local oldhash = core.hash_node_position(oldpos)
-        for k, v in pairs(room_container_links) do
+        for k, v in pairs(sbz_room_containers.room_container_links) do
             if v == oldhash then
-                room_container_links[k] = core.hash_node_position(pos)
+                sbz_room_containers.room_container_links[k] = core.hash_node_position(pos)
                 break
             end
         end
@@ -407,7 +419,7 @@ core.register_node("sbz_area_containers:room_container", {
         local meta = core.get_meta(pos)
         if meta:get_int("linked") ~= 1 then return end
         local id = meta:get_int("id")
-        local room = room_areastore:get_area(id, true, false)
+        local room = sbz_room_containers.room_areastore:get_area(id, true, false)
         if not room then return end
         return vector.add(room.min, room_power_input_pos)
     end,
