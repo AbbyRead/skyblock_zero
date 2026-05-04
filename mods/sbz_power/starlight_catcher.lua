@@ -52,51 +52,94 @@ local wallmounted_to_dir = {
 
 -- i attempted to optimize this function as much as i possibly could
 
-local stack = {} -- attempt to optimize GC
-local assemble_network = function(start_pos)
-    local seen = {}
-    local net_id = get_next_net_id()
-    local amount = -1 -- hacky i know
+local jobs = {} -- Active coroutines
+local job_progress = {}
 
-    pos2network[h(start_pos)] = net_id
-    ---@type number
-    local index = 0
+local function assemble_network_coroutine(start_pos)
+    -- This is the best possible value, source: https://i-made-it.up
+    local batch_size = 2048
 
-    index = index + 1
-    stack[index] = start_pos
+    local h_origin = h(start_pos)
+    local seen = {[h_origin] = true}
+    local members = {h_origin}
+    local nodes_processed = 0
 
-    local h_start_pos = h(start_pos)
-    local get_or_load_node = sbz_api.get_or_load_node
-    while index > 0 do
-        local pos = stack[index]
-        index = index - 1
-        local hpos = h(pos)
-        if not seen[hpos] then
-            seen[hpos] = true
-            local node = get_or_load_node(pos)
-            local nodename = node.name
-            if nodename == "sbz_power:starlight_catcher" or hpos == h_start_pos then
-                amount = amount + 1
-                pos2network[hpos] = net_id
+    local stack = {}
+    local amount = 0
 
-                for i = 0, 5 do
-                    local dir = wallmounted_to_dir[i]
-                    local ipos = {
-                        x = dir[1] + pos.x,
-                        y = dir[2] + pos.y,
-                        z = dir[3] + pos.z,
-                    }
-                    index = index + 1
-                    stack[index] = ipos
+    for i = 0, 5 do
+        local dir = wallmounted_to_dir[i]
+        local np = vector.offset(start_pos, dir[1], dir[2], dir[3])
+        local nh = h(np)
+        seen[nh] = true
+        table.insert(stack, np)
+        table.insert(members, nh)
+    end
+
+    -- 1: Flood Fill
+    while #stack > 0 do
+        local pos = table.remove(stack)
+        local node = sbz_api.get_or_load_node(pos)
+
+        local is_catcher = (node.name == "sbz_power:starlight_catcher")
+        local is_converter = (node.name == "sbz_power:photon_energy_converter")
+
+        if is_catcher then
+            amount = amount + 1
+
+            for i = 0, 5 do
+                local dir = wallmounted_to_dir[i]
+                local np = vector.offset(pos, dir[1], dir[2], dir[3])
+                local nh = h(np)
+                if not seen[nh] then
+                    seen[nh] = true
+                    table.insert(stack, np)
+                    table.insert(members, nh)
                 end
-            elseif nodename == "sbz_power:photon_energy_converter" and hpos ~= h_start_pos then
-                return -1
+            end
+        elseif is_converter then
+            -- Found another converter! Conflict!!!
+            networks["FAILED_" .. h_origin] = string.format("@(%d %d %d)", pos.x, pos.y, pos.z)
+            return
+        end
+
+        nodes_processed = nodes_processed + 1
+        if nodes_processed >= batch_size then
+            nodes_processed = 0
+            job_progress[h_origin] = amount
+            coroutine.yield()
+        end
+    end
+
+    -- 2: Mapping
+    local net_id = get_next_net_id()
+    networks[net_id] = amount
+
+    for i, hash in ipairs(members) do
+        pos2network[hash] = net_id
+        if i % 10000 == 0 then coroutine.yield() end
+    end
+
+    job_progress[h_origin] = nil
+end
+
+core.register_globalstep(function(dtime)
+    for hpos, co in pairs(jobs) do
+        if coroutine.status(co) == "dead" then
+            jobs[hpos] = nil
+        else
+            local ok, err = coroutine.resume(co)
+            if not ok then
+                core.log("error", "Network Coroutine Error: " .. tostring(err))
+                jobs[hpos] = nil
+                job_progress[hpos] = nil
+            -- AGAIN after resuming to clear it immediately
+            elseif coroutine.status(co) == "dead" then
+                jobs[hpos] = nil
             end
         end
     end
-    networks[net_id] = amount
-    return net_id
-end
+end)
 
 sbz_api.register_generator("sbz_power:photon_energy_converter", {
     description = S("Photon-Energy Converter"),
@@ -108,19 +151,36 @@ sbz_api.register_generator("sbz_power:photon_energy_converter", {
         "photon_energy_converter.png",
     },
     groups = { matter = 1 },
-    action = function(pos, node, meta, supply, demand)
-        local net_id = pos2network[h(pos)]
-        if not net_id or not networks[net_id] then
-            net_id = assemble_network(pos)
-            if net_id == -1 then
-                meta:set_string("infotext", "Can't have 2 photon-energy converters. Remove this one.")
-                return 0
-            end
-        end
-        meta:set_string("infotext", "Generating " .. networks[net_id] .. "Cj")
+action = function(pos, node, meta, supply, demand)
+    local hpos = h(pos)
+    local net_id = pos2network[hpos]
 
+    -- 1. Conflict?
+    if networks["FAILED_" .. hpos] then
+        meta:set_string("infotext", "Error: Multiple Converters detected!\n(Job System Idle)\nOther converter found at: " .. networks["FAILED_" .. hpos])
+        return 0
+    end
+
+    -- 2. Finished?
+    if net_id and networks[net_id] then
+      meta:set_string("infotext", "Generating " .. string.format(networks[net_id]) .. "\nNet ID: " .. net_id)
         return networks[net_id]
-    end,
+    end
+
+    -- 3. Growing
+    if jobs[hpos] then
+        local current_power = job_progress[hpos] or 0
+        meta:set_string("infotext", string.format("Calibrating...\nProgress: " .. sbz_api.format_power(current_power)))
+        return current_power
+    end
+
+    -- 4. Start job if nothing is happening
+    jobs[hpos] = coroutine.create(function()
+        assemble_network_coroutine(pos)
+    end)
+
+    return 0
+end,
     on_construct = remove_nets,
     on_destruct = remove_nets,
 })
