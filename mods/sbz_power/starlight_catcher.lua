@@ -117,7 +117,6 @@ local function assemble_network_coroutine(start_pos)
 
     for i, hash in ipairs(members) do
         pos2network[hash] = net_id
-        if i % 10000 == 0 then coroutine.yield() end
     end
 
     job_progress[h_origin] = nil
