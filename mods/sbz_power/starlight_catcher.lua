@@ -134,7 +134,7 @@ core.register_globalstep(function(dtime)
         else
             local ok, err = coroutine.resume(co)
             if not ok then
-                core.log("error", "Network Coroutine Error: " .. tostring(err))
+                core.log("error", "Starlight catcher network Coroutine Error: " .. tostring(err))
                 jobs[hpos] = nil
                 job_progress[hpos] = nil
             -- AGAIN after resuming to clear it immediately
@@ -161,7 +161,7 @@ action = function(pos, node, meta, supply, demand)
 
     -- 1. Conflict?
     if networks["FAILED_" .. hpos] then
-        meta:set_string("infotext", "Error: Multiple Converters detected!\n(Job System Idle)\nOther converter found at: " .. networks["FAILED_" .. hpos])
+        meta:set_string("infotext", "Error: Another converter detected!\nOther converter found at: " .. networks["FAILED_" .. hpos])
         return 0
     end
 
