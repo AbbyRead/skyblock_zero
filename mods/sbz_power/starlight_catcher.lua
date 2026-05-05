@@ -60,12 +60,9 @@ local wallmounted_to_dir = {
 
 -- i attempted to optimize this function as much as i possibly could
 
-local jobs = {} -- Active coroutines
-local job_progress = {}
-
 local function assemble_network_coroutine(start_pos)
     -- This is the best possible value, source: https://i-made-it.up
-    local batch_size = 2048
+    local batch_size = 16384
 
     local h_origin = h(start_pos)
     local seen = {[h_origin] = true}
