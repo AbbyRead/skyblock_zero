@@ -189,6 +189,21 @@ end,
     on_destruct = remove_nets,
 })
 
+-- FIXME?: why dis not work the way I want it to?
+mesecon.register_on_mvps_move(function(moved_nodes)
+    for i = 1, #moved_nodes do
+        local moved_node = moved_nodes[i]
+        if moved_node.name == "sbz_power:photon_energy_converter" then
+            local oldpos = moved_node.oldpos
+            remove_nets(oldpos)
+
+            local pos = moved_node.pos
+            local hpos = h(pos)
+            remove_nets(pos)
+        end
+    end
+end)
+
 do -- Photon Energy Converter recipe scope
     local Photon_Energy_Converter = "sbz_power:photon_energy_converter"
     local SC = "sbz_power:starlight_catcher"
