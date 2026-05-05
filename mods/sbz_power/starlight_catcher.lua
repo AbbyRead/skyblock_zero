@@ -2,6 +2,8 @@ local S = core.get_translator("sbz_power")
 
 local pos2network = {}
 local networks = {}
+local jobs = {} -- Active coroutines
+local job_progress = {}
 
 local max_net_id = 0
 local function get_next_net_id()
@@ -12,12 +14,18 @@ end
 local h = core.hash_node_position
 
 local remove_nets = function(pos)
+    local hpos = h(pos)
+
+    jobs[hpos] = nil
+    job_progress[hpos] = nil
+    networks["FAILED_" .. hpos] = nil
     iterate_around_pos(pos, function(ipos, dir)
-        if pos2network[h(ipos)] then
-            local net = pos2network[h(ipos)]
+        local hash = h(ipos)
+        if pos2network[hash] then
+            local net = pos2network[hash]
             networks[net] = nil
         end
-        pos2network[h(ipos)] = nil
+        pos2network[hash] = nil
     end)
 end
 
