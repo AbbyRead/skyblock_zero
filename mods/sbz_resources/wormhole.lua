@@ -1,5 +1,70 @@
 local S = core.get_translator("sbz_resources")
 
+local active_wormholes = {}
+
+local function close_wormhole(player_name)
+    local pos = active_wormholes[player_name]
+    if pos then
+        core.forceload_free_block(pos)
+        active_wormholes[player_name] = nil
+    end
+end
+
+local function get_wormhole_inv(player_name, target_pos)
+    local inv_name = "wormhole_" .. player_name
+
+    core.forceload_block(target_pos)
+    active_wormholes[player_name] = target_pos
+
+    local inv = core.get_inventory({type = "detached", name = inv_name})
+
+    if not inv then
+        local function sync_to_node(inv, listname)
+            local meta = core.get_meta(target_pos)
+            local real_inv = meta:get_inventory()
+            real_inv:set_list(listname, inv:get_list(listname))
+            -- HACK: Anyone know a cleaner way than this?
+            meta:set_int("disturb_meta_to_force_save", math.random(1, 1000))
+        end
+
+        inv = core.create_detached_inventory(inv_name, {
+            allow_move = function(inv, from_list, from_index, to_list, to_index, count, player)
+                return count
+            end,
+            on_move = function(inv, from_list, from_index, to_list, to_index, count, player)
+                sync_to_node(inv, from_list)
+                sync_to_node(inv, to_list)
+            end,
+            on_put = function(inv, listname, index, stack, player)
+                sync_to_node(inv, listname)
+            end,
+            on_take = function(inv, listname, index, stack, player)
+                sync_to_node(inv, listname)
+            end,
+        }, player_name)
+    end
+
+    local real_inv = core.get_meta(target_pos):get_inventory()
+    for listname, _ in pairs(real_inv:get_lists()) do
+        inv:set_size(listname, real_inv:get_size(listname))
+        inv:set_list(listname, real_inv:get_list(listname))
+    end
+
+    return inv_name
+end
+
+core.register_on_player_receive_fields(function(player, formname, fields)
+    if formname == "sbz_resources:wormhole_ui" then
+        if fields.quit then
+            close_wormhole(player:get_player_name())
+        end
+    end
+end)
+
+core.register_on_leaveplayer(function(player)
+    close_wormhole(player:get_player_name())
+end)
+
 core.register_tool("sbz_resources:wormhole", {
     description = S("Wormhole"),
     info_extra = S("Left Click: Link, Right Click: Rightclick linked node"),
@@ -21,7 +86,7 @@ core.register_tool("sbz_resources:wormhole", {
         return itemstack
     end,
 
-    on_secondary_use = function(itemstack, user, pointed_thing) -- this is a bit broken, formspecs themselves work, but the inventory slots do not!
+    on_secondary_use = function(itemstack, user, pointed_thing)
         local pos_str = itemstack:get_meta():get_string("target_pos")
         if pos_str == "" then
             core.chat_send_player(user:get_player_name(), "Not linked!")
@@ -29,12 +94,7 @@ core.register_tool("sbz_resources:wormhole", {
         end
 
         local target_pos = core.deserialize(pos_str)
-        local node = core.get_node_or_nil(target_pos)
-
-        if not node or node.name == "ignore" then
-            core.chat_send_player(user:get_player_name(), "Target area is not loaded!")
-            return itemstack
-        end
+        local node = sbz_api.get_or_load_node(target_pos)
 
         local def = core.registered_nodes[node.name]
         local player_name = user:get_player_name()
@@ -47,7 +107,21 @@ core.register_tool("sbz_resources:wormhole", {
         local meta = core.get_meta(target_pos)
         local formspec = meta:get_string("formspec")
 
-        core.show_formspec(player_name, "remote_linker:remote", formspec)
+        if formspec ~= "" then
+            core.forceload_block(target_pos)
+            active_wormholes[player_name] = target_pos
+
+            local detached_name = get_wormhole_inv(player_name, target_pos)
+            local loc = "detached:" .. detached_name
+
+            -- I do not speak formspec, its magical ways are lost on me.
+            -- I have absolutely no idea what this does, but it seems to fix everything? thank you ChadGPT
+            formspec = formspec:gsub("list%[context;", "list[" .. loc .. ";")
+            formspec = formspec:gsub("listring%[context;", "listring[" .. loc .. ";")
+            formspec = formspec:gsub("list%[nodemeta:[%d%.,%-]+;", "list[" .. loc .. ";")
+
+            core.show_formspec(player_name, "sbz_resources:wormhole_ui", formspec)
+        end
 
         return itemstack
     end,
