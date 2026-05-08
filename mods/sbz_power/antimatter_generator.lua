@@ -7,11 +7,30 @@
 -- fading_out: map of (pos_key .. "_" .. player_name) -> sound handle currently
 --             fading out, pending cleanup on the next cycle.
 --
-
+local S = core.get_translator("sbz_power")
 local active_generators = {}
 local was_active = {}
 local sounds = {}
 local fading_out = {}
+
+local formspec =
+    -- stylua: ignore
+    [[
+formspec_version[7]
+size[8.2,9]
+style_type[list;spacing=.2;size=.8]
+
+item_image[1.4,1.9;1,1;sbz_resources:matter_dust]
+list[context;input;1.5,2;1,1;0]
+
+item_image[5.7,1.9;1,1;sbz_resources:antimatter_dust]
+list[context;input;5.8,2;1,1;1]
+
+list[current_player;main;0.2,5;8,4;]
+
+listring[context;input]
+listring[current_player;main]
+]]
 
 local HEAR_RADIUS = 16 -- nodes, true sphere
 local CYCLE = 1 -- seconds between per-player distance checks
@@ -144,10 +163,10 @@ core.register_on_leaveplayer(function(player)
 end)
 
 sbz_api.register_stateful_generator("sbz_power:antimatter_generator", {
-    description = "Antimatter Generator",
+    description = S("Antimatter Generator"),
     info_extra = {
-        "Generates 600 power",
-        "Needs 1 antimatter/s and 1 matter/s",
+        S("Generates 600 power"),
+        S("Needs 1 antimatter/s and 1 matter/s"),
     },
     groups = { matter = 1, pipe_connects = 1, disallow_pipeworks = 1, tubedevice = 1, tubedevice_receiver = 1 },
     tiles = {
@@ -162,25 +181,9 @@ sbz_api.register_stateful_generator("sbz_power:antimatter_generator", {
         local meta = core.get_meta(pos)
         local inv = meta:get_inventory()
 
-        inv:set_size("antimatter", 1)
-        inv:set_size("matter", 1)
+        inv:set_size("input", 2)
 
-        meta:set_string(
-            "formspec",
-            [[
-formspec_version[7]
-size[8.2,9]
-style_type[list;spacing=.2;size=.8]
-
-item_image[1.4,1.9;1,1;sbz_resources:matter_dust]
-list[context;matter;1.5,2;1,1;]
-
-item_image[5.7,1.9;1,1;sbz_resources:antimatter_dust]
-list[context;antimatter;5.8,2;1,1;]
-
-list[current_player;main;0.2,5;8,4;]
-]]
-        )
+        meta:set_string("formspec", formspec)
     end,
     on_destruct = function(pos)
         core.log("verbose", "[amgen] inactive node destroyed at " .. core.pos_to_string(pos) .. ", ensuring cleanup")
@@ -191,27 +194,37 @@ list[current_player;main;0.2,5;8,4;]
     action = function(pos, node, meta, supply, demand)
         local inv = meta:get_inventory()
 
+        -- Get the actual item stacks from the unified 'input' list
+        local matter_stack = inv:get_stack("input", 1)
+        local anti_stack = inv:get_stack("input", 2)
+
+        -- Check if both slots contain at least 1 of the required dusts
         if
-            inv:contains_item("matter", "sbz_resources:matter_dust")
-            and inv:contains_item("antimatter", "sbz_resources:antimatter_dust")
+            matter_stack:get_name() == "sbz_resources:matter_dust"
+            and matter_stack:get_count() >= 1
+            and anti_stack:get_name() == "sbz_resources:antimatter_dust"
+            and anti_stack:get_count() >= 1
         then
-            inv:remove_item("matter", "sbz_resources:matter_dust")
-            inv:remove_item("antimatter", "sbz_resources:antimatter_dust")
+            -- Consuming the items: Take 1 from each stack
+            matter_stack:take_item(1)
+            anti_stack:take_item(1)
+
+            -- Write the modified stacks back to the inventory
+            inv:set_stack("input", 1, matter_stack)
+            inv:set_stack("input", 2, anti_stack)
+
             meta:set_string("infotext", "Running")
+            set_generator_active(pos, true)
+
             local def = {
                 amount = 25,
                 time = 1,
-                collisiondetection = false,
-                vertical = false,
                 glow = 14,
                 size = 3,
                 pos = pos,
                 vel = { min = -vector.new(5, 5, 5), max = vector.new(5, 5, 5) },
                 exptime = 3,
             }
-
-            set_generator_active(pos, true)
-
             def.texture = "antimatter_dust.png"
             core.add_particlespawner(def)
 
@@ -222,71 +235,60 @@ list[current_player;main;0.2,5;8,4;]
 
         meta:set_string("infotext", "Can't react")
         set_generator_active(pos, false)
+        return 0 -- REJECT everything else
+    end,
+
+    allow_metadata_inventory_put = function(pos, listname, index, stack, player)
+        if listname == "input" then
+            local name = stack:get_name()
+            if index == 1 then -- Matter
+                return (name == "sbz_resources:matter_dust") and stack:get_count() or 0
+            elseif index == 2 then -- Antimatter
+                return (name == "sbz_resources:antimatter_dust") and stack:get_count() or 0
+            end
+        end
+        return 0 -- REJECT everything else
+    end,
+
+    allow_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
+        if to_list == "input" then
+            local inv = core.get_meta(pos):get_inventory()
+            local stack = inv:get_stack(from_list, from_index)
+            local name = stack:get_name()
+            if to_index == 1 then
+                return (name == "sbz_resources:matter_dust") and count or 0
+            elseif to_index == 2 then
+                return (name == "sbz_resources:antimatter_dust") and count or 0
+            end
+        end
         return 0
     end,
-    allow_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
-        local stackname = (core.get_inventory({ type = "player", name = player:get_player_name() }))
-            :get_stack(from_list, from_index)
-            :get_name()
-
-        if to_list == "matter" then
-            if stackname == "sbz_resources:matter_dust" then
-                return count
-            else
-                return 0
-            end
-        elseif to_list == "antimatter" then
-            if stackname == "sbz_resources:antimatter_dust" then
-                return count
-            else
-                return 0
-            end
-        end
-        return count
-    end,
-    allow_metadata_inventory_put = function(pos, listname, index, stack, player)
-        local stackname = stack:get_name()
-        local count = stack:get_count()
-        if listname == "antimatter" then
-            if stackname == "sbz_resources:antimatter_dust" then
-                return count
-            else
-                return 0
-            end
-        elseif listname == "matter" then
-            if stackname == "sbz_resources:matter_dust" then
-                return count
-            else
-                return 0
-            end
-        end
-        return stack:get_count()
-    end,
     tube = {
+        input_inventory = "input",
+        connect_sides = { left = 1, right = 1, back = 1, front = 1, top = 1, bottom = 1 },
         insert_object = function(pos, node, stack, direction)
-            local meta = core.get_meta(pos)
-            local inv = meta:get_inventory()
+            local inv = core.get_meta(pos):get_inventory()
             local stackname = stack:get_name()
-            if stackname == "sbz_resources:antimatter_dust" then
-                return inv:add_item("antimatter", stack)
-            elseif stackname == "sbz_resources:matter_dust" then
-                return inv:add_item("matter", stack)
+
+            if stackname == "sbz_resources:matter_dust" then
+                -- Target slot 1 specifically so matter doesn't bleed into slot 2
+                local s = inv:get_stack("input", 1)
+                local leftover = s:add_item(stack)
+                inv:set_stack("input", 1, s)
+                return leftover
+            elseif stackname == "sbz_resources:antimatter_dust" then
+                -- Target slot 2 specifically so antimatter doesn't bleed into slot 1
+                local s = inv:get_stack("input", 2)
+                local leftover = s:add_item(stack)
+                inv:set_stack("input", 2, s)
+                return leftover
             end
             return stack
         end,
         can_insert = function(pos, node, stack, direction)
-            local meta = core.get_meta(pos)
-            local inv = meta:get_inventory()
-            stack = stack:peek_item(10) --if can insert 10, then yeah... because 1 results in a mess
-            local stackname = stack:get_name()
-            if stackname == "sbz_resources:matter_dust" then
-                return inv:room_for_item("matter", stack)
-            elseif stackname == "sbz_resources:antimatter_dust" then
-                return inv:room_for_item("antimatter", stack)
-            end
-            return false
+            local name = stack:get_name()
+            return name == "sbz_resources:matter_dust" or name == "sbz_resources:antimatter_dust"
         end,
-        connect_sides = { left = 1, right = 1, back = 1, front = 1, top = 1, bottom = 1 },
     },
 }, {
     tiles = {
@@ -305,32 +307,28 @@ list[current_player;main;0.2,5;8,4;]
 })
 
 core.register_lbm({
-    label = "Upgrade legacy antimatter generator",
-    name = "sbz_power:antimatter_generator_upgrade_v1",
+    label = "Migrate antimatter generator to single-input listring style",
+    name = "sbz_power:antimatter_generator_upgrade_v2",
     nodenames = { "sbz_power:antimatter_generator" },
-    action = function(pos, node, dtime_s)
+    action = function(pos, node)
         local meta = core.get_meta(pos)
-
-        meta:set_string(
-            "formspec",
-            [[
-formspec_version[7]
-size[8.2,9]
-style_type[list;spacing=.2;size=.8]
-
-item_image[1.4,1.9;1,1;sbz_resources:matter_dust]
-list[context;matter;1.5,2;1,1;]
-
-item_image[5.7,1.9;1,1;sbz_resources:antimatter_dust]
-list[context;antimatter;5.8,2;1,1;]
-
-list[current_player;main;0.2,5;8,4;]
-]]
-        )
         local inv = meta:get_inventory()
 
-        inv:set_size("antimatter", 1)
-        inv:set_size("matter", 1)
+        -- Grab items from old lists if they exist
+        local old_matter = inv:get_stack("matter", 1)
+        local old_anti = inv:get_stack("antimatter", 1)
+
+        -- Resize to remove old lists and create new 'input' list
+        inv:set_size("matter", 0)
+        inv:set_size("antimatter", 0)
+        inv:set_size("input", 2)
+
+        -- Put items back into the new slots
+        inv:set_stack("input", 1, old_matter)
+        inv:set_stack("input", 2, old_anti)
+
+        -- Update the formspec to the one with the listring
+        meta:set_string("formspec", formspec)
     end,
 })
 
