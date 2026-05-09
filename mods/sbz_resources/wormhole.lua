@@ -5,7 +5,7 @@ local active_wormholes = {}
 local function close_wormhole(player_name)
     local pos = active_wormholes[player_name]
     if pos then
-        core.forceload_free_block(pos)
+        core.forceload_free_block(pos, true)
         active_wormholes[player_name] = nil
     end
 end
@@ -13,7 +13,7 @@ end
 local function get_wormhole_inv(player_name, target_pos)
     local inv_name = "wormhole_" .. player_name
 
-    core.forceload_block(target_pos)
+    core.forceload_block(target_pos, true)
     active_wormholes[player_name] = target_pos
 
     local inv = core.get_inventory({type = "detached", name = inv_name})
@@ -107,9 +107,6 @@ core.register_tool("sbz_resources:wormhole", {
         local formspec = meta:get_string("formspec")
 
         if formspec ~= "" then
-            core.forceload_block(target_pos)
-            active_wormholes[player_name] = target_pos
-
             local detached_name = get_wormhole_inv(player_name, target_pos)
             local loc = "detached:" .. detached_name
 
