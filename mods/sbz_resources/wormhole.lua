@@ -27,21 +27,49 @@ local function get_wormhole_inv(player_name, target_pos)
             meta:set_int("wormhole:last_sync", os.time())
         end
 
-        inv = core.create_detached_inventory(inv_name, {
-            allow_move = function(inv, from_list, from_index, to_list, to_index, count, player)
-                return count
-            end,
-            on_move = function(inv, from_list, from_index, to_list, to_index, count, player)
-                sync_to_node(inv, from_list)
-                sync_to_node(inv, to_list)
-            end,
-            on_put = function(inv, listname, index, stack, player)
-                sync_to_node(inv, listname)
-            end,
-            on_take = function(inv, listname, index, stack, player)
-                sync_to_node(inv, listname)
-            end,
-        }, player_name)
+    inv = core.create_detached_inventory(inv_name, {
+        allow_move = function(inv, from_list, from_index, to_list, to_index, count, player)
+            local real_inv = core.get_meta(target_pos):get_inventory()
+            local stack = inv:get_stack(from_list, from_index)
+            local remote_stack = real_inv:get_stack(from_list, from_index)
+
+            if remote_stack:get_name() ~= stack:get_name() or remote_stack:get_count() < count then
+                inv:set_list(from_list, real_inv:get_list(from_list))
+                inv:set_list(to_list, real_inv:get_list(to_list))
+                return 0
+            end
+            return count
+        end,
+
+        allow_put = function(inv, listname, index, stack, player)
+            local real_inv = core.get_meta(target_pos):get_inventory()
+
+            if real_inv:get_size(listname) == 0 then return 0 end
+            return stack:get_count()
+        end,
+
+        allow_take = function(inv, listname, index, stack, player)
+            local real_inv = core.get_meta(target_pos):get_inventory()
+            local remote_stack = real_inv:get_stack(listname, index)
+
+            if remote_stack:get_name() ~= stack:get_name() or remote_stack:get_count() < stack:get_count() then
+                inv:set_list(listname, real_inv:get_list(listname))
+                return 0
+            end
+            return stack:get_count()
+        end,
+
+        on_move = function(inv, from_list, from_index, to_list, to_index, count, player)
+            sync_to_node(inv, from_list)
+            sync_to_node(inv, to_list)
+        end,
+        on_put = function(inv, listname, index, stack, player)
+            sync_to_node(inv, listname)
+        end,
+        on_take = function(inv, listname, index, stack, player)
+            sync_to_node(inv, listname)
+        end,
+    }, player_name)
     end
 
     local real_inv = core.get_meta(target_pos):get_inventory()
