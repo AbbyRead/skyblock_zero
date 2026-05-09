@@ -23,8 +23,7 @@ local function get_wormhole_inv(player_name, target_pos)
             local meta = core.get_meta(target_pos)
             local real_inv = meta:get_inventory()
             real_inv:set_list(listname, inv:get_list(listname))
-            -- HACK: Anyone know a cleaner way than this?
-            meta:set_int("disturb_meta_to_force_save", math.random(1, 1000))
+            meta:set_int("wormhole:last_sync", os.time())
         end
 
         inv = core.create_detached_inventory(inv_name, {
