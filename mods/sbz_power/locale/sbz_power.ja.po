@@ -44,10 +44,6 @@ msgstr "クリエイティブバッテリー"
 msgid "Connector"
 msgstr "コネクター"
 
-#: mods/sbz_power/ele_fab.lua:52 mods/sbz_power/ele_fab.lua:103
-msgid "Ele Fab"
-msgstr "エレ・ファブ"
-
 #: mods/sbz_power/emittrium_reactor.lua:32
 msgid "Reactor Shell"
 msgstr "原子炉シェル"

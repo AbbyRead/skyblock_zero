@@ -110,28 +110,6 @@ The Angel's Wing can make you fly. Right-Click to use, it has 100 uses. To craft
 
 Requires: qid_emittrium_circuits, qid_concrete_plan
 
-## Ele Fabs
-### ID: qid_ele_fabs
-
-### Text
-
-Used to manufacture various logic components.
-
-### Meta
-
-Requires: qid_antimatter, qid_emittrium_circuits
-
-## Knowledge Stations
-### ID: qid_knowledge_stations
-
-### Text
-
-Teaches you about logic, which is not documented in this questbook but instead in the knowledge station. Good luck.
-
-### Meta
-
-Requires: qid_concrete_plan, qid_ele_fabs
-
 ## Movable Emitters
 ### ID: qid_movable_emitters
 

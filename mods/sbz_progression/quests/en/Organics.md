@@ -312,18 +312,26 @@ Requires: qid_colorium_trees
 
 ### Text
 
-Tree farms are difficult, and sometimes needlessly laggy, so Colorium Emitters were made as a solution.  
-When you place them, don't worry, they can be dug.  
-They can also be colored, darker colors look weird, you should try them.  
+Tree farms are difficult and needlessly laggy, luckily you don't have to make them. You can use colorium emitters.
 They can drop a sapling, a tree trunk or a leaf.  
-  
-So... how do you get them....  
-They are in the cores of "Colorium Planets", those are the planets with trees and Pyrograss.  
-Colorium Emitters are surrounded by molten metal, so you will need some strong armor (neutronium armor works, may be overkill).  
+
+They are in the cores of Colorium Planets, those are the planets with trees and Pyrograss.  
+Colorium Emitters are surrounded by molten metal, so you will need some strong armor (neutronium armor works).  
 You will get this quest when you obtain one (possibly will need to move it around in the inventory).  
-  
+
 You can duplicate Colorium Emitters with 8 Phlogiston.
 
 ### Meta
 
 Requires: qid_colorium_trees, qid_phlogiston_fuser
+
+## Luanium Fuser
+### ID: qid_luanium_fuser
+
+### Text
+
+Creates luanium from shockshrooms. Luanium can be used in various luacontroller related nodes.
+
+### Meta
+
+Requires: qid_shockshrooms, qid_emittrium_circuits

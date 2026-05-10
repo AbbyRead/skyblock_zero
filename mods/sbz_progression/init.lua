@@ -102,7 +102,6 @@ local achievement_table = {
     ["sbz_power:reactor_item_input"] = "qid_reactor_emittrium_input",
     ["sbz_power:reactor_core_off"] = "qid_reactor_core",
 
-    ["sbz_power:ele_fab_off"] = "qid_ele_fabs",
     ["sbz_logic:knowledge_station"] = "qid_knowledge_stations",
 
     ["sbz_decor:matter_sign"] = "qid_signs",
@@ -175,6 +174,8 @@ local achievement_table = {
     ["sbz_power:manual_crafter"] = "qid_manual_crafters",
     ["sbz_resources:nuclear_crafting_processor"] = "qid_craftageddon",
     ["sbz_area_containers:room_container"] = "qid_room_containers",
+
+    ["sbz_power:luanium_fuser_off"] = "qid_luanium_fuser",
 }
 
 core.register_on_craft(function(itemstack, player, old_craft_grid, craft_inv)

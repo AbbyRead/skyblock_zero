@@ -2,8 +2,8 @@ local modpath = core.get_modpath("sbz_power")
 
 sbz_power = {} -- todo: migrate the codebase over to sbz_power.*
 
----@param def table
----@return table
+---@param def core.NodeDef
+---@return core.NodeDef
 function sbz_api.add_tube_support(def)
     --[[
     def.input_inv = def.input_inv or "input"

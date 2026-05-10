@@ -250,7 +250,6 @@ local legacy_key_map = {
     ["Reactor Coolant Ports"] = "qid_reactor_coolant_ports",
     ["Reactor Emittrium Input"] = "qid_reactor_emittrium_input",
     ["Reactor Core"] = "qid_reactor_core",
-    ["Ele Fabs"] = "qid_ele_fabs",
     ["Knowledge Stations"] = "qid_knowledge_stations",
     ["Signs"] = "qid_signs",
     ["CNC Machines"] = "qid_cnc_machines",

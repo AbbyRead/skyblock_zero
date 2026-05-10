@@ -74,11 +74,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/delayer.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/ele_fab.ase` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`textures/luanium_fuser.png` `textures/luanium_fuser.ase` Copyright (C) 2026 TheEt1234. CC BY-SA 4.0
 
-`textures/ele_fab.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
-
-`textures/ele_fab_top.png` green square frame with dark fill by TheEt1234.
+`textures/luanium_fuser_off.png` Copyright (C) 2026 TheEt1234. CC BY-SA 4.0
 
 `textures/engraver.ase` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 

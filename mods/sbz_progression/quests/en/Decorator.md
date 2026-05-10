@@ -228,7 +228,7 @@ A decor node that looks like a server rack, with rainbow LEDs.
 
 ### Meta
 
-Requires: qid_engraver, qid_knowledge_stations, qid_ele_fabs
+Requires: qid_engraver
 
 ## Ground Line
 ### ID: qid_ground_line
