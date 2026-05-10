@@ -677,16 +677,28 @@ core.register_node("pipeworks:autocrafter", {
 
         return power_demand
     end,
-    on_logic_send = function(pos, msg, from_pos)
-        local ok, faulty = libox.type_check(msg, {
-            { libox.type("string"), libox.type("string"), libox.type("string") },
-            { libox.type("string"), libox.type("string"), libox.type("string") },
-            { libox.type("string"), libox.type("string"), libox.type("string") },
+    _luacomm_receive = function(pos, msg, from_pos)
+        local ok = sbz_luacs.type_check(msg, {
+            sbz_luacs.type_check_nested({
+                sbz_luacs.type_f("string"),
+                sbz_luacs.type_f("string"),
+                sbz_luacs.type_f("string"),
+            }),
+            sbz_luacs.type_check_nested({
+                sbz_luacs.type_f("string"),
+                sbz_luacs.type_f("string"),
+                sbz_luacs.type_f("string"),
+            }),
+            sbz_luacs.type_check_nested({
+                sbz_luacs.type_f("string"),
+                sbz_luacs.type_f("string"),
+                sbz_luacs.type_f("string"),
+            }),
         })
         if not ok then return end
 
         local list = {}
-        -- validate
+
         for y = 1, 3 do
             for x = 1, 3 do
                 local target = ItemStack(msg[y][x])
