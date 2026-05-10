@@ -1,3 +1,5 @@
+local S = core.get_translator("jumpdrive")
+
 local c_air = core.get_content_id("air")
 
 function jumpdrive.clear_area(pos1, pos2)

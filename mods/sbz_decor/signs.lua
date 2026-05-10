@@ -13,8 +13,9 @@ signs_lib.register_sign("sbz_decor:antimatter_sign", {
         matter = 1,
         antimatter = 1,
         explody = 5,
-        sign_logic_compatible = 1,
         habitat_conducts = 1,
+        sign_luac_compatible = 1,
+        ui_luacs = 1,
     },
     locked = true,
 
@@ -35,8 +36,10 @@ signs_lib.register_sign("sbz_decor:matter_sign", {
         matter = 1,
         antimatter = 1,
         explody = 5,
-        sign_logic_compatible = 1,
         habitat_conducts = 1,
+
+        sign_luac_compatible = 1,
+        ui_luacs = 1,
     },
     locked = true,
     default_color = "f",

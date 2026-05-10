@@ -139,7 +139,7 @@ core.register_globalstep(function(dtime)
             end
         end
 
-        -- Halo RUne
+        -- Halo Rune
         if inv:contains_item("main", "sbz_runes:halo_rune") then
             local pos = player:get_pos()
             local radius = 0.2

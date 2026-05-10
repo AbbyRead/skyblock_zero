@@ -647,6 +647,8 @@ core.register_node(
             tubedevice_receiver = 1,
             tubedevice = 1,
             tptube = 1,
+
+            ui_luacs = 1,
         },
 
         node_box = {
@@ -666,9 +668,9 @@ core.register_node(
             meta:set_int("can_receive", 1) -- Enabled by default
             pipeworks.tptube.update_meta(meta)
         end,
-        on_logic_send = function(pos, msg, sender)
+        _luacomm_send = function(pos, msg, sender)
             remove_all_nets_around(pos)
-            return pipeworks.tptube.logic_action(pos, msg, sender)
+            return pipeworks.tptube.luacomm_action(pos, msg, sender)
         end,
         on_destruct = pipeworks.tptube.remove_tube,
         on_receive_fields = function(pos, ...)

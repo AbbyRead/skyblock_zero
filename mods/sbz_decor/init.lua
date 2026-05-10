@@ -179,6 +179,11 @@ core.register_craft({
     type = "shapeless",
     recipe = { "sbz_bio:habitat_regulator", "sbz_bio:screen_inverter_potion", "sbz_chem:thorium_powder" },
 })
+core.register_craft({
+    output = "sbz_decor:mystery_terrarium",
+    type = "shapeless",
+    recipe = { "sbz_bio:habitat_regulator", "sbz_bio:screen_inverter_potion", "sbz_chem:thorium_powder" },
+})
 
 core.register_node(
     "sbz_decor:large_server_rack",

@@ -8,7 +8,7 @@ core.register_node("jumpdrive:fleet_controller", {
     description = S("Jumpdrive Fleet Controller"),
 
     tiles = { "jumpdrive_fleet_controller.png" },
-    groups = { oddly_breakable_by_hand = 3, matter = 1 },
+    groups = { oddly_breakable_by_hand = 3, matter = 1, ui_luacs = 1 },
 
     sounds = {
         footstep = { name = "gen_muffled_boop_hit", gain = 0.3, pitch = 0.5, fade = 0.0 },
@@ -19,7 +19,7 @@ core.register_node("jumpdrive:fleet_controller", {
 
     is_ground_content = false,
     light_source = 14,
-    on_logic_send = jumpdrive.fleet.logic_effector,
+    _luacomm_receive = jumpdrive.fleet.logic_effector,
 
     after_place_node = function(pos, placer)
         local meta = core.get_meta(pos)
@@ -200,7 +200,7 @@ core.register_node("jumpdrive:fleet_controller", {
             else
                 meta:set_int("active", 0)
                 jumpdrive.fleet.update_formspec(meta, pos)
-                meta:set_string("infotext", S("Engine ") .. core.pos_to_string(node_pos) .. S(" failed with: ") .. msg)
+                meta:set_string("infotext", S("Engine @1 failed with: @2", core.pos_to_string(node_pos), msg))
                 if playername then core.chat_send_player(playername, msg) end
             end
         else

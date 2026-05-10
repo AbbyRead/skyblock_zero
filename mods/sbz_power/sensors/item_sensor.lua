@@ -55,7 +55,7 @@ sbz_api.register_stateful_machine(
         },
         paramtype2 = "color4dir",
         can_sensor_link = true,
-        groups = { matter = 1, sbz_machine_subticking = 1 },
+        groups = { matter = 1, sbz_machine_subticking = 1, ui_luacs = 1 },
         action = function()
             return 0
         end,
@@ -78,21 +78,20 @@ sbz_api.register_stateful_machine(
                 core.get_meta(pos):set_string("dir", dir)
             end
         end,
-        on_logic_send = function(pos, msg, from_pos)
+        _luacomm_receive = function(pos, msg, from_pos)
             local meta = core.get_meta(pos)
-            if type(msg) == "table" then
-                local direction = msg.direction
-                local item = msg.item
+            if type(msg) ~= "table" then return end
+            local direction = msg.direction
+            local item = msg.item
 
-                if direction and type(direction) == "string" then
-                    if dir_to_real_dir[direction] then meta:set_string("dir", dir_to_index[direction]) end
-                end
-                if item and ItemStack(item) then
-                    item = ItemStack(item)
-                    meta:get_inventory():set_stack("can_insert", 1, item)
-                end
-                update_item_sensor_formspec(meta)
+            if direction and type(direction) == "string" then
+                if dir_to_real_dir[direction] then meta:set_string("dir", dir_to_index[direction]) end
             end
+            if item and ItemStack(item) then
+                item = ItemStack(item)
+                meta:get_inventory():set_stack("can_insert", 1, item)
+            end
+            update_item_sensor_formspec(meta)
         end,
         action_subtick = function(pos, _, meta)
             meta:set_string("infotext", "")

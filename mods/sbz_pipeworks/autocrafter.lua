@@ -394,6 +394,7 @@ core.register_node("pipeworks:autocrafter", {
         pipe_connects = 1,
         pipe_conducts = 1,
         sbz_machine = 1,
+        ui_luacs = 1,
     },
     is_ground_content = false,
     tube = {

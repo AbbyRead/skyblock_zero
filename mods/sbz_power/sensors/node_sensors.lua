@@ -57,7 +57,7 @@ sbz_api.register_stateful_machine(
         },
         paramtype2 = "colorfacedir",
         can_sensor_link = true,
-        groups = { matter = 1, sbz_machine_subticking = 1 },
+        groups = { matter = 1, sbz_machine_subticking = 1, ui_luacs = 1 },
         action = function()
             return 0
         end,
@@ -130,7 +130,7 @@ sbz_api.register_stateful_machine(
             end
             return 1
         end,
-        on_logic_send = function(pos, msg, from_pos)
+        _luacomm_receive = function(pos, msg, from_pos)
             local meta = core.get_meta(pos)
             if type(msg) == "table" then
                 local light_level = msg.light_level
@@ -197,7 +197,7 @@ sbz_api.register_stateful_machine(
         },
         paramtype2 = "colorfacedir",
         can_sensor_link = true,
-        groups = { matter = 1, sbz_machine_subticking = 1 },
+        groups = { matter = 1, sbz_machine_subticking = 1, ui_luacs = 1 },
         action = function()
             return 0
         end,
@@ -246,7 +246,7 @@ sbz_api.register_stateful_machine(
             end
             return 1
         end,
-        on_logic_send = function(pos, msg, from_pos)
+        _luacomm_receive = function(pos, msg, from_pos)
             local meta = core.get_meta(pos)
             if type(msg) == "string" then
                 meta:set_string("node_type", msg)

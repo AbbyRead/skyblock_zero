@@ -340,18 +340,13 @@ local function controller_on_metadata_inventory_put(pos, listname, index, stack,
     inv:set_stack("src", 1, leftover)
 end
 
-local function controller_on_logic_receive(pos, msg, from_pos)
-    if msg and type(msg) ~= "string" and type(msg) ~= "table" then
-        return -- Protect against ItemStack(...) errors
-    end
+local function controller_on_luacomm_receive(pos, msg, from_pos)
+    if msg and type(msg) ~= "string" and type(msg) ~= "table" then return end
 
     local item = ItemStack(msg)
     local drawers_index = controller_get_drawer_index(pos, item:get_name())
 
-    if not drawers_index[item:get_name()] then
-        -- we can't do anything: the requested item doesn't exist
-        return
-    end
+    if not drawers_index[item:get_name()] then return end
 
     local taken_stack = drawers.drawer_take_item(drawers_index[item:get_name()]["drawer_pos"], item)
     local dir = core.facedir_to_dir(core.get_node(pos).param2)
@@ -391,6 +386,7 @@ local function register_controller()
     def.groups = {
         matter = 2,
         level = 2,
+        ui_luacs = 1,
     }
 
     def.can_dig = controller_can_dig
@@ -426,8 +422,9 @@ local function register_controller()
     def.after_place_node = pipeworks.after_place
     def.after_dig_node = pipeworks.after_dig
 
-    def.on_logic_send = controller_on_logic_receive
+    def._luacomm_receive = controller_on_luacomm_receive
 
+    -- same as drawers for now
     def.sounds = {
         footstep = { name = "gen_wump_wood", gain = 0.5, pitch = 0.8, fade = 0.0 },
         dig = { name = "gen_simple_tap_low", gain = 0.6, pitch = 0.8, fade = 0.0 },

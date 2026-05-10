@@ -18,6 +18,7 @@ core.register_node("jumpdrive:engine", {
         pipe_connects = 1,
         pipe_conducts = 1,
         limited_battery = 1,
+        ui_luacs = 1,
     },
 
     sounds = {
@@ -32,7 +33,8 @@ core.register_node("jumpdrive:engine", {
     action = function(_, _, meta)
         jumpdrive.update_infotext(meta)
     end,
-    on_logic_send = jumpdrive.logic_effector,
+    -- sounds = sbz_audio.glass(),
+    _luacomm_receive = jumpdrive.logic_effector,
 
     after_place_node = function(pos, placer)
         local meta = core.get_meta(pos)

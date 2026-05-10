@@ -205,7 +205,9 @@ jumpdrive.fleet.logic_effector = function(pos, msg, from_pos)
     local meta = core.get_meta(pos)
 
     local playername = meta:get_string("owner")
-    local notify = sbz_api.logic.get_notify(from_pos, pos)
+    local notify = function(out)
+        sbz_luacs.send_luacomm_message(from_pos, out, pos)
+    end
 
     local targetPos = jumpdrive.get_meta_pos(pos)
 
@@ -239,7 +241,7 @@ jumpdrive.fleet.logic_effector = function(pos, msg, from_pos)
         if is_int(msg.x) then meta:set_int("x", jumpdrive.sanitize_coord(msg.x)) end
         if is_int(msg.y) then meta:set_int("y", jumpdrive.sanitize_coord(msg.y)) end
         if is_int(msg.z) then meta:set_int("z", jumpdrive.sanitize_coord(msg.z)) end
-        if msg.formupdate then jumpdrive.fleet.update_formspec(meta, pos) end
+        jumpdrive.fleet.update_formspec(meta, pos)
     elseif msg.command == "simulate" or msg.command == "show" then
         if jumpdrive.fleet.is_active(pos) then
             return notify({

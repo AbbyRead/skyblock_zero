@@ -5,10 +5,11 @@ local is_int = function(value)
 end
 
 jumpdrive.logic_effector = function(pos, msg, from_pos)
-    local msgt = type(msg)
-    if msgt ~= "table" then return end
+    if type(msg) ~= "table" then return end
 
-    local notify = sbz_api.logic.get_notify(from_pos, pos)
+    local notify = function(out)
+        sbz_luacs.send_luacomm_message(from_pos, out, pos)
+    end
 
     local meta = core.get_meta(pos)
 
@@ -31,14 +32,14 @@ jumpdrive.logic_effector = function(pos, msg, from_pos)
         meta:set_int("x", pos.x)
         meta:set_int("y", pos.y)
         meta:set_int("z", pos.z)
-        jumpdrive.update_formspec(meta, pos)
+        jumpdrive.update_formspec(meta)
     elseif msg.command == "set" then
         -- API requires integers for coord values, noop for everything else
         if is_int(msg.x) then meta:set_int("x", jumpdrive.sanitize_coord(msg.x)) end
         if is_int(msg.y) then meta:set_int("y", jumpdrive.sanitize_coord(msg.y)) end
         if is_int(msg.z) then meta:set_int("z", jumpdrive.sanitize_coord(msg.z)) end
-        if is_int(msg.r) and msg.r <= jumpdrive.config.max_radius then meta:set_int("radius", msg.r) end
-        if msg.formupdate then jumpdrive.update_formspec(meta, pos) end
+        if is_int(msg.r) and msg.r <= jumpdrive.config.max_radius and msg.r >= 1 then meta:set_int("radius", msg.r) end
+        jumpdrive.update_formspec(meta)
     elseif msg.command == "simulate" or msg.command == "show" then
         local success, resultmsg = jumpdrive.simulate_jump(pos)
 
@@ -49,18 +50,9 @@ jumpdrive.logic_effector = function(pos, msg, from_pos)
     elseif msg.command == "jump" then
         local success, timeormsg = jumpdrive.execute_jump(pos)
 
-        if success then
-            -- send new message in target pos
-            -- don't defer that's very lame of you mt-mods developers
-            notify({
-                success = success,
-                time = timeormsg,
-            })
-        else
-            notify({
-                success = success,
-                msg = timeormsg,
-            })
-        end
+        notify({
+            success = success,
+            msg = timeormsg,
+        })
     end
 end

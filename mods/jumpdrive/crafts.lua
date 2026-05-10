@@ -46,7 +46,7 @@ end
 do -- Fleet Controller recipe scope
     local Fleet_Controller = "jumpdrive:fleet_controller"
     local Ba = "jumpdrive:backbone"
-    local LC = "sbz_logic:lua_controller"
+    local LC = "sbz_luacontroller:luacontroller_off"
     core.register_craft({
         output = Fleet_Controller,
         recipe = {

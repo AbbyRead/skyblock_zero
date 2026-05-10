@@ -130,7 +130,7 @@ sbz_power.register_battery("sbz_power:teleport_battery", {
     description = S("Teleport Battery"),
     sounds = sbz_audio.matter(),
     tiles = { "teleport_battery.png" },
-    groups = { matter = 1, level = 2 },
+    groups = { matter = 1, level = 2, ui_luacs = 1 },
     no_battery_formspec = true,
     battery_max = 10000,
     on_construct = function(pos)
@@ -210,7 +210,7 @@ sbz_power.register_battery("sbz_power:teleport_battery", {
             end
         end
     end,
-    on_logic_send = function(pos, msg, from_pos)
+    _luacomm_receive = function(pos, msg, from_pos)
         local node = sbz_api.get_or_load_node(from_pos) -- get even if its unloaded
         if not node then return end
         local controller_meta = core.get_meta(from_pos)

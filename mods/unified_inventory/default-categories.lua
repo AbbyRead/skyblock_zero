@@ -60,7 +60,7 @@ unified_inventory.register_category("pipeworks", {
     label = S("Item or Fluid Transportation"),
 })
 unified_inventory.register_category("lua", {
-    symbol = "sbz_logic:lua_controller_on",
+    symbol = "sbz_luacontroller:luacontroller_off",
     label = S("Luacontrollers"),
 })
 
@@ -94,7 +94,14 @@ local function register_automatic_categorization()
                 unified_inventory.add_category_item("pipeworks", name)
             end
             if group.ui_fluid then unified_inventory.add_category_item("fluids", name) end
-            if group.ui_logic then unified_inventory.add_category_item("lua", name) end
+
+            -- ui_luacs should still be specified whenever possible
+            -- why? uhh idk i like it that way, feel free to delete ui_luacs if its useless
+            if group.ui_luacs or def._luacomm_receive then unified_inventory.add_category_item("lua", name) end
+            if def.on_logic_send then error(dump(name)) end
+
+            -- i definitely will not forget to remove this
+            if group.ui_logic then error(name .. " FOR DEBUGGING: ui_logic is a deprecated group") end
         end
     end
 end

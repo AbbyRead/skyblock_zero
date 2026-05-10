@@ -255,9 +255,11 @@ local function repair_tube(pos, node)
     update_meta(meta)
 end
 
-local function logic_action(pos, msg, sender)
+local function luacomm_action(pos, msg, from_pos)
     local meta = core.get_meta(pos)
     local can_receive = meta:get_int("can_receive")
+    local channel
+
     if type(msg) == "string" then
         channel = msg
     elseif type(msg) == "table" then
@@ -292,7 +294,7 @@ local def = {
         core.get_meta(pos):set_string("owner", placer:get_player_name())
         pipeworks.after_place(pos)
     end,
-    on_logic_send = logic_action,
+    _luacomm_receive = luacomm_action,
     info_extra = S("Place a higher priority tube/machine next to a receiving teleport tube."),
 }
 
@@ -346,7 +348,7 @@ pipeworks.tptube = {
         update_meta(meta)
     end,
     receive_fields = receive_fields,
-    logic_action = logic_action,
+    luacomm_action = luacomm_action,
     get_receivers = get_receivers,
 }
 

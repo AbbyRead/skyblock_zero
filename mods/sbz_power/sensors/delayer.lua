@@ -12,7 +12,7 @@ sbz_api.register_stateful(
             sbz_api.make_sensor_tex_off("delayer"),
         },
         paramtype2 = "color",
-        groups = { matter = 1, state_change_no_swap = 1, pipe_conducts = 1 },
+        groups = { matter = 1, state_change_no_swap = 1, pipe_conducts = 1, ui_luacs = 1 },
         on_construct = function(pos)
             local meta = core.get_meta(pos)
             meta:set_float("delayer_time", 2)
@@ -64,7 +64,7 @@ sbz_api.register_stateful(
             meta:set_int("new_state", 0)
             return false
         end,
-        on_logic_send = function(pos, msg, from_pos)
+        _luacomm_receive = function(pos, msg, from_pos)
             if type(msg) ~= "number" then return end
             local delayer_time = msg
             delayer_time = math.abs(delayer_time)

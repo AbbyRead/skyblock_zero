@@ -1,7 +1,5 @@
 local S, PS = core.get_translator(core.get_current_modname())
 
--- Don't touch this stuff
-
 core.register_chatcommand("dev_givequest", {
     description = S("Gives achievements - for debugging only"),
     params = '<name> | "all"',
