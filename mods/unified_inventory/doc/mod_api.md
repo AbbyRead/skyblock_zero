@@ -164,7 +164,7 @@ Register a non-standard craft recipe:
 			{ "default:bar" }
 		},
 		width = 3,
-		-- ^ Same as `minetest.register_recipe`
+		-- ^ Same as `core.register_recipe`
 	})
 
 

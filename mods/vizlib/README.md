@@ -45,7 +45,7 @@ local options = {
 	infinite = true,
 }
 local shape = vizlib.draw_sphere(pos, 3, options)
-minetest.after(60, vizlib.erase_shape, shape)
+core.after(60, vizlib.erase_shape, shape)
 ```
 
 Showing a working range when punching a node with an empty hand.
@@ -56,7 +56,7 @@ on_punch = function(pos, _, player)
 		-- Only show range when using an empty hand
 		return
 	end
-	local radius = minetest.get_meta(pos):get_int("radius") + 0.5
+	local radius = core.get_meta(pos):get_int("radius") + 0.5
 	vizlib.draw_cube(pos, radius, {player = player})
 end
 ```

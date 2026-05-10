@@ -5,7 +5,7 @@ This section details the Unified Dyes API and how to use it with your mods.
 In your node definition, you must include a few things to interface with Unified Dyes. Here is an example:
 
 ```lua
-minetest.register_node("mymod:colored_node", {
+core.register_node("mymod:colored_node", {
 	description = "My custom colored node",
 	tiles = { "mymod_custom_colored_node.png" },
 	paramtype = "light",
@@ -32,7 +32,7 @@ minetest.register_node("mymod:colored_node", {
 
 If your node if of the kind where you need the split palette, but you need to put the *full color name* into the node name, as opposed to just the hue, then add the keys `ud_color_start` and `ud_color_end` and set them to the positions of the first and last characters of the color name (where 1 is the first character of the mod name at the start of the node name, i.e. "mymod:foo_bar_orange_baz" would have the start set to 15 and the end at 20).
 
-`airbrush_replacement_node`:  The node to swap in when the airbrush is used on this node.  For example, you could `minetest.override_item()` on some default node to add this field, pointing to a colorable node of your own, so that when the default node is painted, it's replaced with yours in the new color.
+`airbrush_replacement_node`:  The node to swap in when the airbrush is used on this node.  For example, you could `core.override_item()` on some default node to add this field, pointing to a colorable node of your own, so that when the default node is painted, it's replaced with yours in the new color.
 
 #### Function calls
 
@@ -105,7 +105,7 @@ This will loop through all of Unified Dyes' color lists, generating one recipe f
 	})
 ```
 
-`output` is a standard item string as in the normal `minetest.register_craft()` call.
+`output` is a standard item string as in the normal `core.register_craft()` call.
 
 `palette` specifies the palette type to iterate through ("extended" and "wallmounted" are obvious, and if not specified, it'll use the 89 color palette).
 
@@ -176,7 +176,7 @@ If your mod used the old paradigm where you craft a neutral-colored item, place 
 
 * Add the above recipes helper call (which replaces those delted recipes)
 
-* If your colored node is based on someone else's neutral node, for example if you made a mod that creates multiple colors of minetest_game's default clay, you may find it best to create a single "stand-in" node that's identical to the neutral node, but named for your mod, hidden from the creative inventory, and which has a properly-prepared grayscale texture image in addition to the above keys.  Use `minetest.override_item()` to add the `palette` and `airbrush_replacement_node` keys, and the `ud_param2_colorable` group, to that "someone else's" node.  Then use that node and your custom, hidden node in the craft helper call.
+* If your colored node is based on someone else's neutral node, for example if you made a mod that creates multiple colors of minetest_game's default clay, you may find it best to create a single "stand-in" node that's identical to the neutral node, but named for your mod, hidden from the creative inventory, and which has a properly-prepared grayscale texture image in addition to the above keys.  Use `core.override_item()` to add the `palette` and `airbrush_replacement_node` keys, and the `ud_param2_colorable` group, to that "someone else's" node.  Then use that node and your custom, hidden node in the craft helper call.
 
 * You will need to write a run-only-once LBM to convert your old statically-colored nodes to use hardware coloring.  See above for functions that will help reduce the work required for this part.
 

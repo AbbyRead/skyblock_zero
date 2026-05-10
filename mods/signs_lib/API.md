@@ -6,7 +6,7 @@ In this text, common terms such as `pos`, `node`, or `placer`/`digger` will not 
 
 * `signs_lib.register_sign(nodename, def)`
 
-  To put it simply, where you'd have used `minetest.register_node()` before, just replace it with this call.  The syntax is identical, and in general, all settings/items allowed there are allowed here as well.  Anything that `signs_lib` doesn't need to override or alter will be passed straight through to `register_node()`, unchanged (such as `description`, `tiles`, or `inventory_image`).
+  To put it simply, where you'd have used `core.register_node()` before, just replace it with this call.  The syntax is identical, and in general, all settings/items allowed there are allowed here as well.  Anything that `signs_lib` doesn't need to override or alter will be passed straight through to `register_node()`, unchanged (such as `description`, `tiles`, or `inventory_image`).
 
   The supplied node name will be prepended with ":", so that any mod can register signs under any other mod's namespace, if desired.
 
@@ -18,7 +18,7 @@ In this text, common terms such as `pos`, `node`, or `placer`/`digger` will not 
 
   * `tiles = {table}`
 
-    Since this is a sign-specific library, this parameter behaves rather different from what you would normally use in `minetest.register_node()`.  The first two entries are mandatory.  The third, fourth and fifth entries are optional, depending on which mounting styles are enabled for a given node.
+    Since this is a sign-specific library, this parameter behaves rather different from what you would normally use in `core.register_node()`.  The first two entries are mandatory.  The third, fourth and fifth entries are optional, depending on which mounting styles are enabled for a given node.
 
     * entry 1: the front and back of the sign.
     * entry 2: the sides/edges

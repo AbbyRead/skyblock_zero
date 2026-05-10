@@ -152,7 +152,7 @@ on the node-definition:
 
 ```lua
 -- example with an override
-minetest.override_item("travelnet:travelnet", {
+core.override_item("travelnet:travelnet", {
   on_movenode = function(from_pos, to_pos, additional_info)
     -- additional_info = { edge = { x=0, y=0, z=0 } }
     -- magic!
