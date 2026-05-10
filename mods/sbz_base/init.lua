@@ -71,16 +71,17 @@ core.register_chatcommand("community", {
             "sbz_base:blabla_does_not_matter_and_i_am_thankful_for_it",
             [[
 formspec_version[8]
-size[15,5]
+size[15,5;true]
 
 container[0.2,0.2]
 hypertext[0,0;14.8,4.8;_;
 <global font=mono>
 <tag name=url color=cyan hovercolor=blue>
-If you have any bug reports or suggestions for Skyblock: Zero, or simply just want to talk about it with other people, you may reach out to these places:
+If you have any bug reports or suggestions for Skyblock Zero, or want to talk about it with other people, you may reach out to these places:
 
-<b>Github</b>: <action name=gh url=https://github.com/ChefZander/skyblock_zero><url>https://github.com/ChefZander/skyblock_zero</url></action>
+<b>Codeberg</b>: <action name=codeberg url=https://codeberg.org/skyblock_zero/skyblock_zero><url>https://codeberg.org/skyblock_zero/skyblock_zero</url></action> <- prefered place to make bug reports
 <b>Discord</b>: <action name=dc url=https://discord.gg/kHPbzrfcJ4><url>https://discord.gg/kHPbzrfcJ4</url></action>
+<b>ContentDB</b>: <action name=cdb url=https://content.luanti.org/packages/zanderdev/skyblock_zero/><url>https://content.luanti.org/packages/zanderdev/skyblock_zero/</url></action>
 ]
 container_end[]
         ]]
