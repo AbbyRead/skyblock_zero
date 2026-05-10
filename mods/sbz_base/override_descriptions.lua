@@ -1,6 +1,13 @@
 -- adds info for sbz_power and sbz_pipeworks
 
 local S = core.get_translator("sbz_base")
+--[[ 
+-- FIXME: Actual translations, they seem to cause issues with unified inventory (specifically colors+translations)
+local function S(text, ...)
+    if #{ ... } == 0 then return text end
+    return string.format(text:gsub("@.", "%s"), ...)
+end
+ ]]
 local palettes = {
     ["unifieddyes_palette_colorfacedir.png"] = true,
     ["unifieddyes_palette_extended.png"] = true,
@@ -74,7 +81,7 @@ core.register_on_mods_loaded(function()
 
         if #new_desc > 1 then
             for i = 2, #new_desc do
-                if not new_desc[i]:find("\027") then new_desc[i] = core.colorize("#777", new_desc[i]) end
+                new_desc[i] = core.colorize("#777", core.strip_escapes(new_desc[i]))
             end
             core.override_item(k, {
                 description = table.concat(new_desc, "\n"),

@@ -95,12 +95,11 @@ core.register_chatcommand("playtime", {
         if #param ~= 0 and param ~= " " then player = param end
         core.chat_send_player(
             name,
-            (S("%s's playtime: %s\n%s's afk time: %s\n%s's afk and playtime: %s")):format(
+            S(
+                "@1's playtime: @2\n@1's afk time: @3\n@1's afk and playtime: @4",
                 player,
                 get_time(modstorage:get_int(player .. "_playtime")),
-                player,
                 get_time(modstorage:get_int(player .. "_afk_playtime")),
-                player,
                 get_time(modstorage:get_int(player .. "_playtime") + modstorage:get_int(player .. "_afk_playtime"))
             )
         )
@@ -113,6 +112,6 @@ core.register_chatcommand("afk", {
     privs = {},
     func = function(name)
         afkp[name].action = 0
-        return true, S("You became afk")
+        return true, S("You became afk.")
     end,
 })

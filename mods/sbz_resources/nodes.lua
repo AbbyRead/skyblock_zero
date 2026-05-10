@@ -70,10 +70,8 @@ do -- Matter Blob recipe scope
         type = "shapeless",
         output = Matter_Blob,
         recipe = {
-            MP,
-            MP,
-            MP,
-            MP,
+            MP, MP,
+            MP, MP,
         },
     })
 end
@@ -121,10 +119,8 @@ do -- Antimatter Blob recipe scope
         type = "shapeless",
         output = Antimatter_Blob,
         recipe = {
-            AP,
-            AP,
-            AP,
-            AP,
+            AP, AP,
+            AP, AP,
         },
     })
 end

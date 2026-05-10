@@ -1,3 +1,5 @@
+local S = core.get_translator("jumpdrive")
+
 local is_int = function(value)
     return type(value) == "number" and math.floor(value) == value and not core.is_nan(value)
 end

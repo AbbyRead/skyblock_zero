@@ -129,7 +129,7 @@ core.register_chatcommand("dev_close", {
             if found_nodes >= 8 then break end
         end
 
-        if found_nodes == 0 then return false, S("No unique nodes found within 32 blocks.") end
+        if found_nodes == 0 then return false, S("No unique nodes found within @1 blocks.", max_distance) end
 
         return true, PS("Given @1 unique node.", "Given @2 unique nodes.", found_nodes, tostring(found_nodes))
     end,
