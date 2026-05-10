@@ -52,7 +52,13 @@ local function on_mvps_move(moved_nodes)
 end
 
 sbz_api.move_node = function(A, B)
-    for k, v in pairs(sbz_api.all_caches) do
+    -- I haven't seen this code in a few years
+    -- what the fuck is this?
+    -- please never do your code like this
+    -- take this as an example of what to not do, how to NOT design systems, etc. :-)
+    -- or you know improve it, i should be the one doing that
+
+    for _, v in pairs(sbz_api.all_caches) do
         local expires = v.expire_on_jump_or_move
         if expires then
             v.data = {}
@@ -60,27 +66,31 @@ sbz_api.move_node = function(A, B)
         end
     end
 
-    sbz_api.vm_begin()
-    local nodeA = sbz_api.get_or_load_node(A)
-    local nodeAdef = core.registered_nodes[nodeA]
+    local node_A = sbz_api.get_or_load_node(A)
 
-    if not nodeAdef then return false end
-    if mesecon.is_mvps_stopper(nodeA, A, B) then return false end
+    local node_A_def = core.registered_nodes[node_A.name]
+    if not node_A_def then return false end
 
-    local nodeB = sbz_api.get_or_load_node(B)
-    local nodeBdef = core.registered_nodes[nodeB.name]
-    if not nodeBdef then return false end
+    if mesecon.is_mvps_stopper(node_A, A, B) then return false end
 
-    if nodeBdef.buildable_to == false then return false end
-    if nodeAdef.before_movenode then nodeAdef.before_movenode(A, B) end
+    local node_B = sbz_api.get_or_load_node(B)
 
-    local nodeAmeta = core.get_meta(A)
-    local nodeAtimer = core.get_node_timer(A)
+    local nod_B_def = core.registered_nodes[node_B.name]
+    if not nod_B_def then return false end
 
-    core.set_node(B, nodeA)
-    local nodeBmeta = core.get_meta(B)
-    nodeBmeta:from_table(nodeAmeta:to_table())
-    if nodeAtimer:is_started() then core.get_node_timer(B):set(nodeAtimer:get_timeout(), nodeAtimer:get_elapsed()) end
+    if nod_B_def.buildable_to == false then return false end
+    if node_A_def.before_movenode then node_A_def.before_movenode(A, B) end
+
+    local node_A_meta = core.get_meta(A)
+    local node_A_timer = core.get_node_timer(A)
+
+    core.set_node(B, node_A)
+
+    local node_B_meta = core.get_meta(B)
+    node_B_meta:from_table(node_A_meta:to_table())
+    if node_A_timer:is_started() then
+        core.get_node_timer(B):set(node_A_timer:get_timeout(), node_A_timer:get_elapsed())
+    end
     core.remove_node(A)
 
     local objects = core.get_objects_inside_radius(A, 1.5) -- TODO: **WAIT** for luanti to have more sane get_objects_inside_radius, then remove this comment saying: THIS IS LAGGY
@@ -98,7 +108,7 @@ sbz_api.move_node = function(A, B)
         {
             oldpos = A,
             pos = B,
-            node = nodeA,
+            node = node_A,
         },
     })
 end

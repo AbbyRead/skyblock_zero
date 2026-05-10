@@ -21,7 +21,10 @@ core.register_craftitem("sbz_bio:screen_inverter_potion", {
         return stack
     end,
     info_extra = {
-        core.colorize("#ffff00", S("Ability: Drink (Left-Click)")) .. S(" Inverts your screen colors."),
+        "Doesn't actually invert your entire minetest, just changes saturation.",
+        "Drink twice to negate the effects. Effects reset after re-join.",
+        "Epilepsy Warning: Don't spam click, don't drink too often without rejoining.",
+        "You may need to have post processing enabled for this to work.",
     },
     groups = { ui_bio = 1 },
     inventory_image = "screen_inverter_potion.png",
