@@ -2,3 +2,4 @@ coverage/*
 mods/sbz_debug
 test_formspec
 devtools/commit_log_output.txt
+third_party/*

@@ -1,6 +1,7 @@
 {
     "runtime.version": "LuaJIT",
     "completion.autoRequire": false,
-    "workspace.library": [ "luanti_lsp_definitions/" ],
-    "diagnostic.disable": [ "lowercase-global" ]
+    "diagnostic.disable": [ "lowercase-global" ],
+    "workspace.checkThirdParty": "Apply",
+    "workspace.library": ["third_party/luanti_lsp_definitions/library"],
 }

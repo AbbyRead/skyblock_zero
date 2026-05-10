@@ -5,9 +5,6 @@ For ContentDB users: This package includes this exact information in its `README
 
 ## Playing
 There is an in-game Quest Book to get you started. Have fun!<br>
-- **Please report bugs in the package threads or github issues, i will fix them ASAP.**
-<br>
-I have included a CHANGELOG.md with the download for those interested.
 
 ## Copyright and Licensing
 "Third party mods" refer to mods or modpacks originally created outside of Skyblock: Zero included as git submodules or forks. Some of these third party mods did not credit all of the involved people in the work itself, preferring to point at the git history. This is not changed, following the authors' wishes.
@@ -73,7 +70,7 @@ The following licenses are used within this work.
 | hudbars                    | <https://codeberg.org/Wuzzy/minetest_hudbars>                                   | MIT | CC BY-SA 3.0, MIT | ✅ |
 | playereffects              | <https://codeberg.org/Wuzzy/minetest_playereffects>                             | MIT | Unspecified/Same as Code License | ✅ |
 | areasprotector             | <https://cheapiesystems.com/git/areasprotector/>                                | The Unlicense | N/A | ✅ |
-| libox                      | <https://github.com/TheEt1234/libox/>                                           | LGPL-3.0-only | N/A | ❌ |
+| slua                       | <https://codeberg.org/skyblock_zero/slua>                                       | MIT | N/A | ❌ | Contains code for the entire tl transpiler |
 | minetest-fmod (fmod)       | <https://github.com/fluxionary/luanti-fmod>                                     | LGPL-3.0-only | N/A | ❌ |
 | minetest-futil (futil)     | <https://github.com/fluxionary/luanti-futil/>                                   | LGPL-3.0-only | N/A | ❌ |
 | unified_inventory_plus     | <https://github.com/mt-mods/unified_inventory_plus>                             | LGPL-3.0-only | CC0 | ❌ |
@@ -108,12 +105,3 @@ Mods likely to be converted to git submodules:
 ## Contributing
 
 Please refer to [`CONTRIBUTING.md`](CONTRIBUTING.md). If unsure, you can always ask for help either in Github or in Discord :)
-
-
-## Direction
-- Make luacontrollers better
-- Switch away from, or heavily modify signs_lib, without being backwards incompatible with signs from previous versions of sbz
-    - Things like rendering text without it being on a sign is impossible i think? which is horrible
-- Rely more on stubes than pipeworks
-- better tree code
-- better planets

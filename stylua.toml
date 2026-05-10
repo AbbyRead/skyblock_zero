@@ -10,4 +10,3 @@ collapse_simple_statement = "ConditionalOnly"
 
 [sort_requires]
 enabled = true
-
