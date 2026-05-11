@@ -205,6 +205,8 @@ core.register_abm({
     chance = 10,
     action = function(pos, node, active_object_count, active_object_count_wider)
         core.after(1, function()
+            local name = core.get_node(pos)
+            if name ~= "sbz_power:simple_charged_field" then return end
             -- field decayed
             core.set_node(pos, { name = "sbz_power:charged_field_residue" })
 
