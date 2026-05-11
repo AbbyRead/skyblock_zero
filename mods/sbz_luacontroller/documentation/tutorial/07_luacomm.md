@@ -32,7 +32,7 @@ Entering positions directly to `luacomm_send` and `luacomm_await_response` is no
 So you can use **links** instead.
 
 Craft the luacontroller linker tool and punch a luacontroller with it.
-If you right-click on any node, you can link it to the luacontroller you punched.
+If you right-click on any node (shift + right-click if it has UI), you can link it to the luacontroller you punched.
 
 The link will show up in the `links` table under that name. (For example if you created a link with the name `hello`, `links.hello` will have that position.)
 

@@ -5,7 +5,7 @@ while true do
    print("Meow")
 end
 ```
-The luacontroller will print the line `Meow`, *infinitely*.
+The luacontroller will print the line `Meow`, *infinitely*. (or until you run out of energy)
 
 Naturally, we can calculate the amount of messages printed per second:
 ```lua
