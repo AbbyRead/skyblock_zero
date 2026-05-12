@@ -48,12 +48,12 @@ Server Optimizations: %s
 ]]):format("\x1b", sbz_api.version, sbz_api.is_version_dev and "true" or "false", sbz_api.server_optimizations, "\x1b"))
 
 sbz_api.get_version_string = function()
-    local gamename = S("Skyblock: Zero") .. " "
-    local version_string = S("Release") .. " " .. sbz_api.version
+    local gamename = "Skyblock: Zero" .. " "
+    local version_string = "Release" .. " " .. sbz_api.version
     if sbz_api.is_version_dev then version_string = version_string .. "-dev" end
 
     if sbz_api.debug then version_string = version_string .. " debug " end
-    if sbz_api.server_optimizations then version_string = version_string .. " server-optimized " end
+    if sbz_api.server_optimizations then version_string = version_string .. " server-optimized" end
 
     return gamename .. "(" .. version_string .. ")"
 end
@@ -296,7 +296,7 @@ core.register_on_joinplayer(function(player)
             night_horizon = "#000000",
             indoors = "#000000",
         },
-        auto_dim_skybox = false
+        auto_dim_skybox = false,
     })
 
     player:set_sun({
