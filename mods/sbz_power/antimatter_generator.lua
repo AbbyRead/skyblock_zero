@@ -287,7 +287,14 @@ sbz_api.register_stateful_generator("sbz_power:antimatter_generator", {
         end,
         can_insert = function(pos, node, stack, direction)
             local name = stack:get_name()
-            return name == "sbz_resources:matter_dust" or name == "sbz_resources:antimatter_dust"
+            local inv = core.get_meta(pos):get_inventory()
+
+            if name == "sbz_resources:matter_dust" then
+                return inv:room_for_item("input", ItemStack("sbz_resources:matter_dust"))
+            elseif name == "sbz_resources:antimatter_dust" then
+                return inv:room_for_item("input", ItemStack("sbz_resources:antimatter_dust"))
+            end
+            return false
         end,
     },
 }, {
