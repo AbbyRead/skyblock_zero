@@ -279,6 +279,8 @@ dofile(modpath .. "/starlight_catcher.lua")
 dofile(modpath .. "/testnodes.lua")
 dofile(modpath .. "/manual_crafter.lua")
 
+dofile(modpath .. "/antimatter_generator.lua")
+
 local sensors = modpath .. "/sensors"
 dofile(sensors .. "/sensor_linker.lua")
 dofile(sensors .. "/gates.lua")
