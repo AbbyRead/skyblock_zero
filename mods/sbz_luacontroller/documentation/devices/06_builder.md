@@ -46,7 +46,7 @@ local function call_builder(pos)
     count = count + 1
 
     luacomm_send(links.builder, {
-        type = 'build',
+        type = 'place',
         item = item,
         pos = pos,
     })

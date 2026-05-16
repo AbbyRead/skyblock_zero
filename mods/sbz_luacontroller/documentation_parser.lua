@@ -147,7 +147,11 @@ local function parse(markdown)
 
             return text_in_tag(syntax_highlight(text), tags.codeblock)
                 .. ("<action name=apply_to_luac%s><mono>[Apply to luacontroller]</mono></action>\n"):format(
-                    core.encode_base64(code)
+                    core.encode_base64(code:gsub("\\[\\<>]", {
+                        ["\\<"] = "<",
+                        ["\\>"] = ">",
+                        ["\\\\"] = "\\",
+                    })) -- reverse hypertext_escape
                 )
         end)
         :gsub("```(.-)```", function(text)
