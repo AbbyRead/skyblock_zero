@@ -11,8 +11,8 @@ core.register_craftitem("sbz_bio:screen_inverter_potion", {
         if not user.is_fake_player then
             core.sound_play("gen_water_drink", {
                 object = user,
-                gain = math.random(40, 60) / 100, -- range: 0.4 – 0.6
-                pitch = math.random(95, 100) / 100, -- range: 0.9 – 1.0
+                gain = math.random(40, 60) / 100, -- range: 0.4 - 0.6
+                pitch = math.random(95, 100) / 100, -- range: 0.9 - 1.0
             })
         end
 
