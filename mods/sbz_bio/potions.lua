@@ -8,11 +8,13 @@ core.register_craftitem("sbz_bio:screen_inverter_potion", {
     on_use = function(stack, user, pointed)
         if not user then return stack end
 
-        core.sound_play("gen_water_drink", {
-            object = user,
-            gain = math.random(40, 60) / 100, -- range: 0.4 – 0.6
-            pitch = math.random(95, 100) / 100, -- range: 0.9 – 1.0
-        })
+        if not user.is_fake_player then
+            core.sound_play("gen_water_drink", {
+                object = user,
+                gain = math.random(40, 60) / 100, -- range: 0.4 – 0.6
+                pitch = math.random(95, 100) / 100, -- range: 0.9 – 1.0
+            })
+        end
 
         -- Exponential saturation nyehehehe
         player_monoids.saturation:add_change(user, -1.1)
