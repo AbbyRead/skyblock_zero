@@ -195,6 +195,19 @@ core.register_chatcommand("core", {
     end,
 })
 
+-- sound play override for fakeplayer safety
+local old_sound_play = core.sound_play
+function core.sound_play(spec, parameters)
+    if parameters and parameters.object and type(parameters.object) == "table" then
+        if type(parameters.object.get_pos) == "function" then
+            parameters.pos = parameters.object:get_pos()
+        end
+        parameters.object = nil
+    end
+
+    return old_sound_play(spec, parameters)
+end
+
 -- bgm stuffs
 local bgm_sounds = {
     "bgm1",
