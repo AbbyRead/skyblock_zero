@@ -146,9 +146,9 @@ end
 -- Fixes a niche security bug with pcall, where it could get string functions that it isn't supposed to get
 local function retain_string_sandbox(f)
 	return function(...)
-		local str = getmetatable("").__index
+		local sandboxed_string = getmetatable("").__index
 		local retvals = { f(...) }
-		getmetatable("").__index = str
+		getmetatable("").__index = sandboxed_string
 
 		return unpack(retvals)
 	end
@@ -171,20 +171,42 @@ function slua.env.basic_env(env, config)
 
 		pcall = wrap_with_limiting_function(retain_string_sandbox(pcall), config.limit_function),
 		xpcall = wrap_with_limiting_function(function(...)
-			local string_metatable = getmetatable("").__index
+			-- (this is the same with pcall, see retain_string_sandbox function)
+			-- The string metatable needs to get set to the sandboxed_string (often env.string)
+			-- because a function that escapes the string sandbox could error in the middle of it being escaped
+			-- and x/pcall could catch that error and not restore the string sandbox
+			-- so we restore it
+			--
+			-- example of code that could be buggy:
+			--
+			-- local function func_that_is_in_environment()
+			--     local sandboxed_string = getmetatable("").__index
+			--     error("SOMETHING WENT WRONG!!! OH NO!!!!")
+			--     getmetatable("").__index = sandboxed_string
+			--     return 5
+			-- end
+			--
+			--
+			-- the sandbox could do:
+			--
+			-- insecure_implementation_of_pcall(func_that_is_in_environment)
+			-- print(("a"):rep(9999999999999)) -- gets unsandboxed string.rep in the metatable
+			--
+			-- does this make sense?
+			local sandboxed_string = getmetatable("").__index
 
 			local args = { ... }
 			local to_call = table.remove(args, 1)
 			local handler = table.remove(args, 1)
 
 			local new_handler = function(...)
-				getmetatable("").__index = string_metatable
+				getmetatable("").__index = sandboxed_string
 				handler(...)
 			end
 
 			local ret_values = { xpcall(to_call, new_handler, args) }
 
-			getmetatable("").__index = string_metatable
+			getmetatable("").__index = sandboxed_string
 
 			return unpack(ret_values)
 		end, config.limit_function),
