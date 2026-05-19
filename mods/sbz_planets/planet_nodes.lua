@@ -221,9 +221,52 @@ core.register_node("sbz_planets:snow_layer", {
     drop = "sbz_planets:snowball",
 })
 
+core.register_entity("sbz_planets:snowball_entity", {
+    initial_properties = {
+        visual = "sprite",
+        visual_size = {x = 0.5, y = 0.5, z = 0.5},
+        textures = {"snowball.png"},
+        physical = true,
+        collide_with_objects = true,
+    },
+    on_activate = function(self, staticdata)
+        self.object:set_acceleration(vector.new(0, -sbz_api.gravity, 0))
+    end,
+    on_step = function(self, dtime, moveresult)
+        if moveresult.collides then
+            core.sound_play("foley_snow_hit", {
+                pos = self.object:get_pos(),
+                max_hear_distance = 32,
+            })
+            self.object:remove()
+        end
+    end,
+})
+
 core.register_craftitem("sbz_planets:snowball", {
     description = S("Snowball"),
     inventory_image = "snowball.png",
+    on_use = function(stack, placer, pointed)
+        local look_dir = placer:get_look_dir()
+
+        local spawn_pos = vector.add(sbz_api.get_pos_with_eye_height(placer), vector.multiply(look_dir, 1))
+        local entity_obj = core.add_entity(spawn_pos, "sbz_planets:snowball_entity")
+
+        if entity_obj then
+            local throw_speed = 12
+            local velocity = vector.multiply(look_dir, throw_speed)
+
+            local player_vel = placer:get_velocity()
+            if player_vel then
+                velocity = vector.add(velocity, vector.multiply(player_vel, 0.5))
+            end
+
+            entity_obj:set_velocity(velocity)
+        end
+
+        stack:set_count(stack:get_count() - 1)
+        return stack
+    end,
 })
 
 core.register_node("sbz_planets:colorium_core", {
