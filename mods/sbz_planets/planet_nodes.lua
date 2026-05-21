@@ -230,7 +230,12 @@ core.register_entity("sbz_planets:snowball_entity", {
         collide_with_objects = true,
     },
     on_activate = function(self, staticdata)
+        local staticdata = core.deserialize(staticdata)
+        if staticdata == nil then return end
+        self.owner = staticdata.owner
+        self.direction = staticdata.direction
         self.object:set_acceleration(vector.new(0, -sbz_api.gravity, 0))
+        self.object:set_velocity(vector.multiply(vector.add(vector.new(15, 15, 15), staticdata.vel), self.direction))
     end,
     on_step = function(self, dtime, moveresult)
         if moveresult.collides then
@@ -238,6 +243,18 @@ core.register_entity("sbz_planets:snowball_entity", {
                 pos = self.object:get_pos(),
                 max_hear_distance = 32,
             })
+            local collision = table.remove(moveresult.collisions or {})
+            if collision.type == "node" then
+              local target_pos = collision.node_pos
+              local node = sbz_api.get_or_load_node(target_pos)
+              if core.get_item_group(node.name, "clicky") > 0 then
+                local def = core.registered_nodes[node.name]
+                if def and def.on_rightclick and self.owner then
+                    local user = core.get_player_by_name(self.owner)
+                    def.on_rightclick(target_pos, node, user)
+                end
+              end
+            end
             self.object:remove()
         end
     end,
@@ -248,22 +265,13 @@ core.register_craftitem("sbz_planets:snowball", {
     inventory_image = "snowball.png",
     on_use = function(stack, placer, pointed)
         local look_dir = placer:get_look_dir()
-
-        local spawn_pos = vector.add(sbz_api.get_pos_with_eye_height(placer), vector.multiply(look_dir, 1))
-        local entity_obj = core.add_entity(spawn_pos, "sbz_planets:snowball_entity")
-
-        if entity_obj then
-            local throw_speed = 12
-            local velocity = vector.multiply(look_dir, throw_speed)
-
-            local player_vel = placer:get_velocity()
-            if player_vel then
-                velocity = vector.add(velocity, vector.multiply(player_vel, 0.5))
-            end
-
-            entity_obj:set_velocity(velocity)
-        end
-
+        local name = placer:get_player_name()
+        if placer.is_fake_player then name = "" end
+        local entity_obj = core.add_entity(
+            vector.add(sbz_api.get_pos_with_eye_height(placer), vector.multiply(look_dir, 0.1)),
+            "sbz_planets:snowball_entity",
+            core.serialize({ owner = name, direction = look_dir, vel = placer:get_velocity() })
+        )
         stack:set_count(stack:get_count() - 1)
         return stack
     end,

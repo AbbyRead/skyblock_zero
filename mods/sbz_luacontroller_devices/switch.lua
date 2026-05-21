@@ -26,6 +26,7 @@ sbz_api.register_stateful("sbz_luacontroller_devices:switch", {
     groups = {
         matter = 1,
         ui_luacs = 1,
+        clicky = 1,
     },
     _luacomm_receive = function(pos, msg, from_pos)
         if msg == true then
@@ -41,6 +42,9 @@ sbz_api.register_stateful("sbz_luacontroller_devices:switch", {
     end,
     on_rightclick = function(pos, _, clicker)
         local meta = core.get_meta(pos)
+
+        -- Player throwing a snowball then logging out can cause trouble
+        if not clicker or not clicker.get_player_name then return end
 
         local clicker_name = clicker:get_player_name()
         if meta:get_int("protected") == 1 then
