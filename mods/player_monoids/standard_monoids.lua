@@ -206,3 +206,20 @@ player_monoids.saturation = monoid({
         player:set_lighting(lighting)
     end,
 })
+
+player_monoids.step_up_mode = monoid({
+    combine = function(a, b)
+        if a ~= "floaty" then return a end
+        return b
+    end,
+    fold = function(elems)
+        for _, v in pairs(elems) do
+            if v ~= "floaty" then return v end
+        end
+        return "floaty"
+    end,
+    identity = "floaty",
+    apply = function(mode, player)
+        player:set_properties({ step_up_mode = mode })
+    end,
+})

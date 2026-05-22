@@ -339,6 +339,8 @@ core.register_on_joinplayer(function(player)
         sneak_glitch = true, -- allow fun
     })
 
+    player_monoids.step_up_mode:add_change(player, "floaty") -- non-jank block jump physics/logic
+
     local pinfo = core.get_player_information(player:get_player_name())
     if pinfo.protocol_version < 44 then -- 44 = 5.9.0
         -- <b>bold</b> of me to be using hypertext haha
