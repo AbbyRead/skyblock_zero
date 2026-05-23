@@ -1,3 +1,52 @@
+# Release 45
+
+### New Content
+
+- **Added secret runes for the player to discover** (@ChefZander)
+- **Added Fission Bombs** (@JaneJuice) in #5
+- **Massive redesign and improvement of luacontrollers** (@frogTheSecond) in [#6, #63]
+- **Added ability to view non-secret quests in creative mode/priv** (@ComaBerenices, @F3mboyPhoenix) in #7
+- **Added quest validation** (@ComaBerenices, @F3mboyPhoenix) in #7
+- **Added back-crafting recipes for CNC'd nodes** (@AbbyRead) in #16
+- **Added a recipe lookup slot (and moved the trash slot)** (@AbbyRead) in #19
+- **Added an option to sort encyclopedia pane alphabetically** (@AbbyRead) in #36
+- **Added check for emittrium input into emittrium reactor** (@lazy-orb-weaver) in #37
+- **Improved area containers** (@lnee) in #52
+- **Implemented batch processing of starlight catchers** (@JaneJuice) in #53
+- **Improved wormhole functionality** (@JaneJuice) in #57
+
+### Fixes & Improvements
+
+- **Fixed unlock condition of "Bricks" quest** (@ComaBerenices) in #3
+- **Fixed Refined Firmament recipe** (@ComaBerenices) in #4
+- **Changed explosion destruction calculation style** (@JaneJuice) in #5
+- **Fixed a potential bug with charged fields** (@frogTheSecond) in #6
+- **Fixed or improved various sound effect imlementations** (@lazy-orb-weaver, @AbbyRead) in [#17, #30]
+- **Implemented semi-dynamic placement of damage/breath/stamina bars** (@AbbyRead) in #20
+- **Fixed jetpack icon misrepresenting state on re-join** (@lazy-orb-weaver) in #31
+- **Fixed BGM volume slider initialization** (@AbbyRead) in #32
+- **Added shift-click transfer to/from antimatter generator** (@AbbyRead, @watilin, @frogTheSecond) in #33
+- **Fixed core texture rendering (in-game background screenshot as well)** (@AbbyRead) in #34
+- **Fixed pipeworks insert logic for autocrafters** (@lazy-orb-weaver) in #38
+- **Fixed crash on flatpak Luanti from antimatter generator sound effect loop** (@lazy-orb-weaver, @AbbyRead) in #39
+- **Changed particle spawn from jetpack to greatly reduce screen spam potential** (@lazy-orb-weaver) in #41
+- **Fixed skybox cutouts by disabling buggy cave detection logic** (@AbbyRead) in #46
+- **Fixed autocrafter cache duplication** (@lazy-orb-weaver) in #48
+- **Fixed nodebreaker crash from unknown item or inverting potion** (@JaneJuice) in #64
+
+### Localization
+
+- **Added questbook localization support** (@AbbyRead) in #10
+- **Added incomplete and mostly-unverified Japanese localization for testing purposes** (@AbbyRead) in #10
+- **Increased localization/translation support (mostly just backend right now)** (@AbbyRead) in [#10, #35]
+- **Fixed blast furnace localization string** (@lazy-orb-weaver) in #45
+
+### Code Quality & Documentation
+
+- **Removed unhelpful log warnings** (@AbbyRead) in #11
+- **General code refactoring and reformatting (stylua, minetest → core, etc.)** (@ComaBerenices, @frogTheSecond, @AbbyRead) in #15
+- **Fixed some documentation typos** (@AbbyRead) in #20
+
 # Release 42
 - Added a setting that toggles the welcome message
 - Seperated submodule contributions from sbz contributions in credits, so that people that have nothing to do with sbz don't get confused
