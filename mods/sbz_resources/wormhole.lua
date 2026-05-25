@@ -12,70 +12,128 @@ end
 
 local function get_wormhole_inv(player_name, target_pos)
     local inv_name = "wormhole_" .. player_name
+    local old_pos = active_wormholes[player_name]
+
+    if old_pos then
+        core.forceload_free_block(old_pos, true)
+    end
 
     core.forceload_block(target_pos, true)
-    active_wormholes[player_name] = target_pos
+    active_wormholes[player_name] = vector.new(target_pos)
 
     local inv = core.get_inventory({type = "detached", name = inv_name})
 
-    if not inv then
-        local function sync_to_node(inv, listname)
-            local meta = core.get_meta(target_pos)
-            local real_inv = meta:get_inventory()
-            real_inv:set_list(listname, inv:get_list(listname))
-            -- NEEDED: Flags meta as dirty, forcing engine to save, stops dupe
-            meta:set_int("wormhole:last_sync", os.time())
-        end
-
-    inv = core.create_detached_inventory(inv_name, {
-        allow_move = function(inv, from_list, from_index, to_list, to_index, count, player)
-            local real_inv = core.get_meta(target_pos):get_inventory()
-            local stack = inv:get_stack(from_list, from_index)
-            local remote_stack = real_inv:get_stack(from_list, from_index)
-
-            if remote_stack:get_name() ~= stack:get_name() or remote_stack:get_count() < count then
-                inv:set_list(from_list, real_inv:get_list(from_list))
-                inv:set_list(to_list, real_inv:get_list(to_list))
-                return 0
-            end
-            return count
-        end,
-
-        allow_put = function(inv, listname, index, stack, player)
-            local real_inv = core.get_meta(target_pos):get_inventory()
-
-            if real_inv:get_size(listname) == 0 then return 0 end
-            return stack:get_count()
-        end,
-
-        allow_take = function(inv, listname, index, stack, player)
-            local real_inv = core.get_meta(target_pos):get_inventory()
-            local remote_stack = real_inv:get_stack(listname, index)
-
-            if remote_stack:get_name() ~= stack:get_name() or remote_stack:get_count() < stack:get_count() then
-                inv:set_list(listname, real_inv:get_list(listname))
-                return 0
-            end
-            return stack:get_count()
-        end,
-
-        on_move = function(inv, from_list, from_index, to_list, to_index, count, player)
-            sync_to_node(inv, from_list)
-            sync_to_node(inv, to_list)
-        end,
-        on_put = function(inv, listname, index, stack, player)
-            sync_to_node(inv, listname)
-        end,
-        on_take = function(inv, listname, index, stack, player)
-            sync_to_node(inv, listname)
-        end,
-    }, player_name)
+    local function get_real_inv()
+        local pos = active_wormholes[player_name]
+        if not pos then return nil end
+        return core.get_meta(pos):get_inventory()
     end
 
-    local real_inv = core.get_meta(target_pos):get_inventory()
-    for listname, _ in pairs(real_inv:get_lists()) do
-        inv:set_size(listname, real_inv:get_size(listname))
-        inv:set_list(listname, real_inv:get_list(listname))
+    local function force_resync_from_node(detached_inv, ...)
+        local real_inv = get_real_inv()
+        if not real_inv then return end
+
+        local lists = { ... }
+        for _, listname in ipairs(lists) do
+            local size = real_inv:get_size(listname)
+            detached_inv:set_size(listname, size)
+            detached_inv:set_list(listname, real_inv:get_list(listname))
+        end
+    end
+
+    local function sync_to_node(detached_inv, ...)
+        local real_inv = get_real_inv()
+        if not real_inv then return end
+
+        local lists = { ... }
+        for _, listname in ipairs(lists) do
+            local detached_list = detached_inv:get_list(listname)
+            if detached_list and real_inv:get_size(listname) == #detached_list then
+                real_inv:set_list(listname, detached_list)
+            end
+        end
+
+        local pos = active_wormholes[player_name]
+        if pos then
+            -- NEEDED: Flags meta as dirty, forcing engine to save, stops dupe
+            core.get_meta(pos):set_int("wormhole:last_sync", os.time())
+        end
+    end
+
+    if not inv then
+        inv = core.create_detached_inventory(inv_name, {
+            allow_put = function(detached_inv, listname, index, stack, player)
+                local real_inv = get_real_inv()
+                if not real_inv or real_inv:get_size(listname) == 0 then
+                    force_resync_from_node(detached_inv, listname)
+                    return 0
+                end
+
+                force_resync_from_node(detached_inv, listname)
+
+                local remote_stack = real_inv:get_stack(listname, index)
+                if remote_stack:is_empty() then
+                    return stack:get_count()
+                elseif remote_stack:get_name() == stack:get_name() then
+                    local free_space = remote_stack:get_stack_max() - remote_stack:get_count()
+                    return math.min(stack:get_count(), free_space)
+                end
+
+                return 0
+            end,
+
+            allow_take = function(detached_inv, listname, index, stack, player)
+                local real_inv = get_real_inv()
+                if not real_inv then return 0 end
+
+                force_resync_from_node(detached_inv, listname)
+
+                local remote_stack = real_inv:get_stack(listname, index)
+                if remote_stack:get_name() ~= stack:get_name() then
+                    return 0
+                end
+
+                return math.min(stack:get_count(), remote_stack:get_count())
+            end,
+
+            allow_move = function(detached_inv, from_list, from_index, to_list, to_index, count, player)
+                local real_inv = get_real_inv()
+                if not real_inv then return 0 end
+
+                force_resync_from_node(detached_inv, from_list, to_list)
+
+                local remote_from_stack = real_inv:get_stack(from_list, from_index)
+                local detached_from_stack = detached_inv:get_stack(from_list, from_index)
+
+                if remote_from_stack:get_name() ~= detached_from_stack:get_name() then
+                    return 0
+                end
+
+                return math.min(count, remote_from_stack:get_count())
+            end,
+
+            on_put = function(detached_inv, listname)
+                sync_to_node(detached_inv, listname)
+                force_resync_from_node(detached_inv, listname)
+            end,
+
+            on_take = function(detached_inv, listname)
+                sync_to_node(detached_inv, listname)
+                force_resync_from_node(detached_inv, listname)
+            end,
+
+            on_move = function(detached_inv, from_list, from_index, to_list, to_index, count, player)
+                sync_to_node(detached_inv, from_list, to_list)
+                force_resync_from_node(detached_inv, from_list, to_list)
+            end,
+        }, player_name)
+    end
+
+    local real_inv = get_real_inv()
+    if real_inv then
+        for listname, _ in pairs(real_inv:get_lists()) do
+            force_resync_from_node(inv, listname)
+        end
     end
 
     return inv_name
