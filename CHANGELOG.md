@@ -1,3 +1,21 @@
+# Release 45.1 (hotfix)
+
+### Major Bug Fixes
+
+- **Fixed crash relating to trees** (@frogTheSecond) in #76
+- **Fixed crash caused by damage when Enable Damage is not checked** (AbbyRead) in #104
+- **Fixed crash with fleet controllers caused by a localization-support typo** (@JaneJuice) in #90
+- **Patched out autocrafter content duplication exploit** (@JaneJuice) in #101
+- **Fixed wormhole target desync** (@JaneJuice) in #87
+- **Fixed certain quest unlocks not triggering properly** (AbbyRead) in #97
+
+### Minor Bug Fixes and Maintenance Things
+
+- **Fix stray white pixel in the nand gate texture** (@AbbyRead) in #73
+- **Restored 2 missing extended palette colors (for painting)** (@AbbyRead) in #83
+- **Replaced mention of Github with Codeberg** (@ComaBerenices) in 7b03d8bcdf
+- **Improved README.md links and mentions** (@ComaBerenices) in 24811636f9
+
 # Release 45
 
 ### New Content
