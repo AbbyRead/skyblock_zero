@@ -165,33 +165,33 @@ function sbz_api.register_leaves(name, def)
             })
         end,
         on_dig = function(pos, node, digger)
-            if not core.is_protected(pos, digger:get_player_name()) then
-                local drops = def.tree_drop
-                for _, item in ipairs(drops) do
-                    if math.random() <= 1 / item.rarity then
-                        if digger and digger:is_player() then
-                            local leftover = digger:get_inventory():add_item("main", item.item)
-                            if leftover then
-                                core.add_item({
-                                    x = pos.x - 0.5 + math.random(),
-                                    y = pos.y - 0.5 + math.random(),
-                                    z = pos.z - 0.5 + math.random(),
-                                }, leftover)
-                            end
-                        else
+            if not digger then return end
+            if core.is_protected(pos, digger:get_player_name()) then return end
+            local drops = def.tree_drop
+            for _, item in ipairs(drops) do
+                if math.random() <= 1 / item.rarity then
+                    if digger and digger:is_player() then
+                        local leftover = digger:get_inventory():add_item("main", item.item)
+                        if leftover then
                             core.add_item({
                                 x = pos.x - 0.5 + math.random(),
                                 y = pos.y - 0.5 + math.random(),
                                 z = pos.z - 0.5 + math.random(),
-                            }, ItemStack(item.item))
+                            }, leftover)
                         end
-                        break
+                    else
+                        core.add_item({
+                            x = pos.x - 0.5 + math.random(),
+                            y = pos.y - 0.5 + math.random(),
+                            z = pos.z - 0.5 + math.random(),
+                        }, ItemStack(item.item))
                     end
+                    break
                 end
-
-                core.remove_node(pos)
-                core.check_for_falling(pos)
             end
+
+            core.remove_node(pos)
+            core.check_for_falling(pos)
         end,
     }) do
         def[k] = v
