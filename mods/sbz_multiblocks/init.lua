@@ -232,6 +232,7 @@ dofile(mp .. "/visuals.lua")
 dofile(mp .. "/blast_furnace.lua")
 dofile(mp .. "/blast_furnace_recipes.lua")
 dofile(mp .. "/large_liquid_storage.lua")
+dofile(mp .. "/giga_crusher.lua")
 
 core.register_chatcommand("build_multiblock", {
     description = S("Build out a multiblock controller's build plan"),

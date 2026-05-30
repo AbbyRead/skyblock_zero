@@ -156,6 +156,7 @@ local achievement_table = {
     ["sbz_bio:electric_soil_off"] = "qid_electric_soil",
     ["sbz_chem:engraver_off"] = "qid_engraver",
     ["sbz_multiblocks:blast_furnace_controller"] = "qid_blast_furnace",
+    ["sbz_multiblocks:crusher_controller"] = "qid_giga_crusher",
     ["sbz_instatube:instant_tube"] = "qid_instatubes",
     ["sbz_power:teleport_battery"] = "qid_teleport_battery",
     ["pipeworks:pattern_storinator"] = "qid_pattern_storinator",

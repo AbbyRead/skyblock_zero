@@ -263,6 +263,29 @@ To complete this quest, craft a blast furnace controller, but be aware that it d
 
 Requires: qid_compressor, qid_engraver
 
+## Giga Crusher
+### ID: qid_giga_crusher
+
+### Text
+
+The Giga Crusher is a multiblock upgrade to the single-block crusher, letting you pulverize materials at massively increased speeds.  
+Each motor layer adds 8 motors to the array, and every motor contributes to the crushing speed, meaning more layers equals more crushed materials per second.  
+
+**Before building, make sure you have a steady supply of power and materials.** Craft the crusher controller to get started.  
+Click/tap on "Show Build Plan" to see the footprint. The crusher is 2 blocks tall and 4 blocks wide, with motor layers extending backwards.  
+Choose the number of motor layers (1 to 8), then build it.  
+
+Don't forget to replace one machine casing with a power port. Optionally, add item input and output for full automation, the output port dumps straight into tubes.  
+As a bonus, crushing pebbles also produces water cells, just like the single-block crusher.
+
+\<img name=questbook_image_giga_crusher.png\>
+
+To complete this quest, craft a crusher controller.
+
+### Meta
+
+Requires: qid_crusher, qid_compressor, qid_engraver
+
 ## Phlogiston Fuser
 ### ID: qid_phlogiston_fuser
 
