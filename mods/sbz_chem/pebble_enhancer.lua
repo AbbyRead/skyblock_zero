@@ -54,50 +54,89 @@ listring[current_player;main]listring[context;input]listring[current_player;main
     info_power_consume = 128,
     autostate = true,
     action = function(pos, node, meta, supply, demand)
-        local power_needed = 128
         local inv = meta:get_inventory()
+
+        -- measure environmental radioactivity within 2-node radius, cached for 5s
+        local cache_time = meta:get_float("rad_cache_time")
+        local rad
+        if cache_time > 0 and os.time() - cache_time < 5 then
+            rad = meta:get_float("rad_cache_value")
+        else
+            local rad_nodes = core.find_nodes_in_area(
+                vector.subtract(pos, 2),
+                vector.add(pos, 2),
+                { "group:radioactive" },
+                true
+            )
+            rad = 0
+            for nodename, poslist in pairs(rad_nodes) do
+                local val = core.get_item_group(nodename, "radioactive")
+                for _, radpos in ipairs(poslist) do
+                    local dist = vector.distance(pos, radpos)
+                    rad = rad + ((val ^ 2) / math.max(0.75, dist ^ 2))
+                end
+            end
+            meta:set_float("rad_cache_time", os.time())
+            meta:set_float("rad_cache_value", rad)
+        end
+
+        local efficiency = math.max(1, math.floor(math.sqrt(rad)))
+        local power_needed = 128 * efficiency
 
         if demand + power_needed > supply then
             meta:set_string("infotext", "Not enough power")
             return power_needed, false
         end
 
-        local src = inv:get_list("input")
-        local crafts, success, slot = sbz_api.recipe.resolve_craft_raw_single(src, "pebble_enhancing", true)
-        if not success then
-            meta:set_string("infotext", "Invalid/no recipe")
+        local worked = false
+
+        for _ = 1, efficiency do
+            local src = inv:get_list("input")
+            local crafts, success = sbz_api.recipe.resolve_craft_raw_single(src, "pebble_enhancing", true)
+            if not success then break end
+
+            local decremented_input = ItemStack(src[1])
+            local outputs = {}
+
+            for _, v in pairs(crafts) do
+                if not v.chance or math.random() <= v.chance / 100 then
+                    outputs[#outputs + 1] = ItemStack(v.output)
+                end
+            end
+
+            for k, v in ipairs(outputs) do
+                if not inv:room_for_item("output", v) then
+                    meta:set_string("infotext", "Full")
+                    for kk, vv in ipairs(outputs) do
+                        if kk >= k then break end
+                        inv:remove_item("output", vv)
+                    end
+                    return 0
+                else
+                    inv:add_item("output", v)
+                end
+            end
+
+            decremented_input:take_item(1)
+            inv:set_stack("input", 1, decremented_input)
+            worked = true
+        end
+
+        if worked then
+            local infotext = "Enhancing..."
+            if efficiency > 1 then
+                infotext = "Enhancing... (x" .. efficiency .. ")"
+            end
+            meta:set_string("infotext", infotext)
+            core.sound_play(
+                { name = "gen_strong_cycling_hum", gain = 0.8 },
+                { pos = pos, gain = 0.5, max_hear_distance = 6 }
+            )
+            return power_needed
+        else
+            meta:set_string("infotext", "No pebbles to enhance")
             return 0
         end
-
-        local decremented_input = ItemStack(src[1])
-        local outputs = {}
-
-        for _, v in pairs(crafts) do
-            if not v.chance or math.random() <= v.chance / 100 then outputs[#outputs + 1] = ItemStack(v.output) end
-        end
-
-        for k, v in ipairs(outputs) do
-            if not inv:room_for_item("output", v) then
-                meta:set_string("infotext", "Full")
-                -- undo previously added items
-                for kk, vv in ipairs(outputs) do
-                    if kk >= k then break end
-                    inv:remove_item("output", vv)
-                end
-                return 0
-            else
-                inv:add_item("output", v)
-            end
-        end
-
-        decremented_input:take_item(1)
-        inv:set_stack("input", 1, decremented_input)
-        meta:set_string("infotext", "Enhancing...")
-        core.sound_play(
-            { name = "gen_strong_cycling_hum", gain = 0.8 },
-            { pos = pos, gain = 0.5, max_hear_distance = 6 }
-        )
-        return power_needed
     end,
     input_inv = "input",
     output_inv = "output",

@@ -200,22 +200,6 @@ local function dmg_abm(pos, node)
     end
 end
 
-if core.settings:get_bool("enable_damage") then
-    core.register_abm({
-        label = "Radiation damage",
-        nodenames = { "group:radioactive" },
-        interval = 1,
-        chance = 1,
-        action = dmg_abm,
-    })
-    core.register_abm({
-        label = "Radiation damage (Weak, mostly radon)",
-        nodenames = { "group:weak_radioactive" },
-        interval = 1,
-        chance = 3,
-        action = dmg_abm,
-    })
-end
 
 -- RADON!!!
 core.register_node("sbz_chem:radon", {
@@ -274,47 +258,79 @@ do
         end,
     })
 end
+local function radon_spawn_abm(spos, node)
+    local radioactive_group = core.get_item_group(node.name, "radioactive")
+    local num_radon = 0
+    if radioactive_group >= 5 then
+        num_radon = math.floor(radioactive_group / 5)
+    else
+        if math.random() >= (radioactive_group / 5) then
+            num_radon = 0
+        else
+            num_radon = 1
+        end
+    end
+    if num_radon == 0 then return end
 
-local radon_spawn_filter = function(pos)
-    local nn = core.get_node(pos).name
-    if core.get_item_group(nn, "airlike") == 1 or nn == "air" then return { pos = pos, type = "air" } end
-    if nn == "sbz_resources:water_source" then return { pos = pos, type = "water" } end
+    -- outward shell search, stop as soon as we have enough targets
+    local search_radius = 1 + math.floor(radioactive_group / 10)
+    local targets = {}
+    local p = vector.new()
+    for r = 1, search_radius do
+        for x = -r, r do
+            for y = -r, r do
+                for z = -r, r do
+                    if math.abs(x) == r or math.abs(y) == r or math.abs(z) == r then
+                        p.x = spos.x + x
+                        p.y = spos.y + y
+                        p.z = spos.z + z
+                        local nn = core.get_node(p).name
+                        if core.get_item_group(nn, "airlike") == 1 or nn == "air" then
+                            targets[#targets + 1] = { pos = vector.copy(p), type = "air" }
+                        elseif nn == "sbz_resources:water_source" then
+                            targets[#targets + 1] = { pos = vector.copy(p), type = "water" }
+                        end
+                        if #targets >= num_radon then goto search_done end
+                    end
+                end
+            end
+        end
+    end
+    ::search_done::
+
+    if #targets == 0 then return end
+    for i = 1, num_radon do
+        local data = targets[math.random(1, #targets)]
+        local node_to_place = data.type == "air" and "sbz_chem:radon" or "sbz_chem:radioactive_water"
+        core.set_node(data.pos, { name = node_to_place })
+    end
 end
 
+-- radon spawn always runs regardless of enable_damage
 core.register_abm({
-    label = "Radon gas/water spawn (by group:radioactive)",
+    label = "Radon gas/water spawn",
     nodenames = { "group:radioactive" },
-    interval = 1,
+    interval = 2,
     chance = 1,
-    action = function(spos, node)
-        local radioactive_group = core.get_item_group(node.name, "radioactive")
-        local num_radon = 0
-        if radioactive_group >= 5 then
-            num_radon = math.floor(radioactive_group / 5)
-        else
-            if math.random() >= (radioactive_group / 5) then
-                num_radon = 0
-            else
-                num_radon = 1
-            end
-        end
-        if num_radon == 0 then return end
-
-        local target_nodes =
-            sbz_api.filter_node_neighbors(spos, 1 + math.floor(radioactive_group / 10), radon_spawn_filter, false)
-        if #target_nodes == 0 then return end
-        for i = 1, num_radon do
-            local data = target_nodes[math.random(1, #target_nodes)]
-            local node_to_place
-            if data.type == "air" then
-                node_to_place = "sbz_chem:radon"
-            elseif data.type == "water" then
-                node_to_place = "sbz_chem:radioactive_water"
-            end
-            core.set_node(data.pos, { name = node_to_place })
-        end
-    end,
+    action = radon_spawn_abm,
 })
+
+if core.settings:get_bool("enable_damage") then
+    core.register_abm({
+        label = "Radiation damage",
+        nodenames = { "group:radioactive" },
+        interval = 2,
+        chance = 1,
+        action = dmg_abm,
+    })
+    core.register_abm({
+        label = "Radiation damage (Weak, mostly radon)",
+        nodenames = { "group:weak_radioactive" },
+        interval = 2,
+        chance = 3,
+        action = dmg_abm,
+    })
+end
 
 local water_color = "#6abe3032"
 
