@@ -132,7 +132,7 @@ core.register_node("jumpdrive:fleet_controller", {
             local playername = sender:get_player_name()
             core.chat_send_player(
                 playername,
-                PS("Found @1 jumpdrive", "Found @2 jumpdrives", #engines_pos_list, tostring(#engines_pos_list))
+                PS("Found @1 jumpdrive", "Found @1 jumpdrives", #engines_pos_list, tostring(#engines_pos_list))
             )
 
             if #engines_pos_list == 0 then return end
