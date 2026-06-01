@@ -174,24 +174,38 @@ core.register_node("jumpdrive:fleet_controller", {
         if jump_list and jump_index and #jump_list >= jump_index then
             local is_last = #jump_list == jump_index
             local node_pos = jump_list[jump_index]
-            local success, msg = jumpdrive.execute_jump(node_pos)
 
+            -- Read values before jump (meta at this pos will be cleared if the controller is moved)
             local playername = meta:get_string("owner")
             if not playername then
                 local node_meta = core.get_meta(node_pos)
                 playername = node_meta:get_string("owner")
             end
+            local delta = vector.subtract(
+                { x = meta:get_int("x"), y = meta:get_int("y"), z = meta:get_int("z") },
+                pos
+            )
+
+            local success, msg = jumpdrive.execute_jump(node_pos)
+
+            -- After the jump when the controller is moved (if it was within this engine's radius)
+            -- Re-acquire meta at the current position if that happened
+            local current_node = core.get_node(pos)
+            if current_node.name ~= "jumpdrive:fleet_controller" then
+                pos = vector.add(pos, delta)
+                meta = core.get_meta(pos)
+            end
 
             if success then
-                -- at this point if it is the last engine the metadata does not exist anymore in the current location
-
                 if not is_last then
                     meta:set_int("jump_index", jump_index + 1)
                     jumpdrive.fleet.update_formspec(meta, pos)
 
-                    -- re-schedule
                     local timer = core.get_node_timer(pos)
                     timer:start(2.0)
+                else
+                    meta:set_int("active", 0)
+                    jumpdrive.fleet.update_formspec(meta, pos)
                 end
                 if playername then
                     local time_millis = math.floor(msg / 1000)
