@@ -191,8 +191,8 @@ jumpdrive.fleet.digiline_async_jump = function(pos, target_pos, engines, notify)
                 msgs = msglist,
                 time = t1 - t0,
             })
-            targetmeta:set_int("active", 0)
-            jumpdrive.fleet.update_formspec(targetmeta, target_pos)
+            meta:set_int("active", 0)
+            jumpdrive.fleet.update_formspec(meta, pos)
         end
     end
     meta:set_string("jump_list", core.serialize(engines))
