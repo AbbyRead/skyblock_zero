@@ -136,7 +136,7 @@ jumpdrive.fleet.digiline_async_simulate = function(pos, owner, engines, notify)
     core.after(1, async_check)
 end
 
-jumpdrive.fleet.digiline_async_jump = function(pos, target_pos, engines, notify)
+jumpdrive.fleet.digiline_async_jump = function(pos, target_pos, owner, engines, notify)
     local t0 = core.get_us_time()
     local meta = core.get_meta(pos)
     local all_success = false
@@ -183,7 +183,6 @@ jumpdrive.fleet.digiline_async_jump = function(pos, target_pos, engines, notify)
                 jumpdrive.fleet.update_formspec(meta, pos)
             end
         else
-            local targetmeta = core.get_meta(target_pos)
             local t1 = core.get_us_time()
             notify({
                 success = all_success, -- in case someone calls with zero engines should it be success or not?
@@ -191,8 +190,8 @@ jumpdrive.fleet.digiline_async_jump = function(pos, target_pos, engines, notify)
                 msgs = msglist,
                 time = t1 - t0,
             })
-            targetmeta:set_int("active", 0)
-            jumpdrive.fleet.update_formspec(targetmeta, target_pos)
+            meta:set_int("active", 0)
+            jumpdrive.fleet.update_formspec(meta, pos)
         end
     end
     meta:set_string("jump_list", core.serialize(engines))
@@ -259,6 +258,12 @@ jumpdrive.fleet.logic_effector = function(pos, msg, from_pos)
         -- apply new coordinates
         jumpdrive.fleet.apply_coordinates(pos, targetPos, engines_pos_list)
 
+        local ok, msg = jumpdrive.fleet.check_overlaps(pos, targetPos, engines_pos_list)
+        if not ok then
+            notify({ success = false, msg = msg })
+            return
+        end
+
         local owner = core.get_player_by_name(playername)
         jumpdrive.fleet.digiline_async_simulate(pos, owner, engines_pos_list, notify)
     elseif msg.command == "jump" then
@@ -276,6 +281,12 @@ jumpdrive.fleet.logic_effector = function(pos, msg, from_pos)
 
         -- apply new coordinates
         jumpdrive.fleet.apply_coordinates(pos, targetPos, engines_pos_list)
+
+        local ok, msg = jumpdrive.fleet.check_overlaps(pos, targetPos, engines_pos_list)
+        if not ok then
+            notify({ success = false, msg = msg })
+            return
+        end
 
         local owner = core.get_player_by_name(playername)
         jumpdrive.fleet.digiline_async_jump(pos, targetPos, owner, engines_pos_list, notify)
