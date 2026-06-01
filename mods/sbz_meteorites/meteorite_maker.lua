@@ -42,6 +42,16 @@ end
 
 local max_items_to_throw_per_second = 30
 
+local function get_perpendiculars(dir)
+    local perp
+    if math.abs(dir.y) < 0.99 then
+        perp = vector.normalize(vector.cross(dir, { x = 0, y = 1, z = 0 }))
+    else
+        perp = vector.normalize(vector.cross(dir, { x = 1, y = 0, z = 0 }))
+    end
+    return perp, vector.cross(dir, perp)
+end
+
 local function get_meteorite_maker_formspec(pos, meta, counts)
     local discard_button = ""
     local choose_type = ""
@@ -148,6 +158,30 @@ local function split_stack_to_correct_items(stack)
     return result
 end
 
+local function cancel_meteorite(pos, meta, param2)
+    local dir = -core.wallmounted_to_dir(param2)
+    local center_pos = pos + dir * 4
+    local counts = core.deserialize(meta:get_string("counts"))
+    for item, v in pairs(counts) do
+        local items = split_stack_to_correct_items(ItemStack(item .. " " .. v.current))
+        for k, v in pairs(items) do
+            core.item_drop(v, fakelib.create_player({ name = "", direction = dir }), center_pos)
+        end
+    end
+    meta:set_string("type", "")
+    meta:set_string("counts", core.serialize({}))
+    meta:set_string("infotext", "")
+    local entities = core.get_objects_inside_radius(center_pos, 1)
+    for k, v in pairs(entities) do
+        local luaentity = v:get_luaentity()
+        if luaentity and luaentity.name == "sbz_meteorites:emerging_meteorite" and luaentity.origin
+            and core.hash_node_position(luaentity.origin) == core.hash_node_position(pos) then
+            v:remove()
+            break
+        end
+    end
+end
+
 sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
     tiles = {
         "meteorite_maker_top.png",
@@ -157,11 +191,52 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
         "meteorite_maker_off_side.png",
         "meteorite_maker_off_side.png",
     },
+    paramtype2 = "wallmounted",
+    on_rotate = function(pos, node, user, mode, new_param2)
+        if node.param2 ~= new_param2 and core.get_meta(pos):get_string("type") ~= "" then
+            local old_center = pos + -core.wallmounted_to_dir(node.param2) * 4
+            local entities = core.get_objects_inside_radius(old_center, 1)
+            for k, v in pairs(entities) do
+                local le = v:get_luaentity()
+                if le and le.name == "sbz_meteorites:emerging_meteorite" and le.origin
+                    and core.hash_node_position(le.origin) == core.hash_node_position(pos) then
+                    v:remove()
+                    break
+                end
+            end
+        end
+        node.param2 = new_param2
+        core.swap_node(pos, node)
+        pipeworks.scan_for_tube_objects(pos)
+        return true
+    end,
     groups = { matter = 1 },
     light_source = 0,
     description = S("Meteorite Maker"),
     sounds = sbz_audio.machine(),
     info_extra = S("Makes meteorites"),
+
+    on_destruct = function(pos)
+        local meta = core.get_meta(pos)
+        if meta:get_string("type") ~= "" then
+            local counts = core.deserialize(meta:get_string("counts"))
+            for item, c in pairs(counts) do
+                local items = split_stack_to_correct_items(ItemStack(item .. " " .. c.current))
+                for k, v in pairs(items) do
+                    core.add_item(pos, v)
+                end
+            end
+            local entities = core.get_objects_inside_radius(pos, 10)
+            for k, v in pairs(entities) do
+                local le = v:get_luaentity()
+                if le and le.name == "sbz_meteorites:emerging_meteorite" and le.origin
+                    and core.hash_node_position(le.origin) == core.hash_node_position(pos) then
+                    v:remove()
+                    break
+                end
+            end
+        end
+    end,
 
     on_construct = function(pos)
         local meta = core.get_meta(pos)
@@ -181,31 +256,20 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
 
         -- verify and check for power
 
-        local vn = vector.new
-        local positions = {
-            vn(0, 2, 0),
-            vn(0, 3, 0),
-            vn(0, 4, 0),
-
-            vn(0, 2, 1),
-            vn(0, 3, 1),
-            vn(0, 4, 1),
-
-            vn(0, 2, -1),
-            vn(0, 3, -1),
-            vn(0, 4, -1),
-
-            vn(1, 2, 0),
-            vn(1, 3, 0),
-            vn(1, 4, 0),
-
-            vn(-1, 2, 0),
-            vn(-1, 3, 0),
-            vn(-1, 4, 0),
-        }
+        local dir = -core.wallmounted_to_dir(core.get_node(pos).param2)
+        local perp1, perp2 = get_perpendiculars(dir)
+        local positions = {}
+        for dist = 2, 4 do
+            local center = dir * dist
+            table.insert(positions, center)
+            table.insert(positions, center + perp1)
+            table.insert(positions, center - perp1)
+            table.insert(positions, center + perp2)
+            table.insert(positions, center - perp2)
+        end
 
         for k, v in ipairs(positions) do
-            local def = core.registered_nodes[core.get_node(vector.add(pos, v)).name]
+            local def = core.registered_nodes[core.get_node(pos + v).name]
             if not def or not def.buildable_to then
                 meta:set_string("infotext", "Can't summon/feed meteorite, it needs some space.")
                 return 0
@@ -219,7 +283,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
 
         -- find the emerging meteorite, if not create it
 
-        local center_pos = vector.add(pos, vector.new(0, 4, 0))
+        local center_pos = pos + dir * 4
 
         local entities = core.get_objects_inside_radius(center_pos, 1)
         local our_meteorite = nil
@@ -305,7 +369,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
             pos = pos,
             attract = {
                 kind = "point",
-                origin = vector.subtract(center_pos, vector.new(0, 0.5, 0)),
+                origin = center_pos - dir * 0.5,
                 strength = 1,
                 die_on_contact = true,
             },
@@ -314,7 +378,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
             exptime = 1,
             amount = 20,
             glow = 14,
-            acc = { x = 0, y = 1, z = 0 },
+            acc = dir,
             radius = {
                 min = 0.5,
                 max = 0.9,
@@ -353,46 +417,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
             end
         else
             if fields.discard then
-                local center_pos = vector.add(pos, vector.new(0, 4, 0))
-                local counts = core.deserialize(meta:get_string("counts"))
-                for item, v in pairs(counts) do
-                    local items = split_stack_to_correct_items(ItemStack(item .. " " .. v.current))
-                    for k, v in pairs(items) do
-                        core.item_drop(
-                            v,
-                            fakelib.create_player({
-                                name = "",
-                                direction = {
-                                    x = 0,
-                                    y = 1,
-                                    z = 0,
-                                },
-                            }),
-                            center_pos
-                        )
-                    end
-                end
-                meta:set_string("type", "")
-                meta:set_string("counts", core.serialize({}))
-
-                -- and remove the meteorite entity
-
-                local entities = core.get_objects_inside_radius(center_pos, 1)
-                local our_meteorite = nil
-
-                for k, v in pairs(entities) do
-                    local luaentity = v:get_luaentity()
-                    if luaentity and luaentity.name == "sbz_meteorites:emerging_meteorite" then
-                        if
-                            luaentity.origin
-                            and core.hash_node_position(luaentity.origin) == core.hash_node_position(pos)
-                        then
-                            our_meteorite = v
-                            break
-                        end
-                    end
-                end
-                if our_meteorite then our_meteorite:remove() end
+                cancel_meteorite(pos, meta, core.get_node(pos).param2)
             end
         end
 
