@@ -91,6 +91,18 @@ function stairs.register(name, reg_def)
     local tex = reg_def.tex
 
     local has_color = def.paramtype2 == "color"
+    local new_index = 0
+    -- If we ever need to convert color colors to colorfacedir colors:
+    --[[
+    if has_color then
+        -- Convert the colored range to a relevant primary-ish color
+        -- (I think maybe.  Untested.)
+        if def.param2 and def.param2 < 240 then
+            new_index = def.param2 % 7 + 1
+        end
+    end
+    ]]
+
     for k, v in ipairs({ "slab", "stair", "stair_inner", "stair_outer" }) do
         local def_copy = table.copy(def)
         local nb = {
@@ -129,6 +141,7 @@ function stairs.register(name, reg_def)
                 drawtype = "nodebox",
                 paramtype = "light",
                 paramtype2 = has_color and "colorfacedir" or "facedir",
+                param2 = has_color and new_index, -- reset param2
                 sunlight_propagates = true,
                 use_texture_alpha = "clip",
                 is_ground_content = false,
@@ -143,6 +156,10 @@ function stairs.register(name, reg_def)
             }))
         do
             def_copy[k] = v
+        end
+        -- Strip the inherited place_param2 so it doesn't break stair/slab rotation overrides
+        if def_copy.paramtype2 == "colorfacedir" or def_copy.paramtype2 == "facedir" then
+            def_copy.place_param2 = nil
         end
         local tiles = table.copy(def_copy.tiles)
         if tex then
