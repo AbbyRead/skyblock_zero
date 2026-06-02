@@ -628,8 +628,121 @@ unifieddyes.palettes = {
 
 function unifieddyes.def(d, on_dig)
     d.paramtype2 = d.paramtype2 or "color"
-    d.palette = unifieddyes.palettes[d.paramtype2]
+    d.palette = d.palette or unifieddyes.palettes[d.paramtype2]
+    if d.paramtype2 == "color" then
+        d.param2 = d.param2 or 240             -- Default of full white: #FFFFFF
+        d.place_param2 = d.place_param2 or 240 -- Value for param2 that is set when player places the node
+    end
 
     if d.on_dig == nil or on_dig == false then d.on_dig = node_dig_without_color end
     return d
 end
+
+-- The thing I used to find and log applicable nodes for the LBM:
+--[[ 
+core.register_on_mods_loaded(function()
+    local affected_nodes = {}
+    for name, def in pairs(core.registered_nodes) do
+        if def.palette == "unifieddyes_palette_extended.png"
+        and def.paramtype2 == "color" then
+            table.insert(affected_nodes, name)
+            core.log(name)
+            -- local node = core.registered_nodes[name]
+            -- core.log(node.paramtype2 .. node.palette)
+        end
+    end
+end)
+]]
+
+core.register_lbm({
+    label = "Extended Color Palette Fix Migration",
+    name = "unifieddyes:extended_palette_fix_migration",
+    nodenames = {
+        "sbz_area_containers:entry_point",
+        "sbz_area_containers:power_input",
+        "sbz_area_containers:room_exit",
+        "sbz_area_containers:wall",
+        "sbz_bio:colorium_emitter",
+        "sbz_bio:colorium_leaves",
+        "sbz_bio:colorium_planks",
+        "sbz_bio:corium_leaves",
+        "sbz_bio:dirt",
+        "sbz_bio:dirt_with_grass",
+        "sbz_bio:fertilized_dirt",
+        "sbz_chem:aluminum_block",
+        "sbz_chem:brass_block",
+        "sbz_chem:bronze_block",
+        "sbz_chem:calcium_block",
+        "sbz_chem:cobalt_block",
+        "sbz_chem:copper_block",
+        "sbz_chem:gold_block",
+        "sbz_chem:invar_block",
+        "sbz_chem:iron_block",
+        "sbz_chem:lead_block",
+        "sbz_chem:lithium_block",
+        "sbz_chem:magnesium_block",
+        "sbz_chem:mercury_block",
+        "sbz_chem:nickel_block",
+        "sbz_chem:platinum_block",
+        "sbz_chem:plutonium_block",
+        "sbz_chem:silicon_block",
+        "sbz_chem:silver_block",
+        "sbz_chem:sodium_block",
+        "sbz_chem:thorium_block",
+        "sbz_chem:tin_block",
+        "sbz_chem:titanium_alloy_block",
+        "sbz_chem:titanium_block",
+        "sbz_chem:uranium_block",
+        "sbz_chem:white_gold_block",
+        "sbz_chem:zinc_block",
+        "sbz_decor:factory_floor",
+        "sbz_decor:factory_floor_tiling",
+        "sbz_decor:factory_warning",
+        "sbz_instatube:cycling_input_instant_tube",
+        "sbz_instatube:high_priority_instant_tube",
+        "sbz_instatube:instant_tube",
+        "sbz_instatube:item_filter",
+        "sbz_instatube:low_priority_instant_tube",
+        "sbz_instatube:randomized_input_instant_tube",
+        "sbz_instatube:teleport_instant_tube",
+        "sbz_multiblocks:blast_furnace_casing",
+        "sbz_multiblocks:blast_furnace_controller",
+        "sbz_multiblocks:blast_furnace_heater",
+        "sbz_multiblocks:large_liquid_storage_casing",
+        "sbz_multiblocks:large_liquid_storage_casing_edge",
+        "sbz_planets:marble",
+        "sbz_planets:sand_nofall",
+        "sbz_power:delayer_off",
+        "sbz_power:delayer_on",
+        "sbz_power:phosphor_off",
+        "sbz_power:phosphor_on",
+        "sbz_power:power_pipe",
+        "sbz_resources:antimatter_blob",
+        "sbz_resources:antimatter_platform",
+        "sbz_resources:bricks",
+        "sbz_resources:clear_colorium_glass",
+        "sbz_resources:colorium_glass",
+        "sbz_resources:emittrium_block",
+        "sbz_resources:matter_blob",
+        "sbz_resources:matter_platform",
+        "sbz_resources:sand",
+        "sbz_resources:stable_strange_blob",
+        "sbz_resources:stained_colorium_glass",
+        "sbz_resources:stone",
+        "unifieddyes:airlike_antiblock",
+        "unifieddyes:antiblock",
+        "unifieddyes:colorium_blob",
+        "unifieddyes:colorium_ground_line",
+        "unifieddyes:power_ground_line",
+    },
+    bulk_action = function(pos_list, dtime_s)
+        for _, pos in ipairs(pos_list) do
+            local node = core.get_node(pos)
+            if node.param2 == 0 then
+                -- Put node back the same way other than setting param2 to full white index.  Color: #FFFFFF
+                core.swap_node(pos, { name = node.name, param2 = 240 })
+                core.get_meta(pos):set_int("palette_index", 240)
+            end
+        end
+    end,
+})
