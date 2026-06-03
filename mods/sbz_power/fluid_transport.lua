@@ -529,6 +529,7 @@ sbz_api.register_stateful_machine("sbz_power:fluid_capturer", {
         "fluid_capturer_side.png^[verticalframe:8:0",
     },
     groups = { matter = 1, fluid_pipe_connects = 1, fluid_pipe_stores = 1, ui_fluid = 1 },
+    paramtype2 = "wallmounted",
     on_construct = function(pos)
         local meta = core.get_meta(pos)
         meta:set_string(
@@ -549,8 +550,8 @@ sbz_api.register_stateful_machine("sbz_power:fluid_capturer", {
             meta:set_string("infotext", "Not enough power")
             return FLUID_CAPTURER_CONSUMPTION, false
         end
-        local up_pos = vector.add(pos, { x = 0, y = 1, z = 0 })
-        local up_node = (sbz_api.get_node_force(up_pos) or {}).name or ""
+        local up_pos = pos - core.wallmounted_to_dir(core.get_node(pos).param2)
+        local up_node = (sbz_api.get_or_load_node(up_pos) or {}).name or ""
         if core.get_item_group(up_node, "liquid_capturable") ~= 1 then
             meta:set_string("infotext", "Above this node isn't a valid liquid")
             return 0
@@ -584,6 +585,17 @@ sbz_api.register_stateful_machine("sbz_power:fluid_capturer", {
         [3] = { name = "fluid_capturer_side.png", animation = animation_def },
     },
     light_source = 3,
+})
+
+core.register_lbm({
+    label = "Upgrade legacy fluid capturer param2",
+    name = "sbz_power:update_fluid_capturer_param2",
+    nodenames = {"sbz_power:fluid_capturer_off", "sbz_power:fluid_capturer_on"},
+    run_at_every_load = false,
+    action = function(pos, node, dtime_s)
+		node.param2 = 1
+		core.set_node(pos, node)
+	end,
 })
 
 do -- Fluid Capturer recipe scope
