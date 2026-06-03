@@ -139,27 +139,66 @@ core.register_entity("sbz_meteorites:meteorite", {
     get_staticdata = function(self)
         return self.type
     end,
+    explode = function(self, pos)
+    	pos = pos or self.object:get_pos()
+        meteorite_explode(pos:round(), self.type)
+        core.sound_play(
+            { name = "distant-explosion-47562", gain = 0.4 },
+            { pos = pos, max_hear_distance = 300 }
+        )
+        self.object:remove()
+    end,
+    decelerate = function(self, dvel)
+    	local initvel = self.object:get_velocity()
+    	local velmag = initvel:length()
+		if velmag <= dvel then
+			self.object:set_velocity(vector.zero())
+			return
+		end
+		self.object:add_velocity(initvel * (-dvel / velmag))
+    end,
+    check_node = function(self, pos, decelmul, explosionpos)
+    	local nodename = core.get_node(pos).name
+    	if nodename == "ignore" or nodename == "air" then return false end
+    	if core.get_item_group(nodename, "meteorite_clip") == 0 then
+    		local def = core.registered_nodes[nodename]
+    		if (def.liquidtype ~= "none") or def.liquid_move_physics then
+    			self:decelerate((def.move_resistance or def.liquid_viscosity) * 0.0625)
+    			return false
+    		end
+    		if def.air_equivalent then return false end
+    		if not (def.walkable or def.climbable) then return false end
+			if core.get_item_group(nodename, "meteorite_noclip") > 0 then return false end
+		end
+		--colliding with something, should explode
+		self:explode(explosionpos)
+		return true
+    end,
     on_step = function(self, dtime)
         if not self.type then return end
-        local pos = self.object:get_pos()
-        local diag = vector.new(1, 1, 1)
+        local object = self.object
+        local pos = object:get_pos()
+        
         for x = -1, 1 do
             for y = -1, 1 do
                 for z = -1, 1 do
-                    local node = core.get_node(pos + vector.new(x, y, z)).name
-                    if node ~= "ignore" and node ~= "air" and node ~= "sbz_power:funny_air" then --colliding with something, should explode
-                        meteorite_explode(pos, self.type)
-                        core.sound_play(
-                            { name = "distant-explosion-47562", gain = 0.4 },
-                            { pos = self.object:get_pos(), max_hear_distance = 300 }
-                        )
-                        self.object:remove()
+                    if self:check_node(pos:offset(x,y,z), 1) then
                         return
                     end
                 end
             end
         end
+        local dpos = object:get_velocity() * dtime
+        local raycast = core.raycast(pos - dpos, pos + dpos, false, true)
+        for pointed in raycast do
+        	if pointed.type == "node" then
+        		if self:check_node(pointed.under, dpos:length(), pointed.above) then
+        			return
+        		end
+        	end
+        end
 
+        local diag = vector.new(1, 1, 1)
         --the stopping moving bug seems to be it hitting unloaded chunks
         core.add_particlespawner({
             time = dtime,
@@ -198,12 +237,7 @@ local function meteorite_player_collision(dtime)
         for obj in core.objects_inside_radius(ref:get_pos(), 1) do
             local lt = obj:get_luaentity()
             if lt and lt.name == "sbz_meteorites:meteorite" then
-                meteorite_explode(obj:get_pos(), lt.type)
-                core.sound_play(
-                    { name = "distant-explosion-47562", gain = 0.4 },
-                    { pos = obj:get_pos(), max_hear_distance = 300 }
-                )
-                obj:remove()
+            	lt:explode()
             end
         end
     end
