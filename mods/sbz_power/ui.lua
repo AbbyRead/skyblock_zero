@@ -14,6 +14,8 @@ local prefixes = {
     ["Z"] = 10 ^ 21,
     ["Y"] = 10 ^ 24,
     -- ok enough thats too big
+    ["R"] = 10 ^ 27,
+    ["Q"] = 10 ^ 30,
 }
 
 local function get_prefix_and_divider(n)
