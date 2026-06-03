@@ -111,7 +111,12 @@ core.register_node("jumpdrive:fleet_controller", {
         jumpdrive.fleet.apply_coordinates(pos, targetPos, engines_pos_list)
 
         if fields.jump then
-            --TODO check overlapping engines/radius
+            local ok, msg = jumpdrive.fleet.check_overlaps(pos, targetPos, engines_pos_list)
+            if not ok then
+                core.chat_send_player(sender:get_player_name(), msg)
+                return
+            end
+
             meta:set_int("active", 1)
             meta:set_int("jump_index", 1)
             meta:set_string("jump_list", core.serialize(engines_pos_list))
@@ -136,6 +141,11 @@ core.register_node("jumpdrive:fleet_controller", {
             )
 
             if #engines_pos_list == 0 then return end
+
+            local ok, msg = jumpdrive.fleet.check_overlaps(pos, targetPos, engines_pos_list)
+            if not ok then
+                core.chat_send_player(playername, msg)
+            end
 
             local index = 1
             local async_check

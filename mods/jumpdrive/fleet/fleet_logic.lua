@@ -258,6 +258,12 @@ jumpdrive.fleet.logic_effector = function(pos, msg, from_pos)
         -- apply new coordinates
         jumpdrive.fleet.apply_coordinates(pos, targetPos, engines_pos_list)
 
+        local ok, msg = jumpdrive.fleet.check_overlaps(pos, targetPos, engines_pos_list)
+        if not ok then
+            notify({ success = false, msg = msg })
+            return
+        end
+
         local owner = core.get_player_by_name(playername)
         jumpdrive.fleet.digiline_async_simulate(pos, owner, engines_pos_list, notify)
     elseif msg.command == "jump" then
@@ -275,6 +281,12 @@ jumpdrive.fleet.logic_effector = function(pos, msg, from_pos)
 
         -- apply new coordinates
         jumpdrive.fleet.apply_coordinates(pos, targetPos, engines_pos_list)
+
+        local ok, msg = jumpdrive.fleet.check_overlaps(pos, targetPos, engines_pos_list)
+        if not ok then
+            notify({ success = false, msg = msg })
+            return
+        end
 
         local owner = core.get_player_by_name(playername)
         jumpdrive.fleet.digiline_async_jump(pos, targetPos, owner, engines_pos_list, notify)
