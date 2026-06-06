@@ -551,7 +551,7 @@ local function core_tick(pos)
         infometa:set_int("water_level", waterinv[1].count)
         infometa:set_int("emittrium_level", emittrium_stack:get_count())
         core.registered_nodes["sbz_power:reactor_infoscreen"].on_reactor_update(nodes.info)
-        unlock_achievement(meta:get_string("owner"), "Building the emittrium reactor and turning it on")
+        unlock_achievement(meta:get_string("owner"), "qid_building_the_emittrium_reactor_and_turning_it_on")
     else
         sbz_api.turn_off(pos)
     end

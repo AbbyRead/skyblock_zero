@@ -51,7 +51,7 @@ core.register_on_player_receive_fields(function(user, formname, fields)
         if fields.text then
             book_item_meta:set_string("text", fields.text)
 
-            if #(fields.text or "") > 1000 then unlock_achievement(user:get_player_name(), "Alive Poets Society") end
+            if #(fields.text or "") > 1000 then unlock_achievement(user:get_player_name(), "qid_secret_alive_poets_society") end
         end
         if fields.title then book_item_meta:set_string("description", "Book: " .. fields.title) end
         inv:set_stack(user:get_wield_list(), wield_index, book_item)

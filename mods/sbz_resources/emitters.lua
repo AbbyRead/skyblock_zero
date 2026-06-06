@@ -36,7 +36,7 @@ local action = function(pos, _, puncher)
                     texture = "raw_emittrium.png",
                     glow = 10,
                 })
-                unlock_achievement(puncher:get_player_name(), "Obtain Emittrium")
+                unlock_achievement(puncher:get_player_name(), "qid_obtain_emittrium")
             end
         else
             local items = { "sbz_resources:core_dust", "sbz_resources:matter_dust", "sbz_resources:charged_particle" }
@@ -47,7 +47,7 @@ local action = function(pos, _, puncher)
                 local leftover = inv:add_item("main", item)
                 if not leftover:is_empty() then core.add_item(pos, leftover) end
             end
-            if not puncher.is_fake_player then unlock_achievement(puncher:get_player_name(), "Introduction") end
+            if not puncher.is_fake_player then unlock_achievement(puncher:get_player_name(), "qid_introduction") end
         end
     end
 end
@@ -168,7 +168,7 @@ local function core_interact(pos, node, puncher, itemstack, pointed_thing)
     for _ = 1, n do
         local items = { "sbz_resources:core_dust", "sbz_resources:matter_dust", "sbz_resources:charged_particle" }
         local item = items[math.random(#items)]
-        unlock_achievement(puncher:get_player_name(), "Introduction")
+        unlock_achievement(puncher:get_player_name(), "qid_introduction")
 
         local inv = puncher:get_inventory()
 

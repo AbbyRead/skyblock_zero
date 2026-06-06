@@ -6,7 +6,7 @@ playereffects.register_effect_type("attracted", "Attracted", "fx_attracted.png",
     "speed",
     "gravity",
 }, function(player)
-    unlock_achievement(player:get_player_name(), "Attracted")
+    unlock_achievement(player:get_player_name(), "qid_secret_attracted")
     player_monoids.gravity:add_change(player, 0, "sbz_meteorite:attracted")
     player_monoids.speed:add_change(player, 0, "sbz_meteorite:attracted")
 end, function(fx, player)
