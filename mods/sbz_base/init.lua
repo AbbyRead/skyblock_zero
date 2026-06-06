@@ -389,7 +389,7 @@ core.register_on_chat_message(function(name, message)
     local players = core.get_connected_players()
     if #players == 1 then
         sbz_api.displayDialogLine(name, S("You talk. But there is no one to listen."))
-        unlock_achievement(name, "Desolate")
+        unlock_achievement(name, "qid_secret_desolate")
     end
     return false
 end)

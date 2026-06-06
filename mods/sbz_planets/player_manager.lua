@@ -23,7 +23,7 @@ core.register_globalstep(function(dtime)
                 if type_def.invert_chance then -- Anticolorium planets! yey
                     local should_invert = data[2] % type_def.invert_chance == 0
                     if should_invert then player_monoids.saturation:add_change(v, -1, "sbz_planets:saturation") end
-                    unlock_achievement(v:get_player_name(), "AntiColorium Planets")
+                    unlock_achievement(v:get_player_name(), "qid_secret_anticolorium_planets")
                 end
             else
                 if not sbz_api.forced_light[v:get_player_name()] then v:override_day_night_ratio(0) end

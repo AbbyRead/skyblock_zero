@@ -23,7 +23,7 @@ local action = function(pos, _, puncher)
                 if not leftover:is_empty() then core.add_item(pos, leftover) end
             end
 
-            unlock_achievement(puncher:get_player_name(), "Colorium Emitters")
+            unlock_achievement(puncher:get_player_name(), "qid_colorium_emitters")
         end
 
         -- Halo Rune drop

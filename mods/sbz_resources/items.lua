@@ -88,7 +88,7 @@ core.register_tool("sbz_resources:angels_wing", {
         if wear >= 65535 then
             core.sound_play({ name = "mix_sad_crackly_poof" }, { pos = user.pos })
             itemstack:clear() -- Remove the item if it's worn out
-            unlock_achievement(user:get_player_name(), "Fragile")
+            unlock_achievement(user:get_player_name(), "qid_secret_fragile")
         else
             itemstack:set_wear(wear) -- Update the wear value
         end

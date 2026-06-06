@@ -211,7 +211,7 @@ sbz_api.register_machine("sbz_bio:habitat_regulator", {
     groups = { matter = 1, ui_bio = 1 },
     control_action_raw = true,
     after_place_node = function(pos, user)
-        unlock_achievement(user:get_player_name(), "Growing Plants")
+        unlock_achievement(user:get_player_name(), "qid_growing_plants")
     end,
     action = function(pos, node, meta, supply, demand)
         if demand + 20 > supply then

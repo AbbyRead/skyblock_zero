@@ -305,7 +305,7 @@ playereffects.register_effect_type(
     "fx_poison.png",
     { "clearable", "negative", "speed", "health", "negative_health" },
     function(player)
-        unlock_achievement(player:get_player_name(), "Poisoned")
+        unlock_achievement(player:get_player_name(), "qid_poisoned")
         player:set_hp(math.max(0, player:get_hp() - 1))
         player_monoids.speed:add_change(player, 0.5, "sbz_bio:poison")
     end,
@@ -371,7 +371,7 @@ core.register_craftitem("sbz_bio:razorgrass", {
 -- grows slowly
 
 playereffects.register_effect_type("immune", "Immune", "fx_immunity.png", { "immunity" }, function(player)
-    unlock_achievement(player:get_player_name(), "Immune")
+    unlock_achievement(player:get_player_name(), "qid_immune")
     playereffects.cancel_effect_group("clearable", player:get_player_name())
 end, function(fx, player) end, false, true, 0.1)
 
@@ -492,7 +492,7 @@ core.register_craftitem("sbz_bio:warpshroom", {
     on_place = sbz_api.plant_plant("sbz_bio:warpshroom_1", { "group:matter" }),
     on_use = function(itemstack, user, pointed)
         teleport_randomly(user)
-        unlock_achievement(user:get_player_name(), "Not Chorus Fruit")
+        unlock_achievement(user:get_player_name(), "qid_not_chorus_fruit")
         return eat(itemstack, user, pointed)
     end,
     groups = { ui_bio = 1, eat = 6 },
@@ -515,7 +515,7 @@ playereffects.register_effect_type("shocked", "Shocked", "fx_shocked.png", { "cl
     end
 
     -- mild loss of control and bad combo with wet
-    unlock_achievement(player:get_player_name(), "Shocked")
+    unlock_achievement(player:get_player_name(), "qid_secret_shocked")
     player:add_velocity(vector.multiply(vector.random_direction(), 2))
     player_monoids.speed:add_change(player, 1.2, "sbz_bio:shocked")
     if playereffects.has_effect_type(player:get_player_name(), "wet") then
@@ -607,7 +607,7 @@ core.register_node("sbz_bio:fiberweed", {
     end,
     after_dig_node = function(pos, node, meta, user)
         core.set_node(pos, { name = "sbz_bio:dirt" })
-        unlock_achievement(user:get_player_name(), "Fiberweed")
+        unlock_achievement(user:get_player_name(), "qid_fiberweed")
         local inv = user:get_inventory()
         local drop = inv:add_item("main", "sbz_bio:fiberweed " .. math.floor(node.param2 / 8))
         if drop then core.add_item(pos + up, drop) end

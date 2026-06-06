@@ -70,7 +70,7 @@ sbz_api.register_tree = function(sapling_name, sapling_def, schem_path, size)
             else
                 local meta = core.get_meta(pos)
                 local owner = meta:get_string("owner")
-                unlock_achievement(owner, "Colorium Trees")
+                unlock_achievement(owner, "qid_colorium_trees")
                 local dna = core.deserialize(meta:get_string("dna")) or core.registered_items[sapling_name].dna
                 --if not meta:get_int("immutable") == 1 then
                 sbz_api.mutate_dna(dna, nil, 10)

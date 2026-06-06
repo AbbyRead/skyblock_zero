@@ -2,7 +2,7 @@ local S = core.get_translator("sbz_resources")
 
 -- would slow you 0.8x
 playereffects.register_effect_type("wet", "Wet", "fx_wet.png", { "speed" }, function(player)
-    unlock_achievement(player:get_player_name(), "Wet")
+    unlock_achievement(player:get_player_name(), "qid_secret_wet")
     player_monoids.speed:add_change(player, 0.8, "sbz_resources:wet")
 end, function(fx, player)
     player_monoids.speed:del_change(player, "sbz_resources:wet")
