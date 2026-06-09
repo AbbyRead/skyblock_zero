@@ -500,28 +500,30 @@ core.register_node("pipeworks:autocrafter", {
         pipeworks.scan_for_tube_objects(pos)
     end,
     on_dig = function(pos, node, digger)
-        local meta = core.get_meta(pos)
-        local contents = meta:get_inventory()
+        if not (digger and core.is_protected(pos, digger:get_player_name())) then
+            local meta = core.get_meta(pos)
+            local contents = meta:get_inventory()
 
-        local function give_or_drop(listname, index)
-            local stack = contents:get_stack(listname, index)
-            if stack:is_empty() then return end
+            local function give_or_drop(listname, index)
+                local stack = contents:get_stack(listname, index)
+                if stack:is_empty() then return end
 
-            -- Try to give to player
-            if digger then
-                stack = digger:get_inventory():add_item("main", stack)
-                -- returns empty stack if successful
+                -- Try to give to player
+                if digger then
+                    stack = digger:get_inventory():add_item("main", stack)
+                    -- returns empty stack if successful
+                end
+
+                -- Drop any leftovers on the ground
+                if not stack:is_empty() then core.add_item(pos, stack) end
             end
 
-            -- Drop any leftovers on the ground
-            if not stack:is_empty() then core.add_item(pos, stack) end
-        end
-
-        -- Transfer all actual items to player or drop
-        --  (prioritizing what's likely more important)
-        for _, listname in ipairs({ "processor", "dst", "src" }) do
-            for i = 1, contents:get_size(listname) do
-                give_or_drop(listname, i)
+            -- Transfer all actual items to player or drop
+            --  (prioritizing what's likely more important)
+            for _, listname in ipairs({ "processor", "dst", "src" }) do
+                for i = 1, contents:get_size(listname) do
+                    give_or_drop(listname, i)
+                end
             end
         end
 
