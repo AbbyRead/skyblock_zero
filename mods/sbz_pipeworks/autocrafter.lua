@@ -500,6 +500,9 @@ core.register_node("pipeworks:autocrafter", {
         pipeworks.scan_for_tube_objects(pos)
     end,
     on_dig = function(pos, node, digger)
+        if digger and core.is_protected(pos, digger:get_player_name()) then
+            return
+        end
         local meta = core.get_meta(pos)
         local contents = meta:get_inventory()
 
