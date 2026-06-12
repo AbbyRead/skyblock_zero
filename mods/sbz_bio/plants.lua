@@ -332,9 +332,11 @@ sbz_api.register_plant("razorgrass", {
     height_min = -0.375,
     height_max = 0,
     sbz_player_inside = function(pos, player)
-        if not player:is_valid() then return end
-        player:set_hp(player:get_hp() - 1)
-        playereffects.apply_effect_type("poison", 2, player)
+        local can_take_damage = player:is_valid() and core.settings:get_bool("enable_damage")
+        if can_take_damage then
+            player:set_hp(player:get_hp() - 1)
+            playereffects.apply_effect_type("poison", 2, player)
+        end
     end,
 })
 
