@@ -417,7 +417,8 @@ function hb.change_hudbar(
 
     local name = player:get_player_name()
     local hudtable = hb.get_hudtable(identifier)
-    if not hudtable.hudstate[name] then return false end
+    local hud_element_present = hudtable and hudtable.hudstate[name]
+    if not hud_element_present then return false end
     local value_changed, max_changed = false, false
 
     if new_value ~= nil then
