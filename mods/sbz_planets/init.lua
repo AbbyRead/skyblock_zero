@@ -2,7 +2,7 @@
 -- cave generation is the largest problem somehow???
 
 -- from lvm_example
-core.log("action", "Loading planets")
+core.log("verbose", "Loading planets")
 core.set_mapgen_setting("mg_name", "singlenode", true)
 core.set_mapgen_setting("mg_flags", "nolight", true)
 
@@ -60,4 +60,4 @@ rings: %s
     )
 end
 
-core.log("action", "Finished loading planets")
+core.log("verbose", "Finished loading planets")

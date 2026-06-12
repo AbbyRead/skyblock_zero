@@ -29,7 +29,7 @@ core.register_on_mods_loaded(function()
             movenode_aware_nodeids[id] = nodedef
         end
     end
-    core.log("action", "[jumpdrive] collected " .. count .. " 'on_movenode' aware nodes")
+    core.log("verbose", "[jumpdrive] collected " .. count .. " 'on_movenode' aware nodes")
 end)
 
 function jumpdrive.move_mapdata(source_pos1, source_pos2, target_pos1, target_pos2)

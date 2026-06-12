@@ -1,4 +1,4 @@
-core.log("action", "Generating planets!")
+core.log("verbose", "Generating planets!")
 local t0 = os.clock()
 local planets = sbz_api.planets
 planets.area = AreaStore()
@@ -50,7 +50,7 @@ end
 
 core.ipc_set("sbz_planets:store", planets.area:to_string())
 core.log(
-    "action",
+    "verbose",
     ("Finished generating planets! Took %s seconds. Generated %s planets. Took %s attempts."):format(
         os.clock() - t0,
         planets.num_planets,

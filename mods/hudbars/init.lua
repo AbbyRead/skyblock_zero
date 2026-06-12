@@ -216,7 +216,7 @@ function hb.register_hudbar(
     format_string,
     format_string_config
 )
-    core.log("action", "hb.register_hudbar: " .. tostring(identifier))
+    core.log("verbose", "hb.register_hudbar: " .. tostring(identifier))
     local hudtable = {}
     local pos, offset
     local index = math.floor(hb.get_hudbar_position_index(identifier))

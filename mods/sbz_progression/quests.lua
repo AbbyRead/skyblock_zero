@@ -165,7 +165,7 @@ for _, lang in ipairs(supported_languages) do
     end
 end
 
-core.log("action", "Loading quests from markdown took: " .. ((core.get_us_time() - t0) / 1000) .. "ms")
+core.log("verbose", "Loading quests from markdown took: " .. ((core.get_us_time() - t0) / 1000) .. "ms")
 
 -- ============================================================
 -- One-time migration: old metadata keys were English display

@@ -41,13 +41,13 @@ do
     local filepath = core.get_worldpath() .. "/playereffects.mt"
     local file = io.open(filepath, "r")
     if file then
-        core.log("action", "[playereffects] playereffects.mt opened.")
+        core.log("verbose", "[playereffects] playereffects.mt opened.")
         local string = file:read()
         io.close(file)
         if string ~= nil then
             local savetable = core.deserialize(string)
             playereffects.inactive_effects = savetable.inactive_effects
-            core.log("action", "[playereffects] playereffects.mt successfully read.")
+            core.log("verbose", "[playereffects] playereffects.mt successfully read.")
             core.log("verbose", "[playereffects] inactive_effects = " .. dump(playereffects.inactive_effects))
             playereffects.last_effect_id = savetable.last_effect_id
             core.log("verbose", "[playereffects] last_effect_id = " .. dump(playereffects.last_effect_id))
@@ -95,7 +95,7 @@ function playereffects.register_effect_type(
     effect_type.repeat_interval = repeat_interval
 
     playereffects.effect_types[effect_type_id] = effect_type
-    core.log("action", "[playereffects] Effect type " .. effect_type_id .. " registered!")
+    core.log("verbose", "[playereffects] Effect type " .. effect_type_id .. " registered!")
 end
 
 function playereffects.apply_effect_type(effect_type_id, duration, player, repeat_interval_time_left)
