@@ -11,7 +11,7 @@ function sbz_api.register_fluid_cell(name, def, source_name, cell_color)
     def.groups = def.groups or {}
     def.groups.chem_element = 1
     def.groups.no_chem_ui = 1
-    if cell_color then def.inventory_image = "fluid_cell.png^[fill:1x4:6,5:" .. cell_color end
+    if cell_color then def.inventory_image = "fluid_cell.png^[fill:2x5:7,5:" .. cell_color end
     def.on_place = sbz_api.on_place_precedence(function(itemstack, user, pointed)
         if pointed.type ~= "node" then return end
         local _, pos = core.item_place_node(ItemStack(source_name), user, pointed)
