@@ -90,6 +90,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/fast_crafting_processor.png` Copyright (C) 2025 ChefZander. CC BY-SA 4.0.
 
 `textures/firework.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+                      - Redo by AbbyRead, 2026. CC BY-SA 4.0.
 
 `textures/flowing_water.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
