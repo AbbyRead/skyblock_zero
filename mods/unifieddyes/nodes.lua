@@ -114,6 +114,8 @@ do -- Power Ground Line recipe scope
     })
 end
 
+local temp = "antiblock_inventory_texture.png"
+local ic_sides = "{" .. temp .. "{" .. temp .. "{" .. temp
 core.register_node(
     "unifieddyes:antiblock",
     unifieddyes.def({
@@ -122,6 +124,7 @@ core.register_node(
         tiles = {
             "blank.png",
         },
+        inventory_image = "[inventorycube" .. ic_sides,
         drawtype = "normal",
         paramtype = "light",
         use_texture_alpha = "clip",
@@ -131,6 +134,8 @@ core.register_node(
     })
 )
 
+temp = "airlike_antiblock_inventory_texture.png"
+ic_sides = "{" .. temp .. "{" .. temp .. "{" .. temp
 core.register_node(
     "unifieddyes:airlike_antiblock",
     unifieddyes.def({
@@ -142,6 +147,7 @@ core.register_node(
         tiles = {
             { name = "blank.png", backface_culling = false },
         },
+        inventory_image = "[inventorycube" .. ic_sides,
         drawtype = "normal", -- ITS NOT AIRLIKE HAHAHAHAAHAH.... ok no thats not funny
         walkable = false, -- This is the thing thats important
         sunlight_propagates = true,

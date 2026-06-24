@@ -44,3 +44,7 @@ with this program; if not, see <https://www.gnu.org/licenses/>.
 `textures/unifieddyes_palette_colorwallmounted.png` color palette by Vanessa Dannenberg.
 
 `textures/unifieddyes_palette_extended.png` color palette by Vanessa Dannenberg.
+
+`textures/airlike_antiblock_inventory_texture.png` Copyright (C) 2026 AbbyRead. CC0 1.0.
+
+`textures/antiblock_inventory_texture.png` Copyright (C) 2026 AbbyRead. CC0 1.0.
