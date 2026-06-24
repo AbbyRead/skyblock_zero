@@ -150,6 +150,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/rope_inventory.png` Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 
 `textures/screen_inverter_potion.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+                                    - Modifications by AbbyRead 2026. CC BY-SA 4.0.
 
 `textures/shockshroom_1.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
