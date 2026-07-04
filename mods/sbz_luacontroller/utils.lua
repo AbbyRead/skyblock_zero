@@ -48,6 +48,10 @@ function sbz_luacs.is_vector(any)
         if not (k == "x" or k == "y" or k == "z") then return false end
         if type(v) ~= "number" then return false end
     end
+
+    -- now we need to ensure that ALL axis are specified (x, y, z)
+    if any.x == nil or any.y == nil or any.z == nil then return false end
+
     return true
 end
 
