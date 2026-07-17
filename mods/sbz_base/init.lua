@@ -10,6 +10,9 @@ sbz_api = {
     rad2deg = 180 / math.pi,
     enable_switching_station_globalstep = true,
     spawn_zone = core.settings:get("spawn_zone_range") or 300,
+    no_fly_list = {},
+    no_teleport_list = {},
+    no_teleport_items_list = {},
     is_in_spawn_zone = function(pos) -- you can override
         -- check bounds
         local a = math.abs
@@ -87,7 +90,7 @@ Server Optimizations: %s
 ]]):format("\x1b", sbz_api.version, sbz_api.is_version_dev and "true" or "false", sbz_api.server_optimizations, "\x1b"))
 
 sbz_api.get_version_string = function()
-    local gamename = "Skyblock: Zero" .. " "
+    local gamename = S("Skyblock: Zero") .. " "
     local version_string = "Release" .. " " .. sbz_api.version
     if sbz_api.is_version_dev then version_string = version_string .. "-dev" end
 
@@ -98,7 +101,7 @@ sbz_api.get_version_string = function()
 end
 
 sbz_api.get_simple_version_string = function()
-    return S("Skyblock: Zero (Release") .. " " .. sbz_api.version .. (sbz_api.is_version_dev and "-dev" or "") .. ")"
+    return S("Skyblock: Zero (Release @1@2)", sbz_api.version, sbz_api.is_version_dev and "-dev" or "")
 end
 
 -- /community is added here, because it's what a fork is likely to change
@@ -229,7 +232,16 @@ core.register_chatcommand("core", {
     description = S("Go back to the core."),
     privs = {},
     func = function(name, param)
-        core.get_player_by_name(name):set_pos({ x = 0, y = 1, z = 0 })
+        local player = core.get_player_by_name(name)
+        if not player then return end
+        local pstate = sbz_api.allow_players_in_abyss
+        local player_state
+        if type(pstate) == "table" and pstate[player:get_player_name()] then player_state = pstate[player:get_player_name()].state end
+        if player_state == "trapped" then
+            player:set_pos({ x = 0, y = -30911, z = 0 })
+        else
+            player:set_pos({ x = 0, y = 1, z = 0 })
+        end
         sbz_api.displayDialogLine(name, S("Sent you back to the Core.")) -- "Sent" used in place of "Beamed" because not enough people watch Star Trek
     end,
 })
@@ -238,9 +250,7 @@ core.register_chatcommand("core", {
 local old_sound_play = core.sound_play
 function core.sound_play(spec, parameters)
     if parameters and parameters.object and type(parameters.object) == "table" then
-        if type(parameters.object.get_pos) == "function" then
-            parameters.pos = parameters.object:get_pos()
-        end
+        if type(parameters.object.get_pos) == "function" then parameters.pos = parameters.object:get_pos() end
         parameters.object = nil
     end
 
@@ -271,25 +281,7 @@ core.register_chatcommand("bgm_volume", {
     end,
 })
 
-core.register_on_joinplayer(function(player)
-    local player_name = player:get_player_name()
-    -- send welcome messages
-
-    if sbz_api.welcome_messages then
-        core.chat_send_player(player_name, sbz_api.get_simple_version_string())
-        core.chat_send_player(player_name, S("‼ reminder: If you fall off, use /core to teleport back to the core."))
-        core.chat_send_player(player_name, S("‼ reminder: If lose your Quest Book, use /qb to get it back."))
-        core.chat_send_player(
-            player_name,
-            "!! If you have any suggestions/bug reports to Skyblock Zero, see /community"
-        )
-    end
-
-    -- play bgm
-    if sbz_api.bgm_on then
-        sbz_api.play_random_bgm(player)
-    end
-
+sbz_api.reset_skybox = function(player)
     -- disable the sun, moon, clouds, stars and sky
     player:set_sky({
         base_color = "#000000",
@@ -325,6 +317,28 @@ core.register_on_joinplayer(function(player)
     player:set_stars({
         visible = false,
     })
+end
+core.register_on_joinplayer(function(player)
+    local player_name = player:get_player_name()
+    -- send welcome messages
+
+    if sbz_api.welcome_messages then
+        core.chat_send_player(player_name, sbz_api.get_simple_version_string())
+        core.chat_send_player(player_name, S("‼ reminder: If you fall off, use /core to teleport back to the core."))
+        core.chat_send_player(player_name, S("‼ reminder: If lose your Quest Book, use /qb to get it back."))
+        core.chat_send_player(
+            player_name,
+            "!! If you have any suggestions/bug reports to Skyblock Zero, see /community"
+        )
+    end
+
+    -- play bgm
+    if sbz_api.bgm_on then
+        sbz_api.play_random_bgm(player)
+    end
+
+    -- disable the sun, moon, clouds, stars and sky
+    sbz_api.reset_skybox(player)
 
     -- set hotbar
     player:hud_set_hotbar_image("hotbar.png")
@@ -399,6 +413,7 @@ function count_nodes_within_radius(pos, nodenames, radius)
     local radius_vector = vector.new(radius, radius, radius)
     return #core.find_nodes_in_area(vector.subtract(pos, radius_vector), vector.add(pos, radius_vector), nodenames)
 end
+
 sbz_api.count_nodes_within_radius = count_nodes_within_radius
 
 -- returns the first node pos

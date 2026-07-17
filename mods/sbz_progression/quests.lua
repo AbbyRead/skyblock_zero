@@ -22,6 +22,7 @@ local quest_files = {
     "Sensors",
     "Secrets",
     "Status_Effects",
+    "Abyss",
 }
 
 --- Use markdown instead!

@@ -1,0 +1,359 @@
+local S = core.get_translator("sbz_abyss")
+local E = core.formspec_escape
+
+local last_stand_on = {}
+local last_node_in = {}
+sbz_realms.area_of_effect = { nodes = {}, effects = {} }
+local aoe_cache = {}
+
+core.register_globalstep(function(dtime)
+	local players = core.get_connected_players()
+	for _, player in pairs(players) do
+		-- Get what blocks a player is on
+		local name = player:get_player_name()
+		local ppos = player:get_pos()
+		--fixing the stupid lua player plancement
+		local standing = { x = math.floor(ppos.x + 0.5), y = math.floor(ppos.y - 0.5), z = math.floor(ppos.z + 0.5) }
+		local feet = vector.add(standing, vector.new(0, 1, 0))
+		local node_on = core.get_node(standing)
+		local node_in = core.get_node(feet)
+		if node_on.name ~= "ignore" and node_in.name ~= "ignore" then
+			local ndef
+
+			ndef = core.registered_nodes[node_on.name]
+			if ndef and type(ndef.on_step) == "function" then
+				ndef.on_step(player, standing, node_on, last_stand_on[name])
+			end
+			ndef = core.registered_nodes[node_on.name]
+			if last_stand_on[name] ~= node_on.name then
+				if ndef and type(ndef.on_step_on) == "function" then
+					ndef.on_step_on(player, standing, node_on, last_stand_on[name])
+				end
+				last_stand_on[name] = node_on.name
+			end
+			ndef = core.registered_nodes[last_stand_on[name]]
+			if last_stand_on[name] ~= node_on.name then
+				if ndef and type(ndef.on_step_off) == "function" then
+					ndef.on_step_off(player, standing, node_on, last_stand_on[name])
+				end
+				last_stand_on[name] = node_on.name
+			end
+
+			ndef = core.registered_nodes[node_in.name]
+			if ndef and type(ndef.on_enter) == "function" then
+				ndef.on_enter(player, feet, node_in, last_node_in[name])
+			end
+
+			if last_node_in[name] ~= node_in.name then
+				ndef = core.registered_nodes[node_in.name]
+				if ndef and type(ndef.on_enter_node) == "function" then
+					ndef.on_enter_node(player, feet, node_in, last_node_in[name])
+				end
+
+				ndef = core.registered_nodes[last_node_in[name]]
+				if ndef and type(ndef.on_exit_node) == "function" then
+					ndef.on_exit_node(player, feet, node_in, last_node_in[name])
+				end
+
+				last_node_in[name] = node_in.name
+			end
+		end
+
+		--Handle aoe
+		local mins = vector.subtract(ppos, vector.new(40, 40, 40))
+		local maxs = vector.add(ppos, vector.new(40, 40, 40))
+		if type(aoe_cache[name]) ~= "table" then
+			aoe_cache[name] = {}
+		end
+
+		for k,v in pairs(sbz_realms.area_of_effect.effects) do
+			local nodes = core.find_nodes_in_area(mins,maxs,k)
+			if #nodes > 0 or aoe_cache[name][k] == true then
+				if #nodes == 0 then
+					aoe_cache[name][k] = nil
+				else
+					aoe_cache[name][k] = true
+				end
+				sbz_realms.sort_vectors_by_distance(ppos, nodes)
+				if type(v) == "function" then
+					v(player, k, nodes)
+				end
+			end
+		end
+	end
+end)
+
+function sbz_realms.sort_vectors_by_distance(origin, vectors)
+	local ox, oy, oz = origin.x, origin.y, origin.z
+	table.sort(vectors, function(a, b)
+		local dx_a, dy_a, dz_a = a.x - ox, a.y - oy, a.z - oz
+		local dx_b, dy_b, dz_b = b.x - ox, b.y - oy, b.z - oz
+		local da2 = dx_a*dx_a + dy_a*dy_a + dz_a*dz_a
+		local db2 = dx_b*dx_b + dy_b*dy_b + dz_b*dz_b
+		return da2 < db2
+	end)
+end
+
+function sbz_realms.register_aoe(nodename, todo)
+	table.insert(sbz_realms.area_of_effect.nodes, nodename)
+	sbz_realms.area_of_effect.effects[nodename] = todo
+end
+
+function sbz_realms.get_actions(pos, player, realm_type)
+	local actions = { has_actions = true, pos = pos }
+
+	actions.id = sbz_realms.get_realm_id_by_pos(pos)
+	if not actions.id then
+		return false
+	end
+	actions.realm_type = sbz_realms.get_realm_type_by_id(actions.id)
+	if realm_type and type(realm_type) == "string" then
+		actions.realm_type = realm_type
+	end
+	if not actions.realm_type or actions.realm_type == "" then
+		return false
+	end
+	actions.apos = sbz_area_containers.get_room_pos_by_id(actions.id)
+	actions.room_size = sbz_area_containers.get_room_size_by_id(actions.id)
+	actions.realm = sbz_realms.realm[actions.realm_type]
+	actions.node = core.get_node(pos)
+	local ndef = core.registered_nodes[core.get_node(pos).name]
+	if ndef then
+		actions.statename = ndef.sbz_realms_statename
+		actions.todo = ndef.sbz_realms_todo
+		actions.conf = sbz_realms.get_conf(pos)
+	end
+	if player then
+		actions.player = player
+		actions.player_name = player:get_player_name()
+	end
+
+	return actions
+end
+
+local event = {}
+
+local function register_action_node(nodename, statename, conf, todo)
+	core.register_node(nodename, {
+		description = S("Trigger Block") .. " (" .. nodename .. ")",
+		drawtype = "glasslike",
+		tiles = { { name = "trigger_block.png^[opacity:192", animation = { type = "vertical_frames", length = 0.25 } } },
+		use_texture_alpha = "blend",
+		post_effect_color = "#a0ffff40",
+		post_effect_color_shaded = true,
+		paramtype = "light",
+		sunlight_propagates = true,
+		walkable = false,
+		groups = { matter = 1, transparent = 1, action_node = 1 },
+		sbz_realms_statename = statename,
+		sbz_realms_todo = todo,
+		conf = conf,
+		on_enter_node = false,
+		on_exit_node = false,
+		on_enter = false,
+	})
+	core.register_node(nodename .. "_inv", {
+		description = S("A trigger block. ") .. nodename,
+		tiles = { { name = "blank.png" } },
+		inventory_image = "trigger_inv.png",
+		drawtype = "airlike",
+		drop = "",
+		paramtype = "light",
+		sunlight_propagates = true,
+		diggable = false,
+		walkable = false,
+		buildable_to = true,
+		pointable = false,
+		is_ground_content = true,
+		air = true,
+		groups = { transparent = 1, airlike = 1, not_in_creative_inventory = 1, action_node_inv = 1 },
+
+		sbz_realms_statename = statename,
+		sbz_realms_todo = todo,
+		conf = conf,
+		on_enter_node = false,
+		on_exit_node = false,
+		on_enter = false,
+	})
+end
+
+local function handle_trigger(actions, ttype)
+	if not ttype then
+		return
+	end
+	if actions == false or actions == nil then
+		return
+	end
+	local state
+	if actions.statename then
+		state = sbz_realms.get_state(actions.id, actions.statename) or {}
+
+		if state.players == nil then
+			state.players = {}
+		end
+		if not state.players[actions.player_name] then
+			state.players[actions.player_name] = {}
+		end
+	end
+
+	if type(actions.todo[ttype]) == "function" then
+		actions.todo[ttype](actions, state, state.players[actions.player_name], ttype)
+	end
+
+	if actions.statename then
+		sbz_realms.set_state(actions.id, actions.statename, state)
+	end
+end
+
+function sbz_realms.register_trigger(nodename, ttype, statename, conf, todo)
+	local trigger
+	if ttype == "on_enter" then
+		trigger = function(player, feet, node_in)
+			local actions = sbz_realms.get_actions(feet, player)
+			if not actions then
+				return
+			end
+			handle_trigger(actions, "on_enter")
+		end
+	end
+	if ttype == "on_enter_node" then
+		trigger = function(player, feet, node_in)
+			local actions = sbz_realms.get_actions(feet, player)
+			if not actions then
+				return
+			end
+			handle_trigger(actions, "on_enter_node")
+		end
+	end
+	if ttype == "on_exit_node" then
+		trigger = function(player, feet, node_in)
+			local actions = sbz_realms.get_actions(feet, player)
+			if not actions then
+				return
+			end
+			handle_trigger(actions, "on_exit_node")
+		end
+	end
+	if not trigger then
+		return
+	end
+
+	local ndef
+
+	for _, nodename in ipairs({ nodename, nodename .. "_inv" }) do
+		ndef = core.registered_nodes[nodename]
+		if not ndef then
+			register_action_node(nodename, statename, conf, {})
+			ndef = core.registered_nodes[nodename]
+		end
+		ndef[ttype] = trigger
+		if not ndef.sbz_realms_todo then
+			ndef.sbz_realms_todo = {}
+		end
+		ndef.sbz_realms_todo[ttype] = todo
+	end
+end
+
+function sbz_realms.register_event(nodename, statename, conf, event)
+	local ndef = core.registered_nodes[nodename]
+	local ndef2 = core.registered_nodes[nodename .. "_inv"]
+	if not ndef then
+		register_action_node(nodename, statename, conf, { event = event })
+	else
+		ndef.sbz_realms_todo.event = event
+		ndef2.sbz_realms_todo.event = event
+	end
+end
+
+function sbz_realms.send_event(nodename, actions, state, ps)
+	for k, v in ipairs(core.find_nodes_in_area(actions.apos.min, actions.apos.max, { nodename, nodename .. "_inv" })) do
+		local actions = sbz_realms.get_actions(v, actions.player)
+		if not actions then
+			return
+		end
+		handle_trigger(actions, "event")
+	end
+end
+
+function sbz_realms.find_blob_org(pos, nodename, ax, az)
+	if not pos then
+		return
+	end
+	local spos = pos
+	local node = nodename
+	local stepnode = node
+	local x = 0
+	local y = 0
+	local z = 0
+	while stepnode == node do
+		y = y + 1
+		stepnode = core.get_node(vector.new(spos.x - x, spos.y - y, spos.z - z)).name
+	end
+	y = y - 1
+	stepnode = core.get_node(vector.new(spos.x - x, spos.y - y, spos.z - z)).name
+	while stepnode == node do
+		x = x + ax
+		stepnode = core.get_node(vector.new(spos.x - x, spos.y - y, spos.z - z)).name
+	end
+
+	x = x - ax
+	stepnode = core.get_node(vector.new(spos.x - x, spos.y - y, spos.z - z)).name
+	while stepnode == node do
+		z = z + az
+		stepnode = core.get_node(vector.new(spos.x - x, spos.y - y, spos.z - z)).name
+	end
+	z = z - az
+	if z == pos.z - az or x == pos.x - az then
+		return
+	end
+
+	return vector.new(spos.x - x, spos.y - y, spos.z - z)
+end
+
+function sbz_realms.find_myself_withconf(actions, key, value)
+	local nodes = core.find_nodes_in_area(actions.apos.min, actions.apos.max, { actions.node.name })
+	local out = {}
+	for k, v in ipairs(nodes) do
+		local conf = sbz_realms.get_conf(v)
+		if conf and conf[key] == value then
+			table.insert(out, v)
+		end
+	end
+
+	return out
+end
+
+function sbz_realms.rotate_vector(pos, org, yaw)
+	if not pos or not org or not yaw then
+		return
+	end
+	local n = vector.subtract(pos, org)
+	local c, s = math.cos(yaw), math.sin(yaw)
+	return { x = org.x + (n.x * c - n.z * s), y = pos.y, z = org.z + (n.x * s + n.z * c) }
+end
+
+function sbz_realms.swap_prefab(actions, prefab_name)
+	if actions and actions.realm and actions.realm.prefab_stack then
+		local realm = actions.realm
+		if type(prefab_name) == "string" and realm.prefab_stack[prefab_name] then
+			sbz_realms.load_prefab(actions.apos.min, actions.apos.max, realm.prefab_stack[prefab_name])
+		end
+	end
+end
+
+function sbz_realms.swap_prefab_chunk(actions, prefab_name, pos)
+	if actions and actions.realm and actions.realm.prefab_stack then
+		local realm = actions.realm
+		if type(prefab_name) == "string" and realm.prefab_stack[prefab_name] then
+			local a = realm.prefab_stack[prefab_name].size
+			local b = vector.subtract(pos, actions.apos.min)
+			local c = { x = math.floor(b.x / a.x), y = math.floor(b.y / a.y), z = math.floor(b.z / a.z) }
+			local d = vector.add(actions.apos.min, vector.multiply(a, c))
+			sbz_realms.load_prefab(
+				d,
+				vector.add(d, vector.subtract(a, vector.new(1, 1, 1))),
+				realm.prefab_stack[prefab_name]
+			)
+		end
+	end
+end

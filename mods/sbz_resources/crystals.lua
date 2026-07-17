@@ -64,6 +64,7 @@ core.register_craftitem("sbz_resources:warp_crystal", {
     on_use = function(stack, placer, pointed)
         local look_dir = placer:get_look_dir()
         local name = placer:get_player_name()
+        if sbz_api.no_teleport_items_list[name] == true then return end
         if placer.is_fake_player then name = "" end
         local entity_obj = core.add_entity(
             vector.add(sbz_api.get_pos_with_eye_height(placer), vector.multiply(look_dir, 0.1)),

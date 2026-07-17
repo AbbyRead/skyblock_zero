@@ -186,7 +186,7 @@ core.register_entity("sbz_meteorites:meteorite", {
         if not self.type then return end
         local object = self.object
         local pos = object:get_pos()
-        
+
         for x = -1, 1 do
             for y = -1, 1 do
                 for z = -1, 1 do

@@ -19,7 +19,7 @@ core.register_globalstep(function(dtime)
                 local type = data[1]
                 local type_def = sbz_api.planets.types[type]
                 if type_def.light and not sbz_api.forced_light[v:get_player_name()] then
-                    v:override_day_night_ratio(type_def.light / 14)
+                    player_monoids.light:add_change(v, type_def.light / 14, "sbz_planets:light")
                 end
 
                 if type_def.invert_chance then -- Anticolorium planets! yey
@@ -28,7 +28,7 @@ core.register_globalstep(function(dtime)
                     unlock_achievement(v:get_player_name(), "qid_secret_anticolorium_planets")
                 end
             else
-                if not sbz_api.forced_light[v:get_player_name()] then v:override_day_night_ratio(0) end
+                if not sbz_api.forced_light[v:get_player_name()] then player_monoids.light:del_change(v, "sbz_planets:light") end
                 player_monoids.saturation:del_change(v, "sbz_planets:saturation")
             end
         end

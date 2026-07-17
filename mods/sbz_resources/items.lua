@@ -83,7 +83,14 @@ core.register_tool("sbz_resources:angels_wing", {
         -- Get the player's current velocity
         local player_velocity = user:get_velocity()
 
+        --skip if on the no fly list
+        if sbz_api.no_fly_list[user:get_player_name()] then
+            if sbz_api.no_fly_list[user:get_player_name()] == true then
+                return
+            end
+        end
         -- Apply a small upward velocity
+
         local new_velocity = { x = player_velocity.x, y = 10, z = player_velocity.z }
         user:add_velocity(new_velocity)
 

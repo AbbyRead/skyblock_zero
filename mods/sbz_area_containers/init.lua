@@ -143,6 +143,7 @@ end
 local function get_new_room_pos(room_world_area, room_size)
     local pos
 
+
     for _ = 1, 10 do
         pos = multiply_vector(
             vector.random_in_area(
@@ -210,7 +211,7 @@ function sbz_area_containers.new_room(player_name, data)
     sbz_room_containers.player_container_ids[player_name] = container_ids
     container_ids[#container_ids + 1] = id
 
-    if data.generate_area ~= nil then data.generate_area(pos, maxpos) end
+    if data.generate_area ~= nil then data.generate_area(pos, maxpos, id, data) end
 
     if data.wall_block ~= nil then
         core.load_area(pos, maxpos)
@@ -233,11 +234,11 @@ function sbz_area_containers.new_room(player_name, data)
     return id
 end
 
-function sbz_area_containers.teleport_to_room(player, id, room_size, room_spawn_pos, entry_point)
+function sbz_area_containers.teleport_to_room(player, id, room_size,room_spawn_pos , entry_point)
     local room = sbz_room_containers.room_areastore:get_area(id, true, false)
     if not room then return end
 
-    --     if there is no entry point set don't try to teleport to one
+--     if there is no entry point set don't try to teleport to one
     if entry_point ~= nil then
         local entrypoints_in_room = core.find_nodes_in_area(room.min, room.max, entry_point)
         if #entrypoints_in_room > 0 then
@@ -278,6 +279,84 @@ function sbz_area_containers.exit_room(pos, player)
     local pos = core.get_position_from_hash(sbz_room_containers.room_container_links[id])
     if not pos then return end
     player:set_pos(vector.add(pos, vector.new(0, 1, 0)))
+end
+
+
+function sbz_area_containers.room_exists(id)
+    if not id then return false end
+    if sbz_room_containers.room_areastore:get_area(id, false, false) == true then
+        return true
+    else
+        return false
+    end
+end
+
+function sbz_area_containers.get_room_size_by_id(id)
+    if not id then return end
+    local data = sbz_room_containers.room_areastore:get_area(id, true, false)
+    return vector.add(vector.subtract(data.max ,data.min), vector.new(1,1,1) )
+end
+
+function sbz_area_containers.get_room_pos_by_id(id)
+    if not id then return end
+    return sbz_room_containers.room_areastore:get_area(id, true, false)
+end
+
+
+
+function sbz_area_containers.delete_room(id)
+    if not id then return end
+    local apos = sbz_area_containers.get_room_pos_by_id(id)
+    if not apos then return end
+    local container_ids = sbz_room_containers.player_container_ids or {}
+
+
+    for player, ids in pairs(container_ids) do
+        for i = 1, #ids do
+        if ids[i] == id then
+            table.remove(ids, i)
+            -- if list becomes empty and you want to delete the player key:
+            -- if #ids == 0 then container_ids[player] = nil end
+        end
+        end
+    end
+    local pos1 = apos.min
+    local pos2 = apos.max
+
+    local minp = vector.new(
+        math.min(pos1.x, pos2.x),
+        math.min(pos1.y, pos2.y),
+        math.min(pos1.z, pos2.z)
+    )
+    local maxp = vector.new(
+        math.max(pos1.x, pos2.x),
+        math.max(pos1.y, pos2.y),
+        math.max(pos1.z, pos2.z)
+    )
+
+    local vm = core.get_voxel_manip()
+    local emin, emax = vm:read_from_map(minp, maxp)
+    local area = VoxelArea:new{MinEdge=emin, MaxEdge=emax}
+    local data = vm:get_data()
+    local air_id = core.get_content_id("air")
+
+    for z = minp.z, maxp.z do
+        for y = minp.y, maxp.y do
+        for x = minp.x, maxp.x do
+            local vi = area:index(x, y, z)
+            data[vi] = air_id
+        end
+        end
+    end
+
+    vm:set_data(data)
+    vm:write_to_map()
+    vm:update_map()
+
+
+    sbz_room_containers.room_areastore:remove_area(id)
+    sbz_room_containers.player_container_ids = container_ids
+
 end
 
 ----=============----
@@ -468,6 +547,10 @@ core.register_node("sbz_area_containers:room_container", {
         return vector.add(room.min, base_room_power_input_pos)
     end,
 })
+
+
+
+
 
 do -- Area Container Room Container recipe scope
     local Room_Container = "sbz_area_containers:room_container"

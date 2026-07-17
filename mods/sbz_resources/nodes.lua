@@ -98,6 +98,19 @@ do -- Matter Platform back-crafting recipe scope
     })
 end
 
+do -- Matter blob recipe scope
+    local Pebble = "sbz_resources:pebble"
+    local amount = 3
+    local MB = "sbz_resources:matter_blob"
+    core.register_craft({
+        type = "shapeless",
+        output = MB .. " " .. tostring(amount),
+        recipe = {
+            Pebble,
+        },
+    })
+end
+
 core.register_node(
     "sbz_resources:antimatter_blob",
     unifieddyes.def({
@@ -458,6 +471,37 @@ core.register_node(
         use_texture_alpha = "clip",
         paramtype = "light",
         sunlight_propagates = true,
+        groups = { matter = 1, transparent = 1, explody = 100, charged = 1 },
+        sounds = sbz_audio.glass(),
+        info_extra = S("Recipe requires cleargrass but it returns it back once you've crafted with it."),
+    })
+)
+
+do -- Colorium Floor recipe scope
+    local Colorium_Floor = "sbz_resources:colorium_floor"
+    local amount = 8
+    local CG = "sbz_resources:colorium_glass"
+    local Mg = "sbz_abyss:muonium_glue"
+    core.register_craft({
+        output = Colorium_Floor .. " " .. tostring(amount),
+        recipe = {
+            { CG, CG, CG },
+            { CG, Mg, CG },
+            { CG, CG, CG },
+        },
+    })
+end
+
+core.register_node(
+    "sbz_resources:colorium_floor",
+    unifieddyes.def({
+        description = S("Colorium Floor"),
+        drawtype = "glasslike_framed_optional",
+        tiles = { "colorium_floor.png", "colorium_floor_center.png" },
+        use_texture_alpha = "clip",
+        paramtype = "light",
+        sunlight_propagates = true,
+        light_source = 14,
         groups = { matter = 1, transparent = 1, explody = 100, charged = 1 },
         sounds = sbz_audio.glass(),
         info_extra = S("Recipe requires cleargrass but it returns it back once you've crafted with it."),

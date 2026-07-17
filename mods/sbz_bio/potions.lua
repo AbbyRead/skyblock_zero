@@ -6,7 +6,7 @@ core.register_craftitem("sbz_bio:screen_inverter_potion", {
         eat = { name = "gen_water_drink" },
     },
     on_use = function(stack, user, pointed)
-        if not user then return stack end
+        if not user or user.is_fake_player then return stack end
 
         core.sound_play("gen_water_drink", {
             object = user,

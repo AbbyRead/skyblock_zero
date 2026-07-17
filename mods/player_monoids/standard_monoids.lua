@@ -223,3 +223,69 @@ player_monoids.step_up_mode = monoid({
         player:set_properties({ step_up_mode = mode })
     end,
 })
+
+-- Added in sbz: allows to many things to edit light
+player_monoids.light = monoid({
+    combine = mult,
+    fold = mult_fold,
+    identity = 1,
+    apply = function(multiplier, player)
+    if multiplier > 1 or multiplier < 0 then multiplier = multiplier%1 end
+    player:override_day_night_ratio(multiplier)
+    end,
+})
+
+
+--Disallow fun
+
+player_monoids.sneak_glitch = monoid({
+    combine = function(p, q)
+        return p and q
+    end,
+    fold = function(elems)
+        for _, v in pairs(elems) do
+            if v == false then return false end
+        end
+
+        return true
+    end,
+    identity = true,
+    apply = function(sneak_glitch, player)
+        player:set_physics_override({
+            sneak_glitch = sneak_glitch, -- allow fun
+        })
+
+    end,
+})
+
+player_monoids.no_teleport = monoid({
+    combine = function(p, q)
+        return p or q
+    end,
+    fold = function(elems)
+        for _, v in pairs(elems) do
+            if v then return true end
+        end
+
+        return false
+    end,
+    identity = false,
+    apply = function(no_teleport, player)
+        sbz_api.no_teleport_list[player:get_player_name()] = no_teleport
+        local p_name = player:get_player_name()
+        local privs = core.get_player_privs(p_name)
+
+        if not no_teleport then
+            privs.home = true
+        else
+            privs.home = nil
+        end
+        if not no_teleport then
+            privs.tp = true
+        else
+            privs.tp = nil
+        end
+
+        core.set_player_privs(p_name, privs)
+    end,
+})

@@ -468,6 +468,7 @@ sbz_api.register_plant("warpshroom", {
 
 local warpshroom_teleport_radius = 16
 local function teleport_randomly(user)
+    if sbz_api.no_teleport_items_list[user:get_player_name()] == true then return end
     local user_pos = vector.round(user:get_pos())
     for _ = 1, 1000 do
         local pos = user_pos

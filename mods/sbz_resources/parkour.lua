@@ -56,6 +56,18 @@ core.register_node(
     })
 )
 
+core.register_node(
+    "sbz_resources:emittrium_block_bounce",
+    unifieddyes.def({
+        description = S("Emittrium Block Bounce"),
+        sounds = sbz_audio.matter(),
+        info_extra = S("You should punch it, and place some close to each other."),
+        paramtype2 = "color",
+        groups = { matter = 1 , bouncy = 90},
+        tiles = { "emittrium_block_bouncy.png" },
+    })
+)
+
 do -- Emittrium Block recipe scope
     local Emittrium_Block = "sbz_resources:emittrium_block"
     local RE = "sbz_resources:raw_emittrium"

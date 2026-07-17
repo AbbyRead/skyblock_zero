@@ -105,6 +105,12 @@ core.register_globalstep(function(dtime)
                 jetpack_users[player] = nil
                 stop_jetpack_sound(player)
             end
+            if sbz_api.no_fly_list[player] then
+                if sbz_api.no_fly_list[player] == true then
+                    jetpack_users[player] = nil
+                    stop_jetpack_sound(player)
+                end
+            end
 
             local controls = real_player:get_player_control()
 
