@@ -171,7 +171,7 @@ end
 
 if not sbz_api.server_optimizations then
     core.register_abm({
-        label = S("Simple Charged Field Particles"),
+        label = "Simple Charged Field Particles",
         nodenames = { "sbz_power:simple_charged_field" },
         interval = 1,
         chance = 1,
@@ -199,14 +199,14 @@ if not sbz_api.server_optimizations then
 end
 
 core.register_abm({
-    label = S("Simple Charged Field Decay"),
+    label = "Simple Charged Field Decay",
     nodenames = { "sbz_power:simple_charged_field" },
     interval = 100,
     chance = 10,
     action = function(pos, node, active_object_count, active_object_count_wider)
         core.after(1, function()
-            local name = core.get_node(pos)
-            if name ~= "sbz_power:simple_charged_field" then return end
+            local node = core.get_node(pos)
+            if node.name ~= "sbz_power:simple_charged_field" then return end
             -- field decayed
             core.set_node(pos, { name = "sbz_power:charged_field_residue" })
 
@@ -237,7 +237,7 @@ core.register_abm({
 })
 
 core.register_node("sbz_power:charged_field_residue", {
-    description = S("Charged Field Residue"),
+    description = "Charged Field Residue",
     drawtype = "glasslike",
     tiles = { "charged_field_residue.png" },
     groups = { unbreakable = 1, charged_field = 1 },
@@ -252,7 +252,7 @@ core.register_node("sbz_power:charged_field_residue", {
     end,
 })
 core.register_abm({
-    label = S("Charged Field Residue Decay"),
+    label = "Charged Field Residue Decay",
     nodenames = { "sbz_power:charged_field_residue" },
     interval = 100,
     chance = 10,
