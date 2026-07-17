@@ -203,8 +203,9 @@ core.register_on_player_receive_fields(function(player, formname, fields)
     -- Inventory page controls
     local start = math.floor(unified_inventory.current_index[player_name] / ui_peruser.items_per_page + 1)
     local start_i = start
-    local pagemax =
-        math.floor((#unified_inventory.filtered_items_list[player_name] - 1) / ui_peruser.items_per_page + 1)
+    local pagemax = math.floor(
+        (#unified_inventory.get_active_browser_list(player_name) - 1) / ui_peruser.items_per_page + 1
+    )
 
     if fields.start_list then start_i = 1 end
     if fields.rewind1 then start_i = start_i - 1 end

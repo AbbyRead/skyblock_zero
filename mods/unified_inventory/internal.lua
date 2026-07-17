@@ -358,8 +358,9 @@ local function formspec_add_item_browser(player, formspec, player_ui)
         n = n + 2
     end
 
-    -- Items list
-    if #ui.filtered_items_list[player_name] == 0 then
+    -- Items list. See ui.get_active_browser_list().
+    local active_list = ui.get_active_browser_list(player_name)
+    if #active_list == 0 then
         local no_matches = S("No matching items")
         if player_ui.is_lite_mode then no_matches = S("No matches.") end
 
@@ -370,10 +371,10 @@ local function formspec_add_item_browser(player, formspec, player_ui)
     local dir = ui.active_search_direction[player_name]
     local list_index = ui.current_index[player_name]
     local current_page_number = math.floor(list_index / player_ui.items_per_page + 1)
-    local total_pages = math.floor((#ui.filtered_items_list[player_name] - 1) / player_ui.items_per_page + 1)
+    local total_pages = math.floor((#active_list - 1) / player_ui.items_per_page + 1)
     for y = 0, player_ui.pagerows - 1 do
         for x = 0, player_ui.pagecols - 1 do
-            local name = ui.filtered_items_list[player_name][list_index]
+            local name = active_list[list_index]
             local item = core.registered_items[name]
             if item then
                 -- Clicked on current item: Flip crafting direction
@@ -473,6 +474,26 @@ function ui.is_itemdef_listable(def)
     return (not def.groups.not_in_creative_inventory or def.groups.not_in_creative_inventory == 0)
         and def.description
         and def.description ~= ""
+end
+
+function ui.is_itemdef_encyclopedia_visible(name, def)
+    if core.get_item_group(name, "hidden_from_encyclopedia") > 0 then
+        return false
+    end
+
+    return ui.is_itemdef_listable(def)
+end
+
+-- Which list backs the browsing widget for this player right now.
+-- Must mirror the creative/page check in callbacks.lua's click handler
+-- (core.register_on_player_receive_fields), or clicks and display disagree.
+function ui.get_active_browser_list(player_name)
+    local creative = ui.is_creative(player_name)
+    local page = ui.current_page[player_name]
+    if creative and page ~= "craftguide" then
+        return ui.filtered_items_list[player_name]
+    end
+    return ui.filtered_craftguide_items_list[player_name]
 end
 
 -- Apply filter to the inventory list (create filtered copy of full one)
@@ -580,9 +601,18 @@ function ui.apply_filter(player, filter, search_dir)
         table.sort(filtered_items)
     end
 
+    -- Recipe-lookup variant of filtered_items; see ui.get_active_browser_list().
+    local filtered_craftguide_items = {}
+    for _, name in ipairs(filtered_items) do
+        if ui.is_itemdef_encyclopedia_visible(name, registered_items[name]) then
+            table.insert(filtered_craftguide_items, name)
+        end
+    end
+
     -- Finalize
     ui.filtered_items_list_size[player_name] = #filtered_items
     ui.filtered_items_list[player_name] = filtered_items
+    ui.filtered_craftguide_items_list[player_name] = filtered_craftguide_items
     ui.current_index[player_name] = 1
     ui.activefilter[player_name] = filter
     ui.active_search_direction[player_name] = search_dir

@@ -59,6 +59,7 @@ sbz_api.register_stateful_machine("sbz_chem:melter", {
         fluid_pipe_connects = 1,
         fluid_pipe_stores = 1,
         ui_fluid = 1,
+        hidden_from_encyclopedia = 1
     },
     sounds = sbz_audio.machine(),
     paramtype2 = "4dir",
@@ -167,6 +168,7 @@ sbz_api.register_stateful_machine("sbz_chem:cooler", {
         fluid_pipe_connects = 1,
         fluid_pipe_stores = 1,
         ui_fluid = 1,
+        hidden_from_encyclopedia = 1
     },
     sounds = sbz_audio.machine(),
     paramtype2 = "4dir",

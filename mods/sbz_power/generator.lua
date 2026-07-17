@@ -372,7 +372,7 @@ sbz_api.register_generator("sbz_power:creative_generator", {
             animation = { type = "vertical_frames", length = 0.5 },
         },
     },
-    groups = { creative = 1, matter = 1 },
+    groups = { creative = 1, matter = 1, hidden_from_encyclopedia = 1 },
     power_generated = 10 ^ 9,
     disable_pipeworks = true,
 })

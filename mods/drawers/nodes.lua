@@ -119,7 +119,7 @@ drawers.register_drawer_upgrade("drawers:neutronium_upgrade", { -- neutronium is
 drawers.register_drawer_upgrade("drawers:infinite_upgrade", {
     description = upgrade_desc(S("Creative"), 1000000),
     inventory_image = "drawers_upgrade_infinite.png",
-    groups = { drawer_upgrade = 1000100, creative = 1 },
+    groups = { drawer_upgrade = 1000100, creative = 1, hidden_from_encyclopedia = 1 },
     no_craft = true,
 })
 

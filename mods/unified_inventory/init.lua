@@ -47,6 +47,10 @@ unified_inventory = {
     items_list = {},
     filtered_items_list_size = {},
     filtered_items_list = {},
+    -- Parallel list used specifically for the craft-guide (recipe lookup)
+    -- browsing context; excludes items in the hidden_from_encyclopedia group.
+    -- See ui.get_active_browser_list().
+    filtered_craftguide_items_list = {},
     pages = {},
     buttons = {},
     initialized_callbacks = {},

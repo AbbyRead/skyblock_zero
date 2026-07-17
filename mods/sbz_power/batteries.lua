@@ -266,7 +266,7 @@ core.register_node("sbz_power:creative_battery", {
     sounds = sbz_audio.matter(),
     info_extra = S("It never runs out of power... useful for when you need to not have noise in your \"Supply\" statistic in the switching station."),
     tiles = { { name = "creative_battery_power_gen.png", animation = { type = "vertical_frames", length = 0.5 } } },
-    groups = { creative = 1, sbz_battery = 1, sbz_machine = 1, pipe_conducts = 1, pipe_connects = 1, matter = 3 },
+    groups = { creative = 1, sbz_battery = 1, sbz_machine = 1, pipe_conducts = 1, pipe_connects = 1, matter = 3, hidden_from_encyclopedia = 1 },
     battery_max = 10 ^ 9, -- G
     action = function(pos, node, meta, supply, demand)
         local current_power = meta:get_int("power")

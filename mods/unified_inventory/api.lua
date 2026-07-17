@@ -56,12 +56,14 @@ core.after(0.01, function()
         table.insert(rev_aliases[newname], original)
     end
 
-    -- Filtered item list
+    -- Filtered item lists
     ui.items_list = {}
+    ui.encyclopedia_items_list = {}
     for name, def in pairs(core.registered_items) do
         if ui.is_itemdef_listable(def) then
             table.insert(ui.items_list, name)
 
+            if ui.is_itemdef_encyclopedia_visible(name, def) then table.insert(ui.encyclopedia_items_list, name) end
             -- Alias processing: Find recipes that belong to the current item name
             local all_names = rev_aliases[name] or {}
             table.insert(all_names, name)
@@ -77,6 +79,9 @@ core.after(0.01, function()
     table.sort(ui.items_list)
     ui.items_list_size = #ui.items_list
     print("Unified Inventory. Inventory size: " .. ui.items_list_size)
+
+    table.sort(ui.encyclopedia_items_list)
+    ui.encyclopedia_items_list_size = #ui.encyclopedia_items_list
 
     -- Analyse dropped items -> custom "digging" recipes
     for _, name in ipairs(ui.items_list) do
