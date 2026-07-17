@@ -12,8 +12,8 @@ do -- Simple Circuit recipe scope
     local CD = "sbz_resources:core_dust"
     local MB = "sbz_resources:matter_blob"
     core.register_craft({
-        type = "shapeless",
         output = Simple_Circuit .. " " .. tostring(amount),
+        type = "shapeless",
         recipe = { CD, MB },
     })
 end
@@ -30,8 +30,8 @@ do -- Retaining Circuit recipe scope
     local AD = "sbz_resources:antimatter_dust"
     local SC = "sbz_resources:simple_circuit"
     core.register_craft({
-        type = "shapeless",
         output = Retaining_Circuit,
+        type = "shapeless",
         recipe = { CP, AD, SC },
     })
 end
@@ -49,8 +49,8 @@ do -- Emittrium Circuit recipe scope
     local RE = "sbz_resources:raw_emittrium"
     local MP = "sbz_resources:matter_plate"
     core.register_craft({
-        type = "shapeless",
         output = Emittrium_Circuit,
+        type = "shapeless",
         recipe = { CP, RC, RE, MP },
     })
 end
@@ -69,18 +69,12 @@ do -- Phlogiston Circuit recipe scope
     local AB = "sbz_resources:antimatter_blob"
     local CC = "sbz_resources:compressed_core_dust"
     core.register_craft({
-        type = "shapeless",
         output = Phlogiston_Circuit .. " " .. tostring(amount),
+        type = "shapeless",
+        --stylua: ignore
         recipe = {
-            EC,
-            EC,
-            Ph,
-            EC,
-            EC,
-            Ph,
-            CF,
-            AB,
-            CC,
+            EC, EC, Ph, EC,
+            EC, Ph, CF, AB, CC,
         },
     })
 end
@@ -97,15 +91,12 @@ do -- Prediction Circuit recipe scope
     local TA = "sbz_chem:titanium_alloy_ingot"
     local RE = "sbz_resources:raw_emittrium"
     core.register_craft({
-        type = "shapeless",
         output = Prediction_Circuit,
+        type = "shapeless",
+        --stylua: ignore
         recipe = {
-            EC,
-            EC,
-            TA,
-            RE,
-            RE,
-            RE,
+            EC, EC, TA,
+            RE, RE, RE,
         },
     })
 end
@@ -123,18 +114,13 @@ do -- Simple Logic Circuit recipe scope
     local EC = "sbz_resources:emittrium_circuit"
     local Ra = "sbz_bio:razorgrass"
     core.register_craft({
-        type = "shapeless",
         output = Simple_Logic_Circuit .. " " .. tostring(amount),
+        type = "shapeless",
+        --stylua: ignore
         recipe = {
-            Cl,
-            Cl,
-            Cl,
-            EC,
-            EC,
-            EC,
-            Ra,
-            Ra,
-            Ra,
+            Cl, Cl, Cl,
+            EC, EC, EC,
+            Ra, Ra, Ra,
         },
     })
 end
@@ -150,18 +136,13 @@ do -- Simple Inverted Logic Circuit recipe scope
     local CC = "sbz_resources:compressed_core_dust"
     local SL = "sbz_resources:simple_logic_circuit"
     core.register_craft({
-        type = "shapeless",
         output = Simple_Inverted_Logic_Circuit,
+        type = "shapeless",
+        --stylua: ignore
         recipe = {
-            CC,
-            CC,
-            CC,
-            CC,
-            SL,
-            CC,
-            CC,
-            CC,
-            CC,
+            CC, CC, CC,
+            CC, SL, CC,
+            CC, CC, CC,
         },
     })
 end
@@ -171,18 +152,13 @@ do -- Simple Logic Circuit recipe scope
     local CC = "sbz_resources:compressed_core_dust"
     local SI = "sbz_resources:simple_inverted_logic_circuit"
     core.register_craft({
-        type = "shapeless",
         output = Simple_Logic_Circuit,
+        type = "shapeless",
+        --stylua: ignore
         recipe = {
-            CC,
-            CC,
-            CC,
-            CC,
-            SI,
-            CC,
-            CC,
-            CC,
-            CC,
+            CC, CC, CC,
+            CC, SI, CC,
+            CC, CC, CC,
         },
     })
 end
@@ -203,7 +179,7 @@ sbz_api.recipe.register_craft({
 -- crafting processors
 
 --[[
-DESIGN: 
+DESIGN:
 1st tier: don't even have metal automation
 2nd tier: explored into shockshrooms
 3rd tier: actively automating shock shrooms, silicon and have nuclear stuff
@@ -300,7 +276,6 @@ do -- Extremely Fast Crafting Processor recipe scope
     local TC = 'sbz_chem:thorium_crystal'
     local XE = 'sbz_chem:xray_off' -- ("X-ray Emitter" in-game)
     core.register_craft({
-        type = 'shaped',
         output = Extremely_Fast_Crafting_Processor,
         recipe = {
             { VF, WU, VF },

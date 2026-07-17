@@ -192,13 +192,17 @@ core.register_lbm({
     action = update_display,
 })
 
-do
+do -- Screen recipe scope
+    local Screen = "sbz_luacontroller_devices:screen"
+    local CB = "unifieddyes:colorium_blob"
+    local Ch = "sbz_resources:lua_chip"
+    local PL = "sbz_power:powered_lamp_off"
     core.register_craft({
-        output = "sbz_luacontroller_devices:screen",
+        output = Screen,
         recipe = {
-            { "unifieddyes:colorium_blob", "sbz_resources:lua_chip", "sbz_power:powered_lamp_off" },
-            { "unifieddyes:colorium_blob", "sbz_resources:lua_chip", "sbz_power:powered_lamp_off" },
-            { "unifieddyes:colorium_blob", "sbz_resources:lua_chip", "sbz_power:powered_lamp_off" },
+            { CB, Ch, PL },
+            { CB, Ch, PL },
+            { CB, Ch, PL },
         },
     })
 end

@@ -89,13 +89,17 @@ listring[context;output]
     },
 })
 
-do
+do -- Luanium Fuser recipe scope
+    local Luanium_Fuser = "sbz_power:luanium_fuser_off"
+    local SB = "sbz_chem:silicon_block"
+    local EC = "sbz_resources:emittrium_circuit"
+    local SC = "sbz_resources:shock_crystal"
     core.register_craft({
-        output = "sbz_power:luanium_fuser_off",
+        output = Luanium_Fuser,
         recipe = {
-            { "sbz_chem:silicon_block", "sbz_resources:emittrium_circuit", "sbz_chem:silicon_block" },
-            { "sbz_chem:silicon_block", "sbz_resources:shock_crystal", "sbz_chem:silicon_block" },
-            { "sbz_chem:silicon_block", "sbz_resources:emittrium_circuit", "sbz_chem:silicon_block" },
+            { SB, EC, SB },
+            { SB, SC, SB },
+            { SB, EC, SB },
         },
     })
 end

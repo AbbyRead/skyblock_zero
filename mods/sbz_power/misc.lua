@@ -37,11 +37,17 @@ sbz_api.register_stateful_machine(
         end,
     }
 )
-core.register_craft({
-    type = "shapeless",
-    output = "sbz_power:phosphor_off",
-    recipe = { "sbz_resources:emitter_imitator", "sbz_resources:emittrium_circuit" },
-})
+
+do -- Phosphor recipe scope
+    local Phosphor = "sbz_power:phosphor_off"
+    local EI = "sbz_resources:emitter_imitator"
+    local EC = "sbz_resources:emittrium_circuit"
+    core.register_craft({
+        output = Phosphor,
+        type = "shapeless",
+        recipe = { EI, EC },
+    })
+end
 
 local function vacuum(pos, radius, inv)
     radius = radius + 0.5
@@ -73,10 +79,10 @@ core.register_chatcommand("clearitems", {
     end,
 })
 
-local item_vaccum_power_demand = 20
+local item_vacuum_power_demand = 20
 
--- you expected this to be in the pipeworks mod didn't you... well its more convenient to put it here because sbz_api
--- Couldnt you just make pipeworks depend on the mod that implements register_machine and just call it from there ???
+-- You expected this to be in the pipeworks mod didn't you... well its more convenient to put it here because sbz_api.
+-- Couldn't you just make pipeworks depend on the mod that implements register_machine and just call it from there ???
 
 -- frog here: Hey anon, no, this mod depends on pipeworks
 -- frog here: this mod depends on pipeworks to add pipeworks support...
@@ -108,11 +114,11 @@ listring[]"
     ]]
         )
     end,
-    power_needed = item_vaccum_power_demand,
+    power_needed = item_vacuum_power_demand,
     action_interval = 3,
     action = function(pos, node, meta, supply, demand)
         vacuum(pos, 16, meta:get_inventory())
-        return item_vaccum_power_demand
+        return item_vacuum_power_demand
     end,
     output_inv = "main",
     input_inv = "main",

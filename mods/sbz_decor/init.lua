@@ -65,6 +65,16 @@ do -- Factory Floor recipe scope
         type = "shapeless",
         recipe = { MB, MB, MB, MB }
     })
+end
+
+do -- Factory Floor recipe scope
+    local Factory_Floor = "sbz_decor:factory_floor"
+    local MB = "sbz_resources:matter_blob"
+    core.register_craft({
+        output = Factory_Floor .. " 2",
+        type = "shapeless",
+        recipe = { MB, MB, MB, MB }
+    })
     sbz_api.register_recycle_recipe(Factory_Floor)
 end
 
@@ -142,16 +152,18 @@ core.register_node("sbz_decor:factory_ventilator", {
     sunlight_propagates = true,
     walkable = true,
 })
-core.register_craft({
-    output = "sbz_decor:factory_ventilator",
-    type = "shapeless",
-    recipe = {
-        "sbz_decor:factory_floor",
-        "sbz_decor:factory_floor",
-        "sbz_chem:lithium_powder",
-        "sbz_chem:cobalt_powder",
-    },
-})
+
+do -- Factory Ventilator recipe scope
+    local Factory_Ventilator = "sbz_decor:factory_ventilator"
+    local FF = "sbz_decor:factory_floor"
+    local LP = "sbz_chem:lithium_powder"
+    local CP = "sbz_chem:cobalt_powder"
+    core.register_craft({
+        output = Factory_Ventilator,
+        type = "shapeless",
+        recipe = { FF, FF, LP, CP },
+    })
+end
 
 core.register_node(
     "sbz_decor:factory_warning",
@@ -181,11 +193,18 @@ core.register_node("sbz_decor:mystery_terrarium", {
     walkable = true,
     sounds = sbz_audio.matter(),
 })
-core.register_craft({
-    output = "sbz_decor:mystery_terrarium",
-    type = "shapeless",
-    recipe = { "sbz_bio:habitat_regulator", "sbz_bio:screen_inverter_potion", "sbz_chem:thorium_powder" },
-})
+
+do -- Mystery Terrarium recipe scope
+    local Mystery_Terrarium = "sbz_decor:mystery_terrarium"
+    local HR = "sbz_bio:habitat_regulator"
+    local IP = "sbz_bio:screen_inverter_potion"
+    local TP = "sbz_chem:thorium_powder"
+    core.register_craft({
+        output = Mystery_Terrarium,
+        type = "shapeless",
+        recipe = { HR, IP, TP },
+    })
+end
 
 core.register_node(
     "sbz_decor:large_server_rack",
@@ -208,11 +227,16 @@ core.register_node(
     })
 )
 
-core.register_craft({
-    output = "sbz_decor:large_server_rack",
-    type = "shapeless",
-    recipe = { "sbz_resources:matter_blob", "sbz_resources:luanium" },
-})
+do -- Large Server Rack recipe scope
+    local Large_Server_Rack = "sbz_decor:large_server_rack"
+    local MB = "sbz_resources:matter_blob"
+    local Lu = "sbz_resources:luanium"
+    core.register_craft({
+        output = Large_Server_Rack,
+        type = "shapeless",
+        recipe = { MB, Lu },
+    })
+end
 
 local MP = core.get_modpath("sbz_decor")
 dofile(MP .. "/signs.lua")

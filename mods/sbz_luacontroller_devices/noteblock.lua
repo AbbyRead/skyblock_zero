@@ -108,13 +108,17 @@ core.register_node("sbz_luacontroller_devices:noteblock", {
     end,
 })
 
-do
+do -- Note Block recipe scope
+    local Note_Block = "sbz_luacontroller_devices:noteblock"
+    local SI = "sbz_chem:silicon_ingot"
+    local Ch = "sbz_resources:lua_chip"
+    local WC = "sbz_resources:warp_crystal"
     core.register_craft({
-        output = "sbz_luacontroller_devices:noteblock",
+        output = Note_Block,
         recipe = {
-            { "sbz_chem:silicon_ingot", "sbz_chem:silicon_ingot", "sbz_chem:silicon_ingot" },
-            { "sbz_resources:lua_chip", "sbz_resources:warp_crystal", "sbz_resources:lua_chip" },
-            { "sbz_chem:silicon_ingot", "sbz_chem:silicon_ingot", "sbz_chem:silicon_ingot" },
+            { SI, SI, SI },
+            { Ch, WC, Ch },
+            { SI, SI, SI },
         },
     })
 end

@@ -500,13 +500,7 @@ core.register_craftitem("sbz_bio:warpshroom", {
     groups = { ui_bio = 1, eat = 6 },
     sound = { eat = { name = "mix_eat_mushroom", gain = 1.0, pitch = 1.0 } },
 })
---[[
-core.register_craft({
-    type = "shapeless",
-    output = "sbz_bio:warpshroom",
-    recipe = { "sbz_bio:stemfruit", "sbz_meteorites:neutronium" }
-})
-]]
+
 -- Shockshroom, +40 power, needs 2 CO₂
 -- ingredient in powered dirt
 playereffects.register_effect_type("shocked", "Shocked", "fx_shocked.png", { "clearable", "speed" }, function(player)
@@ -637,14 +631,3 @@ core.register_node("sbz_bio:fiberweed", {
         core.swap_node(pos, node.param2 <= 0 and { name = "sbz_bio:dirt" } or node)
     end,
 })
---[[
-core.register_craft({
-    output = "sbz_bio:fiberweed",
-    recipe = {
-        { "sbz_bio:algae", "sbz_bio:algae",     "sbz_bio:algae" },
-        { "sbz_bio:algae", "sbz_bio:stemfruit", "sbz_bio:algae" },
-        { "sbz_bio:algae", "sbz_bio:algae",     "sbz_bio:algae" }
-    }
-})
-
-]]

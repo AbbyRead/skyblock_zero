@@ -84,13 +84,17 @@ core.register_node("sbz_luacontroller_devices:nic", {
     end,
 })
 
-do
+do -- NIC recipe scope
+    local NIC = "sbz_luacontroller_devices:nic"
+    local WC = "sbz_resources:warp_crystal"
+    local Ch = "sbz_resources:lua_chip"
+    local LM = "sbz_resources:luanium_memory"
     core.register_craft({
-        output = "sbz_luacontroller_devices:nic",
+        output = NIC,
         recipe = {
-            { "sbz_resources:warp_crystal", "sbz_resources:warp_crystal", "sbz_resources:warp_crystal" },
-            { "sbz_resources:lua_chip", "sbz_resources:lua_chip", "sbz_resources:lua_chip" },
-            { "sbz_resources:luanium_memory", "sbz_resources:luanium_memory", "sbz_resources:luanium_memory" },
+            { WC, WC, WC },
+            { Ch, Ch, Ch },
+            { LM, LM, LM },
         },
     })
 end

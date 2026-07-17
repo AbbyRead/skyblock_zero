@@ -97,11 +97,17 @@ core.register_node("sbz_luacontroller_devices:memcontroller", {
     end,
 })
 
-core.register_craft({
-    output = "sbz_luacontroller_devices:memcontroller",
-    recipe = {
-        { "sbz_resources:matter_blob", "sbz_resources:matter_blob", "sbz_resources:matter_blob" },
-        { "sbz_resources:luanium_memory", "sbz_resources:lua_chip", "sbz_resources:luanium_memory" },
-        { "sbz_resources:luanium_memory", "sbz_resources:luanium_memory", "sbz_resources:luanium_memory" },
-    },
-})
+do -- MemController recipe scope
+    local MemController = "sbz_luacontroller_devices:memcontroller"
+    local MB = "sbz_resources:matter_blob"
+    local LM = "sbz_resources:luanium_memory"
+    local Ch = "sbz_resources:lua_chip"
+    core.register_craft({
+        output = MemController,
+        recipe = {
+            { MB, MB, MB },
+            { LM, Ch, LM },
+            { LM, LM, LM },
+        },
+    })
+end

@@ -199,12 +199,14 @@ listring[]
     })
 
     if not def.base then
+        local DM = def.material
+        local RT = recipe_tail
         core.register_craft({
             output = dropname,
             recipe = {
-                { "", def.material, "" },
-                { def.material, recipe_tail, def.material },
-                { "", def.material, "" },
+                { "", DM, "" },
+                { DM, RT, DM },
+                { "", DM, "" },
             },
         })
         recipe_tail = dropname

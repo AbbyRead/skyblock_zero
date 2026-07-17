@@ -166,14 +166,19 @@ mesecon.register_on_mvps_move(function(moved)
     end
 end)
 
-core.register_craft({
-    output = "sbz_meteorites:gravitational_repulsor",
-    recipe = {
-        { "sbz_resources:antimatter_blob", "", "sbz_resources:antimatter_blob" },
-        { "", "sbz_meteorites:antineutronium", "" },
-        { "sbz_resources:antimatter_blob", "", "sbz_resources:antimatter_blob" },
-    },
-})
+do -- Gravitational Repulsor recipe scope
+    local Gravitational_Repulsor = "sbz_meteorites:gravitational_repulsor"
+    local AB = "sbz_resources:antimatter_blob"
+    local AN = "sbz_meteorites:antineutronium"
+    core.register_craft({
+        output = Gravitational_Repulsor,
+        recipe = {
+            { AB, "", AB },
+            { "", AN, "" },
+            { AB, "", AB },
+        },
+    })
+end
 
 function sbz_api.get_attraction(pos1, pos2)
     local dir = pos2 - pos1

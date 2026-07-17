@@ -110,24 +110,29 @@ core.register_node("sbz_meteorites:antineutronium", {
     sounds = sbz_audio.antimatter(),
 })
 
-local core_blob = "sbz_resources:compressed_core_dust"
-core.register_craft({
-    output = "sbz_meteorites:neutronium",
-    recipe = {
-        { core_blob, core_blob, core_blob },
-        { core_blob, "sbz_meteorites:antineutronium", core_blob },
-        { core_blob, core_blob, core_blob },
-    },
-})
+do -- Neutronium/Anti-Neutronium swap recipes scope
+    local CC = "sbz_resources:compressed_core_dust"
+    local Ne = "sbz_meteorites:neutronium"
+    local AN = "sbz_meteorites:antineutronium"
 
-core.register_craft({
-    output = "sbz_meteorites:antineutronium",
-    recipe = {
-        { core_blob, core_blob, core_blob },
-        { core_blob, "sbz_meteorites:neutronium", core_blob },
-        { core_blob, core_blob, core_blob },
-    },
-})
+    core.register_craft({
+        output = Ne,
+        recipe = {
+            { CC, CC, CC },
+            { CC, AN, CC },
+            { CC, CC, CC },
+        },
+    })
+
+    core.register_craft({
+        output = AN,
+        recipe = {
+            { CC, CC, CC },
+            { CC, Ne, CC },
+            { CC, CC, CC },
+        },
+    })
+end
 
 -- clean meteorite stuff that isnt used
 local meteorite_nodes = {

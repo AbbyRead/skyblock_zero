@@ -1,4 +1,4 @@
---[[ 
+--[[
 old description, i like it enough to keep:
   "like the digibuilder... but better... yea!
    more overpowered!!"
@@ -247,13 +247,19 @@ sbz_api.register_machine("sbz_luacontroller_devices:builder", {
     end,
 })
 
-do
+do -- Builder recipe scope
+    local Builder = "sbz_luacontroller_devices:builder"
+    local PB = "sbz_resources:phlogiston_blob"
+    local LC = "sbz_luacontroller:luacontroller_off"
+    local Pu = "pipeworks:puncher"
+    local De = "pipeworks:deployer"
+    local NB = "pipeworks:nodebreaker"
     core.register_craft({
-        output = "sbz_luacontroller_devices:builder",
+        output = Builder,
         recipe = {
-            { "sbz_resources:phlogiston_blob", "sbz_luacontroller:luacontroller_off", "sbz_resources:phlogiston_blob" },
-            { "pipeworks:puncher", "pipeworks:deployer", "pipeworks:nodebreaker" },
-            { "pipeworks:puncher", "pipeworks:deployer", "pipeworks:nodebreaker" },
+            { PB, LC, PB },
+            { Pu, De, NB },
+            { Pu, De, NB },
         },
     })
 end

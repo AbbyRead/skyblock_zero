@@ -42,13 +42,17 @@ core.register_node("sbz_luacontroller_devices:node_mover", {
     end,
 })
 
-do
+do -- Node Mover recipe scope
+    local Node_Mover = "sbz_luacontroller_devices:node_mover"
+    local MB = "sbz_resources:matter_blob"
+    local JD = "jumpdrive:warp_device"
+    local Ch = "sbz_resources:lua_chip"
     core.register_craft({
-        output = "sbz_luacontroller_devices:node_mover",
+        output = Node_Mover,
         recipe = {
-            { "sbz_resources:matter_blob", "sbz_resources:matter_blob", "sbz_resources:matter_blob" },
-            { "sbz_resources:matter_blob", "jumpdrive:warp_device", "sbz_resources:matter_blob" },
-            { "sbz_resources:matter_blob", "sbz_resources:lua_chip", "sbz_resources:matter_blob" },
+            { MB, MB, MB },
+            { MB, JD, MB },
+            { MB, Ch, MB },
         },
     })
 end

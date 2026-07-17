@@ -59,7 +59,7 @@ core.register_node(
             inv:set_size("out", 1) -- hidden
             meta:set_string(
                 "formspec",
-                [[ 
+                [[
                 formspec_version[7]
                 size[10.2,10]
                 list[context;disks;0.2,0.2;8,1;]
@@ -150,20 +150,27 @@ core.register_node(
     })
 )
 
-core.register_craft({
-    type = "shapeless",
-    output = "sbz_luacontroller_devices:data_disk",
-    recipe = {
-        "sbz_resources:luanium_memory",
-        "sbz_resources:matter_plate",
-    },
-})
+do -- Data Disk recipe scope
+    local Data_Disk = "sbz_luacontroller_devices:data_disk"
+    local LM = "sbz_resources:luanium_memory"
+    local MP = "sbz_resources:matter_plate"
+    core.register_craft({
+        output = Data_Disk,
+        type = "shapeless",
+        recipe = { LM, MP }
+    })
+end
 
-core.register_craft({
-    output = "sbz_luacontroller_devices:disk_drive",
-    recipe = {
-        { "sbz_resources:matter_blob", "sbz_resources:lua_chip", "sbz_resources:matter_blob" },
-        { "sbz_resources:matter_blob", "", "sbz_resources:matter_blob" },
-        { "sbz_resources:matter_blob", "sbz_resources:lua_chip", "sbz_resources:matter_blob" },
-    },
-})
+do -- Disk Drive recipe scope
+    local Disk_Drive = "sbz_luacontroller_devices:disk_drive"
+    local MB = "sbz_resources:matter_blob"
+    local Ch = "sbz_resources:lua_chip"
+    core.register_craft({
+        output = Disk_Drive,
+        recipe = {
+            { MB, Ch, MB },
+            { MB, "", MB },
+            { MB, Ch, MB },
+        },
+    })
+end

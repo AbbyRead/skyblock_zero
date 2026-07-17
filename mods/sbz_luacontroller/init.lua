@@ -109,17 +109,19 @@ sbz_api.register_stateful_machine("sbz_luacontroller:luacontroller", {
     },
 })
 
-do
+do -- LuaController recipe scope
+    local LuaController = "sbz_luacontroller:luacontroller"
+    local WC = "sbz_resources:warp_crystal"
+    local FS = "sbz_luacontroller_devices:formspec_screen"
+    local Ch = "sbz_resources:lua_chip"
+    local MB = "sbz_resources:matter_blob"
+    local LM = "sbz_resources:luanium_memory"
     core.register_craft({
-        output = "sbz_luacontroller:luacontroller",
+        output = LuaController,
         recipe = {
-            {
-                "sbz_resources:warp_crystal",
-                "sbz_luacontroller_devices:formspec_screen",
-                "sbz_resources:warp_crystal",
-            },
-            { "sbz_resources:lua_chip", "sbz_resources:matter_blob", "sbz_resources:lua_chip" },
-            { "sbz_resources:luanium_memory", "sbz_resources:luanium_memory", "sbz_resources:luanium_memory" },
+            { WC, FS, WC },
+            { Ch, MB, Ch },
+            { LM, LM, LM },
         },
     })
 end

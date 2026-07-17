@@ -777,11 +777,17 @@ mesecon.register_on_mvps_move(function(moved_nodes)
     end
 end)
 
-core.register_craft({
-    output = "sbz_luacontroller_devices:gpu",
-    recipe = {
-        { "sbz_resources:lua_chip", "sbz_resources:lua_chip", "sbz_resources:lua_chip" },
-        { "sbz_resources:lua_chip", "sbz_luacontroller:luacontroller_off", "sbz_resources:lua_chip" },
-        { "sbz_resources:lua_chip", "sbz_luacontroller_devices:memcontroller", "sbz_resources:lua_chip" },
-    },
-})
+do -- GPU recipe scope
+    local GPU = "sbz_luacontroller_devices:gpu"
+    local Ch = "sbz_resources:lua_chip"
+    local LC = "sbz_luacontroller:luacontroller_off"
+    local MC = "sbz_luacontroller_devices:memcontroller"
+    core.register_craft({
+        output = GPU,
+        recipe = {
+            { Ch, Ch, Ch },
+            { Ch, LC, Ch },
+            { Ch, MC, Ch },
+        },
+    })
+end

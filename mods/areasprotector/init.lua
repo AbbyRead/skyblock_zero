@@ -452,16 +452,10 @@ do -- Large Area Protector recipe scope
     core.register_craft({
         output = Large_Area_Protector,
         type = "shapeless",
+        --stylua: ignore
         recipe = {
-            PS,
-            PS,
-            PS,
-            PS,
-            PS,
-            PS,
-            PS,
-            PS,
-            PS,
+            PS, PS, PS, PS,
+            PS, PS, PS, PS, PS,
         },
     })
 end

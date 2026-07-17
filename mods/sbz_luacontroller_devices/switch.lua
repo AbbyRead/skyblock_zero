@@ -91,11 +91,13 @@ sbz_api.register_stateful("sbz_luacontroller_devices:switch", {
     },
 })
 
-core.register_craft({
-    type = "shapeless",
-    output = "sbz_luacontroller_devices:switch",
-    recipe = {
-        "sbz_power:connector_off",
-        "sbz_resources:luanium",
-    },
-})
+do -- Switch recipe scope
+    local Switch = "sbz_luacontroller_devices:switch"
+    local Co = "sbz_power:connector_off"
+    local Lu = "sbz_resources:luanium"
+    core.register_craft({
+        output = Switch,
+        type = "shapeless",
+        recipe = { Co, Lu }
+    })
+end

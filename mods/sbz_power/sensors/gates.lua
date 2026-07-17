@@ -360,12 +360,12 @@ sbz_api.register_stateful_machine(
 
 -- ==RECIPES==
 
-do -- Lgate Buffer recipe scope
-    local Lgate_Buffer = "sbz_power:lgate_buffer_off"
+do -- Buffer recipe scope
+    local Buffer = "sbz_power:lgate_buffer_off"
     local SC = "sbz_resources:sensor_casing_plate"
     local SL = "sbz_resources:simple_logic_circuit"
     core.register_craft({
-        output = Lgate_Buffer,
+        output = Buffer,
         recipe = {
             { SC, SC, SC },
             { SC, SL, SC },
@@ -374,59 +374,56 @@ do -- Lgate Buffer recipe scope
     })
 end
 
-local function register_inverted_craft(name1, name2)
+-- Register conversion rules for crafting
+-- N1 and N2 as in item name #1 and item name #2
+local function register_inverted_craft(N1, N2)
+    local IL = "sbz_resources:simple_inverted_logic_circuit"
     core.register_craft({
         type = "shapeless",
-        output = name1,
-        recipe = {
-            name2,
-            "sbz_resources:simple_inverted_logic_circuit",
-        },
+        output =   N1,
+        recipe = { N2, IL },
     })
     core.register_craft({
         type = "shapeless",
-        output = name2,
-        recipe = {
-            name1,
-            "sbz_resources:simple_inverted_logic_circuit",
-        },
+        output =   N2,
+        recipe = { N1, IL },
     })
 end
 
 -- Ok, now introducing: An elaborate multi-step process for crafting logic gates
 -- People are going to hate me for this
+do -- Logic gate recipe scopes
+    local Buffer = "sbz_power:lgate_buffer_off"
+    local NOT = "sbz_power:lgate_not_off"
+    local AND = "sbz_power:lgate_and_off"
+    local NAND = "sbz_power:lgate_nand_off"
+    local OR = "sbz_power:lgate_or_off"
+    local NOR = "sbz_power:lgate_nor_off"
+    local XOR = "sbz_power:lgate_xor_off"
+    local XNOR = "sbz_power:lgate_xnor_off"
 
-register_inverted_craft("sbz_power:lgate_buffer_off", "sbz_power:lgate_not_off")
-register_inverted_craft("sbz_power:lgate_and_off", "sbz_power:lgate_nand_off")
-register_inverted_craft("sbz_power:lgate_or_off", "sbz_power:lgate_nor_off")
-register_inverted_craft("sbz_power:lgate_xor_off", "sbz_power:lgate_xnor_off")
+    register_inverted_craft(Buffer, NOT)
+    register_inverted_craft(AND, NAND)
+    register_inverted_craft(OR, NOR)
+    register_inverted_craft(XOR, XNOR)
 
-core.register_craft({
-    type = "shapeless",
-    output = "sbz_power:lgate_or_off 2",
-    recipe = {
-        "sbz_power:lgate_buffer_off",
-        "sbz_power:lgate_buffer_off",
-    },
-})
-core.register_craft({
-    type = "shapeless",
-    output = "sbz_power:lgate_and_off 2",
-    recipe = {
-        "sbz_power:lgate_buffer_off",
-        "sbz_power:lgate_not_off",
-    },
-})
+    core.register_craft({
+        type = "shapeless",
+        output =   OR .. " 2",
+        recipe = { Buffer, Buffer },
+    })
+    core.register_craft({
+        type = "shapeless",
+        output =   AND .. " 2",
+        recipe = { Buffer, NOT },
+    })
 
-core.register_craft({
-    type = "shapeless",
-    output = "sbz_power:lgate_xor_off 2",
-    recipe = {
-        "sbz_power:lgate_or_off",
-        "sbz_power:lgate_and_off",
-    },
-})
-
+    core.register_craft({
+        type = "shapeless",
+        output =   XOR .. " 2",
+        recipe = { OR, AND },
+    })
+end
 do -- Machine Controller recipe scope
     local Machine_Controller = "sbz_power:machine_controller"
     local SC = "sbz_resources:sensor_casing_plate"

@@ -52,13 +52,17 @@ core.register_node("sbz_luacontroller_devices:node_inspector", {
     end,
 })
 
-do
+do -- Node Inspector recipe scope
+    local Node_Inspector = "sbz_luacontroller_devices:node_inspector"
+    local MB = "sbz_resources:matter_blob"
+    local WC = "sbz_resources:warp_crystal"
+    local Ch = "sbz_resources:lua_chip"
     core.register_craft({
-        output = "sbz_luacontroller_devices:node_inspector",
+        output = Node_Inspector,
         recipe = {
-            { "sbz_resources:matter_blob", "sbz_resources:matter_blob", "sbz_resources:matter_blob" },
-            { "sbz_resources:matter_blob", "sbz_resources:warp_crystal", "sbz_resources:matter_blob" },
-            { "sbz_resources:matter_blob", "sbz_resources:lua_chip", "sbz_resources:matter_blob" },
+            { MB, MB, MB },
+            { MB, WC, MB },
+            { MB, Ch, MB },
         },
     })
 end

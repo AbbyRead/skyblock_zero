@@ -236,11 +236,18 @@ core.register_node("sbz_resources:fission_bomb", {
     end,
 })
 
-core.register_craft({
-    output = "sbz_resources:fission_bomb",
-    recipe = {
-        { "sbz_resources:bomb", "sbz_chem:lead_block", "sbz_resources:bomb" },
-        { "sbz_resources:heating_element", "sbz_chem:plutonium_fuel_rod", "sbz_resources:heating_element" },
-        { "sbz_resources:bomb", "sbz_chem:lead_block", "sbz_resources:bomb" },
-    },
-})
+do -- Fission Bomb recipe scope
+    local Fission_Bomb = "sbz_resources:fission_bomb"
+    local Bo = "sbz_resources:bomb"
+    local LB = "sbz_chem:lead_block"
+    local HE = "sbz_resources:heating_element"
+    local PF = "sbz_chem:plutonium_fuel_rod"
+    core.register_craft({
+        output = Fission_Bomb,
+        recipe = {
+            { Bo, LB, Bo },
+            { HE, PF, HE },
+            { Bo, LB, Bo },
+        },
+    })
+end
