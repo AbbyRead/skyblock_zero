@@ -44,6 +44,9 @@ core.register_node("sbz_planets:dwarf_stone", {
     tiles = { "stone.png" },
     groups = { matter = 1, charged = 1, moss_growable = 1, not_in_creative_inventory = 1, explody = 10 },
     drop = "sbz_resources:stone",
+    _on_paint = function(pos)
+        core.swap_node(pos, { name = "sbz_resources:stone", param2 = 240 })
+    end,
 })
 
 core.register_ore({

@@ -40,7 +40,7 @@ local palette_sizes = {
 local function show_fs(user, palette)
     local size = palette_sizes[palette]
     if size == nil then
-        core.chat_send_player(user:get_player_name(), S("Node not supported!"))
+        core.chat_send_player(user:get_player_name(), "Node not supported!")
         return
     end
 
@@ -109,19 +109,27 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 
     wield_item:get_meta():set_int("selected_index", idx)
     player:set_wielded_item(wield_item)
-    core.chat_send_player(player:get_player_name(), S("Updated the tool successfully"))
+    core.chat_send_player(player:get_player_name(), "Updated the tool successfully")
     core.show_formspec(player:get_player_name(), "color_dialog", "")
 end)
 
 _G.show_fs = show_fs
 
+-- Bring up the color selection formspec
 local function load_into(stack, player, pointed)
     if pointed.type ~= "node" then return end
     local pos = pointed.under
     local n = core.get_node(pos)
+
+    local reg = core.registered_nodes[n.name]
+    if reg._on_paint then
+        reg._on_paint(pos)
+        n = core.get_node(pos)
+    end
+
     local def = core.registered_nodes[n.name] or {}
     if not palette_sizes[def.palette or "no"] then
-        core.chat_send_player(player:get_player_name(), S("Node not supported!"))
+        core.chat_send_player(player:get_player_name(), "Node not supported!")
         return
     end
     show_fs(player, def.palette)
@@ -133,26 +141,31 @@ local function color_block(stack, player, pointed)
     if pointed.type ~= "node" then return end
     local pos = pointed.under
     if core.is_protected(pos, player:get_player_name()) then
-        core.chat_send_player(player:get_player_name(), S("PROTECTED!!!!!"))
-        return
-    end
-
-    -- see if the player actually has the colorium
-
-    local pinv = player:get_inventory()
-
-    if not pinv:contains_item("main", "unifieddyes:colorium 1") then
-        core.chat_send_player(player:get_player_name(), S("You don't have the required colorium"))
+        core.chat_send_player(player:get_player_name(), "PROTECTED!!!!!")
         return
     end
 
     local n = core.get_node(pos)
+
+    local reg = core.registered_nodes[n.name]
+    if reg._on_paint then
+        reg._on_paint(pos)
+        n = core.get_node(pos)
+    end
+
+    local pinv = player:get_inventory()
+
+    if not pinv:contains_item("main", "unifieddyes:colorium 1") then
+        core.chat_send_player(player:get_player_name(), "You don't have the required colorium")
+        return
+    end
+
     local def = core.registered_nodes[n.name] or {}
     local pal = def.palette
     local meta = stack:get_meta()
     local stack_pal = meta:get_string("palette")
     if pal ~= stack_pal then
-        core.chat_send_player(player:get_player_name(), S("Palette mismatch, need to re-configure again"))
+        core.chat_send_player(player:get_player_name(), "Palette mismatch, need to re-configure again")
         return load_into(stack, player, pointed)
     end
     local indx = meta:get_int("selected_index")
