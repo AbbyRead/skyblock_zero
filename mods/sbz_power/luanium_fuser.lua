@@ -57,7 +57,7 @@ listring[context;output]
         end
 
         if demand + power_needed > supply then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return power_needed, false
         end
 
@@ -69,7 +69,7 @@ listring[context;output]
             inv:set_stack("input", 1, input)
             inv:add_item("output", out)
         else
-            meta:set_string("infotext", "Output inventory full")
+            meta:set_string("infotext", S("Output inventory full"))
             return 0
         end
         return power_needed

@@ -121,7 +121,7 @@ core.register_node("pipeworks:item_sorter", {
             inv:set_size("line" .. tostring(i), 6 * 1)
         end
         item_sorter_formspec(pos)
-        meta:set_string("infotext", "Item Sorter")
+        meta:set_string("infotext", S("Item Sorter"))
     end,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         if placer and placer:is_player() and placer:get_player_control().aux1 then
@@ -201,7 +201,7 @@ core.register_node("pipeworks:item_void", {
             local stack_count = stack:get_count()
             meta_stack_count = meta_stack_count + stack_count
             meta:set_int("items_voided", meta_stack_count)
-            meta:set_string("infotext", "Items destroyed: " .. meta_stack_count)
+            meta:set_string("infotext", S("Items destroyed: ") .. meta_stack_count)
             return ItemStack("")
         end,
         connect_sides = { left = 1, right = 1, front = 1, back = 1, top = 1, bottom = 1 },

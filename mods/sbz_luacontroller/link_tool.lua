@@ -1,3 +1,5 @@
+local S = core.get_translator("sbz_luacontroller")
+
 local waypoint_ids = {}
 
 --- get/set because the meta key name can change, also because types
@@ -67,12 +69,12 @@ local function link_tool_to_luac(stack, pos, placer)
     local name = placer:get_player_name()
 
     if not sbz_luacs.is_luacontroller(node.name) then
-        core.chat_send_player(name, "That node is not a luacontroller.")
+        core.chat_send_player(name, S("That node is not a luacontroller."))
         return
     end
 
     meta:set_string("linked", vector.to_string(pos))
-    core.chat_send_player(name, "Luacontroller succesfully linked to the linking tool!")
+    core.chat_send_player(name, S("Luacontroller succesfully linked to the linking tool!"))
 
     core.add_particlespawner({
         amount = 1000,
@@ -92,13 +94,13 @@ local function get_luac_pos(item_meta, placer_name)
     local linked = item_meta:get_string("linked")
     local luacontroller_pos = vector.from_string(linked)
     if not luacontroller_pos then
-        core.chat_send_player(placer_name, "Luacontroller linker needs to be linked to a luacontroller first.")
+        core.chat_send_player(placer_name, S("Luacontroller linker needs to be linked to a luacontroller first."))
         return false
     end
 
     local linked_node = sbz_api.get_or_load_node(luacontroller_pos)
     if not sbz_luacs.is_luacontroller(linked_node.name) then
-        core.chat_send_player(placer_name, "Luacontroller linker needs to be linked to a luacontroller first.")
+        core.chat_send_player(placer_name, S("Luacontroller linker needs to be linked to a luacontroller first."))
         return false
     end
     return luacontroller_pos
@@ -113,7 +115,7 @@ local function make_link(item_meta, pointed_pos, placer, link_name)
     local luacontroller_meta = core.get_meta(luacontroller_pos)
 
     if not sbz_luacs.in_square_area(luacontroller_pos, pointed_pos, sbz_luacs.default_linking_range) then
-        core.chat_send_player(placer_name, "Outside of the radius.")
+        core.chat_send_player(placer_name, S("Outside of the radius."))
         return
     end
 
@@ -171,11 +173,11 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 end)
 
 core.register_craftitem("sbz_luacontroller:luacontroller_linker", {
-    description = "Luacontroller Linker",
-    short_description = "Luacontroller Linker",
+    description = S("Luacontroller Linker"),
+    short_description = S("Luacontroller Linker"),
     info_extra = {
-        "Right click: links/unlinks pointed block to luacontroller",
-        "Left click: Links tool with a luacontroller",
+        S("Right click: links/unlinks pointed block to luacontroller"),
+        S("Left click: Links tool with a luacontroller"),
     },
     inventory_image = "luacontroller_linker.png",
     range = 10,

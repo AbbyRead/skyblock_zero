@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -23,152 +23,217 @@ msgstr ""
 msgid "CopyTool"
 msgstr ""
 
-#: mods/metatool/copytool/nodes/teleport_tube.lua:120
+#: mods/metatool/copytool/init.lua:36
+msgid "Installed pipeworks version does not have required @1 function."
+msgstr ""
+
+#: mods/metatool/copytool/nodes/any.lua:38
+#: mods/metatool/copytool/nodes/teleport_tube.lua:100
+msgid "Invalid channel, impossible to list connected tubes."
+msgstr ""
+
+#: mods/metatool/copytool/nodes/any.lua:46
+#, lua-format
+msgid "You are not allowed to list locations on stored channel %s."
+msgstr ""
+
+#: mods/metatool/copytool/nodes/item_sorter.lua:44
+#, lua-format
+msgid "Items: %d States: %s"
+msgstr ""
+
+#: mods/metatool/copytool/nodes/teleport_tube.lua:38
+msgid "Found @1 teleport tubes, channel: @2"
+msgstr ""
+
+#: mods/metatool/copytool/nodes/teleport_tube.lua:40
+msgid "Waypoint"
+msgstr ""
+
+#: mods/metatool/copytool/nodes/teleport_tube.lua:41
+msgid "Exit"
+msgstr ""
+
+#: mods/metatool/copytool/nodes/teleport_tube.lua:43
+msgid "Distance"
+msgstr ""
+
+#: mods/metatool/copytool/nodes/teleport_tube.lua:43
+msgid "Location"
+msgstr ""
+
+#: mods/metatool/copytool/nodes/teleport_tube.lua:43
+msgid "Receive"
+msgstr ""
+
+#: mods/metatool/copytool/nodes/teleport_tube.lua:57
+#, lua-format
+msgid ""
+"%s\n"
+"\n"
+"Receive: %s"
+msgstr ""
+
+#: mods/metatool/copytool/nodes/teleport_tube.lua:66
+msgid "Invalid tube entry in database"
+msgstr ""
+
+#: mods/metatool/copytool/nodes/teleport_tube.lua:88
+#, lua-format
+msgid "You are not allowed to list locations on channel %s."
+msgstr ""
+
+#: mods/metatool/copytool/nodes/teleport_tube.lua:115
 msgid "Teleport tube configuration cleaner"
 msgstr ""
 
-#: mods/metatool/copytool/nodes/teleport_tube.lua:142
+#: mods/metatool/copytool/nodes/teleport_tube.lua:137
 msgid "Receive was disabled because you're not owner of private receiver."
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:14
+#: mods/metatool/metatool/api.lua:16
 #, lua-format
 msgid "Registering %s as privileged tool"
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:34
+#: mods/metatool/metatool/api.lua:36
 #, lua-format
 msgid "Privileged tools removed from inventory: %s"
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:137
+#: mods/metatool/metatool/api.lua:46
+msgid "Weird surprise MetaTool, let's roll the dice..."
+msgstr ""
+
+#: mods/metatool/metatool/api.lua:139
 #, lua-format
 msgid "Invalid or nonexistent namespace requested: %s"
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:141
+#: mods/metatool/metatool/api.lua:143
 #, lua-format
 msgid "Namespace created for: %s"
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:171
+#: mods/metatool/metatool/api.lua:173
 #, lua-format
 msgid "%s cannot inspect %s"
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:188
+#: mods/metatool/metatool/api.lua:190
 #, lua-format
 msgid "%s copied data for group %s"
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:193
+#: mods/metatool/metatool/api.lua:195
 #, lua-format
 msgid "%s copying data for group %s failed"
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:197
+#: mods/metatool/metatool/api.lua:199
 #, lua-format
 msgid "%s cannot read from %s"
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:231
+#: mods/metatool/metatool/api.lua:233
 #, lua-format
 msgid "metatool wand contains data for %s, cannot apply for %s"
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:236
+#: mods/metatool/metatool/api.lua:238
 #, lua-format
 msgid "%s cannot write to %s"
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:329
+#: mods/metatool/metatool/api.lua:255
+msgid "You are not allowed to use this tool."
+msgstr ""
+
+#: mods/metatool/metatool/api.lua:331
 #, lua-format
 msgid "metatool:register_tool invalid definition, must be table but was %s"
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:335
+#: mods/metatool/metatool/api.lua:337
 #, lua-format
 msgid "metatool:register_tool tool registration failed for \"%s\"."
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:356
+#: mods/metatool/metatool/api.lua:358
 #, lua-format
 msgid "metatool:register_tool registered tool \"%s\"."
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:359
+#: mods/metatool/metatool/api.lua:361
 #, lua-format
 msgid "metatool:register_tool not registering tool %s because it is already registered."
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:367
+#: mods/metatool/metatool/api.lua:369
 #, lua-format
 msgid "metatool:register_node invalid definition, must be table but was %s"
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:371
+#: mods/metatool/metatool/api.lua:373
 #, lua-format
 msgid "metatool:register_node node %s not registered for core, skipping registration."
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:378
+#: mods/metatool/metatool/api.lua:380
 #, lua-format
 msgid "metatool:register_node registered %s for tool %s with group %s."
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:381
+#: mods/metatool/metatool/api.lua:383
 #, lua-format
 msgid "metatool:register_node invalid definition for %s: copy or paste function not defined."
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:384
+#: mods/metatool/metatool/api.lua:386
 #, lua-format
 msgid "metatool:register_node not registering node %s because it is already registered."
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:403
+#: mods/metatool/metatool/api.lua:405
 #, lua-format
 msgid "%s could not get valid position"
 msgstr ""
 
-#: mods/metatool/metatool/api.lua:416
+#: mods/metatool/metatool/api.lua:418
 #, lua-format
 msgid "%s cannot be used on %s"
 msgstr ""
 
-#: mods/metatool/metatool/command.lua:6
-#, lua-format
-msgid "Metatool registering chat command /%s"
+#: mods/metatool/metatool/command.lua:7
+msgid "Metatool registering chat command @1"
 msgstr ""
 
-#: mods/metatool/metatool/command.lua:23
-#, lua-format
-msgid "Invalid command parameters: %s"
+#: mods/metatool/metatool/command.lua:24
+msgid "Invalid command parameters:"
 msgstr ""
 
-#: mods/metatool/metatool/command.lua:35 mods/metatool/metatool/command.lua:47
-#, lua-format
-msgid "Tool not available: %s"
+#: mods/metatool/metatool/command.lua:36
+msgid "Tool not available:"
 msgstr ""
 
-#: mods/metatool/metatool/command.lua:41
+#: mods/metatool/metatool/command.lua:42
 #, lua-format
 msgid "Tool count must be between %d and %d"
 msgstr ""
 
-#: mods/metatool/metatool/command.lua:54
+#: mods/metatool/metatool/command.lua:48
+#, lua-format
+msgid "Tool not available: %s"
+msgstr ""
+
+#: mods/metatool/metatool/command.lua:55
 #, lua-format
 msgid "%d %s added to inventory"
 msgstr ""
 
-#: mods/metatool/metatool/command.lua:57
+#: mods/metatool/metatool/command.lua:58
 #, lua-format
 msgid "Not enough inventory space for %s"
-msgstr ""
-
-#: mods/metatool/metatool/command.lua:68
-#, lua-format
-msgid "Available tools: %s"
 msgstr ""
 
 #: mods/metatool/metatool/formspec.lua:193
@@ -212,7 +277,6 @@ msgstr ""
 msgid "metatool.merge_tool_settings merging settings for tool %s"
 msgstr ""
 
-#: mods/metatool/metatool/util.lua:74
-#, lua-format
-msgid "Cannot store %d bytes, max storage for %s is %d bytes"
+#: mods/metatool/metatool/util.lua:75
+msgid "Cannot store @1 bytes, max storage for @2 is @3 bytes"
 msgstr ""

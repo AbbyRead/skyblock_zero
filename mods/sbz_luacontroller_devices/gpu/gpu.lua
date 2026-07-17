@@ -7,6 +7,8 @@
 -- Well, there are sections starting with `-- ===`, that should help you, you should have a keyboard shortcut memorized to your editor's search function
 -- If you can break this up in a useful way that would be nice (and i don't mean every single little thing in its own file, you can only do that for april fools)
 
+local S = core.get_translator("sbz_luacontroller_devices")
+
 local all_gpu_buffers = {}
 local max_buffers = 8
 local max_buffer_size = 128
@@ -720,7 +722,7 @@ local function exec_command(buffers, command, pos, from_pos)
 end
 
 core.register_node("sbz_luacontroller_devices:gpu", {
-    description = "GPU",
+    description = S("GPU"),
 
     groups = { matter = 1, ui_luacs = 1 },
     is_ground_content = false,

@@ -1,3 +1,5 @@
+local S = core.get_translator("replacer")
+
 local r = replacer
 local rb = replacer.blabla
 local S = replacer.S
@@ -55,7 +57,7 @@ function replacer.permit_replace(pos, old_node_def, new_node_def, player_ref, pl
     if r.deny_list[old_node_def.name] then
         return false,
             S(
-                'Replacing nodes of type "@1" is not allowed ' .. "on this server. Replacement failed.",
+                "Replacing nodes of type \"@1\" is not allowed on this server. Replacement failed.",
                 old_node_def.name
             )
     end

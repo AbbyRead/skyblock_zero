@@ -65,10 +65,10 @@ listring[context;dst]
         local inv = meta:get_inventory()
 
         if demand + power_needed > supply then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return power_needed, false
         else
-            meta:set_string("infotext", "Engraving... Using 3400Cj")
+            meta:set_string("infotext", S("Engraving... Using 3400Cj"))
 
             local src = inv:get_list("src")
             local out, count, decremented, index = sbz_api.recipe.resolve_craft(src, "engraver", true)

@@ -31,6 +31,7 @@ end
 --- TODO: sbz_luacs.kill_itemstacks
 --- Takes in an inventory/object, normalizes all itemstacks to tables
 
+local S = core.get_translator("sbz_luacontroller")
 local MP = core.get_modpath("sbz_luacontroller")
 
 dofile(MP .. "/utils.lua")
@@ -48,13 +49,13 @@ dofile(MP .. "/editor.lua")
 
 sbz_api.register_stateful_machine("sbz_luacontroller:luacontroller", {
     tiles = { "luacontroller_top.png", "luacontroller_top.png", "luacontroller_off.png" },
-    description = "Lua Controller",
+    description = S("Lua Controller"),
     autostate = false,
     after_place_node = function(pos, placer, _, _)
         core.get_meta(pos):set_string("owner", placer:get_player_name())
         pipeworks.after_place(pos)
     end,
-    info_extra = "Documentation included!",
+    info_extra = S("Documentation included!"),
 
     -- not actually the most complex node in this game i think? i think that title should go to the switching staiton tbh
     -- info_extra = "The most complex node in this game",

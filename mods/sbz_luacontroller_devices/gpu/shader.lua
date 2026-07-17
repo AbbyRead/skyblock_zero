@@ -1,4 +1,6 @@
 -- *a lot of instructions* but the instructions that the sandbox can use won't take up much time
+local S = core.get_translator("sbz_luacontroller_devices")
+
 local MAX_INSTRUCTIONS = 128 * 128 * 200
 
 local buffer_get, buffer_set, int_color_to_rgb, rgb_to_int_color = ...
@@ -66,13 +68,13 @@ local function apply_shader(buffer, shader, pos, from_pos)
     if #shader > 1000 then
         return sbz_luacs.send_luacomm_message(from_pos, {
             type = "shader_error",
-            err = "Shader is too large, it must be smaller than 1000 characters.",
+            err = S("Shader is too large, it must be smaller than 1000 characters."),
         }, pos)
     end
     if shader:find('"', 1, true) or shader:find("'", 1, true) or shader:find("[[", 1, true) then
         return sbz_luacs.send_luacomm_message(from_pos, {
             type = "shader_error",
-            err = "Shader must not have strings",
+            err = S("Shader must not have strings"),
         }, pos)
     end
 

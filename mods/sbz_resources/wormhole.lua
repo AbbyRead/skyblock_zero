@@ -167,22 +167,22 @@ core.register_tool("sbz_resources:wormhole", {
 
         if core.is_protected(pos, player_name) then
             core.record_protection_violation(pos, player_name)
-            core.chat_send_player(player_name, "You cannot link to a protected area!")
+            core.chat_send_player(player_name, S("You cannot link to a protected area!"))
             return itemstack
         end
 
         local item_meta = itemstack:get_meta()
         item_meta:set_string("target_pos", core.serialize(pos))
-        item_meta:set_string("description", "Wormhole (Linked to " .. core.pos_to_string(pos) .. ")")
+        item_meta:set_string("description", S("Wormhole (Linked to ") .. core.pos_to_string(pos) .. ")")
 
-        core.chat_send_player(player_name, "Wormhole linked to " .. core.pos_to_string(pos))
+        core.chat_send_player(player_name, S("Wormhole linked to ") .. core.pos_to_string(pos))
         return itemstack
     end,
 
     on_secondary_use = function(itemstack, user, pointed_thing)
         local pos_str = itemstack:get_meta():get_string("target_pos")
         if pos_str == "" then
-            core.chat_send_player(user:get_player_name(), "Not linked!")
+            core.chat_send_player(user:get_player_name(), S("Not linked!"))
             return itemstack
         end
 

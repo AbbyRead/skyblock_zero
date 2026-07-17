@@ -97,7 +97,7 @@ core.register_node("jumpdrive:engine", {
         local max_radius = jumpdrive.config.max_radius
 
         if radius > max_radius then
-            core.chat_send_player(sender:get_player_name(), "Invalid jump: max-radius=" .. max_radius)
+            core.chat_send_player(sender:get_player_name(), S("Invalid jump: max_radius=@1", max_radius))
             return
         end
 
@@ -112,7 +112,7 @@ core.register_node("jumpdrive:engine", {
             local success, msg = jumpdrive.execute_jump(pos, sender)
             if success then
                 local time_millis = math.floor(msg / 1000)
-                core.chat_send_player(sender:get_player_name(), "Jump executed in " .. time_millis .. " ms")
+                core.chat_send_player(sender:get_player_name(), S("Jump executed in @1 ms.", time_millis))
             else
                 core.chat_send_player(sender:get_player_name(), msg)
             end
@@ -124,7 +124,7 @@ core.register_node("jumpdrive:engine", {
                 core.chat_send_player(sender:get_player_name(), msg)
                 return
             end
-            core.chat_send_player(sender:get_player_name(), "Simulation successful")
+            core.chat_send_player(sender:get_player_name(), S("Simulation successful."))
         end
     end,
 

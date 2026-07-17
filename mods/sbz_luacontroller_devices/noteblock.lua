@@ -3,12 +3,14 @@
 
 -- Position is intentionally not allowed to be set, to encourage building multiple note blocks
 
+local S = core.get_translator("sbz_luacontroller_devices")
+
 local max_max_hear_distance = 16
 local max_sound_action_limit = 128
 
 core.register_node("sbz_luacontroller_devices:noteblock", {
-    description = "Note Block",
-    info_extra = "Plays sounds, fully capable of blowing your ears off :>",
+    description = S("Note Block"),
+    info_extra = S("Plays sounds, fully capable of blowing your ears off :>"),
     tiles = {
         "luac_noteblock_top.png",
         "luac_noteblock_top.png",
@@ -33,7 +35,7 @@ core.register_node("sbz_luacontroller_devices:noteblock", {
             meta:set_int("sound_action_time", os.time())
         end
 
-        meta:set_string("infotext", ("Sound actions: %s/%s"):format(sound_actions, max_sound_action_limit))
+        meta:set_string("infotext", (S("Sound actions: ") .. "%s/%s"):format(sound_actions, max_sound_action_limit))
 
         for _, cmd in ipairs(msg) do
             if sound_actions > max_sound_action_limit then return end

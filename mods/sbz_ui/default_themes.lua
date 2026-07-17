@@ -63,7 +63,7 @@ local space_colors = {
 
 sbz_api.register_theme("space", {
     default = true,
-    name = "Space",
+    name = S("Space"),
     description = S("[Default Theme] The default sbz experience"),
     config = {
         ["HUE"] = {
@@ -143,10 +143,8 @@ sbz_api.register_theme("space", {
 sbz_api.register_theme("tilde", {
     default = false,
     unordered = false,
-    name = "Tilde",
-    description = S(
-        "Theme inspired by https://tilde.team, This theme will most likely change a lot in the future. Some things may look ugly."
-    ),
+    name = S("Tilde"),
+    description = S("Theme inspired by @1, This theme will most likely change a lot in the future. Some things may look ugly.", "https://tilde.team"),
     --    force_font = ";font=mono", -- => @@FONT
     config = {
         ["FONT"] = { -- becomes @@FONT
@@ -243,8 +241,8 @@ local gruvbox_colors = {
 
 sbz_api.register_theme("gruvbox", {
     default = false,
-    name = "Gruvbox",
-    description = S("Gruvbox colorscheme ported to sbz."),
+    name = S("Gruvbox"),
+    description = S("@1 colorscheme ported to sbz.", "Gruvbox"),
     config = {
         ["FONT"] = { -- becomes @@FONT
             default = true,

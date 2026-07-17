@@ -1,8 +1,10 @@
+local S = core.get_translator("sbz_luacontroller_devices")
+
 local radius = 20
 
 core.register_node("sbz_luacontroller_devices:object_detector", {
-    description = "Object Detector",
-    info_extra = ("Has a radius of %s nodes, and can detect players too. Use with luacontroller."):format(radius),
+    description = S("Object Detector"),
+    info_extra = (S("Has a radius of %s nodes, and can detect players too. Use with luacontroller.")):format(radius),
 
     tiles = {
         "luac_object_detector.png",
@@ -80,7 +82,7 @@ core.register_node("sbz_luacontroller_devices:object_detector", {
     end,
     on_punch = function(pos, _, player)
         vizlib.draw_cube(pos, radius + 0.5, { player = player })
-        core.get_meta(pos):set_string("infotext", "Object Detector")
+        core.get_meta(pos):set_string("infotext", S("Object Detector"))
     end,
 })
 

@@ -25,12 +25,12 @@ core.register_chatcommand("space", {
     privs = { space = true }, -- must have "space" priv
     func = function(name)
         local player = core.get_player_by_name(name)
-        if not player then return false, "Player not online" end
+        if not player then return false, S("Player not online") end
 
         local enabled = not is_space_enabled(player)
         set_space_enabled(player, enabled)
 
-        return true, "Space mode: " .. (enabled and "ON" or "OFF")
+        return true, S("Space mode: ") .. (enabled and S("ON") or S("OFF"))
     end,
 })
 

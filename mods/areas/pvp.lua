@@ -34,15 +34,16 @@ core.register_chatcommand("toggle_area_pvp", {
     params = "<ID>",
     func = function(name, param)
         local id = tonumber(param)
-        if not id then return false, "Invalid usage, see /help toggle_area_pvp." end
+        if not id then return false, S("Invalid usage, see @1.", "/help toggle_area_pvp") end
         if not areas:isAreaOwner(id, name) then
-            return false, "Area " .. id .. " does not exist" .. " or is not owned by you."
+            return false, S("Area @1 does not exist or is not owned by you.", id)
         end
         local canPvP = not areas.areas[id].canPvP
         -- Save false as nil to avoid inflating the DB.
         areas.areas[id].canPvP = canPvP or nil
         areas:save()
-        return true, ("PvP is %s in Area."):format(canPvP and "enabled" or "disabled")
+        pvp_status_string = canPvP and S("PvP is enabled in Area.") or S("PvP is disabled in Area.")
+        return true, pvp_status_string
     end,
 })
 
@@ -59,7 +60,7 @@ local function punchplayer_func(player, hitter, time_from_last_punch, tool_capab
         if area.canPvP then return false end
     end
     -- Otherwise, it doesn't do damage
-    if no_dm ~= nil then core.chat_send_player(hitter:get_player_name(), "PvP is not allowed in this area!") end
+    if no_dm ~= nil then core.chat_send_player(hitter:get_player_name(), S("PvP is not allowed in this area!")) end
     return true
 end
 

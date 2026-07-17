@@ -1,6 +1,7 @@
 --
 -- Register fallback node handler (wildcard node) for tubetool
 --
+local S = core.get_translator("metatool")
 
 local ns = metatool.ns("copytool")
 
@@ -34,7 +35,7 @@ function definition:info(node, pos, player, itemstack)
 
     local channel = tooldata.data.channel
     if not channel or channel == "" then
-        core.chat_send_player(player:get_player_name(), "Invalid channel, impossible to list connected tubes.")
+        core.chat_send_player(player:get_player_name(), S("Invalid channel, impossible to list connected tubes."))
         return
     end
 
@@ -42,7 +43,7 @@ function definition:info(node, pos, player, itemstack)
     if not ns.allow_teleport_tube_info(player, channel) then
         core.chat_send_player(
             player:get_player_name(),
-            ("You are not allowed to list locations on stored channel %s."):format(channel)
+            (S("You are not allowed to list locations on stored channel %s.")):format(channel)
         )
         return
     end

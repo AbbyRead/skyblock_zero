@@ -1,3 +1,8 @@
+local S = core.get_translator("sbz_chem")
+local function ES(str)
+    return core.formspec_escape(core.hypertext_escape(S(str)))
+end
+
 sbz_api.blast_furnace_recipes = {}
 
 sbz_api.crusher_drops = {}
@@ -18,7 +23,7 @@ sbz_api.register_element = function(name, color, description, def, mod)
             chem_disabled = disabled_group,
             radioactive = radioactive,
         },
-        description = string.format(description, "Powder"),
+        description = string.format(description, S("Powder")),
         inventory_image = "powder.png^[colorize:" .. color .. ":150",
     })
     core.register_craftitem(mod .. name .. "_ingot", {
@@ -29,7 +34,7 @@ sbz_api.register_element = function(name, color, description, def, mod)
             chem_disabled = disabled_group,
             radioactive = radioactive,
         },
-        description = string.format(description, "Ingot"),
+        description = string.format(description, S("Ingot")),
         inventory_image = "ingot.png^[multiply:" .. color --[[.. ":150"]],
     })
     local rad_resistance = def.radiation_resistance or 0
@@ -48,7 +53,7 @@ sbz_api.register_element = function(name, color, description, def, mod)
                 radioactive = radioactive,
                 radiation_resistance = rad_resistance,
             },
-            description = string.format(description, "Block"),
+            description = string.format(description, S("Block")),
             drawtype = "glasslike_framed",
             tiles = { "block_frame.png^[colorize:" .. color .. ":200", "block_inner.png^[colorize:" .. color .. ":200" },
             sounds = {
@@ -63,7 +68,7 @@ sbz_api.register_element = function(name, color, description, def, mod)
     -- fluid
     -- if def.fluid then
     core.register_node(("%s%s_fluid_source"):format(mod, name), {
-        description = description:format("Fluid Source"),
+        description = description:format(S("Fluid Source")),
         drawtype = "liquid",
         tiles = {
             { name = ("flowing_chemical_source.png^[multiply:%s"):format(color), backface_culling = false },
@@ -116,7 +121,7 @@ sbz_api.register_element = function(name, color, description, def, mod)
     }
 
     core.register_node(("%s%s_fluid_flowing"):format(mod, name), {
-        description = description:format("Fluid Flowing"),
+        description = description:format(S("Fluid Flowing")),
         drawtype = "flowingliquid",
         tiles = { { name = ("flowing_chemical_source.png^[multiply:%s"):format(color) } },
         special_tiles = {
@@ -168,7 +173,7 @@ sbz_api.register_element = function(name, color, description, def, mod)
     })
 
     sbz_api.register_fluid_cell(("%s%s_fluid_cell"):format(mod, name), {
-        description = description:format("Fluid Cell"),
+        description = description:format(S("Fluid Cell")),
         groups = {
             chem_disabled = disabled_group,
             ui_fluid = 2,
@@ -261,13 +266,13 @@ end)
 sbz_api.register_element(
     "gold",
     "#FFD700",
-    "Gold %s (Au)",
+    ES("Gold") .. " %s (Au)",
     { part_of_crusher_drops = false, part_of_enhanced_drops = true }
 )
 sbz_api.register_element(
     "silver",
     "#F0F0F0",
-    "Silver %s (Ag)",
+    ES("Silver") .. " %s (Ag)",
     { part_of_crusher_drops = false, part_of_enhanced_drops = true }
 )
 sbz_api.register_element("iron", "#B7410E", "Iron %s (Fe)", { fluid = 1 })
@@ -278,76 +283,76 @@ sbz_api.register_element("nickel", "#88c6cc", "Nickel %s (Ni)", { fluid = 1 })
 sbz_api.register_element(
     "cobalt",
     "#0047AB",
-    "Cobalt %s (Co)",
+    ES("Cobalt") .. " %s (Co)",
     { part_of_crusher_drops = false, part_of_enhanced_drops = true, fluid = 1 }
 )
 sbz_api.register_element(
     "titanium",
     "#4A2A2A",
-    "Titanium %s (Ti)",
+    ES("Titanium") .. " %s (Ti)",
     { part_of_crusher_drops = false, part_of_enhanced_drops = true }
 )
 sbz_api.register_element(
     "lithium",
     "#c8a4db",
-    "Lithium %s (Li)",
+    ES("Lithium") .. " %s (Li)",
     { part_of_crusher_drops = false, part_of_enhanced_drops = true }
 )
 sbz_api.register_element(
     "silicon",
     "#5ba082",
-    "Silicon %s (Si)",
+    ES("Silicon") .. " %s (Si)",
     { part_of_crusher_drops = false, part_of_enhanced_drops = true, fluid = 1 }
 )
 -- alloys
 
-sbz_api.register_element("bronze", "#87461d", "Bronze %s (CuSn)", { part_of_crusher_drops = false })
-sbz_api.register_element("invar", "#808080", "Invar %s (FeNi)", { part_of_crusher_drops = false })
-sbz_api.register_element("titanium_alloy", "#B0C4DE", "Titanium Alloy %s (TiAl)", { part_of_crusher_drops = false })
+sbz_api.register_element("bronze", "#87461d", ES("Bronze") .. " %s (CuSn)", { part_of_crusher_drops = false })
+sbz_api.register_element("invar", "#808080", ES("Invar") .. " %s (FeNi)", { part_of_crusher_drops = false })
+sbz_api.register_element("titanium_alloy", "#B0C4DE", ES("Titanium Alloy") .. " %s (TiAl)", { part_of_crusher_drops = false })
 
 -- RADIOACTIVE TECH
 
 sbz_api.register_element(
     "thorium",
     "#d633af",
-    "Thorium %s (Th)",
+    ES("Thorium") .. " %s (Th)",
     { part_of_crusher_drops = false, radioactive = 1, part_of_enhanced_drops = true }
 )
 sbz_api.register_element(
     "uranium",
     "#47681e",
-    "Uranium %s (U)",
+    ES("Uranium") .. " %s (U)",
     { part_of_crusher_drops = false, radioactive = 2, part_of_enhanced_drops = true }
 )
 sbz_api.register_element(
     "plutonium",
     "#1d2aba",
-    "Plutonium %s (Pu)",
+    ES("Plutonium") .. " %s (Pu)",
     { part_of_crusher_drops = false, part_of_enhanced_drops = false, radioactive = 5 }
 )
 sbz_api.register_element(
     "lead",
     "#6E6E6E",
-    "Lead %s (Pb)",
+    ES("Lead") .. " %s (Pb)",
     { part_of_crusher_drops = false, part_of_enhanced_drops = false, radiation_resistance = 8192 }
 )
 
 -- disabled tech
-sbz_api.register_element("zinc", "#7F7F7F", "Zinc %s (Zn)", { disabled = true })
-sbz_api.register_element("platinum", "#E5E4E2", "Platinum %s (Pt)", { disabled = true })
-sbz_api.register_element("mercury", "#B5B5B5", "Mercury %s (Hg)", { disabled = true })
-sbz_api.register_element("magnesium", "#DADADA", "Magnesium %s (Mg)", { disabled = true })
-sbz_api.register_element("calcium", "#F5F5DC", "Calcium %s (Ca)", { disabled = true })
-sbz_api.register_element("sodium", "#F4F4F4", "Sodium %s (Na)", { disabled = true })
+sbz_api.register_element("zinc", "#7F7F7F", ES("Zinc") .. " %s (Zn)", { disabled = true })
+sbz_api.register_element("platinum", "#E5E4E2", ES("Platinum") .. " %s (Pt)", { disabled = true })
+sbz_api.register_element("mercury", "#B5B5B5", ES("Mercury") .. " %s (Hg)", { disabled = true })
+sbz_api.register_element("magnesium", "#DADADA", ES("Magnesium") .. " %s (Mg)", { disabled = true })
+sbz_api.register_element("calcium", "#F5F5DC", ES("Calcium") .. " %s (Ca)", { disabled = true })
+sbz_api.register_element("sodium", "#F4F4F4", ES("Sodium") .. " %s (Na)", { disabled = true })
 
 -- disabled alloys
 sbz_api.register_element(
     "white_gold",
     "#E5E4E2",
-    "White Gold %s (AuNi)",
+    ES("White Gold") .. " %s (AuNi)",
     { disabled = true, part_of_crusher_drops = false }
 )
-sbz_api.register_element("brass", "#B5A642", "Brass %s (CuZn)", { disabled = true, part_of_crusher_drops = false })
+sbz_api.register_element("brass", "#B5A642", ES("Brass") .. " %s (CuZn)", { disabled = true, part_of_crusher_drops = false })
 
 core.register_abm({
     label = "Freeze liquid metals (group:cold>=1 contacting them)",

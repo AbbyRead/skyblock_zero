@@ -212,7 +212,7 @@ core.register_node(
                                 },
                             })
                         )
-                        meta:set_string("infotext", "Waiting for a liquid...")
+                        meta:set_string("infotext", S("Waiting for a liquid..."))
                     end
                 end
             end
@@ -230,7 +230,7 @@ core.register_node(
         on_liquid_inv_update = function(pos, lqinv)
             local meta = core.get_meta(pos)
             if lqinv[1].name == "any" then
-                meta:set_string("infotext", "Waiting for a liquid...")
+                meta:set_string("infotext", S("Waiting for a liquid..."))
                 return
             end
             local def = core.registered_nodes[lqinv[1].name]
@@ -255,7 +255,7 @@ core.register_node(
             ui_fluid = 1,
         },
         sounds = sbz_audio.glass(),
-        info_extra = 'Or "Dark Stained Colorium Glass" If you are into decorating',
+        info_extra = S('Or "Dark Stained Colorium Glass" If you are into decorating'),
         drawtype = "glasslike_framed",
         paramtype = "light",
         paramtype2 = "color",

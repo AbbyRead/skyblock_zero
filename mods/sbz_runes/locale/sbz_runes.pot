@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -19,18 +19,54 @@ msgstr ""
 msgid "¤ Meteoric Rune\n"
 msgstr ""
 
+#: mods/sbz_runes/init.lua:6
+msgid "Cosmetic: Surrounds you with meteorite particles."
+msgstr ""
+
 #: mods/sbz_runes/init.lua:13
 msgid "¤ Core Rune\n"
+msgstr ""
+
+#: mods/sbz_runes/init.lua:15
+msgid "Cosmetic: Surrounds you with core particles like The Core."
+msgstr ""
+
+#: mods/sbz_runes/init.lua:16
+msgid "1/10m chance when punching The Core."
 msgstr ""
 
 #: mods/sbz_runes/init.lua:22
 msgid "¤ Firework Rune\n"
 msgstr ""
 
+#: mods/sbz_runes/init.lua:24
+msgid "Cosmetic: Occasionally fires off firework rockets on it's own."
+msgstr ""
+
+#: mods/sbz_runes/init.lua:25
+msgid "1/1m chance when firing off a firework rocket."
+msgstr ""
+
 #: mods/sbz_runes/init.lua:31
 msgid "¤ Halo Rune\n"
 msgstr ""
 
+#: mods/sbz_runes/init.lua:32
+msgid "Cosmetic: A divine ring of light floats above you."
+msgstr ""
+
+#: mods/sbz_runes/init.lua:34
+msgid "1/10m chance when punching a Colorium Emitter."
+msgstr ""
+
 #: mods/sbz_runes/init.lua:40
 msgid "¤ Singularity Rune\n"
+msgstr ""
+
+#: mods/sbz_runes/init.lua:41
+msgid "Cosmetic: Reality bends around you."
+msgstr ""
+
+#: mods/sbz_runes/init.lua:43
+msgid "1/50k chance when falling into the Void."
 msgstr ""

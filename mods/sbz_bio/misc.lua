@@ -106,7 +106,7 @@ sbz_api.register_stateful_machine("sbz_bio:neutron_emitter", {
     tiles = { "neutron_emitter_off.png" },
     action = function(pos, node, meta, supply, demand)
         if supply < demand + 10 then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return 10, false
         else
             meta:set_string("infotext", "On")

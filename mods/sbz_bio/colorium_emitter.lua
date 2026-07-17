@@ -9,7 +9,7 @@ local action = function(pos, _, puncher)
         if puncher.is_fake_player then return end
         sbz_api.displayDialogLine(
             puncher:get_player_name(),
-            "Colorium Emitters can only be mined using tools or machines."
+            S("Colorium Emitters can only be mined using tools or machines.")
         )
     end
     for _ = 1, core.get_item_group(tool_name, "core_drop_multi") do
@@ -34,7 +34,7 @@ local action = function(pos, _, puncher)
 
             if not rune_leftover:is_empty() then core.add_item(pos, rune_leftover) end
 
-            core.chat_send_all("⌠ Crazy Rare Drop: " .. puncher:get_player_name() .. " just dropped a Halo Rune! ⌡")
+            core.chat_send_all("⌠ " .. S("Crazy Rare Drop: @1 just dropped a Halo Rune!", puncher:get_player_name()) .. " ⌡")
         end
     end
 end

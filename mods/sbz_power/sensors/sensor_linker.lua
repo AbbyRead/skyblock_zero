@@ -80,21 +80,21 @@ local function try_to_link_to_tool(stack, pos, placer)
     node = node.name
     local ndef = core.registered_nodes[node]
     if not ndef then return end
-    if not ndef.can_sensor_link then return sbz_api.displayDialogLine(name, "Can't link with that.") end
+    if not ndef.can_sensor_link then return sbz_api.displayDialogLine(name, S("Can't link with that.")) end
     -- ok yeah it can link
     meta:set_string("linked", core.serialize(pos))
-    core.chat_send_player(name, "Succesfully linked to the sensor.")
+    core.chat_send_player(name, S("Succesfully linked to the sensor."))
     happy_particles(pos)
 end
 
 local function err_link_invalid(placer)
-    core.chat_send_player(placer:get_player_name(), "Link is invalid, please link the tool to your sensor again.")
+    core.chat_send_player(placer:get_player_name(), S("Link is invalid, please link the tool to your sensor again."))
 end
 
 local function make_link(meta, pos, placer)
     local linked = meta:get_string("linked")
     local placer_name = placer:get_player_name()
-    if linked == "" then return core.chat_send_player(placer_name, "Tool isn't linked to any machine.") end
+    if linked == "" then return core.chat_send_player(placer_name, S("Tool isn't linked to any machine.")) end
 
     local linked_pos = core.deserialize(linked)
     local linked_node = sbz_api.get_or_load_node(linked_pos)
@@ -105,7 +105,7 @@ local function make_link(meta, pos, placer)
     if not ndef.can_sensor_link then
         return core.chat_send_player(
             placer_name,
-            "The node that the tool is linked with doesn't support linking with the sensor linker."
+            S("The node that the tool is linked with doesn't support linking with the sensor linker.")
         )
     end
 
@@ -113,18 +113,18 @@ local function make_link(meta, pos, placer)
     local linked_range = ndef.linking_range or linked_meta:get_int("linking_range")
 
     if linked_range == 0 then
-        core.chat_send_player(placer:get_player_name(), "Can't link anything in that sensor, linked range is 0.")
+        core.chat_send_player(placer:get_player_name(), S("Can't link anything in that sensor, linked range is 0."))
         return
     end
 
     if not logic.in_square_radius(linked_pos, pos, linked_range) then
-        core.chat_send_player(placer:get_player_name(), "Outside of the radius")
+        core.chat_send_player(placer:get_player_name(), S("Outside of the radius"))
         return
     end
 
     local name = meta:get_string("name")
     if name == "" then
-        core.chat_send_player(placer:get_player_name(), "You need to set a name first (Left click)")
+        core.chat_send_player(placer:get_player_name(), S("You need to set a name first (Left click)"))
         return
     end
 

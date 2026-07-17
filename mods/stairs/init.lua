@@ -77,10 +77,10 @@ local function set_textures(images, worldalign)
 end
 
 local function internal2human(v)
-    if v == "slab" then return "Slab" end
-    if v == "stair" then return "Stair" end
-    if v == "stair_inner" then return "Stair (inner)" end
-    if v == "stair_outer" then return "Stair (outer)" end
+    if v == "slab" then return S("Slab") end
+    if v == "stair" then return S("Stair") end
+    if v == "stair_inner" then return S("Stair (inner)") end
+    if v == "stair_outer" then return S("Stair (outer)") end
     return "!Unknown! (FIX THIS)"
 end
 
@@ -239,7 +239,7 @@ function stairs.register(name, reg_def)
     if reg_def.leveled == true then
         local c = table.copy(def)
         for k, v in pairs({
-            description = c.description .. " - Leveled",
+            description = c.description .. S(" - Leveled"),
             drawtype = "nodebox",
             paramtype = "light",
             paramtype2 = "leveled",
@@ -261,7 +261,7 @@ function stairs.register(name, reg_def)
     if type(def.info_extra) == "string" then to_override_info_extra = { def.info_extra } end
     if def.info_extra == nil then to_override_info_extra = {} end
 
-    to_override_info_extra[#to_override_info_extra + 1] = "This node can be cut into stairs."
+    to_override_info_extra[#to_override_info_extra + 1] = S("This node can be cut into stairs.")
 
     local g = def.groups
     for k, v in pairs({ cnc = 1, cnc_leveled = reg_def.leveled and 1 or 0 }) do
@@ -320,13 +320,13 @@ local action = function(action)
     end
 end
 core.register_craftitem("stairs:leveled_tool", {
-    description = "Leveled node tool",
+    description = S("Leveled node tool"),
     info_extra = {
-        "Placing: Increase level by 1",
-        "Breaking: Decrease level by 1",
-        "Shift+<any action>: Multiply the increase/decrease by 5",
-        "Aux+<any action>: Mountain making mode, and multiplies by 5, radius is changed by shift",
-        "Zoom+<any action>: Resets the level",
+        S("Placing: Increase level by 1"),
+        S("Breaking: Decrease level by 1"),
+        S("Shift+<any action>: Multiply the increase/decrease by 5"),
+        S("Aux+<any action>: Mountain making mode, and multiplies by 5, radius is changed by shift"),
+        S("Zoom+<any action>: Resets the level"),
     },
     groups = {
         ui_decor = 1,

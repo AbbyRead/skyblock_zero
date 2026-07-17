@@ -103,7 +103,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
         end
 
         if demand + crusher_power_consume > supply then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return crusher_power_consume, false
         end
 
@@ -133,7 +133,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
             inv:set_stack("input", 1, input)
             inv:add_item("output", out)
         else
-            meta:set_string("infotext", "Output inventory full")
+            meta:set_string("infotext", S("Output inventory full"))
             return 0
         end
         if itemname == "sbz_resources:pebble" then -- HACK: FIXME: TODO: WHATEVER: THIS IS HORRIBLE

@@ -258,9 +258,9 @@ core.register_chatcommand("build_multiblock", {
                 if not core.registered_nodes[node_name] then node_name = schem.categories[node_name].default end
                 core.set_node(vector.add(node_pos, pos), { name = node_name })
             end
-            return true, "Done (But this doesn't guarantee a valid multiblock.)"
+            return true, S("Done (But this doesn't guarantee a valid multiblock.)")
         else
-            return false, "That node isn't a multiblock controller"
+            return false, S("That node isn't a multiblock controller")
         end
     end,
 })

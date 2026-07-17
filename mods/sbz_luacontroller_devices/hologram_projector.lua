@@ -6,8 +6,10 @@
 -- FIXME: but otherwise, i really don't feel like it even if this is a really cool node
 -- FIXME: All you need to do is have sane type checking i guess
 
+local S = core.get_translator("sbz_luacontroller_devices")
+
 core.register_node("sbz_luacontroller_devices:hologram_projector", {
-    description = "Hologram Projector; NOT YET IMPLEMENTED :(, you could be the one to implement it :3c",
+    description = S("Hologram Projector") .. "; NOT YET IMPLEMENTED :(, you could be the one to implement it :3c",
     groups = { ui_luacs = 1, matter = 1, not_in_creative_inventory = 1 },
     tiles = { "luac_hologram_projector.png" },
 })

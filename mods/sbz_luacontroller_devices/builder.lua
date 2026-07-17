@@ -5,7 +5,7 @@ old description, i like it enough to keep:
 
 Now it's not like the digibuilder at all
 ]]
-
+local S = core.get_translator("sbz_luacontroller_devices")
 local hash = core.hash_node_position
 
 local power_per_action = 250 -- good luck supplying this :3
@@ -88,14 +88,14 @@ end
 local builder_queues = {}
 
 sbz_api.register_machine("sbz_luacontroller_devices:builder", {
-    description = "Lua Builder",
+    description = S("Lua Builder"),
     info_extra = {
-        "Allows luacontrollers to interact with the world",
+        S("Allows luacontrollers to interact with the world"),
         ("Can place/dig/punch %s items every 0.25 seconds, at the cost of %sCj per action"):format(
             queue_max,
             power_per_action
         ),
-        "Yes it is overpowered, have some fun",
+        S("Yes it is overpowered, have some fun"),
     },
     tiles = {
         "luac_lua_builder.png",
@@ -135,7 +135,7 @@ sbz_api.register_machine("sbz_luacontroller_devices:builder", {
 
         local queued_events = builder_queues[hash(pos)]
         if not queued_events or #queued_events == 0 then
-            meta:set_string("infotext", "No events, idle.")
+            meta:set_string("infotext", S("No events, idle."))
             return 0
         end
 

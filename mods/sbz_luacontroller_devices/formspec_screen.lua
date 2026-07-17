@@ -1,7 +1,9 @@
+local S = core.get_translator("sbz_luacontroller_devices")
+
 local max = 50 * 1024
 core.register_node("sbz_luacontroller_devices:formspec_screen", {
-    description = "Formspec Screen",
-    info_extra = ("Max formspec size: %skb"):format(max / 1024),
+    description = S("Formspec Screen"),
+    info_extra = (S("Max formspec size: %skb")):format(max / 1024),
     tiles = {
         "luac_formspec_screen.png",
         "luac_formspec_screen_back.png",

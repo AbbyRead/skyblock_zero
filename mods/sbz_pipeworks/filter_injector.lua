@@ -27,7 +27,7 @@ local function set_filter_formspec(meta)
             meta,
             "button[" .. (10.2 - 0.22 - 4) .. ",4.5;4,1",
             "exmatch_mode",
-            { "Exact match - off", "Exact match - on", "Threshold" }
+            { S("Exact match - off"), S("Exact match - on"), S("Threshold") }
         )
         .. pipeworks.fs_helpers.get_inv(6)
         .. "listring[]"
@@ -105,7 +105,7 @@ core.register_node("pipeworks:automatic_filter_injector", {
     end,
     action = function(pos, node, meta, supply, demand)
         if supply < demand + 1 then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return 1
         end
         meta:set_string("infotext", "Working")
@@ -120,7 +120,7 @@ core.register_node("pipeworks:automatic_filter_injector", {
         local from_node = sbz_api.get_or_load_node(from_pos)
 
         if not from_node then
-            meta:set_string("infotext", "Can't pull from that node, there is no node there???")
+            meta:set_string("infotext", S("Can't pull from that node, there is no node there???"))
             return 1
         end
 
@@ -136,7 +136,7 @@ core.register_node("pipeworks:automatic_filter_injector", {
         local to_node = sbz_api.get_or_load_node(topos)
 
         if not to_node then
-            meta:set_string("infotext", "Can't push to that node - that node does not exist.")
+            meta:set_string("infotext", S("Can't push to that node - that node does not exist."))
             return 1
         end
         local to_def = core.registered_nodes[to_node.name]
@@ -149,7 +149,7 @@ core.register_node("pipeworks:automatic_filter_injector", {
                 or core.get_item_group(to_node.name, "tubedevice_receiver") == 1
             )
         then
-            meta:set_string("infotext", "Can't push to that node")
+            meta:set_string("infotext", S("Can't push to that node"))
             return 1
         end
 
@@ -180,7 +180,7 @@ core.register_node("pipeworks:automatic_filter_injector", {
             if not from_inv then
                 meta:set_string(
                     "infotext",
-                    "Can't pull from that node yet. (May be dependant on direction or node state.)"
+                    S("Can't pull from that node yet. (May be dependant on direction or node state.)")
                 )
                 return 1
             end

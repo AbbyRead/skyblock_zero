@@ -116,7 +116,7 @@ sbz_api.register_quest({
         .. "- 'Galactic Temple' by yd\n"
         .. "- 'A Choice With Many Regrets' by Tsorthan Grove\n"
         .. "\n"
-        .. S("Skybox was made by StumpyStrust.")
+        .. S("Skybox was made by @1.", "StumpyStrust")
         .. "\n"
         .. "\n"
         .. S("You've finished the Questbook, but the game has only just begun.")
@@ -128,7 +128,7 @@ sbz_api.register_quest({
 --  so all languages coexist on the quest object; the display code picks the right one at runtime.
 -- Logic fields (.id, .requires, .type) are never touched.
 -- Add new language codes here as translators contribute files.
-local supported_languages = { "ja" }
+local supported_languages = { "en" }
 
 for _, lang in ipairs(supported_languages) do
     for _, name in ipairs(quest_files) do

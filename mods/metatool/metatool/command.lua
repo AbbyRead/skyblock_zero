@@ -1,9 +1,10 @@
 local S = metatool.S
+local S2 = core.get_translator("metatool")
 
 metatool.chat = {}
 
 metatool.chat.register_command = function(cmd, params, description, privs, minarg, maxarg, helpfn, mainfn)
-    print(S("Metatool registering chat command /%s", cmd))
+    print(S("Metatool registering chat command @1", "/" .. cmd))
     core.register_chatcommand(cmd, {
         params = params,
         description = description,
@@ -20,7 +21,7 @@ metatool.chat.register_command = function(cmd, params, description, privs, minar
                 if #params_list >= minarg and #params_list <= maxarg then
                     return mainfn(name, params_list)
                 else
-                    core.chat_send_player(name, S("Invalid command parameters: %s", table.concat(params_list, " ")))
+                    core.chat_send_player(name, S("Invalid command parameters:") .. " %s", table.concat(params_list, " "))
                 end
             end
         end,
@@ -32,7 +33,7 @@ local metatool_privileged_give = function(name, params)
     local tooldef = metatool.privileged_tools[toolname]
     local count = 1
     if not tooldef then
-        core.chat_send_player(name, S("Tool not available: %s", toolname))
+        core.chat_send_player(name, S("Tool not available:") .." %s", toolname)
         return
     end
     if #params > 1 then
@@ -65,7 +66,7 @@ local metatool_privileged_list = function(name)
     for toolname, tooldef in pairs(metatool.privileged_tools) do
         if metatool.check_privs(player, tooldef.privs) then table.insert(available_tools, toolname) end
     end
-    core.chat_send_player(name, S("Available tools: %s", table.concat(available_tools, ", ")))
+    core.chat_send_player(name, S2("Available tools: ") .. "%s", table.concat(available_tools, ", "))
     return true
 end
 
@@ -73,8 +74,8 @@ metatool.chat.register_command_give = function()
     if not core.registered_chatcommands["metatool:give"] then
         metatool.chat.register_command(
             "metatool:give",
-            "[<tool-name> [<amount>]]",
-            "Add tool to your inventory",
+            "[<" .. S2("tool name") .. "> [<" .. S2("amount") .. ">]]",
+            S2("Add tool to your inventory"),
             nil,
             1,
             2,

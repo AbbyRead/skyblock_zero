@@ -100,7 +100,7 @@ listring[]
         local inv = meta:get_inventory()
 
         if demand + power_needed > supply then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return power_needed, false
         else
             local out, count, decremented = sbz_api.recipe.resolve_craft(inv:get_stack("src", 1), "melting", false)
@@ -116,7 +116,7 @@ listring[]
             if slot.name ~= out:get_name() and slot.name ~= "any" then
                 meta:set_string(
                     "infotext",
-                    "Cannot melt, there is already " .. slot.name .. " in the melter, have one melter for each metal."
+                    S("Cannot melt, there is already @1 in the melter, have one melter for each metal.", slot.name)
                 )
                 return 0
             end
@@ -133,7 +133,7 @@ listring[]
             slot.count = slot.count + out:get_count()
             slot.name = out:get_name()
             meta:set_string("liquid_inv", core.serialize(lqinv)) -- EWWW: TODO: re-work the entire liquid inventory system to not use this stupid serialize crap
-            meta:set_string("infotext", "Melting - Inside: " .. slot.count .. " " .. slot.name)
+            meta:set_string("infotext", S("Melting - Inside: @1 @2", slot.count, slot.name))
 
             core.sound_play({ name = "simple_alloy_furnace_running", gain = 0.6 }, { pos = pos })
             return power_needed
@@ -208,7 +208,7 @@ listring[]
         local inv = meta:get_inventory()
 
         if demand + power_needed > supply then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return power_needed, false
         else
             local lqinv = core.deserialize(meta:get_string("liquid_inv"))
@@ -216,7 +216,7 @@ listring[]
             local slot = lqinv[1]
 
             if slot.name == "any" or slot.count <= 0 then
-                meta:set_string("infotext", "There is nothing to cool")
+                meta:set_string("infotext", S("There is nothing to cool"))
                 return 0
             end
 
@@ -237,7 +237,7 @@ listring[]
             slot.count = slot.count - decremented
 
             meta:set_string("liquid_inv", core.serialize(lqinv)) -- EWWW: TODO: re-work the entire liquid inventory system to not use this stupid serialize crap
-            meta:set_string("infotext", "Cooling - Inside: " .. slot.count .. " " .. slot.name)
+            meta:set_string("infotext", S("Cooling - Inside: @1 @2", slot.count, slot.name))
 
             core.sound_play({ name = "simple_alloy_furnace_running", gain = 0.6 }, { pos = pos })
             return power_needed

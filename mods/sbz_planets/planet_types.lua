@@ -1,5 +1,7 @@
 -- The PLANET-SPECIFIC MAPGEN FILE!
 
+local S = core.get_translator("sbz_planets")
+
 local c = core.get_content_id
 
 local c_stone = c("mapgen_stone")
@@ -47,7 +49,7 @@ local is_in_pyrograss_list = {
 local has_rings = sbz_api.planets.has_rings
 
 sbz_api.planets.register_type({
-    name = "Dwarf Planet",
+    name = S("Dwarf Planet"),
     radius = { min = 50, max = 100 },
     gravity = 1,
     light = 2,
@@ -78,7 +80,7 @@ sbz_api.planets.register_type({
 })
 
 sbz_api.planets.register_type({
-    name = "Dead Planet",
+    name = S("Dead Planet"),
     radius = { min = 120, max = 500 },
     gravity = 1,
     light = 6,
@@ -197,7 +199,7 @@ sbz_api.planets.register_type({
 
 local param2_data = {}
 sbz_api.planets.register_type({
-    name = "Ice Planet",
+    name = S("Ice Planet"),
     radius = { min = 80, max = 420 },
     gravity = 1,
     light = 8,
@@ -349,7 +351,7 @@ local c_dirt = c("sbz_bio:dirt")
 local c_sapling = c("sbz_planets:colorium_mapgen_sapling")
 
 sbz_api.planets.register_type({
-    name = "Colorium Planet",
+    name = S("Colorium Planet"),
     radius = { min = 600, max = 800 },
     gravity = 1,
     light = 12,

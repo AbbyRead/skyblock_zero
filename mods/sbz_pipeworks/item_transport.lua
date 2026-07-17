@@ -1,3 +1,5 @@
+local S = core.get_translator("sbz_pipeworks")
+
 local luaentity = pipeworks.luaentity
 local enable_max_limit = core.settings:get_bool("pipeworks_enable_items_per_tube_limit")
 local max_tube_limit = tonumber(core.settings:get("pipeworks_max_items_per_tube")) or 30
@@ -93,7 +95,7 @@ function pipeworks.break_tube(pos)
     local meta = core.get_meta(pos)
     meta:set_string("the_tube_was", core.serialize(node))
     core.swap_node(pos, { name = "pipeworks:broken_tube_1" })
-    core.get_meta(pos):set_string("infotext", "Broken Tube")
+    core.get_meta(pos):set_string("infotext", S("Broken Tube"))
     pipeworks.scan_for_tube_objects(pos)
 end
 

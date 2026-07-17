@@ -19,7 +19,7 @@ local function try_linking(pos, meta)
     elseif nodes["sbz_power:reactor_core_on"] ~= nil then
         firstpos = nodes["sbz_power:reactor_core_on"][1]
     else
-        meta:set_string("infotext", "No reactor core nearby")
+        meta:set_string("infotext", S("No reactor core nearby"))
         meta:set_int("linked", 0)
         return false
     end
@@ -247,7 +247,7 @@ core.register_node("sbz_power:reactor_infoscreen", {
         local linkedname = sbz_api.get_node_force(linkedpos)
         if linkedname == nil then
             if not try_linking(pos, meta) then
-                meta:set_string("infotext", "No reactor nearby")
+                meta:set_string("infotext", S("No reactor nearby"))
                 meta:set_int("linked", 0)
                 meta:set_string("formspec", "")
                 return
@@ -259,7 +259,7 @@ core.register_node("sbz_power:reactor_infoscreen", {
         linkedname = linkedname.name
         if linkedname ~= "sbz_power:reactor_core_on" and linkedname ~= "sbz_power:reactor_core_off" then
             if not try_linking(pos, meta) then
-                meta:set_string("infotext", "No reactor nearby")
+                meta:set_string("infotext", S("No reactor nearby"))
                 meta:set_int("linked", 0)
                 meta:set_string("formspec", "")
                 return
@@ -267,7 +267,7 @@ core.register_node("sbz_power:reactor_infoscreen", {
         end
 
         if not sbz_api.is_on(linkedpos) then
-            meta:set_string("infotext", "Linked but off")
+            meta:set_string("infotext", S("Linked but off"))
             meta:set_string("formspec", make_infoscreen_off_formspec(meta))
         else
             meta:set_string("infotext", "Linked")
@@ -290,7 +290,7 @@ core.register_node("sbz_power:reactor_infoscreen", {
 
         if fields.turn_on then
             sbz_api.turn_on(linkedpos)
-            meta:set_string("infotext", "Linked but off")
+            meta:set_string("infotext", S("Linked but off"))
             meta:set_string("formspec", make_infoscreen_on_formspec(meta))
         elseif fields.turn_off then
             meta:set_string("infotext", "Linked")
@@ -510,7 +510,7 @@ local function core_tick(pos)
     if nodes.info == nil then
         core.chat_send_player(
             meta:get_string("owner"),
-            "You forgot to put up an infoscreen in this reactor (or somehow it wasn't detected)"
+            S("You forgot to put up an infoscreen in this reactor (or somehow it wasn't detected)")
         )
         sbz_api.turn_off(pos)
         return

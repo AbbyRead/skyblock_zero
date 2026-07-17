@@ -3,6 +3,8 @@
 
 -- allows you to look up recipes, uses and node definitions
 
+local S = core.get_translator("sbz_luacontroller_devices")
+
 local function _make_serializable(obj, seen)
     local type = type(obj)
     if type == "number" or type == "boolean" or type == "string" then
@@ -30,8 +32,8 @@ local function make_serializable(def)
 end
 
 core.register_node("sbz_luacontroller_devices:item_database", {
-    description = "Item Database",
-    info_extra = "Lets luacontrollers look up item recipes, uses and definitions.",
+    description = S("Item Database"),
+    info_extra = S("Lets luacontrollers look up item recipes, uses and definitions."),
     groups = { matter = 1, ui_luacs = 1 },
     tiles = {
         "luac_gpu_bottom.png",

@@ -56,7 +56,7 @@ listring[]
         if demand + power_needed > supply then
             meta:set_string(
                 "infotext",
-                ("Not enough power, phlogiston fusion needs 1kCj over %s minutes."):format(ticks / 60)
+                (S("Not enough power, phlogiston fusion needs 1kCj over %s minutes.")):format(ticks / 60)
             )
             return 0, false
         end
@@ -70,7 +70,7 @@ listring[]
         local progress = meta:get_int("fusion")
         meta:set_string(
             "infotext",
-            ("Fusing... progress: %s%%"):format(math.floor(((progress / ticks) * 100) * 100) / 100)
+            (S("Fusing... progress: %s%%")):format(math.floor(((progress / ticks) * 100) * 100) / 100)
         ) -- some rounding too!
         progress = progress + 1
         meta:set_int("fusion", progress)

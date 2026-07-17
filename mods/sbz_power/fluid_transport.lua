@@ -218,7 +218,7 @@ sbz_api.register_stateful_machine("sbz_power:pump", {
 
     action = function(pos, node, meta, supply, demand)
         if supply < demand + PUMP_CONSUMPTION then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return PUMP_CONSUMPTION, false
         else
             node = sbz_api.get_node_force(pos)
@@ -232,12 +232,12 @@ sbz_api.register_stateful_machine("sbz_power:pump", {
             local tonode = (sbz_api.get_node_force(topos) or {}).name or ""
 
             if core.get_item_group(fromnode, "fluid_pipe_stores") < 1 then
-                meta:set_string("infotext", "Can't pull from that node")
+                meta:set_string("infotext", S("Can't pull from that node"))
                 return 0
             end
 
             if core.get_item_group(tonode, "fluid_pipe_connects") < 1 then
-                meta:set_string("infotext", "Can't push to that node")
+                meta:set_string("infotext", S("Can't push to that node"))
                 return 0
             end
 
@@ -245,7 +245,7 @@ sbz_api.register_stateful_machine("sbz_power:pump", {
 
             local from_liquid_inv = core.deserialize(frommeta:get_string("liquid_inv"))
             if from_liquid_inv == nil then
-                meta:set_string("infotext", "The node you are pulling from doesn't have a liquid inventory.")
+                meta:set_string("infotext", S("The node you are pulling from doesn't have a liquid inventory."))
                 return 0
             end
 
@@ -261,7 +261,7 @@ sbz_api.register_stateful_machine("sbz_power:pump", {
             end
 
             if target_stack == nil then
-                meta:set_string("infotext", "The node you are pulling from is empty.")
+                meta:set_string("infotext", S("The node you are pulling from is empty."))
                 return 0
             end
 
@@ -273,7 +273,7 @@ sbz_api.register_stateful_machine("sbz_power:pump", {
             frommeta:set_string("liquid_inv", core.serialize(from_liquid_inv))
 
             if stack_left.count == target_stack_copy.count then
-                meta:set_string("infotext", "Can't push - everything that can be filled is")
+                meta:set_string("infotext", S("Can't push - everything that can be filled is"))
                 return 0
             end
 
@@ -385,7 +385,7 @@ sbz_api.register_stateful_machine("sbz_power:creative_pump", {
         local tonode = (sbz_api.get_node_force(topos) or {}).name or ""
 
         if core.get_item_group(tonode, "fluid_pipe_connects") < 1 then
-            meta:set_string("infotext", "Can't push to that node")
+            meta:set_string("infotext", S("Can't push to that node"))
             return 0
         end
 
@@ -396,7 +396,7 @@ sbz_api.register_stateful_machine("sbz_power:creative_pump", {
         fluid_transport.pump(topos, stack)
 
         if stack.count == flow then
-            meta:set_string("infotext", "Can't push - everything that can be filled is")
+            meta:set_string("infotext", S("Can't push - everything that can be filled is"))
             return 0
         end
 
@@ -488,12 +488,12 @@ core.register_node("sbz_power:fluid_tank", {
                 },
             })
         )
-        meta:set_string("infotext", "Waiting for a liquid...")
+        meta:set_string("infotext", S("Waiting for a liquid..."))
     end,
     on_liquid_inv_update = function(pos, lqinv)
         local meta = core.get_meta(pos)
         if lqinv[1].name == "any" then
-            meta:set_string("infotext", "Waiting for a liquid...")
+            meta:set_string("infotext", S("Waiting for a liquid..."))
             return
         end
         local def = core.registered_nodes[lqinv[1].name]
@@ -547,13 +547,13 @@ sbz_api.register_stateful_machine("sbz_power:fluid_capturer", {
 
     action = function(pos, node, meta, supply, demand)
         if supply < demand + FLUID_CAPTURER_CONSUMPTION then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return FLUID_CAPTURER_CONSUMPTION, false
         end
         local up_pos = pos - core.wallmounted_to_dir(core.get_node(pos).param2)
         local up_node = (sbz_api.get_or_load_node(up_pos) or {}).name or ""
         if core.get_item_group(up_node, "liquid_capturable") ~= 1 then
-            meta:set_string("infotext", "Above this node isn't a valid liquid")
+            meta:set_string("infotext", S("Above this node isn't a valid liquid"))
             return 0
         end
 
@@ -562,7 +562,7 @@ sbz_api.register_stateful_machine("sbz_power:fluid_capturer", {
         local expect = lqinv[1].name
 
         if expect ~= "any" and expect ~= up_node then
-            meta:set_string("infotext", "Can't accept that liquid, replace the fluid capturer")
+            meta:set_string("infotext", S("Can't accept that liquid, replace the fluid capturer"))
             return 0
         end
 
@@ -694,15 +694,15 @@ listring[context;input]listring[]
         local lqinv = core.deserialize(meta:get_string("liquid_inv"))
 
         if lqinv[1].count == 0 then
-            meta:set_string("infotext", "Not enough fluid inside")
+            meta:set_string("infotext", S("Not enough fluid inside"))
             return 0
         end
         if not sbz_api.sources2fluid_cells[lqinv[1].name] then
-            meta:set_string("infotext", "Cannot put that liquid in a fluid cell")
+            meta:set_string("infotext", S("Cannot put that liquid in a fluid cell"))
             return 0
         end
         if input:get_count() == 0 then
-            meta:set_string("infotext", "Ran out of empty fluid cells")
+            meta:set_string("infotext", S("Ran out of empty fluid cells"))
             return 0
         end
 

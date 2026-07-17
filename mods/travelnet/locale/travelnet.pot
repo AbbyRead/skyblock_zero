@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-13 03:15-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -105,6 +105,10 @@ msgstr ""
 msgid "You are not allowed to travel to this station."
 msgstr ""
 
+#: mods/travelnet/actions/transport_player.lua:96
+msgid "You can't teleport right now"
+msgstr ""
+
 #: mods/travelnet/actions/update_elevator.lua:13
 #: mods/travelnet/actions/update_travelnet.lua:17
 #: mods/travelnet/on_receive_fields.lua:39
@@ -179,55 +183,59 @@ msgstr ""
 msgid "Shows the travelnet formspec for the network"
 msgstr ""
 
-#: mods/travelnet/elevator.lua:14
+#: mods/travelnet/chat.lua:16
+msgid "No stations found on network \"@1\""
+msgstr ""
+
+#: mods/travelnet/elevator.lua:13
 msgid "Congratulations! This is your first elevator. You can build an elevator network by placing further elevators somewhere above or below this one. Just make sure that the x and z coordinate are the same."
 msgstr ""
 
-#: mods/travelnet/elevator.lua:32
+#: mods/travelnet/elevator.lua:30
 msgid "This elevator will automatically connect to the other elevators you have placed at different heights. Just enter a station name and click on \"store\" to set it up. Or just punch it to set the height as station name."
 msgstr ""
 
-#: mods/travelnet/elevator.lua:47
+#: mods/travelnet/elevator.lua:45
 msgid "This is your first elevator. It differs from travelnet networks by only allowing movement in vertical direction (up or down). All further elevators which you will place at the same x,z coordinates at different heights will be able to connect to this elevator."
 msgstr ""
 
-#: mods/travelnet/elevator.lua:57
+#: mods/travelnet/elevator.lua:55
 msgid "m to the right"
 msgstr ""
 
-#: mods/travelnet/elevator.lua:58
+#: mods/travelnet/elevator.lua:56
 msgid "m behind this elevator and"
 msgstr ""
 
-#: mods/travelnet/elevator.lua:59
+#: mods/travelnet/elevator.lua:57
 msgid "m to the left"
 msgstr ""
 
-#: mods/travelnet/elevator.lua:60
+#: mods/travelnet/elevator.lua:58
 msgid "m in front of this elevator and"
 msgstr ""
 
-#: mods/travelnet/elevator.lua:67
+#: mods/travelnet/elevator.lua:65
 msgid "Your nearest elevator network is located"
 msgstr ""
 
-#: mods/travelnet/elevator.lua:80
+#: mods/travelnet/elevator.lua:78
 msgid ", located at x"
 msgstr ""
 
-#: mods/travelnet/elevator.lua:82
+#: mods/travelnet/elevator.lua:80
 msgid "This elevator here will start a new shaft/network."
 msgstr ""
 
-#: mods/travelnet/elevator.lua:96
+#: mods/travelnet/elevator.lua:94
 msgid "Elevator"
 msgstr ""
 
-#: mods/travelnet/elevator.lua:119
+#: mods/travelnet/elevator.lua:117
 msgid "Elevator (unconfigured)"
 msgstr ""
 
-#: mods/travelnet/elevator.lua:148 mods/travelnet/register_travelnet.lua:83
+#: mods/travelnet/elevator.lua:146 mods/travelnet/register_travelnet.lua:83
 msgid "Not enough vertical space to place the travelnet box!"
 msgstr ""
 
@@ -309,24 +317,8 @@ msgstr ""
 msgid "Edit station"
 msgstr ""
 
-#: mods/travelnet/formspecs.lua:219
-msgid "<<"
-msgstr ""
-
-#: mods/travelnet/formspecs.lua:222
-msgid "<"
-msgstr ""
-
 #: mods/travelnet/formspecs.lua:225
 msgid "Page @1/@2"
-msgstr ""
-
-#: mods/travelnet/formspecs.lua:228
-msgid ">"
-msgstr ""
-
-#: mods/travelnet/formspecs.lua:231
-msgid ">>"
 msgstr ""
 
 #: mods/travelnet/functions.lua:24

@@ -2,12 +2,14 @@
 -- Being a setting
 --
 --[[
+
     GUI layout:
     -- left side: all the themes
     -- Right side: the configuration
 
 ]]
 
+local S = core.get_translator("sbz_player_settings")
 local select_theme_buttons = [[]]
 
 core.register_on_mods_loaded(function()
@@ -117,7 +119,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
                 if config_name == changed_key then
                     local value, errmsg = sbz_api.validate_theme_config_input(value_definition, changed_value)
                     if errmsg then
-                        core.chat_send_player(player:get_player_name(), "Issue while configuring: " .. errmsg)
+                        core.chat_send_player(player:get_player_name(), S("Issue while configuring: ") .. errmsg)
                     else
                         config[changed_key] = value
                         player

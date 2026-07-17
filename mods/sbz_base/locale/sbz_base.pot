@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -15,116 +15,112 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: mods/sbz_base/init.lua:51
+#: mods/sbz_base/init.lua:54
 msgid "Skyblock: Zero"
 msgstr ""
 
-#: mods/sbz_base/init.lua:52
-msgid "Release"
+#: mods/sbz_base/init.lua:65
+msgid "Skyblock: Zero (Release @1@2)"
 msgstr ""
 
-#: mods/sbz_base/init.lua:62
-msgid "Skyblock: Zero (Release"
-msgstr ""
-
-#: mods/sbz_base/init.lua:168
+#: mods/sbz_base/init.lua:172
 msgid "You already had a questbook before joining."
 msgstr ""
 
-#: mods/sbz_base/init.lua:173
+#: mods/sbz_base/init.lua:177
 msgid "Your inventory is full. Can't give you a questbook. Use /qb"
 msgstr ""
 
-#: mods/sbz_base/init.lua:189
+#: mods/sbz_base/init.lua:193
 msgid "Go back to the core."
 msgstr ""
 
-#: mods/sbz_base/init.lua:193
+#: mods/sbz_base/init.lua:208
 msgid "Sent you back to the Core."
 msgstr ""
 
-#: mods/sbz_base/init.lua:249
+#: mods/sbz_base/init.lua:275
 msgid "Adjusts volume of background music"
 msgstr ""
 
-#: mods/sbz_base/init.lua:254
+#: mods/sbz_base/init.lua:280
 msgid "Needs to be a number between 0 and 100, 100 is the default volume."
 msgstr ""
 
-#: mods/sbz_base/init.lua:263
+#: mods/sbz_base/init.lua:289
 msgid "Set the background volume to @1."
 msgstr ""
 
-#: mods/sbz_base/init.lua:273
+#: mods/sbz_base/init.lua:336
 msgid "‼ reminder: If you fall off, use /core to teleport back to the core."
 msgstr ""
 
-#: mods/sbz_base/init.lua:274
-msgid "‼ reminder: If lose your Quest Book, use /qb to get it back."
+#: mods/sbz_base/init.lua:337
+msgid "‼ reminder: If you lose your Quest Book, use /qb to get it back."
 msgstr ""
 
-#: mods/sbz_base/init.lua:361
+#: mods/sbz_base/init.lua:340
+msgid "!! If you have any suggestions/bug reports to Skyblock Zero, see @1"
+msgstr ""
+
+#: mods/sbz_base/init.lua:394
 msgid "Kills you."
 msgstr ""
 
-#: mods/sbz_base/init.lua:374
+#: mods/sbz_base/init.lua:407
 msgid "You talk. But there is no one to listen."
-msgstr ""
-
-#: mods/sbz_base/init.lua:846
-msgid "Skyblock: Zero's Base Mod has finished loading."
 msgstr ""
 
 #: mods/sbz_base/legacy.lua:14
 msgid "Deprecated item, throw away"
 msgstr ""
 
-#: mods/sbz_base/override_descriptions.lua:16
+#: mods/sbz_base/override_descriptions.lua:24
 msgid "Consumes @1 power"
 msgstr ""
 
-#: mods/sbz_base/override_descriptions.lua:19
+#: mods/sbz_base/override_descriptions.lua:27
 msgid "Generates @1 power"
 msgstr ""
 
-#: mods/sbz_base/override_descriptions.lua:22
+#: mods/sbz_base/override_descriptions.lua:30
 msgid "Stores @1"
 msgstr ""
 
-#: mods/sbz_base/override_descriptions.lua:25
+#: mods/sbz_base/override_descriptions.lua:33
 msgid "Tube priority: @1"
 msgstr ""
 
-#: mods/sbz_base/override_descriptions.lua:33
+#: mods/sbz_base/override_descriptions.lua:41
 msgid "Moss can grow on this node."
 msgstr ""
 
-#: mods/sbz_base/override_descriptions.lua:38
+#: mods/sbz_base/override_descriptions.lua:46
 msgid "Burn power: @1 CO₂"
 msgstr ""
 
-#: mods/sbz_base/override_descriptions.lua:42
+#: mods/sbz_base/override_descriptions.lua:50
 #, lua-format
 msgid "Can be eaten. %s HP"
 msgstr ""
 
-#: mods/sbz_base/override_descriptions.lua:49
+#: mods/sbz_base/override_descriptions.lua:57
 msgid "Immune to explosions."
 msgstr ""
 
-#: mods/sbz_base/override_descriptions.lua:51
+#: mods/sbz_base/override_descriptions.lua:59
 msgid "Immune to meteorite explosions. (But not stronger ones)"
 msgstr ""
 
-#: mods/sbz_base/override_descriptions.lua:65
+#: mods/sbz_base/override_descriptions.lua:73
 msgid "Logic builders or jumpdrives cannot move this node. (mvps stopper)"
 msgstr ""
 
-#: mods/sbz_base/override_descriptions.lua:68
+#: mods/sbz_base/override_descriptions.lua:77
 msgid "Light source: @1"
 msgstr ""
 
-#: mods/sbz_base/override_descriptions.lua:70
+#: mods/sbz_base/override_descriptions.lua:80
 msgid "Can be colored."
 msgstr ""
 
@@ -132,20 +128,12 @@ msgstr ""
 msgid "Shows your, or other player's playtime."
 msgstr ""
 
-#: mods/sbz_base/playtime_and_afk.lua:98
-#, lua-format
-msgid ""
-"%s's playtime: %s\n"
-"%s's afk time: %s\n"
-"%s's afk and playtime: %s"
-msgstr ""
-
-#: mods/sbz_base/playtime_and_afk.lua:111
+#: mods/sbz_base/playtime_and_afk.lua:112
 msgid "Set your status to afk (away from keyboard)"
 msgstr ""
 
-#: mods/sbz_base/playtime_and_afk.lua:116
-msgid "You became afk"
+#: mods/sbz_base/playtime_and_afk.lua:117
+msgid "You became afk."
 msgstr ""
 
 #: mods/sbz_base/space_movement.lua:7
@@ -156,6 +144,30 @@ msgstr ""
 msgid "Toggle space movement"
 msgstr ""
 
-#: mods/sbz_base/toggle_areas_hud.lua:5
+#: mods/sbz_base/space_movement.lua:28
+msgid "Player not online"
+msgstr ""
+
+#: mods/sbz_base/space_movement.lua:33
+msgid "Space mode: "
+msgstr ""
+
+#: mods/sbz_base/space_movement.lua:33
+msgid "ON"
+msgstr ""
+
+#: mods/sbz_base/space_movement.lua:33
+msgid "OFF"
+msgstr ""
+
+#: mods/sbz_base/toggle_areas_hud.lua:6
 msgid "Enables/Disables the areas hud. (Those are the areas that you see in your HUD when you enter a protected area.)"
+msgstr ""
+
+#: mods/sbz_base/toggle_areas_hud.lua:13
+msgid "Enabled the area HUD."
+msgstr ""
+
+#: mods/sbz_base/toggle_areas_hud.lua:15
+msgid "Disabled the area HUD."
 msgstr ""

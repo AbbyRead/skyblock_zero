@@ -27,8 +27,8 @@ areas:registerProtectionCondition(function(pos1, pos2, name)
     local core_no_protects_pos2 =
         vector.add(pos1, vector.new(-core_no_protects_radius, -core_no_protects_radius, -core_no_protects_radius))
 
-    if #core.find_nodes_in_area(core_no_protects_pos1, core_no_protects_pos2, { "sbz_resources:the_core" }) > 0 then
-        return false, "Too close to core"
+    if #core.find_nodes_in_area(core_no_protects_pos1, core_no_protects_pos2, { "sbz_resources:the_core", "sbz_abyss:the_abyssal_core" }) > 0 then
+        return false, S("Too close to core.")
     end
 end)
 
@@ -182,8 +182,7 @@ local function on_place(itemstack, player, pointed, horizontal_reach, vertical_r
     if userareas >= max_protectors and not core.check_player_privs(name, "areas") then
         core.chat_send_player(
             name,
-            PS(
-                "You are using too many protector blocks: this server allows you to use up to @1 protector block, and you already have @2.",
+            PS("You are using too many protector blocks: this server allows you to use up to @1 protector block, and you already have @2.",
                 "You are using too many protector blocks: this server allows you to use up to @1 protector blocks, and you already have @2.",
                 max_protectors,
                 max_protectors,
@@ -193,20 +192,20 @@ local function on_place(itemstack, player, pointed, horizontal_reach, vertical_r
         if sizeword == "small" then
             core.chat_send_player(
                 name,
-                "If you need to protect more, please consider using the larger protector blocks, using the chat commands instead, or at the very least taking the time to rename some of your areas to something more descriptive first."
+                S("If you need to protect more, please consider using the larger protector blocks, using the chat commands instead, or at the very least taking the time to rename some of your areas to something more descriptive first.")
             )
         else
             core.chat_send_player(
                 name,
-                "If you need to protect more, please consider using the chat commands instead, or at the very least take the time to rename some of your areas to something more descriptive first."
+                S("If you need to protect more, please consider using the chat commands instead, or at the very least take the time to rename some of your areas to something more descriptive first.")
             )
         end
         return itemstack
     end
-    local id = areas:add(name, "Protected by Protector Block at " .. core.pos_to_string(pos, 0), pos1, pos2)
+    local id = areas:add(name, S("Protected by Protector Block at @1.", core.pos_to_string(pos, 0)), pos1, pos2)
     areas:save()
     local msg = string.format(
-        "The area from %s to %s has been protected as #%s",
+        S("The area from %s to %s has been protected as #%s"),
         cyan(core.pos_to_string(pos1)),
         cyan(core.pos_to_string(pos2)),
         cyan(id)
@@ -214,7 +213,7 @@ local function on_place(itemstack, player, pointed, horizontal_reach, vertical_r
     core.chat_send_player(name, msg)
     core.set_node(pos, { name = "areasprotector:protector_" .. sizeword })
     local meta = core.get_meta(pos)
-    local infotext = string.format("Protecting area %d owned by %s", id, name)
+    local infotext = string.format(S("Protecting area %d owned by %s"), id, name)
     meta:set_string("formspec", get_formspec({}))
     meta:set_string("infotext", infotext)
     meta:set_int("area_id", id)

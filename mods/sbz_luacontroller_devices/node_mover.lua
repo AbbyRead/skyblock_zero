@@ -1,10 +1,12 @@
 -- can move infinitely many nodes per second
 -- dont question it
 
+local S = core.get_translator("sbz_luacontroller_devices")
+
 local range = 20
 core.register_node("sbz_luacontroller_devices:node_mover", {
-    description = "Node Mover",
-    info_extra = "Moves stuff.",
+    description = S("Node Mover"),
+    info_extra = S("Moves stuff."),
     tiles = {
         "luac_gpu_bottom.png",
         "luac_gpu_bottom.png",

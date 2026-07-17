@@ -216,19 +216,19 @@ function travelnet.formspecs.primary(options, player_name)
 
     if paging then
         if page_number > 2 then
-            formspec = formspec .. ("button[0,9.2;2,1;first_page;%s]"):format(core.formspec_escape(S("<<")))
+            formspec = formspec .. ("button[0,9.2;2,1;first_page;%s]"):format(core.formspec_escape("<<"))
         end
         if page_number > 1 then
-            formspec = formspec .. ("button[2,9.2;2,1;prev_page;%s]"):format(core.formspec_escape(S("<")))
+            formspec = formspec .. ("button[2,9.2;2,1;prev_page;%s]"):format(core.formspec_escape("<"))
         end
         formspec = formspec
             .. ("label[5,9.4;%s]"):format(core.formspec_escape(S("Page @1/@2", page_number, pages)))
             .. ("field[20,20;0.1,0.1;page_number;Page;%i]"):format(page_number)
         if page_number < pages then
-            formspec = formspec .. ("button[8,9.2;2,1;next_page;%s]"):format(core.formspec_escape(S(">")))
+            formspec = formspec .. ("button[8,9.2;2,1;next_page;%s]"):format(core.formspec_escape(">"))
         end
         if page_number < pages - 1 then
-            formspec = formspec .. ("button[10,9.2;2,1;last_page;%s]"):format(core.formspec_escape(S(">>")))
+            formspec = formspec .. ("button[10,9.2;2,1;last_page;%s]"):format(core.formspec_escape(">>"))
         end
     end
 

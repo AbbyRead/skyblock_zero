@@ -138,7 +138,7 @@ sbz_api.register_stateful_machine(
         tiles = { "electric_soil_top.png", "electric_soil.png" },
         action = function(p, n, m, supply, demand)
             if supply < demand + 40 then
-                m:set_string("infotext", "Off - the plant above might wilt")
+                m:set_string("infotext", S("Off - the plant above might wilt"))
                 return 40, false
             else
                 m:set_string("infotext", "On")

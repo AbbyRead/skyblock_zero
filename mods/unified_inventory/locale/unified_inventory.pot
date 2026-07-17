@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -83,67 +83,76 @@ msgstr ""
 msgid " and "
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:212
+#: mods/unified_inventory/internal.lua:216
 msgid "Scroll categories left"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:225
+#: mods/unified_inventory/internal.lua:229
 msgid "Scroll categories right"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:254
+#: mods/unified_inventory/internal.lua:258
 msgid "Search"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:262
+#: mods/unified_inventory/internal.lua:266
 msgid "Reset search and display everything"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:269
+#: mods/unified_inventory/internal.lua:291
+msgid "Sort by Name, A-Z"
+msgstr ""
+
+#: mods/unified_inventory/internal.lua:298
+#: mods/unified_inventory/internal.lua:319
 msgid "Filter"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:282
+#: mods/unified_inventory/internal.lua:312
+msgid "Sort by Item ID (mod:item)"
+msgstr ""
+
+#: mods/unified_inventory/internal.lua:332
 msgid "First page"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:283
+#: mods/unified_inventory/internal.lua:333
 msgid "Back three pages"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:284
+#: mods/unified_inventory/internal.lua:334
 msgid "Back one page"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:285
+#: mods/unified_inventory/internal.lua:335
 msgid "Forward one page"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:286
+#: mods/unified_inventory/internal.lua:336
 msgid "Forward three pages"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:287
+#: mods/unified_inventory/internal.lua:337
 msgid "Last page"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:313
+#: mods/unified_inventory/internal.lua:363
 msgid "No matching items"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:314
+#: mods/unified_inventory/internal.lua:364
 msgid "No matches."
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:370
+#: mods/unified_inventory/internal.lua:420
 msgid "Page"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:371
+#: mods/unified_inventory/internal.lua:421
 msgid "@1 of @2"
 msgstr ""
 
-#: mods/unified_inventory/internal.lua:515
+#: mods/unified_inventory/internal.lua:600
 msgid "Unified Inventory: Your game version is too old and does not support the GUI requirements. You might experience visual issues."
 msgstr ""
 
@@ -160,7 +169,7 @@ msgid "Crafting Grid"
 msgstr ""
 
 #: mods/unified_inventory/register.lua:68
-#: mods/unified_inventory/register.lua:230
+#: mods/unified_inventory/register.lua:247
 msgid "Crafting Guide"
 msgstr ""
 
@@ -190,62 +199,66 @@ msgstr ""
 msgid "Refill"
 msgstr ""
 
-#: mods/unified_inventory/register.lua:175
+#: mods/unified_inventory/register.lua:155
+msgid "Drop an item here to look up its recipes."
+msgstr ""
+
+#: mods/unified_inventory/register.lua:192
 msgid "Any item belonging to the @1 group"
 msgstr ""
 
-#: mods/unified_inventory/register.lua:177
+#: mods/unified_inventory/register.lua:194
 msgid "Any item belonging to the groups @1"
 msgstr ""
 
-#: mods/unified_inventory/register.lua:195
+#: mods/unified_inventory/register.lua:212
 msgid "No recipes"
 msgstr ""
 
-#: mods/unified_inventory/register.lua:196
+#: mods/unified_inventory/register.lua:213
 msgid "No usages"
 msgstr ""
 
-#: mods/unified_inventory/register.lua:199
+#: mods/unified_inventory/register.lua:216
 msgid "Result"
 msgstr ""
 
-#: mods/unified_inventory/register.lua:200
+#: mods/unified_inventory/register.lua:217
 msgid "Ingredient"
 msgstr ""
 
-#: mods/unified_inventory/register.lua:203
+#: mods/unified_inventory/register.lua:220
 msgid "Show next recipe"
 msgstr ""
 
-#: mods/unified_inventory/register.lua:204
+#: mods/unified_inventory/register.lua:221
 msgid "Show next usage"
 msgstr ""
 
-#: mods/unified_inventory/register.lua:207
+#: mods/unified_inventory/register.lua:224
 msgid "Show previous recipe"
 msgstr ""
 
-#: mods/unified_inventory/register.lua:208
+#: mods/unified_inventory/register.lua:225
 msgid "Show previous usage"
 msgstr ""
 
-#: mods/unified_inventory/register.lua:244
+#: mods/unified_inventory/register.lua:261
 msgid "@1 (@2)"
 msgstr ""
 
-#: mods/unified_inventory/register.lua:283
+#: mods/unified_inventory/register.lua:300
 msgid "Give me:"
 msgstr ""
 
-#: mods/unified_inventory/register.lua:403
+#: mods/unified_inventory/register.lua:420
 msgid "This recipe is too@nlarge to be displayed."
 msgstr ""
 
-#: mods/unified_inventory/register.lua:413
+#: mods/unified_inventory/register.lua:430
 msgid "To craft grid:"
 msgstr ""
 
-#: mods/unified_inventory/register.lua:426
+#: mods/unified_inventory/register.lua:443
 msgid "All"
 msgstr ""

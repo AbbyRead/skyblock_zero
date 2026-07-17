@@ -624,7 +624,7 @@ core.register_node("pipeworks:autocrafter", {
         local processor_stack = inv:get_stack("processor", 1)
 
         if processor_stack:is_empty() then
-            meta:set_string("infotext", "No crafting processor.")
+            meta:set_string("infotext", S("No crafting processor."))
             return 0
         end
 
@@ -632,7 +632,7 @@ core.register_node("pipeworks:autocrafter", {
         local stats = sbz_api.crafting_processor_stats[item_name]
 
         if not stats then
-            meta:set_string("infotext", "This item is not a crafting processor.")
+            meta:set_string("infotext", S("This item is not a crafting processor."))
             return 0
         end
 
@@ -640,7 +640,7 @@ core.register_node("pipeworks:autocrafter", {
         local power_demand = stats.power
 
         if supply < power_demand then
-            meta:set_string("infotext", "Not enough power (" .. supply .. "/" .. power_demand .. ")")
+            meta:set_string("infotext", S("Not enough power (@1/@2)", supply, power_demand))
             return 0
         end
 

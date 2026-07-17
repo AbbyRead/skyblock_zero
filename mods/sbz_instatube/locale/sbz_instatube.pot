@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -17,6 +17,10 @@ msgstr ""
 
 #: mods/sbz_instatube/init.lua:311
 msgid "Instatube"
+msgstr ""
+
+#: mods/sbz_instatube/init.lua:314
+msgid "Deliver items in record time! (Also less lag and less weird behavior!)"
 msgstr ""
 
 #: mods/sbz_instatube/init.lua:358
@@ -43,35 +47,39 @@ msgstr ""
 msgid "Teleport Instatube"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:708
+#: mods/sbz_instatube/init.lua:629
+msgid "Links to all teleport tubes in a channel at once."
+msgstr ""
+
+#: mods/sbz_instatube/init.lua:710
 msgid "Randomized Input Instatube"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:753
+#: mods/sbz_instatube/init.lua:755
 msgid "Cycling Input Instatube"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:858
+#: mods/sbz_instatube/init.lua:860
 msgid "Something went wrong."
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:863
+#: mods/sbz_instatube/init.lua:865
 msgid "That network no longer exists"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:888
+#: mods/sbz_instatube/init.lua:890
 msgid "The network you were looking at no longer exists"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:916
+#: mods/sbz_instatube/init.lua:918
 msgid "Instatube Debug Tool"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:918
+#: mods/sbz_instatube/init.lua:920
 msgid "Shows all machines connected to instatube"
 msgstr ""
 
-#: mods/sbz_instatube/init.lua:928
+#: mods/sbz_instatube/init.lua:930
 msgid "No instatube networks found."
 msgstr ""
 

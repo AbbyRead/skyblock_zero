@@ -1,4 +1,6 @@
 ---@type core.HTTPApiTable
+local S = core.get_translator("sbz_luacontroller_devices")
+
 local http = ...
 
 -- i rewrote it so it no longer uses code from digistuff
@@ -9,9 +11,9 @@ local is_priv_locked = settings:get_bool("sbz_nic_priv_locked", true)
 
 -- formerly known as nic
 core.register_node("sbz_luacontroller_devices:nic", {
-    description = "HTTP Interface Controller",
+    description = S("HTTP Interface Controller"),
     info_extra = {
-        "Allows the luacontroller to make HTTP requests.",
+        S("Allows the luacontroller to make HTTP requests."),
         "<Server setting> Priv Locked: " .. (is_priv_locked and "yes" or "no"),
     },
 
@@ -48,7 +50,7 @@ core.register_node("sbz_luacontroller_devices:nic", {
         if is_priv_locked then -- not perfect priv locking but whatever im sure it wont matter
             if core.check_player_privs(placer, "nic_user") == false then
                 core.remove_node(pos)
-                core.chat_send_player(placer:get_player_name(), "You don't have the nic_user priv!")
+                core.chat_send_player(placer:get_player_name(), S("You don't have the @1 priv!", "nic_user"))
             end
         end
     end,

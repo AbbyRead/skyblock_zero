@@ -1,3 +1,5 @@
+local S = core.get_translator("sbz_power")
+
 function sbz_power.round_power(n)
     return math.round(n * 100) / 100
 end
@@ -169,7 +171,7 @@ function sbz_api.liquid_storage_fs(has, max)
             0,
             5,
             5,
-            "Liquid Storage",
+            S("Liquid Storage"),
             ""
         )
 end
@@ -312,6 +314,6 @@ function sbz_api.creative_pump_fs(player, liquid_list, selected_liquid, flow, is
         pipe_w,
         pipe_h,
         "creative_pump_pipe.png",
-        is_open ~= 0 and "Turn off" or "Turn on"
+        is_open ~= 0 and S("Turn off") or S("Turn on")
     )
 end

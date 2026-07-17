@@ -448,7 +448,7 @@ core.register_node(
         sunlight_propagates = true,
         groups = { matter = 1, transparent = 1, explody = 100, charged = 1 },
         sounds = sbz_audio.glass(),
-        info_extra = { "Recipe requires razorgrass, but it returns it back once you've crafted with it." },
+        info_extra = { S("Recipe requires razorgrass, but it returns it back once you've crafted with it.") },
     })
 )
 

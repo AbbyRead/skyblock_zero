@@ -402,7 +402,7 @@ core.register_node("sbz_area_containers:room_container", {
             sbz_room_containers.room_container_links[id] = core.hash_node_position(pos)
             meta:set_int("id", id)
         else
-            meta:set_string("infotext", "Something went wrong when creating the room, so this points to nothing")
+            meta:set_string("infotext", S("Something went wrong when creating the room, so this points to nothing"))
         end
     end,
     on_rightclick = function(pos, _, clicker)

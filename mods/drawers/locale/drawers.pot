@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -15,15 +15,23 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: mods/drawers/api.lua:91 mods/drawers/visuals.lua:514
+#: mods/drawers/api.lua:91 mods/drawers/visuals.lua:555
 msgid "Empty"
 msgstr ""
 
-#: mods/drawers/api.lua:544
-msgid "Refreshes nearby drawer contents' visual indicators.\n"
+#: mods/drawers/api.lua:542
+msgid ""
+"Refreshes nearby drawer contents' visual indicators.\n"
+"Should not be necessary except to update in bulk on an old save.\n"
+"Issues: github.com/ChefZander/skyblock_zero/issues\n"
+"Discussion: @1"
 msgstr ""
 
-#: mods/drawers/controller.lua:53 mods/drawers/controller.lua:373
+#: mods/drawers/api.lua:566
+msgid "Restored @1 drawers in @2 ms."
+msgstr ""
+
+#: mods/drawers/controller.lua:53 mods/drawers/controller.lua:368
 msgid "Drawer Controller"
 msgstr ""
 

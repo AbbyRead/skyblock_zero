@@ -3,7 +3,7 @@ local S = core.get_translator("sbz_runes")
 core.register_craftitem("sbz_runes:meteoric_rune", {
     description = S("¤ Meteoric Rune\n") .. core.colorize(
         "#00FFFF",
-        "Cosmetic: Surrounds you with meteorite particles."
+        S("Cosmetic: Surrounds you with meteorite particles.")
     ) .. "\n" .. core.colorize("#BF00FF", "1/100k chance when breaking Meteoric Matter."),
     inventory_image = "meteoric_rune.png",
     stack_max = 1,
@@ -12,8 +12,8 @@ core.register_craftitem("sbz_runes:meteoric_rune", {
 core.register_craftitem("sbz_runes:core_rune", {
     description = S("¤ Core Rune\n") .. core.colorize(
         "#00FFFF",
-        "Cosmetic: Surrounds you with core particles like The Core."
-    ) .. "\n" .. core.colorize("#BF00FF", "1/10m chance when punching The Core."),
+        S("Cosmetic: Surrounds you with core particles like The Core.")
+    ) .. "\n" .. core.colorize("#BF00FF", S("1/10m chance when punching The Core.")),
     inventory_image = "core_rune.png",
     stack_max = 1,
 })
@@ -21,26 +21,26 @@ core.register_craftitem("sbz_runes:core_rune", {
 core.register_craftitem("sbz_runes:firework_rune", {
     description = S("¤ Firework Rune\n") .. core.colorize(
         "#00FFFF",
-        "Cosmetic: Occasionally fires off firework rockets on it's own."
-    ) .. "\n" .. core.colorize("#BF00FF", "1/1m chance when firing off a firework rocket."),
+        S("Cosmetic: Occasionally fires off firework rockets on it's own.")
+    ) .. "\n" .. core.colorize("#BF00FF", S("1/1m chance when firing off a firework rocket.")),
     inventory_image = "firework_rune.png",
     stack_max = 1,
 })
 
 core.register_craftitem("sbz_runes:halo_rune", {
     description = S("¤ Halo Rune\n")
-        .. core.colorize("#00FFFF", "Cosmetic: A divine ring of light floats above you.")
+        .. core.colorize("#00FFFF", S("Cosmetic: A divine ring of light floats above you."))
         .. "\n"
-        .. core.colorize("#BF00FF", "1/10m chance when punching a Colorium Emitter."),
+        .. core.colorize("#BF00FF", S("1/10m chance when punching a Colorium Emitter.")),
     inventory_image = "halo_rune.png",
     stack_max = 1,
 })
 
 core.register_craftitem("sbz_runes:singularity_rune", {
     description = S("¤ Singularity Rune\n")
-        .. core.colorize("#00FFFF", "Cosmetic: Reality bends around you.")
+        .. core.colorize("#00FFFF", S("Cosmetic: Reality bends around you."))
         .. "\n"
-        .. core.colorize("#BF00FF", "1/50k chance when falling into the Void."),
+        .. core.colorize("#BF00FF", S("1/50k chance when falling into the Void.")),
     inventory_image = "singularity_rune.png",
     stack_max = 1,
 })

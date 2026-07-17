@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -15,22 +15,26 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: mods/sbz_area_containers/init.lua:168
+#: mods/sbz_area_containers/init.lua:195
 #, lua-format
 msgid "You may only have %s areas"
 msgstr ""
 
-#: mods/sbz_area_containers/init.lua:320
+#: mods/sbz_area_containers/init.lua:434
 msgid "Room Container Entry Point"
 msgstr ""
 
-#: mods/sbz_area_containers/init.lua:322
+#: mods/sbz_area_containers/init.lua:436
 msgid ""
 "This block decides where you spawn in a room.\n"
 "Right-click to exit a room.\n"
 "If you have multiple of these in a room, one of them will be chosen."
 msgstr ""
 
-#: mods/sbz_area_containers/init.lua:342
+#: mods/sbz_area_containers/init.lua:456
 msgid "Room Container"
+msgstr ""
+
+#: mods/sbz_area_containers/init.lua:484
+msgid "Something went wrong when creating the room, so this points to nothing"
 msgstr ""

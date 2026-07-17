@@ -311,7 +311,7 @@ core.register_node(
         description = S("Instatube"),
         sounds = sbz_audio.glass(),
         connects_to = { "sbz_instatube:instant_tube", "group:tubedevice", "pipeworks:automatic_filter_injector" },
-        info_extra = { "Deliver items in record time! (Also less lag and less weird behavior!)" },
+        info_extra = { S("Deliver items in record time! (Also less lag and less weird behavior!)") },
         connect_sides = { "top", "bottom", "front", "left", "back", "right" },
         paramtype2 = "color",
         light_source = 5,
@@ -626,7 +626,7 @@ core.register_node(
     unifieddyes.def({
         description = S("Teleport Instatube"),
         sounds = sbz_audio.glass(),
-        info_extra = { "Links to all teleport tubes in a channel at once." },
+        info_extra = { S("Links to all teleport tubes in a channel at once.") },
         connects_to = { "group:tubedevice", "pipeworks:automatic_filter_injector" },
         connect_sides = { "top", "bottom", "front", "left", "back", "right" },
         paramtype2 = "color",

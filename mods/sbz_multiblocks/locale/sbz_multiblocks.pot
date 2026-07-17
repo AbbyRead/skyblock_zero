@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -19,22 +19,8 @@ msgstr ""
 msgid "Blast Furnace"
 msgstr ""
 
-#: mods/sbz_multiblocks/blast_furnace.lua:49
-#: mods/sbz_multiblocks/blast_furnace.lua:249
-#: mods/sbz_multiblocks/blast_furnace.lua:261
-msgid "Regular"
-msgstr ""
-
 #: mods/sbz_multiblocks/blast_furnace.lua:176
 msgid "Blast Furnace Controller"
-msgstr ""
-
-#: mods/sbz_multiblocks/blast_furnace.lua:245
-msgid "Alloyer"
-msgstr ""
-
-#: mods/sbz_multiblocks/blast_furnace.lua:247
-msgid "Blast"
 msgstr ""
 
 #: mods/sbz_multiblocks/blast_furnace.lua:400
@@ -53,6 +39,19 @@ msgstr ""
 msgid "Blast Furnace Power Port"
 msgstr ""
 
+#: mods/sbz_multiblocks/blast_furnace.lua:487
+msgid "Powering @1 heaters, and consuming @2Cj, 5Cj per heater"
+msgstr ""
+
+#: mods/sbz_multiblocks/blast_furnace.lua:495
+msgid "Furnace is idle."
+msgstr ""
+
+#: mods/sbz_multiblocks/blast_furnace.lua:507
+#: mods/sbz_multiblocks/giga_crusher.lua:378
+msgid "Not linked"
+msgstr ""
+
 #: mods/sbz_multiblocks/blast_furnace.lua:519
 msgid "Blast Furnace Item Input"
 msgstr ""
@@ -65,36 +64,93 @@ msgstr ""
 msgid "Blast Furnace Item Output"
 msgstr ""
 
-#: mods/sbz_multiblocks/init.lua:72
+#: mods/sbz_multiblocks/giga_crusher.lua:129
+msgid "Crusher Controller"
+msgstr ""
+
+#: mods/sbz_multiblocks/giga_crusher.lua:275
+msgid "Crusher Casing"
+msgstr ""
+
+#: mods/sbz_multiblocks/giga_crusher.lua:281
+msgid "Sturdy housing for a crusher."
+msgstr ""
+
+#: mods/sbz_multiblocks/giga_crusher.lua:299
+msgid "Crusher Motor"
+msgstr ""
+
+#: mods/sbz_multiblocks/giga_crusher.lua:324
+msgid "Crusher Power Port"
+msgstr ""
+
+#: mods/sbz_multiblocks/giga_crusher.lua:358
+msgid "Powering @1 motors, consuming @2Cj, @3Cj per motor"
+msgstr ""
+
+#: mods/sbz_multiblocks/giga_crusher.lua:366
+msgid "Crusher is idle."
+msgstr ""
+
+#: mods/sbz_multiblocks/giga_crusher.lua:391
+msgid "Crusher Item Input"
+msgstr ""
+
+#: mods/sbz_multiblocks/giga_crusher.lua:393
+msgid "Items sent here go straight into the crusher's input slot."
+msgstr ""
+
+#: mods/sbz_multiblocks/giga_crusher.lua:460
+msgid "Crusher Item Output"
+msgstr ""
+
+#: mods/sbz_multiblocks/init.lua:73
 msgid "Congratulations! You got a very rare error, are you proud of yourself... for trying to form a multiblock in un-generated terrain/world border hoping it would crash the game"
 msgstr ""
 
-#: mods/sbz_multiblocks/init.lua:96 mods/sbz_multiblocks/init.lua:104
+#: mods/sbz_multiblocks/init.lua:98 mods/sbz_multiblocks/init.lua:106
 msgid "At the position: "
 msgstr ""
 
-#: mods/sbz_multiblocks/init.lua:124
+#: mods/sbz_multiblocks/init.lua:126
 msgid "Cannot wallshare with "
 msgstr ""
 
-#: mods/sbz_multiblocks/init.lua:137
+#: mods/sbz_multiblocks/init.lua:142
 msgid "You have to have at least "
 msgstr ""
 
-#: mods/sbz_multiblocks/init.lua:142
+#: mods/sbz_multiblocks/init.lua:147
 msgid "You can only have "
 msgstr ""
 
-#: mods/sbz_multiblocks/init.lua:232
+#: mods/sbz_multiblocks/init.lua:238
 msgid "Build out a multiblock controller's build plan"
+msgstr ""
+
+#: mods/sbz_multiblocks/init.lua:261
+msgid "Done (But this doesn't guarantee a valid multiblock.)"
+msgstr ""
+
+#: mods/sbz_multiblocks/init.lua:263
+msgid "That node isn't a multiblock controller"
 msgstr ""
 
 #: mods/sbz_multiblocks/large_liquid_storage.lua:147
 msgid "Large Liquid Storage Controller"
 msgstr ""
 
+#: mods/sbz_multiblocks/large_liquid_storage.lua:215
+#: mods/sbz_multiblocks/large_liquid_storage.lua:233
+msgid "Waiting for a liquid..."
+msgstr ""
+
 #: mods/sbz_multiblocks/large_liquid_storage.lua:250
 msgid "Large Liquid Storage Casing"
+msgstr ""
+
+#: mods/sbz_multiblocks/large_liquid_storage.lua:258
+msgid "Or \"Dark Stained Colorium Glass\" If you are into decorating"
 msgstr ""
 
 #: mods/sbz_multiblocks/large_liquid_storage.lua:276

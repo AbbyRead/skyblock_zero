@@ -72,19 +72,19 @@ sbz_api.register_stateful_machine(
             if fields.light_level then
                 local light_level = tonumber(fields.light_level)
                 if not light_level or core.is_nan(light_level) then
-                    return sbz_api.displayDialogLine(name, "Light level needs to be a number")
+                    return sbz_api.displayDialogLine(name, S("Light level needs to be a number"))
                 end
                 if light_level < 0 then
-                    return sbz_api.displayDialogLine(name, "Light level needs to be above zero.")
+                    return sbz_api.displayDialogLine(name, S("Light level needs to be above zero."))
                 end
-                if light_level > 14 then return sbz_api.displayDialogLine(name, "Light level needs to be below 14.") end
+                if light_level > 14 then return sbz_api.displayDialogLine(name, S("Light level needs to be below 14.")) end
                 light_level = math.floor(light_level)
                 meta:set_int("light_level", light_level)
             end
             if fields.operation then
                 local operation = fields.operation
                 local index = index_by_operations[operation]
-                if not index then return sbz_api.displayDialogLine(name, "You hacker you") end
+                if not index then return sbz_api.displayDialogLine(name, S("You hacker, you")) end
                 local new_index = index + 1
                 local new_operation = operations_by_index[new_index]
                 if not new_operation then
@@ -98,7 +98,7 @@ sbz_api.register_stateful_machine(
         action_subtick = function(pos, _, meta)
             meta:set_string("infotext", "")
             local links = core.deserialize(meta:get_string("links"))
-            local links_errmsg = 'Light sensor needs an "A" link, that link is the target node.'
+            local links_errmsg = S('Light sensor needs an "A" link, that link is the target node.')
             if not links then
                 meta:set_string("infotext", links_errmsg)
                 return 0
@@ -216,7 +216,7 @@ sbz_api.register_stateful_machine(
                 if not node_def then
                     return sbz_api.displayDialogLine(
                         name,
-                        "Needs to be a known node name, usually in format of my_mod:my_node"
+                        S("Needs to be a known node name, usually in format of my_mod:my_node")
                     )
                 end
                 meta:set_string("node_type", node_type)
@@ -226,7 +226,7 @@ sbz_api.register_stateful_machine(
         action_subtick = function(pos, _, meta)
             meta:set_string("infotext", "")
             local links = core.deserialize(meta:get_string("links"))
-            local links_errmsg = 'Node sensor needs an "A" link, that link is the target node.'
+            local links_errmsg = S('Node sensor needs an "A" link, that link is the target node.')
             if not links then
                 meta:set_string("infotext", links_errmsg)
                 return 0

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-13 03:15-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -79,19 +79,19 @@ msgstr ""
 msgid "Snow layer"
 msgstr ""
 
-#: mods/sbz_planets/planet_nodes.lua:225
+#: mods/sbz_planets/planet_nodes.lua:264
 msgid "Snowball"
 msgstr ""
 
-#: mods/sbz_planets/planet_nodes.lua:230
+#: mods/sbz_planets/planet_nodes.lua:281
 msgid "Colorium Core Piece - Deprecated"
 msgstr ""
 
-#: mods/sbz_planets/planet_nodes.lua:241
+#: mods/sbz_planets/planet_nodes.lua:292
 msgid "Not Water"
 msgstr ""
 
-#: mods/sbz_planets/planet_nodes.lua:267
+#: mods/sbz_planets/planet_nodes.lua:318
 msgid "Mapgen Sapling (I guess you just got an instant sapling. lol.)"
 msgstr ""
 
@@ -107,10 +107,26 @@ msgstr ""
 msgid "You must be holding a warp crystal for this to work."
 msgstr ""
 
-#: mods/sbz_planets/planet_teleporter.lua:28
+#: mods/sbz_planets/planet_teleporter.lua:27
 msgid "Oops, the crystal broke, please insert another one. [What actually happened was that the planet teleporter tried to teleport you out of this world. Hello if you are seeing this - you must be very lucky.]"
 msgstr ""
 
-#: mods/sbz_planets/planet_teleporter.lua:38
+#: mods/sbz_planets/planet_teleporter.lua:36
 msgid "You have been teleported to the planet. Please wait and fall a bit."
+msgstr ""
+
+#: mods/sbz_planets/planet_types.lua:52
+msgid "Dwarf Planet"
+msgstr ""
+
+#: mods/sbz_planets/planet_types.lua:83
+msgid "Dead Planet"
+msgstr ""
+
+#: mods/sbz_planets/planet_types.lua:202
+msgid "Ice Planet"
+msgstr ""
+
+#: mods/sbz_planets/planet_types.lua:354
+msgid "Colorium Planet"
 msgstr ""

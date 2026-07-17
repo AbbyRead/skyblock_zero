@@ -11,7 +11,7 @@ function sbz_power.register_battery(name, def)
     def.action = def.action
         or function(pos, node, meta, supply, demand)
             local current_power = meta:get_int("power")
-            meta:set_string("infotext", string.format("Battery: %s power", sbz_api.format_power(current_power, max)))
+            meta:set_string("infotext", string.format(S("Battery: %s power"), sbz_api.format_power(current_power, max)))
             meta:set_string("formspec", "")
         end
     if not def.no_battery_formspec then
@@ -101,7 +101,7 @@ local function set_tp_battery_formspec(pos)
     local meta = core.get_meta(pos)
     --local channel = meta:get_string("channel")
     local help_text = core.formspec_escape(
-        "Channels are public by default"
+        S("Channels are public by default")
             .. "\n"
             .. "Use <player>:<player>:<player>:<channel> \n To limit the channel to the set of players given"
     )
@@ -109,13 +109,13 @@ local function set_tp_battery_formspec(pos)
     local formspec = "formspec_version[2]size[8,4.4]"
         .. "image[0.5,0.3;1,1;warp_crystal.png]"
         .. "label[1.75,0.8;"
-        .. "Teleporting Battery"
+        .. S("Teleporting Battery")
         .. "]"
         .. "field[0.5,1.7;5,0.8;channel;"
         .. "Channel"
         .. ";${channel}]"
         .. "field[5,0.5;2.5,0.8;maxpower;"
-        .. "Power limit in Cj"
+        .. S("Power limit in Cj")
         .. ";${maxpower}]"
         .. "button_exit[5.5,1.7;2,0.8;save;"
         .. "Save"
@@ -155,7 +155,7 @@ sbz_power.register_battery("sbz_power:teleport_battery", {
     action = function(pos, node, meta, supply, demand)
         local current_power = storage:get_int(meta:get_string("channel"))
         local max = meta:get_int("maxpower")
-        meta:set_string("infotext", string.format("Battery: %s power", sbz_api.format_power(current_power, max)))
+        meta:set_string("infotext", string.format(S("Battery: %s power"), sbz_api.format_power(current_power, max)))
         set_tp_battery_formspec(pos)
     end,
     on_receive_fields = function(pos, formname, fields, player)
@@ -163,18 +163,18 @@ sbz_power.register_battery("sbz_power:teleport_battery", {
         if fields.save == "Save" or fields.key_enter == "true" then
             if tonumber(fields.maxpower) == nil then
                 if fields.maxpower ~= "" then
-                    core.chat_send_player(player:get_player_name(), "This field only accepts numbers.")
+                    core.chat_send_player(player:get_player_name(), S("This field only accepts numbers."))
                 end
                 meta:set_int("maxpower", 10000)
             else
                 if tonumber(fields.maxpower) > 10000 then
                     core.chat_send_player(
                         player:get_player_name(),
-                        "The power limit it too high. Try setting it lower."
+                        S("The power limit it too high. Try setting it lower.")
                     )
                 else
                     if tonumber(fields.maxpower) < 0 then
-                        core.chat_send_player(player:get_player_name(), "Please input a positive number.")
+                        core.chat_send_player(player:get_player_name(), S("Please input a positive number."))
                     else
                         meta:set_int("maxpower", tonumber(fields.maxpower))
                     end
@@ -195,17 +195,17 @@ sbz_power.register_battery("sbz_power:teleport_battery", {
                 if username_flag ~= index and username_flag ~= -1 or index == 1 then
                     meta:set_string("channel", fields.channel)
                 elseif fields.channel == "" then
-                    core.chat_send_player(player:get_player_name(), "The channel can't be blank.")
+                    core.chat_send_player(player:get_player_name(), S("The channel can't be blank."))
                 else
                     core.chat_send_player(
                         player:get_player_name(),
-                        "Sorry, receiving from this channel is reserved, try another one."
+                        S("Sorry, receiving from this channel is reserved, try another one.")
                     )
                 end
             else
                 core.chat_send_player(
                     player:get_player_name(),
-                    "The power party can't be this big (you can't input more then 256 characters)"
+                    S("The power party can't be this big (you can't input more then 256 characters)")
                 )
             end
         end
@@ -264,14 +264,14 @@ end
 core.register_node("sbz_power:creative_battery", {
     description = S("Creative Power Generating Battery"),
     sounds = sbz_audio.matter(),
-    info_extra = 'It never runs out of power... useful for when you need to not have noise in your "Supply" statistic in the switching station.',
+    info_extra = S("It never runs out of power... useful for when you need to not have noise in your \"Supply\" statistic in the switching station."),
     tiles = { { name = "creative_battery_power_gen.png", animation = { type = "vertical_frames", length = 0.5 } } },
     groups = { creative = 1, sbz_battery = 1, sbz_machine = 1, pipe_conducts = 1, pipe_connects = 1, matter = 3 },
     battery_max = 10 ^ 9, -- G
     action = function(pos, node, meta, supply, demand)
         local current_power = meta:get_int("power")
         meta:set_int("power", 10 ^ 9)
-        meta:set_string("infotext", "Creative Power Generating Battery")
+        meta:set_string("infotext", S("Creative Power Generating Battery"))
     end,
 })
 

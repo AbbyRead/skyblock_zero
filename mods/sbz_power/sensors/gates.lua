@@ -15,12 +15,12 @@ local function simple_lgate_action(f)
         meta:set_string("infotext", "")
         local links = core.deserialize(meta:get_string("links"))
         if not links then
-            meta:set_string("infotext", 'Needs to be connected with machine linker, make one link with the name "A"')
+            meta:set_string("infotext", S('Needs to be connected with machine linker, make one link with the name "A"'))
             return 0
         end
 
         if not links.A or (links.A and not links.A[1]) then
-            meta:set_string("infotext", 'Needs an "A" link.')
+            meta:set_string("infotext", S('Needs an "A" link.'))
             return 0
         end
 
@@ -103,16 +103,16 @@ local function lgate_action(func)
         if not links then
             meta:set_string(
                 "infotext",
-                'Needs to be connected with machine linker, make one link with the name "A" and one link with the name "B"'
+                S('Needs to be connected with machine linker, make one link with the name "A" and one link with the name "B"')
             )
             return 0
         end
         if not links.A or (links.A and not links.A[1]) then
-            meta:set_string("infotext", 'Needs an "A" link.')
+            meta:set_string("infotext", S('Needs an "A" link.'))
             return 0
         end
         if not links.B or (links.B and not links.B[1]) then
-            meta:set_string("infotext", 'Needs a "B" link.')
+            meta:set_string("infotext", S('Needs a "B" link.'))
             return 0
         end
         local state1 = sbz_api.is_on(links.A[1])
@@ -319,17 +319,17 @@ sbz_api.register_stateful_machine(
             if not links then
                 meta:set_string(
                     "infotext",
-                    'Needs to be connected with machine linker, make one link with the name "A" and "B"'
+                    S('Needs to be connected with machine linker, make one link with the name "A" and "B"')
                 )
                 return 0
             end
 
             if not links.A or (links.A and not links.A[1]) then
-                meta:set_string("infotext", 'Needs an "A" link.')
+                meta:set_string("infotext", S('Needs an "A" link.'))
                 return 0
             end
             if not links.B or (links.B and not links.B[1]) then
-                meta:set_string("infotext", 'Needs a "B" link.')
+                meta:set_string("infotext", S('Needs a "B" link.'))
                 return 0
             end
 

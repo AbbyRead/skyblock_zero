@@ -532,7 +532,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
     output_inv = "output",
     action = function(pos, node, meta, supply, demand)
         if supply < demand + power_needed then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return power_needed, false
         end
 
@@ -554,20 +554,20 @@ listring[current_player;main]listring[context;input]listring[current_player;main
             end
         end
         if num_tree_cores > 1 then
-            meta:set_string("infotext", "Too many unique tree cores")
+            meta:set_string("infotext", S("Too many unique tree cores"))
             return 0, false
         end
         if num_tree_cores == 0 then
-            meta:set_string("infotext", "Need 1 tree core")
+            meta:set_string("infotext", S("Need 1 tree core"))
             return 0, false
         end
         if num_saplings == 0 then
-            meta:set_string("infotext", "Need saplings")
+            meta:set_string("infotext", S("Need saplings"))
             return 0, false
         end
         local deserialized_dna = core.deserialize(dna)
         if not deserialized_dna then
-            meta:set_string("infotext", "Corrupted dna (how did you do this?)")
+            meta:set_string("infotext", S("Corrupted dna (how did you do this?)"))
             return 0, false
         end
         local new_sapling_stack = ItemStack(sapling_stack)
@@ -581,7 +581,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
         )
         new_sapling_stack:set_count(1)
         if not inv:room_for_item("output", new_sapling_stack) then
-            meta:set_string("infotext", "No room in output.")
+            meta:set_string("infotext", S("No room in output."))
             return 0, false
         end
         -- ok... enough checks

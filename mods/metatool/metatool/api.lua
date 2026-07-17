@@ -2,6 +2,8 @@
 -- Global namespace metatool contains core functions and stored data
 --
 
+local S = core.get_translator("metatool")
+
 local S = metatool.S
 
 -- Metatool registered tools
@@ -41,7 +43,7 @@ end
 local function register_metatool_item(itemname, definition)
     if not itemname then return end
 
-    local description = definition.description or "Weird surprise MetaTool, let's roll the dice..."
+    local description = definition.description or S("Weird surprise MetaTool, let's roll the dice...")
     local texture = definition.texture or "metatool_wand.png"
     local craft_count = definition.craft_count or 1
     local stack_max = definition.stack_max or 99
@@ -250,7 +252,7 @@ function metatool:on_use(toolname, itemstack, player, pointed_thing)
 
     if self.privileged_tools[toolname] then
         if not metatool.check_privs(player, tool.privs) then
-            core.chat_send_player(player:get_player_name(), "You are not allowed to use this tool.")
+            core.chat_send_player(player:get_player_name(), S("You are not allowed to use this tool."))
             return remove_uncraftable_tool(player, tool)
         end
     end

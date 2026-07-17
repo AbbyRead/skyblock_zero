@@ -278,9 +278,9 @@ sbz_api.validate_theme_config_input = function(value_def, value)
     if value_type == "int" then
         local value_min, value_max = value_def.type[2], value_def.type[3]
         value = tonumber(value)
-        if not value then return false, "Value needs to be a number" end
+        if not value then return false, S("Value needs to be a number") end
         if value ~= math.floor(value) then
-            return false, "Value is an integer, meaning that it can't have a decimal part"
+            return false, S("Value is an integer, meaning that it can't have a decimal part")
         end
         if value > value_max then return false, "Value too large, max value: " .. value_max end
         if value < value_min then return false, "Value too small, min value: " .. value_min end

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -21,6 +21,20 @@ msgstr ""
 
 #: mods/sbz_chem/alloy_furnace.lua:32
 msgid "Simple Alloy Furnace"
+msgstr ""
+
+#: mods/sbz_chem/alloy_furnace.lua:77 mods/sbz_chem/centrifuge.lua:177
+#: mods/sbz_chem/compressor.lua:72 mods/sbz_chem/crusher.lua:106
+#: mods/sbz_chem/crystal_grower.lua:109 mods/sbz_chem/decay_accel.lua:97
+#: mods/sbz_chem/engraver.lua:68 mods/sbz_chem/hpef.lua:66
+#: mods/sbz_chem/melter_cooler.lua:103 mods/sbz_chem/melter_cooler.lua:211
+#: mods/sbz_chem/pebble_enhancer.lua:61
+msgid "Not enough power"
+msgstr ""
+
+#: mods/sbz_chem/alloy_furnace.lua:89 mods/sbz_chem/crusher.lua:136
+#: mods/sbz_chem/decay_accel.lua:112
+msgid "Output inventory full"
 msgstr ""
 
 #: mods/sbz_chem/centrifuge.lua:5
@@ -71,12 +85,40 @@ msgstr ""
 msgid "Decay Accelerating"
 msgstr ""
 
+#: mods/sbz_chem/elements.lua:26
+msgid "Powder"
+msgstr ""
+
+#: mods/sbz_chem/elements.lua:37
+msgid "Ingot"
+msgstr ""
+
+#: mods/sbz_chem/elements.lua:56
+msgid "Block"
+msgstr ""
+
+#: mods/sbz_chem/elements.lua:71
+msgid "Fluid Source"
+msgstr ""
+
+#: mods/sbz_chem/elements.lua:124
+msgid "Fluid Flowing"
+msgstr ""
+
+#: mods/sbz_chem/elements.lua:176
+msgid "Fluid Cell"
+msgstr ""
+
 #: mods/sbz_chem/engraver.lua:15
 msgid "Engraving"
 msgstr ""
 
 #: mods/sbz_chem/engraver.lua:21
 msgid "Engraver"
+msgstr ""
+
+#: mods/sbz_chem/engraver.lua:71
+msgid "Engraving... Using 3400Cj"
 msgstr ""
 
 #: mods/sbz_chem/fluids.lua:37
@@ -111,12 +153,28 @@ msgstr ""
 msgid "Melts blocks into liquids"
 msgstr ""
 
+#: mods/sbz_chem/melter_cooler.lua:119
+msgid "Cannot melt, there is already @1 in the melter, have one melter for each metal."
+msgstr ""
+
+#: mods/sbz_chem/melter_cooler.lua:136
+msgid "Melting - Inside: @1 @2"
+msgstr ""
+
 #: mods/sbz_chem/melter_cooler.lua:155
 msgid "Cooler"
 msgstr ""
 
 #: mods/sbz_chem/melter_cooler.lua:156
 msgid "Cools down liquids into blocks"
+msgstr ""
+
+#: mods/sbz_chem/melter_cooler.lua:219
+msgid "There is nothing to cool"
+msgstr ""
+
+#: mods/sbz_chem/melter_cooler.lua:240
+msgid "Cooling - Inside: @1 @2"
 msgstr ""
 
 #: mods/sbz_chem/pebble_enhancer.lua:5
@@ -129,6 +187,10 @@ msgstr ""
 
 #: mods/sbz_chem/pebble_enhancer.lua:20
 msgid "Makes shiny, potentially radioactive pebbles."
+msgstr ""
+
+#: mods/sbz_chem/pebble_enhancer.lua:68
+msgid "Invalid/no recipe"
 msgstr ""
 
 #: mods/sbz_chem/radiation.lua:222
@@ -159,6 +221,45 @@ msgstr ""
 msgid "Nuclear Reactor"
 msgstr ""
 
+#: mods/sbz_chem/reactor.lua:101
+msgid " Water Sources"
+msgstr ""
+
+#: mods/sbz_chem/reactor.lua:101 mods/sbz_chem/reactor.lua:124
+#: mods/sbz_chem/reactor.lua:242
+msgid "Reactor Water Storage"
+msgstr ""
+
+#: mods/sbz_chem/reactor.lua:101 mods/sbz_chem/reactor.lua:125
+#: mods/sbz_chem/reactor.lua:243
+msgid "Don't let it get too low."
+msgstr ""
+
+#: mods/sbz_chem/reactor.lua:146
+msgid "No water and no fuel rods"
+msgstr ""
+
+#: mods/sbz_chem/reactor.lua:159
+msgid "Need fuel rods."
+msgstr ""
+
+#: mods/sbz_chem/reactor.lua:171
+msgid "Not enough water near the reactor, either put more water near your reactor (needs a lot around the reactor) or don't use plutonium fuel rods."
+msgstr ""
+
+#: mods/sbz_chem/reactor.lua:189
+msgid "Out of water, but you have thorium fuel rods so the reactor didn't explode."
+msgstr ""
+
+#: mods/sbz_chem/reactor.lua:256
+#, lua-format
+msgid "Working, used: %.3f %%"
+msgstr ""
+
 #: mods/sbz_chem/reactor.lua:277
 msgid "X-ray Emitter"
+msgstr ""
+
+#: mods/sbz_chem/reactor.lua:290
+msgid "Needs 1800 power. Maybe because of that this might be a little... dangerous... hmm.... no i'm sure it's nothing..."
 msgstr ""

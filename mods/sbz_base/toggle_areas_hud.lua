@@ -10,9 +10,9 @@ core.register_chatcommand("toggle_areas_hud", {
         sbz_api.disabled_areas_hud[name] = not sbz_api.disabled_areas_hud[name]
         local status = sbz_api.disabled_areas_hud[name]
         if not status then
-            return true, "Enabled the area HUD."
+            return true, S("Enabled the area HUD.")
         else
-            return true, "Disabled the area HUD."
+            return true, S("Disabled the area HUD.")
         end
     end,
 })

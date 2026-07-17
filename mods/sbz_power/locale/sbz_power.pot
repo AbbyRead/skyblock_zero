@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -15,6 +15,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: mods/sbz_power/antimatter_generator.lua:166
+msgid "Antimatter Generator"
+msgstr ""
+
+#: mods/sbz_power/antimatter_generator.lua:168
+msgid "Generates 600 power"
+msgstr ""
+
+#: mods/sbz_power/antimatter_generator.lua:169
+msgid "Needs 1 antimatter/s and 1 matter/s"
+msgstr ""
+
+#: mods/sbz_power/antimatter_generator.lua:236
+msgid "Can't react"
+msgstr ""
+
+#: mods/sbz_power/batteries.lua:14 mods/sbz_power/batteries.lua:158
+#, lua-format
+msgid "Battery: %s power"
+msgstr ""
 
 #: mods/sbz_power/batteries.lua:34
 msgid "Battery"
@@ -28,12 +49,52 @@ msgstr ""
 msgid "Very Advanced Battery"
 msgstr ""
 
+#: mods/sbz_power/batteries.lua:104
+msgid "Channels are public by default"
+msgstr ""
+
+#: mods/sbz_power/batteries.lua:112
+msgid "Teleporting Battery"
+msgstr ""
+
+#: mods/sbz_power/batteries.lua:118
+msgid "Power limit in Cj"
+msgstr ""
+
 #: mods/sbz_power/batteries.lua:130
 msgid "Teleport Battery"
 msgstr ""
 
-#: mods/sbz_power/batteries.lua:265
+#: mods/sbz_power/batteries.lua:166
+msgid "This field only accepts numbers."
+msgstr ""
+
+#: mods/sbz_power/batteries.lua:173
+msgid "The power limit it too high. Try setting it lower."
+msgstr ""
+
+#: mods/sbz_power/batteries.lua:177
+msgid "Please input a positive number."
+msgstr ""
+
+#: mods/sbz_power/batteries.lua:198
+msgid "The channel can't be blank."
+msgstr ""
+
+#: mods/sbz_power/batteries.lua:202
+msgid "Sorry, receiving from this channel is reserved, try another one."
+msgstr ""
+
+#: mods/sbz_power/batteries.lua:208
+msgid "The power party can't be this big (you can't input more then 256 characters)"
+msgstr ""
+
+#: mods/sbz_power/batteries.lua:265 mods/sbz_power/batteries.lua:274
 msgid "Creative Power Generating Battery"
+msgstr ""
+
+#: mods/sbz_power/batteries.lua:267
+msgid "It never runs out of power... useful for when you need to not have noise in your \"Supply\" statistic in the switching station."
 msgstr ""
 
 #: mods/sbz_power/batteries.lua:279
@@ -42,6 +103,10 @@ msgstr ""
 
 #: mods/sbz_power/connectors.lua:6 mods/sbz_power/connectors.lua:52
 msgid "Connector"
+msgstr ""
+
+#: mods/sbz_power/emittrium_reactor.lua:22
+msgid "No reactor core nearby"
 msgstr ""
 
 #: mods/sbz_power/emittrium_reactor.lua:32
@@ -68,63 +133,77 @@ msgstr ""
 msgid "ONLY ONE can be used in an emittrium reactor, supplies emittrium to the reactor core"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:140
+#: mods/sbz_power/emittrium_reactor.lua:141
 msgid "Reactor Core"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:142
+#: mods/sbz_power/emittrium_reactor.lua:143
 msgid "Don't let it explode!"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:218
+#: mods/sbz_power/emittrium_reactor.lua:219
 msgid "Reactor Infoscreen"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:324
+#: mods/sbz_power/emittrium_reactor.lua:250
+#: mods/sbz_power/emittrium_reactor.lua:262
+msgid "No reactor nearby"
+msgstr ""
+
+#: mods/sbz_power/emittrium_reactor.lua:270
+#: mods/sbz_power/emittrium_reactor.lua:293
+msgid "Linked but off"
+msgstr ""
+
+#: mods/sbz_power/emittrium_reactor.lua:325
 msgid "Reactor Power Port"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:369
+#: mods/sbz_power/emittrium_reactor.lua:370
 msgid "Reactor Coolant Port"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:371
+#: mods/sbz_power/emittrium_reactor.lua:372
 msgid "Provide it water"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:471
+#: mods/sbz_power/emittrium_reactor.lua:472
 msgid "You can't have more than 1 power port"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:481
+#: mods/sbz_power/emittrium_reactor.lua:482
 msgid "You can't have more than 1 infoscreen"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:487
+#: mods/sbz_power/emittrium_reactor.lua:488
 msgid "You can't have more than 1 Emittrium Input"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:493
+#: mods/sbz_power/emittrium_reactor.lua:494
 msgid "You can't have more than 1 coolant port"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:501
+#: mods/sbz_power/emittrium_reactor.lua:502
 msgid "Not enough shells/glass"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:505
+#: mods/sbz_power/emittrium_reactor.lua:506
 msgid "No emittrium input?"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:506
+#: mods/sbz_power/emittrium_reactor.lua:507
 msgid "No coolant input?"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:507
+#: mods/sbz_power/emittrium_reactor.lua:508
 msgid "No power input/output?"
 msgstr ""
 
-#: mods/sbz_power/emittrium_reactor.lua:525
+#: mods/sbz_power/emittrium_reactor.lua:513
+msgid "You forgot to put up an infoscreen in this reactor (or somehow it wasn't detected)"
+msgstr ""
+
+#: mods/sbz_power/emittrium_reactor.lua:526
 msgid "Not enough emittrium"
 msgstr ""
 
@@ -148,6 +227,34 @@ msgstr ""
 msgid "Fluid Pump"
 msgstr ""
 
+#: mods/sbz_power/fluid_transport.lua:221
+#: mods/sbz_power/fluid_transport.lua:550 mods/sbz_power/luanium_fuser.lua:60
+#: mods/sbz_power/turret.lua:98
+msgid "Not enough power"
+msgstr ""
+
+#: mods/sbz_power/fluid_transport.lua:235
+msgid "Can't pull from that node"
+msgstr ""
+
+#: mods/sbz_power/fluid_transport.lua:240
+#: mods/sbz_power/fluid_transport.lua:388
+msgid "Can't push to that node"
+msgstr ""
+
+#: mods/sbz_power/fluid_transport.lua:248
+msgid "The node you are pulling from doesn't have a liquid inventory."
+msgstr ""
+
+#: mods/sbz_power/fluid_transport.lua:264
+msgid "The node you are pulling from is empty."
+msgstr ""
+
+#: mods/sbz_power/fluid_transport.lua:276
+#: mods/sbz_power/fluid_transport.lua:399
+msgid "Can't push - everything that can be filled is"
+msgstr ""
+
 #: mods/sbz_power/fluid_transport.lua:340
 msgid "Creative Pump"
 msgstr ""
@@ -156,16 +263,45 @@ msgstr ""
 msgid "Fluid Storage Tank"
 msgstr ""
 
+#: mods/sbz_power/fluid_transport.lua:491
+#: mods/sbz_power/fluid_transport.lua:496
+msgid "Waiting for a liquid..."
+msgstr ""
+
 #: mods/sbz_power/fluid_transport.lua:523
 msgid "Fluid Capturer"
 msgstr ""
 
-#: mods/sbz_power/fluid_transport.lua:605
+#: mods/sbz_power/fluid_transport.lua:556
+msgid "Above this node isn't a valid liquid"
+msgstr ""
+
+#: mods/sbz_power/fluid_transport.lua:565
+msgid "Can't accept that liquid, replace the fluid capturer"
+msgstr ""
+
+#: mods/sbz_power/fluid_transport.lua:617
 msgid "Fluid Cell Filler"
+msgstr ""
+
+#: mods/sbz_power/fluid_transport.lua:697
+msgid "Not enough fluid inside"
+msgstr ""
+
+#: mods/sbz_power/fluid_transport.lua:701
+msgid "Cannot put that liquid in a fluid cell"
+msgstr ""
+
+#: mods/sbz_power/fluid_transport.lua:705
+msgid "Ran out of empty fluid cells"
 msgstr ""
 
 #: mods/sbz_power/generator.lua:8
 msgid "Simple Charge Generator"
+msgstr ""
+
+#: mods/sbz_power/generator.lua:99
+msgid "Consumes 1 core dust every 10 seconds"
 msgstr ""
 
 #: mods/sbz_power/generator.lua:123
@@ -184,35 +320,39 @@ msgstr ""
 msgid "Simple Charged Field Decay"
 msgstr ""
 
-#: mods/sbz_power/generator.lua:238
+#: mods/sbz_power/generator.lua:240
 msgid "Charged Field Residue"
 msgstr ""
 
-#: mods/sbz_power/generator.lua:253
+#: mods/sbz_power/generator.lua:251
+msgid "The residue is still decaying."
+msgstr ""
+
+#: mods/sbz_power/generator.lua:255
 msgid "Charged Field Residue Decay"
 msgstr ""
 
-#: mods/sbz_power/generator.lua:267
+#: mods/sbz_power/generator.lua:269
 msgid "Solid Charged Field"
 msgstr ""
 
-#: mods/sbz_power/generator.lua:268
+#: mods/sbz_power/generator.lua:270
 msgid "Used for protecting against radiation."
 msgstr ""
 
-#: mods/sbz_power/generator.lua:290
+#: mods/sbz_power/generator.lua:292
 msgid "Starlight Collector"
 msgstr ""
 
-#: mods/sbz_power/generator.lua:317
+#: mods/sbz_power/generator.lua:319
 msgid "Has a 1/3 Chance/Second to produce 1 power."
 msgstr ""
 
-#: mods/sbz_power/generator.lua:337
+#: mods/sbz_power/generator.lua:339
 msgid "Starlight Collector Particles"
 msgstr ""
 
-#: mods/sbz_power/generator.lua:365
+#: mods/sbz_power/generator.lua:367
 msgid "Creative Generator"
 msgstr ""
 
@@ -232,16 +372,41 @@ msgstr ""
 msgid "Funny air (YOU HACKER YOU!!!!)"
 msgstr ""
 
-#: mods/sbz_power/lights.lua:29
+#: mods/sbz_power/lights.lua:30
 msgid "You weren't technically supposed to obtain this but you can, if you have added some mod soup on top of this."
 msgstr ""
 
-#: mods/sbz_power/lights.lua:95
+#: mods/sbz_power/lights.lua:97
 msgid "Super Powered Lamp"
 msgstr ""
 
-#: mods/sbz_power/lights.lua:99
+#: mods/sbz_power/lights.lua:101
 msgid "Lights up a 13x13x13 square around itself!"
+msgstr ""
+
+#: mods/sbz_power/luanium_fuser.lua:5 mods/sbz_power/luanium_fuser.lua:25
+msgid "Luanium Fuser"
+msgstr ""
+
+#: mods/sbz_power/luanium_fuser.lua:72
+msgid "Output inventory full"
+msgstr ""
+
+#: mods/sbz_power/manual_crafter.lua:26
+msgid "That item doesn't have any recipes."
+msgstr ""
+
+#: mods/sbz_power/manual_crafter.lua:39
+msgid "Couldn't find a crafting recipe for that item."
+msgstr ""
+
+#: mods/sbz_power/manual_crafter.lua:90
+msgid "Manual crafter isn't configured!"
+msgstr ""
+
+#: mods/sbz_power/manual_crafter.lua:154
+#, lua-format
+msgid "Couldn't craft %s! (Not enough material or out of inventory space.)"
 msgstr ""
 
 #: mods/sbz_power/manual_crafter.lua:160
@@ -268,6 +433,16 @@ msgstr ""
 msgid "Phlogiston Fuser"
 msgstr ""
 
+#: mods/sbz_power/phlogiston_fuser.lua:59
+#, lua-format
+msgid "Not enough power, phlogiston fusion needs 1kCj over %s minutes."
+msgstr ""
+
+#: mods/sbz_power/phlogiston_fuser.lua:73
+#, lua-format
+msgid "Fusing... progress: %s%%"
+msgstr ""
+
 #: mods/sbz_power/power_pipes.lua:27
 msgid "Emittrium Power Cable"
 msgstr ""
@@ -280,10 +455,20 @@ msgstr ""
 msgid "Delayer"
 msgstr ""
 
-#: mods/sbz_power/sensors/delayer.lua:8
+#: mods/sbz_power/sensors/delayer.lua:9
 msgid ""
 "It is not a machine, but conducts power, it is ran on node timers.\n"
 "It may stop when you are not near it, if it isn't forceloaded. You can alternatively use buffer gates connected in a slow way."
+msgstr ""
+
+#: mods/sbz_power/sensors/gates.lua:18
+msgid "Needs to be connected with machine linker, make one link with the name \"A\""
+msgstr ""
+
+#: mods/sbz_power/sensors/gates.lua:23 mods/sbz_power/sensors/gates.lua:111
+#: mods/sbz_power/sensors/gates.lua:328
+#: mods/sbz_power/sensors/item_sensor.lua:108
+msgid "Needs an \"A\" link."
 msgstr ""
 
 #: mods/sbz_power/sensors/gates.lua:47
@@ -296,6 +481,14 @@ msgstr ""
 
 #: mods/sbz_power/sensors/gates.lua:76
 msgid "whats the use for this again..."
+msgstr ""
+
+#: mods/sbz_power/sensors/gates.lua:106
+msgid "Needs to be connected with machine linker, make one link with the name \"A\" and one link with the name \"B\""
+msgstr ""
+
+#: mods/sbz_power/sensors/gates.lua:115 mods/sbz_power/sensors/gates.lua:332
+msgid "Needs a \"B\" link."
 msgstr ""
 
 #: mods/sbz_power/sensors/gates.lua:134
@@ -326,14 +519,26 @@ msgstr ""
 msgid "Machine Controller"
 msgstr ""
 
+#: mods/sbz_power/sensors/gates.lua:322
+msgid "Needs to be connected with machine linker, make one link with the name \"A\" and \"B\""
+msgstr ""
+
 #: mods/sbz_power/sensors/item_sensor.lua:48
 msgid "Item Sensor"
 msgstr ""
 
-#: mods/sbz_power/sensors/item_sensor.lua:50
+#: mods/sbz_power/sensors/item_sensor.lua:51
 msgid ""
 "Checks if a machine can be inserted to with an item.\n"
 "You can use it to attempt to optimize your giant instatube set up i guess."
+msgstr ""
+
+#: mods/sbz_power/sensors/item_sensor.lua:102
+msgid "Needs to be connected with machine linker, make one link with the name \"A\"."
+msgstr ""
+
+#: mods/sbz_power/sensors/item_sensor.lua:116
+msgid "Node not supported. Try a storinator."
 msgstr ""
 
 #: mods/sbz_power/sensors/node_sensors.lua:52
@@ -344,12 +549,72 @@ msgstr ""
 msgid "Doesn't emit light when turned on"
 msgstr ""
 
+#: mods/sbz_power/sensors/node_sensors.lua:75
+msgid "Light level needs to be a number"
+msgstr ""
+
+#: mods/sbz_power/sensors/node_sensors.lua:78
+msgid "Light level needs to be above zero."
+msgstr ""
+
+#: mods/sbz_power/sensors/node_sensors.lua:80
+msgid "Light level needs to be below 14."
+msgstr ""
+
+#: mods/sbz_power/sensors/node_sensors.lua:87
+msgid "You hacker, you"
+msgstr ""
+
+#: mods/sbz_power/sensors/node_sensors.lua:101
+msgid "Light sensor needs an \"A\" link, that link is the target node."
+msgstr ""
+
 #: mods/sbz_power/sensors/node_sensors.lua:193
 msgid "Node Sensor"
 msgstr ""
 
+#: mods/sbz_power/sensors/node_sensors.lua:219
+msgid "Needs to be a known node name, usually in format of my_mod:my_node"
+msgstr ""
+
+#: mods/sbz_power/sensors/node_sensors.lua:229
+msgid "Node sensor needs an \"A\" link, that link is the target node."
+msgstr ""
+
 #: mods/sbz_power/sensors/sensors_player_facing.lua:10
-msgid "Switch ("
+msgid "Switch (@1)"
+msgstr ""
+
+#: mods/sbz_power/sensors/sensor_linker.lua:83
+msgid "Can't link with that."
+msgstr ""
+
+#: mods/sbz_power/sensors/sensor_linker.lua:86
+msgid "Succesfully linked to the sensor."
+msgstr ""
+
+#: mods/sbz_power/sensors/sensor_linker.lua:91
+msgid "Link is invalid, please link the tool to your sensor again."
+msgstr ""
+
+#: mods/sbz_power/sensors/sensor_linker.lua:97
+msgid "Tool isn't linked to any machine."
+msgstr ""
+
+#: mods/sbz_power/sensors/sensor_linker.lua:108
+msgid "The node that the tool is linked with doesn't support linking with the sensor linker."
+msgstr ""
+
+#: mods/sbz_power/sensors/sensor_linker.lua:116
+msgid "Can't link anything in that sensor, linked range is 0."
+msgstr ""
+
+#: mods/sbz_power/sensors/sensor_linker.lua:121
+msgid "Outside of the radius"
+msgstr ""
+
+#: mods/sbz_power/sensors/sensor_linker.lua:127
+msgid "You need to set a name first (Left click)"
 msgstr ""
 
 #: mods/sbz_power/sensors/sensor_linker.lua:187
@@ -372,25 +637,29 @@ msgstr ""
 msgid "If you hold it, it should show all the links and the sensor's linking radius."
 msgstr ""
 
-#: mods/sbz_power/starlight_catcher.lua:25
+#: mods/sbz_power/starlight_catcher.lua:33
 msgid "Starlight Catcher"
 msgstr ""
 
-#: mods/sbz_power/starlight_catcher.lua:27
+#: mods/sbz_power/starlight_catcher.lua:36
 msgid ""
 "For those who insist on starlight collectors.\n"
 " Generates energy and is less laggy in large quantities.\n"
 " It generates energy that can be converted to 1Cj/s. "
 msgstr ""
 
-#: mods/sbz_power/starlight_catcher.lua:100
+#: mods/sbz_power/starlight_catcher.lua:149
 msgid "Photon-Energy Converter"
 msgstr ""
 
-#: mods/sbz_power/starlight_catcher.lua:102
+#: mods/sbz_power/starlight_catcher.lua:152
 msgid ""
 "Converts energy provided by starlight catchers to cosmic joules.\n"
 "For maximum possible lag-reduction during construction, place this component last. (So for about 10 000 starlight catchers, you should consider it.)"
+msgstr ""
+
+#: mods/sbz_power/switching_station.lua:189
+msgid "Inactive (connected to another network)"
 msgstr ""
 
 #: mods/sbz_power/switching_station.lua:438
@@ -399,6 +668,18 @@ msgstr ""
 
 #: mods/sbz_power/switching_station.lua:459
 msgid "Switching Station"
+msgstr ""
+
+#: mods/sbz_power/switching_station.lua:512
+msgid "No network found"
+msgstr ""
+
+#: mods/sbz_power/switching_station.lua:526
+msgid "Number of active switching stations"
+msgstr ""
+
+#: mods/sbz_power/switching_station.lua:564
+msgid "Switching station lag"
 msgstr ""
 
 #: mods/sbz_power/switching_station.lua:586
@@ -413,15 +694,15 @@ msgstr ""
 msgid "Temporarily disabled switching stations."
 msgstr ""
 
-#: mods/sbz_power/switching_station.lua:712
+#: mods/sbz_power/switching_station.lua:711
 msgid "Teleports to the laggiest switching station, useful to diagnose issues with skyblock zero on multiplayer."
 msgstr ""
 
-#: mods/sbz_power/switching_station.lua:725
+#: mods/sbz_power/switching_station.lua:723
 msgid "Could not find a switching station like that"
 msgstr ""
 
-#: mods/sbz_power/switching_station.lua:728
+#: mods/sbz_power/switching_station.lua:726
 msgid "Done"
 msgstr ""
 
@@ -429,16 +710,36 @@ msgstr ""
 msgid "Test machine"
 msgstr ""
 
-#: mods/sbz_power/turret.lua:71
+#: mods/sbz_power/turret.lua:73
 msgid "Automatic Turret"
 msgstr ""
 
-#: mods/sbz_power/turret.lua:75
+#: mods/sbz_power/turret.lua:77
 msgid "Shoots things like lasers."
 msgstr ""
 
-#: mods/sbz_power/turret.lua:76
+#: mods/sbz_power/turret.lua:78
 msgid "Range: @1 node"
 msgid_plural "Range: @1 nodes"
 msgstr[0] ""
 msgstr[1] ""
+
+#: mods/sbz_power/turret.lua:135
+msgid "No targets nearby."
+msgstr ""
+
+#: mods/sbz_power/turret.lua:168
+msgid "Working, and charging powertool: +"
+msgstr ""
+
+#: mods/sbz_power/ui.lua:174
+msgid "Liquid Storage"
+msgstr ""
+
+#: mods/sbz_power/ui.lua:317
+msgid "Turn off"
+msgstr ""
+
+#: mods/sbz_power/ui.lua:317
+msgid "Turn on"
+msgstr ""

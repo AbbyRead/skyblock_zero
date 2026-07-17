@@ -1,3 +1,5 @@
+local S = core.get_translator("sbz_power")
+
 local S, PS = core.get_translator(core.get_current_modname())
 
 core.register_entity("sbz_power:turret_entity", {
@@ -93,7 +95,7 @@ sbz_api.register_machine("sbz_power:turret", {
     end,
     action = function(pos, node, meta, supply, demand)
         if supply < demand + power_use then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return power_use
         end
 
@@ -130,7 +132,7 @@ sbz_api.register_machine("sbz_power:turret", {
         end
         local warning_text = ""
         if sbz_api.is_in_spawn_zone(pos) then warning_text = "\nWarning: in spawn zone, 80% range reduction" end
-        meta:set_string("infotext", "No targets nearby." .. warning_text)
+        meta:set_string("infotext", S("No targets nearby.") .. warning_text)
         if #target_list > 0 then
             meta:set_string("infotext", "Active" .. warning_text)
             local target = target_list[math.random(1, #target_list)]
@@ -163,7 +165,7 @@ sbz_api.register_machine("sbz_power:turret", {
                     if powertool_cost ~= 0 then
                         meta:set_string(
                             "infotext",
-                            "Working, and charging powertool: +" .. sbz_api.format_power(math.ceil(powertool_cost))
+                            S("Working, and charging powertool: +") .. sbz_api.format_power(math.ceil(powertool_cost))
                         )
                     end
                     inv:set_list("main", list)

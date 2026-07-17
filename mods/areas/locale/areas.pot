@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: mods/areas/chatcommands.lua:35 mods/areas/chatcommands.lua:66
-#: mods/areas/chatcommands.lua:108
+#: mods/areas/chatcommands.lua:107
 msgid "<AreaName>"
 msgstr ""
 
@@ -24,17 +24,14 @@ msgstr ""
 msgid "Protect your own area"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:39 mods/areas/chatcommands.lua:76
-#: mods/areas/chatcommands.lua:118 mods/areas/chatcommands.lua:172
-#: mods/areas/chatcommands.lua:263 mods/areas/chatcommands.lua:280
-#: mods/areas/chatcommands.lua:297 mods/areas/chatcommands.lua:320
-#: mods/areas/chatcommands.lua:343 mods/areas/chatcommands.lua:378
-#: mods/areas/pos.lua:62
+#: mods/areas/chatcommands.lua:39 mods/areas/chatcommands.lua:75
+#: mods/areas/chatcommands.lua:116 mods/areas/chatcommands.lua:278
+#: mods/areas/chatcommands.lua:295 mods/areas/pos.lua:61
 msgid "Invalid usage, see /help @1."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:41 mods/areas/chatcommands.lua:79
-#: mods/areas/chatcommands.lua:123 mods/areas/chatcommands.lua:384
+#: mods/areas/chatcommands.lua:41 mods/areas/chatcommands.lua:78
+#: mods/areas/chatcommands.lua:121 mods/areas/chatcommands.lua:381
 msgid "You need to select an area first."
 msgstr ""
 
@@ -42,234 +39,251 @@ msgstr ""
 msgid "You can't protect that area: @1"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:61 mods/areas/chatcommands.lua:103
-#: mods/areas/chatcommands.lua:163
+#: mods/areas/chatcommands.lua:61 mods/areas/chatcommands.lua:102
+#: mods/areas/chatcommands.lua:161
 msgid "Area protected. ID: @1"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:66 mods/areas/chatcommands.lua:108
+#: mods/areas/chatcommands.lua:66 mods/areas/chatcommands.lua:107
 msgid "<PlayerName>"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:68
+#: mods/areas/chatcommands.lua:67
 msgid "Protect an area between two positions and give a player access to it without setting the parent of the area to any existing area"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:81 mods/areas/chatcommands.lua:125
-#: mods/areas/chatcommands.lua:299
+#: mods/areas/chatcommands.lua:80 mods/areas/chatcommands.lua:123
+#: mods/areas/chatcommands.lua:297
 msgid "The player \"@1\" does not exist."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:101 mods/areas/chatcommands.lua:161
-msgid "You have been granted control over area #@1. Type /list_areas to show your areas."
+#: mods/areas/chatcommands.lua:100 mods/areas/chatcommands.lua:159
+msgid "You have been granted control over area #@1. Type @2 to show your areas."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:108
+#: mods/areas/chatcommands.lua:107
 msgid "<ParentID>"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:110
+#: mods/areas/chatcommands.lua:108
 msgid "Give a player access to a sub-area between two positions that have already been protected, Use set_owner if you don't want the parent to be set."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:153
+#: mods/areas/chatcommands.lua:151
 msgid "You can't protect that area."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:168 mods/areas/chatcommands.lua:259
-#: mods/areas/chatcommands.lua:276 mods/areas/chatcommands.lua:293
-#: mods/areas/chatcommands.lua:316 mods/areas/chatcommands.lua:373
+#: mods/areas/chatcommands.lua:166 mods/areas/chatcommands.lua:257
+#: mods/areas/chatcommands.lua:274 mods/areas/chatcommands.lua:291
+#: mods/areas/chatcommands.lua:314 mods/areas/chatcommands.lua:370
 msgid "<ID>"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:168
+#: mods/areas/chatcommands.lua:166
 msgid "<newName>"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:169
+#: mods/areas/chatcommands.lua:167
 msgid "Rename an area that you own"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:175
+#: mods/areas/chatcommands.lua:170
+msgid "Invalid usage, see @1 @2."
+msgstr ""
+
+#: mods/areas/chatcommands.lua:173
 msgid "That area doesn't exist."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:177
+#: mods/areas/chatcommands.lua:175
 msgid "You don't own that area."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:181
+#: mods/areas/chatcommands.lua:179
 msgid "Area renamed."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:187
+#: mods/areas/chatcommands.lua:185
 msgid "Find areas using a Lua regular expression"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:190
+#: mods/areas/chatcommands.lua:188
 msgid "A regular expression is required."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:197
+#: mods/areas/chatcommands.lua:195
 msgid "Invalid regular expression."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:207
+#: mods/areas/chatcommands.lua:205
 msgid "No matches found."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:213
+#: mods/areas/chatcommands.lua:211
 msgid "[<name>]"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:214
+#: mods/areas/chatcommands.lua:212
 msgid "List your areas. Admins can list all areas or those of a specific player."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:245
+#: mods/areas/chatcommands.lua:243
 msgid "@1 : @2 area(s)"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:253
+#: mods/areas/chatcommands.lua:251
 msgid "No visible areas."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:260
+#: mods/areas/chatcommands.lua:258
 msgid "Recursively remove areas using an ID"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:266 mods/areas/chatcommands.lua:283
-#: mods/areas/chatcommands.lua:303 mods/areas/chatcommands.lua:323
-#: mods/areas/chatcommands.lua:346
+#: mods/areas/chatcommands.lua:261
+msgid "Invalid usage, see @1"
+msgstr ""
+
+#: mods/areas/chatcommands.lua:264 mods/areas/chatcommands.lua:281
+#: mods/areas/chatcommands.lua:301 mods/areas/chatcommands.lua:321
+#: mods/areas/chatcommands.lua:344 mods/areas/pvp.lua:39
 msgid "Area @1 does not exist or is not owned by you."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:271
+#: mods/areas/chatcommands.lua:269
 msgid "Removed area @1 and its sub areas."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:277
+#: mods/areas/chatcommands.lua:275
 msgid "Remove an area using an ID"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:288
+#: mods/areas/chatcommands.lua:286
 msgid "Removed area @1"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:293
+#: mods/areas/chatcommands.lua:291
 msgid "<NewOwner>"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:294
+#: mods/areas/chatcommands.lua:292
 msgid "Change the owner of an area using its ID"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:309
+#: mods/areas/chatcommands.lua:307
 msgid "@1 has given you control over the area \"@2\" (ID @3)."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:311
+#: mods/areas/chatcommands.lua:309
 msgid "Owner changed."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:317
+#: mods/areas/chatcommands.lua:315
 msgid "Toggle an area open (anyone can interact) or closed"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:329
+#: mods/areas/chatcommands.lua:318 mods/areas/chatcommands.lua:341
+#: mods/areas/chatcommands.lua:375 mods/areas/pvp.lua:37
+msgid "Invalid usage, see @1."
+msgstr ""
+
+#: mods/areas/chatcommands.lua:327
 msgid "Area opened."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:329
+#: mods/areas/chatcommands.lua:327
 msgid "Area closed."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:335
+#: mods/areas/chatcommands.lua:333
 msgid "<ID> [faction_name]"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:336
+#: mods/areas/chatcommands.lua:334
 msgid "Toggle an area open/closed for members in your faction."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:349
-msgid "Faction doesn't exists"
+#: mods/areas/chatcommands.lua:347
+msgid "Faction doesn't exist"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:365
+#: mods/areas/chatcommands.lua:363
 msgid "Area is open for members of: @1"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:366
+#: mods/areas/chatcommands.lua:364
 msgid "Area closed for faction members."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:374
+#: mods/areas/chatcommands.lua:371
 msgid "Move (or resize) an area to the current positions."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:381
+#: mods/areas/chatcommands.lua:378
 msgid "Area does not exist."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:389
+#: mods/areas/chatcommands.lua:386
 msgid "Area successfully moved."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:394
+#: mods/areas/chatcommands.lua:391
 msgid "Get information about area configuration and usage."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:415
+#: mods/areas/chatcommands.lua:412
 msgid "Self protection is enabled."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:415
+#: mods/areas/chatcommands.lua:412
 msgid "Self protection is disabled."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:418
+#: mods/areas/chatcommands.lua:415
 msgid "You have the necessary privilege (\"@1\")."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:419
+#: mods/areas/chatcommands.lua:416
 msgid "You don't have the necessary privilege (\"@1\")."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:422
-msgid "You are an area administrator (\"areas\" privilege)."
+#: mods/areas/chatcommands.lua:419
+msgid "You are an area administrator (\"@1\" privilege)."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:424
-msgid "You have extended area protection limits (\"areas_high_limit\" privilege)."
+#: mods/areas/chatcommands.lua:421
+msgid "You have extended area protection limits (\"@1\" privilege)."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:432
+#: mods/areas/chatcommands.lua:429
 msgid "You have @1 areas."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:435
+#: mods/areas/chatcommands.lua:432
 msgid "Limit: no area count limit"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:435
+#: mods/areas/chatcommands.lua:432
 msgid "Limit: @1 areas"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:440
+#: mods/areas/chatcommands.lua:437
 msgid "@1 spanning up to @2x@3x@4."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:444
-msgid "Players with the \"@1\" privilege can protect up to @2 areas"
+#: mods/areas/chatcommands.lua:441
+msgid "Players with the \"@1\" privilege can protect up to @2 areas."
 msgstr ""
 
-#: mods/areas/chatcommands.lua:453
+#: mods/areas/chatcommands.lua:450
 msgid "You can protect areas"
 msgstr ""
 
-#: mods/areas/chatcommands.lua:462
-msgid "Removes all ownerless areas"
+#: mods/areas/chatcommands.lua:459
+msgid "Removes all ownerless areas."
+msgstr ""
+
+#: mods/areas/chatcommands.lua:477
+msgid "Total areas: @1, Removed @2 areas. New count: @3"
 msgstr ""
 
 #: mods/areas/hud.lua:74
@@ -360,50 +374,62 @@ msgstr ""
 msgid "Converted areas saved. Done."
 msgstr ""
 
-#: mods/areas/pos.lua:44
+#: mods/areas/pos.lua:43
 msgid "Relative coordinates is not supported on this server. Please upgrade Minetest to 5.7.0 or newer versions."
 msgstr ""
 
-#: mods/areas/pos.lua:64
+#: mods/areas/pos.lua:63
 msgid "Unable to get position."
 msgstr ""
 
-#: mods/areas/pos.lua:73
+#: mods/areas/pos.lua:72
 msgid "Area position @1 set to @2"
 msgstr ""
 
-#: mods/areas/pos.lua:78 mods/areas/pos.lua:87
+#: mods/areas/pos.lua:77 mods/areas/pos.lua:86
 msgid "Set area protection region position @1 to your location or the one specified"
 msgstr ""
 
-#: mods/areas/pos.lua:96
-msgid "Set area protection region, position 1, or position 2 by punching nodes, or display the region"
+#: mods/areas/pos.lua:94
+msgid "Set area protection region, position 1, or position 2 by punching nodes, or display the region."
 msgstr ""
 
-#: mods/areas/pos.lua:101
+#: mods/areas/pos.lua:99
 msgid "Select positions by punching two nodes."
 msgstr ""
 
-#: mods/areas/pos.lua:104 mods/areas/pos.lua:107
+#: mods/areas/pos.lua:102 mods/areas/pos.lua:105
 msgid "Select position @1 by punching a node."
 msgstr ""
 
-#: mods/areas/pos.lua:109
+#: mods/areas/pos.lua:107
 msgid "Position @1:"
 msgstr ""
 
-#: mods/areas/pos.lua:113 mods/areas/pos.lua:118
+#: mods/areas/pos.lua:111 mods/areas/pos.lua:116
 msgid "<not set>"
 msgstr ""
 
-#: mods/areas/pos.lua:122
+#: mods/areas/pos.lua:120
 msgid "Unknown subcommand: @1"
 msgstr ""
 
-#: mods/areas/pos.lua:183 mods/areas/pos.lua:187
+#: mods/areas/pos.lua:181 mods/areas/pos.lua:185
 msgid "Position @1 set to @2"
 msgstr ""
 
 #: mods/areas/pvp.lua:33
 msgid "Toggle PvP in an area"
+msgstr ""
+
+#: mods/areas/pvp.lua:45
+msgid "PvP is enabled in Area."
+msgstr ""
+
+#: mods/areas/pvp.lua:45
+msgid "PvP is disabled in Area."
+msgstr ""
+
+#: mods/areas/pvp.lua:63
+msgid "PvP is not allowed in this area!"
 msgstr ""

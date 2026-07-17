@@ -94,7 +94,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
         end
 
         if demand + power_needed > supply then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             stop_decay_sound(pos)
             return power_needed, false
         end
@@ -109,7 +109,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
             inv:add_item("output", out)
             return power_needed
         else
-            meta:set_string("infotext", "Output inventory full")
+            meta:set_string("infotext", S("Output inventory full"))
             stop_decay_sound(pos)
             return 0
         end

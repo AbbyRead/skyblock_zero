@@ -1,3 +1,5 @@
+local S = core.get_translator("sbz_bio")
+
 local ruleset_chars = {
     ["A"] = 10,
     ["B"] = 10,
@@ -18,7 +20,7 @@ local function lsystem(start_pos, dna, owner, starting_angle)
         core.log(
             "error",
             string.format(
-                "DNA is somehow supplied in %s form, this should not happen, my code is probably too messy to track this down. Not growing tree @%s. The malformed DNA: %s",
+                S("DNA is somehow supplied in %s form, this should not happen, my code is probably too messy to track this down. Not growing tree @%s. The malformed DNA: %s"),
                 type(dna),
                 vector.to_string(start_pos),
                 dna

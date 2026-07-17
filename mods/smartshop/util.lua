@@ -1,3 +1,5 @@
+local S = core.get_translator("smartshop")
+
 local v_new = vector.new
 
 local equals = futil.equals
@@ -38,7 +40,7 @@ function util.check_shop_add_remainder(shop, remainder)
     local pos_as_string = shop:get_pos_as_string()
 
     util.error(
-        "ERROR: %s's smartshop @ %s lost %q while adding (shop inv=%s)",
+        S("ERROR: %s's smartshop @ %s lost %q while adding (shop inv=%s)"),
         owner,
         pos_as_string,
         remainder:to_string(),
@@ -55,7 +57,7 @@ function util.check_shop_remove_remainder(shop, remainder, expected)
     local pos_as_string = shop:get_pos_as_string()
 
     util.error(
-        "ERROR: %s's smartshop @ %s lost %q of %q while removing (shop inv=%s)",
+        S("ERROR: %s's smartshop @ %s lost %q of %q while removing (shop inv=%s)"),
         owner,
         pos_as_string,
         remainder:to_string(),
@@ -72,7 +74,7 @@ function util.check_player_add_remainder(player_inv, shop, remainder)
     local player_name = player_inv.name
 
     util.error(
-        "ERROR: %s lost %q on add using %s's shop @ %s (shop inv=%s) (player_inv=%s)",
+        S("ERROR: %s lost %q on add using %s's shop @ %s (shop inv=%s) (player_inv=%s)"),
         player_name,
         remainder:to_string(),
         shop:get_owner(),
@@ -90,7 +92,7 @@ function util.check_player_remove_remainder(player_inv, shop, remainder, expecte
     local player_name = player_inv.name
 
     util.error(
-        "ERROR: %s lost %q of %q on remove from %s's shop @ %s (shop inv=%s) (player_inv=%s)",
+        S("ERROR: %s lost %q of %q on remove from %s's shop @ %s (shop inv=%s) (player_inv=%s)"),
         player_name,
         remainder:to_string(),
         expected:to_string(),

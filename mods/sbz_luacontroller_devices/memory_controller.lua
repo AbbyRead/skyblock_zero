@@ -1,4 +1,6 @@
 -- What is best for compression? I don't know
+local S = core.get_translator("sbz_luacontroller_devices")
+
 local function compress(data)
     return core.compress(data, "zstd")
 end
@@ -20,11 +22,11 @@ local function format_size(size)
 end
 
 core.register_node("sbz_luacontroller_devices:memcontroller", {
-    description = "Memory Controller",
+    description = S("Memory Controller"),
     info_extra = {
-        ("Holds %smb of text."):format(size_limit / 1024 ^ 2),
-        "Always compresses data.",
-        "Backwards compatibility not guaranteed",
+        S("Holds @1mb of text.", tostring(size_limit / 1024 ^ 2)),
+        S("Always compresses data."),
+        S("Backwards compatibility not guaranteed"),
     },
     tiles = {
         "luac_memcontroller_top.png",
@@ -76,7 +78,7 @@ core.register_node("sbz_luacontroller_devices:memcontroller", {
             if (size - #old_value + #value) > size_limit then
                 sbz_luacs.send_luacomm_message(from_pos, {
                     type = msg.type,
-                    error = "Can't fit data in memory controller.",
+                    error = S("Can't fit data in memory controller."),
                 }, pos)
             else
                 sbz_luacs.send_luacomm_message(from_pos, { type = msg.type }, pos)

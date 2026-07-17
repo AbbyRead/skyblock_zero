@@ -180,7 +180,7 @@ function pipeworks.register_wielder(def)
         end,
         action = function(pos, node, meta, supply, demand)
             if supply < demand + def.cost then
-                meta:set_string("infotext", "Not enough power")
+                meta:set_string("infotext", S("Not enough power"))
                 return def.cost
             end
             if wielder_action(def, pos, core.get_node(pos)) == false then
@@ -212,7 +212,7 @@ function pipeworks.register_wielder(def)
                 if powertool_cost ~= 0 then
                     meta:set_string(
                         "infotext",
-                        "Working, and charging powertool: +" .. sbz_api.format_power(math.ceil(powertool_cost))
+                        S("Working, and charging powertool: +") .. sbz_api.format_power(math.ceil(powertool_cost))
                     )
                 end
                 inv:set_list(def.wield_inv.name, list)

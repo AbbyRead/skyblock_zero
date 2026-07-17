@@ -484,7 +484,7 @@ sbz_api.register_machine(
                     meta:set_int("active", 1)
                     meta:set_string(
                         "infotext",
-                        "Powering " .. heaters .. " heaters, and consuming " .. heater_consume .. "Cj, 5Cj per heater"
+                        S("Powering @1 heaters, and consuming @2Cj, 5Cj per heater", heaters, heater_consume)
                     )
                     if
                         core.registered_nodes[controller_node.name].power_port_action(
@@ -492,7 +492,7 @@ sbz_api.register_machine(
                             core.get_meta(controller_pos)
                         ) == false
                     then
-                        meta:set_string("infotext", "Furnace is idle.")
+                        meta:set_string("infotext", S("Furnace is idle."))
                         return 0
                     else
                         return heaters * 5
@@ -504,7 +504,7 @@ sbz_api.register_machine(
                 end
             else
                 meta:set_int("active", 0)
-                meta:set_string("infotext", "Not linked")
+                meta:set_string("infotext", S("Not linked"))
                 return 0
             end
         end,

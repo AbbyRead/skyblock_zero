@@ -494,7 +494,7 @@ core.register_craftitem("sbz_bio:warpshroom", {
     on_place = sbz_api.plant_plant("sbz_bio:warpshroom_1", { "group:matter" }),
     on_use = function(itemstack, user, pointed)
         teleport_randomly(user)
-        unlock_achievement(user:get_player_name(), "qid_not_chorus_fruit")
+        unlock_achievement(user:get_player_name(), "qid_secret_not_chorus_fruit")
         return eat(itemstack, user, pointed)
     end,
     groups = { ui_bio = 1, eat = 6 },

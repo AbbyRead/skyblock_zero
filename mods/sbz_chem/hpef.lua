@@ -63,7 +63,7 @@ listring[context;dst]
         local inv = meta:get_inventory()
 
         if demand + power_needed > supply then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return 0, false -- Don't add to the demand this time
         else
             meta:set_string("infotext", "Smelting...")

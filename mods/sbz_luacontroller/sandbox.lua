@@ -14,6 +14,8 @@
 ---@field shared_table table|nil
 
 ---@type { [string]: luac_sandbox }
+local S = core.get_translator("sbz_luacontroller")
+
 sbz_luacs.sandboxes = {}
 
 function sbz_luacs.update_sandbox_pos(sandbox, new_pos)
@@ -91,7 +93,7 @@ function sbz_luacs.create_sandbox(pos, meta)
     meta:set_string("ID", id)
     meta:mark_as_private("ID")
 
-    sbz_luacs.log("Created sandbox @" .. vector.to_string(pos))
+    sbz_luacs.log(S("Created sandbox @") .. vector.to_string(pos))
 
     local ok = sbz_luacs.send_event_to_sandbox(pos, { type = "program" })
 
@@ -192,7 +194,7 @@ function sbz_luacs.on_tick(pos, _, meta, supply, demand)
         local bill = old_bill
         local result = math.max(0, bill - (supply - demand))
         meta:set_int("bill", result)
-        meta:set_string("infotext", "Luacontroller needs power: " .. bill .. "Cj")
+        meta:set_string("infotext", S("Luacontroller needs power: ") .. bill .. "Cj")
         return math.max(0, meta:get_int("bill") - result)
     end
 
@@ -228,7 +230,7 @@ end
 -- Gives a nice view of all sandboxes
 -- Good for debugging
 core.register_chatcommand("view_sandboxes", {
-    description = "Gives a view of all the sandboxes, mostly for debugging.",
+    description = S("Gives a view of all the sandboxes, mostly for debugging."),
     privs = { ["server"] = true },
     func = function(_, _)
         local msg = {}

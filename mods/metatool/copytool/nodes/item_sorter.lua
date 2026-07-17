@@ -1,7 +1,7 @@
 --
 -- Register sorting tube for tubetool
 --
-
+local S = core.get_translator("metatool")
 local inv_size = 6
 local nodes = { "pipeworks:item_sorter" }
 
@@ -41,7 +41,7 @@ function definition:copy(node, pos, player)
 
     -- return data required for replicating this tube settings
     return {
-        description = string.format("Items: %d States: %s", itemcount, table.concat(enabled, ",")),
+        description = string.format(S("Items: %d States: %s"), itemcount, table.concat(enabled, ",")),
         enabled = enabled,
         inventory = inv_data,
     }

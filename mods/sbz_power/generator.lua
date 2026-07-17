@@ -96,7 +96,7 @@ sbz_api.register_stateful_generator("sbz_power:simple_charge_generator", {
     input_inv = "main",
     output_inv = "main",
     info_generated = 30,
-    info_extra = { "Consumes 1 core dust every 10 seconds" },
+    info_extra = { S("Consumes 1 core dust every 10 seconds") },
     autostate = true,
 }, {
     light_source = 14,
@@ -248,7 +248,7 @@ core.register_node("sbz_power:charged_field_residue", {
     walkable = true,
     on_punch = function(pos, node, puncher, pointed_thing)
         if puncher.is_fake_player then return end
-        sbz_api.displayDialogLine(puncher:get_player_name(), "The residue is still decaying.")
+        sbz_api.displayDialogLine(puncher:get_player_name(), S("The residue is still decaying."))
     end,
 })
 core.register_abm({

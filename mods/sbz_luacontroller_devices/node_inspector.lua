@@ -1,7 +1,9 @@
+local S = core.get_translator("sbz_luacontroller_devices")
+
 local range = 20
 core.register_node("sbz_luacontroller_devices:node_inspector", {
-    description = "Node Inspector",
-    info_extra = "Lets luacontrollers inspect nodes",
+    description = S("Node Inspector"),
+    info_extra = S("Lets luacontrollers inspect nodes"),
     tiles = {
         "luac_gpu_bottom.png",
         "luac_gpu_bottom.png",

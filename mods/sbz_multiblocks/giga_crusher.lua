@@ -355,7 +355,7 @@ sbz_api.register_machine(
                     meta:set_int("active", 1)
                     meta:set_string(
                         "infotext",
-                        "Powering " .. motors .. " motors, consuming " .. motor_consume .. "Cj, " .. crusher_power_consume .. "Cj per motor"
+                        S("Powering @1 motors, consuming @2Cj, @3Cj per motor", motors, motor_consume, crusher_power_consume)
                     )
                     if
                         core.registered_nodes[controller_node.name].power_port_action(
@@ -363,7 +363,7 @@ sbz_api.register_machine(
                             core.get_meta(controller_pos)
                         ) == false
                     then
-                        meta:set_string("infotext", "Crusher is idle.")
+                        meta:set_string("infotext", S("Crusher is idle."))
                         return 0
                     else
                         return motor_consume
@@ -375,7 +375,7 @@ sbz_api.register_machine(
                 end
             else
                 meta:set_int("active", 0)
-                meta:set_string("infotext", "Not linked")
+                meta:set_string("infotext", S("Not linked"))
                 return 0
             end
         end,

@@ -22,7 +22,7 @@ Lesser General Public License for more details.
 You should have received a copy of the GNU Lesser General Public
 License along with this software; if not, see <https://www.gnu.org/licenses/>.
 ]=]
-
+local S = core.get_translator("hbsprint")
 -- Vars
 
 local speed = 1.8
@@ -124,7 +124,7 @@ end
 -- Registrations
 
 if mod_hudbars and stamina then
-    hb.register_hudbar("stamina", 0xFFFFFF, "Stamina", {
+    hb.register_hudbar("stamina", 0xFFFFFF, S("Stamina"), {
         bar = "sprint_stamina_bar.png",
         icon = "sprint_stamina_icon.png",
         bgicon = "sprint_stamina_bgicon.png",

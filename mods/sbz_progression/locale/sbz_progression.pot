@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -35,11 +35,11 @@ msgstr ""
 msgid "Your inventory is full."
 msgstr ""
 
-#: mods/sbz_progression/init.lua:198
+#: mods/sbz_progression/init.lua:205
 msgid "You fell off the platform."
 msgstr ""
 
-#: mods/sbz_progression/init.lua:210
+#: mods/sbz_progression/init.lua:221
 msgid "⌠ Crazy Rare Drop: @1 just dropped a Singularity Rune! ⌡"
 msgstr ""
 
@@ -93,42 +93,42 @@ msgstr ""
 msgid "Quest Book"
 msgstr ""
 
-#: mods/sbz_progression/quests.lua:61
+#: mods/sbz_progression/quests.lua:62
 msgid "Credits"
 msgstr ""
 
-#: mods/sbz_progression/quests.lua:63
+#: mods/sbz_progression/quests.lua:64
 msgid "Thank you for playing Skyblock: Zero. You demonstrated extreme logical thinking skills, planning skills, and invested probably at least a couple of hours into our game. We hope you enjoyed this current version, because there will be more coming."
 msgstr ""
 
-#: mods/sbz_progression/quests.lua:70
+#: mods/sbz_progression/quests.lua:71
 msgid "Below is a list of all the people who helped work on the game, optionally, along with a quote by the respective developer."
 msgstr ""
 
-#: mods/sbz_progression/quests.lua:75
+#: mods/sbz_progression/quests.lua:76
 msgid "Developers & Contributors"
 msgstr ""
 
-#: mods/sbz_progression/quests.lua:96
+#: mods/sbz_progression/quests.lua:97
 msgid "Submodule Contributors"
 msgstr ""
 
-#: mods/sbz_progression/quests.lua:103
+#: mods/sbz_progression/quests.lua:104
 msgid "Translators"
 msgstr ""
 
-#: mods/sbz_progression/quests.lua:106
+#: mods/sbz_progression/quests.lua:107
 msgid "There's not been any work to translate the game outside of English. Maybe your name will one day show up here?"
 msgstr ""
 
-#: mods/sbz_progression/quests.lua:109
+#: mods/sbz_progression/quests.lua:110
 msgid "Menu & In-Game Music"
 msgstr ""
 
-#: mods/sbz_progression/quests.lua:119
-msgid "Skybox was made by StumpyStrust."
+#: mods/sbz_progression/quests.lua:120
+msgid "Skybox was made by @1."
 msgstr ""
 
-#: mods/sbz_progression/quests.lua:122
+#: mods/sbz_progression/quests.lua:123
 msgid "You've finished the Questbook, but the game has only just begun."
 msgstr ""

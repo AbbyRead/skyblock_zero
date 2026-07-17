@@ -1,13 +1,15 @@
 -- small size because its item meta and item meta always gets transmitted to the client so we want to make sure that its small, sorry
 -- if you solve this problem you are free to make it bigger ^w^
 -- (no you cannot compress it, item meta doesnt support compression, more specifically anything that has the string.char(1) will fail in fun ways)
+local S = core.get_translator("sbz_luacontroller_devices")
+
 local disk_size_limit = 8 * 1024
 local max_name_len_limit = 150
 
 local data_disk = "sbz_luacontroller_devices:data_disk"
 core.register_craftitem("sbz_luacontroller_devices:data_disk", {
-    description = "Empty Data Disk",
-    info_extra = ("Can hold %s kilobytes."):format(disk_size_limit / 1024),
+    description = S("Empty Data Disk"),
+    info_extra = S("Can hold @1 kilobytes.", tostring(disk_size_limit / 1024)),
     inventory_image = "luac_data_disk.png",
     groups = { sbz_disk = 1, ui_luacs = 1 },
     disk_capacity = disk_size_limit,
@@ -35,7 +37,7 @@ core.register_craftitem("sbz_luacontroller_devices:data_disk", {
         if disk_meta:get_int("insert_changes_mem") == 1 then
             local disk_data = disk_meta:get_string("disk_data")
             if #disk_data > sbz_luacs.max_memsize then
-                core.chat_send_player(placer_name, "The disk data cannot fit into the luacontroller memory.")
+                core.chat_send_player(placer_name, S("The disk data cannot fit into the luacontroller memory."))
                 return itemstack
             end
             luac_meta:set_string("mem", disk_data)
@@ -47,7 +49,7 @@ core.register_craftitem("sbz_luacontroller_devices:data_disk", {
 core.register_node(
     "sbz_luacontroller_devices:disk_drive",
     sbz_api.add_tube_support({
-        description = "Disk Drive",
+        description = S("Disk Drive"),
         tiles = { "luac_disk_drive.png" },
         groups = { matter = 1, ui_luacs = 1 },
         on_construct = function(pos)
@@ -112,7 +114,7 @@ core.register_node(
                     disk_meta:set_int("insert_changes_mem", msg.insert_changes_mem == true and 1 or 0)
                 end
 
-                local disk_short_desc = "Data Disk"
+                local disk_short_desc = S("Data Disk")
                 local name = disk_meta:get_string("name")
                 if name and name ~= "" then disk_short_desc = ('"%s" %s'):format(name, disk_short_desc) end
 

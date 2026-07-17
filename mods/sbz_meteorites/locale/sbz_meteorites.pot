@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -43,16 +43,32 @@ msgstr ""
 msgid "Spawned meteorites."
 msgstr ""
 
-#: mods/sbz_meteorites/meteorite_maker.lua:162
+#: mods/sbz_meteorites/meteorite_maker.lua:215
 msgid "Meteorite Maker"
 msgstr ""
 
-#: mods/sbz_meteorites/meteorite_maker.lua:164
+#: mods/sbz_meteorites/meteorite_maker.lua:217
 msgid "Makes meteorites"
+msgstr ""
+
+#: mods/sbz_meteorites/meteorite_maker.lua:280
+msgid "Not enough power"
+msgstr ""
+
+#: mods/sbz_meteorites/meteorite_maker.lua:311
+msgid "Failed to spawn meteorite"
+msgstr ""
+
+#: mods/sbz_meteorites/meteorite_maker.lua:344
+msgid "Spawned the meteorite"
 msgstr ""
 
 #: mods/sbz_meteorites/nodes.lua:8
 msgid "Meteoric Matter"
+msgstr ""
+
+#: mods/sbz_meteorites/nodes.lua:30
+msgid "Crazy Rare Drop: @1 just dropped a Meteoric Rune!"
 msgstr ""
 
 #: mods/sbz_meteorites/nodes.lua:41

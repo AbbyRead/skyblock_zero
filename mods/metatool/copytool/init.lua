@@ -33,7 +33,7 @@ tool:ns({
         if not pipeworks or not pipeworks.tptube or not pipeworks.tptube.get_db then
             core.chat_send_player(
                 player:get_player_name(),
-                "Installed pipeworks version does not have required tptube.get_db function."
+                S("Installed pipeworks version does not have required @1 function.", "tptube.get_db")
             )
             return false
         end

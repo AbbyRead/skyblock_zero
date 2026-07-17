@@ -1,3 +1,4 @@
+local S = core.get_translator("jumpdrive")
 local c_ignore = core.get_content_id("ignore")
 
 local buildable_to_nodes = {}
@@ -26,11 +27,11 @@ jumpdrive.is_area_empty = function(pos1, pos2)
                 local index = area:index(x, y, z)
                 local id = data[index]
 
-                if id == c_ignore then return false, "Uncharted" end
+                if id == c_ignore then return false, S("Uncharted") end
 
                 if not buildable_to_nodes[id] then
                     -- not buildable_to
-                    return false, "Occupied"
+                    return false, S("Occupied")
                 end
             end
         end

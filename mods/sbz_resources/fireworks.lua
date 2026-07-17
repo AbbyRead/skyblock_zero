@@ -178,7 +178,7 @@ end
 
 core.register_craftitem("sbz_resources:firework", {
     info_extra = {
-        'You can activate it by "trying to dig with it" it, you can also try node breakers, or better yet, logic builders...',
+        S('You can activate it by "trying to dig with it" it, you can also try node breakers, or better yet, logic builders...'),
     },
     description = S("Firework"),
     inventory_image = "firework.png",
@@ -203,7 +203,7 @@ core.register_craftitem("sbz_resources:firework", {
                 core.add_item(user:get_pos(), drop)
             end
 
-            core.chat_send_all("⌠ Crazy Rare Drop: " .. player_name .. " just dropped a Firework Rune! ⌡")
+            core.chat_send_all("⌠ " .. S("Crazy Rare Drop: @1 just dropped a Firework Rune!", player_name) .. " ⌡")
         end
 
         return stack

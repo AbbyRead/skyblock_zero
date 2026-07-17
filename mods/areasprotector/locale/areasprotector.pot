@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -15,6 +15,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: mods/areasprotector/init.lua:31
+msgid "Too close to core."
+msgstr ""
 
 #: mods/areasprotector/init.lua:103 mods/areasprotector/init.lua:109
 #: mods/areasprotector/init.lua:116 mods/areasprotector/init.lua:160
@@ -37,16 +41,38 @@ msgstr ""
 msgid "Protected by Protector Block"
 msgstr ""
 
-#: mods/areasprotector/init.lua:186
+#: mods/areasprotector/init.lua:185
 msgid "You are using too many protector blocks: this server allows you to use up to @1 protector block, and you already have @2."
 msgid_plural "You are using too many protector blocks: this server allows you to use up to @1 protector blocks, and you already have @2."
 msgstr[0] ""
 msgstr[1] ""
 
-#: mods/areasprotector/init.lua:291
+#: mods/areasprotector/init.lua:195
+msgid "If you need to protect more, please consider using the larger protector blocks, using the chat commands instead, or at the very least taking the time to rename some of your areas to something more descriptive first."
+msgstr ""
+
+#: mods/areasprotector/init.lua:200
+msgid "If you need to protect more, please consider using the chat commands instead, or at the very least take the time to rename some of your areas to something more descriptive first."
+msgstr ""
+
+#: mods/areasprotector/init.lua:205
+msgid "Protected by Protector Block at @1."
+msgstr ""
+
+#: mods/areasprotector/init.lua:208
+#, lua-format
+msgid "The area from %s to %s has been protected as #%s"
+msgstr ""
+
+#: mods/areasprotector/init.lua:216
+#, lua-format
+msgid "Protecting area %d owned by %s"
+msgstr ""
+
+#: mods/areasprotector/init.lua:290
 msgid "Large Protector Block"
 msgstr ""
 
-#: mods/areasprotector/init.lua:315
+#: mods/areasprotector/init.lua:314
 msgid "Small Protector Block"
 msgstr ""

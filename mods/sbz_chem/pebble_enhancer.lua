@@ -84,7 +84,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
         local power_needed = 128 * efficiency
 
         if demand + power_needed > supply then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return power_needed, false
         end
 
@@ -106,7 +106,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
 
             for k, v in ipairs(outputs) do
                 if not inv:room_for_item("output", v) then
-                    meta:set_string("infotext", "Full")
+                    meta:set_string("infotext", S("Full"))
                     for kk, vv in ipairs(outputs) do
                         if kk >= k then break end
                         inv:remove_item("output", vv)
@@ -123,9 +123,9 @@ listring[current_player;main]listring[context;input]listring[current_player;main
         end
 
         if worked then
-            local infotext = "Enhancing..."
+            local infotext = S("Enhancing...")
             if efficiency > 1 then
-                infotext = "Enhancing... (x" .. efficiency .. ")"
+                infotext = S("Enhancing... (x@1)", efficiency)
             end
             meta:set_string("infotext", infotext)
             core.sound_play(
@@ -134,7 +134,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
             )
             return power_needed
         else
-            meta:set_string("infotext", "No pebbles to enhance")
+            meta:set_string("infotext", S("No pebbles to enhance"))
             return 0
         end
     end,

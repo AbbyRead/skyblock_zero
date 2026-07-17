@@ -35,15 +35,12 @@ metatool.form.register_form("copytool:teleport_tube_list", {
         local form = metatool.form.Form({ width = 12, height = 10 })
         form:raw(
             "label[0.1,0.5;"
-                .. "Found "
-                .. #data.tubes
-                .. " teleport tubes, channel: "
-                .. core.formspec_escape(data.channel)
+                .. S("Found @1 teleport tubes, channel: @2", #data.tubes, core.formspec_escape(data.channel))
                 .. "]"
-                .. "button_exit[0,9;6,1;wp;Waypoint]"
-                .. "button_exit[6,9;6,1;exit;Exit]"
+                .. ("button_exit[0,9;6,1;wp;" .. core.formspec_escape(S("Waypoint")) .. "]")
+                .. ("button_exit[6,9;6,1;exit;" .. core.formspec_escape(S("Exit")) .. "]")
                 .. "tablecolumns[indent;text,width=15;text,width=15;text,align=center]"
-                .. "table[0,1;12,8;items;1,Distance,Location,Receive"
+                .. ("table[0,1;12,8;items;1," .. core.formspec_escape(S("Distance")) .. "," .. core.formspec_escape(S("Location")) .. "," .. core.formspec_escape(S("Receive")))
                 .. list
                 .. ";]"
         )
@@ -66,7 +63,7 @@ metatool.form.register_form("copytool:teleport_tube_list", {
                     if player then player:hud_remove(id) end
                 end)
             else
-                core.chat_send_player(player:get_player_name(), "Invalid tube entry in database")
+                core.chat_send_player(player:get_player_name(), S("Invalid tube entry in database"))
             end
         elseif evt.type == "CHG" or evt.type == "DCL" then
             tp_tube_form_index[name] = evt.row > 1 and evt.row - 1 or nil
@@ -88,7 +85,7 @@ function definition:before_info(pos, player)
     if not ns.allow_teleport_tube_info(player, channel) then
         core.chat_send_player(
             player:get_player_name(),
-            ("You are not allowed to list locations on channel %s."):format(channel)
+            S("You are not allowed to list locations on channel %s."):format(channel)
         )
         return false
     end
@@ -100,7 +97,7 @@ function definition:info(node, pos, player)
     local meta = core.get_meta(pos)
     local channel = meta:get("channel")
     if not channel then
-        core.chat_send_player(player:get_player_name(), "Invalid channel, impossible to list connected tubes.")
+        core.chat_send_player(player:get_player_name(), S("Invalid channel, impossible to list connected tubes."))
         return
     end
     local tubes = ns.get_teleport_tubes(channel, pos)

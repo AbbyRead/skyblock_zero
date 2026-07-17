@@ -277,7 +277,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
         end
 
         if supply < demand + power_consume then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return power_consume
         end
 
@@ -308,7 +308,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
                 })
             )
             if our_meteorite == nil then
-                meta:set_string("infotext", "Failed to spawn meteorite")
+                meta:set_string("infotext", S("Failed to spawn meteorite"))
                 return 0
             end
         end
@@ -341,7 +341,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
             end
 
             meta:set_string("counts", core.serialize(counts))
-            meta:set_string("infotext", "Spawned the meteorite")
+            meta:set_string("infotext", S("Spawned the meteorite"))
             return power_consume
         end
 

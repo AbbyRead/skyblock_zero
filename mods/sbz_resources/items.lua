@@ -113,7 +113,7 @@ end
 
 sbz_api.recipe.register_craft_type({
     type = "phlogiston_fusing",
-    description = "Phlogiston Fusing",
+    description = S("Phlogiston Fusing"),
     icon = "phlogiston_fuser_off.png",
     single = 1,
 })

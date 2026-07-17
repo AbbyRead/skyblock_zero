@@ -1,8 +1,10 @@
 -- Buttons!!
 
+local S = core.get_translator("sbz_luacontroller_devices")
+
 sbz_api.register_stateful("sbz_luacontroller_devices:switch", {
-    description = "Luacontroller Switch",
-    info_extra = "Not like a network switch, its the other thing.",
+    description = S("Luacontroller Switch"),
+    info_extra = S("Not like a network switch, its the other thing."),
     tiles = {
         "luac_switch_side.png",
         "luac_switch_side.png^[transformFY",
@@ -56,7 +58,7 @@ sbz_api.register_stateful("sbz_luacontroller_devices:switch", {
 
         local sub = sbz_luacs.get_subscribed(pos)
         if not sub then
-            meta:set_string("infotext", "No luacontroller is subscribed to this switch")
+            meta:set_string("infotext", S("No luacontroller is subscribed to this switch"))
             return
         end
 

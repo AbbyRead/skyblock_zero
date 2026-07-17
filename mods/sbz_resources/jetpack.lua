@@ -58,7 +58,7 @@ core.register_tool("sbz_resources:jetpack", {
                 jetpack_users[username] = user:get_wield_index()
             end
         else
-            core.chat_send_player(user:get_player_name(), "Jetpack ran out of charge")
+            core.chat_send_player(user:get_player_name(), S("Jetpack ran out of charge"))
         end
         edit_stack_image(username, itemstack)
         return itemstack

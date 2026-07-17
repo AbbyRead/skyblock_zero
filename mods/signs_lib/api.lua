@@ -1,5 +1,7 @@
 -- signs_lib api, backported from street_signs
 
+local S = core.get_translator("signs_lib")
+
 local S = signs_lib.S
 local FS = function(...)
     return core.formspec_escape(S(...))
@@ -997,7 +999,7 @@ function signs_lib.after_place_node(pos, placer, itemstack, pointed_thing, locke
 end
 
 function signs_lib.register_fence_with_sign()
-    log("warning", "Attempt to call no longer used function signs_lib.register_fence_with_sign()")
+    log("warning", S("Attempt to call no longer used function @1", "signs_lib.register_fence_with_sign()"))
 end
 
 local use_glow = function(pos, node, puncher, pointed_thing)
@@ -1293,9 +1295,7 @@ core.register_lbm({
 core.register_chatcommand("regen_signs", {
     params = "",
     privs = { server = true },
-    description = S(
-        "Skims through all currently-loaded sign-bearing mapblocks, clears away any entities within each sign's node space, and regenerates their text entities, if any."
-    ),
+    description = S("Skims through all currently-loaded sign-bearing mapblocks, clears away any entities within each sign's node space, and regenerates their text entities, if any."),
     func = function(player_name, params)
         local allsigns = {}
         local totalsigns = 0

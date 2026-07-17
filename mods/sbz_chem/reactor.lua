@@ -98,7 +98,7 @@ sbz_api.register_stateful_generator("sbz_chem:nuclear_reactor", {
         meta:set_string(
             "formspec",
             "formspec_version[7]size[10.2,10.8]"
-                .. sbz_api.bar(0, 0, 0.2, 0.2, " Water Sources", "Reactor Water Storage", "Don't let it get too low.")
+                .. sbz_api.bar(0, 0, 0.2, 0.2, S(" Water Sources"), S("Reactor Water Storage"), S("Don't let it get too low."))
                 .. [[
 list[context;rods;6.2,0.2;2,3;]
 list[current_player;main;0.2,5.4;8,4;]
@@ -121,8 +121,8 @@ listring[]
                     0.2,
                     0.2,
                     " Water Sources",
-                    "Reactor Water Storage",
-                    "Don't let it get too low."
+                    S("Reactor Water Storage"),
+                    S("Don't let it get too low.")
                 )
                 .. [[
 list[context;rods;6.2,0.2;2,3;]
@@ -143,7 +143,7 @@ listring[]
 
         if rodtimer <= 0 then -- no rods, attempt to get some from inventory
             if lqinv[1].count == 0 then
-                meta:set_string("infotext", "No water and no fuel rods")
+                meta:set_string("infotext", S("No water and no fuel rods"))
                 return 0
             end
             local rodstack = ItemStack("")
@@ -156,7 +156,7 @@ listring[]
             end
 
             if rodstack:is_empty() then
-                meta:set_string("infotext", "Need fuel rods.")
+                meta:set_string("infotext", S("Need fuel rods."))
                 return 0
             end
             local tier = core.get_item_group(rodstack:get_name(), "fuel_rod")
@@ -168,7 +168,7 @@ listring[]
                 inv:add_item("rods", rodstack)
                 meta:set_string(
                     "infotext",
-                    "Not enough water near the reactor, either put more water near your reactor (needs a lot around the reactor) or don't use plutonium fuel rods."
+                    S("Not enough water near the reactor, either put more water near your reactor (needs a lot around the reactor) or don't use plutonium fuel rods.")
                 )
                 return 0
             end
@@ -186,7 +186,7 @@ listring[]
             if tier == 1 then -- but thorium ones don't explode so just don't make them do anything.. so it just pauses
                 meta:set_string(
                     "infotext",
-                    "Out of water, but you have thorium fuel rods so the reactor didn't explode."
+                    S("Out of water, but you have thorium fuel rods so the reactor didn't explode.")
                 )
                 return 0
             end
@@ -239,8 +239,8 @@ listring[]
                     0.2,
                     0.2,
                     " Water Sources",
-                    "Reactor Water Storage",
-                    "Don't let it get too low."
+                    S("Reactor Water Storage"),
+                    S("Don't let it get too low.")
                 )
                 .. [[
 list[context;rods;6.2,0.2;2,3;]
@@ -253,7 +253,7 @@ listring[]
         meta:set_string("liquid_inv", core.serialize(lqinv))
 
         meta:set_int("rod_timer", rodtimer - 1)
-        meta:set_string("infotext", string.format("Working, used: %.3f %%", (100 - (rodtimer / rod_duration) * 100)))
+        meta:set_string("infotext", string.format(S("Working, used: %.3f %%"), (100 - (rodtimer / rod_duration) * 100)))
         return tier2power[tier]
     end,
 }, {
@@ -287,7 +287,7 @@ sbz_api.register_stateful_machine("sbz_chem:xray", {
         if supply < demand + xray_demand then
             meta:set_string(
                 "infotext",
-                "Needs 1800 power. Maybe because of that this might be a little... dangerous... hmm.... no i'm sure it's nothing..."
+                S("Needs 1800 power. Maybe because of that this might be a little... dangerous... hmm.... no i'm sure it's nothing...")
             )
             return 0, false
         end

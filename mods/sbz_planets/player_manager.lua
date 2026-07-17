@@ -1,3 +1,5 @@
+local S = core.get_translator("sbz_planets")
+
 local area = vector.new(80, 80, 80)
 local timer = 0
 local timer_max = 2

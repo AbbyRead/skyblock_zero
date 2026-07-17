@@ -4,6 +4,8 @@
 -- Colors are in byte string because they get concatinated
 -- Yes, core.serialize makes the data 2x longer
 
+local S = core.get_translator("sbz_luacontroller_devices")
+
 local max_resolution = 32
 local z_fighting_tolerance = 0.001
 
@@ -74,9 +76,9 @@ local function apply_image(img, pos)
 end
 
 core.register_node("sbz_luacontroller_devices:screen", {
-    description = "Screen",
+    description = S("Screen"),
     info_extra = {
-        "Use with luacontroller.",
+        S("Use with luacontroller."),
     },
     tiles = {
         "blank.png^[invert:a",
@@ -184,7 +186,7 @@ core.register_node("sbz_luacontroller_devices:screen", {
 
 core.register_lbm({
     name = "sbz_luacontroller_devices:screen_respawn",
-    label = "Respawn screen entities",
+    label = S("Respawn screen entities"),
     nodenames = { "sbz_luacontroller_devices:screen" },
     run_at_every_load = true,
     action = update_display,

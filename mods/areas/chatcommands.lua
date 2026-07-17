@@ -64,8 +64,7 @@ core.register_chatcommand("protect", {
 
 core.register_chatcommand("set_owner", {
     params = S("<PlayerName>") .. " " .. S("<AreaName>"),
-    description = S(
-        "Protect an area between two positions and give"
+    description = S("Protect an area between two positions and give"
             .. " a player access to it without setting the parent of the"
             .. " area to any existing area"
     ),
@@ -98,7 +97,7 @@ core.register_chatcommand("set_owner", {
 
         core.chat_send_player(
             ownerName,
-            S("You have been granted control over area #@1. " .. "Type /list_areas to show your areas.", id)
+            S("You have been granted control over area #@1. Type @2 to show your areas.", id, "/list_areas")
         )
         return true, S("Area protected. ID: @1", id)
     end,
@@ -106,8 +105,7 @@ core.register_chatcommand("set_owner", {
 
 core.register_chatcommand("add_owner", {
     params = S("<ParentID>") .. " " .. S("<PlayerName>") .. " " .. S("<AreaName>"),
-    description = S(
-        "Give a player access to a sub-area between two"
+    description = S("Give a player access to a sub-area between two"
             .. " positions that have already been protected,"
             .. " Use set_owner if you don't want the parent to be set."
     ),
@@ -158,7 +156,7 @@ core.register_chatcommand("add_owner", {
 
         core.chat_send_player(
             ownerName,
-            S("You have been granted control over area #@1. " .. "Type /list_areas to show your areas.", id)
+            S("You have been granted control over area #@1. Type @2 to show your areas.", id, "/list_areas")
         )
         return true, S("Area protected. ID: @1", id)
     end,
@@ -169,7 +167,7 @@ core.register_chatcommand("rename_area", {
     description = S("Rename an area that you own"),
     func = function(name, param)
         local id, newName = param:match("^(%d+)%s(.+)$")
-        if not id then return false, S("Invalid usage, see /help @1.", "rename_area") end
+        if not id then return false, S("Invalid usage, see @1 @2.", "/help", "rename_area") end
 
         id = tonumber(id)
         if not id then return false, S("That area doesn't exist.") end
@@ -260,10 +258,10 @@ core.register_chatcommand("recursive_remove_areas", {
     description = S("Recursively remove areas using an ID"),
     func = function(name, param)
         local id = tonumber(param)
-        if not id then return false, S("Invalid usage, see" .. " /help @1.", "recursive_remove_areas") end
+        if not id then return false, S("Invalid usage, see @1", "/help recursive_remove_areas") end
 
         if not areas:isAreaOwner(id, name) then
-            return false, S("Area @1 does not exist or is" .. " not owned by you.", id)
+            return false, S("Area @1 does not exist or is not owned by you.", id)
         end
 
         areas:remove(id, true)
@@ -280,7 +278,7 @@ core.register_chatcommand("remove_area", {
         if not id then return false, S("Invalid usage, see /help @1.", "remove_area") end
 
         if not areas:isAreaOwner(id, name) then
-            return false, S("Area @1 does not exist or" .. " is not owned by you.", id)
+            return false, S("Area @1 does not exist or is not owned by you.", id)
         end
 
         areas:remove(id)
@@ -296,11 +294,11 @@ core.register_chatcommand("change_owner", {
         local id, newOwner = param:match("^(%d+)%s(%S+)$")
         if not id then return false, S("Invalid usage, see" .. " /help @1.", "change_owner") end
 
-        if not areas:player_exists(newOwner) then return false, S('The player "@1" does not exist.', newOwner) end
+        if not areas:player_exists(newOwner) then return false, S("The player \"@1\" does not exist.", newOwner) end
 
         id = tonumber(id)
         if not areas:isAreaOwner(id, name) then
-            return false, S("Area @1 does not exist" .. " or is not owned by you.", id)
+            return false, S("Area @1 does not exist or is not owned by you.", id)
         end
         areas.areas[id].owner = newOwner
         areas:save()
@@ -317,10 +315,10 @@ core.register_chatcommand("area_open", {
     description = S("Toggle an area open (anyone can interact) or closed"),
     func = function(name, param)
         local id = tonumber(param)
-        if not id then return false, S("Invalid usage, see /help @1.", "area_open") end
+        if not id then return false, S("Invalid usage, see @1.", "/help area_open") end
 
         if not areas:isAreaOwner(id, name) then
-            return false, S("Area @1 does not exist" .. " or is not owned by you.", id)
+            return false, S("Area @1 does not exist or is not owned by you.", id)
         end
         local open = not areas.areas[id].open
         -- Save false as nil to avoid inflating the DB.
@@ -340,13 +338,13 @@ if areas.factions_available then
             local id = tonumber(params[1])
             local faction_name = params[2]
 
-            if not id or not faction_name then return false, S("Invalid usage, see /help @1.", "area_faction_open") end
+            if not id or not faction_name then return false, S("Invalid usage, see @1.", "/help area_faction_open") end
 
             if not areas:isAreaOwner(id, name) then
-                return false, S("Area @1 does not exist" .. " or is not owned by you.", id)
+                return false, S("Area @1 does not exist or is not owned by you.", id)
             end
 
-            if not factions.get_owner(faction_name) then return false, S("Faction doesn't exists") end
+            if not factions.get_owner(faction_name) then return false, S("Faction doesn't exist") end
             local fnames = areas.areas[id].faction_open or {}
             local pos = table.indexof(fnames, faction_name)
             if pos < 0 then
@@ -362,9 +360,8 @@ if areas.factions_available then
             areas.areas[id].faction_open = fnames
             areas:save()
             return true,
-                fnames and S("Area is open for members of: @1", table.concat(fnames, ", ")) or S(
-                    "Area closed for faction members."
-                )
+                fnames and S("Area is open for members of: @1", table.concat(fnames, ", "))
+                or S("Area closed for faction members.")
         end,
     })
 end
@@ -375,7 +372,7 @@ core.register_chatcommand("move_area", {
     privs = areas.adminPrivs,
     func = function(name, param)
         local id = tonumber(param)
-        if not id then return false, S("Invalid usage, see /help @1.", "move_area") end
+        if not id then return false, S("Invalid usage, see @1.", "/help move_area") end
 
         local area = areas.areas[id]
         if not area then return false, S("Area does not exist.") end
@@ -416,12 +413,12 @@ core.register_chatcommand("area_info", {
         table.insert(lines, self_prot_line)
         -- Privilege information
         local priv_line = has_prot_priv and S('You have the necessary privilege ("@1").', prot_priv)
-            or S('You don\'t have the necessary privilege ("@1").', prot_priv)
+            or S("You don't have the necessary privilege (\"@1\").", prot_priv)
         table.insert(lines, priv_line)
         if privs.areas then
-            table.insert(lines, S("You are an area" .. ' administrator ("areas" privilege).'))
+            table.insert(lines, S("You are an area administrator (\"@1\" privilege).", "areas"))
         elseif has_high_limit then
-            table.insert(lines, S("You have extended area protection" .. ' limits ("areas_high_limit" privilege).'))
+            table.insert(lines, S("You have extended area protection limits (\"@1\" privilege).", "areas_high_limit"))
         end
 
         -- Area count
@@ -441,7 +438,7 @@ core.register_chatcommand("area_info", {
         end
         local function priv_limit_info(lpriv, lmax_count, lmax_size)
             size_info(
-                S('Players with the "@1" privilege' .. " can protect up to @2 areas", lpriv, lmax_count),
+                S("Players with the \"@1\" privilege can protect up to @2 areas.", lpriv, lmax_count),
                 lmax_size
             )
         end
@@ -459,7 +456,7 @@ core.register_chatcommand("area_info", {
 })
 
 core.register_chatcommand("areas_cleanup", {
-    description = S("Removes all ownerless areas"),
+    description = S("Removes all ownerless areas."),
     privs = areas.adminPrivs,
     func = function()
         local total, count = 0, 0
@@ -477,6 +474,6 @@ core.register_chatcommand("areas_cleanup", {
         end
         areas:save()
 
-        return true, "Total areas: " .. total .. ", Removed " .. count .. " areas. New count: " .. (total - count)
+        return true, S("Total areas: @1, Removed @2 areas. New count: @3", total, count, (total - count))
     end,
 })

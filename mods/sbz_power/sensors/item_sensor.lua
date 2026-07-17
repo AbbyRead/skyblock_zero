@@ -99,13 +99,13 @@ sbz_api.register_stateful_machine(
             if not links then
                 meta:set_string(
                     "infotext",
-                    'Needs to be connected with machine linker, make one link with the name "A".'
+                    S('Needs to be connected with machine linker, make one link with the name "A".')
                 )
                 return 0
             end
 
             if not links.A or (links.A and not links.A[1]) then
-                meta:set_string("infotext", 'Needs an "A" link.')
+                meta:set_string("infotext", S('Needs an "A" link.'))
                 return 0
             end
 
@@ -113,7 +113,7 @@ sbz_api.register_stateful_machine(
             local node = sbz_api.get_or_load_node(target)
             local def = core.registered_nodes[node.name]
             if not def.tube or (def.tube and not def.tube.can_insert) then
-                meta:set_string("infotext", "Node not supported. Try a storinator.")
+                meta:set_string("infotext", S("Node not supported. Try a storinator."))
                 return 0
             end
 

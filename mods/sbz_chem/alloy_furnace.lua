@@ -74,7 +74,7 @@ listring[current_player;main]
         end
 
         if demand + power_needed > supply then
-            meta:set_string("infotext", "Not enough power")
+            meta:set_string("infotext", S("Not enough power"))
             return power_needed, false
         else
             if inv:room_for_item("output", out) then
@@ -86,7 +86,7 @@ listring[current_player;main]
                     inv:remove_item("input", item)
                 end
             else
-                meta:set_string("infotext", "Output inventory full")
+                meta:set_string("infotext", S("Output inventory full"))
                 return 0
             end
 

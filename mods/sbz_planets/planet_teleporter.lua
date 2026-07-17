@@ -24,9 +24,7 @@ core.register_node("sbz_planets:planet_teleporter", {
         if not vector.in_area(pos_to_tp_to, -mg_vector, mg_vector) then
             core.chat_send_player(
                 clicker_name,
-                S(
-                    "Oops, the crystal broke, please insert another one. [What actually happened was that the planet teleporter tried to teleport you out of this world. Hello if you are seeing this - you must be very lucky.]"
-                )
+                    S("Oops, the crystal broke, please insert another one. [What actually happened was that the planet teleporter tried to teleport you out of this world. Hello if you are seeing this - you must be very lucky.]")
             )
             stack:take_item(1)
             return stack

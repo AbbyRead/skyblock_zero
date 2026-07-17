@@ -1,0 +1,300 @@
+# SBZ_ABYSS MOD TRANSLATION TEMPLATE
+# Copyright (C) 2026 chefzander, Skyblock Zero translations team
+# This file is distributed under the same license as the Skyblock: Zero package.
+# <Your Name> [Contact Info], <YEAR>
+#
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
+"POT-Creation-Date: 2026-06-13 03:15-0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
+"Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: mods/sbz_abyss/actions.lua:4
+msgid "Teleport group name"
+msgstr ""
+
+#: mods/sbz_abyss/actions.lua:5
+msgid "Teleport to group name"
+msgstr ""
+
+#: mods/sbz_abyss/actions.lua:6 mods/sbz_abyss/actions.lua:75
+msgid "Is on X plane"
+msgstr ""
+
+#: mods/sbz_abyss/actions.lua:7 mods/sbz_abyss/actions.lua:76
+msgid "Is negative"
+msgstr ""
+
+#: mods/sbz_abyss/actions.lua:118
+msgid "Check point number"
+msgstr ""
+
+#: mods/sbz_abyss/actions.lua:119
+msgid "Teleport to this node"
+msgstr ""
+
+#: mods/sbz_abyss/actions.lua:138
+msgid "Check Point Set to: "
+msgstr ""
+
+#: mods/sbz_abyss/actions.lua:142
+msgid "Check Point Reset"
+msgstr ""
+
+#: mods/sbz_abyss/actions.lua:148 mods/sbz_abyss/actions.lua:173
+msgid "Loot Container"
+msgstr ""
+
+#: mods/sbz_abyss/actions.lua:163
+msgid "Item scale"
+msgstr ""
+
+#: mods/sbz_abyss/actions.lua:194
+msgid "Prefab to swap to"
+msgstr ""
+
+#: mods/sbz_abyss/actions.lua:195
+msgid "Swap for map"
+msgstr ""
+
+#: mods/sbz_abyss/blocks.lua:6
+msgid "Border"
+msgstr ""
+
+#: mods/sbz_abyss/blocks.lua:19
+msgid "An unbreakable node to keep the player in an area."
+msgstr ""
+
+#: mods/sbz_abyss/blocks.lua:27
+msgid "Room Container Entry Point but calls the exit function"
+msgstr ""
+
+#: mods/sbz_abyss/blocks.lua:29
+msgid ""
+"This block decides where you spawn in a room.\n"
+"Right-click to exit a room.\n"
+"If you have multiple of these in a room, one of them will be chosen."
+msgstr ""
+
+#: mods/sbz_abyss/blocks.lua:53
+msgid "Factory Floor (Tiled) unbreakable"
+msgstr ""
+
+#: mods/sbz_abyss/blocks.lua:68
+msgid "Muonium Blob"
+msgstr ""
+
+#: mods/sbz_abyss/blocks.lua:98 mods/sbz_abyss/blocks.lua:117
+msgid "Unstable Muonium Floor"
+msgstr ""
+
+#: mods/sbz_abyss/blocks.lua:163
+msgid "Antigravity Projector"
+msgstr ""
+
+#: mods/sbz_abyss/blocks.lua:210
+msgid "Deep Stone"
+msgstr ""
+
+#: mods/sbz_abyss/block_helpers.lua:141
+msgid "Trigger Block"
+msgstr ""
+
+#: mods/sbz_abyss/block_helpers.lua:159
+msgid "A trigger block. "
+msgstr ""
+
+#: mods/sbz_abyss/conf.lua:176
+msgid "Save"
+msgstr ""
+
+#: mods/sbz_abyss/conf.lua:179 mods/sbz_abyss/prefabs.lua:261
+msgid "Cancel"
+msgstr ""
+
+#: mods/sbz_abyss/conf.lua:247 mods/sbz_abyss/conf.lua:253
+msgid "Node is not configurable"
+msgstr ""
+
+#: mods/sbz_abyss/conf.lua:266
+msgid "Configuration wand"
+msgstr ""
+
+#: mods/sbz_abyss/conf.lua:267
+msgid "Punch a block to configure it"
+msgstr ""
+
+#: mods/sbz_abyss/conf.lua:304
+msgid "Node does not have configuration data"
+msgstr ""
+
+#: mods/sbz_abyss/conf.lua:306
+msgid "Copying configuration data from node"
+msgstr ""
+
+#: mods/sbz_abyss/conf.lua:314
+msgid "Node must be the same to copy data"
+msgstr ""
+
+#: mods/sbz_abyss/conf.lua:317
+msgid "No configuration data in buffer"
+msgstr ""
+
+#: mods/sbz_abyss/emitters.lua:57
+msgid "The Abyssal Core"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:79
+msgid "Loading prefab to buffer"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:88
+msgid "Invalid compressed data."
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:95
+msgid "Invalid data"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:113
+msgid "Prefab is too big to be placed"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:166
+msgid "Put data here"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:169
+msgid "Apply"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:181
+msgid "Copy the data here"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:184
+msgid "Close"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:190
+msgid "Loading prefab"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:202
+msgid "Prefab Wand"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:203
+msgid "Scans the realm you are in and copies it"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:214 mods/sbz_abyss/prefabs.lua:219
+#: mods/sbz_abyss/prefabs.lua:239 mods/sbz_abyss/prefabs.lua:245
+msgid "Error: tool must be used in a realm"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:229
+msgid "Saving prefab"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:255
+msgid "Place prefab in buffer"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:257
+msgid "Import prefab to buffer"
+msgstr ""
+
+#: mods/sbz_abyss/prefabs.lua:259
+msgid "Export prefab from buffer"
+msgstr ""
+
+#: mods/sbz_abyss/realm_manager.lua:92
+msgid "Make actions visible"
+msgstr ""
+
+#: mods/sbz_abyss/realm_manager.lua:93
+msgid "Make actions invisible"
+msgstr ""
+
+#: mods/sbz_abyss/realm_manager.lua:97
+msgid "Reload realm"
+msgstr ""
+
+#: mods/sbz_abyss/realm_manager.lua:361
+msgid "Time remaining: "
+msgstr ""
+
+#: mods/sbz_abyss/realm_manager.lua:468
+msgid "You are not allowed to protect this area"
+msgstr ""
+
+#: mods/sbz_abyss/realm_manager.lua:613
+msgid "Linked with room #"
+msgstr ""
+
+#: mods/sbz_abyss/realm_manager.lua:618
+msgid "Something went wrong when creating the room, so this points to nothing"
+msgstr ""
+
+#: mods/sbz_abyss/resources.lua:7
+msgid "Muonium"
+msgstr ""
+
+#: mods/sbz_abyss/resources.lua:13
+msgid "Muonium Glue (DO NOT EAT IT)"
+msgstr ""
+
+#: mods/sbz_abyss/resources.lua:56
+msgid "Mysterious Orb"
+msgstr ""
+
+#: mods/sbz_abyss/resources.lua:67
+msgid "Abyssal Orb"
+msgstr ""
+
+#: mods/sbz_abyss/resources.lua:78
+msgid "Emitter Fragment"
+msgstr ""
+
+#: mods/sbz_abyss/rifts.lua:4
+msgid "Abyssal Rift"
+msgstr ""
+
+#: mods/sbz_abyss/rifts.lua:51
+msgid "Creative Rift"
+msgstr ""
+
+#: mods/sbz_abyss/rifts.lua:63 mods/sbz_abyss/rifts.lua:113
+msgid "Realm type"
+msgstr ""
+
+#: mods/sbz_abyss/rifts.lua:74 mods/sbz_abyss/rifts.lua:124
+msgid "Realm type not set (you can set it with the conf wand)"
+msgstr ""
+
+#: mods/sbz_abyss/rifts.lua:101
+msgid "Factory Realm"
+msgstr ""
+
+#: mods/sbz_abyss/tools.lua:5
+msgid "Delete Wand"
+msgstr ""
+
+#: mods/sbz_abyss/tools.lua:6
+msgid "Punch a container to delete it"
+msgstr ""
+
+#: mods/sbz_abyss/tools.lua:18
+msgid "Error: not a valid realm"
+msgstr ""
+
+#: mods/sbz_abyss/tools.lua:23
+msgid "Deleting realm #"
+msgstr ""

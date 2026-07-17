@@ -44,14 +44,14 @@ local buttons = {
                 -- Hotbar Size field
                 "field_close_on_enter[hotbar_size;false]",
                 "field_enter_after_edit[hotbar_size;true]",
-                sbz_api.ui.field(0, 1.5, 5, 1, "hotbar_size", "Hotbar Slots", player:hud_get_hotbar_itemcount()),
+                sbz_api.ui.field(0, 1.5, 5, 1, "hotbar_size", S("Hotbar Slots"), player:hud_get_hotbar_itemcount()),
 
                 -- Specify if hotbar is double (since that's a client-side detail unavailable to the server)
                 ("checkbox[6,2.0;cb_double_row;Raise Damage/Breath Bars;%s]"):format(is_double),
 
                 "field_close_on_enter[zoom_fov;false]",
                 "field_enter_after_edit[zoom_fov;true]",
-                sbz_api.ui.field(0, 3.5, 8, 1, "zoom_fov", "Zoom FOV", player:get_properties().zoom_fov),
+                sbz_api.ui.field(0, 3.5, 8, 1, "zoom_fov", S("Zoom FOV"), player:get_properties().zoom_fov),
 
                 "container_end[]",
             }
@@ -105,7 +105,7 @@ local function display_settings_formspec(fields, player, prepend)
     if prepend then table.insert(formspec, "no_prepend[]" .. prepend) end -- for themes
 
     table.insert(formspec, sbz_api.ui.box(0.4, 0.4, 5.6, 19.2))
-    table.insert(formspec, sbz_api.ui.big_hypertext(0.6, 0.6, 5.8, 2, "_", "Player Settings"))
+    table.insert(formspec, sbz_api.ui.big_hypertext(0.6, 0.6, 5.8, 2, "_", S("Player Settings")))
 
     local selected_button_data = buttons_by_name[data.selected]
 

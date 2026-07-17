@@ -1,3 +1,5 @@
+local S = core.get_translator("metatool")
+
 local S = metatool.S
 
 metatool.util = {}
@@ -70,11 +72,8 @@ function metatool.write_data(itemstack, data, description, tool)
         local datastring = core.serialize(data)
         local storage_size = tool and tonumber(tool.settings.storage_size)
         if storage_size and #datastring > storage_size then
-            return S(
-                "Cannot store %d bytes, max storage for %s is %d bytes",
-                #datastring,
-                tool.nice_name,
-                tool.settings.storage_size
+            return S("Cannot store @1 bytes, max storage for @2 is @3 bytes",
+                #datastring, tool.nice_name, tool.settings.storage_size
             )
         end
         meta:set_string("data", datastring)

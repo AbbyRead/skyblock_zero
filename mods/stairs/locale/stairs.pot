@@ -1,0 +1,64 @@
+# STAIRS MOD TRANSLATION TEMPLATE
+# Copyright (C) 2026 chefzander, Skyblock Zero translations team
+# This file is distributed under the same license as the Skyblock: Zero package.
+# <Your Name> [Contact Info], <YEAR>
+#
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
+"POT-Creation-Date: 2026-06-13 03:15-0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
+"Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: mods/stairs/init.lua:80
+msgid "Slab"
+msgstr ""
+
+#: mods/stairs/init.lua:81
+msgid "Stair"
+msgstr ""
+
+#: mods/stairs/init.lua:82
+msgid "Stair (inner)"
+msgstr ""
+
+#: mods/stairs/init.lua:83
+msgid "Stair (outer)"
+msgstr ""
+
+#: mods/stairs/init.lua:242
+msgid " - Leveled"
+msgstr ""
+
+#: mods/stairs/init.lua:264
+msgid "This node can be cut into stairs."
+msgstr ""
+
+#: mods/stairs/init.lua:323
+msgid "Leveled node tool"
+msgstr ""
+
+#: mods/stairs/init.lua:325
+msgid "Placing: Increase level by 1"
+msgstr ""
+
+#: mods/stairs/init.lua:326
+msgid "Breaking: Decrease level by 1"
+msgstr ""
+
+#: mods/stairs/init.lua:327
+msgid "Shift+<any action>: Multiply the increase/decrease by 5"
+msgstr ""
+
+#: mods/stairs/init.lua:328
+msgid "Aux+<any action>: Mountain making mode, and multiplies by 5, radius is changed by shift"
+msgstr ""
+
+#: mods/stairs/init.lua:329
+msgid "Zoom+<any action>: Resets the level"
+msgstr ""

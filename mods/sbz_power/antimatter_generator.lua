@@ -233,7 +233,7 @@ sbz_api.register_stateful_generator("sbz_power:antimatter_generator", {
             return 600
         end
 
-        meta:set_string("infotext", "Can't react")
+        meta:set_string("infotext", S("Can't react"))
         set_generator_active(pos, false)
         return 0 -- REJECT everything else
     end,

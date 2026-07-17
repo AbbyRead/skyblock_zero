@@ -1,0 +1,199 @@
+# SBZ_LUACONTROLLER_DEVICES MOD TRANSLATION TEMPLATE
+# Copyright (C) 2026 chefzander, Skyblock Zero translations team
+# This file is distributed under the same license as the Skyblock: Zero package.
+# <Your Name> [Contact Info], <YEAR>
+#
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
+"Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: mods/sbz_luacontroller_devices/builder.lua:91
+msgid "Lua Builder"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/builder.lua:93
+msgid "Allows luacontrollers to interact with the world"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/builder.lua:98
+msgid "Yes it is overpowered, have some fun"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/builder.lua:138
+msgid "No events, idle."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/disks.lua:11
+msgid "Empty Data Disk"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/disks.lua:12
+msgid "Can hold @1 kilobytes."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/disks.lua:40
+msgid "The disk data cannot fit into the luacontroller memory."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/disks.lua:52
+msgid "Disk Drive"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/disks.lua:117
+msgid "Data Disk"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/formspec_screen.lua:5
+msgid "Formspec Screen"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/formspec_screen.lua:6
+#, lua-format
+msgid "Max formspec size: %skb"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/gpu/gpu.lua:725
+msgid "GPU"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/gpu/shader.lua:71
+msgid "Shader is too large, it must be smaller than 1000 characters."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/gpu/shader.lua:77
+msgid "Shader must not have strings"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/hologram_projector.lua:12
+msgid "Hologram Projector"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/init.lua:6
+msgid "If the server has priv locked the HTTP interface controller, this priv makes you able to place it. Called \"nic_user\" for legay reasons"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/item_db.lua:35
+msgid "Item Database"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/item_db.lua:36
+msgid "Lets luacontrollers look up item recipes, uses and definitions."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/memory_controller.lua:25
+msgid "Memory Controller"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/memory_controller.lua:27
+msgid "Holds @1mb of text."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/memory_controller.lua:28
+msgid "Always compresses data."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/memory_controller.lua:29
+msgid "Backwards compatibility not guaranteed"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/memory_controller.lua:81
+msgid "Can't fit data in memory controller."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/meteorite_attractor.lua:6
+msgid "Luanium Meteorite Attractor"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/meteorite_attractor.lua:7
+msgid "At this point it might as well be a black hole..."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/meteorite_attractor.lua:37
+msgid "Working, power use: "
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/meteorite_attractor.lua:40
+msgid "Not enough power"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/nic.lua:14
+msgid "HTTP Interface Controller"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/nic.lua:16
+msgid "Allows the luacontroller to make HTTP requests."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/nic.lua:53
+msgid "You don't have the @1 priv!"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/node_inspector.lua:5
+msgid "Node Inspector"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/node_inspector.lua:6
+msgid "Lets luacontrollers inspect nodes"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/node_mover.lua:8
+msgid "Node Mover"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/node_mover.lua:9
+msgid "Moves stuff."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/noteblock.lua:12
+msgid "Note Block"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/noteblock.lua:13
+msgid "Plays sounds, fully capable of blowing your ears off :>"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/noteblock.lua:38
+msgid "Sound actions: "
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/object_detector.lua:6
+#: mods/sbz_luacontroller_devices/object_detector.lua:85
+msgid "Object Detector"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/object_detector.lua:7
+#, lua-format
+msgid "Has a radius of %s nodes, and can detect players too. Use with luacontroller."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/screen.lua:79
+msgid "Screen"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/screen.lua:81
+msgid "Use with luacontroller."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/screen.lua:189
+msgid "Respawn screen entities"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/switch.lua:6
+msgid "Luacontroller Switch"
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/switch.lua:7
+msgid "Not like a network switch, its the other thing."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/switch.lua:61
+msgid "No luacontroller is subscribed to this switch"
+msgstr ""

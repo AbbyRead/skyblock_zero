@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -14,6 +14,26 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: mods/unifieddyes/airbrush.lua:43 mods/unifieddyes/airbrush.lua:124
+msgid "Node not supported!"
+msgstr ""
+
+#: mods/unifieddyes/airbrush.lua:112
+msgid "Updated the tool successfully"
+msgstr ""
+
+#: mods/unifieddyes/airbrush.lua:136
+msgid "PROTECTED!!!!!"
+msgstr ""
+
+#: mods/unifieddyes/airbrush.lua:145
+msgid "You don't have the required colorium"
+msgstr ""
+
+#: mods/unifieddyes/airbrush.lua:155
+msgid "Palette mismatch, need to re-configure again"
+msgstr ""
 
 #: mods/unifieddyes/airbrush.lua:181
 msgid "Coloring Tool"

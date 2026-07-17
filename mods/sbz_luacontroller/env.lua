@@ -1,6 +1,8 @@
 -- It has been decided (by me :3) that everything exposed to the luacontroller should prefer an absolute position
 -- And also that everything SHOULD PREFER TO ERROR LOUDLY instead of just returning ok, errmsg
 
+local S = core.get_translator("sbz_luacontroller")
+
 local sandbox_config = {
     max_string_len = sbz_luacs.max_string_len,
     limit_function = slua.get_default_limit_function(sbz_luacs.time_limit, "timeout"),
@@ -21,7 +23,7 @@ function sbz_luacs.serialize_mem(mem, max)
 
     if size == false then
         return false,
-            "The mem table could not be serialized. You must not include any functions, threads, cdata or userdata in the mem table."
+            S("The mem table could not be serialized. You must not include any functions, threads, cdata or userdata in the mem table.")
     end
 
     if size > max then
@@ -146,7 +148,7 @@ function sbz_luacs.get_env(sandbox)
 
             if cost == false then
                 error(
-                    "The message you are sending cannot be serialized. Your message cannot contain functions, userdata, cdata or threads."
+                    S("The message you are sending cannot be serialized. Your message cannot contain functions, userdata, cdata or threads.")
                 )
             end
             if cost > sbz_luacs.max_luacomm_message_length then

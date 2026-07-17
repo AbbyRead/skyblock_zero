@@ -11,7 +11,7 @@ local action = function(pos, _, puncher)
     else
         core.sound_play({ name = "foley_annoying_honk", gain = 0.8, pitch = 0.9 }, { pos = pos, max_hear_distance = 4 })
         if puncher.is_fake_player then return end
-        sbz_api.displayDialogLine(puncher:get_player_name(), "Emitters can only be mined using tools or machines.")
+        sbz_api.displayDialogLine(puncher:get_player_name(), S("Emitters can only be mined using tools or machines."))
     end
     for _ = 1, core.get_item_group(tool_name, "core_drop_multi") do
         if math.random(1, 10) == 1 then

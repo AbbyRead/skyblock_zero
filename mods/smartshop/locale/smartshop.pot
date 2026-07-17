@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -124,4 +124,24 @@ msgstr ""
 
 #: mods/smartshop/privs.lua:5
 msgid "Smartshop admin"
+msgstr ""
+
+#: mods/smartshop/util.lua:43
+#, lua-format
+msgid "ERROR: %s's smartshop @ %s lost %q while adding (shop inv=%s)"
+msgstr ""
+
+#: mods/smartshop/util.lua:60
+#, lua-format
+msgid "ERROR: %s's smartshop @ %s lost %q of %q while removing (shop inv=%s)"
+msgstr ""
+
+#: mods/smartshop/util.lua:77
+#, lua-format
+msgid "ERROR: %s lost %q on add using %s's shop @ %s (shop inv=%s) (player_inv=%s)"
+msgstr ""
+
+#: mods/smartshop/util.lua:95
+#, lua-format
+msgid "ERROR: %s lost %q of %q on remove from %s's shop @ %s (shop inv=%s) (player_inv=%s)"
 msgstr ""

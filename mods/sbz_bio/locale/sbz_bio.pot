@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-13 03:15-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -14,6 +14,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: mods/sbz_bio/colorium_emitter.lua:12
+msgid "Colorium Emitters can only be mined using tools or machines."
+msgstr ""
+
+#: mods/sbz_bio/colorium_emitter.lua:37
+msgid "Crazy Rare Drop: @1 just dropped a Halo Rune!"
+msgstr ""
 
 #: mods/sbz_bio/colorium_emitter.lua:45
 msgid "Colorium Emitter"
@@ -35,12 +43,21 @@ msgstr ""
 msgid "Habitat Regulator"
 msgstr ""
 
+#: mods/sbz_bio/habitat.lua:218
+msgid "Not enough power, needs: 20"
+msgstr ""
+
 #: mods/sbz_bio/habitat.lua:234
 msgid "CO2 Compactor"
 msgstr ""
 
 #: mods/sbz_bio/habitat.lua:236
 msgid "Stores 30 CO₂. Habitat regulator doesn't consider it a wall, but it can be passed through"
+msgstr ""
+
+#: mods/sbz_bio/lsystem.lua:23
+#, lua-format
+msgid "DNA is somehow supplied in %s form, this should not happen, my code is probably too messy to track this down. Not growing tree @%s. The malformed DNA: %s"
 msgstr ""
 
 #: mods/sbz_bio/misc.lua:6
@@ -57,6 +74,10 @@ msgstr ""
 
 #: mods/sbz_bio/misc.lua:103
 msgid "Emits radiation, forces plants mutate."
+msgstr ""
+
+#: mods/sbz_bio/misc.lua:109 mods/sbz_bio/trees.lua:535
+msgid "Not enough power"
 msgstr ""
 
 #: mods/sbz_bio/moss.lua:4
@@ -91,43 +112,43 @@ msgstr ""
 msgid "Razorgrass Plant"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:353
+#: mods/sbz_bio/plants.lua:355
 msgid "Razorgrass"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:379
+#: mods/sbz_bio/plants.lua:381
 msgid "Cleargrass Plant"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:401
+#: mods/sbz_bio/plants.lua:403
 msgid "Cleargrass"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:417
+#: mods/sbz_bio/plants.lua:419
 msgid "Stemfruit Plant"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:429
+#: mods/sbz_bio/plants.lua:431
 msgid "Stemfruit"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:457
+#: mods/sbz_bio/plants.lua:459
 msgid "Warpshroom Plant"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:490
+#: mods/sbz_bio/plants.lua:493
 msgid "Warpshroom"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:545
+#: mods/sbz_bio/plants.lua:548
 msgid "Shockshroom Plant"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:561
+#: mods/sbz_bio/plants.lua:564
 msgid "Shockshroom"
 msgstr ""
 
-#: mods/sbz_bio/plants.lua:587
+#: mods/sbz_bio/plants.lua:590
 msgid "Fiberweed"
 msgstr ""
 
@@ -136,11 +157,19 @@ msgid "Potion of Inverting"
 msgstr ""
 
 #: mods/sbz_bio/potions.lua:24
-msgid "Ability: Drink (Left-Click)"
+msgid "Doesn't actually invert the entire game; it just changes saturation."
 msgstr ""
 
-#: mods/sbz_bio/potions.lua:24
-msgid " Inverts your screen colors."
+#: mods/sbz_bio/potions.lua:25
+msgid "Drink twice to negate the effects. Effects reset after re-join."
+msgstr ""
+
+#: mods/sbz_bio/potions.lua:26
+msgid "Epilepsy Warning: Don't spam click, don't drink too often without rejoining."
+msgstr ""
+
+#: mods/sbz_bio/potions.lua:27
+msgid "You may need to have post processing enabled for this to work."
 msgstr ""
 
 #: mods/sbz_bio/soil.lua:6
@@ -173,6 +202,10 @@ msgstr ""
 
 #: mods/sbz_bio/soil.lua:137
 msgid "When powered, it's 5 times more powerful than regular dirt."
+msgstr ""
+
+#: mods/sbz_bio/soil.lua:141
+msgid "Off - the plant above might wilt"
 msgstr ""
 
 #: mods/sbz_bio/trees.lua:217
@@ -209,6 +242,26 @@ msgstr ""
 
 #: mods/sbz_bio/trees.lua:502
 msgid "Copies DNA from tree cores, puts it into saplings"
+msgstr ""
+
+#: mods/sbz_bio/trees.lua:557
+msgid "Too many unique tree cores"
+msgstr ""
+
+#: mods/sbz_bio/trees.lua:561
+msgid "Need 1 tree core"
+msgstr ""
+
+#: mods/sbz_bio/trees.lua:565
+msgid "Need saplings"
+msgstr ""
+
+#: mods/sbz_bio/trees.lua:570
+msgid "Corrupted dna (how did you do this?)"
+msgstr ""
+
+#: mods/sbz_bio/trees.lua:584
+msgid "No room in output."
 msgstr ""
 
 #: mods/sbz_bio/uses.lua:4

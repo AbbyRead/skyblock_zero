@@ -1,5 +1,7 @@
 -- This file is responsible for the behavior of `coroutine.yield` in luacontroller sandboxes
 
+local S = core.get_translator("sbz_luacontroller")
+
 sbz_luacs.yield_functions = {}
 
 sbz_luacs.yield_functions["get_event"] = {
@@ -70,7 +72,7 @@ function sbz_luacs.after_yield(pos, response, sandbox)
         sbz_luacs.luac_print(
             pos,
             sbz_luacs.loglevels.warning,
-            ('The key "%s" provided to the yield command "%s" is the wrong type.'):format(wrong_key)
+            (S('The key "%s" provided to the yield command "%s" is the wrong type.')):format(wrong_key)
         )
         return
     end

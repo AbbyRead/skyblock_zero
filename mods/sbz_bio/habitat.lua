@@ -215,7 +215,7 @@ sbz_api.register_machine("sbz_bio:habitat_regulator", {
     end,
     action = function(pos, node, meta, supply, demand)
         if demand + 20 > supply then
-            meta:set_string("infotext", "Not enough power, needs: 20")
+            meta:set_string("infotext", S("Not enough power, needs: 20"))
         else
             local count = meta:get_int("count") + 1
             local power_generated = sbz_api.habitat_tick(pos, meta, count % 10) or 0

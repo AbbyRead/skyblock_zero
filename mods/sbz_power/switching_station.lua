@@ -186,7 +186,7 @@ end
 
 function sbz_api.switching_station_tick(start_pos)
     if touched_nodes[hash(start_pos)] and os.time() - touched_nodes[hash(start_pos)] < 1 then
-        core.get_meta(start_pos):set_string("infotext", "Inactive (connected to another network)")
+        core.get_meta(start_pos):set_string("infotext", S("Inactive (connected to another network)"))
         return
     end
     sbz_api.vm_begin()
@@ -509,7 +509,7 @@ core.register_abm({
             or (os.time() - touched_nodes[hash(pos)] >= timeout_limit)
                 and core.get_item_group(node.name, "network_always_found") ~= 1
         then
-            core.get_meta(pos):set_string("infotext", "No network found")
+            core.get_meta(pos):set_string("infotext", S("No network found"))
             if node_defs[node.name].stateful then sbz_api.turn_off(pos) end
             if node_defs[node.name].on_timeout then node_defs[node.name].on_timeout(pos, node) end
         end
@@ -523,7 +523,7 @@ local has_monitoring = core.get_modpath("monitoring")
 local switching_station_count
 if has_monitoring then
     switching_station_count =
-        monitoring.gauge("sbz_switching_station_count", "Number of active switching stations", { autoflush = true })
+        monitoring.gauge("sbz_switching_station_count", S("Number of active switching stations"), { autoflush = true })
 end
 
 sbz_api.switching_station_globalstep = function(dtime)
@@ -561,7 +561,7 @@ end
 core.register_globalstep(sbz_api.switching_station_globalstep)
 
 if has_monitoring then
-    local switching_station_lag = monitoring.counter("sbz_switching_station_lag", "Switching station lag")
+    local switching_station_lag = monitoring.counter("sbz_switching_station_lag", S("Switching station lag"))
     sbz_api.switching_station_globalstep = switching_station_lag.wraptime(sbz_api.switching_station_globalstep)
 end
 
@@ -708,9 +708,7 @@ sbz_api.make_network_visible = function(p1, p2, net)
 end
 
 core.register_chatcommand("teleport_to_laggiest_switching_station", {
-    description = S(
-        "Teleports to the laggiest switching station, useful to diagnose issues with skyblock zero on multiplayer."
-    ),
+    description = S("Teleports to the laggiest switching station, useful to diagnose issues with skyblock zero on multiplayer."),
     privs = { ["server"] = true },
     func = function(name, param)
         local pos = nil

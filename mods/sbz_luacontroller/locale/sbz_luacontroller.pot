@@ -1,0 +1,79 @@
+# SBZ_LUACONTROLLER MOD TRANSLATION TEMPLATE
+# Copyright (C) 2026 chefzander, Skyblock Zero translations team
+# This file is distributed under the same license as the Skyblock: Zero package.
+# <Your Name> [Contact Info], <YEAR>
+#
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
+"Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: mods/sbz_luacontroller/env.lua:26
+msgid "The mem table could not be serialized. You must not include any functions, threads, cdata or userdata in the mem table."
+msgstr ""
+
+#: mods/sbz_luacontroller/env.lua:151
+msgid "The message you are sending cannot be serialized. Your message cannot contain functions, userdata, cdata or threads."
+msgstr ""
+
+#: mods/sbz_luacontroller/init.lua:52
+msgid "Lua Controller"
+msgstr ""
+
+#: mods/sbz_luacontroller/init.lua:58
+msgid "Documentation included!"
+msgstr ""
+
+#: mods/sbz_luacontroller/link_tool.lua:72
+msgid "That node is not a luacontroller."
+msgstr ""
+
+#: mods/sbz_luacontroller/link_tool.lua:77
+msgid "Luacontroller succesfully linked to the linking tool!"
+msgstr ""
+
+#: mods/sbz_luacontroller/link_tool.lua:97
+#: mods/sbz_luacontroller/link_tool.lua:103
+msgid "Luacontroller linker needs to be linked to a luacontroller first."
+msgstr ""
+
+#: mods/sbz_luacontroller/link_tool.lua:118
+msgid "Outside of the radius."
+msgstr ""
+
+#: mods/sbz_luacontroller/link_tool.lua:176
+#: mods/sbz_luacontroller/link_tool.lua:177
+msgid "Luacontroller Linker"
+msgstr ""
+
+#: mods/sbz_luacontroller/link_tool.lua:179
+msgid "Right click: links/unlinks pointed block to luacontroller"
+msgstr ""
+
+#: mods/sbz_luacontroller/link_tool.lua:180
+msgid "Left click: Links tool with a luacontroller"
+msgstr ""
+
+#: mods/sbz_luacontroller/sandbox.lua:96
+msgid "Created sandbox @"
+msgstr ""
+
+#: mods/sbz_luacontroller/sandbox.lua:197
+msgid "Luacontroller needs power: "
+msgstr ""
+
+#: mods/sbz_luacontroller/sandbox.lua:233
+msgid "Gives a view of all the sandboxes, mostly for debugging."
+msgstr ""
+
+#: mods/sbz_luacontroller/yield_behavior.lua:75
+#, lua-format
+msgid "The key \"%s\" provided to the yield command \"%s\" is the wrong type."
+msgstr ""

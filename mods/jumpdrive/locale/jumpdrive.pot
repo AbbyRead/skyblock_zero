@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://codeberg.org/skyblock_zero/skyblock_zero/issues\n"
-"POT-Creation-Date: 2026-04-06 23:22-0700\n"
+"POT-Creation-Date: 2026-06-10 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
 "Language-Team: Skyblock: Zero Translation Team <https://codeberg.org/skyblock_zero/skyblock_zero/issues>\n"
@@ -28,11 +28,11 @@ msgstr ""
 msgid "Invalid coordinates"
 msgstr ""
 
-#: mods/jumpdrive/common.lua:65
+#: mods/jumpdrive/common.lua:67
 msgid "Traveling too far without a Jumpdrive station."
 msgstr ""
 
-#: mods/jumpdrive/common.lua:68
+#: mods/jumpdrive/common.lua:70
 msgid "Traveling that deep is not supported yet"
 msgstr ""
 
@@ -40,41 +40,93 @@ msgstr ""
 msgid "Jumpdrive"
 msgstr ""
 
+#: mods/jumpdrive/engine.lua:100
+msgid "Invalid jump: max_radius=@1"
+msgstr ""
+
+#: mods/jumpdrive/engine.lua:115
+msgid "Jump executed in @1 ms."
+msgstr ""
+
+#: mods/jumpdrive/engine.lua:127
+msgid "Simulation successful."
+msgstr ""
+
 #: mods/jumpdrive/fleet/fleet_controller.lua:8
 msgid "Jumpdrive Fleet Controller"
 msgstr ""
 
-#: mods/jumpdrive/fleet/fleet_controller.lua:135
+#: mods/jumpdrive/fleet/fleet_controller.lua:140
 msgid "Found @1 jumpdrive"
-msgid_plural "Found @2 jumpdrives"
+msgid_plural "Found @1 jumpdrives"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mods/jumpdrive/fleet/fleet_controller.lua:152
+#: mods/jumpdrive/fleet/fleet_controller.lua:162
 msgid "Check passed for engine "
 msgstr ""
 
-#: mods/jumpdrive/fleet/fleet_controller.lua:161
+#: mods/jumpdrive/fleet/fleet_controller.lua:171
 msgid "Simulation successful"
 msgstr ""
 
-#: mods/jumpdrive/fleet/fleet_controller.lua:198
+#: mods/jumpdrive/fleet/fleet_controller.lua:222
 msgid "Jump executed in "
 msgstr ""
 
-#: mods/jumpdrive/fleet/fleet_controller.lua:203
-msgid "Engine "
+#: mods/jumpdrive/fleet/fleet_controller.lua:227
+msgid "Engine @1 failed with: @2"
 msgstr ""
 
-#: mods/jumpdrive/fleet/fleet_controller.lua:203
-msgid " failed with: "
+#: mods/jumpdrive/fleet/fleet_formspec.lua:6
+msgid "Jump"
 msgstr ""
 
-#: mods/jumpdrive/fleet/fleet_logic.lua:220
-#: mods/jumpdrive/fleet/fleet_logic.lua:233
-#: mods/jumpdrive/fleet/fleet_logic.lua:247
-#: mods/jumpdrive/fleet/fleet_logic.lua:264
+#: mods/jumpdrive/fleet/fleet_formspec.lua:7
+msgid "Show"
+msgstr ""
+
+#: mods/jumpdrive/fleet/fleet_formspec.lua:8
+msgid "Save"
+msgstr ""
+
+#: mods/jumpdrive/fleet/fleet_formspec.lua:9
+msgid "Reset"
+msgstr ""
+
+#: mods/jumpdrive/fleet/fleet_formspec.lua:15
+msgid "Controller active: "
+msgstr ""
+
+#: mods/jumpdrive/fleet/fleet_formspec.lua:19
+msgid "Ready"
+msgstr ""
+
+#: mods/jumpdrive/fleet/fleet_functions.lua:28
+msgid "Engine at @1 is within the jump cube (radius @2) of engine @3 and would be moved before its turn"
+msgstr ""
+
+#: mods/jumpdrive/fleet/fleet_functions.lua:47
+msgid "Target areas of engine @1 and engine @2 overlap the first jump would fill the second engine's destination"
+msgstr ""
+
+#: mods/jumpdrive/fleet/fleet_logic.lua:223
+#: mods/jumpdrive/fleet/fleet_logic.lua:236
+#: mods/jumpdrive/fleet/fleet_logic.lua:250
+#: mods/jumpdrive/fleet/fleet_logic.lua:273
 msgid "Operation not completed"
+msgstr ""
+
+#: mods/jumpdrive/infotext.lua:4
+msgid "Store: "
+msgstr ""
+
+#: mods/jumpdrive/is_area_empty.lua:30
+msgid "Uncharted"
+msgstr ""
+
+#: mods/jumpdrive/is_area_empty.lua:34
+msgid "Occupied"
 msgstr ""
 
 #: mods/jumpdrive/jump.lua:9
@@ -121,19 +173,15 @@ msgstr ""
 msgid "Error: "
 msgstr ""
 
-#: mods/jumpdrive/jump.lua:106
-msgid "Error: Not enough power: required:"
-msgstr ""
-
-#: mods/jumpdrive/jump.lua:109
-msgid "power storage:"
+#: mods/jumpdrive/jump.lua:107
+msgid "Error: Not enough power: required: @1, power storage: @2, power from batteries (25% efficiency, so actual power use is 4x of this): @3"
 msgstr ""
 
 #: mods/jumpdrive/jump.lua:114
-msgid ", power from batteries (25% efficiency, so actual power use is 4x of this): "
+msgid "Error: Not enough power: required: @1, power storage: @2"
 msgstr ""
 
-#: mods/jumpdrive/jump.lua:120
+#: mods/jumpdrive/jump.lua:121
 msgid "Info: Has to use @1 from your batteries. (25% efficiency)"
 msgstr ""
 

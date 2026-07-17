@@ -23,7 +23,7 @@ local function configure_from_craft_output(pos, user)
     local new_craft_output = inv:get_stack("configure_craft_output", 1)
     local recipes = core.get_all_craft_recipes(new_craft_output:get_name())
     if recipes == nil then
-        notify(user:get_player_name(), "That item doesn't have any recipes.")
+        notify(user:get_player_name(), S("That item doesn't have any recipes."))
         return false
     end
 
@@ -36,7 +36,7 @@ local function configure_from_craft_output(pos, user)
     end
 
     if not chosen_recipe then
-        notify(user:get_player_name(), "Couldn't find a crafting recipe for that item.")
+        notify(user:get_player_name(), S("Couldn't find a crafting recipe for that item."))
         return false
     end
 
@@ -87,7 +87,7 @@ local function craft(user, meta)
     end
 
     local craft_result = (crafter_inv:get_list("configure_craft_output"))[1]
-    if craft_result:get_count() == 0 then return notify(user:get_player_name(), "Manual crafter isn't configured!") end
+    if craft_result:get_count() == 0 then return notify(user:get_player_name(), S("Manual crafter isn't configured!")) end
     local craft_result_max = craft_result:get_stack_max()
 
     -- how much can we craft?
@@ -151,7 +151,7 @@ local function craft(user, meta)
     else
         notify(
             user:get_player_name(),
-            ("Couldn't craft %s! (Not enough material or out of inventory space.)"):format(craft_result:get_name())
+            (S("Couldn't craft %s! (Not enough material or out of inventory space.)")):format(craft_result:get_name())
         )
     end
 end

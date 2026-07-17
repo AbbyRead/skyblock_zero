@@ -103,24 +103,24 @@ jumpdrive.simulate_jump = function(pos, player, show_marker)
 
     if usable_power < power_req then
         -- not enough power
-        msg = S("Error: Not enough power: required:")
-            .. sbz_api.format_power(power_req)
-            .. ", "
-            .. S("power storage:")
-            .. " "
-            .. sbz_api.format_power(powerstorage)
         if used_network then
-            msg = msg
-                .. S(", power from batteries (25% efficiency, so actual power use is 4x of this): ")
-                .. sbz_api.format_power((usable_power - powerstorage))
+            msg = S("Error: Not enough power: required: @1, power storage: @2,"
+                .. " power from batteries (25% efficiency, so actual power use is 4x of this): @3",
+                sbz_api.format_power(power_req),
+                sbz_api.format_power(powerstorage),
+                sbz_api.format_power(usable_power - powerstorage)
+            )
+        else
+            msg = S("Error: Not enough power: required: @1, power storage: @2",
+                sbz_api.format_power(power_req),
+                sbz_api.format_power(powerstorage)
+            )
         end
         success = false
     elseif used_network and msg == nil then
-        msg = S(
-            "Info: Has to use @1 from your batteries. (25% efficiency)",
+        msg = S("Info: Has to use @1 from your batteries. (25% efficiency)",
             sbz_api.format_power((usable_power - powerstorage) * 4)
         )
-        --sbz_api.drain_power_from_batteries(pos, (usable_power - powerstorage) * 4)
     end
 
     return success, msg, used_network, (usable_power - powerstorage) * 4

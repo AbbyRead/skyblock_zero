@@ -27,7 +27,7 @@ sbz_api.register_stateful_machine("sbz_power:powered_lamp", {
 core.register_node("sbz_power:funny_air", {
     description = S("Funny air (YOU HACKER YOU!!!!)"),
     info_extra = S(
-        "You weren't technically supposed to obtain this but you can, if you have added some mod soup on top of this."
+        S("You weren't technically supposed to obtain this but you can, if you have added some mod soup on top of this.")
     ),
     drawtype = "airlike",
     paramtype = "light",
