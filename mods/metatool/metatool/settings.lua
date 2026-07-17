@@ -1,162 +1,86 @@
---[[
-	Metatool settings parser, should be loaded
-	before initializing any other functionality.
---]]
+-- Metatool reads configuration from minetest.conf via core.settings.
+-- Setting keys use the format "metatool_<toolname>_<key>", e.g.:
+--   metatool_copytool_storage_size = 2048
+--   metatool_copytool_filter_protection_bypass_read = interact
+--
+-- Available settings are declared in settingtypes.txt.
+-- IMPORTANT: core.settings:get() returns nil when a setting has not been
+-- explicitly set in minetest.conf, even if a default is declared in
+-- settingtypes.txt. Defaults must therefore also be supplied in Lua code.
+-- core.settings:get() always returns a string when set, so values are
+-- coerced to boolean or number where appropriate.
 
-local S = metatool.S
+-- Read a setting from minetest.conf, returning default if not set.
+-- Booleans and numbers are coerced from string automatically.
+local function get_setting(toolname, key, default)
+    -- Try finding the tool-specific setting (e.g., metatool_copytool_storage_size)
+    local full_key = string.format("%s_%s", toolname, key):gsub(":", "_")
+    local value = core.settings:get(full_key)
+    local used_key = full_key
 
-local settings = Settings(metatool.configuration_file)
-
-local settings_data = settings:to_table()
-
-local parsed_settings = {}
-
--- return table elements starting from index
-local slice = function(source, index)
-    local res = {}
-    local maxindex = #source
-    if index > 0 and index <= maxindex then
-        for i = index, maxindex do
-            table.insert(res, source[i])
-        end
+    -- If missing, fall back to the global setting (e.g., metatool_storage_size)
+    if value == nil then
+        used_key = "metatool_" .. key
+        value = core.settings:get(used_key)
     end
-    return res
-end
 
-local convert = function(value, to_type)
-    if to_type == "boolean" then
-        -- False values are "", "0", "n", "no", "false" and everything else is true
-        return not (value == "" or value == "0" or value == "n" or value == "no" or value == "false")
-    elseif to_type == "number" then
-        -- For number types always return number, return 0 if conversion fails
-        return tonumber(value) or 0
+    if value == nil then return default end
+    if value == "true" or value == "false" then
+        return core.settings:get_bool(used_key)
     end
-    -- Unknown to_type, no conversion available
-    return value
+    return tonumber(value) or value
 end
 
-local get_table = function(t, key)
-    if t[key] == nil then t[key] = {} end
-    return t[key]
+-- Read a setting for a tool. toolname should be the full registered name,
+-- e.g. "metatool:copytool". An optional default is returned if the setting
+-- is not present in minetest.conf.
+-- Note: passing false as a default works correctly; nil means "no default".
+metatool.settings = function(toolname, key, default)
+    return get_setting(toolname, key, default)
 end
 
-local write_table_value = function(t, key, value)
-    if type(key) == "table" then
-        for i = 1, #key - 1 do
-            t = get_table(t, key[i])
-        end
-        key = key[#key]
-    end
-    t[key] = value
-end
-
--- Parse tool specific configuration keys
-local parsekey = function(key)
-    local parts = key:gsub("\\s", ""):split(":")
-    if #parts == 2 then
-        -- Core API settings metatool:settingname
-        return parts[1], parts[2]
-    end
-    -- Tool settings metatool:whatevertool:settingname
-    local remain = slice(parts, 3)
-    remain = #remain == 1 and remain[1] or remain
-    return parts[1] .. ":" .. parts[2], remain
-end
-
--- Build tool specific configuration keys
-local makekey = function(name, key)
-    return string.format("%s:%s", name, key)
-end
-
-local get_toolname = function(name)
-    local parts = name:gsub("\\s", ""):split(":")
-    if #parts < 1 or #parts > 2 then return end
-    return "metatool:" .. parts[#parts]
-end
-
--- Parse settings to table structure where settings for metatool API
--- and settings for registered tools stay isolated from each other.
-for rawkey, value in pairs(settings_data) do
-    local toolname, key = parsekey(rawkey)
-    local target = get_table(parsed_settings, toolname)
-    write_table_value(target, key, value)
-end
-
-metatool.settings = function(toolname, key)
-    -- TODO: Make copy of settings table before returning to protect against modification.
-    -- Settings are intended to be read only.
-    -- Return nil if key does not exist and return whole settings table if key is nil.
-    local name = get_toolname(toolname)
-
-    if parsed_settings[name] then
-        if key then return parsed_settings[name][key] end
-        return parsed_settings[name]
-    end
-end
-
-local update_setting = function(target, name, key, value)
-    if target[key] == nil then
-        -- If key is not set use provided value and export it if asked to
-        target[key] = value
-        -- Export default configuration to settings file
-        if metatool.export_default_config then
-            if type(value) == "boolean" then
-                settings:set_bool(makekey(name, key), value)
-            else
-                settings:set(makekey(name, key), value)
-            end
-        end
-    else
-        -- If key is set convert configuration value to type of default setting
-        target[key] = convert(target[key], type(value))
-    end
-end
-
-local node_specials = { "protection_bypass_info", "protection_bypass_read", "protection_bypass_write" }
-metatool.merge_node_settings = function(toolname, nodename, nodedef)
-    local name = get_toolname(toolname)
-    local path = string.format("%s:nodes:%s", name, nodename)
-    print(S("metatool.merge_node_settings merging settings for node %s", path))
-
-    local tool_nodes = get_table(parsed_settings[name], "nodes")
-    local node_settings = get_table(tool_nodes, nodename)
-    for _, key in ipairs(node_specials) do
-        if nodedef[key] then update_setting(node_settings, path, key, nodedef[key]) end
-        if node_settings[key] then nodedef[key] = node_settings[key] end
-    end
-    if type(nodedef.settings) == "table" then
-        -- Merge default tool settings
-        for key, value in pairs(nodedef.settings) do
-            update_setting(node_settings, path, key, value)
-        end
-    end
-    nodedef.settings = node_settings
-    if metatool.export_default_config then settings:write() end
-end
-
-local tool_specials = { privs = 1 }
+-- Apply minetest.conf overrides to a tool definition.
+-- Called automatically during register_tool.
 metatool.merge_tool_settings = function(toolname, tooldef)
-    -- Merges default setting values for tool using tooldef.settings table.
-    -- Should be called once during tool registration, assuming settings_data is kept
-    -- unchanged multiple calls wont do anything useful as settings are already merged.
-    local name = get_toolname(toolname)
-    print(S("metatool.merge_tool_settings merging settings for tool %s", name))
+    tooldef.settings = tooldef.settings or {}
 
-    local tool_settings = get_table(parsed_settings, name)
-    for key, _ in pairs(tool_specials) do
-        if tooldef[key] then update_setting(tool_settings, name, key, tooldef[key]) end
-        tooldef[key] = tool_settings[key]
+    -- Set storage_size baseline before the override loop so that a tool
+    -- declaring its own default (e.g. storage_size = 4096) is respected
+    -- and can still be overridden via minetest.conf.
+    tooldef.settings.storage_size = tooldef.settings.storage_size or 1024
+
+    for key, _ in pairs(tooldef.settings) do
+        local override = get_setting(toolname, key)
+        if override ~= nil then tooldef.settings[key] = override end
     end
-    if type(tooldef.settings) == "table" then
-        -- Merge default tool settings
-        for key, value in pairs(tooldef.settings) do
-            update_setting(tool_settings, name, key, value)
+
+    -- Allow server admins to override which privileges a tool requires.
+    -- e.g. metatool_copytool_privs = interact,server
+    local overridden_privs = get_setting(toolname, "privs")
+    if overridden_privs then
+        local priv_table = {}
+        for priv in string.gmatch(overridden_privs, "[^, %s]+") do
+            priv_table[priv] = true
         end
-    else
-        tooldef.settings = {}
+        tooldef.privs = priv_table
     end
-    for key, value in pairs(tool_settings) do
-        if not tool_specials[key] and key ~= "nodes" then tooldef.settings[key] = value end
+end
+
+-- Apply minetest.conf overrides to a node handler definition.
+-- Called automatically during register_node_handler.
+metatool.merge_node_settings = function(toolname, nodename, nodedef)
+    nodedef.settings = nodedef.settings or {}
+
+    -- Allow server admins to override protection bypass per node type.
+    -- e.g. metatool_copytool_filter_protection_bypass_read = interact
+    local node_specials = { "protection_bypass_info", "protection_bypass_read", "protection_bypass_write" }
+    for _, key in ipairs(node_specials) do
+        local override = get_setting(toolname, nodename .. "_" .. key)
+        if override ~= nil then nodedef[key] = override end
     end
-    if metatool.export_default_config then settings:write() end
+
+    for key, _ in pairs(nodedef.settings) do
+        local override = get_setting(toolname, nodename .. "_" .. key)
+        if override ~= nil then nodedef.settings[key] = override end
+    end
 end

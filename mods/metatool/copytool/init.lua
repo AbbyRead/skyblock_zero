@@ -1,80 +1,99 @@
 --
--- tubetool:wand is in game tool that allows cloning pipeworks node data
+-- copytool:copytool is an in-game tool that allows cloning pipeworks node data
 --
 local S = core.get_translator("metatool")
 
 local modpath = core.get_modpath("copytool")
 
-local recipe = {
-    { "pipeworks:tube_1" },
-    { "screwdriver:screwdriver" },
-}
-
-local tool = metatool:register_tool("copytool", {
-    description = S("Copy Tool"),
-    name = S("CopyTool"),
-    texture = "copytool_wand.png",
-    recipe = recipe,
-})
-
-local function explode_teleport_tube_channel(channel)
-    -- Return owner, mode, channel. Owner can be nil. Mode can be nil, ; or :
-    local a, b, c = channel:match("^([^:;]+)([:;])(.*)$")
-    a = a ~= "" and a or nil
-    b = b ~= "" and b or nil
-    if b then return a, b, c end
-    -- No match for owner and mode
-    return nil, nil, channel
+local recipe
+do -- Copy Tool recipe scope
+    local EI = "sbz_resources:emitter_imitator"
+    local MD = "sbz_resources:matter_dust"
+    local RE = "sbz_resources:raw_emittrium"
+    recipe = {
+        { EI, MD, "" },
+        { MD, "", RE },
+        { "", RE, "" },
+    }
 end
 
--- Create namespace containing tubetool common functions
-tool:ns({
-    pipeworks_tptube_api_check = function(player)
-        if not pipeworks or not pipeworks.tptube or not pipeworks.tptube.get_db then
-            core.chat_send_player(
-                player:get_player_name(),
-                S("Installed pipeworks version does not have required @1 function.", "tptube.get_db")
-            )
-            return false
-        end
-        return true
+-- Register the base tool
+local tool_cleared = metatool:register_tool("copytool", {
+    description = S("Copy Tool"),
+    name = S("CopyTool"),
+    texture = "copytool_cleared.png",
+    recipe = recipe,
+    stack_max = 1,
+})
+
+-- Register the "loaded" tool variant
+-- Because it has no recipe, metatool automatically hides it from the creative inventory
+local tool_assigned = metatool:register_tool("copytool_assigned", {
+    description = S("Copy Tool"),
+    name = S("Copy Tool"), -- name used in chat messages (not item identifier name)
+    texture = "copytool_assigned.png",
+    stack_max = 1,
+})
+
+-- Keep minetest.conf configuration overrides in sync between the two states
+tool_assigned.settings = tool_cleared.settings
+tool_assigned.privs = tool_cleared.privs
+
+-- Load the node definitions into BOTH tool namespaces so they function identically
+local node_files = {
+    "/nodes/item_sorter.lua",
+    "/nodes/teleport_tube.lua",
+    "/nodes/injector.lua",
+    "/nodes/autocrafter.lua",
+    "/nodes/any.lua",
+}
+
+for _, file in ipairs(node_files) do
+    -- dofile() twice so each tool gets a unique table reference
+    tool_cleared:load_node_definition(dofile(modpath .. file))
+    tool_assigned:load_node_definition(dofile(modpath .. file))
+end
+
+-- Override on_use to physically swap the item names
+local function swap_state(itemstack, user, pointed_thing, original_on_use)
+    -- Run the original metatool read/write logic
+    local result_stack = original_on_use(itemstack, user, pointed_thing) or itemstack
+
+    -- Change the underlying item name based on data presence
+    if result_stack:get_meta():get_string("data") ~= "" then
+        result_stack:set_name("metatool:copytool_assigned")
+    else
+        result_stack:set_name("metatool:copytool")
+    end
+
+    return result_stack
+end
+
+local function clear_tool(itemstack)
+    itemstack:get_meta():set_string("data", "")
+    itemstack:get_meta():set_string("description", S("Copy Tool")) -- Reset to original description
+    itemstack:set_name("metatool:copytool")
+    return itemstack
+end
+
+-- Apply on_place to the assigned (loaded) tool only
+core.override_item("metatool:copytool_assigned", {
+    on_place = function(itemstack, placer, pointed_thing)
+        -- Only clear if right-clicking at nothing
+        if pointed_thing.type == "nothing" then return clear_tool(itemstack) end
+        return itemstack
     end,
-    get_teleport_tubes = function(channel, pos)
-        local db = pipeworks.tptube.get_db()
-        local tubes = {}
-        for hash, data in pairs(db) do
-            if data.channel == channel then
-                local tube_pos = core.get_position_from_hash(hash)
-                table.insert(tubes, {
-                    pos = tube_pos,
-                    distance = vector.distance(pos, tube_pos),
-                    can_receive = data.cr == 1,
-                })
-            end
-        end
-        table.sort(tubes, function(a, b)
-            return a.distance < b.distance
-        end)
-        return tubes
-    end,
-    explode_teleport_tube_channel = explode_teleport_tube_channel,
-    allow_teleport_tube_info = function(player, channel)
-        local owner, mode = explode_teleport_tube_channel(channel)
-        -- Anyone can list all semi private channels for both senders and receivers
-        if not mode or mode == ";" then return true end
-        -- Allow anyone to list all shared channels
-        if owner and owner == metatool.settings("sharetool", "shared_account") then return true end
-        -- Owner can always list their own tube locations
-        local name = player:get_player_name()
-        if owner == name then return true end
-        -- Player with protection_bypass privilege can list any channel
-        return metatool.check_privs(player, { protection_bypass = true })
+    -- Also support on_secondary_use for it to work in other contexts
+    on_secondary_use = function(itemstack, user, pointed_thing)
+        return clear_tool(itemstack)
     end,
 })
 
--- nodes
-tool:load_node_definition(dofile(modpath .. "/nodes/item_sorter.lua"))
-tool:load_node_definition(dofile(modpath .. "/nodes/teleport_tube.lua"))
-tool:load_node_definition(dofile(modpath .. "/nodes/injector.lua"))
-tool:load_node_definition(dofile(modpath .. "/nodes/autocrafter.lua"))
-tool:load_node_definition(dofile(modpath .. "/nodes/any.lua"))
+for _, name in ipairs({ "metatool:copytool", "metatool:copytool_assigned" }) do
+    local orig_on_use = core.registered_items[name].on_use
+    core.override_item(name, {
+        on_use = function(itemstack, user, pointed_thing)
+            return swap_state(itemstack, user, pointed_thing, orig_on_use)
+        end,
+    })
+end

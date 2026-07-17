@@ -1,10 +1,8 @@
-local S = metatool.S
-local S2 = core.get_translator("metatool")
-
+local S = core.get_translator("metatool")
 metatool.chat = {}
 
 metatool.chat.register_command = function(cmd, params, description, privs, minarg, maxarg, helpfn, mainfn)
-    print(S("Metatool registering chat command @1", "/" .. cmd))
+    core.log("verbose", string.format("Metatool registering chat command /%s", cmd))
     core.register_chatcommand(cmd, {
         params = params,
         description = description,
@@ -21,7 +19,7 @@ metatool.chat.register_command = function(cmd, params, description, privs, minar
                 if #params_list >= minarg and #params_list <= maxarg then
                     return mainfn(name, params_list)
                 else
-                    core.chat_send_player(name, S("Invalid command parameters:") .. " %s", table.concat(params_list, " "))
+                    core.chat_send_player(name, S("Invalid command parameters: @1", table.concat(params_list, " ")))
                 end
             end
         end,
@@ -33,29 +31,29 @@ local metatool_privileged_give = function(name, params)
     local tooldef = metatool.privileged_tools[toolname]
     local count = 1
     if not tooldef then
-        core.chat_send_player(name, S("Tool not available:") .." %s", toolname)
+        core.chat_send_player(name, S("Tool not available: @1", toolname))
         return
     end
     if #params > 1 then
         count = tonumber(params[2])
         if not count or math.floor(count) ~= count or count < 1 or count > 99 then
-            core.chat_send_player(name, S("Tool count must be between %d and %d", 1, 99))
+            core.chat_send_player(name, S("Tool count must be between @1 and @2.", 1, 99))
             return
         end
     end
     local player = core.get_player_by_name(name)
     if not core.check_player_privs(player, tooldef.privs) then
-        core.chat_send_player(name, S("Tool not available: %s", toolname))
+        core.chat_send_player(name, S("Tool not available: @1", toolname))
         return
     end
     local inv = player:get_inventory()
     local stack = ItemStack(string.format("%s %d", tooldef.itemname, count))
     if inv:room_for_item("main", stack) then
         inv:add_item("main", stack)
-        core.chat_send_player(name, S("%d %s added to inventory", count, tooldef.itemname))
+        core.chat_send_player(name, S("@1 @2 added to inventory.", count, tooldef.itemname))
         return true
     else
-        core.chat_send_player(name, S("Not enough inventory space for %s", tooldef.itemname))
+        core.chat_send_player(name, S("Not enough inventory space for @1.", tooldef.itemname))
         return true
     end
 end
@@ -66,7 +64,7 @@ local metatool_privileged_list = function(name)
     for toolname, tooldef in pairs(metatool.privileged_tools) do
         if metatool.check_privs(player, tooldef.privs) then table.insert(available_tools, toolname) end
     end
-    core.chat_send_player(name, S2("Available tools: ") .. "%s", table.concat(available_tools, ", "))
+    core.chat_send_player(name, S("Available tools: @1", table.concat(available_tools, ", ")))
     return true
 end
 

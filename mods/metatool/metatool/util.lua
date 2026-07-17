@@ -1,7 +1,4 @@
 local S = core.get_translator("metatool")
-
-local S = metatool.S
-
 metatool.util = {}
 
 --
@@ -17,7 +14,7 @@ function metatool.util.description(pos, node, meta)
     node = node or core.get_node(pos)
     meta = meta or core.get_meta(pos)
     local nicename = meta:get("infotext") or core.registered_nodes[node.name].description or node.name
-    return ("%s at %s"):format(nicename, metatool.util.pos_to_string(pos))
+    return S("@1 at @2", nicename, metatool.util.pos_to_string(pos))
 end
 
 function metatool.util.area_in_area(a, b)
@@ -40,7 +37,7 @@ function metatool.transform_tool_name(name, mtprefix)
     elseif #parts == 1 and parts[1] ~= "metatool" then
         return (mtprefix and ":" or "") .. "metatool:" .. parts[1]
     end
-    -- print(S('Invalid metatool name %s', name))
+    -- core.log("warning", string.format('Invalid metatool name %s', name))
 end
 
 function metatool.check_privs(player, privs)
@@ -73,7 +70,9 @@ function metatool.write_data(itemstack, data, description, tool)
         local storage_size = tool and tonumber(tool.settings.storage_size)
         if storage_size and #datastring > storage_size then
             return S("Cannot store @1 bytes, max storage for @2 is @3 bytes",
-                #datastring, tool.nice_name, tool.settings.storage_size
+                #datastring,
+                tool.nice_name,
+                tool.settings.storage_size
             )
         end
         meta:set_string("data", datastring)

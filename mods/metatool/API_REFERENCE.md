@@ -1,10 +1,7 @@
 ### Metatool namespace keys for internal use, these should not be used directly
 
 ```
-metatool.configuration_file
-metatool.export_default_config
 metatool.modpath
-metatool.S
 metatool.tools
 metatool.privileged_tools
 ```
@@ -64,13 +61,24 @@ Called before `definition:info`, should return:
 
 ### Metatool API methods
 
-`metatool.settings(toolname[, key])`
-Return settings for tool, either `nil`, `table` or value if key is given.
-If optional key is given then return value of given key from tool configuration.
+`metatool.settings(toolname, key[, default])`
+Read a setting from `minetest.conf`. Returns the value coerced to boolean, number,
+or string depending on content. It performs a two-tiered lookup: first checking for a tool-specific override using the format `<toolname>_<key>` (where colons in `toolname` are replaced by underscores, e.g., `metatool_copytool_storage_size`), and then falling back to a global setting format `metatool_<key>` (e.g., `metatool_storage_size`). If neither is found, it returns the provided `default` (nil if not supplied).
+Note: `core.settings:get()` returns nil for settings not explicitly written to
+`minetest.conf`, even if a default is declared in `settingtypes.txt`. Always
+pass a `default` argument rather than relying on `settingtypes.txt` for fallbacks.
+Tool authors who want settings to be user-configurable should declare them in
+their mod's `settingtypes.txt`. Metatool's own settings are in `metatool/settingtypes.txt`.
+Note: when bundled inside a game, mod-level `settingtypes.txt` files are not shown
+in the main menu UI automatically; see the README for details.
 
 `metatool.merge_tool_settings(name, tooldef)`
-Internal method to merge settings and push merged settings into tool definition.
-Not meant to be used directly, will be called through `metatool:register_tool`.
+Internal method to merge `minetest.conf` overrides into a tool definition.
+Not meant to be called directly; invoked automatically by `metatool:register_tool`.
+
+`metatool.merge_node_settings(toolname, nodename, nodedef)`
+Internal method to merge `minetest.conf` overrides into a node handler definition.
+Not meant to be called directly; invoked automatically by `tool:load_node_definition`.
 
 `metatool.check_privs(player, privs)`
 Check if player has privs, return boolean.

@@ -3,9 +3,6 @@
 --
 
 local S = core.get_translator("metatool")
-
-local S = metatool.S
-
 -- Metatool registered tools
 metatool.tools = {}
 
@@ -13,7 +10,7 @@ metatool.tools = {}
 metatool.privileged_tools = {}
 
 local function register_privileged_tool(toolname, definition)
-    print(S("Registering %s as privileged tool", toolname))
+    core.log("verbose", string.format("Registering %s as privileged tool", toolname))
     metatool.privileged_tools[toolname] = definition
 end
 
@@ -33,7 +30,7 @@ local function remove_uncraftable_tool(player, tooldef)
         end
         core.chat_send_player(
             player:get_player_name(),
-            S("Privileged tools removed from inventory: %s", tooldef.itemname)
+            S("Privileged tools removed from inventory: @1", tooldef.itemname)
         )
         -- If calling through on_use empty itemstack must be returned
         return ItemStack()
@@ -75,12 +72,6 @@ local function register_metatool_item(itemname, definition)
         register_privileged_tool(definition.itemname, definition)
         if not definition.recipe then metatool.chat.register_command_give() end
     end
-
-    core.register_craft({
-        type = "shapeless",
-        output = string.format("%s %d", definition.itemname, 1),
-        recipe = { definition.itemname },
-    })
 
     if definition.recipe then
         core.register_craft({
@@ -131,20 +122,25 @@ function metatool.tool(toolname)
 end
 
 -- Create or retrieve tool namespace, sorry.. might seem bit hacky
-function metatool:ns(data)
+function metatool:namespace(data)
     if type(self) == "string" then
-        -- metatool.ns('mytool') / retrieve namespace
+        -- metatool.namespace('mytool') / retrieve namespace
         local tool = metatool.tool(self)
         if tool then return tool.namespace end
-        print(S("Invalid or nonexistent namespace requested: %s", self))
+        core.log("warning", string.format("Invalid or nonexistent namespace requested: %s", self))
         return
     elseif type(self) == "table" and self.name then
-        -- mytool:ns({mydata}) / create namespace
-        print(S("Namespace created for: %s", self.name))
+        -- mytool:namespace({mydata}) / create namespace
+        core.log("verbose", string.format("Namespace created for: %s", self.name))
         self.namespace = data
         return
     end
-    print("metatool.ns called with invalid arguments")
+    core.log("warning", "metatool.namespace called with invalid arguments")
+end
+
+function metatool:ns(data)
+    core.log("warning", "metatool:ns is deprecated, use metatool:namespace")
+    return self:namespace(data)
 end
 
 function metatool:before_info(pos, player, no_violation_record)
@@ -170,7 +166,7 @@ function metatool.on_tool_info(tool, player, pointed_thing, node, pos, nodedef, 
         -- Only node definition had info method available, use it directly
         return nodedef:info(node, pos, player, itemstack)
     else
-        core.chat_send_player(player:get_player_name(), S("%s cannot inspect %s", tool.nice_name, node.name))
+        core.chat_send_player(player:get_player_name(), S("@1 cannot inspect @2", tool.nice_name, node.name))
     end
 end
 
@@ -187,16 +183,16 @@ function metatool.on_tool_read(tool, player, pointed_thing, node, pos, nodedef, 
         if type(data) == "table" then
             core.chat_send_player(
                 player:get_player_name(),
-                S("%s copied data for group %s", tool.nice_name, nodedef.group)
+                S("@1 copied data for group @2.", tool.nice_name, nodedef.group)
             )
         else
             core.chat_send_player(
                 player:get_player_name(),
-                S("%s copying data for group %s failed", tool.nice_name, nodedef.group)
+                S("@1 copying data for group @2 failed.", tool.nice_name, nodedef.group)
             )
         end
     else
-        core.chat_send_player(player:get_player_name(), S("%s cannot read from %s", tool.nice_name, node.name))
+        core.chat_send_player(player:get_player_name(), S("@1 cannot read from @2.", tool.nice_name, node.name))
     end
     if type(data) == "table" then
         local separated
@@ -214,7 +210,7 @@ function metatool.on_tool_write(tool, player, pointed_thing, node, pos, nodedef,
     if not tool.allow_use_empty and (type(data) ~= "table" or type(data.data) ~= "table") then
         core.chat_send_player(
             player:get_player_name(),
-            "no data stored in this wand, sneak+use or special+use to record data."
+            S("No data stored in this wand. Sneak+Use or Special+Use a node to record data.")
         )
         return
     end
@@ -230,12 +226,12 @@ function metatool.on_tool_write(tool, player, pointed_thing, node, pos, nodedef,
     elseif nodedef.group ~= group then
         core.chat_send_player(
             player:get_player_name(),
-            S("metatool wand contains data for %s, cannot apply for %s", group, nodedef.group)
+            S("metatool wand contains data for @1, cannot apply for @2.", group, nodedef.group)
         )
     elseif nodedef and data and type(nodedef.paste) == "function" then
         return nodedef:paste(node, pos, player, tooldata)
     else
-        core.chat_send_player(player:get_player_name(), S("%s cannot write to %s", tool.nice_name, node.name))
+        core.chat_send_player(player:get_player_name(), S("@1 cannot write to @2", tool.nice_name, node.name))
     end
 end
 
@@ -286,11 +282,11 @@ end
 function metatool:load_node_definition(def)
     if self == metatool then
         -- Could go full OOP and actually check for tool object.. sorry about that
-        print("metatool:load_node invalid method call, requires tool context")
+        core.log("warning", "metatool:load_node invalid method call, requires tool context")
         return
     end
     if not def or type(def) ~= "table" then
-        print(
+        core.log("warning",
             string.format(
                 "metatool:%s error in %s:load_node_definition invalid definition type: %s",
                 self.name,
@@ -310,7 +306,7 @@ function metatool:load_node_definition(def)
         nodedef_name = def.nodes
         metatool:register_node(self.name, def.nodes, def)
     else
-        print(
+        core.log("warning",
             string.format(
                 "metatool:%s error in %s:load_node_definition invalid `nodes` type: %s",
                 self.name,
@@ -328,13 +324,13 @@ function metatool:register_tool(name, definition)
     local itemname_clean = itemname:gsub("^:", "")
     if not self.tools[itemname_clean] then
         if type(definition) ~= "table" then
-            print(S("metatool:register_tool invalid definition, must be table but was %s", type(definition)))
+            core.log("warning", string.format("metatool:register_tool invalid definition, must be table but was %s", type(definition)))
             return
         end
         definition.itemname = itemname_clean
         metatool.merge_tool_settings(itemname_clean, definition)
         if not register_metatool_item(itemname, definition) then
-            print(S('metatool:register_tool tool registration failed for "%s".', name))
+            core.log("warning", string.format('metatool:register_tool tool registration failed for "%s".', name))
             return
         end
         -- TODO: Keep just 2 of these: name, itemname and nice_name.
@@ -349,16 +345,16 @@ function metatool:register_tool(name, definition)
             privs = definition.privs,
             settings = definition.settings,
             recipe = definition.recipe,
-            ns = metatool.ns,
+            namespace = metatool.namespace,
             load_node_definition = metatool.load_node_definition,
             nodes = {},
             on_read_node = definition.on_read_node,
             on_write_node = definition.on_write_node,
         }
-        print(S('metatool:register_tool registered tool "%s".', itemname_clean))
+        core.log("verbose", string.format('metatool:register_tool registered tool "%s".', itemname_clean))
         return self.tools[itemname_clean]
     else
-        print(S("metatool:register_tool not registering tool %s because it is already registered.", name))
+        core.log("warning", string.format("metatool:register_tool not registering tool %s because it is already registered.", name))
     end
 end
 
@@ -366,24 +362,24 @@ function metatool:register_node(toolname, name, definition, override)
     local tooldef = self.tools[toolname]
     if override or not tooldef.nodes[name] then
         if type(definition) ~= "table" then
-            print(S("metatool:register_node invalid definition, must be table but was %s", type(definition)))
+            core.log("warning", string.format("metatool:register_node invalid definition, must be table but was %s", type(definition)))
         elseif not definition.group then
-            print("metatool:register_node invalid definition, group must be defined.")
+            core.log("warning", "metatool:register_node invalid definition, group must be defined.")
         elseif name ~= "*" and not core.registered_nodes[name] then
-            print(S("metatool:register_node node %s not registered for core, skipping registration.", name))
+            core.log("warning", string.format("metatool:register_node node %s not registered for core, skipping registration.", name))
         elseif type(definition.copy) == "function" or type(definition.paste) == "function" then
             if type(definition.before_info) ~= "function" then definition.before_info = metatool.before_info end
             if type(definition.before_read) ~= "function" then definition.before_read = metatool.before_read end
             if type(definition.before_write) ~= "function" then definition.before_write = metatool.before_write end
             tooldef.nodes[name] = definition
-            print(
-                S("metatool:register_node registered %s for tool %s with group %s.", name, toolname, definition.group)
+            core.log("verbose",
+                string.format("metatool:register_node registered %s for tool %s with group %s.", name, toolname, definition.group)
             )
         else
-            print(S("metatool:register_node invalid definition for %s: copy or paste function not defined.", name))
+            core.log("verbose", string.format("metatool:register_node invalid definition for %s: copy or paste function not defined.", name))
         end
     else
-        print(S("metatool:register_node not registering node %s because it is already registered.", name))
+        core.log("warning", string.format("metatool:register_node not registering node %s because it is already registered.", name))
     end
 end
 
@@ -402,7 +398,7 @@ function metatool.get_node(tool, player, pointed_thing)
     local pos = core.get_pointed_thing_position(pointed_thing)
     if not pos then
         -- could not get definite position
-        core.chat_send_player(name, S("%s could not get valid position", tool.nice_name))
+        core.chat_send_player(name, S("@1 could not get valid position.", tool.nice_name))
         return
     end
 
@@ -415,7 +411,7 @@ function metatool.get_node(tool, player, pointed_thing)
     local definition = tool.nodes[node.name] or tool.nodes["*"]
     if not definition then
         -- node is not registered for metatool
-        core.chat_send_player(name, S("%s cannot be used on %s", tool.nice_name, node.name))
+        core.chat_send_player(name, S("@1 cannot be used on @2.", tool.nice_name, node.name))
         return
     end
 

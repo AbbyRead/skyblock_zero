@@ -12,7 +12,32 @@ sbz_debug (Debug Logging) bool false
 # Unloads switching stations that are away from players.
 # Automatically enabled in multiplayer if "default" is chosen.
 # If enabled, it may cause some features behave in an unexpected way.
-# If not neabled, this may cause performance issues on large worlds or on servers.
+# If not enabled, this may cause performance issues on large worlds or on servers.
 sbz_switching_station_unload (Automatically unload switching stations) enum default default,always,never
 
 sbz_welcome_message (Enable the welcome message) bool true
+
+# Metatool Storage Size
+#   Maximum bytes a tool can store in itemstack metadata.
+#   Raise this if complex node configurations fail to save.
+#   Override per tool in minetest.conf, e.g.:
+#     metatool_copytool_storage_size = 2048
+#
+metatool_storage_size (Max tool storage size in bytes) int 1024 0 65535
+
+# Protection Bypass Settings
+#   Control which privilege allows a player to copy/paste/info a node type
+#   regardless of map protection. Each node handler declares its own default
+#   (check the node handler definition for its default value).
+#   Override here only if you need different behavior per node type.
+#
+#   Key format: metatool_<toolname>_<nodename>_protection_bypass_<read|write|info>
+#   read  = copy operation
+#   write = paste operation
+#   info  = info (sneak+click) operation
+#
+#   Examples (uncomment and edit to enable):
+# metatool_copytool_item_sorter_protection_bypass_read = interact
+# metatool_copytool_teleport_tube_protection_bypass_read = interact
+# metatool_copytool_filter_protection_bypass_read = interact
+# metatool_copytool_autocrafter_protection_bypass_read = interact

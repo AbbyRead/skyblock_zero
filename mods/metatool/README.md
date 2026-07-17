@@ -4,7 +4,7 @@ Currently synchronized with commit 638768f198718e156f6427bc3d79e4b90112b211 from
 
 See `COPYRIGHT.md` for up-to-date copyright information. README contents below is preserved from the original mod.
 
---------------------------------------------------------------------------------
+---
 
 ![luacheck](https://github.com/S-S-X/metatool/workflows/luacheck/badge.svg)
 ![mineunit](https://github.com/S-S-X/metatool/workflows/mineunit/badge.svg)
@@ -18,30 +18,53 @@ See `COPYRIGHT.md` for up-to-date copyright information. README contents below i
 
 ## What metatool? And why?
 
-Metatool Minetest mod provides API for registering metadata manipulation tools and other tools primarily focused on special node data operations.
+Metatool mod provides API for registering metadata manipulation tools and other tools primarily focused on special node data operations.
 
 ## How to use tools
 
 Basic functionality for tools come as two primary functions: copy and paste.
 
-* Special+left click for copy function.
-* Left click for paste function.
-* Sneak+left click for optional "info" function which might not be available for all nodes.
+- Special+left click for copy function.
+- Left click for paste function.
+- Sneak+left click for optional "info" function which might not be available for all nodes.
   If third function is not implemented then sneak+left click triggers copy function.
 
 Privileged tools without recipe will be given by using special `/metatool:give` command.
-* `/metatool:give` does not require `give` privs.
-* `/metatool:give` without arguments will list tools player can get.
-* Each tool can have custom required privilege, for example sharetool requires `ban` by default.
+
+- `/metatool:give` does not require `give` privs.
+- `/metatool:give` without arguments will list tools player can get.
+- Each tool can have custom required privilege, for example sharetool requires `ban` by default.
 
 For more complete and tool specific documentation go see README.md files in subdirectories.
 
-* Metatool API [API_REFERENCE.md](API_REFERENCE.md)
-* Luatool [luatool/README.md](luatool/README.md)
-* Tubetool [tubetool/README.md](tubetool/README.md)
-* Sharetool [sharetool/README.md](sharetool/README.md)
-* Magic pen [magic_pen/README.md](magic_pen/README.md)
-* Containertool [containertool/README.md](containertool/README.md)
+- Metatool API [API_REFERENCE.md](API_REFERENCE.md)
+- Luatool [luatool/README.md](luatool/README.md)
+- Tubetool [tubetool/README.md](tubetool/README.md)
+- Sharetool [sharetool/README.md](sharetool/README.md)
+- Magic pen [magic_pen/README.md](magic_pen/README.md)
+- Containertool [containertool/README.md](containertool/README.md)
+
+## Configuration
+
+Metatool is configured via `minetest.conf`. Because metatool is bundled inside
+skyblock_zero, its settings are declared in the game-level `settingtypes.txt`,
+as Luanti only reads the game-level file for the main menu UI when a mod is
+part of a game. Settings appear under the Games category in the main menu and
+can also be set directly in `minetest.conf`.
+
+Note: `core.settings:get()` returns nil for settings not explicitly written to
+`minetest.conf`, even if a default is declared in `settingtypes.txt`. You only
+need to add entries to `minetest.conf` when overriding the defaults.
+
+```
+# Increase storage for tools that handle large node configs
+metatool_copytool_storage_size = 2048
+
+# Require a stricter privilege to paste node data
+metatool_copytool_filter_protection_bypass_write = server
+```
+
+See `settingtypes.txt` for the full list of settings and their formats.
 
 ## How to add supported nodes for tools
 
@@ -49,23 +72,23 @@ Example to add support for technic:injector
 
 ```lua
 local definition = {
-	name = "sci",
-	nodes = "technic:injector",
-	group = "technic injector",
-	copy = function(self, node, pos, player)
-		-- Get some metadata from injector node and store it within
-		-- tool memory and also set new nice description for tool.
-		local meta = core.get_meta(pos)
-		return {
-			description = "This wand has some injector data",
-			myvalue = meta:get_string("owner")
-		}
-	end,
-	paste = function(self, node, pos, player, data)
-		-- Restore SCI metatdata from tool memory
-		local meta = core.get_meta(pos)
-		meta:set_string("owner", data.myvalue)
-	end,
+    name = "sci",
+    nodes = "technic:injector",
+    group = "technic injector",
+    copy = function(self, node, pos, player)
+        -- Get some metadata from injector node and store it within
+        -- tool memory and also set new nice description for tool.
+        local meta = core.get_meta(pos)
+        return {
+            description = "This wand has some injector data",
+            myvalue = meta:get_string("owner")
+        }
+    end,
+    paste = function(self, node, pos, player, data)
+        -- Restore SCI metatdata from tool memory
+        local meta = core.get_meta(pos)
+        meta:set_string("owner", data.myvalue)
+    end,
 }
 ```
 
@@ -88,30 +111,33 @@ That's all, now you can use tubetool wand to copy/paste metadata owner value fro
 Callback `on_read_info(tooldef, player, pointed_thing, node, pos, nodedef)`
 
 Example definition:
+
 ```lua
-	on_read_info = function(tooldef, player, pointed_thing, node, pos, nodedef)
-		tooldef:info(node, pos, player)
-	end,
+    on_read_info = function(tooldef, player, pointed_thing, node, pos, nodedef)
+        tooldef:info(node, pos, player)
+    end,
 ```
 
 Callback `data, group, description = on_read_node(tooldef, player, pointed_thing, node, pos, nodedef)`
 
 Example definition:
+
 ```lua
-	on_read_node = function(tooldef, player, pointed_thing, node, pos, nodedef)
-		local data, group = tooldef:copy(node, pos, player)
-		local description = type(data) == 'table' and data.description or ('Data from ' .. core.pos_to_string(pos))
-		return data, group, description
-	end,
+    on_read_node = function(tooldef, player, pointed_thing, node, pos, nodedef)
+        local data, group = tooldef:copy(node, pos, player)
+        local description = type(data) == 'table' and data.description or ('Data from ' .. core.pos_to_string(pos))
+        return data, group, description
+    end,
 ```
 
 Callback `on_write_node(tooldef, data, group, player, pointed_thing, node, pos, nodedef)`
 
 Example definition:
+
 ```lua
-	on_write_node = function(tooldef, data, group, player, pointed_thing, node, pos, nodedef)
-		tooldef:paste(node, pos, player, data, group)
-	end,
+    on_write_node = function(tooldef, data, group, player, pointed_thing, node, pos, nodedef)
+        tooldef:paste(node, pos, player, data, group)
+    end,
 ```
 
 ### Node definition callback methods (see above technic:injector example)
@@ -119,19 +145,21 @@ Example definition:
 Callback `data = copy(node, pos, player)`
 
 Example definition:
+
 ```lua
-	copy = function(self, node, pos, player)
-		return { description = "new description", myvalue = "any value" }
-	end,
+    copy = function(self, node, pos, player)
+        return { description = "new description", myvalue = "any value" }
+    end,
 ```
 
 Callback `paste(node, pos, player, data)`
 
 Example definition:
+
 ```lua
-	paste = function(self, node, pos, player, data)
-		print("Used on " .. node.name .. " by " .. player:get_player_name())
-	end,
+    paste = function(self, node, pos, player, data)
+        core.log("verbose", "Used on " .. node.name .. " by " .. player:get_player_name())
+    end,
 ```
 
 Parameter `protection_bypass_info = "privilege1,privilege2"`
@@ -167,7 +195,7 @@ Above protection_bypass_write parameters might not work if this is overridden.
 
 `metatool.write_data(itemstack, data, description)`
 
-`data = metatool.read_data = function(itemstack)`
+`data = metatool.read_data(itemstack)`
 
 ## Minetest protection checks
 
