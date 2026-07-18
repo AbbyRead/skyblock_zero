@@ -54,7 +54,7 @@ core.register_node(
     })
 )
 
-stairs.register("sbz_planets:marble")
+sbz_stairs.register("sbz_planets:marble")
 
 core.register_node("sbz_planets:basalt", {
     description = S("Basalt"),
@@ -62,7 +62,7 @@ core.register_node("sbz_planets:basalt", {
     groups = { matter = 1, charged = 1, explody = 10 },
     sounds = sbz_audio.matter(),
 })
-stairs.register("sbz_planets:basalt")
+sbz_stairs.register("sbz_planets:basalt")
 
 core.register_node("sbz_planets:red_stone", {
     description = S("Red Stone"),
@@ -70,7 +70,7 @@ core.register_node("sbz_planets:red_stone", {
     groups = { matter = 1, charged = 1, explody = 10 },
     sounds = sbz_audio.matter(),
 })
-stairs.register("sbz_planets:red_stone")
+sbz_stairs.register("sbz_planets:red_stone")
 
 core.register_node("sbz_planets:thorium_ore", {
     description = S("Thorium Ore"),
@@ -114,7 +114,7 @@ core.register_ore({
     y_min = 2000,
 })
 
-stairs.register("sbz_planets:blue_stone")
+sbz_stairs.register("sbz_planets:blue_stone")
 
 core.register_node("sbz_planets:granite", {
     description = S("Granite"),
@@ -122,7 +122,7 @@ core.register_node("sbz_planets:granite", {
     groups = { matter = 1, charged = 1, explody = 10 },
     sounds = sbz_audio.matter(),
 })
-stairs.register("sbz_planets:granite")
+sbz_stairs.register("sbz_planets:granite")
 
 core.register_node("sbz_planets:dead_core", {
     description = S("Dead Core Piece"),
@@ -143,7 +143,7 @@ core.register_node("sbz_planets:ice", {
     sounds = sbz_audio.ice(),
     light_source = 1,
 })
-stairs.register("sbz_planets:ice")
+sbz_stairs.register("sbz_planets:ice")
 
 core.register_node("sbz_planets:ice_core", {
     description = S("Ice Core Piece - deprecated"),
@@ -173,7 +173,7 @@ core.register_node("sbz_planets:snow", {
     recycle_into = "sbz_planets:snowball 8"
 })
 
-stairs.register("sbz_planets:snow")
+sbz_stairs.register("sbz_planets:snow")
 
 local snow_box = {
     type = "fixed",

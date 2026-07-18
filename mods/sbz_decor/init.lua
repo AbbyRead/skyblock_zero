@@ -68,7 +68,7 @@ do -- Factory Floor recipe scope
     sbz_api.register_recycle_recipe(Factory_Floor)
 end
 
-stairs.register("sbz_decor:factory_floor", {
+sbz_stairs.register("sbz_decor:factory_floor", {
     stair_front = "factory_floor_sf.png",
     stair_side = "factory_floor_ss.png",
     stair_cross = "factory_floor_sc.png",
@@ -94,7 +94,7 @@ core.register_node(
     })
 )
 
-stairs.register("sbz_decor:factory_floor_tiling")
+sbz_stairs.register("sbz_decor:factory_floor_tiling")
 
 do -- Factory Floor (Tiled) recipe scope
     local Factory_Floor_Tiled = "sbz_decor:factory_floor_tiling"
@@ -164,7 +164,7 @@ core.register_node(
         sounds = sbz_audio.matter(),
     })
 )
-stairs.register("sbz_decor:factory_warning")
+sbz_stairs.register("sbz_decor:factory_warning")
 core.register_craft({
     output = "sbz_decor:factory_warning 4",
     type = "shapeless",

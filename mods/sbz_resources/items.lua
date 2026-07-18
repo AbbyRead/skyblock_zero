@@ -154,7 +154,7 @@ do -- Phlogiston Blob recipe scope
             Ph, Ph, Ph, Ph,
         },
     })
-    stairs.register(Phlogiston_Blob)
+    sbz_stairs.register(Phlogiston_Blob)
 end
 
 core.register_craftitem("sbz_resources:heating_element", {

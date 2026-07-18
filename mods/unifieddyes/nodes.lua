@@ -217,4 +217,4 @@ do -- Colorium Ground Line recipe scope
     })
 end
 
-stairs.register("unifieddyes:colorium_blob")
+sbz_stairs.register("unifieddyes:colorium_blob")

@@ -38,7 +38,7 @@ do -- Matter Blob recipe scope
         replacements = {{ MD, MD }} -- one is "replaced" (by the same thing)
     })
     sbz_api.register_recycle_recipe(Matter_Blob)
-    stairs.register(Matter_Blob)
+    sbz_stairs.register(Matter_Blob)
 end
 
 core.register_alias("sbz_resources:matter_stair", "sbz_resources:matter_blob_stair")
@@ -145,7 +145,7 @@ do -- Antimatter Blob recipe scope
         replacements = {{ AD, AD }} -- one is "replaced" (by the same thing)
     })
     sbz_api.register_recycle_recipe(Antimatter_Blob)
-    stairs.register(Antimatter_Blob)
+    sbz_stairs.register(Antimatter_Blob)
 end
 
 do -- Antimatter Platform back-crafting recipe scope
@@ -248,7 +248,7 @@ do -- Emitter Imitator recipe scope
             { "", CD, "" },
         },
     })
-    stairs.register(Emitter_Imitator)
+    sbz_stairs.register(Emitter_Imitator)
 end
 
 core.register_node(
@@ -285,7 +285,7 @@ do -- Stone recipe scope
         replacements = {{ Pe, Pe }} -- one is "replaced" (by the same thing)
     })
     sbz_api.register_recycle_recipe(Stone)
-    stairs.register(Stone)
+    sbz_stairs.register(Stone)
 end
 
 core.register_node("sbz_resources:reinforced_matter", {
@@ -312,7 +312,7 @@ do -- Reinforced Matter recipe scope
         },
     })
     sbz_api.register_recycle_recipe(Reinforced_Matter)
-    stairs.register(Reinforced_Matter)
+    sbz_stairs.register(Reinforced_Matter)
 end
 
 core.register_node("sbz_resources:reinforced_antimatter", {
@@ -340,7 +340,7 @@ do -- Reinforced Antimatter recipe scope
         },
     })
     sbz_api.register_recycle_recipe(Reinforced_Antimatter)
-    stairs.register(Reinforced_Antimatter)
+    sbz_stairs.register(Reinforced_Antimatter)
 end
 
 if false then -- annoying as hell
@@ -510,7 +510,7 @@ do -- Colorium Floor recipe scope
             { CB, CB, CB },
         },
     })
-    stairs.register(Colorium_Floor, {tiles = { "colorium_floor.png"}})
+    sbz_stairs.register(Colorium_Floor, {tiles = { "colorium_floor.png"}})
 end
 
 core.register_node(
@@ -564,7 +564,7 @@ do -- Compressed Core Dust recipe scope
             CD, CD, CD, CD,
             CD, CD, CD, CD,
         },
-        stairs.register(Compressed_Core_Dust)
+        sbz_stairs.register(Compressed_Core_Dust)
     })
     -- 9-item recipe that just doesn't use one up (old habits QoL)
     core.register_craft({
@@ -705,7 +705,7 @@ core.register_craft({
     recipe = "sbz_bio:dirt",
 })
 
-stairs.register("sbz_resources:bricks")
+sbz_stairs.register("sbz_resources:bricks")
 
 core.register_node("sbz_resources:dark_sand", {
     description = S("Dark Sand"),

@@ -32,7 +32,7 @@ do -- Strange Blob recipe scope
         },
     })
     sbz_api.register_recycle_recipe(Strange_Blob)
-    stairs.register(Strange_Blob)
+    sbz_stairs.register(Strange_Blob)
 end
 
 -- its been a while since i got to use these
@@ -172,5 +172,5 @@ do -- Stabilized Strange Blob recipe scope
         type = "shapeless",
         recipe = { CP, SB },
     })
-    stairs.register(Stabilized_Strange_Blob)
+    sbz_stairs.register(Stabilized_Strange_Blob)
 end

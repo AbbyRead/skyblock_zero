@@ -751,7 +751,7 @@ sbz_api.register_machine("sbz_decor:cnc", {
         ignore_metadata_inventory_take = false,
     },
 })
-stairs.register("sbz_decor:cnc")
+sbz_stairs.register("sbz_decor:cnc")
 
 do -- CNC Machine recipe scope
     local CNC = "sbz_decor:cnc"

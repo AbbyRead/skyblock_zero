@@ -245,7 +245,7 @@ sbz_api.register_trunk(
         recycle_type = "sub_block_related"
     })
 )
-stairs.register("sbz_bio:colorium_tree")
+sbz_stairs.register("sbz_bio:colorium_tree")
 
 sbz_api.register_leaves(
     "sbz_bio:colorium_leaves",
@@ -417,7 +417,7 @@ do -- Colorium Planks recipe scope
         output = Colorium_Planks .. " 4",
         recipe = { CT },
     })
-    stairs.register(Colorium_Planks)
+    sbz_stairs.register(Colorium_Planks)
     sbz_api.register_recycle_recipe(Colorium_Planks)
 end
 

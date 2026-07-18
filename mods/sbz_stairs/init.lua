@@ -1,11 +1,13 @@
 --[=[
-This file is part of stairs mod.
+This file is an extended counterpart of init.lua from
+the mtg "stairs" mod, which is available at the following link:
+https://github.com/luanti-org/minetest_game/tree/master/mods/stairs
 
 Original mod.
 Copyright (C) 2012-2023 Original stairs Mod Contributors
 
 Modifications for Skyblock: Zero.
-Copyright (C) 2024-2025 Skyblock: Zero stairs Mod Contributors
+Copyright (C) 2024-2026 Skyblock: Zero sbz_stairs Mod Contributors
 
 Please see COPYRIGHT.md for names of authors and contributors.
 
@@ -23,17 +25,12 @@ You should have received a copy of the GNU Lesser General Public
 License along with this software; if not, see <https://www.gnu.org/licenses/>.
 ]=]
 
--- stairs/init.lua
-
--- Minetest 0.4 mod: stairs
--- See README.txt for licensing and other information.
-
 -- Global namespace for functions
-stairs = {}
+sbz_stairs = {}
 
 -- Per-shape rotation offset (90-degree steps), applied game-wide unless a
--- stairs.register call overrides it via reg_def.rotation_offsets.
-stairs.default_rotation_offsets = {
+-- sbz_stairs.register call overrides it via reg_def.rotation_offsets.
+sbz_stairs.default_rotation_offsets = {
     -- Corner-style shapes below all got an extra +1 (90 degrees) on top
     -- of whatever they already had, per current testing.
     corner = 1,
@@ -60,7 +57,7 @@ stairs.default_rotation_offsets = {
 
 -- true if the shape fits into a corner
 -- rather than being flat-on like `stair`
-stairs.default_corner_style = {
+sbz_stairs.default_corner_style = {
     corner = true,
     notched = true,
     clump = true,
@@ -81,7 +78,7 @@ stairs.default_corner_style = {
     -- Left as flat-on (false/unset): slab, stair, half_stair, step
 }
 
-local S = core.get_translator("stairs")
+local S = core.get_translator("sbz_stairs")
 
 local SQRT1_2 = 0.7071067811865476 -- cos(45deg) == sin(45deg)
 
@@ -501,11 +498,11 @@ local SHAPE_INNER_QUADRANTS = {
 --     every sub-shape of this block.
 -- reg_def.rotation_offsets (table, default {}): per-shape overrides
 --     (e.g. { clump = 1 }), keyed by NODE_BOXES shape names. Overrides
---     stairs.default_rotation_offsets for that shape, this call only;
+--     sbz_stairs.default_rotation_offsets for that shape, this call only;
 --     otherwise stacks additively (mod 4) with reg_def.rotation_offset.
 -- reg_def.corner_style_shapes (table, default {}): per-shape overrides
 --     (e.g. { clump = false }), keyed by NODE_BOXES shape names.
---     Overrides stairs.default_corner_style for that shape, this call
+--     Overrides sbz_stairs.default_corner_style for that shape, this call
 --     only. true = corner-style (look direction gets a 45-degree
 --     pre-rotation before quantizing to a facedir); false/nil = flat-on
 --     (no pre-rotation).
@@ -525,7 +522,7 @@ local COMBO_INFO = {
     rabbit              = { count = 1, byproduct = "hateful_bow",         byproduct_count = 1 },
 }
 
-function stairs.register(name, reg_def)
+function sbz_stairs.register(name, reg_def)
     local def = assert(core.registered_nodes[name])
     reg_def = reg_def or {}
     if reg_def == "leveled" then reg_def = { leveled = true } end
@@ -590,11 +587,11 @@ function stairs.register(name, reg_def)
                     if pointed_thing.type ~= "node" then return itemstack end
 
                     local shape_offset = reg_def.rotation_offsets[v]
-                    if shape_offset == nil then shape_offset = stairs.default_rotation_offsets[v] or 0 end
+                    if shape_offset == nil then shape_offset = sbz_stairs.default_rotation_offsets[v] or 0 end
                     local rotation_offset = reg_def.rotation_offset + shape_offset
 
                     local corner_style = reg_def.corner_style_shapes[v]
-                    if corner_style == nil then corner_style = stairs.default_corner_style[v] end
+                    if corner_style == nil then corner_style = sbz_stairs.default_corner_style[v] end
 
                     return rotate_and_place(itemstack, placer, pointed_thing, rotation_offset, corner_style)
                 end,
@@ -898,7 +895,7 @@ local action = function(action)
         return stack
     end
 end
-core.register_craftitem("stairs:leveled_tool", {
+core.register_craftitem("sbz_stairs:leveled_tool", {
     description = S("Leveled node tool"),
     info_extra = {
         S("Placing: Increase level by 1"),
