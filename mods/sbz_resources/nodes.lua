@@ -436,6 +436,37 @@ do -- Clear Colorium Glass recipe scope
 end
 
 core.register_node(
+    "sbz_resources:colorium_floor",
+    unifieddyes.def({
+        description = S("Colorium Floor"),
+        drawtype = "glasslike_framed_optional",
+        tiles = { "colorium_floor.png", "colorium_floor_center.png" },
+        use_texture_alpha = "clip",
+        paramtype = "light",
+        sunlight_propagates = true,
+        light_source = 14,
+        groups = { matter = 1, transparent = 1, explody = 100, charged = 1 },
+        sounds = sbz_audio.glass(),
+    })
+)
+
+do -- Colorium Floor recipe scope
+    local Colorium_Floor = "sbz_resources:colorium_floor"
+    local amount = 8
+    local CB = "unifieddyes:colorium_blob"
+    local RM = "sbz_resources:reinforced_matter"
+    core.register_craft({
+        output = Colorium_Floor .. " " .. tostring(amount),
+        recipe = {
+            { CB, CB, CB },
+            { CB, RM, CB },
+            { CB, CB, CB },
+        },
+    })
+    stairs.register(Colorium_Floor, {tiles = { "colorium_floor.png"}})
+end
+
+core.register_node(
     "sbz_resources:stained_colorium_glass",
     unifieddyes.def({
         description = S("Stained Colorium Glass"),

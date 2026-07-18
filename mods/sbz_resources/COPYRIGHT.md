@@ -1,6 +1,7 @@
 # Source Code
 
 Original Skyblock: Zero Mod. <https://github.com/ChefZander/skyblock_zero/tree/master/mods/sbz_resources>
+
 - Copyright (C) 2024-2026 ChefZander. GPL-3.0-only.
 - Copyright (C) 2024-2026 TheEt1234. GPL-3.0-only.
 - Copyright (C) 2024 theidealist. GPL-3.0-only.
@@ -64,10 +65,12 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/dust.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/emitter.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/emitter_imitator.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
@@ -76,6 +79,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/emittrium_circuit.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
 `textures/emittrium_glass.png`
+
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2024-2025 TheEt1234. CC BY-SA 4.0.
 
@@ -103,10 +107,12 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/heating_element.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/jetpack_off.png`
+
 - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
 `textures/jetpack_on.png`
+
 - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
@@ -127,14 +133,17 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/matter_annihilator.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
 `textures/matter_blob.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/matter_dust.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/matter_plate.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
@@ -151,6 +160,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/organic_particle.png` Copyright (C) 2024 ChefZander, TheEt1234. CC BY-SA 4.0.
 
 `textures/pebble.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2024-2025 TheEt1234. CC BY-SA 4.0.
 
@@ -177,6 +187,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/ram1mb.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/raw_emittrium.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
@@ -185,6 +196,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/reinforced_antimatter.png` Copyright (C) 2024 birdlover32767. CC BY-SA 4.0.
 
 `textures/reinforced_matter.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
@@ -218,6 +230,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/star.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
 `textures/stone.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
@@ -250,8 +263,13 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/warp_crystal.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/water.png`
+
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
 `textures/water_animated.png` Copyright (C) 2025 watilin. CC BY-SA 4.0.
+
+`textures/colorium_floor.png` Copyright (C) 2026 lnee. CC BY-SA 4.0.
+
+`textures/colorium_floor_center.png` Copyright (C) 2026 lnee. CC BY-SA 4.0.
