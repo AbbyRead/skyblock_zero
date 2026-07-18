@@ -1,3 +1,59 @@
+# Release 46
+
+### New Content / Added Features
+
+- **Added Giga-Crusher to the game** (@JaneJuice) in PR #88 - `41141556`
+- **Added colorium floor** (@lnee) - `a10eaa26`
+- **Cut blocks into any 2x2x2 shape (CNC and stairs overhaul)** (@AbbyRead) in PR #125 - `52040852`
+- **Made snowballs throwable** (@JaneJuice) in PR #86 - `cd560d65`
+- **Made snowballs click switches** (@JaneJuice) - `f1e6ddbc`
+- **Made drawers rotatable in any direction** (@The4codeblocks) in PR #77 - `86bfb637`
+- **Added rotation support to meteorite maker** (@JaneJuice) in PR #89 - `e5db3cfd`
+- **Made fluid capturer "wallmounted" to allow rotation** (@The4codeblocks) in PR #85 - `d6646620`
+- **Use all of the extended palette colors now** (@AbbyRead) in PR #83 - `ae828359`
+- **Fixed extended palette index for area container walls** (@AbbyRead) in PR #127 - `aaf614c9`
+- **Reworked metatool API and improved copytool** (@AbbyRead) in PR #134 - `8fc102e8`
+- **Enhanced pebble enhancers and radiation sources** (@Jane Juice) in PR #96 - `fe80590f`
+- **Added colorium floor (also cuttable!)** (@lnee) - `a10eaa26`
+- **Added some custom crosshairs for style and visibility** (@AbbyRead) in PR #128 - `95d9b03c`
+- **Added 'Lonelyhood' by yd as bgm7** (@chefzander) in PR #137 `e91b02f997`
+
+### Major Bug Fixes
+
+- **Fixed fleet controller crash** (@JaneJuice) in PR #90 - `cc7fca15`
+- **Fixed stale target_pos usage with wormholes bug** (@JaneJuice) in PR #87 - `dc16042d`
+- **Fixed strange crash with trees** (@frogTheSecond) in PR #76 - `f890c011`
+- **Added a check to make sure you can damage** (@AbbyRead) in PR #104 - `c7b0f6ba`
+- **Fixed quest unlocks by updating stragglers to qid slugs** (@AbbyRead) in PR #97 - `bd16af15`
+- **Ensured all axes are present in sbz_luacs.is_vector** (@Camelia Lavender) in PR #123 - `b7bcecd5`
+- **Fixed autocrafter dupe** (@Jane Juice) in PR #101 - `ab416730`
+
+### Fixes & Improvements
+
+- **Improved meteorite collision** (@The4codeblocks) in PR #91 - `f4ebe1e7`
+- **Improved screen inverter potion texture** (@AbbyRead) in PR #115 - `5382aec3`
+- **Improved fluid cell textures** (@AbbyRead) in PR #115 - `fd3862c3`
+- **Improved firework texture** (@AbbyRead) in PR #115 - `3f68d7c5`
+- **Added inventory textures for the antiblocks** (@AbbyRead) in PR #115 - `5cba1c25`
+- **Repaired simple charged field decay abm** (@AbbyRead) in PR #131 - `ce18bbd9`
+- **Made shock crystal shock & play sound when thrown** (@Jane Juice) in PR #103 - `ca79e17f`
+- **Allowed painting of dwarf planet stone directly** (@AbbyRead) in PR #129 - `cd2de5aa`
+- **Added creative-only item hiding to encyclopedia** (@AbbyRead) in PR #126 - `1ce2eb5b`
+- **Fixed stray white pixel in the nand gate texture** (@AbbyRead) in PR #73 - `e588a542`
+
+### Miscellaneous Maintenance
+
+- **Made excessive log messages opt-in** (@AbbyRead) in PR #105 - `8bedd839`
+- **Replaced mention of Github with Codeberg** (@Coma Berenices) - `dc0c5a9e`
+- **Misc. fixup ("almost forgot the most important part")** (@The4codeblocks) - `fbfcee66`
+- **Reverted commit `94ad6b84`** (@The4codeblocks) - `277a1ac5`
+- **Updated mods/sbz_power/ui.lua** (@The4codeblocks) - `26ba2e3f`
+- **Renamed the extended stairs mod to sbz_stairs** (@AbbyRead) - `5ae2624c`
+- **Renamed all the functional instances of stairs to sbz_stairs** (@AbbyRead) - `06e73b2c`
+- **Improved translation support** (@AbbyRead) in PR #100 - `1f5072f5`
+- **Fixed unnecessary logs caused by slua changes** (@AbbyRead) in PR #105 - `17fe18fd`
+- **Refactor a bunch more recipes** (@AbbyRead) in PR #124 - `303b8a1f2f`
+
 # Release 45
 
 ### New Content
@@ -48,16 +104,18 @@
 - **Fixed some documentation typos** (@AbbyRead) in #20
 
 # Release 42
+
 - Added a setting that toggles the welcome message
 - Seperated submodule contributions from sbz contributions in credits, so that people that have nothing to do with sbz don't get confused
 - Added wormholes
 - Fix crash with questbooks in node breakers
 - Stubes (still hidden):
-  - Moved to codeberg
-  - Added the ability to put items and take away items by a player
-  - (Hopefully) fixed a crash
+    - Moved to codeberg
+    - Added the ability to put items and take away items by a player
+    - (Hopefully) fixed a crash
 
 # Release 40
+
 - Development resumed again!
     - We are still looking for contributors, if you enjoy SBZ and want to contribute, please do so!
 - **Fixed various bugs** - main point of the release
@@ -72,12 +130,13 @@
 - License fixups
 - And probably MUCH MUCH more but it just wasn't documented in here
 
-
 # Release 38
-### The main stuff:
+
+### The main stuff
+
 - Large Liquid Storage - another multiblock, you won't guess what it does
 - Fixed meteorite attractor entities sometimes just multiplying
-- Added a gruvbox theme 
+- Added a gruvbox theme
 - Optimized pattern storinators
 - **Removed epidermis** due to it being buggy
 - Added manual crafters, you can learn more in questbook
@@ -96,15 +155,17 @@
 - Added a zoom fov setting
 
 #### More player settings (See inventory -> settings icon)
+
 - Finally made hotbar size be customizable
 - HP gets automatically hidden when full by default, disable it in player settings
 
-### Internal Improvements:
-- Instead of using a hacky crafting system dependant on unified inventory, sbz now has it's own way of doing crushing/centrifuging/whatever with machines 
+### Internal Improvements
+
+- Instead of using a hacky crafting system dependant on unified inventory, sbz now has it's own way of doing crushing/centrifuging/whatever with machines
 - In the various lag statues, switched away from using `core.get_us_time`, and instead using `os.clock`, i don't know if this is actually better
 
-
 # Release 37 - sorry for the long wait :) - the "Oh UI looks decent now... and what's that? it's not a buggy mess anymore?"
+
 - Fixed instatubes sometimes not working
 - Added bricks and wooden planks
 - Fixed one pixel of pebble being transparent (Yes, you weren't crazy!)
@@ -129,6 +190,7 @@
 - Changed questbooks
 
 # Release 36 - "Oh no... there is stuff to fix actually, oops" Update
+
 - Fixed a bug with instatubes that made them behave really strangely, when a server restarted
 - Added the height limit for emitters back
 - Added a command that removes all pipeworks tube entities
@@ -136,7 +198,7 @@
 - Buffed the spawn rate on multiplayer (For each person, a meteorite will spawn)
 - Fixed instatubes not "internally connecting" when machines are placed near them
 - Fixed wielders (punchers/node breakers/deployers) making a big amount of entities in certain situations
-- Fixed instatube quest being always visible 
+- Fixed instatube quest being always visible
 - Made luacontroller "ram" limit to be 400kb (from 1mb)
 - Re-wrote the "Introduction" luacontroller help page
 - Fixed blast furnace not breaking properly when digging a blast furnace controller
@@ -145,6 +207,7 @@
 - Fixed one way instatube textures being in the wrong direction
 
 # Release 35 - "Optimization update"
+
 - made pipes and tubes smaller (1/4th of a node => 3/16th of a node)
 - fixed some bugs
 - made fluid pipe look better
@@ -160,8 +223,8 @@
 - Made drawers color-able
 - Made copytool copy filter injector "exact match mode"
 
-
 # Release 34
+
 - Added a recipe to memory controller
 - Added an info page "Overflow Handling"
 - Added an "Items destroyed: " infotext to item voids
@@ -170,12 +233,13 @@
 - Fixed rare bugs with filter injectors
 
 # Release 33
+
 - Fixed a bug where filter injectors didn't work with one way tubes
 - Added one direction tube
-  - A tube that accepts items from all directions, but sends them to only one direction
+    - A tube that accepts items from all directions, but sends them to only one direction
 - Fixed meteorite sounds being heard by everyone
 - ***BREAKING*** (for multiplayer, for logic nerds): made formspec screens "public"
-  - If you have a formspec screen that you don't want the public accessing, please check the `clicker` field
+    - If you have a formspec screen that you don't want the public accessing, please check the `clicker` field
 - Fixed logic components not sending info to luacontroller after jump
 - Fixed bug where filter injector sometimes sent too many items, causing them to sometimes be thrown out
 - Made robotic arms be able to repair broken tubes
@@ -187,7 +251,7 @@
 - Added node preserver
 - Removed the teleport request mod, **servers will have to add it back**
 - Fix strange blob crashing the server, when consuming a node with inventory
-- Fixed partially/completely full storinators's drops 
+- Fixed partially/completely full storinators's drops
 - Added bulk replacer tool
 - Increased the range of planet light control
 - Added copytool
@@ -215,29 +279,30 @@
 - Made hologram projectors be able to animate models
 - Fixed the default editor's disk menu  being weird sometimes
 
-
 # Release 32
+
 - Fix the bug with filter injectors crashing the game when directly outputting to accelerator tubes
 - Fix background music being at 0% volume by default
 
 # Release 31
+
 - Make the data disk description more accurate - they can only hold 20 kilobytes, not 1 megabyte
 - Re-worked how meteorite attractors/repulsors attract players when holding neutronium - You now no longer can move yourself, and experience zero gravity
-  - This allows for making orbits if you are skilled
+    - This allows for making orbits if you are skilled
 - Added the turret
 - For luacontrollers (_G refers to the global environment)
-  - Added _G.chat_debug(msg) to both environments, check your nearest knowledge station
-  - Removed _G.origin from the main environment
-  - Added _G.pos to editor environment
-  - Added _G.full_traceback to the editor environment
-  - Fixed matrix screens being wildly inaccurate
-  - Added some examples to the knowledge station
+    - Added _G.chat_debug(msg) to both environments, check your nearest knowledge station
+    - Removed _G.origin from the main environment
+    - Added _G.pos to editor environment
+    - Added _G.full_traceback to the editor environment
+    - Fixed matrix screens being wildly inaccurate
+    - Added some examples to the knowledge station
 - Cleared up "Growing Plants" quest
 - Fixed some nodes being considered as solid to the habitat
 - Breaking: enabled cyclic mode for pipeworks
-  - Items will now no longer prefer to go one direction if you have something like a tube with branches, or an item sorter, instead they will cycle thru all the directions, make sure you check your factories
+    - Items will now no longer prefer to go one direction if you have something like a tube with branches, or an item sorter, instead they will cycle thru all the directions, make sure you check your factories
 - Enabled backface culling by default on the tubes, tubes will now look much cleaner at the cost of some visual bugs
-  - Added a setting to toggle tube backface culling
+    - Added a setting to toggle tube backface culling
 - Storinators can now be colored with the coloring tool
 - Neutronium storinators can now sort by name (if they are placed after the update, existing neutronium storinators will not have this capability)
 - Added CO₂ compactor (stores CO₂ like a "CO₂ battery" would)
@@ -252,18 +317,20 @@
 - Re-worked and fixed bugs with logic item transport
 
 # Release 30
+
 - Fixed crash bugs with jumpdrive and moving nodes with luacontrollers
 - Added lead shielding
 
 # Release 29
+
 - Notice: Releases may be really small like this one, or HUGE like release 28
 - Started doing changelogs again
 - Added more "info sections" to the questbook, told people that you can hold right click to the core in the questbook
 - Fixed a bug where colorium storinators needed stemfruit... instead of colorium xD
-- Made bronze slightly darker 
+- Made bronze slightly darker
 - Added Teleport Tube, and the proper quests for it
 - Changed some stuff about how jumpdrive moves nodes that need special compatibility
-  - If this creates any bugs, please report them!
+    - If this creates any bugs, please report them!
 - Fix bug with the "Radiation shielding" text
 - Fireworks have been improved
 - Client lag with molten liquids should be reduced
@@ -271,6 +338,7 @@
 - Compressed images, lossy compressed the background to 200kb
 
 # Release 10
+
 - Completely recode energy system to use "Cosmic Joules" instead of "Global Power"
 - Pipe-based energy system
 - Removed quest "Global Power"
@@ -282,6 +350,7 @@
 - Stopped doing changelogs
 
 # Release 9
+
 - New questline "Decorator"
 - Moved "Emitter Immitators" to the Decorator questline
 - New quest: "Photon Lamps" in Decorator Questline
@@ -290,6 +359,7 @@
 - Secret quests now show up in the questbook as ???
 
 # Release 8
+
 - Questbook now has questlines
 - Primitive Questbook API documentation added (see docs folder)
 - Questbook has new types of quests
@@ -298,6 +368,7 @@
 - Improved indicators on quests
 
 # Release 7
+
 - fix the questbook reminders
 - player is now invisible, replaced by a white particle trail
 - removed players hand
@@ -308,6 +379,7 @@
 - Add 'Raw Emittrium' and 'Pebble' Items
 
 # Release 6
+
 - 'Emitter Immitator' now gives off twice as much light
 - Introduced the Quest Book instead of the Guide (which has been removed)
 - Ported 7 Quests over from the old quest system
@@ -317,15 +389,18 @@
 - Custom hotbar textures
 
 # Release 5
+
 - Fixed an issue with infinite negative energy reported by @fgaz
 
 # Release 4
+
 - Fixed sneaking being insanely fast for no reason
 - Fixed bugs with Generator where it would give infinite energy / take infinite energy
 - Added conversion chamber craftitem
 - Added Organic Converter (not usable so far)
 
 # Release 3
+
 - Fixed power not getting removed when removing a running generator
 - Added space-like physics
 - Added a sound when placing a machine
@@ -336,12 +411,14 @@
 - Added Matter Plate
 
 # Release 2
+
 - Added Advanced Matter Extractor
 - Made Emitters display a message when clicked
 - Added "Advanced Extractors" Optional Quest / Achievement
-- Fixed Infite Energy, see: https://content.minetest.net/threads/8584/
+- Fixed Infite Energy, see: <https://content.minetest.net/threads/8584/>
 - Added Simple Charge Generator
 - Added Emitter Immitator
 
 # Release 1
+
 - First release
