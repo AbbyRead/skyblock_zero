@@ -93,6 +93,7 @@ sbz_api.register_quest({
         .. "- F3mboyPhoenix\n"
         .. '- Coma Berenices "ad astra"\n'
         .. "- JaneJuice\n"
+        .. "- The4spaceconstants\n"
         .. "\n"
         .. S("Submodule Contributors")
         .. "\n"
