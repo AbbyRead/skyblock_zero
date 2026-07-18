@@ -231,10 +231,21 @@ sbz_api.register_trunk(
             "colorium_tree_top.png",
             "colorium_tree_side.png",
         },
+        inner_tiles = {
+            "colorium_tree_top.png",
+            "colorium_tree_top.png",
+            "colorium_tree_inner_side.png",
+            "colorium_tree_inner_side.png",
+            "colorium_tree_inner_side.png",
+            "colorium_tree_inner_side.png",
+        },
         leaves = "sbz_bio:colorium_leaves",
         sounds = sbz_audio.wood_solid(),
+        recycle_into = "unifieddyes:colorium_powder 4", -- only for CNC reference
+        recycle_type = "sub_block_related"
     })
 )
+stairs.register("sbz_bio:colorium_tree")
 
 sbz_api.register_leaves(
     "sbz_bio:colorium_leaves",
@@ -383,7 +394,6 @@ do -- Giant Colorium Sapling recipe scope
     })
 end
 
--- purely decor
 core.register_node(
     "sbz_bio:colorium_planks",
     unifieddyes.def({
@@ -392,21 +402,24 @@ core.register_node(
         paramtype2 = "color",
         groups = { matter = 3, oddly_breakable_by_hand = 2, burn = 1, transparent = 1, explody = 10 },
         sounds = sbz_audio.wood_planks(),
+        recycle_into = "unifieddyes:colorium_powder",
+        -- 4 leaf nodes from 1 tree node; 1 powder from 1 leaf node
+        -- 4 planks from 1 tree node, so it amounts to the same in powder
+        recycle_type = "crushing",
     })
 )
 
 do -- Colorium Planks recipe scope
     local Colorium_Planks = "sbz_bio:colorium_planks"
-    local amount = 4
     local CT = "sbz_bio:colorium_tree"
     core.register_craft({
         type = "shapeless",
-        output = Colorium_Planks .. " " .. tostring(amount),
+        output = Colorium_Planks .. " 4",
         recipe = { CT },
     })
+    stairs.register(Colorium_Planks)
+    sbz_api.register_recycle_recipe(Colorium_Planks)
 end
-
-stairs.register("sbz_bio:colorium_planks")
 
 local vowels = "aeiyou" -- 6
 local everything_else = "bcdfghjklmnpqrstvwxz" -- 20

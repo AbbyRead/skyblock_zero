@@ -1,6 +1,7 @@
 # Source Code
 
 Original Skyblock: Zero Mod. <https://github.com/ChefZander/skyblock_zero/tree/master/mods/sbz_decor>
+
 - Copyright (C) 2024-2025 ChefZander. GPL-3.0-only.
 - Copyright (C) 2024 theidealist. GPL-3.0-only.
 - Copyright (C) 2024-2026 TheEt1234. GPL-3.0-only.
@@ -12,11 +13,11 @@ the Free Software Foundation, version 3 of the License.
 
 This program is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
+along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # Assets
 
@@ -39,6 +40,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/cnc_top.png` orange square frame with orange fill by TheEt1234.
 
 `textures/factory_floor.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
@@ -49,14 +51,17 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/factory_floor_ss.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/factory_floor_tiling.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
 `textures/factory_ventilator.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
 `textures/factory_warning.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
@@ -69,3 +74,15 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/mystery_terrarium.png` Copyright (C) 2025 ChefZander. CC BY-SA 4.0.
 
 `textures/photonlamp.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+
+`textures/cnc_inner_side_x.png` Copyright (C) 2026 AbbyRead. CC0.
+
+`textures/cnc_inner_side_y.png` Copyright (C) 2026 AbbyRead. CC0.
+
+`textures/cnc_inner_side_z.png` Copyright (C) 2026 AbbyRead. CC0.
+
+## Sounds and SFX
+
+`sounds/sbz_cnc_hum.ogg` Copyright (C) 2026 AbbyRead. CC0.
+
+`sounds/sbz_cnc_pop_cut.ogg` Copyright (C) 2026 AbbyRead. CC0.

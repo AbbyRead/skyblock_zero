@@ -72,13 +72,6 @@ core.register_node("sbz_planets:red_stone", {
 })
 stairs.register("sbz_planets:red_stone")
 
-core.register_node("sbz_planets:red_stone", {
-    description = S("Red Stone"),
-    tiles = { { name = "red_stone.png" } },
-    groups = { matter = 1, charged = 1, explody = 10 },
-    sounds = sbz_audio.matter(),
-})
-
 core.register_node("sbz_planets:thorium_ore", {
     description = S("Thorium Ore"),
     tiles = { { name = "thorium_ore.png" } },
@@ -177,6 +170,7 @@ core.register_node("sbz_planets:snow", {
     drowning = 0.5,
     liquid_alternative_flowing = "sbz_planets:snow_layer",
     liquid_alternative_source = "sbz_planets:snow",
+    recycle_into = "sbz_planets:snowball 8"
 })
 
 stairs.register("sbz_planets:snow")
@@ -263,6 +257,7 @@ core.register_entity("sbz_planets:snowball_entity", {
 core.register_craftitem("sbz_planets:snowball", {
     description = S("Snowball"),
     inventory_image = "snowball.png",
+    stack_max = 256,
     on_use = function(stack, placer, pointed)
         local look_dir = placer:get_look_dir()
         local name = placer:get_player_name()
@@ -411,26 +406,26 @@ sbz_api.recipe.register_craft({
 
 do -- Snowball recipe scope
     local Snowball = "sbz_planets:snowball"
-    local amount = 9
     local Sn = "sbz_planets:snow" -- (a full snow cube node)
     core.register_craft({
         type = "shapeless",
-        output = Snowball .. " " .. tostring(amount),
+        output = Snowball .. " 8",
         recipe = { Sn },
     })
 end
 
 do -- Snow recipe scope
     local Snow = "sbz_planets:snow"
-    local Sn = "sbz_planets:snowball"
+    local SB = "sbz_planets:snowball"
     core.register_craft({
         output = Snow,
+        type = "shapeless",
         recipe = {
-            { Sn, Sn, Sn },
-            { Sn, Sn, Sn },
-            { Sn, Sn, Sn },
+            SB, SB, SB, SB,
+            SB, SB, SB, SB,
         },
     })
+    sbz_api.register_recycle_recipe(Snow)
 end
 
 -- now at last, the ores

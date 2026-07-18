@@ -17,6 +17,7 @@ core.register_node("sbz_resources:strange_blob", {
         place = { name = "foley_slime_squish", gain = 0.8, pitch = 1.0 },
     },
     light_source = 14,
+    recycle_into = "sbz_resources:strange_dust 8"
 })
 
 do -- Strange Blob recipe scope
@@ -24,23 +25,14 @@ do -- Strange Blob recipe scope
     local SD = "sbz_resources:strange_dust"
     core.register_craft({
         output = Strange_Blob,
+        type = "shapeless",
         recipe = {
-            { SD, SD, SD },
-            { SD, SD, SD },
-            { SD, SD, SD },
+            SD, SD, SD, SD,
+            SD, SD, SD, SD,
         },
     })
-end
-
-do -- Strange Dust recipe scope
-    local Strange_Dust = "sbz_resources:strange_dust"
-    local amount = 9
-    local SB = "sbz_resources:strange_blob"
-    core.register_craft({
-        output = Strange_Dust .. " " .. tostring(amount),
-        type = "shapeless",
-        recipe = { SB },
-    })
+    sbz_api.register_recycle_recipe(Strange_Blob)
+    stairs.register(Strange_Blob)
 end
 
 -- its been a while since i got to use these
@@ -168,17 +160,17 @@ core.register_node(
         paramtype = "light",
         groups = { matter = 1, antimatter = 1, strange = 0, charged = 1, explody = 5 },
         light_source = 14,
-        info_extra = S("Now i can enjoy the never-before seen green color with less of the... strange-ness..."),
     })
 )
 
-do -- Stable Strange Blob recipe scope
-    local Stable_Strange_Blob = "sbz_resources:stable_strange_blob"
+do -- Stabilized Strange Blob recipe scope
+    local Stabilized_Strange_Blob = "sbz_resources:stable_strange_blob"
     local CP = "sbz_resources:charged_particle"
     local SB = "sbz_resources:strange_blob"
     core.register_craft({
-        output = Stable_Strange_Blob,
+        output = Stabilized_Strange_Blob,
         type = "shapeless",
         recipe = { CP, SB },
     })
+    stairs.register(Stabilized_Strange_Blob)
 end

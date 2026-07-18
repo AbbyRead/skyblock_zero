@@ -59,6 +59,34 @@ function sbz_api.recipe.register_craft(def)
     end)
 end
 
+-- Back-crafting called "recycle" here because it may need to be lossy, depending on the initial recipe
+function sbz_api.register_recycle_recipe(item_name)
+    local item = ItemStack(item_name)
+    local def = item:get_definition()
+    if def == nil then
+        core.log("warning", "sbz_api.register_recycle_recipe could not get a definition from ItemStack(" .. item_name .. ").")
+        return
+    end
+    if (def.recycle_into ~= nil and def.recycle_into ~= "") then
+        if (not def.recycle_type or def.recycle_type == "normal" or def.recycle_type == "regular") then
+            core.register_craft({
+                output = def.recycle_into,
+                type = "shapeless",
+                recipe = { def.name },
+            })
+        else
+            sbz_api.recipe.register_craft({
+                type = def.recycle_type,
+                output = def.recycle_into,
+                items = { def.name },
+            })
+        end
+    else
+        core.log("error", "Invalid attempt to register back-crafting recipe: " .. item_name)
+        core.log("action", dump(def))
+    end
+end
+
 --- Returns (stack, count, decremented)?, slot? in `single` recipe types
 --- Decremented is simply the input items if recipe is not of type single
 --- and decremented is only for one count, not multiple, if that makes sense

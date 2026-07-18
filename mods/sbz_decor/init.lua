@@ -51,18 +51,22 @@ core.register_node(
         },
         sunlight_propagates = true,
         walkable = true,
+        recycle_into = "sbz_resources:matter_dust 16",
+          -- 4 blobs per 2 factory floors (2:1 ratio); 8 dust per blob; 2 blobs = 16 dust
+        recycle_type = "crushing"
     })
 )
-core.register_craft({
-    output = "sbz_decor:factory_floor 2",
-    type = "shapeless",
-    recipe = {
-        "sbz_resources:matter_blob",
-        "sbz_resources:matter_blob",
-        "sbz_resources:matter_blob",
-        "sbz_resources:matter_blob",
-    },
-})
+
+do -- Factory Floor recipe scope
+    local Factory_Floor = "sbz_decor:factory_floor"
+    local MB = "sbz_resources:matter_blob"
+    core.register_craft({
+        output = Factory_Floor .. " 2",
+        type = "shapeless",
+        recipe = { MB, MB, MB, MB }
+    })
+    sbz_api.register_recycle_recipe(Factory_Floor)
+end
 
 stairs.register("sbz_decor:factory_floor", {
     stair_front = "factory_floor_sf.png",
@@ -84,21 +88,24 @@ core.register_node(
         },
         sunlight_propagates = true,
         walkable = true,
+        recycle_into = "sbz_resources:matter_dust 16",
+          -- 2 blobs per factory floor (tiling 1:1 with regular); 8 dust per blob; 2 blobs = 16 dust
+        recycle_type = "crushing"
     })
 )
 
 stairs.register("sbz_decor:factory_floor_tiling")
 
-core.register_craft({
-    output = "sbz_decor:factory_floor_tiling 4",
-    type = "shapeless",
-    recipe = {
-        "sbz_decor:factory_floor",
-        "sbz_decor:factory_floor",
-        "sbz_decor:factory_floor",
-        "sbz_decor:factory_floor",
-    },
-})
+do -- Factory Floor (Tiled) recipe scope
+    local Factory_Floor_Tiled = "sbz_decor:factory_floor_tiling"
+    local FF = "sbz_decor:factory_floor"
+    core.register_craft({
+        output = Factory_Floor_Tiled .. " 4",
+        type = "shapeless",
+        recipe = { FF, FF, FF, FF, },
+    })
+    sbz_api.register_recycle_recipe(Factory_Floor_Tiled)
+end
 
 core.register_node("sbz_decor:factory_ventilator", {
     description = S("Factory Ventilator"),
@@ -281,8 +288,25 @@ core.register_node(
         on_place = get_ladder_on_place("sbz_decor:ladder"),
         node_placement_prediction = "",
         climbable = true,
+        recycle_into = "sbz_resources:matter_dust 4",
+        -- 7 blobs per 14 ladders; 8 dust per 1 blob; 8 * 7 / 14 = 4.
+        recycle_type = "crushing",
     })
 )
+
+do -- Matter Ladder recipe scope
+    local Matter_Ladder = "sbz_decor:ladder"
+    local MB = "sbz_resources:matter_blob"
+    core.register_craft({
+        output = Matter_Ladder .. " 14",
+        recipe = {
+            { MB, "", MB },
+            { MB, MB, MB },
+            { MB, "", MB },
+        },
+    })
+    sbz_api.register_recycle_recipe(Matter_Ladder)
+end
 
 core.register_node(
     "sbz_decor:antimatter_ladder",
@@ -327,6 +351,9 @@ core.register_node(
         on_place = get_ladder_on_place("sbz_decor:antimatter_ladder"),
         node_placement_prediction = "",
         climbable = true,
+        recycle_into = "sbz_resources:antimatter_dust 4",
+        -- 7 blobs per 14 ladders; 8 dust per 1 blob; 8 * 7 / 14 = 4.
+        recycle_type = "crushing",
     })
 )
 
@@ -334,28 +361,15 @@ core.register_alias_force("sbz_decor:anitmatter_ladder", "sbz_decor:antimatter_l
 
 do -- Antimatter Ladder recipe scope
     local Antimatter_Ladder = "sbz_decor:antimatter_ladder"
-    local amount = 12
+    local amount = 14
     local AB = "sbz_resources:antimatter_blob"
     core.register_craft({
-        output = Antimatter_Ladder .. " " .. tostring(amount),
+        output = Antimatter_Ladder .. " 14",
         recipe = {
             { AB, "", AB },
             { AB, AB, AB },
             { AB, "", AB },
         },
     })
-end
-
-do -- Ladder recipe scope
-    local Ladder = "sbz_decor:ladder"
-    local amount = 12
-    local MB = "sbz_resources:matter_blob"
-    core.register_craft({
-        output = Ladder .. " " .. tostring(amount),
-        recipe = {
-            { MB, "", MB },
-            { MB, MB, MB },
-            { MB, "", MB },
-        },
-    })
+    sbz_api.register_recycle_recipe(Antimatter_Ladder)
 end

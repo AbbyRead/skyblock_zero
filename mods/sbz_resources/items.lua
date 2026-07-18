@@ -4,34 +4,38 @@ core.register_craftitem("sbz_resources:matter_plate", {
     description = S("Matter Plate"),
     inventory_image = "matter_plate.png",
     stack_max = 256,
+    recycle_into = "sbz_resources:matter_dust 2", -- 8 dust / 4 plates
+    recycle_type = "crushing",
 })
 
 do -- Matter Plate recipe scope
     local Matter_Plate = "sbz_resources:matter_plate"
-    local amount = 4
     local MB = "sbz_resources:matter_blob"
     core.register_craft({
         type = "shapeless",
-        output = Matter_Plate .. " " .. tostring(amount),
+        output = Matter_Plate .. " 4",
         recipe = { MB },
     })
+    sbz_api.register_recycle_recipe(Matter_Plate)
 end
 
 core.register_craftitem("sbz_resources:antimatter_plate", {
     description = S("Antimatter Plate"),
     inventory_image = "antimatter_plate.png",
     stack_max = 256,
+    recycle_into = "sbz_resources:antimatter_dust 2", -- 8 dust / 4 plates
+    recycle_type = "crushing",
 })
 
 do -- Antimatter Plate recipe scope
     local Antimatter_Plate = "sbz_resources:antimatter_plate"
-    local amount = 4
     local AB = "sbz_resources:antimatter_blob"
     core.register_craft({
         type = "shapeless",
-        output = Antimatter_Plate .. " " .. tostring(amount),
+        output = Antimatter_Plate .. " 4",
         recipe = { AB },
     })
+    sbz_api.register_recycle_recipe(Antimatter_Plate)
 end
 
 core.register_craftitem("sbz_resources:conversion_chamber", {
@@ -45,6 +49,7 @@ core.register_craftitem("sbz_resources:pebble", {
     description = S("Pebble"),
     inventory_image = "pebble.png",
     stack_max = 128,
+    recycle_into = "sbz_resources:matter_blob 3"
 })
 
 do -- Pebble recipe scope
@@ -55,6 +60,7 @@ do -- Pebble recipe scope
         output = Pebble,
         recipe = { MB, MB, MB },
     })
+    sbz_api.register_recycle_recipe(Pebble)
 end
 
 -- Angel's Wing
@@ -134,6 +140,7 @@ core.register_node("sbz_resources:phlogiston_blob", {
     tiles = { "phlogiston_blob.png" },
     groups = { matter = 1, charged = 1 },
     light_source = 14,
+    recycle_into = "sbz_resources:phlogiston 8" -- for cnc to reference only maybe?
 })
 
 do -- Phlogiston Blob recipe scope
@@ -141,12 +148,13 @@ do -- Phlogiston Blob recipe scope
     local Ph = "sbz_resources:phlogiston"
     core.register_craft({
         output = Phlogiston_Blob,
+        type = "shapeless",
         recipe = {
-            { Ph, Ph, Ph },
-            { Ph, Ph, Ph },
-            { Ph, Ph, Ph },
+            Ph, Ph, Ph, Ph,
+            Ph, Ph, Ph, Ph,
         },
     })
+    stairs.register(Phlogiston_Blob)
 end
 
 core.register_craftitem("sbz_resources:heating_element", {

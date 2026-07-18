@@ -11,9 +11,36 @@ core.register_node(
         on_punch = function(pos, node, puncher)
             core.sound_play("step", { pos = pos, gain = 1.0 })
         end,
+        recycle_into = "sbz_resources:matter_dust 8",
+        recycle_type = "crushing",
     })
 )
-stairs.register("sbz_resources:matter_blob")
+
+do -- Matter Blob recipe scope
+    local Matter_Blob = "sbz_resources:matter_blob"
+    local MD = "sbz_resources:matter_dust"
+    core.register_craft({
+        output = Matter_Blob,
+        type = "shapeless",
+        recipe = {
+            MD, MD, MD, MD,
+            MD, MD, MD, MD,
+        },
+    })
+    -- 9-item recipe that just doesn't use one up (old habits QoL)
+    core.register_craft({
+        output = Matter_Blob,
+        recipe = {
+            { MD, MD, MD },
+            { MD, MD, MD },
+            { MD, MD, MD },
+        },
+        replacements = {{ MD, MD }} -- one is "replaced" (by the same thing)
+    })
+    sbz_api.register_recycle_recipe(Matter_Blob)
+    stairs.register(Matter_Blob)
+end
+
 core.register_alias("sbz_resources:matter_stair", "sbz_resources:matter_blob_stair")
 core.register_alias("sbz_resources:matter_slab", "sbz_resources:matter_blob_slab")
 
@@ -48,22 +75,25 @@ core.register_node(
         allow_moss_growth = function(pos, node, dir)
             return dir.y > 0
         end,
+        recycle_into = "sbz_resources:matter_dust 2",
+          -- 2 blobs = 8 platforms; 1/4 blobs per platform; 1 blob = 8 dust; 8 dust / 4 = 2
+        recycle_type = "crushing" -- to match the blob's crushing requirement
     })
 )
 
 do -- Matter Platform recipe scope
     local Matter_Platform = "sbz_resources:matter_platform"
-    local amount = 8
     local MB = "sbz_resources:matter_blob"
     core.register_craft({
-        output = Matter_Platform .. " " .. tostring(amount),
+        output = Matter_Platform .. " 8",
         recipe = {
             { MB, MB },
         },
     })
+    sbz_api.register_recycle_recipe(Matter_Platform)
 end
 
-do -- Matter Blob recipe scope
+do -- Matter Platform back-crafting recipe scope
     local Matter_Blob = "sbz_resources:matter_blob"
     local MP = "sbz_resources:matter_platform"
     core.register_craft({
@@ -88,6 +118,8 @@ core.register_node(
         on_punch = function(pos, node, puncher)
             core.sound_play("invertedstep", { pos = pos, gain = 1.0 })
         end,
+        recycle_into = "sbz_resources:antimatter_dust 8",
+        recycle_type = "crushing",
     })
 )
 
@@ -96,23 +128,27 @@ do -- Antimatter Blob recipe scope
     local AD = "sbz_resources:antimatter_dust"
     core.register_craft({
         output = Antimatter_Blob,
+        type = "shapeless",
+        recipe = {
+            AD, AD, AD, AD,
+            AD, AD, AD, AD,
+        },
+    })
+    -- 9-item recipe that just doesn't use one up (old habits QoL)
+    core.register_craft({
+        output = Antimatter_Blob,
         recipe = {
             { AD, AD, AD },
             { AD, AD, AD },
             { AD, AD, AD },
         },
+        replacements = {{ AD, AD }} -- one is "replaced" (by the same thing)
     })
+    sbz_api.register_recycle_recipe(Antimatter_Blob)
+    stairs.register(Antimatter_Blob)
 end
 
-sbz_api.recipe.register_craft({
-    type = "crushing",
-    output = "sbz_resources:antimatter_dust 9",
-    items = {
-        "sbz_resources:antimatter_blob",
-    },
-})
-
-do -- Antimatter Blob recipe scope
+do -- Antimatter Platform back-crafting recipe scope
     local Antimatter_Blob = "sbz_resources:antimatter_blob"
     local AP = "sbz_resources:antimatter_platform"
     core.register_craft({
@@ -125,7 +161,6 @@ do -- Antimatter Blob recipe scope
     })
 end
 
-stairs.register("sbz_resources:antimatter_blob")
 core.register_alias("sbz_resources:antimatter_stair", "sbz_resources:antimatter_blob_stair")
 core.register_alias("sbz_resources:antimatter_slab", "sbz_resources:antimatter_blob_slab")
 
@@ -148,19 +183,22 @@ core.register_node(
         on_punch = function(pos, node, puncher)
             core.sound_play("invertedstep", { pos = pos, gain = 1.0 })
         end,
+        recycle_into = "sbz_resources:antimatter_dust 2",
+          -- 2 blobs = 8 platforms; 1/4 blobs per platform; 1 blob = 8 dust; 8 dust / 4 = 2
+        recycle_type = "crushing" -- to match the blob's crushing requirement
     })
 )
 
 do -- Antimatter Platform recipe scope
     local Antimatter_Platform = "sbz_resources:antimatter_platform"
-    local amount = 8
     local AB = "sbz_resources:antimatter_blob"
     core.register_craft({
-        output = Antimatter_Platform .. " " .. tostring(amount),
+        output = Antimatter_Platform .. " 8",
         recipe = {
             { AB, AB },
         },
     })
+    sbz_api.register_recycle_recipe(Antimatter_Platform)
 end
 
 core.register_node("sbz_resources:emitter_imitator", {
@@ -210,6 +248,7 @@ do -- Emitter Imitator recipe scope
             { "", CD, "" },
         },
     })
+    stairs.register(Emitter_Imitator)
 end
 
 core.register_node(
@@ -220,14 +259,22 @@ core.register_node(
         groups = { matter = 1, moss_growable = 1, charged = 1 },
         walkable = true,
         sounds = sbz_audio.matter(),
+        recycle_into = "sbz_resources:pebble 8"
     })
 )
-
-stairs.register("sbz_resources:stone")
 
 do -- Stone recipe scope
     local Stone = "sbz_resources:stone"
     local Pe = "sbz_resources:pebble"
+    core.register_craft({
+        output = Stone,
+        type = "shapeless",
+        recipe = {
+            Pe, Pe, Pe, Pe,
+            Pe, Pe, Pe, Pe,
+        },
+    })
+    -- 9-item recipe that just doesn't use one up (old habits QoL)
     core.register_craft({
         output = Stone,
         recipe = {
@@ -235,20 +282,10 @@ do -- Stone recipe scope
             { Pe, Pe, Pe },
             { Pe, Pe, Pe },
         },
+        replacements = {{ Pe, Pe }} -- one is "replaced" (by the same thing)
     })
-end
-
-do -- Pebble recipe scope
-    local Pebble = "sbz_resources:pebble"
-    local amount = 9
-    local St = "sbz_resources:stone"
-    core.register_craft({
-        type = "shapeless",
-        output = Pebble .. " " .. tostring(amount),
-        recipe = {
-            St,
-        },
-    })
+    sbz_api.register_recycle_recipe(Stone)
+    stairs.register(Stone)
 end
 
 core.register_node("sbz_resources:reinforced_matter", {
@@ -257,6 +294,9 @@ core.register_node("sbz_resources:reinforced_matter", {
     groups = { matter = 1, moss_growable = 1 },
     walkable = true,
     sounds = sbz_audio.matter(),
+    recycle_into = "sbz_resources:matter_dust 16",
+      -- 2 blobs = 8 platforms means 1 blob per 4 platforms; 2 blobs is 16 dust
+    recycle_type = "crushing",
 })
 
 do -- Reinforced Matter recipe scope
@@ -271,6 +311,8 @@ do -- Reinforced Matter recipe scope
             { "", MP, "" },
         },
     })
+    sbz_api.register_recycle_recipe(Reinforced_Matter)
+    stairs.register(Reinforced_Matter)
 end
 
 core.register_node("sbz_resources:reinforced_antimatter", {
@@ -280,6 +322,9 @@ core.register_node("sbz_resources:reinforced_antimatter", {
     light_source = 5,
     walkable = true,
     sounds = sbz_audio.antimatter(),
+    recycle_into = "sbz_resources:antimatter_dust 16",
+      -- 2 blobs = 8 platforms means 1 blob per 4 platforms; 2 blobs is 16 dust
+    recycle_type = "crushing",
 })
 
 do -- Reinforced Antimatter recipe scope
@@ -294,6 +339,8 @@ do -- Reinforced Antimatter recipe scope
             { "", AP, "" },
         },
     })
+    sbz_api.register_recycle_recipe(Reinforced_Antimatter)
+    stairs.register(Reinforced_Antimatter)
 end
 
 if false then -- annoying as hell
@@ -512,21 +559,31 @@ do -- Compressed Core Dust recipe scope
     local CD = "sbz_resources:core_dust"
     core.register_craft({
         output = Compressed_Core_Dust,
+        type = "shapeless",
+        recipe = {
+            CD, CD, CD, CD,
+            CD, CD, CD, CD,
+        },
+        stairs.register(Compressed_Core_Dust)
+    })
+    -- 9-item recipe that just doesn't use one up (old habits QoL)
+    core.register_craft({
+        output = Compressed_Core_Dust,
         recipe = {
             { CD, CD, CD },
             { CD, CD, CD },
             { CD, CD, CD },
         },
+        replacements = {{ CD, CD }} -- one is "replaced" (by the same thing)
     })
 end
 
 do -- Core Dust recipe scope
     local Core_Dust = "sbz_resources:core_dust"
-    local amount = 9
     local CC = "sbz_resources:compressed_core_dust"
     core.register_craft({
+        output = Core_Dust .. " 8",
         type = "shapeless",
-        output = Core_Dust .. " " .. tostring(amount),
         recipe = {
             CC,
         },
@@ -678,25 +735,4 @@ core.register_node("sbz_resources:white_sand", {
     walkable = true,
     sounds = sbz_audio.sand(),
     light_source = 3,
-})
-
-do -- Matter Blob recipe scope
-    local Matter_Blob = "sbz_resources:matter_blob"
-    local MD = "sbz_resources:matter_dust"
-    core.register_craft({
-        output = Matter_Blob,
-        recipe = {
-            { MD, MD, MD },
-            { MD, MD, MD },
-            { MD, MD, MD },
-        },
-    })
-end
-
-sbz_api.recipe.register_craft({
-    output = "sbz_resources:matter_dust 9",
-    type = "crushing",
-    items = {
-        "sbz_resources:matter_blob",
-    },
 })

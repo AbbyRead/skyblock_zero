@@ -60,12 +60,11 @@ do -- Emittrium Block recipe scope
     local Emittrium_Block = "sbz_resources:emittrium_block"
     local RE = "sbz_resources:raw_emittrium"
     core.register_craft({
-        type = "shaped",
         output = Emittrium_Block,
+        type = "shapeless",
         recipe = {
-            { RE, RE, RE },
-            { RE, RE, RE },
-            { RE, RE, RE },
+            RE, RE, RE, RE,
+            RE, RE, RE, RE,
         },
     })
 end
