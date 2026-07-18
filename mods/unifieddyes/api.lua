@@ -639,7 +639,7 @@ function unifieddyes.def(d, on_dig)
 end
 
 -- The thing I used to find and log applicable nodes for the LBM:
---[[ 
+--[[
 core.register_on_mods_loaded(function()
     local affected_nodes = {}
     for name, def in pairs(core.registered_nodes) do
@@ -738,7 +738,7 @@ core.register_lbm({
     bulk_action = function(pos_list, dtime_s)
         for _, pos in ipairs(pos_list) do
             local node = core.get_node(pos)
-            if node.param2 == 0 then
+            if node.param2 == 0 or node.param2 == nil then
                 -- Put node back the same way other than setting param2 to full white index.  Color: #FFFFFF
                 core.swap_node(pos, { name = node.name, param2 = 240 })
                 core.get_meta(pos):set_int("palette_index", 240)

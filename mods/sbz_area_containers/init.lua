@@ -185,7 +185,7 @@ function sbz_area_containers.new_room(player_name, data)
     room_world_area.min = multiply_vector(vector.floor(divide_vector(room_world_area.min, room_size)), room_size)
     room_world_area.max = multiply_vector(vector.floor(divide_vector(room_world_area.max, room_size)), room_size)
 
-    --     if any of theese are nil they should not spawn
+    -- If any of these are nil they should not spawn.
     local room_exit_pos = data.room_exit_pos
     local room_power_input_pos = data.room_power_input_pos
 
@@ -216,7 +216,7 @@ function sbz_area_containers.new_room(player_name, data)
             for y = pos.y, maxpos.y do
                 for x = pos.x, maxpos.x do
                     if x == pos.x or x == maxpos.x or y == pos.y or y == maxpos.y or z == pos.z or z == maxpos.z then
-                        core.set_node(vector.new(x, y, z), { name = data.wall_block })
+                        core.set_node(vector.new(x, y, z), { name = data.wall_block, param2 = 240 }) -- 240 is #FFFFFF.
                     end
                 end
             end
@@ -271,7 +271,7 @@ end
 function sbz_area_containers.exit_room(pos, player)
     local ids = sbz_room_containers.room_areastore:get_areas_for_pos(pos, true, false)
     if not next(ids) then return end
-    local id = next(ids) -- if there are multiple ids the code has a problem, i won't concern myself with such things hovewer
+    local id = next(ids) -- If there are multiple IDs, the code has a problem. I won't concern myself with such things, however.
 
     local pos = core.get_position_from_hash(sbz_room_containers.room_container_links[id])
     if not pos then return end
@@ -288,6 +288,8 @@ core.register_node(
         diggable = false,
         paramtype = "light",
         paramtype2 = "color",
+        param2 = 240,
+        place_param2 = 240,
         light_source = 8,
         groups = { not_in_creative_inventory = 1 },
         tiles = {
