@@ -69,3 +69,5 @@ All audio within the cc0/mix folder is released [CC0 1.0](https://creativecommon
 `legacy/bgm5.ogg` is "Galactic Temple" by yd. CC0. <https://opengameart.org/content/galactic-temple>
 
 `legacy/bgm6.ogg` is "A Choice With Many Regrets" Copyright (C) 2025 Tsorthan Grove. CC BY 4.0. <https://opengameart.org/content/a-choice-with-many-regrets>
+
+`legacy/bgm7.ogg` is "Lonelyhood" by yd. CC0. <https://opengameart.org/content/lonelyhood>

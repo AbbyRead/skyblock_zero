@@ -216,6 +216,7 @@ local bgm_sounds = {
     "bgm4",
     "bgm5",
     "bgm6",
+    "bgm7"
 }
 local bgm_lengths = {
     280,
@@ -224,6 +225,7 @@ local bgm_lengths = {
     121,
     151,
     106,
+    104,
 }
 
 local handles = {}
