@@ -24,6 +24,14 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 # Assets
 
+## Sound Effects and Audio
+
+`sounds/gen_lazy_zap.ogg` Copyright (C) 2026 AbbyRead. CC0 1.0.
+
+`sounds/mix_shockshroom` Copyright (C) 2026 AbbyRead. CC0 1.0.
+
+`sounds/kazoo.1.ogg` through `sounds/kazoo.6.ogg` Copyright (C) insanity54 (Freesound). Pixabay Content License. Derived from https://pixabay.com/sound-effects/film-special-effects-kazoo-99784/
+
 ## Images and Textures
 
 `textures/accelerated_silicon_crafting_processor.png` Copyright (C) 2025 ChefZander. CC BY-SA 4.0.
@@ -51,6 +59,10 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/charged_particle.png` Copyright (C) 2024 ChefZander, TheEt1234. CC BY-SA 4.0.
 
 `textures/clay.png` Copyright (C) 2025 ChefZander. CC BY-SA 4.0.
+
+`textures/colorium_floor.png` Copyright (C) 2026 lnee. CC BY-SA 4.0.
+
+`textures/colorium_floor_center.png` Copyright (C) 2026 lnee. CC BY-SA 4.0.
 
 `textures/compressed_core_dust.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
@@ -117,6 +129,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
 `textures/joulecounter.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+
+`textures/kazoo.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `textures/laser_pointer.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
@@ -269,7 +283,3 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
 `textures/water_animated.png` Copyright (C) 2025 watilin. CC BY-SA 4.0.
-
-`textures/colorium_floor.png` Copyright (C) 2026 lnee. CC BY-SA 4.0.
-
-`textures/colorium_floor_center.png` Copyright (C) 2026 lnee. CC BY-SA 4.0.

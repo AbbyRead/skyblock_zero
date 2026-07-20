@@ -181,3 +181,43 @@ core.register_craftitem("sbz_resources:sensor_casing_plate", {
     description = S("Sensor Casing Plate"),
     inventory_image = "sensor_casing_plate.png",
 })
+
+local PITCH_SPREAD = 0.2
+
+local function kazoo_use(itemstack, user, gain, base_pitch)
+    core.sound_play(
+        { name = "kazoo", gain = gain, pitch = base_pitch - PITCH_SPREAD + math.random() * (PITCH_SPREAD * 2) },
+        { pos = user:get_pos(), max_hear_distance = 16 }
+    )
+    if not core.is_creative_enabled(user) then
+        itemstack:add_wear_by_uses(50)
+    end
+    return itemstack
+end
+
+core.register_tool("sbz_resources:kazoo", {
+    description = S("Kazoo"),
+    inventory_image = "kazoo.png",
+    on_use = function(itemstack, user, pointed_thing)
+        return kazoo_use(itemstack, user, 0.8, 1.1)
+    end,
+    on_place = function(itemstack, user, pointed_thing)
+return kazoo_use(itemstack, user, 0.5, 0.7)
+    end,
+    on_secondary_use = function(itemstack, user, pointed_thing)
+        return kazoo_use(itemstack, user, 0.5, 0.7)
+    end,
+})
+
+do -- Kazoo recipe scope
+    local Kazoo = "sbz_resources:kazoo"
+    local PB = "sbz_resources:phlogiston_blob"
+    local Pa = "sbz_bio:paper"
+    local SD = "sbz_resources:strange_dust"
+    core.register_craft({
+        output = Kazoo,
+        recipe = {
+            { PB, Pa, SD },
+        },
+    })
+end
