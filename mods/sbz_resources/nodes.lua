@@ -27,16 +27,6 @@ do -- Matter Blob recipe scope
             MD, MD, MD, MD,
         },
     })
-    -- 9-item recipe that just doesn't use one up (old habits QoL)
-    core.register_craft({
-        output = Matter_Blob,
-        recipe = {
-            { MD, MD, MD },
-            { MD, MD, MD },
-            { MD, MD, MD },
-        },
-        replacements = {{ MD, MD }} -- one is "replaced" (by the same thing)
-    })
     sbz_api.register_recycle_recipe(Matter_Blob)
     sbz_stairs.register(Matter_Blob)
 end
@@ -133,16 +123,6 @@ do -- Antimatter Blob recipe scope
             AD, AD, AD, AD,
             AD, AD, AD, AD,
         },
-    })
-    -- 9-item recipe that just doesn't use one up (old habits QoL)
-    core.register_craft({
-        output = Antimatter_Blob,
-        recipe = {
-            { AD, AD, AD },
-            { AD, AD, AD },
-            { AD, AD, AD },
-        },
-        replacements = {{ AD, AD }} -- one is "replaced" (by the same thing)
     })
     sbz_api.register_recycle_recipe(Antimatter_Blob)
     sbz_stairs.register(Antimatter_Blob)
@@ -273,16 +253,6 @@ do -- Stone recipe scope
             Pe, Pe, Pe, Pe,
             Pe, Pe, Pe, Pe,
         },
-    })
-    -- 9-item recipe that just doesn't use one up (old habits QoL)
-    core.register_craft({
-        output = Stone,
-        recipe = {
-            { Pe, Pe, Pe },
-            { Pe, Pe, Pe },
-            { Pe, Pe, Pe },
-        },
-        replacements = {{ Pe, Pe }} -- one is "replaced" (by the same thing)
     })
     sbz_api.register_recycle_recipe(Stone)
     sbz_stairs.register(Stone)
@@ -565,16 +535,6 @@ do -- Compressed Core Dust recipe scope
             CD, CD, CD, CD,
         },
         sbz_stairs.register(Compressed_Core_Dust)
-    })
-    -- 9-item recipe that just doesn't use one up (old habits QoL)
-    core.register_craft({
-        output = Compressed_Core_Dust,
-        recipe = {
-            { CD, CD, CD },
-            { CD, CD, CD },
-            { CD, CD, CD },
-        },
-        replacements = {{ CD, CD }} -- one is "replaced" (by the same thing)
     })
 end
 
