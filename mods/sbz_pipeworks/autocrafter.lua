@@ -480,7 +480,7 @@ core.register_node("pipeworks:autocrafter", {
             top = 1,
             bottom = 1,
         },
-        ignore_allow_metadata_inventory_take = true,
+        ignore_metadata_inventory_take = true,
     },
     on_construct = function(pos)
         local meta = core.get_meta(pos)
