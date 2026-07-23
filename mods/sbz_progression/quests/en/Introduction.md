@@ -92,7 +92,7 @@ Requires:
 
 Isn't this one node a little too crammed? Let's do something about that.  
 
-Punch the Core a little more. With nine 'Matter Dust', you can craft yourself a 'Matter Blob'.  
+Punch the Core a little more. With eight 'Matter Dust', you can craft yourself a 'Matter Blob'.  
 If you are unable to place a matter blob next to the core, try sneaking while placing it. On multiplayer servers the area around the core may be protected.
 
 ### Meta
