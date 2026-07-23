@@ -15,7 +15,11 @@ local action = function(pos, _, puncher)
     end
     for _ = 1, core.get_item_group(tool_name, "core_drop_multi") do
         if math.random(1, 10) == 1 then
-            puncher:get_inventory():add_item("main", "sbz_resources:raw_emittrium")
+            local inv = puncher:get_inventory()
+            if inv then
+                local leftover = inv:add_item("main", "sbz_resources:raw_emittrium")
+                if not leftover:is_empty() then core.add_item(pos, leftover) end
+            end
 
             if not puncher.is_fake_player then
                 core.add_particlespawner({
