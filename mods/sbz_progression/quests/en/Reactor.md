@@ -72,7 +72,7 @@ Requires: qid_fluid_storage_tanks
 
 ### Text
 
-A Reactor Emittrium Input is needed in the construction of the emittrium reactor. It needs 16 emittrium per minute to fuel the reactor.
+A Reactor Emittrium Input is needed in the construction of the emittrium reactor. It needs 16 emittrium every 30 seconds to fuel the reactor.
 
 ### Meta
 
