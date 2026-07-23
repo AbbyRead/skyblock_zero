@@ -72,7 +72,7 @@ function sbz_luacs.after_yield(pos, response, sandbox)
         sbz_luacs.luac_print(
             pos,
             sbz_luacs.loglevels.warning,
-            (S('The key "%s" provided to the yield command "%s" is the wrong type.')):format(wrong_key)
+            S("The key \"@1\" provided to the yield command \"@2\" is the wrong type.", tostring(wrong_key), tostring(wrong_key))
         )
         return
     end
