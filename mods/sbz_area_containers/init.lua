@@ -2,6 +2,7 @@
     sbz_area_containers - Implements "area containers" for Skyblock: Zero
     Copyright (C) 2026 frogTheSecond
     Copyright (C) 2026 lnee
+    Copyright (C) 2026 ilikecats
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -129,6 +130,7 @@ end)
 sbz_area_containers = {}
 sbz_area_containers.areasstore = sbz_room_containers.room_areastore
 sbz_area_containers.player_container_ids = sbz_room_containers.player_container_ids
+sbz_area_containers.player_container_formloc = {}
 
 local old_activate_safetynet = sbz_api.activate_safetynet
 function sbz_api.activate_safetynet(player_name, pos)
@@ -400,12 +402,40 @@ core.register_node("sbz_area_containers:room_container", {
         local id = sbz_area_containers.new_room(placer:get_player_name(), data)
         if id ~= false then
             meta:set_int("linked", 1)
-            -- meta:set_string('infotext', 'Linked with room #' .. id) -- not useful
+            meta:set_string('infotext', 'Linked with room #' .. id)
             sbz_room_containers.room_container_links[id] = core.hash_node_position(pos)
             meta:set_int("id", id)
         else
             meta:set_string("infotext", S("Something went wrong when creating the room, so this points to nothing"))
         end
+    end,
+    on_punch = function(pos, node, puncher, pointed_thing)
+        if not (puncher and puncher:is_player() and puncher:get_player_control()["aux1"]) then
+            core.node_punch(pos, node, puncher, pointed_thing)
+            return
+        end
+        local spec = [[
+            formspec_version[4]
+            size[16,12,true]
+            label[0.5,0.5;16,1;Select room ID] ]]
+        --scroll_container[0,0;16,10;;horizontal] ]] -- If room limit is increased
+        local ids = sbz_area_containers.player_container_ids[puncher:get_player_name()]
+        if ids then
+            local x, y = 0, 1
+            for k, v in pairs(ids) do
+                x = x + 1
+                if x >= 15 then
+                    y = y + 1
+                    x = 1
+                end
+                spec = spec .. ("button[%s,%s;1,1;id%s;%s]"):format(x, y, v, v)
+            end
+        --spec = spec .. "scroll_container_end[]" -- If room limit is increased
+        else
+            spec = spec .. "label[1,1;You do not have any room containers.]"
+        end
+        sbz_area_containers.player_container_formloc[puncher:get_player_name()] = pos
+        core.show_formspec(puncher:get_player_name(), "sbz_area_containers:set_room_id", spec)
     end,
     on_rightclick = function(pos, _, clicker)
         local meta = core.get_meta(pos)
@@ -473,3 +503,48 @@ mesecon.register_mvps_stopper("sbz_area_containers:wall")
 mesecon.register_mvps_stopper("sbz_area_containers:power_input")
 mesecon.register_mvps_stopper("sbz_area_containers:room_exit")
 -- entry point does not need to be a stopper
+
+----=================----
+--- === CALLBACKS === ---
+----=================----
+
+core.register_on_player_receive_fields(function(player, formname, fields)
+	if formname ~= "sbz_area_containers:set_room_id" then
+		return
+	end
+	local name = player:get_player_name()
+	local pos = sbz_area_containers.player_container_formloc[name]
+	if not pos then return end
+	local meta = core.get_meta(pos)
+	for k, v in pairs(fields) do
+		if string.sub(k, 1, 2) == "id" then
+			-- I spent too long trying to find a func to get reach distance. 16 nodes is probably ok
+			if vector.distance(player:get_pos(), pos) > 16 then
+				core.chat_send_player(name, "The room container is too far away")
+				-- Do not return, the player might send a quit event afterwards
+				goto continue
+			end
+			local id = string.sub(k, 3)
+			local owned_ids = sbz_area_containers.player_container_ids[name]
+			if not owned_ids then
+				core.chat_send_player("You do not have any registered room IDs")
+				goto continue
+			end
+			for k, v in pairs(owned_ids) do
+				if v == tonumber(id) then
+					meta:set_int("id", id)
+					meta:set_string("infotext", "Linked with room #" .. id)
+					goto continue
+				end
+			end
+			core.chat_send_player(name, "You do not own the ID you are trying to set.")
+		elseif k == "quit" then
+			sbz_area_containers.player_container_formloc[name] = nil
+		end
+		::continue::
+	end
+end)
+
+core.register_on_leaveplayer(function(player)
+	sbz_area_containers.player_container_formloc[player:get_player_name()] = nil
+end)
