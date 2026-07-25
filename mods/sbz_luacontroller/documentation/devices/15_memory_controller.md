@@ -10,7 +10,19 @@ luacomm_send(links.memcontroller, {type = "reset"}) -- deletes everything (scary
 ## `get`
 ```lua
 luacomm_send(links.memcontroller, {type = "get", key = "my_key"})
-local value = luacomm_await_response(links.memcontroller).msg
+local response = luacomm_await_response(links.memcontroller).msg
+
+-- response on success
+response = {
+    type = "get",
+    value = "meow :3"
+}
+
+-- response on error
+response = {
+    type = "get",
+    error = "Key does not exist."
+}
 ```
 
 ## `set`

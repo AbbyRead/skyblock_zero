@@ -63,7 +63,17 @@ core.register_node("sbz_luacontroller_devices:memcontroller", {
         if msg.type == "reset" then
             meta:from_table({})
         elseif msg.type == "get" and msg.key then
-            sbz_luacs.send_luacomm_message(from_pos, decompress(meta:get_string("key_" .. msg.key)), pos)
+            if meta:contains("key_" .. msg.key) then
+                sbz_luacs.send_luacomm_message(from_pos, {
+                    type = msg.type,
+                    value = decompress(meta:get_string("key_" .. msg.key))
+                }, pos)
+            else
+                sbz_luacs.send_luacomm_message(from_pos, {
+                    type = msg.type,
+                    error = S("Key does not exist.")
+                }, pos)
+            end
         elseif msg.type == "set" and msg.key then
             local value = msg.value
             if type(value) ~= "string" then return end
@@ -83,6 +93,7 @@ core.register_node("sbz_luacontroller_devices:memcontroller", {
             else
                 sbz_luacs.send_luacomm_message(from_pos, { type = msg.type }, pos)
 
+                meta:set_string(key_name, value)
                 meta:set_int("total_size", size - #old_value + #value)
                 meta:mark_as_private(key_name)
             end

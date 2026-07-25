@@ -104,7 +104,11 @@ msgstr ""
 msgid "Backwards compatibility not guaranteed"
 msgstr ""
 
-#: mods/sbz_luacontroller_devices/memory_controller.lua:81
+#: mods/sbz_luacontroller_devices/memory_controller.lua:74
+msgid "Key does not exist."
+msgstr ""
+
+#: mods/sbz_luacontroller_devices/memory_controller.lua:91
 msgid "Can't fit data in memory controller."
 msgstr ""
 
