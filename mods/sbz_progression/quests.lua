@@ -94,6 +94,8 @@ sbz_api.register_quest({
         .. '- Coma Berenices "ad astra"\n'
         .. "- JaneJuice\n"
         .. "- The4spaceconstants\n"
+        .. "- Camelia Lavender\n"
+        .. "- ilikecats\n"
         .. "\n"
         .. S("Submodule Contributors")
         .. "\n"
@@ -117,6 +119,7 @@ sbz_api.register_quest({
         .. "- 'Factory Ambiance' by yd\n"
         .. "- 'Galactic Temple' by yd\n"
         .. "- 'A Choice With Many Regrets' by Tsorthan Grove\n"
+        .. "- 'Lonelyhood' by yd\n"
         .. "\n"
         .. S("Skybox was made by @1.", "StumpyStrust")
         .. "\n"
