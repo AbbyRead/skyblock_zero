@@ -173,7 +173,7 @@ local function parse(markdown)
         :gsub("%*%*(.-)%*%*", function(text)
             return text_in_tag(text, tags.bold)
         end)
-        :gsub("%*(.-)%*", function(text)
+        :gsub("%*([^%\n]-)%*", function(text)
             return text_in_tag(text, tags.italics)
         end)
         :sub(2) -- remove newline

@@ -1,27 +1,27 @@
 This is not a guide, and it is not an explanation of how slua works, this is API documentation.  
-Slua has a common pattern of having `one_high_level_function`, that is made up of multiple lower level functions that you can use to recreate that `one_high_level_function`, and it may not be needed to learn about those lower level functions. I wish this pattern was seen more in luanti.  
-This API documentation may send you to other functions to avoid repeating itself, please be prepared to use `Ctrl+F` if in a web browser (vscode counts as a web browser)
+Slua has a common pattern of having `one_high_level_function`, that is made up of multiple lower level functions that you can use to recreate that `one_high_level_function`, and you may need to learn about those lower level functions.  
+This API documentation may send you to other functions to avoid repeating itself.
 
-**This API is also fully avaliable in luanti's async environment**
+All of this is also fully avaliable in luanti's async environment.
 
 # slua
-- `slua = {}` - all functions will be located in this table
+- `slua = {}` - all slua functions will be in this table
 
 # Env
 - One of the more interesting parts of slua (in a bad way, you have to be really careful with this, more careful than in other methods of sandboxing)
 - `slua.env = {}`
-- This docs will often reference "environment configuration"/"`env_config`", it is a table like
+- This docs will often reference "environment configuration"/"`env_config`", it is a table like:
     ```lua
     env_config = {
         max_string_len = 64000, -- the functions in the environment need to know this, the sandbox can have strings that are longer than this, but most functions will refuse to work with them
         limit_function = slua.get_default_limit_function(8, "timeout"), -- this function should be re-made every time a sandbox starts, (it may not matter that much though)
     }
 - `env = slua.env.init_environment(env, env_config)` - Adds the immutable `__slua` table to that environment
-    - `env` - Can be a table or nil, gets changed
-- `env = slua.env.basic_env(env, env_config)` - Adds basic functions to the environment, **without any luanti functions**
-    - `env` - Can be a table or nil, gets changed
-- `env = slua.env.add_luanti_utils(env, env_config)` - Adds luanti functions to the environment, including things like `string.split` and `string.trim`, but also things like `core.get_us_time` and the vector library
-    - `env` - Can be a table or nil, gets changed
+    - `env` - Can be a table or nil, gets modified
+- `env = slua.env.basic_env(env, env_config)` - Adds basic functions to the environment, without any luanti functions
+    - `env` - Can be a table or nil, gets modified
+- `env = slua.env.add_luanti_utils(env, env_config)` - Adds luanti functions to the environment, things like `string.split` and `string.trim`, but also `core.get_us_time` and the vector library
+    - `env` - Can be a table or nil, gets modified
 
 
 # Sandbox
@@ -41,12 +41,12 @@ This API documentation may send you to other functions to avoid repeating itself
         ```lua
             syntax_error = {
                 filename = "something.lua",
-                msg = "syntax error", -- tl can often give you some of these really generic syntax errors
+                msg = "syntax error", -- tl can often give you really undescriptive syntax errors
                 x = 1,
-                y = 1, -- On the flip side, you get the exact position of where it happened
+                y = 1, -- But you get the exact position of where it happened
             }
 
-            syntax_errors = { syntax_error, syntax_error, ... }
+            syntax_errors = { syntax_error, syntax_error, ... } -- or it can also be one string
         ```
 - `ok, ... = slua.run_sandbox(co, env, ...)`
     - `co` - the coroutine you got from `slua.create_sandbox`
@@ -69,19 +69,20 @@ This API documentation may send you to other functions to avoid repeating itself
     - time is in miliseconds
 - `f = slua.escape_string_sandbox(f)`
     - returned function will escape any string metatable sandboxing that has been thrown at it
-    - **`f` must not call any sandbox-provided functions, unless it re-instates that string metatable sandboxing**
-    - Okay but what does that actually mean??:
+    - `f` must not call any sandbox-provided functions, unless it re-instates that string metatable sandboxing
+    - but what does that actually mean:
         - Strings by default have a metatable, whose `__index` field points to `_G.string` (where `_G` is an unsandboxed environment)
-            - This is used when you do `("%something"):format("s")` - equivalent to `getmetatable("").__index.format("%something", "s")`
-        - This is problematic, as some functions in that aren't safe to put in a sandbox
-        - So the string metatable sandbox's `__index` field gets changed to `sandboxed_env.string` instead
+            - This is used when you do `("%something"):format("s")` it is equivalent to `getmetatable("").__index.format("%something", "s")`
+        - This can be a problem, because some functions in that aren't safe to put in a sandbox
+        - So the string metatable's `__index` field gets changed to `sandboxed_env.string` instead
         - Problem now is, that your code now can't use those unsafe functions, and sandboxed code can modify them
         - To evade that problem, this function creates a new function that temporarily sets the string metatable's `__index` to the regular `string` table for itself, then sets it back to the sandboxed `string` table
+        - (i hope this made sense, sorry, i am bad with words)
 
 # tl
 - `output_code, syntax_errors = slua.default_compile(code, chunkname)` - `slua.compile` but with default options
     - **This is the only tl-related function you need to know about, all of the 16 000+ lines in the tl compiler were added just for this**
-    - `code` - tl code (any valid lua code should be valid tl code)
+    - `code` - tl code (most valid lua code should be valid tl code)
     - `chunkname` - The file name that shows up when there is a syntax error
     - `output_code` - lua code, may be nil if there are syntax errors
         - *Does not have to be syntactically valid, you should check if `loadstring()` complains*
@@ -89,14 +90,14 @@ This API documentation may send you to other functions to avoid repeating itself
         ```lua
             syntax_error = {
                 filename = "something.lua",
-                msg = "syntax error", -- tl can often give you some of these really generic "syntax errors", but the location helps
+                msg = "syntax error", -- tl can often give you really undescriptive syntax errors
                 x = 1,
-                y = 1, -- On the flip side, you get the exact position of where it happened
+                y = 1, -- But you get the exact position of where it happened
             }
 
-            syntax_errors = {xsyntax_error, syntax_error, ...}
+            syntax_errors = { syntax_error, syntax_error, ... } -- or it can also be one string
         ```
-    - Default generate options are:
+    - Default sandbox options are:
         ```lua
         -- You can read up what these do in documentation for `slua.tl_api.generate`
         {
@@ -110,14 +111,16 @@ This API documentation may send you to other functions to avoid repeating itself
             }
         }
         ```
-- `output_code, syntax_errors = slua.compile(code, options, chunkname)` - A higher level function, abstracting the mess below
-    - `code` -  tl code (any valid lua code should be valid tl code)
-    - `options` - See documentation for `slua.tl_api.generate`
-    - `chunkname` - The file name that shows up when there is a syntax error
+- `output_code, syntax_errors = slua.compile(code, sandbox_options, chunkname)`
+    - `code` -  tl code
+    - `sandbox_options` - See documentation for `slua.tl_api.generate`
+    - `chunkname` - The file name that shows up when there is a syntax error, required
     - `output_code` - lua code, may be nil if there are syntax errors
-        - *Does not have to be syntactically valid, you should check if `loadstring()` complains*
+        - **Syntax still might not be correct, you should check if `loadstring()` complains**
     - `syntax_errors` - See documentation for `slua.tl_api.parse`
-- `slua.tl_api` - the `teal.api.v2` module, the only one that is important, not all functions are documented here
+
+## `tl_api`
+- `slua.tl_api` - the `teal.api.v2` module, not all functions are documented here
 - `ast, syntax_errors = slua.tl_api.parse(code, name)` - Parses `code` and gives you the `ast`, or `syntax_errors` if the code has them.
     - `code` - tl code (any valid lua code should be valid tl code)
     - `name` - If you want to parse lua code, the name is supposed to end with `.lua`, but this does not matter that much
@@ -126,12 +129,12 @@ This API documentation may send you to other functions to avoid repeating itself
         ```lua
             syntax_error = {
                 filename = "something.lua",
-                msg = "syntax error", -- tl can often give you some of these really generic syntax errors
+                msg = "syntax error", -- tl can often give you really undescriptive syntax errors
                 x = 1,
-                y = 1, -- On the flip side, you get the exact position of where it happened
+                y = 1, -- But you get the exact position of where it happened
             }
 
-            syntax_errors = {syntax_error, syntax_error, ...}
+            syntax_errors = { syntax_error, syntax_error, ... } -- or it can also be one string
         ```
 - `code = slua.tl_api.generate(ast, "5.1", options)` - Generates code from the AST you got from `slua.tl_api.parse`
     - `options` is a table like
@@ -151,7 +154,7 @@ This API documentation may send you to other functions to avoid repeating itself
             concat_function_name = "__slua.concat",
 
             --[[
-            An **expression** to put at "loop points", not a function
+            An expression to put at "loop points"
             Loop points are really anywhere, where something can loop infinitely, like while loops
 
             == EXAMPLE:==
@@ -163,7 +166,7 @@ This API documentation may send you to other functions to avoid repeating itself
 
             ==With the __slua.limit_function() actually just being this before_loop_end expression==
 
-            == There is one case where it isn't before loop end though: FUNCTIONS ==
+            == Functions place that expression at the beginning ==
             function x()
                 if y then
                     x()
@@ -181,10 +184,11 @@ This API documentation may send you to other functions to avoid repeating itself
             end
             --]]
             before_loop_end = "__slua.limit_function()",
-
         }
     }
     ```
-- `slua.tl = { [module_name] = module }` - all modules of tl are in this table, you can use it like `lua_generator = slua.tl["teal.gen.lua_generator"]`, these modules are not documented.
+
+## `slua.tl`
+- `slua.tl = { [module_name] = module }` - all modules of tl are in this table, you can use it like `lua_generator = slua.tl["teal.gen.lua_generator"]`, these modules are not documented here.
     - A module of interest may be `teal.gen.lua_compat`, if someone ports the functionality of this to slua's higher level functions (so stuff like `x // y` for integer division wouldn't syntax error) it would be welcome
 

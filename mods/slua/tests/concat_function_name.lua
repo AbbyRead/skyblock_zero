@@ -1,6 +1,6 @@
 category("Codegen option - concat_function_name", function(can)
 	can("concat_function_name option", function()
-		local code = "x = x .. x" -- the infamous, amongst the niche set of people who care about luacontrollers, who have interest in the mesecons issue tracker, and who discovered that specific issue
+		local code = "x = x .. x"
 
 		local ast, errs = slua.tl_api.parse(code, "<input>.lua")
 

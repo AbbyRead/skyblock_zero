@@ -5,12 +5,8 @@ local MAX_INSTRUCTIONS = 128 * 128 * 200
 
 local buffer_get, buffer_set, int_color_to_rgb, rgb_to_int_color = ...
 
-local safe_math = {
-    floor = math.floor,
-    round = math.round,
-    random = math.random,
-    -- FIXME: complete
-}
+local safe_math = table.copy(math)
+safe_math.randomseed = nil
 
 local limit = function()
     debug.sethook()
@@ -27,6 +23,8 @@ local function simple_sandbox(f)
         return r, g, b
     end
 end
+
+local floor, min, max = math.floor, math.min, math.max
 
 local function run_fake_shader(new_data, old_data, xsize, ysize, env, f)
     -- The chance this loop gets jit-compiled is like... zero?
@@ -71,7 +69,12 @@ local function apply_shader(buffer, shader, pos, from_pos)
             err = S("Shader is too large, it must be smaller than 1000 characters."),
         }, pos)
     end
-    if shader:find('"', 1, true) or shader:find("'", 1, true) or shader:find("[[", 1, true) then
+    if
+        shader:find('"', 1, true) --
+        or shader:find("'", 1, true)
+        or shader:find("[[", 1, true)
+        or shader:find("%[=*%[")
+    then
         return sbz_luacs.send_luacomm_message(from_pos, {
             type = "shader_error",
             err = S("Shader must not have strings"),

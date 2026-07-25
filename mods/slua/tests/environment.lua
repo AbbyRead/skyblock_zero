@@ -96,7 +96,6 @@ category("Environment and Sandboxing", function(it)
 		)
 	end)
 
-	-- do not take this advice if you are making a mesecons-luacontroller-like sandbox, see existing PRs for a safe pcall in mesecons luacontrollers, and to minetest-mods team: please merge the best one
 	it("pcall is fine", function()
 		run_and_expect(
 			make_sandbox_with_basic_env [[

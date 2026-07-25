@@ -90,23 +90,23 @@ end
 -- Its weird like this because of the needless pursuit for optimization sorry
 local floodfill_rules = {
     -- 1st rule
-    1,
-    0,
+    1, -- x
+    0, -- y
     -- 2nd rule
-    -1,
-    0,
+    -1, -- x
+    0, -- y
     -- 3rd rule
-    0,
-    1,
+    0, -- x
+    1, -- y
     -- 4th rule
-    0,
-    -1,
+    0, -- x
+    -1, -- y
 }
 
 local floodfill_stack = {}
 
 -- === type annoyances ===
-local function validate_area(buffer, x1, y1, x2, y2, dont_switch_x1_y1)
+local function validate_area(buffer, x1, y1, x2, y2, dont_switch_vectors)
     if
         not (buffer and buffer.xsize and buffer.ysize)
         or type(x1) ~= "number"
@@ -121,7 +121,7 @@ local function validate_area(buffer, x1, y1, x2, y2, dont_switch_x1_y1)
     x2 = math.max(1, math.min(buffer.xsize, math.floor(x2)))
     y1 = math.max(1, math.min(buffer.ysize, math.floor(y1)))
     y2 = math.max(1, math.min(buffer.ysize, math.floor(y2)))
-    if not dont_switch_x1_y1 then
+    if not dont_switch_vectors then
         if x1 > x2 then
             x1, x2 = x2, x1
         end
@@ -152,6 +152,37 @@ local function generate_valid_matrix_function(sizes)
     end
 end
 
+local function draw_line(buffer, x1, y1, x2, y2, color)
+    if x1 > x2 then
+        x1, x2 = x2, x1
+    end
+    if y1 > y2 then
+        y1, y2 = y2, y1
+    end
+
+    local dx = math.abs(x2 - x1)
+    local sx = x1 < x2 and 1 or -1
+    local dy = -math.abs(y2 - y1)
+    local sy = y1 < y2 and 1 or -1
+    local error = dx + dy
+
+    -- https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm
+    while true do
+        buffer_set(buffer.data, x1, y1, buffer.xsize, color)
+        local e2 = 2 * error
+        if e2 >= dy then
+            if x1 == x2 then break end
+            error = error + dy
+            x1 = x1 + sx
+        end
+        if e2 <= dx then
+            if y1 == y2 then break end
+            error = error + dx
+            y1 = y1 + sy
+        end
+    end
+end
+
 local valid_transform_matrix = generate_valid_matrix_function({ [2] = true, [3] = true })
 local valid_convolution_matrix = generate_valid_matrix_function({ [3] = true, [5] = true })
 
@@ -169,13 +200,6 @@ local function type_index(x)
     if type(x) ~= "number" then return false end
     if not (x == x) then return end
     if x > max_buffers or x < 1 then return false end
-    return true
-end
-
-local function type_positive_int(x)
-    if type(x) ~= "number" then return false end
-    if math.floor(x) ~= x then return false end
-    if x < 0 then return false end
     return true
 end
 
@@ -201,8 +225,8 @@ local commands = {
     ["create_buffer"] = {
         type_checks = {
             index = type_index,
-            xsize = type_positive_int,
-            ysize = type_positive_int,
+            xsize = type_int,
+            ysize = type_int,
             fill = type_any,
         },
         f = function(buffers, command)
@@ -449,7 +473,7 @@ local commands = {
                 local data = buffer.data
                 local png_data = {}
                 for i = 1, (buffer.xsize * buffer.ysize) do
-                    png_data[#png_data + 1] = core.colorspec_to_bytes(data[i] + 0xFF000000) -- im not gonna explain this one xD
+                    png_data[#png_data + 1] = core.colorspec_to_bytes(data[i] + 0xFF000000) -- +0xff000000 sets alpha to 255
                 end
 
                 local png = core.encode_png(buffer.xsize, buffer.ysize, table.concat(png_data), 1)
@@ -514,27 +538,7 @@ local commands = {
             if x1 == nil then return end
 
             local color = colorspec_to_int_color(command.color)
-            local dx = math.abs(x2 - x1)
-            local sx = x1 < x2 and 1 or -1
-            local dy = -math.abs(y2 - y1)
-            local sy = y1 < y2 and 1 or -1
-            local error = dx + dy
-
-            -- https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm
-            while true do
-                buffer_set(buffer.data, x1, y1, buffer.xsize, color)
-                local e2 = 2 * error
-                if e2 >= dy then
-                    if x1 == x2 then break end
-                    error = error + dy
-                    x1 = x1 + sx
-                end
-                if e2 <= dx then
-                    if y1 == y2 then break end
-                    error = error + dx
-                    y1 = y1 + sy
-                end
-            end
+            draw_line(buffer, x1, y1, x2, y2, color)
         end,
     },
     ["copy"] = {
