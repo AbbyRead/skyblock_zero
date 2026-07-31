@@ -2,8 +2,8 @@ local S = core.get_translator("sbz_base")
 
 ---@diagnostic disable-next-line: lowercase-global
 sbz_api = {
-    version = 46.1,
-    is_version_dev = false,
+    version = 47,
+    is_version_dev = true,
     gravity = 9.8 / 2,
     server_optimizations = (core.settings:get("sbz_server_mode") or "auto"),
     deg2rad = math.pi / 180,
@@ -22,6 +22,45 @@ sbz_api = {
     debug = core.settings:get_bool("sbz_debug", false),
     logic_gate_linking_range = 15,
     welcome_messages = core.settings:get_bool("sbz_welcome_message", true),
+    bgm_playlist = {
+        {name = "bgm1", length = 280},
+        {name = "bgm2", length = 207},
+        {name = "bgm3", length = 143},
+        {name = "bgm4", length = 121},
+        {name = "bgm5", length = 151},
+        {name = "bgm6", length = 106},
+        {name = "bgm7", length = 104},
+    },
+    bgm_on = true,
+    play_random_bgm = function(player) -- you can override
+        if not player then return end
+        if player:is_valid() == false then return end
+        if player:get_meta() == nil then return end
+
+        local player_name = player:get_player_name()
+        local player_meta = player:get_meta()
+
+        local random_index = math.random(1, #sbz_api.bgm_playlist)
+        local sound_name = sbz_api.bgm_playlist[random_index].name
+        local sound_length = sbz_api.bgm_playlist[random_index].length
+        if sbz_api.bgm_handles[player_name] then core.sound_stop(sbz_api.bgm_handles[player_name]) end
+
+        local volume = player_meta:get_int("bgm_volume") / 100
+        if volume == 0 and player_meta:get_int("has_set_volume") == 0 then volume = 1 end
+
+        sbz_api.bgm_handles[player_name] = core.sound_play(sound_name, {
+            to_player = player_name,
+            gain = volume,
+        })
+
+        if not sbz_api.bgm_on then return end
+        core.after(
+            sound_length + math.random(10, 100),
+            function() -- i introduce random silence here, just because
+                sbz_api.play_random_bgm(player)
+            end
+        )
+    end,
 }
 
 if sbz_api.server_optimizations == "auto" then
@@ -209,55 +248,7 @@ function core.sound_play(spec, parameters)
 end
 
 -- bgm stuffs
-local bgm_sounds = {
-    "bgm1",
-    "bgm2",
-    "bgm3",
-    "bgm4",
-    "bgm5",
-    "bgm6",
-    "bgm7"
-}
-local bgm_lengths = {
-    280,
-    207,
-    143,
-    121,
-    151,
-    106,
-    104,
-}
-
 local handles = {}
-
-local function playRandomBGM(player)
-    if not player then return end
-    if player:is_valid() == false then return end
-    if player:get_meta() == nil then return end
-
-    local player_name = player:get_player_name()
-    local player_meta = player:get_meta()
-
-    local random_index = math.random(1, #bgm_sounds)
-    local sound_name = bgm_sounds[random_index]
-    local sound_length = bgm_lengths[random_index]
-    if handles[player_name] then core.sound_stop(handles[player_name]) end
-
-    local volume = player_meta:get_int("bgm_volume") / 100
-    if volume == 0 and player_meta:get_int("has_set_volume") == 0 then volume = 1 end
-
-    handles[player_name] = core.sound_play(sound_name, {
-        to_player = player_name,
-        gain = volume,
-    })
-
-    core.after(
-        sound_length + math.random(10, 100),
-        function() -- i introduce one second of complete silence here, just because -- yeah well I introduce three hundred -- yeah well guess what its random now
-            playRandomBGM(player)
-        end
-    )
-end
 
 sbz_api.bgm_handles = handles
 
@@ -295,7 +286,9 @@ core.register_on_joinplayer(function(player)
     end
 
     -- play bgm
-    playRandomBGM(player)
+    if sbz_api.bgm_on then
+        sbz_api.play_random_bgm(player)
+    end
 
     -- disable the sun, moon, clouds, stars and sky
     player:set_sky({
