@@ -64,6 +64,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/colorium_floor_center.png` Copyright (C) 2026 lnee. CC BY-SA 4.0.
 
+`textures/colorium_floor_inner.png` Copyright (C) 2026 AbbyRead. CC BY-SA 4.0.
+
 `textures/compressed_core_dust.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/conversion_chamber.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.

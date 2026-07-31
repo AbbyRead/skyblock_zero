@@ -479,7 +479,15 @@ core.register_node(
     unifieddyes.def({
         description = S("Colorium Floor"),
         drawtype = "glasslike_framed_optional",
-        tiles = { "colorium_floor.png", "colorium_floor_center.png" },
+        tiles = { "colorium_floor.png" },
+        inner_tiles = {
+            "colorium_floor_inner.png",
+            "colorium_floor_inner.png",
+            "colorium_floor_inner.png",
+            "colorium_floor_inner.png",
+            "colorium_floor_inner.png",
+            "colorium_floor_inner.png",
+        },
         use_texture_alpha = "clip",
         paramtype = "light",
         sunlight_propagates = true,
