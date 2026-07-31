@@ -96,6 +96,7 @@ sbz_api.register_quest({
         .. "- The4spaceconstants\n"
         .. "- Camelia Lavender\n"
         .. "- ilikecats\n"
+        .. "- tomsterBG\n"
         .. "\n"
         .. S("Submodule Contributors")
         .. "\n"
