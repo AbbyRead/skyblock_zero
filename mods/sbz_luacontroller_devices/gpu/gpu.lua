@@ -489,6 +489,7 @@ local commands = {
                         result[(y - y1) + 1][(x - x1) + 1] = buffer_get(buffer.data, x, y, xsize)
                     end
                 end
+
                 sbz_luacs.send_luacomm_message(command.pos, result, gpu_pos)
             end
         end,
@@ -689,8 +690,8 @@ local commands = {
     ["convolution_matrix"] = {
         type_checks = {
             x1 = type_int,
-            x2 = type_int,
             y1 = type_int,
+            x2 = type_int,
             y2 = type_int,
             index = type_index,
             matrix = valid_convolution_matrix,

@@ -115,10 +115,10 @@ local function apply_convolution_matrix(buffer, matrix, x1, y1, x2, y2)
                     end
                 end
             end
-            local min, max = math.min, math.max
-            r = min(255, max(0, r))
-            g = min(255, max(0, g))
-            b = min(255, max(0, b))
+            local min, max, floor = math.min, math.max, math.floor
+            r = floor(min(255, max(0, r)))
+            g = floor(min(255, max(0, g)))
+            b = floor(min(255, max(0, b)))
             buffer_set(tmp_data, x, y, xsize, rgb_to_int_color(r, g, b))
         end
     end
