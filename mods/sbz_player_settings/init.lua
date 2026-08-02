@@ -86,6 +86,13 @@ local buttons = {
     },
 }
 
+function sbz_api.register_player_settings_screen(def)
+    assert(type(def.name) == "string", "Cannot register settings screen: missing name or not string")
+    assert(type(def.display_name) == "string", "Cannot register settings screen: missing display_name or not string")
+    assert(type(def.get_formspec) == "function", "Cannot register settings screen: missing get_formspec or not string")
+    table.insert(buttons, def)
+end
+
 local buttons_by_name = {}
 core.register_on_mods_loaded(function()
     for _, v in pairs(buttons) do

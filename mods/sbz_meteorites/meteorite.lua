@@ -4,33 +4,41 @@ local function get_nearby_player(pos)
     end
 end
 
-sbz_api.meteorite_node_types = {
+local meteorite_node_types = {
     matter_blob = { "sbz_meteorites:meteoric_matter", "sbz_meteorites:meteoric_metal" },
     emitter = { "sbz_meteorites:meteoric_emittrium", "sbz_meteorites:meteoric_metal" },
-    antimatter_blob = { "sbz_meteorites:meteoric_antimatter", "sbz_meteorites:meteoric_antimatter" },
+    antimatter_blob = { "sbz_meteorites:meteoric_antimatter", "sbz_meteorites:meteoric_antimatter", core = "sbz_meteorites:antineutronium" },
     strange_blob = { "sbz_resources:strange_blob", "sbz_resources:strange_blob" },
 }
+local meteorite_types = { "matter_blob", "emitter", "antimatter_blob", "strange_blob"}
+
+function sbz_api.register_meteorite_type(name, def)
+	assert(name, "Cannot register meteorite type: missing name")
+	assert(type(def) == "table", "Cannot register meteorite type: def not a table. Expected table, got "..type(def))
+	assert(def[1], "Cannot register meteorite type: missing outer material")
+	meteorite_node_types[name] = def
+	table.insert(meteorite_types, name)
+end
 
 local function meteorite_explode(pos, type)
     --breaking nodes
     sbz_api.explode(pos, 8, 0.9, false, ".meteorite")
     --placing nodes
+    local node_types = meteorite_node_types
     local protected = core.is_protected(pos, ".meteorite")
     if not protected and is_air(pos) then
         core.set_node(
             pos,
-            { name = type == "antimatter_blob" and "sbz_meteorites:antineutronium" or "sbz_meteorites:neutronium" }
+            { name = node_types[type].core or "sbz_meteorites:neutronium" }
         )
     end
 
-    local node_types = sbz_api.meteorite_node_types
+    
     if not protected then
         for _ = 1, 16 do
             local new_pos = pos + vector.new(math.random(-1, 1), math.random(-1, 1), math.random(-1, 1))
             if is_air(new_pos) then
-                core.set_node(new_pos, {
-                    name = math.random() < 0.2 and node_types[type][2] or node_types[type][1],
-                })
+                core.set_node(new_pos, { name = node_types[type][math.random(1, #node_types[type])] })
             end
         end
     end
@@ -101,11 +109,11 @@ core.register_entity("sbz_meteorites:meteorite", {
         if staticdata and staticdata ~= "" then --not new, just unpack staticdata
             self.type = staticdata
         else --new entity, initialise stuff
-            local types = { "matter_blob", "emitter", "antimatter_blob", "strange_blob" }
+            local types = table.copy(meteorite_types)
             local pos = self.object:get_pos()
 
             if vector.in_area(pos, vector.new(-100, -100, -100), vector.new(100, 100, 100)) then
-                types[4] = nil -- dont want strange meteorites spawning to some noob who wont know what to do
+                table.remove(types,4) -- dont want strange meteorites spawning to some noob who wont know what to do
             end
 
             self.type = types[math.random(#types)]
@@ -244,3 +252,7 @@ local function meteorite_player_collision(dtime)
 end
 
 core.register_globalstep(meteorite_player_collision)
+
+sbz_api.register_meteorite_type("colorium_powder", {
+	"sbz_bio:colorium_leaves", "sbz_bio:colorium_emitter", core = "sbz_chem:copper_fluid_source"
+})
