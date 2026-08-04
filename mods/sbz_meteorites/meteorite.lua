@@ -253,6 +253,6 @@ end
 
 core.register_globalstep(meteorite_player_collision)
 
-sbz_api.register_meteorite_type("colorium_powder", {
-	"sbz_bio:colorium_leaves", "sbz_bio:colorium_emitter", core = "sbz_chem:copper_fluid_source"
-})
+-- sbz_api.register_meteorite_type("colorium_powder", {
+-- 	"sbz_bio:colorium_leaves", "sbz_bio:colorium_emitter", core = "sbz_chem:copper_fluid_source"
+-- })
