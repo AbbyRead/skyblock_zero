@@ -191,7 +191,7 @@ sbz_api.prepend_from_theme = function(theme, config)
     end
 
     if theme.background then
-        prepend[#prepend + 1] = ("background9[0,0;0,0;%s;true;%s]"):format(
+        prepend[#prepend + 1] = ("background[0,0;0,0;%s;true;%s]"):format(
             process_text(theme.background.name, variables),
             theme.background.middle
         )
