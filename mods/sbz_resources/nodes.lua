@@ -393,6 +393,28 @@ do -- Emittrium Glass recipe scope
     })
 end
 
+core.register_node("sbz_resources:reinf_emittrium_glass", {
+    description = S("Reinforced Emittrium Glass"),
+    drawtype = "glasslike_framed_optional",
+    tiles = { "emittrium_glass.png", "emittrium_glass_shine.png" },
+    use_texture_alpha = "clip",
+    paramtype = "light",
+    sunlight_propagates = true,
+    groups = { matter = 1, transparent = 1},
+    sounds = sbz_audio.glass(),
+})
+
+do -- Emittrium Glass recipe scope
+    local Reinf_Emittrium_Glass = "sbz_resources:reinf_emittrium_glass"
+    local EG = "sbz_resources:emittrium_glass"
+    local RP = "sbz_resources:reinforcement_paste"
+    core.register_craft({
+        output = Reinf_Emittrium_Glass,
+        type = "shapeless",
+        recipe = { EG, RP },
+    })
+end
+
 core.register_node(
     "sbz_resources:colorium_glass",
     unifieddyes.def({
