@@ -135,3 +135,36 @@ do -- Cycling Input Instatube recipe scope
         },
     })
 end
+
+do -- Power Instatube recipe scope
+    local Power_Instatube = "sbz_instatube:power_instant_tube"
+    local In = "sbz_instatube:instantinium"
+    local RP = "sbz_power:reinf_power_pipe"
+    local EC = "sbz_resources:emittrium_circuit"
+    local CI = "sbz_chem:copper_ingot"
+    core.register_craft({
+        output = Power_Instatube,
+        recipe = {
+            { In, CI, In },
+            { RP, "", RP },
+            { In, EC, In },
+        },
+    })
+end
+
+do -- Power Battery Instatube recipe scope
+    local Power_Battery_Instatube = "sbz_instatube:power_battery_instant_tube"
+    local In = "sbz_instatube:instantinium"
+    local RP = "sbz_power:reinf_power_pipe"
+    local BB = "sbz_power:battery"
+    local PC = "sbz_resources:phlogiston_circuit"
+    local TI = "sbz_chem:titanium_ingot"
+    core.register_craft({
+        output = Power_Battery_Instatube,
+        recipe = {
+            { In, TI, In },
+            { RP, BB, RP },
+            { In, PC, In },
+        },
+    })
+end

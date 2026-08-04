@@ -26,6 +26,17 @@ TIP: Items in tubes will go into directions with higher tube priority. The defau
 
 Requires: qid_furnace
 
+## Power Tubes
+### ID: qid_power_tubes
+
+### Text
+
+Using Power tubes, you can now move power and items at the same time! Later, you can make versions that have batteries. Both come in institube flavors as well!
+
+### Meta
+
+Requires: qid_tubes
+
 ## Automatic Filter-Injectors
 ### ID: qid_automatic_filter_injectors
 

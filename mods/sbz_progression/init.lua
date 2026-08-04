@@ -69,6 +69,7 @@ local achievement_table = {
     ["sbz_resources:robotic_arm"] = "qid_bear_arms",
     ["pipeworks:automatic_filter_injector"] = "qid_automatic_filter_injectors",
     ["pipeworks:tube_1"] = "qid_tubes",
+    ["sbz_power:power_tube_1"] = "qid_power_tubes",
     ["pipeworks:one_direction_tube_1"] = "qid_one_direction_tubes",
     ["pipeworks:nodebreaker"] = "qid_node_breakers",
     ["pipeworks:deployer"] = "qid_deployers",

@@ -798,6 +798,121 @@ core.register_node(
     })
 )
 
+core.register_node(
+    "sbz_instatube:power_instant_tube",
+    unifieddyes.def({
+        description = "Power Instatube",
+        sounds = sbz_audio.glass(),
+        connects_to = { "sbz_instatube:instant_tube", "group:tubedevice", "pipeworks:automatic_filter_injector", "group:pipe_connects" },
+        info_extra = { "Deliver items in record time! (Also less lag and less weird behavior!)" },
+        connect_sides = { "top", "bottom", "front", "left", "back", "right" },
+        paramtype2 = "color",
+        light_source = 5,
+        tiles = { "power_instatube.png" },
+        after_place_node = pipeworks.after_place,
+        after_dig_node = pipeworks.after_dig,
+        drawtype = "nodebox",
+        paramtype = "light",
+        sunlight_propagates = true,
+
+        groups = {
+            matter = 1,
+            cracky = 3,
+            habitat_conducts = 1,
+            
+            instatube = 1,
+			pipe_connects = 1,
+			pipe_conducts = 1,
+            tubedevice_receiver = 1,
+            tubedevice = 1,
+        },
+
+        node_box = {
+            type = "connected",
+            disconnected = wire(wire_size),
+            connect_top = wire(wire_size, "top"),
+            connect_bottom = wire(wire_size, "bottom"),
+            connect_front = wire(wire_size, "front"),
+            connect_back = wire(wire_size, "back"),
+            connect_left = wire(wire_size, "left"),
+            connect_right = wire(wire_size, "right"),
+        },
+        use_texture_alpha = "clip",
+        tube = {
+            connect_sides = { front = 1, back = 1, left = 1, right = 1, top = 1, bottom = 1 },
+            insert_object = instatube_insert_object,
+            can_insert = instatube_can_insert,
+            priority = 75,
+        },
+    })
+)
+
+core.register_node(
+    "sbz_instatube:power_battery_instant_tube",
+    unifieddyes.def({
+        description = "Power Battery Instatube",
+        sounds = sbz_audio.glass(),
+        connects_to = { "sbz_instatube:instant_tube", "group:tubedevice", "pipeworks:automatic_filter_injector", "group:pipe_connects" },
+        info_extra = { "Deliver items in record time! (Also less lag and less weird behavior!)" },
+        connect_sides = { "top", "bottom", "front", "left", "back", "right" },
+        paramtype2 = "color",
+        light_source = 5,
+        tiles = { "power_battery_instatube.png" },
+        after_place_node = pipeworks.after_place,
+        after_dig_node = pipeworks.after_dig,
+        drawtype = "nodebox",
+        paramtype = "light",
+        sunlight_propagates = true,
+
+        groups = {
+            matter = 1,
+            cracky = 3,
+            habitat_conducts = 1,
+            instatube = 1,
+			pipe_connects = 1,
+			pipe_conducts = 1,
+            tubedevice_receiver = 1,
+            tubedevice = 1,
+            sbz_battery = 1,
+            sbz_machine = 1,
+        },
+		battery_max = 5000,
+        node_box = {
+            type = "connected",
+            disconnected = wire(wire_size),
+            connect_top = wire(wire_size, "top"),
+            connect_bottom = wire(wire_size, "bottom"),
+            connect_front = wire(wire_size, "front"),
+            connect_back = wire(wire_size, "back"),
+            connect_left = wire(wire_size, "left"),
+            connect_right = wire(wire_size, "right"),
+        },
+        use_texture_alpha = "clip",
+        tube = {
+            connect_sides = { front = 1, back = 1, left = 1, right = 1, top = 1, bottom = 1 },
+            insert_object = instatube_insert_object,
+            can_insert = instatube_can_insert,
+            priority = 75,
+        },
+        on_rightclick = function(pos, node, clicker, stack, pointed)
+            local meta = core.get_meta(pos)
+            local power = meta:get_int("power")
+            local max_power = 5000
+            core.show_formspec(
+                clicker:get_player_name(),
+                "sbz_power:battery_fs",
+                sbz_api.battery_fs(sbz_power.round_power(power), sbz_power.round_power(max_power))
+            )
+        end,
+        
+        action = function(pos, node, meta, supply, demand)
+            local current_power = meta:get_int("power")
+            meta:set_string("infotext", string.format(S("Battery: %s power"), sbz_api.format_power(current_power, max)))
+            meta:set_string("formspec", "")
+        end,
+    })
+)
+
 dofile(core.get_modpath("sbz_instatube") .. "/recipes.lua")
 
 core.register_on_mods_loaded(function()

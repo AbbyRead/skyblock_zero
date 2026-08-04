@@ -179,6 +179,14 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/photon_energy_converter.png` Copyright (C)TheEt1234. CC BY-SA 4.0.
 
+`textures/power_battery_instatube.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
+
+`textures/power_instatube.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
+
+`textures/power_tube_noctr.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
+
+`textures/power_tube_plain.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
+
 `textures/power_lamp_off.png` grey square frame with grey fill by TheEt1234.
 
 `textures/power_pipe.png`
