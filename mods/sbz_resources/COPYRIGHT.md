@@ -30,7 +30,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `sounds/mix_shockshroom` Copyright (C) 2026 AbbyRead. CC0 1.0.
 
-`sounds/kazoo.1.ogg` through `sounds/kazoo.6.ogg` Copyright (C) insanity54 (Freesound). Pixabay Content License. Derived from https://pixabay.com/sound-effects/film-special-effects-kazoo-99784/
+`sounds/kazoo.1.ogg` through `sounds/kazoo.6.ogg` Copyright (C) insanity54 (Freesound). Pixabay Content License. Derived from <https://pixabay.com/sound-effects/film-special-effects-kazoo-99784/>
 
 ## Images and Textures
 
@@ -75,6 +75,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/drill.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/dust.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+
+`textures/dwarf_orb_crushed.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
 
 `textures/emitter.png`
 
@@ -206,6 +208,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/red_stone.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+
+`textures/reinf_paste.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
 
 `textures/reinforced_antimatter.png` Copyright (C) 2024 birdlover32767. CC BY-SA 4.0.
 
