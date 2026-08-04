@@ -39,6 +39,18 @@ For example, if you have one area for plants, one area for manufacturing, cables
 
 Requires: qid_matter_plates, qid_obtain_emittrium
 
+## Reinforced Cables
+### ID: qid_reinf_cables
+
+### Text
+
+Tired of your cables breaking from getting hit by meteorites? Well you can make reinforced cables and airtight cables, but that requires Reinforcement Paste.
+Reinforcement Paste is made with Crushed Dwarf Orbs and Strange Dust, and can be used to create Reinforced Emittrium Glass as well. Reinforcement paste can also be applied manually in world as well.
+
+### Meta
+
+Requires: qid_power_cables
+
 ## Starlight Collectors
 ### ID: qid_starlight_collectors
 

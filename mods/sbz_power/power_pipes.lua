@@ -95,3 +95,72 @@ do -- Airtight Power Cable recipe scope
         recipe = { PC, EG },
     })
 end
+
+core.register_node("sbz_power:reinf_power_pipe", {
+    description = S("Reinforced Emittrium Power Cable"),
+    connects_to = { "group:pipe_connects", },
+    connect_sides = { "top", "bottom", "front", "left", "back", "right" },
+
+    tiles = { "rein_power_pipe.png" },
+    drawtype = "nodebox",
+    light_source = 3,
+    paramtype = "light",
+    sunlight_propagates = true,
+
+    groups = { matter = 1, cracky = 3, pipe_connects = 1, pipe_conducts = 1, habitat_conducts = 1 },
+
+    node_box = {
+        type = "connected",
+        disconnected = wire(wire_size),
+        connect_top = wire(wire_size, "top"),
+        connect_bottom = wire(wire_size, "bottom"),
+        connect_front = wire(wire_size, "front"),
+        connect_back = wire(wire_size, "back"),
+        connect_left = wire(wire_size, "left"),
+        connect_right = wire(wire_size, "right"),
+    },
+    use_texture_alpha = "clip",
+})
+
+do -- Reinforced Emittrium Power Cable recipe scope
+    local Reinforced_Power_Cable = "sbz_power:reinf_power_pipe"
+    local Power_Cable = "sbz_power:power_pipe"
+    local MP = "sbz_resources:matter_plate"
+    local RP = "sbz_resources:reinforcement_paste"
+    core.register_craft({
+        type = "shapeless",
+        output = Reinforced_Power_Cable,
+        recipe = { Power_Cable, MP, RP },
+    })
+end
+
+core.register_node("sbz_power:reinf_airtight_power_cable", {
+    description = S("Reinforced Airtight Emittrium Power Cable"),
+    connects_to = { "group:pipe_connects" },
+    connect_sides = { "top", "bottom", "front", "left", "back", "right" },
+
+    tiles = { "rein_airtight_power_cable.png" },
+
+    drawtype = "mesh",
+    mesh = "voxelmodel.obj",
+    light_source = 3,
+    paramtype = "light",
+    paramtype2 = "wallmounted",
+    sunlight_propagates = true,
+
+    groups = { matter = 1, cracky = 3, pipe_connects = 1, pipe_conducts = 1, habitat_conducts = 0 },
+
+    use_texture_alpha = "clip",
+})
+
+do -- Airtight Power Cable recipe scope
+    local Reinforced_Airtight_Power_Cable = "sbz_power:reinf_airtight_power_cable"
+    local PC = "sbz_power:reinf_power_pipe" -- ("Reinforced Emittrium Power Cable" in-game)
+    local EG = "sbz_resources:emittrium_glass"
+    core.register_craft({
+        output = Reinforced_Airtight_Power_Cable,
+        type = "shapeless",
+        recipe = { PC, EG },
+    })
+end
+

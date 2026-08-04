@@ -1,6 +1,7 @@
 # Source Code
 
 Original Skyblock: Zero Mod. <https://github.com/ChefZander/skyblock_zero/tree/master/mods/sbz_power>
+
 - Copyright (C) 2024-2026 TheEt1234. GPL-3.0-only.
 - Copyright (C) 2024 theidealist. GPL-3.0-only.
 - Copyright (C) 2024-2025 ChefZander. GPL-3.0-only.
@@ -181,6 +182,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/power_lamp_off.png` grey square frame with grey fill by TheEt1234.
 
 `textures/power_pipe.png`
+
 - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
@@ -210,6 +212,10 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/reactor_shell.png` dark blue square frame by TheEt1234.
 
+`textures/rein_power_pipe.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
+
+`textures/rein_airtight_power_cable.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
+
 `textures/sensor_linker.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/simple_charged_field.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
@@ -231,18 +237,22 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/super_power_lamp_off.png` grey square frame with yellow fill by TheEt1234.
 
 `textures/switching_station.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
 `textures/switch_end.png`
+
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
 `textures/switch_off.png`
+
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
 `textures/switch_on.png`
+
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
@@ -267,10 +277,12 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 ## Sounds and SFX
 
 `sounds/door-lock-43124.ogg`
+
 - "Door Lock.wav" by dster777. CC0. <https://freesound.org/s/344551/>.
 - Derivative asset for Skyblock: Zero.
-  - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
-  - Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+    - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
+    - Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `sounds/sbz_amgen_loop.ogg`
+
 - edited, bespoke foley recording by AbbyRead. CC0 v1.0.

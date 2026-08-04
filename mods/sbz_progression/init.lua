@@ -56,6 +56,7 @@ local achievement_table = {
     ["sbz_power:connector_off"] = "qid_connectors",
     ["sbz_power:phosphor_off"] = "qid_phosphor",
     ["sbz_power:power_pipe"] = "qid_power_cables",
+    ["sbz_power:reinf_power_pipe"] = "qid_reinf_cables",
     ["sbz_power:starlight_collector"] = "qid_starlight_collectors",
     ["sbz_resources:reinforced_matter"] = "qid_reinforced_matter",
     ["sbz_power:switching_station"] = "qid_switching_station",
