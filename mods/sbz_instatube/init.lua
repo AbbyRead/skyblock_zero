@@ -271,6 +271,7 @@ local instatube_insert_object = function(pos, _, stack, _, owner, ordering)
     end
     return stack
 end
+instatube.insert_object = instatube_insert_object
 
 local function instatube_can_insert(pos, node, stack, vel, owner)
     local net_id = instatubes_net_id[hash(pos)] or -1
@@ -298,12 +299,14 @@ local function instatube_can_insert(pos, node, stack, vel, owner)
     end
     return false
 end
+instatube.can_insert = instatube_can_insert
 
 local wrap_instatube_insert_object = function(ordering)
     return function(pos, _, stack, _, owner)
         return instatube_insert_object(pos, _, stack, _, owner, ordering)
     end
 end
+instatube.wrap_insert_object = wrap_instatube_insert_object
 
 core.register_node(
     "sbz_instatube:instant_tube",
