@@ -847,6 +847,8 @@ core.register_node(
     })
 )
 
+local battery_capacity = 5000
+
 core.register_node(
     "sbz_instatube:power_battery_instant_tube",
     unifieddyes.def({
@@ -876,7 +878,7 @@ core.register_node(
             sbz_battery = 1,
             sbz_machine = 1,
         },
-		battery_max = 5000,
+		battery_max = battery_capacity,
         node_box = {
             type = "connected",
             disconnected = wire(wire_size),
@@ -897,18 +899,18 @@ core.register_node(
         on_rightclick = function(pos, node, clicker, stack, pointed)
             local meta = core.get_meta(pos)
             local power = meta:get_int("power")
-            local max_power = 5000
+            local max_power = battery_capacity
             core.show_formspec(
                 clicker:get_player_name(),
                 "sbz_power:battery_fs",
                 sbz_api.battery_fs(sbz_power.round_power(power), sbz_power.round_power(max_power))
             )
+            meta:set_string("infotext", string.format(S("Battery: %s power"), sbz_api.format_power(power, max_power)))
         end,
         
         action = function(pos, node, meta, supply, demand)
             local current_power = meta:get_int("power")
-            meta:set_string("infotext", string.format(S("Battery: %s power"), sbz_api.format_power(current_power, max)))
-            meta:set_string("formspec", "")
+            meta:set_string("infotext", string.format(S("Battery: %s power"), sbz_api.format_power(current_power, battery_capacity)))
         end,
     })
 )
