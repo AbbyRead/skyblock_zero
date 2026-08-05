@@ -15,6 +15,7 @@ local mp = core.get_modpath("sbz_planets")
 in_normal_environment = true
 
 dofile(mp .. "/biomes.lua")
+dofile(mp .. "/snowball.lua")
 dofile(mp .. "/planet_nodes.lua")
 dofile(mp .. "/orbs.lua")
 dofile(mp .. "/player_manager.lua")

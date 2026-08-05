@@ -54,7 +54,7 @@ core.register_node(
     })
 )
 
-sbz_stairs.register("sbz_planets:marble")
+sbz_sub_blocks.register("sbz_planets:marble")
 
 core.register_node("sbz_planets:basalt", {
     description = S("Basalt"),
@@ -62,7 +62,7 @@ core.register_node("sbz_planets:basalt", {
     groups = { matter = 1, charged = 1, explody = 10 },
     sounds = sbz_audio.matter(),
 })
-sbz_stairs.register("sbz_planets:basalt")
+sbz_sub_blocks.register("sbz_planets:basalt")
 
 core.register_node("sbz_planets:red_stone", {
     description = S("Red Stone"),
@@ -70,7 +70,7 @@ core.register_node("sbz_planets:red_stone", {
     groups = { matter = 1, charged = 1, explody = 10 },
     sounds = sbz_audio.matter(),
 })
-sbz_stairs.register("sbz_planets:red_stone")
+sbz_sub_blocks.register("sbz_planets:red_stone")
 
 core.register_node("sbz_planets:thorium_ore", {
     description = S("Thorium Ore"),
@@ -114,7 +114,7 @@ core.register_ore({
     y_min = 2000,
 })
 
-sbz_stairs.register("sbz_planets:blue_stone")
+sbz_sub_blocks.register("sbz_planets:blue_stone")
 
 core.register_node("sbz_planets:granite", {
     description = S("Granite"),
@@ -122,7 +122,7 @@ core.register_node("sbz_planets:granite", {
     groups = { matter = 1, charged = 1, explody = 10 },
     sounds = sbz_audio.matter(),
 })
-sbz_stairs.register("sbz_planets:granite")
+sbz_sub_blocks.register("sbz_planets:granite")
 
 core.register_node("sbz_planets:dead_core", {
     description = S("Dead Core Piece"),
@@ -143,7 +143,7 @@ core.register_node("sbz_planets:ice", {
     sounds = sbz_audio.ice(),
     light_source = 1,
 })
-sbz_stairs.register("sbz_planets:ice")
+sbz_sub_blocks.register("sbz_planets:ice")
 
 core.register_node("sbz_planets:ice_core", {
     description = S("Ice Core Piece - deprecated"),
@@ -159,41 +159,48 @@ core.register_node("sbz_planets:snow", {
     tiles = { "snow.png" },
     drawtype = "liquid",
     paramtype = "light",
-    groups = { oddly_breakable_by_hand = 1, matter = 3, water = 1, cold = 10, charged = 1, explody = 100 },
+    groups = {
+        oddly_breakable_by_hand = 1,
+        matter = 3,
+        water = 1,
+        cold = 10,
+        charged = 1,
+        explody = 100,
+        movement_factor = 70,
+        jump_factor = 70,
+    },
     sounds = sbz_audio.snow(),
-    walkable = false,
-    climbable = true,
-    move_resistance = 1,
+    walkable = true,
     post_effect_color = "#ffffff9f",
     post_effect_color_shaded = true,
     sunlight_propagates = true,
-    drowning = 0.5,
     liquid_alternative_flowing = "sbz_planets:snow_layer",
     liquid_alternative_source = "sbz_planets:snow",
-    recycle_into = "sbz_planets:snowball 8"
+    recycle_into = "sbz_planets:snowball 8",
+    _layered_node = "sbz_planets:snow_layer", -- layer node used by the leveling tool
 })
-
-sbz_stairs.register("sbz_planets:snow")
-
-local snow_box = {
-    type = "fixed",
-    fixed = {
-        -0.5,
-        -0.5,
-        -0.5,
-        0.5,
-        -(5 / 16),
-        0.5,
-    },
-}
 
 core.register_node("sbz_planets:snow_layer", {
     description = S("Snow layer"),
     tiles = { "snow.png", "blank.png", "snow.png" },
     use_texture_alpha = "clip",
     drawtype = "nodebox",
-    paramtype2 = "wallmounted",
     paramtype = "light",
+    paramtype2 = "leveled",
+    place_param2 = 8,
+    leveled = 64,
+    node_box = {
+        type = "leveled",
+        fixed = {
+            { -0.5, -0.5, -0.5, 0.5, -0.5, 0.5 },
+        },
+    },
+    collision_box = {
+        type = "leveled",
+        fixed = {
+            { -0.5, -0.5, -0.5, 0.5, -0.5, 0.5 },
+        },
+    },
     groups = {
         oddly_breakable_by_hand = 1,
         matter = 3,
@@ -202,73 +209,118 @@ core.register_node("sbz_planets:snow_layer", {
         charged = 1,
         explody = 1000,
         not_in_creative_inventory = 1,
-        attached_node = 1,
+        attached_node = 1, -- keep engine's "drop if support removed" behavior
+        float = 1,
+        movement_factor = 70,
+        jump_factor = 70,
     },
     sounds = sbz_audio.snow(),
-    node_box = snow_box,
-    collision_box = snow_box,
-    walkable = false,
+    walkable = true,
     climbable = false,
+    node_placement_prediction = "", -- wait for level calc before showing
     post_effect_color = "#ffffff9f",
     post_effect_color_shaded = true,
     sunlight_propagates = true,
     drop = "sbz_planets:snowball",
-})
 
-core.register_entity("sbz_planets:snowball_entity", {
-    initial_properties = {
-        visual = "sprite",
-        visual_size = {x = 0.5, y = 0.5, z = 0.5},
-        textures = {"snowball.png"},
-        physical = true,
-        collide_with_objects = true,
-    },
-    on_activate = function(self, staticdata)
-        local staticdata = core.deserialize(staticdata)
-        if staticdata == nil then return end
-        self.owner = staticdata.owner
-        self.direction = staticdata.direction
-        self.object:set_acceleration(vector.new(0, -sbz_api.gravity, 0))
-        self.object:set_velocity(vector.multiply(vector.add(vector.new(15, 15, 15), staticdata.vel), self.direction))
-    end,
-    on_step = function(self, dtime, moveresult)
-        if moveresult.collides then
-            core.sound_play("foley_snow_hit", {
-                pos = self.object:get_pos(),
-                max_hear_distance = 32,
-            })
-            local collision = table.remove(moveresult.collisions or {})
-            if collision.type == "node" then
-              local target_pos = collision.node_pos
-              local node = sbz_api.get_or_load_node(target_pos)
-              if core.get_item_group(node.name, "clicky") > 0 then
-                local def = core.registered_nodes[node.name]
-                if def and def.on_rightclick and self.owner then
-                    local user = core.get_player_by_name(self.owner)
-                    def.on_rightclick(target_pos, node, user)
+    _full_node = "sbz_planets:snow",
+
+    on_construct = function(pos)
+        local node = core.get_node(pos)
+        local MAX_LEVEL = 64
+        local search_pos = vector.copy(pos)
+        local max_search = 64
+        local place_sound = sbz_audio.snow().place
+
+        for _ = 1, max_search do
+            local below_pos = vector.offset(search_pos, 0, -1, 0)
+            local below_node = core.get_node(below_pos)
+
+            if below_node.name == "sbz_planets:snow_layer" then
+                search_pos = below_pos -- descend through partial layers to merge with them
+            elseif below_node.name == "sbz_planets:snow" then
+                break -- resting on solid full-snow block; valid support, nothing to merge
+            else
+                local below_def = core.registered_nodes[below_node.name]
+                if below_def and below_def.walkable then
+                    break -- resting on solid ground
+                else
+                    search_pos = below_pos -- fall through air to look further down
                 end
-              end
             end
-            self.object:remove()
+        end
+
+        local target_node = core.get_node(search_pos)
+        local below_target = core.get_node(vector.offset(search_pos, 0, -1, 0))
+        local below_target_def = core.registered_nodes[below_target.name]
+
+        -- If it falls through the world or hits an invalid support, it is removed without sound
+        if
+            not (below_target_def and below_target_def.walkable)
+            and target_node.name ~= "sbz_planets:snow_layer"
+            and target_node.name ~= "sbz_planets:snow"
+        then
+            core.remove_node(pos)
+            return
+        end
+
+        -- Case 1: Stays at the original position (doesn't fall)
+        if vector.equals(search_pos, pos) then
+            if node.param2 >= MAX_LEVEL then 
+                core.swap_node(pos, { name = "sbz_planets:snow" })
+            end
+            -- Play sound at original position
+            if place_sound then
+                core.sound_play(place_sound, {pos = pos})
+            end
+            return
+        end
+
+        core.remove_node(pos)
+
+        -- If it falls onto an already full block, it disappears (no sound needed here)
+        if target_node.name == "sbz_planets:snow" then return end
+
+        local existing_level = (target_node.name == "sbz_planets:snow_layer") and target_node.param2 or 0
+        local combined = existing_level + node.param2
+
+        -- Case 2: Falls and merges at a lower position
+        if combined >= MAX_LEVEL then
+            core.swap_node(search_pos, { name = "sbz_planets:snow" })
+        else
+            core.swap_node(search_pos, { name = "sbz_planets:snow_layer", param2 = combined })
+        end
+        -- Play sound at the lower merged position
+        if place_sound then
+            core.sound_play(place_sound, {pos = search_pos})
         end
     end,
 })
 
-core.register_craftitem("sbz_planets:snowball", {
-    description = S("Snowball"),
-    inventory_image = "snowball.png",
-    stack_max = 256,
-    on_use = function(stack, placer, pointed)
-        local look_dir = placer:get_look_dir()
-        local name = placer:get_player_name()
-        if placer.is_fake_player then name = "" end
-        local entity_obj = core.add_entity(
-            vector.add(sbz_api.get_pos_with_eye_height(placer), vector.multiply(look_dir, 0.1)),
-            "sbz_planets:snowball_entity",
-            core.serialize({ owner = name, direction = look_dir, vel = placer:get_velocity() })
-        )
-        stack:set_count(stack:get_count() - 1)
-        return stack
+core.register_lbm({
+    label = "Quantize snow layers to intervals of 8",
+    name = "sbz_planets:quantize_snow_layers",
+    nodenames = { "sbz_planets:snow_layer" },
+    run_at_every_load = false, -- only runs once per mapblock
+    action = function(pos, node)
+        local p2 = node.param2
+        local new_p2
+
+        -- round to the nearest multiple of 8, rounding 1-7 up to 8
+        if p2 >= 1 and p2 <= 7 then
+            new_p2 = 8
+        else
+            new_p2 = math.floor(p2 / 8) * 8
+        end
+
+        if new_p2 <= 0 then
+            core.remove_node(pos)
+        elseif new_p2 >= 64 then
+            core.swap_node(pos, { name = "sbz_planets:snow" })
+        elseif new_p2 ~= p2 then
+            node.param2 = new_p2
+            core.swap_node(pos, node)
+        end
     end,
 })
 
