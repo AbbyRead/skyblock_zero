@@ -234,6 +234,7 @@ end
 function sbz_api.force_turn_off(pos, meta)
     sbz_api.turn_off(pos)
     meta:set_int("force_off", 1)
+    if sbz_api.battery_force_changed then sbz_api.battery_force_changed(pos, true) end
 end
 
 function sbz_api.force_turn_on(pos, meta)
@@ -241,6 +242,7 @@ function sbz_api.force_turn_on(pos, meta)
     sbz_api.turn_on(pos)
     --    end
     meta:set_int("force_off", 0)
+    if sbz_api.battery_force_changed then sbz_api.battery_force_changed(pos, false) end
 end
 
 function sbz_api.is_machine(pos)

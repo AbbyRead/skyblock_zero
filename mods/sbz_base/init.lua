@@ -762,6 +762,7 @@ sbz_api.on_place_recharge = function(charge_per_1_wear, after)
         local target_def = core.registered_nodes[target_node_name]
 
         target_meta:set_int("power", targets_power)
+        if sbz_api.battery_power_changed then sbz_api.battery_power_changed(target, targets_power) end
         target_def.action(target, target_node_name, target_meta, 0, wear_repaired * charge_per_1_wear)
 
         stack:set_wear((wear - wear_repaired))

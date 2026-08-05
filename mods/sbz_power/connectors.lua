@@ -100,7 +100,11 @@ core.register_node("sbz_power:connector_on", {
             local new_network = sbz_api.assemble_network(pos + dir, seen, parent_net_id)
             for k, val in pairs(new_network) do
                 if type(val) ~= "table" and k ~= "dirty" then
-                    network[k] = val
+                    if k == "battery_capacity" then
+                        network[k] = network[k] + val
+                    else
+                        network[k] = val
+                    end
                 elseif k ~= "dirty" then
                     table.insert_all(network[k], val)
                 end
