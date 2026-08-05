@@ -22,13 +22,14 @@ do -- Matter Blob recipe scope
     core.register_craft({
         output = Matter_Blob,
         type = "shapeless",
+        --stylua: ignore
         recipe = {
             MD, MD, MD, MD,
             MD, MD, MD, MD,
         },
     })
     sbz_api.register_recycle_recipe(Matter_Blob)
-    sbz_stairs.register(Matter_Blob)
+    sbz_sub_blocks.register(Matter_Blob)
 end
 
 core.register_alias("sbz_resources:matter_stair", "sbz_resources:matter_blob_stair")
@@ -67,7 +68,7 @@ core.register_node(
         end,
         recycle_into = "sbz_resources:matter_dust 2",
           -- 2 blobs = 8 platforms; 1/4 blobs per platform; 1 blob = 8 dust; 8 dust / 4 = 2
-        recycle_type = "crushing" -- to match the blob's crushing requirement
+        recycle_type = "crushing", -- to match the blob's crushing requirement
     })
 )
 
@@ -89,6 +90,7 @@ do -- Matter Platform back-crafting recipe scope
     core.register_craft({
         type = "shapeless",
         output = Matter_Blob,
+        --stylua: ignore
         recipe = {
             MP, MP,
             MP, MP,
@@ -119,13 +121,14 @@ do -- Antimatter Blob recipe scope
     core.register_craft({
         output = Antimatter_Blob,
         type = "shapeless",
+        --stylua: ignore
         recipe = {
             AD, AD, AD, AD,
             AD, AD, AD, AD,
         },
     })
     sbz_api.register_recycle_recipe(Antimatter_Blob)
-    sbz_stairs.register(Antimatter_Blob)
+    sbz_sub_blocks.register(Antimatter_Blob)
 end
 
 do -- Antimatter Platform back-crafting recipe scope
@@ -134,6 +137,7 @@ do -- Antimatter Platform back-crafting recipe scope
     core.register_craft({
         type = "shapeless",
         output = Antimatter_Blob,
+        --stylua: ignore
         recipe = {
             AP, AP,
             AP, AP,
@@ -165,7 +169,7 @@ core.register_node(
         end,
         recycle_into = "sbz_resources:antimatter_dust 2",
           -- 2 blobs = 8 platforms; 1/4 blobs per platform; 1 blob = 8 dust; 8 dust / 4 = 2
-        recycle_type = "crushing" -- to match the blob's crushing requirement
+        recycle_type = "crushing", -- to match the blob's crushing requirement
     })
 )
 
@@ -228,7 +232,7 @@ do -- Emitter Imitator recipe scope
             { "", CD, "" },
         },
     })
-    sbz_stairs.register(Emitter_Imitator)
+    sbz_sub_blocks.register(Emitter_Imitator)
 end
 
 core.register_node(
@@ -249,13 +253,14 @@ do -- Stone recipe scope
     core.register_craft({
         output = Stone,
         type = "shapeless",
+        --stylua: ignore
         recipe = {
             Pe, Pe, Pe, Pe,
             Pe, Pe, Pe, Pe,
         },
     })
     sbz_api.register_recycle_recipe(Stone)
-    sbz_stairs.register(Stone)
+    sbz_sub_blocks.register(Stone)
 end
 
 core.register_node("sbz_resources:reinforced_matter", {
@@ -282,7 +287,7 @@ do -- Reinforced Matter recipe scope
         },
     })
     sbz_api.register_recycle_recipe(Reinforced_Matter)
-    sbz_stairs.register(Reinforced_Matter)
+    sbz_sub_blocks.register(Reinforced_Matter)
 end
 
 core.register_node("sbz_resources:reinforced_antimatter", {
@@ -310,7 +315,7 @@ do -- Reinforced Antimatter recipe scope
         },
     })
     sbz_api.register_recycle_recipe(Reinforced_Antimatter)
-    sbz_stairs.register(Reinforced_Antimatter)
+    sbz_sub_blocks.register(Reinforced_Antimatter)
 end
 
 if false then -- annoying as hell
@@ -510,7 +515,7 @@ do -- Colorium Floor recipe scope
             { CB, CB, CB },
         },
     })
-    sbz_stairs.register(Colorium_Floor, {tiles = { "colorium_floor.png"}})
+    sbz_sub_blocks.register(Colorium_Floor, { tiles = { "colorium_floor.png" } })
 end
 
 core.register_node(
@@ -560,11 +565,12 @@ do -- Compressed Core Dust recipe scope
     core.register_craft({
         output = Compressed_Core_Dust,
         type = "shapeless",
+        --stylua: ignore
         recipe = {
             CD, CD, CD, CD,
             CD, CD, CD, CD,
         },
-        sbz_stairs.register(Compressed_Core_Dust)
+        sbz_sub_blocks.register(Compressed_Core_Dust)
     })
 end
 
@@ -695,7 +701,7 @@ core.register_craft({
     recipe = "sbz_bio:dirt",
 })
 
-sbz_stairs.register("sbz_resources:bricks")
+sbz_sub_blocks.register("sbz_resources:bricks")
 
 core.register_node("sbz_resources:dark_sand", {
     description = S("Dark Sand"),

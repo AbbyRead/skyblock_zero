@@ -140,7 +140,7 @@ core.register_node("sbz_resources:phlogiston_blob", {
     tiles = { "phlogiston_blob.png" },
     groups = { matter = 1, charged = 1 },
     light_source = 14,
-    recycle_into = "sbz_resources:phlogiston 8" -- for cnc to reference only maybe?
+    recycle_into = "sbz_resources:phlogiston 8", -- for cnc to reference only maybe?
 })
 
 do -- Phlogiston Blob recipe scope
@@ -149,12 +149,13 @@ do -- Phlogiston Blob recipe scope
     core.register_craft({
         output = Phlogiston_Blob,
         type = "shapeless",
+        --stylua: ignore
         recipe = {
             Ph, Ph, Ph, Ph,
             Ph, Ph, Ph, Ph,
         },
     })
-    sbz_stairs.register(Phlogiston_Blob)
+    sbz_sub_blocks.register(Phlogiston_Blob)
 end
 
 core.register_craftitem("sbz_resources:heating_element", {

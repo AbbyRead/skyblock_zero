@@ -37,6 +37,7 @@ local MP = core.get_modpath("sbz_luacontroller")
 dofile(MP .. "/utils.lua")
 dofile(MP .. "/luacomm.lua")
 dofile(MP .. "/link_tool.lua")
+dofile(MP .. "/easy_octants.lua")
 
 dofile(MP .. "/env.lua")
 

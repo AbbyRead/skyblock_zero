@@ -21,6 +21,31 @@ luacomm_send(links.builder, {
 })
 ```
 
+### Rotation
+Nodes with a rotation-carrying `paramtype2` (`facedir`, `4dir`, `wallmounted`, `degrotate`,
+and their `color*` variants) can be rotated on placement with the optional `rotation`
+field. The valid range and meaning depend on the node's `paramtype2`:
+
+`facedir` / `colorfacedir` (0-23): +/- XYZ axis rotation that needs a chart to understand fully (and even then...)
+`4dir` / `color4dir` (0-3): Rotates horizontally in 90° steps
+`wallmounted` / `colorwallmounted` (0-7): Mounts facing one of the 6 +/- x, y, or z directions (plus two extra rotated vertical states)
+`degrotate` (0-239): Rotates in 1.5° increments
+`colordegrotate` (0-23): Rotates in 15° increments
+
+Any color/palette bits already set on the node (e.g. from a colored itemstack) are left
+untouched. `rotation` only ever writes the rotation bits.
+
+Nodes with any other `paramtype2` (or an out-of-range value) silently ignore `rotation`.
+
+```lua
+luacomm_send(links.builder, {
+    type = 'place',
+    item = 'sbz_chem:crusher_off',
+    pos = pos,
+    rotation = 3,
+})
+```
+
 ## Punching
 ```lua
 luacomm_send(links.builder, {
@@ -31,6 +56,23 @@ luacomm_send(links.builder, {
 })
 ```
 
+## Placing with Rotation
+```lua
+-- Line of 24 nodes cycling through every facedir orientation
+local center = get_pos()
+local item = 'sbz_chem:crusher_off' -- we need a better facedir example node
+
+for rotation = 0, 23 do
+    local target_pos = vector.add(center, vector.new(rotation - 11, 1, 0))
+
+    luacomm_send(links.builder, {
+        type = 'place',
+        item = item,
+        pos = target_pos,
+        rotation = rotation, -- 0-23 facedir value
+    })
+end
+```
 
 ## Example
 

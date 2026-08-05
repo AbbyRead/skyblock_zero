@@ -25,6 +25,37 @@ local function get_index(inv, item)
     return false
 end
 
+-- Define max valid rotations per paramtype2; unlisted types are rejected.
+local rotation_max_by_paramtype2 = {
+    facedir = 23,
+    colorfacedir = 23,
+    ["4dir"] = 3,
+    color4dir = 3,
+    wallmounted = 7,
+    colorwallmounted = 7,
+    degrotate = 239,
+    colordegrotate = 23,
+}
+
+-- Set rotation bits at `pos` based on paramtype2, preserving color. Return false if invalid.
+local function set_node_rotation(pos, rotation)
+    local node = core.get_node(pos)
+    local node_def = core.registered_nodes[node.name]
+    if not node_def then return false end
+
+    local max = rotation_max_by_paramtype2[node_def.paramtype2]
+    if not max or rotation < 0 or rotation > max then return false end
+
+    local new_param2
+    if core.is_colored_paramtype(node_def.paramtype2) then
+        new_param2 = (core.strip_param2_color(node.param2, node_def.paramtype2) or 0) + rotation
+    else
+        new_param2 = rotation
+    end
+    core.swap_node(pos, { name = node.name, param1 = node.param1, param2 = new_param2 })
+    return true
+end
+
 -- Not nessecarily building
 local function place(pos, player, inv, index, dir)
     local item = inv:get_stack("main", index)
@@ -177,6 +208,10 @@ sbz_api.register_machine("sbz_luacontroller_devices:builder", {
 
             if cmd.type == "place" then
                 place(cmd.pos, player, inv, inv_index, cmd.dir)
+
+                if cmd.rotation ~= nil then
+                    set_node_rotation(cmd.pos, cmd.rotation)
+                end
             elseif cmd.type == "dig" then
                 dig(cmd.pos, node, player, cmd.dir)
             elseif cmd.type == "punch" then
@@ -237,7 +272,23 @@ sbz_api.register_machine("sbz_luacontroller_devices:builder", {
             return
         end
 
-        local queued_cmd = { type = msg.type, pos = msg.pos, item = msg.item, dir = msg.dir }
+        -- Apply optional rotation to the placed node.
+        -- Provide paramtype2 rotation bits (0-255).
+        -- Precise validation happens later in `set_node_rotation`.
+        local rotation
+        if msg.type == "place" and msg.rotation ~= nil then
+            if type(msg.rotation) ~= "number" then return end
+            rotation = math.floor(msg.rotation)
+            if rotation < 0 or rotation > 255 then return end
+        end
+
+        local queued_cmd = {
+            type = msg.type,
+            pos = msg.pos,
+            item = msg.item,
+            dir = msg.dir,
+            rotation = rotation, -- rotation value bits from param2
+        }
 
         local queued_events = builder_queues[hash(pos)] or {}
         if #queued_events <= queue_max then

@@ -10,8 +10,8 @@ local S = core.get_translator("sbz_decor")
 local options = {
     { suffix = "_slab", yield = 2 },
     { suffix = "_stair", yield = 1, byproduct = "_step", byproduct_count = 1 },
-    { suffix = "_half_stair", yield = 2, byproduct = "_step", byproduct_count = 1 },
-    { suffix = "_corner", yield = 1, byproduct = "_half_stair", byproduct_count = 1 },
+    { suffix = "_chevron", yield = 2, byproduct = "_step", byproduct_count = 1 },
+    { suffix = "_corner", yield = 1, byproduct = "_chevron", byproduct_count = 1 },
     { suffix = "_notched", yield = 1, byproduct = "_clump", byproduct_count = 1 },
     { suffix = "_hinge", yield = 2 },
     { suffix = "_checkered", yield = 2 },
@@ -49,17 +49,17 @@ local SUB_CUTS = {
         { suffix = "_slab", yield = 1, byproduct = "_clump", byproduct_count = 1 },
         { suffix = "_lefty", yield = 1, byproduct = "_clump", byproduct_count = 1 },
         { suffix = "_righty", yield = 1, byproduct = "_clump", byproduct_count = 1 },
-        { suffix = "_half_stair", yield = 1, byproduct = "_step", byproduct_count = 1 },
+        { suffix = "_chevron", yield = 1, byproduct = "_step", byproduct_count = 1 },
         { suffix = "_boot", yield = 1, byproduct = "_hateful_bow", byproduct_count = 1 },
-        { suffix = "_triagonal", yield = 1, byproduct = "_half_stair", byproduct_count = 1 },
+        { suffix = "_triagonal", yield = 1, byproduct = "_chevron", byproduct_count = 1 },
     },
     cubby = {
         { suffix = "_clump", yield = 5 },
         { suffix = "_step", yield = 2, byproduct = "_clump", byproduct_count = 1 },
-        { suffix = "_half_stair", yield = 1, byproduct = "_step", byproduct_count = 1 },
+        { suffix = "_chevron", yield = 1, byproduct = "_step", byproduct_count = 1 },
         { suffix = "_hinge", yield = 1, byproduct = "_clump", byproduct_count = 1 },
         { suffix = "_boot", yield = 1, byproduct = "_step", byproduct_count = 1 },
-        { suffix = "_hateful_bow", yield = 1, byproduct = "_half_stair", byproduct_count = 1 },
+        { suffix = "_hateful_bow", yield = 1, byproduct = "_chevron", byproduct_count = 1 },
         { suffix = "_lefty", yield = 1, byproduct = "_clump", byproduct_count = 1 },
         { suffix = "_righty", yield = 1, byproduct = "_clump", byproduct_count = 1 },
     },
@@ -68,15 +68,15 @@ local SUB_CUTS = {
         { suffix = "_hateful_bow", yield = 3 },
         { suffix = "_triagonal", yield = 2, byproduct = "_hateful_bow", byproduct_count = 1 },
         { suffix = "_step", yield = 2, byproduct = "_hateful_bow", byproduct_count = 1 },
-        { suffix = "_half_stair", yield = 2 },
+        { suffix = "_chevron", yield = 2 },
         { suffix = "_boot", yield = 2 },
         { suffix = "_slab", yield = 1, byproduct = "_hateful_bow", byproduct_count = 1 },
-        { suffix = "_triple_diagonal", yield = 1, byproduct = "_half_stair", byproduct_count = 1 },
+        { suffix = "_triple_diagonal", yield = 1, byproduct = "_chevron", byproduct_count = 1 },
     },
     stair = {
         { suffix = "_clump", yield = 6 },
         { suffix = "_step", yield = 3 },
-        { suffix = "_half_stair", yield = 2 },
+        { suffix = "_chevron", yield = 2 },
         { suffix = "_hateful_bow", yield = 2, byproduct = "_step", byproduct_count = 1 },
         { suffix = "_boot", yield = 2 },
         { suffix = "_triple_diagonal", yield = 2 },
@@ -87,16 +87,16 @@ local SUB_CUTS = {
         { suffix = "_hateful_bow", yield = 3, byproduct = "_clump", byproduct_count = 1 },
         { suffix = "_triagonal", yield = 3, byproduct = "_clump", byproduct_count = 1 },
         { suffix = "_step", yield = 3, byproduct = "_clump", byproduct_count = 1 },
-        { suffix = "_half_stair", yield = 2, byproduct = "_clump", byproduct_count = 1 },
+        { suffix = "_chevron", yield = 2, byproduct = "_clump", byproduct_count = 1 },
         { suffix = "_triple_diagonal", yield = 2, byproduct = "_clump", byproduct_count = 1 },
-        { suffix = "_slab", yield = 1, byproduct = "_half_stair", byproduct_count = 1 },
+        { suffix = "_slab", yield = 1, byproduct = "_chevron", byproduct_count = 1 },
     },
     hedgehog = {
         { suffix = "_clump", yield = 4 },
         { suffix = "_hateful_bow", yield = 1, byproduct = "_step", byproduct_count = 1 },
         { suffix = "_step", yield = 1, byproduct = "_hateful_bow", byproduct_count = 1 },
         { suffix = "_triple_diagonal", yield = 1, byproduct = "_clump", byproduct_count = 1 },
-        { suffix = "_half_stair", yield = 1, byproduct = "_clump", byproduct_count = 1 },
+        { suffix = "_chevron", yield = 1, byproduct = "_clump", byproduct_count = 1 },
     },
     boot = {
         { suffix = "_clump", yield = 3 },
@@ -106,7 +106,7 @@ local SUB_CUTS = {
     },
     sconce = {
         { suffix = "_clump", yield = 4 },
-        { suffix = "_half_stair", yield = 1, byproduct = "_clump", byproduct_count = 1 },
+        { suffix = "_chevron", yield = 1, byproduct = "_clump", byproduct_count = 1 },
         { suffix = "_hateful_bow", yield = 1, byproduct = "_step", byproduct_count = 1 },
         { suffix = "_step", yield = 1, byproduct = "_hateful_bow", byproduct_count = 1 },
     },
@@ -120,12 +120,12 @@ local SUB_CUTS = {
         { suffix = "_clump", yield = 4 },
         { suffix = "_step", yield = 2 },
         { suffix = "_hateful_bow", yield = 2 },
-        { suffix = "_half_stair", yield = 1, byproduct = "_clump", byproduct_count = 1 },
+        { suffix = "_chevron", yield = 1, byproduct = "_clump", byproduct_count = 1 },
     },
     triagonally_notched = {
         { suffix = "_clump", yield = 6 },
         { suffix = "_step", yield = 3 },
-        { suffix = "_half_stair", yield = 2 },
+        { suffix = "_chevron", yield = 2 },
         { suffix = "_boot", yield = 2 },
     },
     lefty = {
@@ -141,12 +141,12 @@ local SUB_CUTS = {
         { suffix = "_triagonal", yield = 1, byproduct = "_step", byproduct_count = 1 },
     },
     triple_notched = {
-        { suffix = "_half_stair", yield = 1, byproduct = "_hateful_bow", byproduct_count = 1 },
+        { suffix = "_chevron", yield = 1, byproduct = "_hateful_bow", byproduct_count = 1 },
         { suffix = "_boot", yield = 1, byproduct = "_hateful_bow", byproduct_count = 1 },
         { suffix = "_triple_diagonal", yield = 1, byproduct = "_step", byproduct_count = 1 },
         { suffix = "_step", yield = 1, byproduct = "_triple_diagonal", byproduct_count = 1 },
     },
-    half_stair = {
+    chevron = {
         { suffix = "_clump", yield = 3 },
         { suffix = "_step", yield = 1, byproduct = "_clump", byproduct_count = 1 },
         { suffix = "_hateful_bow", yield = 1, byproduct = "_clump", byproduct_count = 1 },
@@ -511,8 +511,8 @@ sbz_api.register_machine("sbz_decor:cnc", {
         "cnc_inner_side_y.png",
         "cnc_inner_side_x.png",
         "cnc_inner_side_x.png",
-        "cnc_inner_side_z.png",
-        "cnc_inner_side_z.png",
+        "cnc_inner_side_x.png",
+        "cnc_inner_side_x.png",
     },
     groups = { matter = 1 },
     sounds = sbz_audio.machine(),
@@ -751,7 +751,7 @@ sbz_api.register_machine("sbz_decor:cnc", {
         ignore_metadata_inventory_take = false,
     },
 })
-sbz_stairs.register("sbz_decor:cnc")
+sbz_sub_blocks.register("sbz_decor:cnc")
 
 do -- CNC Machine recipe scope
     local CNC = "sbz_decor:cnc"

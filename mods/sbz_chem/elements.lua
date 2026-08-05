@@ -187,7 +187,7 @@ sbz_api.register_element = function(name, color, description, def, mod)
     }, ("%s%s_fluid_source"):format(mod, name), color)
     -- end
     if not disabled then
-        sbz_stairs.register(mod .. name .. "_block", {
+        sbz_sub_blocks.register(mod .. name .. "_block", {
             tiles = {
                 "block_full.png^[colorize:" .. color .. ":200",
                 "block_full.png^[colorize:" .. color .. ":200",

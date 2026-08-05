@@ -226,6 +226,25 @@ function sbz_luacs.get_env(sandbox)
             until sandbox.shared_table
             return sandbox.shared_table
         end,
+        -- sbz_sub_blocks reference data / helpers
+        octants = table.copy({
+            -- lookup tables
+            SHAPE_STRINGS = sbz_sub_blocks.octants.SHAPE_STRINGS,
+            SHAPE_INDEX_BY_NAME = sbz_sub_blocks.octants.SHAPE_INDEX_BY_NAME,
+            OCTANT_MASKS_BY_SHAPE = sbz_sub_blocks.octants.OCTANT_MASKS_BY_SHAPE,
+            SHAPE_DATA_BY_OCTANT_MASK = sbz_sub_blocks.octants.SHAPE_DATA_BY_OCTANT_MASK,
+            BINARY_XYZ_OFFSETS_BY_CLUMP_IDS = sbz_sub_blocks.octants.BINARY_XYZ_OFFSETS_BY_CLUMP_IDS,
+            CLUMP_IDS_BY_BINARY_XYZ_OFFSETS = sbz_sub_blocks.octants.CLUMP_IDS_BY_BINARY_XYZ_OFFSETS,
+        }),
+        easy_octants = table.copy({
+            -- ease-of-use wrapper functions
+            combine_shapes = easy_octants.combine_shapes,
+            add_clump = easy_octants.add_clump,
+            get_clump_id = easy_octants.get_clump_id,
+            get_xyz = easy_octants.get_xyz,
+            shape_from_clump_ids_present = easy_octants.shape_from_clump_ids_present,
+            shape_from_clump_booleans = easy_octants.shape_from_clump_booleans,
+        }),
     }) do
         env[k] = v
     end
