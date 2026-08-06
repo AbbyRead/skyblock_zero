@@ -90,7 +90,7 @@ sbz_screwdriver.rotate = {}
 -- They make no cohesive sense to me, so I just hardcoded a table to rotate from one to
 -- another without needing to think about bit-packing and axis swapping. Seriously,
 -- I just do NOT like how it basically expected a player to think like a programmer
--- and have a chart handy or something. Just to use a damn sbz_screwdriver.  --AbbyRead
+-- and have a chart handy or something. Just to use a damn screwdriver.  --AbbyRead
 
 -- facedir / colorfacedir (24 orientations: full yaw/pitch/roll)
 -- Keyed by [current_facedir][axis_column] -> new facedir.
@@ -181,8 +181,22 @@ end
 
 sbz_screwdriver.rotate.colorwallmounted = sbz_screwdriver.rotate.wallmounted
 
+-- Redirect clicks from blocking entities (like drawer visuals) back to
+-- the underlying node if the entity implements get_screwdriver_pos().
+local function resolve_pointed_thing(pointed_thing)
+    if pointed_thing.type == "node" then return pointed_thing end
+    if pointed_thing.type ~= "object" then return nil end
+
+    local ent = pointed_thing.ref and pointed_thing.ref:get_luaentity()
+    local pos = ent and ent.get_screwdriver_pos and ent:get_screwdriver_pos()
+    if not pos then return nil end
+
+    return { type = "node", under = pos, above = pos }
+end
+
 sbz_screwdriver.handler = function(itemstack, user, pointed_thing, click, uses)
-    if pointed_thing.type ~= "node" then return end
+    pointed_thing = resolve_pointed_thing(pointed_thing)
+    if not pointed_thing then return end
 
     local pos = pointed_thing.under
     local player_name = user and user:get_player_name() or ""
@@ -278,7 +292,7 @@ core.register_tool("sbz_screwdriver:screwdriver", {
 })
 
 do -- scope the recipe's local ingredient names
-    local Screwdriver = "screwdriver:screwdriver"
+    local Screwdriver = "sbz_screwdriver:screwdriver"
     local AD = "sbz_resources:antimatter_dust"
     local MD = "sbz_resources:matter_dust"
     core.register_craft({
@@ -291,7 +305,7 @@ do -- scope the recipe's local ingredient names
     })
 end
 
-core.register_alias("screwdriver:screwdriver1", "screwdriver:screwdriver")
-core.register_alias("screwdriver:screwdriver2", "screwdriver:screwdriver")
-core.register_alias("screwdriver:screwdriver3", "screwdriver:screwdriver")
-core.register_alias("screwdriver:screwdriver4", "screwdriver:screwdriver")
+core.register_alias("screwdriver:screwdriver1", "sbz_screwdriver:screwdriver")
+core.register_alias("screwdriver:screwdriver2", "sbz_screwdriver:screwdriver")
+core.register_alias("screwdriver:screwdriver3", "sbz_screwdriver:screwdriver")
+core.register_alias("screwdriver:screwdriver4", "sbz_screwdriver:screwdriver")

@@ -22,4 +22,4 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 ## Images and Textures
 
-`textures/wrench_tool.png` by TheEt1234. CC0. Replaces the original mod asset.
+`textures/node_preserver.png` by TheEt1234. CC0. Replaces the original mod asset.
