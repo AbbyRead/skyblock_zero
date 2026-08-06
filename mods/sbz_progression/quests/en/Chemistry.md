@@ -350,6 +350,9 @@ You'll probably want to get thorium and uranium automatically now, no worries, i
 Enhanced pebbles can also get you lithium, cobalt, titanium, silicon and silver.  
 Simply put a pebble into the pebble enhancer, it will become enhanced.
 
+The pebble enhancer enhances pebbles faster when near radiation sources.  
+You may find this useful as you scale your production.
+
 ### Meta
 
 Requires: qid_planet_ores
