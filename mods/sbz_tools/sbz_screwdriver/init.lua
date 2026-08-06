@@ -304,8 +304,3 @@ do -- scope the recipe's local ingredient names
         },
     })
 end
-
-core.register_alias("screwdriver:screwdriver1", "sbz_screwdriver:screwdriver")
-core.register_alias("screwdriver:screwdriver2", "sbz_screwdriver:screwdriver")
-core.register_alias("screwdriver:screwdriver3", "sbz_screwdriver:screwdriver")
-core.register_alias("screwdriver:screwdriver4", "sbz_screwdriver:screwdriver")
