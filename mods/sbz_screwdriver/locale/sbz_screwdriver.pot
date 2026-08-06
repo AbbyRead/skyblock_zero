@@ -15,10 +15,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: mods/screwdriver/init.lua:224
+#: mods/sbz_screwdriver/init.lua:224
 msgid "Screwdriver"
 msgstr ""
 
-#: mods/screwdriver/init.lua:224
+#: mods/sbz_screwdriver/init.lua:224
 msgid "(left-click rotates face, right-click rotates axis)"
 msgstr ""

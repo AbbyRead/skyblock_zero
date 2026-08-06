@@ -157,7 +157,7 @@ core.register_node("sbz_luacontroller_devices:screen", {
         fixed = { -0.5, -0.5, 0.4, 0.5, 0.5, 0.5 },
     },
     on_rotate = function(pos, ...)
-        local ret = screwdriver.rotate_simple(pos, ...)
+        local ret = sbz_screwdriver.rotate_simple(pos, ...)
         core.after(0, update_display, pos)
         return ret
     end,

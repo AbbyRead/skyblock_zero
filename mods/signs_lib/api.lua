@@ -279,7 +279,7 @@ end
 -- rotation
 
 function signs_lib.handle_rotation(pos, node, user, mode)
-    if not signs_lib.can_modify(pos, user) or mode ~= screwdriver.ROTATE_FACE then return false end
+    if not signs_lib.can_modify(pos, user) or mode ~= sbz_screwdriver.ROTATE_FACE then return false end
     local newparam2
     local tpos = pos
     local def = core.registered_items[node.name]

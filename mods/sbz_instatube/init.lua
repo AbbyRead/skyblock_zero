@@ -1071,5 +1071,5 @@ core.register_craftitem("sbz_instatube:dbg_tool", {
 core.register_craft({
     type = "shapeless",
     output = "sbz_instatube:dbg_tool",
-    recipe = { "screwdriver:screwdriver", "sbz_instatube:instant_tube" },
+    recipe = { "sbz_screwdriver:screwdriver", "sbz_instatube:instant_tube" },
 })

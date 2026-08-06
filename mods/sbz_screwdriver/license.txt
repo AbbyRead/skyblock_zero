@@ -1,4 +1,4 @@
-Skyblock: Zero Forked Mod
+Skyblock Zero Forked Mod: SBZ Screwdriver
 ============================
 
 See COPYRIGHT.md for up-to-date copyright information.

@@ -53,7 +53,7 @@ Requires: qid_more_antimatter
 ### Text
 
 Screwdriver rotates nodes when you click on one with it.  
-TIP: This acts similarly to the Minetest Game screwdriver.
+TIP: It acts NOTHING like the Minetest Game screwdriver!
 
 ### Meta
 

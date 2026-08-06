@@ -285,7 +285,7 @@ function drawers.register_drawer(name, def)
     def.on_metadata_inventory_put = drawers.add_drawer_upgrade
     def.on_metadata_inventory_take = drawers.remove_drawer_upgrade
 
-    if core.get_modpath("screwdriver") and screwdriver then
+    if core.get_modpath("sbz_screwdriver") and sbz_screwdriver then
         def.on_rotate = function(pos, node, user, mode, new_param2)
             node.param2 = new_param2
             core.swap_node(pos, node)
