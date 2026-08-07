@@ -17,7 +17,7 @@ core.register_node("sbz_resources:strange_blob", {
         place = { name = "foley_slime_squish", gain = 0.8, pitch = 1.0 },
     },
     light_source = 14,
-    recycle_into = "sbz_resources:strange_dust 8"
+    recycle_into = "sbz_resources:strange_dust 8",
 })
 
 do -- Strange Blob recipe scope
@@ -26,6 +26,7 @@ do -- Strange Blob recipe scope
     core.register_craft({
         output = Strange_Blob,
         type = "shapeless",
+        --stylua: ignore
         recipe = {
             SD, SD, SD, SD,
             SD, SD, SD, SD,
@@ -64,7 +65,16 @@ core.register_abm({
         local old_meta = core.get_meta(v)
         local meta = core.get_meta(v)
         if next(old_meta:to_table().inventory) == nil then -- you can't serialize userdata
-            core.swap_node(v, { name = "sbz_resources:strange_blob" })
+            local spread_node = { name = "sbz_resources:strange_blob" }
+            local shape_info = sbz_sub_blocks._shape_info[old_node.name]
+            if shape_info then
+                local shape_node = spread_node.name .. "_" .. shape_info.shape
+                if core.registered_nodes[shape_node] then
+                    spread_node.name = shape_node
+                    spread_node.param2 = old_node.param2
+                end
+            end
+            core.swap_node(v, spread_node)
             meta:set_string("old_meta", core.serialize(old_meta:to_table()))
             meta:set_string("old_node", core.serialize(old_node))
         end
