@@ -204,8 +204,8 @@ local function on_place(itemstack, player, pointed, horizontal_reach, vertical_r
     end
     local id = areas:add(name, S("Protected by Protector Block at @1.", core.pos_to_string(pos, 0)), pos1, pos2)
     areas:save()
-    local msg = string.format(
-        S("The area from %s to %s has been protected as #%s"),
+    local msg = S(
+        "The area from @1 to @2 has been protected as #@3",
         cyan(core.pos_to_string(pos1)),
         cyan(core.pos_to_string(pos2)),
         cyan(id)
