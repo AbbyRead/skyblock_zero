@@ -230,11 +230,10 @@ player_monoids.light = monoid({
     fold = mult_fold,
     identity = 1,
     apply = function(multiplier, player)
-    if multiplier > 1 or multiplier < 0 then multiplier = multiplier%1 end
-    player:override_day_night_ratio(multiplier)
+        if multiplier > 1 or multiplier < 0 then multiplier = multiplier % 1 end
+        player:override_day_night_ratio(multiplier)
     end,
 })
-
 
 --Disallow fun
 
@@ -254,7 +253,6 @@ player_monoids.sneak_glitch = monoid({
         player:set_physics_override({
             sneak_glitch = sneak_glitch, -- allow fun
         })
-
     end,
 })
 

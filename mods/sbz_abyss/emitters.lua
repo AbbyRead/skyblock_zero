@@ -1,56 +1,46 @@
 local S = core.get_translator("sbz_abyss")
 
 local function abyssal_core_interact(pos, node, puncher, itemstack, pointed_thing)
-	if not pointed_thing then --this is on_punch instead, which doesn't use itemstack
-		pointed_thing = itemstack
-		itemstack = nil
-	end
+    if not pointed_thing then --this is on_punch instead, which doesn't use itemstack
+        pointed_thing = itemstack
+        itemstack = nil
+    end
 
-	itemstack = puncher:get_wielded_item()
-	local tool_name = itemstack:get_name()
+    itemstack = puncher:get_wielded_item()
+    local tool_name = itemstack:get_name()
 
-	local multi = core.get_item_group(tool_name, "core_drop_multi")
-	local n = 1
+    local multi = core.get_item_group(tool_name, "core_drop_multi")
+    local n = 1
 
-	if not puncher then
-		return
-	end
-	if not puncher:is_player() then
-		return
-	end
-	if puncher:is_player() then
-		unlock_achievement(puncher:get_player_name(), "qid_abyssal_core")
-	end
+    if not puncher then return end
+    if not puncher:is_player() then return end
+    if puncher:is_player() then unlock_achievement(puncher:get_player_name(), "qid_abyssal_core") end
 
-	core.sound_play(
-		{ name = "mix_weird_hit", gain = 0.5, pitch = math.random(50, 100) / 100 },
-		{ pos = pos, max_hear_distance = 4 }
-	)
-	if multi and multi ~= 0 then
-		n = multi
-	end
-	for _ = 1, n do
-		local items = {
-			"sbz_resources:core_dust",
-			"sbz_resources:antimatter_dust",
-			"sbz_resources:charged_particle",
-			"sbz_abyss:muonium",
-		}
-		local item = items[math.random(#items)]
-		--         no quests yet...
-		--         unlock_achievement(puncher:get_player_name(), "qid_introduction")
+    core.sound_play(
+        { name = "mix_weird_hit", gain = 0.5, pitch = math.random(50, 100) / 100 },
+        { pos = pos, max_hear_distance = 4 }
+    )
+    if multi and multi ~= 0 then n = multi end
+    for _ = 1, n do
+        local items = {
+            "sbz_resources:core_dust",
+            "sbz_resources:antimatter_dust",
+            "sbz_resources:charged_particle",
+            "sbz_abyss:muonium",
+        }
+        local item = items[math.random(#items)]
+        --         no quests yet...
+        --         unlock_achievement(puncher:get_player_name(), "qid_introduction")
 
-		local inv = puncher:get_inventory()
+        local inv = puncher:get_inventory()
 
-		if inv then
-			core.after(0, function() -- engine bug makes things weird... if you remove this, troubles may arise
-				local leftover = inv:add_item("main", item)
-				if not leftover:is_empty() then
-					core.add_item(pos, leftover)
-				end
-			end)
-		end
-	end
+        if inv then
+            core.after(0, function() -- engine bug makes things weird... if you remove this, troubles may arise
+                local leftover = inv:add_item("main", item)
+                if not leftover:is_empty() then core.add_item(pos, leftover) end
+            end)
+        end
+    end
 end
 
 local action = function(pos, _, puncher)
@@ -65,25 +55,23 @@ local action = function(pos, _, puncher)
         sbz_api.displayDialogLine(puncher:get_player_name(), "Emitters can only be mined using tools or machines.")
     end
     for _ = 1, core.get_item_group(tool_name, "core_drop_multi") do
-        if math.random(1, 3) == 1 then
-            puncher:get_inventory():add_item("main", "sbz_abyss:muonium")
-        end
+        if math.random(1, 3) == 1 then puncher:get_inventory():add_item("main", "sbz_abyss:muonium") end
     end
 end
 
 core.register_node("sbz_abyss:the_abyssal_core", {
-	description = S("The Abyssal Core"),
-	sounds = sbz_audio.matter(),
-	tiles = { "the_abyssal_core.png" },
-	groups = { gravity = 25, unbreakable = 1, not_in_creative_inventory = 1 },
-	drop = "",
-	sunlight_propagates = true,
-	paramtype = "light",
-	light_source = 14,
-	walkable = true,
-	on_punch = abyssal_core_interact,
-	on_rightclick = abyssal_core_interact,
-	diggable = false,
+    description = S("The Abyssal Core"),
+    sounds = sbz_audio.matter(),
+    tiles = { "the_abyssal_core.png" },
+    groups = { gravity = 25, unbreakable = 1, not_in_creative_inventory = 1 },
+    drop = "",
+    sunlight_propagates = true,
+    paramtype = "light",
+    light_source = 14,
+    walkable = true,
+    on_punch = abyssal_core_interact,
+    on_rightclick = abyssal_core_interact,
+    diggable = false,
 })
 
 mesecon.register_mvps_stopper("sbz_abyss:the_abyssal_core")

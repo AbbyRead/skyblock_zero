@@ -236,7 +236,9 @@ core.register_chatcommand("core", {
         if not player then return end
         local pstate = sbz_api.allow_players_in_abyss
         local player_state
-        if type(pstate) == "table" and pstate[player:get_player_name()] then player_state = pstate[player:get_player_name()].state end
+        if type(pstate) == "table" and pstate[player:get_player_name()] then
+            player_state = pstate[player:get_player_name()].state
+        end
         if player_state == "trapped" then
             player:set_pos({ x = 0, y = -30911, z = 0 })
         else
