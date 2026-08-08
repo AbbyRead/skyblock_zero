@@ -179,6 +179,7 @@ sbz_api.register_machine("sbz_luacontroller_devices:builder", {
 
         local inv = meta:get_inventory()
         local owner = meta:get_string("owner")
+        local protected_count = 0
 
         -- LuaJIT only code because `goto`
         for i = 1, queue_can_handle do
@@ -200,7 +201,10 @@ sbz_api.register_machine("sbz_luacontroller_devices:builder", {
                 position = pos,
             })
 
-            if core.is_protected(cmd.pos, owner) then goto continue end
+            if core.is_protected(cmd.pos, owner) then
+                protected_count = protected_count + 1
+                goto continue
+            end
 
             local node = sbz_api.get_or_load_node(cmd.pos)
             local node_def = core.registered_nodes[node.name]
@@ -220,6 +224,13 @@ sbz_api.register_machine("sbz_luacontroller_devices:builder", {
             ::continue::
         end
         builder_queues[hash(pos)] = nil
+
+        -- Notify player that the builder is failing to place, dig, etc.
+        if protected_count > 0 and owner ~= "" then
+            core.sound_play({ name = "gen_error_fart", gain = 0.5, pitch = 1.0 }, {to_player = owner, pos = pos, max_hear_distance = 32})
+            core.chat_send_player(owner, S("Lua Builder at @1 blocked by protection (@2 action(s)).",
+                core.pos_to_string(pos), protected_count))
+        end
 
         meta:set_string(
             "infotext",
