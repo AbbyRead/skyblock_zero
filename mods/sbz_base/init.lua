@@ -379,7 +379,17 @@ button_exit[0.2,16.2;19.6,1.5;exit;Continue to play]
 end)
 
 core.register_on_respawnplayer(function(ref)
-    ref:set_pos({ x = 0, y = 2, z = 0 })
+    local pstate = sbz_api.allow_players_in_abyss
+    local player_state
+    if type(pstate) == "table" and pstate[ref:get_player_name()] then
+        player_state = pstate[ref:get_player_name()].state
+    end
+    if player_state == "trapped" then
+        -- dying is not a way out of the abyss
+        ref:set_pos({ x = 0, y = -30911, z = 0 })
+    else
+        ref:set_pos({ x = 0, y = 2, z = 0 })
+    end
     return true
 end)
 
