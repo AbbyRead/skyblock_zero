@@ -201,6 +201,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 	if not conf_base then
 		return false
 	end
+    local conf_base = get_conf_def(ndef, meta, pos)
 
 	for k, v in pairs(fields) do
 		if string.sub(k, 1, 5) == "conf_" then
