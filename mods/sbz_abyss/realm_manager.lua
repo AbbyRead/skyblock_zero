@@ -397,6 +397,29 @@ function sbz_realms.register_realm(realm_type, data)
 	sbz_realms._add_mux("on_reset", realm, data.on_realm_reset)
 
 	sbz_realms.realm[realm_type] = realm
+            local vm = core.get_voxel_manip()
+            local emin, emax = vm:read_from_map(pos, maxpos)
+            local area = VoxelArea:new({ MinEdge = emin, MaxEdge = emax })
+            local data = vm:get_data()
+            local wall_id = core.get_content_id(realm.set_wall)
+            local floor_id = core.get_content_id(realm.set_floor)
+
+            for z = pos.z, maxpos.z do
+                for y = pos.y, maxpos.y do
+                    for x = pos.x, maxpos.x do
+                        if x == pos.x or x == maxpos.x or y == maxpos.y or z == pos.z or z == maxpos.z then
+                            data[area:index(x, y, z)] = wall_id
+                        elseif y == pos.y then
+                            data[area:index(x, y, z)] = floor_id
+                        end
+                    end
+                end
+            end
+
+            vm:set_data(data)
+            vm:calc_lighting()
+            vm:write_to_map(true)
+        end
 end
 
 --Multiplexers because I need them a lot
