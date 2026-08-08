@@ -245,6 +245,11 @@ sbz_realms.register_realm("sbz_abyss_mines", {
 	skybox = { type = "plain", base_color = "#000000", clouds = false },
 })
 
+-- Ore density on gravity well peaks: only columns whose hash falls below the
+-- cutoff get ore.
+local ORB_ORE_CHANCE = 0.01
+local ORB_ORE_NOISE_MIN = 0.3 -- only terrain above this noise level counts as peaks
+
 sbz_realms.register_realm("sbz_abyss_gravity_well", {
 	pool = "main",
 	room_size = vector.new(128, 128, 128),
@@ -300,4 +305,29 @@ sbz_realms.register_realm("sbz_abyss_gravity_well", {
 		auto_dim_skybox = false,
 		sky_color = { night_sky = "#61b5f5" },
 	},
+        local seed = math.random(1, 514651651651)
+        sbz_realms.mapgen(pos_min, pos_max, seed, settings)
+
+        -- place abyssal orb ore sparsely on the peaks of the noise terrain
+        local function column_rnd(sx, sz, seed)
+            local h = (sx * 374761393 + sz * 668265263 + seed) % 2147483647
+            h = (h * 1274126177) % 2147483647
+            h = (h * 48271) % 2147483647
+            return (h % 1000) / 1000
+        end
+
+        local ns = settings.noise_gen
+        for z = pos_min.z, pos_max.z do
+            for x = pos_min.x, pos_max.x do
+                local noise = sbz_realms.simplex_noise(x - pos_min.x, z - pos_min.z, ns.settings, seed)
+                local peak_y = math.floor(noise * ns.ydiff + ns.yarv + 0.5)
+                if noise > ORB_ORE_NOISE_MIN and column_rnd(x - pos_min.x, z - pos_min.z, seed) < ORB_ORE_CHANCE then
+                    local top = vector.new(x, pos_min.y + peak_y, z)
+                    if core.get_node(top).name == "sbz_resources:stone" then
+                        core.set_node(top, { name = "sbz_abyss:abyssal_orb_ore" })
+                    end
+                end
+            end
+        end
+    end,
 })
