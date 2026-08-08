@@ -63,6 +63,22 @@ core.register_craftitem("sbz_abyss:mysterious_orb", {
     end),
 })
 
+do -- Mysterious Orb recipe scope
+    local GR = "sbz_meteorites:gravitational_repulsor"
+    local FF = "sbz_resources:refined_firmament"
+    local DO = "sbz_planets:dwarf_orb"
+    local WC = "sbz_resources:warp_crystal"
+    local MO = "sbz_abyss:mysterious_orb"
+    core.register_craft({
+        output = MO,
+        recipe = {
+            { GR, GR, GR },
+            { FF, DO, FF },
+            { FF, WC, FF },
+        },
+    })
+end
+
 core.register_craftitem("sbz_abyss:abyssal_orb", {
     description = S("Abyssal Orb"),
     inventory_image = "abyssal_orb.png",
