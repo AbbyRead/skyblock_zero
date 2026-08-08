@@ -1,7 +1,4 @@
 local S = core.get_translator("sbz_abyss")
-PD = function(data)
-	core.chat_send_all(dump(data))
-end
 
 sbz_realms = {
 	realm_type = {},
