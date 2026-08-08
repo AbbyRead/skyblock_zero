@@ -64,14 +64,18 @@ core.register_craftitem("sbz_abyss:mysterious_orb", {
 })
 
 core.register_craftitem("sbz_abyss:abyssal_orb", {
-	description = S("Abyssal Orb"),
-	inventory_image = "abyssal_orb.png",
-	on_use = sbz_api.on_place_precedence(function(itemstack, user, pointed)
-		eat(itemstack, user, pointed)
-		local name = user:get_player_name()
-		sbz_api.allow_players_in_abyss[name] = { state = "free" }
-		storage:set_string("_player_abyss_state" .. name, "free")
-	end),
+    description = S("Abyssal Orb"),
+    inventory_image = "abyssal_orb.png",
+    on_use = sbz_api.on_place_precedence(function(itemstack, user, pointed)
+        if not user or user.is_fake_player then return itemstack end
+        eat(itemstack, user, pointed)
+        local name = user:get_player_name()
+        sbz_api.allow_players_in_abyss[name] = { state = "free" }
+        storage:set_string("_player_abyss_state" .. name, "free")
+        local pos = user:get_pos()
+        if sbz_realms.get_realm_id_by_pos(pos) then sbz_realms.exit_realm(pos, user) end
+        user:set_pos({ x = 0, y = 1, z = 0 })
+    end),
 })
 
 core.register_craftitem("sbz_abyss:emitter_fragment", {
