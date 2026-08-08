@@ -210,3 +210,10 @@ core.register_node(
 		end,
 	})
 )
+core.register_node("sbz_abyss:abyssal_orb_ore", {
+    description = S("Abyssal Orb Ore"),
+    sounds = sbz_audio.matter(),
+    groups = { matter = 1, antimatter = 1, ore = 1, level = 2 },
+    drop = "sbz_abyss:abyssal_orb",
+    tiles = { "deep_stone.png^abyssal_orb.png" },
+})
