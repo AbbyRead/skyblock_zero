@@ -59,7 +59,7 @@ core.register_node(
         walkable = true,
     })
 )
-sbz_stairs.register("sbz_abyss:factory_floor_tiling")
+sbz_sub_blocks.register("sbz_abyss:factory_floor_tiling")
 
 mesecon.register_mvps_stopper("sbz_abyss:factory_floor_tiling")
 
