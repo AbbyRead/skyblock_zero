@@ -237,7 +237,7 @@ core.register_tool("sbz_abyss:conf_wand", {
     info_extra = S("Punch a block to configure it"),
     inventory_image = "conf_wand.png",
     stack_max = 1,
-    groups = { disable_repair = 1 },
+    groups = { disable_repair = 1, creative = 1, hidden_from_encyclopedia = 1 },
     on_use = function(itemstack, user, pointed_thing)
         local keys = user:get_player_control()
         local node = pointed_thing.under

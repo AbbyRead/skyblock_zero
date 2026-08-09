@@ -133,7 +133,7 @@ local function register_action_node(nodename, statename, conf, todo)
         paramtype = "light",
         sunlight_propagates = true,
         walkable = false,
-        groups = { matter = 1, transparent = 1, action_node = 1 },
+        groups = { matter = 1, transparent = 1, action_node = 1, creative = 1, hidden_from_encyclopedia = 1 },
         sbz_realms_statename = statename,
         sbz_realms_todo = todo,
         conf = conf,

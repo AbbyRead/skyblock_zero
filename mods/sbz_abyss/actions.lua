@@ -133,7 +133,7 @@ core.register_node("sbz_abyss:loot_container", {
         "storinator_side.png",
     },
     diggable = false,
-    groups = { update_when_generated = 1, unbreakable = 1, public = 1 },
+    groups = { update_when_generated = 1, unbreakable = 1, public = 1, creative = 1, hidden_from_encyclopedia = 1 },
     drop = "",
     paramtype = "light",
     sbz_realms_statename = "loot",

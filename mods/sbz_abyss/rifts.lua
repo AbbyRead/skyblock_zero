@@ -7,7 +7,7 @@ core.register_node("sbz_abyss:abyssal_rift", {
     },
     paramtype = "light",
     light_source = 14,
-    groups = { matter = 1, container_link = 1 },
+    groups = { matter = 1, container_link = 1, creative = 1, hidden_from_encyclopedia = 1 },
     drop = "",
     on_rightclick = function(pos, _, clicker)
         local meta = core.get_meta(pos)
@@ -56,7 +56,7 @@ core.register_node("sbz_abyss:creative_rift", {
     },
     paramtype = "light",
     light_source = 14,
-    groups = { matter = 1, container_link = 1 },
+    groups = { matter = 1, container_link = 1, creative = 1, hidden_from_encyclopedia = 1 },
     drop = "",
     conf = {
         {
@@ -107,7 +107,7 @@ core.register_node("sbz_abyss:factory", {
     },
     paramtype = "light",
     light_source = 14,
-    groups = { matter = 1, container_link = 1 },
+    groups = { matter = 1, container_link = 1, creative = 1, hidden_from_encyclopedia = 1 },
     drop = "",
     conf = {
         {
