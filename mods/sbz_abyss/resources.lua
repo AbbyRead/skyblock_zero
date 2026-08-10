@@ -100,6 +100,20 @@ core.register_craftitem("sbz_abyss:emitter_fragment", {
     stack_max = 100,
 })
 
+core.register_craftitem("sbz_abyss:super_jetpack_harness", {
+    description = S("Super Jetpack Harness"),
+    info_extra = S("Component of the Super Jetpack"),
+    inventory_image = "super_jetpack_harness.png",
+    stack_max = 1,
+})
+
+core.register_craftitem("sbz_abyss:super_jetpack_thruster", {
+    description = S("Super Jetpack Thruster"),
+    info_extra = S("Component of the Super Jetpack"),
+    inventory_image = "super_jetpack_thruster.png",
+    stack_max = 1,
+})
+
 do -- Movable Emitter recipe scope
     local Mg = "sbz_abyss:muonium_glue"
     local Ph = "sbz_resources:phlogiston_blob"

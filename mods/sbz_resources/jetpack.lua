@@ -31,6 +31,21 @@ local function stop_jetpack_sound(player)
     end
 end
 
+local function deactivate_jetpack(name, player)
+    local slot = jetpack_users[name]
+    if not slot then return end
+    jetpack_users[name] = nil
+    stop_jetpack_sound(name)
+    if player then
+        local stack = player:get_inventory():get_stack("main", slot)
+        if stack and stack:get_name() == "sbz_resources:jetpack" then
+            edit_stack_image(name, stack)
+            player:get_inventory():set_stack("main", slot, stack)
+        end
+    end
+end
+sbz_api.deactivate_jetpack = deactivate_jetpack
+
 core.register_tool("sbz_resources:jetpack", {
     description = S("Jetpack"),
     info_extra = S("Idea originated from techage"),
@@ -52,9 +67,12 @@ core.register_tool("sbz_resources:jetpack", {
         local username = user:get_player_name()
         if wear < 65535 then
             if jetpack_users[username] then
-                jetpack_users[username] = nil
-                stop_jetpack_sound(username)
+                deactivate_jetpack(username, user)
             else
+                -- The Jetpack and the Super Jetpack are exclusive
+                if type(sbz_api.deactivate_super_jetpack) == "function" then
+                    sbz_api.deactivate_super_jetpack(username, user)
+                end
                 jetpack_users[username] = user:get_wield_index()
             end
         else
