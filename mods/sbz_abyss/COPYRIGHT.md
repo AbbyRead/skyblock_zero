@@ -64,6 +64,14 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/storinator_side.png` Copyright (C) 2026 lnee94. CC BY 4.0.
 
+`textures/super_jetpack_harness.png` Copyright (C) 2026 Jane Juice. CC BY 4.0.
+
+`textures/super_jetpack_off.png` Copyright (C) 2026 Jane Juice. CC BY 4.0.
+
+`textures/super_jetpack_on.png` Copyright (C) 2026 Jane Juice. CC BY 4.0.
+
+`textures/super_jetpack_thruster.png` Copyright (C) 2026 Jane Juice. CC BY 4.0.
+
 `textures/tmp.png` Copyright (C) 2026 lnee94. CC BY 4.0.
 
 `textures/trigger_block.png` Copyright (C) 2026 lnee94. CC BY 4.0.
