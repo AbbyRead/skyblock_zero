@@ -78,3 +78,17 @@ Your ticket out is at the top; that would be the Abyssal Orb.
 ### Meta
 
 Requires: qid_new_beginnings
+
+## Secret: Super Jetpack
+
+### ID: qid_super_jetpack
+
+### Text
+
+The Super Jetpack is a Jetpack, but better. It has 4 times the battery capacity and twice the speed, and it grants the fly permission while it is switched on.
+Toggle it with a click, then hold the jump key to fly. The battery drains while it is active.
+Its harness and thrusters can only be found in loot containers inside realms.
+
+### Meta
+
+Requires: qid_new_beginnings

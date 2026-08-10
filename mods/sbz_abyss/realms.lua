@@ -17,6 +17,30 @@ sbz_realms.loot_tables["main"] = {
     },
 }
 
+-- Super Jetpack parts are realm-specific loot: they appear in loot containers
+-- inside realms (mines, parkour), but not in the loot containers that form
+-- around obelisks, which use the "main" pool.  how_many rolls 0-9 and subtracts
+-- 9, negative rolls drop nothing; only a roll of 9 drops a part (~10% chance).
+-- ceil = 0 caps the drop at exactly one part, and keep_at_most_one_part in
+-- actions.lua strips any that would end up in a container, so at most one part
+-- exists per container. This is a terrible hack, but I cant get loot containers
+-- to behave how I want them to.
+local super_jetpack_loot = {
+    {
+        name = "sbz_abyss:super_jetpack_harness",
+        how_many = { shift = -9, ceil = 0, { min = 0, max = 9 } },
+        how_much = { floor = 1, ceil = 1, { min = 1, max = 1 } },
+    },
+    {
+        name = "sbz_abyss:super_jetpack_thruster",
+        how_many = { shift = -9, ceil = 0, { min = 0, max = 9 } },
+        how_much = { floor = 1, ceil = 1, { min = 1, max = 1 } },
+    },
+}
+for _, realm_type in ipairs({ "sbz_abyss_mines", "sbz_abyss_parkour" }) do
+    sbz_realms.loot_tables[realm_type] = super_jetpack_loot
+end
+
 --due to reasons the realm_type e.g. "sbz_abyss_factory" the seprator between the two has to be _
 --so if you mod is foo and the realm_type is bar you would get foo_bar
 local factory_types = {
@@ -238,7 +262,7 @@ sbz_realms.register_realm("sbz_abyss_mines", {
             ore = ore,
         }
 
-        sbz_realms.mapgen(pos_min, pos_max, math.random(1, 10000000), settings)
+        sbz_realms.mapgen(pos_min, pos_max, math.random(1, 10000000), settings, realm)
     end,
     set_wall = "sbz_abyss:border",
     set_floor = "sbz_abyss:border",
@@ -295,7 +319,7 @@ sbz_realms.register_realm("sbz_abyss_gravity_well", {
         }
 
         local seed = math.random(1, 514651651651)
-        sbz_realms.mapgen(pos_min, pos_max, seed, settings)
+        sbz_realms.mapgen(pos_min, pos_max, seed, settings, realm)
 
         -- place abyssal orb ore sparsely on the peaks of the noise terrain
         local function column_rnd(sx, sz, seed)

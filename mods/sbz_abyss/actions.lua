@@ -121,6 +121,29 @@ sbz_realms.register_trigger("sbz_abyss:check_point", "on_enter_node", "parkour",
     end
 end)
 
+-- Loot containers may be constructed more than once (prefabs place them via
+-- set_node and mapgen re-constructs them afterwards), which seems to compound
+-- the loot. At most one Super Jetpack part may end up in a container, so strip
+-- any extras after loot generation. This is a terrible hack, I hate it.
+local function keep_at_most_one_part(inv)
+    local found = false
+    for i = 1, inv:get_size("main") do
+        local stack = inv:get_stack("main", i)
+        local name = stack:get_name()
+        if name == "sbz_abyss:super_jetpack_harness" or name == "sbz_abyss:super_jetpack_thruster" then
+            if found then
+                inv:set_stack("main", i, "")
+            else
+                found = true
+                if stack:get_count() > 1 then
+                    stack:set_count(1)
+                    inv:set_stack("main", i, stack)
+                end
+            end
+        end
+    end
+end
+
 core.register_node("sbz_abyss:loot_container", {
     description = S("Loot Container"),
     drawtype = "normal",
@@ -154,11 +177,12 @@ core.register_node("sbz_abyss:loot_container", {
         local actions = sbz_realms.get_actions(pos, nil, realm_type)
         if not actions then
             sbz_realms.generate_loot(inv, { "main" }, 1)
-            return
+        else
+            local scale = 1
+            if actions.conf and type(actions.conf.scale) == "number" then scale = scale * actions.conf.scale end
+            sbz_realms.generate_loot(inv, { "main", actions.realm_type }, scale)
         end
-        local scale = 1
-        if actions.conf and type(actions.conf.scale) == "number" then scale = scale * actions.conf.scale end
-        sbz_realms.generate_loot(inv, { "main", actions.realm_type }, scale)
+        keep_at_most_one_part(inv)
     end,
 })
 

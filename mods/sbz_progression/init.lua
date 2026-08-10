@@ -179,6 +179,8 @@ local achievement_table = {
     ["sbz_area_containers:room_container"] = "qid_room_containers",
 
     ["sbz_power:luanium_fuser_off"] = "qid_luanium_fuser",
+
+    ["sbz_abyss:super_jetpack"] = "qid_super_jetpack",
 }
 
 core.register_on_craft(function(itemstack, player, old_craft_grid, craft_inv)
@@ -274,6 +276,9 @@ local achievement_in_inventory_table = {
     ["sbz_resources:unrefined_firmament"] = "qid_firmament",
     ["sbz_resources:refined_firmament"] = "qid_refined_firmament",
     ["sbz_resources:wormhole"] = "qid_wormhole",
+
+    ["sbz_abyss:super_jetpack_harness"] = "qid_super_jetpack",
+    ["sbz_abyss:super_jetpack_thruster"] = "qid_super_jetpack",
 }
 
 local achievement_on_dig_table = {

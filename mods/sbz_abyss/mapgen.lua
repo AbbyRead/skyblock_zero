@@ -190,7 +190,7 @@ local function fillarea(data, a, min, max, node)
     end
 end
 
-function sbz_realms.mapgen(minp, maxp, seed, settings)
+function sbz_realms.mapgen(minp, maxp, seed, settings, realm)
     math.randomseed(seed)
     for _ = 1, 3 do
         math.random()
@@ -317,7 +317,7 @@ function sbz_realms.mapgen(minp, maxp, seed, settings)
     vm:set_data(data)
     vm:calc_lighting()
     vm:write_to_map(true)
-    sbz_realms.update_map_features(minp, maxp)
+    sbz_realms.update_map_features(minp, maxp, realm)
 end
 
 function sbz_realms.update_map_features(pos, maxpos, realm)
