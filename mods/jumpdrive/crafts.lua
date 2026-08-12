@@ -56,3 +56,18 @@ do -- Fleet Controller recipe scope
         },
     })
 end
+
+do -- Jumpdrive Remote recipe scope
+    local Remote = "jumpdrive:remote"
+    local WC = "sbz_resources:warp_crystal"
+    local LC = "sbz_resources:lua_chip"
+    local Wo = "sbz_resources:wormhole"
+    core.register_craft({
+        output = Remote,
+        recipe = {
+            { WC, WC, WC },
+            { LC, Wo, LC },
+            { WC, WC, WC },
+        },
+    })
+end

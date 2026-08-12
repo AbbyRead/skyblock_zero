@@ -164,6 +164,11 @@ jumpdrive.execute_jump = function(pos, player)
     -- actual move
     jumpdrive.move(source_pos1, source_pos2, target_pos1, target_pos2)
 
+    -- keep remotes linked to things that moved with the jump
+    if jumpdrive.remote and jumpdrive.remote.update_linked then
+        jumpdrive.remote.update_linked(source_pos1, source_pos2, vector.subtract(targetPos, pos))
+    end
+
     local t1 = core.get_us_time()
     local time_micros = t1 - t0
 

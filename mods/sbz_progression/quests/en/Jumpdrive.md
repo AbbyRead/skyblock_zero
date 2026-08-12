@@ -84,3 +84,19 @@ Warning: Make sure to ALWAYS press "show" before jump... you don't want one of y
 ### Meta
 
 Requires: qid_jumpdrive_backbone
+
+## Jumpdrive Remote
+### ID: qid_jumpdrive_remote
+
+### Text
+
+So, I imagine you want to control your jumpdrive without having to stand next to it... well, look no further!  
+Link the remote to a jumpdrive or fleet controller by holding aux1 and clicking it.  
+Left click with the remote to set the jump target to the pointed node, or to your own position if you point at nothing.  
+Sneak + left click a node within the jump radius to select it as an anchor: the jump will be offset, so the anchor ends up at your selected position.  
+Right click the remote to open the linked jumpdrive's interface from anywhere.  
+Hold the remote and sneak to highlight the linked jumpdrive and the anchor.
+
+### Meta
+
+Requires: qid_the_jumpdrive_engine, qid_wormhole

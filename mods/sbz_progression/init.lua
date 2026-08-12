@@ -138,6 +138,7 @@ local achievement_table = {
     ["jumpdrive:backbone"] = "qid_jumpdrive_backbone",
     ["jumpdrive:fleet_controller"] = "qid_jumpdrive_fleet_controller",
     ["jumpdrive:engine"] = "qid_the_jumpdrive_engine",
+    ["jumpdrive:remote"] = "qid_jumpdrive_remote",
     ["jumpdrive:warp_device"] = "qid_warp_device",
     ["jumpdrive:station"] = "qid_jumpdrive_stations",
 

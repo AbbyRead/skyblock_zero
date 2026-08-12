@@ -13,6 +13,7 @@ Original mod. <https://github.com/mt-mods/jumpdrive>
 Modifications for Skyblock: Zero. <https://github.com/ChefZander/skyblock_zero/tree/master/mods/jumpdrive>
 - Copyright (C) 2024-2025 TheEt1234. GPL-3.0-or-later.
 - Copyright (C) 2025. ChefZander. GPL-3.0-or-later.
+- Copyright (C) 2026 Jane Juice. GPL-3.0-or-later.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -42,6 +43,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/jumpdrive_fleet_controller.png`
 - Original mod asset. copyright (C) 2022 Jeremy#2233 / Purple#2916. CC BY-SA 4.0. <https://github.com/mt-mods/jumpdrive/blob/6ee1d09c6b70ec0c34915eb67846f037f6da9e28/textures/jumpdrive_fleet_controller.png>
 - Derivative asset for Skyblock: Zero. Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+
+`textures/jumpdrive_remote.png` Copyright (C) 2026 Jane Juice. CC BY-SA 4.0.
 
 `textures/jumpdrive_station.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 

@@ -52,6 +52,9 @@ dofile(MP .. "/fleet/fleet_logic.lua")
 dofile(MP .. "/fleet/fleet_controller.lua")
 dofile(MP .. "/fleet/fleet_formspec.lua")
 
+-- remote
+dofile(MP .. "/remote.lua")
+
 -- blacklist nodes
 dofile(MP .. "/blacklist.lua")
 dofile(MP .. "/station.lua")
