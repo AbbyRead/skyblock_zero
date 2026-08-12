@@ -73,7 +73,7 @@ function api.try_purchase(player, shop, i)
     end
 
     local reason = api.get_purchase_fail_reason(player, shop, i)
-    core.chat_send_player(player, (S("Cannot exchange: %s")):format(reason))
+    core.chat_send_player(player:get_player_name(), (S("Cannot exchange: %s")):format(reason))
 
     if reason == S("Shop is sold out") then
         api.on_shop_empty(player, shop, i)
