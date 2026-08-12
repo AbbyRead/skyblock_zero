@@ -67,7 +67,7 @@ core.register_node(
             return dir.y > 0
         end,
         recycle_into = "sbz_resources:matter_dust 2",
-          -- 2 blobs = 8 platforms; 1/4 blobs per platform; 1 blob = 8 dust; 8 dust / 4 = 2
+        -- 2 blobs = 8 platforms; 1/4 blobs per platform; 1 blob = 8 dust; 8 dust / 4 = 2
         recycle_type = "crushing", -- to match the blob's crushing requirement
     })
 )
@@ -181,7 +181,7 @@ core.register_node(
             core.sound_play("invertedstep", { pos = pos, gain = 1.0 })
         end,
         recycle_into = "sbz_resources:antimatter_dust 2",
-          -- 2 blobs = 8 platforms; 1/4 blobs per platform; 1 blob = 8 dust; 8 dust / 4 = 2
+        -- 2 blobs = 8 platforms; 1/4 blobs per platform; 1 blob = 8 dust; 8 dust / 4 = 2
         recycle_type = "crushing", -- to match the blob's crushing requirement
     })
 )
@@ -256,7 +256,7 @@ core.register_node(
         groups = { matter = 1, moss_growable = 1, charged = 1 },
         walkable = true,
         sounds = sbz_audio.matter(),
-        recycle_into = "sbz_resources:pebble 8"
+        recycle_into = "sbz_resources:pebble 8",
     })
 )
 
@@ -283,7 +283,7 @@ core.register_node("sbz_resources:reinforced_matter", {
     walkable = true,
     sounds = sbz_audio.matter(),
     recycle_into = "sbz_resources:matter_dust 16",
-      -- 2 blobs = 8 platforms means 1 blob per 4 platforms; 2 blobs is 16 dust
+    -- 2 blobs = 8 platforms means 1 blob per 4 platforms; 2 blobs is 16 dust
     recycle_type = "crushing",
 })
 
@@ -311,7 +311,7 @@ core.register_node("sbz_resources:reinforced_antimatter", {
     walkable = true,
     sounds = sbz_audio.antimatter(),
     recycle_into = "sbz_resources:antimatter_dust 16",
-      -- 2 blobs = 8 platforms means 1 blob per 4 platforms; 2 blobs is 16 dust
+    -- 2 blobs = 8 platforms means 1 blob per 4 platforms; 2 blobs is 16 dust
     recycle_type = "crushing",
 })
 
@@ -418,7 +418,7 @@ core.register_node("sbz_resources:reinf_emittrium_glass", {
     use_texture_alpha = "clip",
     paramtype = "light",
     sunlight_propagates = true,
-    groups = { matter = 1, transparent = 1},
+    groups = { matter = 1, transparent = 1 },
     sounds = sbz_audio.glass(),
 })
 
@@ -492,22 +492,6 @@ do -- Colorium Floor recipe scope
     })
 end
 
-core.register_node(
-    "sbz_resources:colorium_floor",
-    unifieddyes.def({
-        description = S("Colorium Floor"),
-        drawtype = "glasslike_framed_optional",
-        tiles = { "colorium_floor.png", "colorium_floor_center.png" },
-        use_texture_alpha = "clip",
-        paramtype = "light",
-        sunlight_propagates = true,
-        light_source = 14,
-        groups = { matter = 1, transparent = 1, explody = 100, charged = 1 },
-        sounds = sbz_audio.glass(),
-        info_extra = S("Recipe requires cleargrass but it returns it back once you've crafted with it."),
-    })
-)
-
 do -- Clear Colorium Glass recipe scope
     local Clear_Colorium_Glass = "sbz_resources:clear_colorium_glass"
     local amount = 8
@@ -527,8 +511,8 @@ core.register_node(
     "sbz_resources:colorium_floor",
     unifieddyes.def({
         description = S("Colorium Floor"),
-        drawtype = "glasslike_framed_optional",
-        tiles = { "colorium_floor.png" },
+        drawtype = "glasslike_framed",
+        tiles = { "colorium_floor.png", "colorium_floor_center.png" },
         inner_tiles = {
             "colorium_floor_inner.png",
             "colorium_floor_inner.png",
@@ -614,7 +598,7 @@ do -- Compressed Core Dust recipe scope
             CD, CD, CD, CD,
             CD, CD, CD, CD,
         },
-        sbz_sub_blocks.register(Compressed_Core_Dust)
+        sbz_sub_blocks.register(Compressed_Core_Dust),
     })
 end
 
