@@ -165,6 +165,7 @@ function fluid_transport.assemble_network(start_pos, frompos)
             end)
         end
     end
+    sbz_api.vm_abort()
     return net_id
 end
 
@@ -590,12 +591,12 @@ sbz_api.register_stateful_machine("sbz_power:fluid_capturer", {
 core.register_lbm({
     label = "Upgrade legacy fluid capturer param2",
     name = "sbz_power:update_fluid_capturer_param2",
-    nodenames = {"sbz_power:fluid_capturer_off", "sbz_power:fluid_capturer_on"},
+    nodenames = { "sbz_power:fluid_capturer_off", "sbz_power:fluid_capturer_on" },
     run_at_every_load = false,
     action = function(pos, node, dtime_s)
-		node.param2 = 1
-		core.set_node(pos, node)
-	end,
+        node.param2 = 1
+        core.set_node(pos, node)
+    end,
 })
 
 do -- Fluid Capturer recipe scope

@@ -597,6 +597,7 @@ function sbz_api.switching_station_tick(start_pos)
     network.demand = demand
     network.battery_max = battery_max
     network.profiler = profiler
+    sbz_api.vm_abort()
     return true
 end
 
@@ -637,8 +638,10 @@ end
 
 local function profiler_formspec(pos, username)
     local net = get_network(pos)
-    if not net then return end
-    if net.dirty then return end
+    if not net then
+        core.chat_send_player(username, S("The switching station has not found its network yet, try again in a moment"))
+        return
+    end
     if not net.profiler then return end
     core.chat_send_player(username, S("[Switching Station] Network ID: ") .. dump(sbz_api.pos2network[h(pos)])) -- use: detect if the network has changed
     local fs = [[
@@ -802,6 +805,25 @@ mesecon.register_on_mvps_move(function(moved_nodes)
         elseif touched_nodes[hash(oldpos)] then
             touched_nodes[hash(pos)] = touched_nodes[hash(oldpos)]
             touched_nodes[hash(oldpos)] = nil
+        end
+    end
+end)
+
+-- A jumpdrive teleports nodes without firing on_construct/on_destruct, so the
+-- cached networks are not invalidated and a station landing on a vacated site
+-- would adopt the stale network (wrong members, "No network found", no power).
+-- Mark the affected networks dirty so the owning station's tick reassembles
+-- them from the world (the reassembly rebuilds every mapping it reaches).
+mesecon.register_on_mvps_move(function(moved_nodes)
+    for i = 1, #moved_nodes do
+        local moved_node = moved_nodes[i]
+        local oldh = hash(moved_node.oldpos)
+        local net = get_network(moved_node.pos)
+        if net then
+            net.dirty = true
+        else
+            local old_net_id = pos2network[oldh]
+            if old_net_id and networks[old_net_id] then networks[old_net_id].dirty = true end
         end
     end
 end)
@@ -1072,7 +1094,9 @@ sbz_api.make_network_visible = function(p1, p2, net)
 end
 
 core.register_chatcommand("teleport_to_laggiest_switching_station", {
-    description = S("Teleports to the laggiest switching station, useful to diagnose issues with skyblock zero on multiplayer."),
+    description = S(
+        "Teleports to the laggiest switching station, useful to diagnose issues with skyblock zero on multiplayer."
+    ),
     privs = { ["server"] = true },
     func = function(name, param)
         local pos = nil
