@@ -112,6 +112,9 @@ core.register_globalstep(function(dtime)
                 deactivate_super_jetpack(player, real_player)
             end
             if super_jetpack_item:get_wear() >= 65535 then deactivate_super_jetpack(player, real_player) end
+            if sbz_api.no_fly_list[player] then
+                if sbz_api.no_fly_list[player] == true then deactivate_super_jetpack(player, real_player) end
+            end
 
             local controls = real_player:get_player_control()
 
