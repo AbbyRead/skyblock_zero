@@ -137,7 +137,6 @@ function fluid_transport.assemble_network(start_pos, frompos)
     } -- a simple array of machines, beautiful really
     -- realistically, a dirty = true scenario should never happen, but who knows what i will do in the future
     local net = networks[net_id]
-    sbz_api.vm_begin()
     local seen = {}
     local h = core.hash_node_position
     local queue = Queue.new()
@@ -165,7 +164,6 @@ function fluid_transport.assemble_network(start_pos, frompos)
             end)
         end
     end
-    sbz_api.vm_abort()
     return net_id
 end
 
@@ -178,7 +176,7 @@ function fluid_transport.pump(start_pos, liquid_stack, frompos)
 
     local abort = false
     for _, current_pos in ipairs(net) do
-        local node = (sbz_api.get_node_force(current_pos) or {}).name
+        local node = (sbz_api.get_or_load_node(current_pos) or {}).name
 
         local meta = core.get_meta(current_pos)
         local liquid_inventory = core.deserialize(meta:get_string("liquid_inv"))
@@ -222,15 +220,15 @@ sbz_api.register_stateful_machine("sbz_power:pump", {
             meta:set_string("infotext", S("Not enough power"))
             return PUMP_CONSUMPTION, false
         else
-            node = sbz_api.get_node_force(pos)
+            node = sbz_api.get_or_load_node(pos)
             if not node then return 0 end
             local dir = pipeworks.facedir_to_right_dir(node.param2)
 
             local frompos = vector.subtract(pos, dir)
             local topos = vector.add(pos, dir)
 
-            local fromnode = (sbz_api.get_node_force(frompos) or {}).name or ""
-            local tonode = (sbz_api.get_node_force(topos) or {}).name or ""
+            local fromnode = (sbz_api.get_or_load_node(frompos) or {}).name or ""
+            local tonode = (sbz_api.get_or_load_node(topos) or {}).name or ""
 
             if core.get_item_group(fromnode, "fluid_pipe_stores") < 1 then
                 meta:set_string("infotext", S("Can't pull from that node"))
@@ -373,7 +371,7 @@ sbz_api.register_stateful_machine("sbz_power:creative_pump", {
     end,
 
     action = function(pos, node, meta, supply, demand)
-        node = sbz_api.get_node_force(pos)
+        node = sbz_api.get_or_load_node(pos)
         if not node then return 0 end
 
         if meta:get_int("is_open") == 0 then
@@ -383,7 +381,7 @@ sbz_api.register_stateful_machine("sbz_power:creative_pump", {
 
         local dir = pipeworks.facedir_to_right_dir(node.param2)
         local topos = vector.add(pos, dir)
-        local tonode = (sbz_api.get_node_force(topos) or {}).name or ""
+        local tonode = (sbz_api.get_or_load_node(topos) or {}).name or ""
 
         if core.get_item_group(tonode, "fluid_pipe_connects") < 1 then
             meta:set_string("infotext", S("Can't push to that node"))

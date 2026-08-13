@@ -597,7 +597,6 @@ function sbz_api.switching_station_tick(start_pos)
     network.demand = demand
     network.battery_max = battery_max
     network.profiler = profiler
-    sbz_api.vm_abort()
     return true
 end
 
@@ -737,7 +736,7 @@ end
 
 sbz_api.switching_station_globalstep = function(dtime)
     if not sbz_api.enable_switching_station_globalstep then return end
-    local getnode = not unload_switching_stations and sbz_api.get_node_force or core.get_node
+    local getnode = not unload_switching_stations and sbz_api.get_or_load_node or core.get_node
     -- local getnode = core.get_node
     local swcount = 0
 
