@@ -312,7 +312,13 @@ function drawers.register_drawer(name, def)
             top = 1,
             bottom = 1,
         }
-        def.after_place_node = pipeworks.after_place
+        def.after_place_node = function(pos, placer, itemstack, pointed_thing)
+            pipeworks.after_place(pos, placer, itemstack, pointed_thing)
+            local node = core.get_node(pos)
+            sbz_api.collect_dropped_items(pos, function(stack)
+                return drawers.drawer_insert_object_from_tube(pos, node, stack)
+            end)
+        end
         def.after_dig_node = pipeworks.after_dig
 
         def.tube.return_input_invref = function(pos, node, dir, owner)

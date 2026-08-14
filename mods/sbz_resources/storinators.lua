@@ -99,7 +99,14 @@ local function register_storinator(added_name, def)
 
             def_copy.drop = dropname
             def_copy.after_dig_node = pipeworks.after_dig
-            def_copy.after_place_node = pipeworks.after_place
+            def_copy.after_place_node = function(pos, placer, itemstack, pointed_thing)
+                pipeworks.after_place(pos, placer, itemstack, pointed_thing)
+                local inv = core.get_meta(pos):get_inventory()
+                sbz_api.collect_dropped_items(pos, function(stack)
+                    return inv:add_item("main", stack)
+                end)
+                update_node_texture(pos)
+            end
             def_copy.input_inv = "main"
             def_copy.output_inv = "main"
             -- def_copy.sounds = sbz_audio.machine()

@@ -443,6 +443,31 @@ end
 
 sbz_api.is_air = is_air
 
+-- Feed dropped item entities overlapping the node cell at pos to insert_fn,
+-- which must return the leftover stack (or nil if it took everything).
+-- Leftovers are dropped back at a nearby air spot so nothing is lost.
+function sbz_api.collect_dropped_items(pos, insert_fn)
+    local padding = 0.05
+    local min_pos = vector.subtract(pos, 0.5 + padding)
+    local max_pos = vector.add(pos, 0.5 + padding)
+    for _, obj in pairs(core.get_objects_in_area(min_pos, max_pos)) do
+        local entity = obj:get_luaentity()
+        if entity and entity.name == "__builtin:item" then
+            local itemstring = entity.itemstring
+            if itemstring ~= "" then
+                local leftover = insert_fn(ItemStack(itemstring))
+                entity.itemstring = ""
+                if leftover and not leftover:is_empty() then
+                    local drop_pos = core.find_node_near(pos, 1, { "air" }, false)
+                        or vector.offset(pos, 0, 1, 0)
+                    core.item_drop(leftover, nil, drop_pos)
+                end
+            end
+            obj:remove()
+        end
+    end
+end
+
 -- Use this for on_place functions if you want the pointed node's on_rightclick to take precedence,
 -- like it is the case when placing a normal node that has no on_place definition.
 -- (Should be used if you don't do something with the under node, e.g. when only placing a node above.)
