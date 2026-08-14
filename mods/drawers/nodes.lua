@@ -44,7 +44,7 @@ drawers.register_drawer("drawers:drawer", {
     tiles1 = drawers.node_tiles_front_other("drawers_matter_front_1.png", "drawers_matter.png"),
     tiles2 = drawers.node_tiles_front_other("drawers_matter_front_2.png", "drawers_matter.png"),
     tiles4 = drawers.node_tiles_front_other("drawers_matter_front_4.png", "drawers_matter.png"),
-    groups = { matter = 1, oddly_breakable_by_hand = 2 },
+    groups = { matter = 1 },
     sounds = {
         footstep = { name = "gen_wump_wood", gain = 0.3, pitch = 0.5 },
         dig = { name = "foley_wood_thud_shallow", gain = 0.6, pitch = 0.8 },
