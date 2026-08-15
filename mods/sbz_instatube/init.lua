@@ -321,7 +321,141 @@ local function get_dispatch(network, item_name, pos, ordering)
     return machines, math.random(len) -- randomized
 end
 
+-- Performance instrumentation, see /instatube_stats. While disabled `stats`
+-- is nil, so the hot paths below has a very small cost (in theory).
+
+local stats -- the collected data, nil while profiling is off
+local stats_saved -- data retained while profiling is off, restored on `on`
+instatube.stats = stats
+
+local function new_stats()
+    return {
+        since = core.get_us_time(),
+        insert_calls = 0,
+        insert_us = 0,
+        insert_max_us = 0,
+        insert_items = 0,
+        insert_back = 0,
+        insert_accepted_calls = 0,
+        insert_accepted_us = 0,
+        insert_rejected_calls = 0,
+        insert_rejected_us = 0,
+        creations = 0,
+        can_insert_calls = 0,
+        can_insert_us = 0,
+        can_insert_max_us = 0,
+        can_insert_accepts = 0,
+        can_insert_rejects = 0,
+        by_ordering = {},
+        by_name = {},
+        by_net = {},
+    }
+end
+
+local function stats_avg(calls, us)
+    if calls == 0 then return 0 end
+    return math.floor(us / calls)
+end
+
+local function record_insert(s, t0, net_id, net_existed, in_items, in_name, ret, ordering)
+    local us = core.get_us_time() - t0
+    local ret_items = ret:get_count()
+    local ord = ordering or "default"
+
+    s.insert_calls = s.insert_calls + 1
+    s.insert_us = s.insert_us + us
+    s.insert_items = s.insert_items + in_items
+    s.insert_back = s.insert_back + ret_items
+    if not net_existed then s.creations = s.creations + 1 end
+    if ret_items < in_items then
+        s.insert_accepted_calls = s.insert_accepted_calls + 1
+        s.insert_accepted_us = s.insert_accepted_us + us
+    else
+        s.insert_rejected_calls = s.insert_rejected_calls + 1
+        s.insert_rejected_us = s.insert_rejected_us + us
+    end
+    if us > s.insert_max_us then
+        s.insert_max_us = us
+        s.max_detail = {
+            name = in_name,
+            items = in_items,
+            ord = ord,
+            net_existed = net_existed,
+        }
+    end
+
+    local entry = s.by_ordering[ord]
+    if not entry then
+        entry = { calls = 0, us = 0 }
+        s.by_ordering[ord] = entry
+    end
+    entry.calls = entry.calls + 1
+    entry.us = entry.us + us
+
+    local bin = s.by_name[in_name]
+    if not bin then
+        bin = { calls = 0, items = 0, back = 0 }
+        s.by_name[in_name] = bin
+    end
+    bin.calls = bin.calls + 1
+    bin.items = bin.items + in_items
+    bin.back = bin.back + ret_items
+
+    local net = s.by_net[net_id]
+    if not net then
+        net = {
+            calls = 0,
+            us = 0,
+            max_us = 0,
+            items = 0,
+            back = 0,
+            accepted_calls = 0,
+            rejected_calls = 0,
+            creates = 0,
+            top_name = nil,
+            top_items = 0,
+        }
+        s.by_net[net_id] = net
+    end
+    net.calls = net.calls + 1
+    net.us = net.us + us
+    net.items = net.items + in_items
+    net.back = net.back + ret_items
+    if ret_items < in_items then
+        net.accepted_calls = net.accepted_calls + 1
+    else
+        net.rejected_calls = net.rejected_calls + 1
+    end
+    if not net_existed then net.creates = net.creates + 1 end
+    if in_items > net.top_items then
+        net.top_items = in_items
+        net.top_name = in_name
+    end
+    if us > net.max_us then net.max_us = us end
+end
+
+local function record_can_insert(s, t0, accepted)
+    local us = core.get_us_time() - t0
+    s.can_insert_calls = s.can_insert_calls + 1
+    s.can_insert_us = s.can_insert_us + us
+    if us > s.can_insert_max_us then s.can_insert_max_us = us end
+    if accepted then
+        s.can_insert_accepts = s.can_insert_accepts + 1
+    else
+        s.can_insert_rejects = s.can_insert_rejects + 1
+    end
+end
+
 local instatube_insert_object = function(pos, _, stack, _, owner, ordering)
+    local s = stats
+    local t0
+    local in_items, in_name, net_existed
+    if s then
+        t0 = core.get_us_time()
+        in_items = stack:get_count()
+        in_name = stack:get_name()
+        net_existed = instatube.networks[instatubes_net_id[hash(pos)]] ~= nil
+    end
     local net_id = instatubes_net_id[hash(pos)]
     local network = instatube.networks[net_id]
     if not network then
@@ -369,14 +503,19 @@ local instatube_insert_object = function(pos, _, stack, _, owner, ordering)
             end
         end
     end
+    if s then record_insert(s, t0, net_id, net_existed, in_items, in_name, stack, ordering) end
     return stack
 end
 instatube.insert_object = instatube_insert_object
 
 local function instatube_can_insert(pos, node, stack, vel, owner)
+    local s = stats
+    local t0
+    if s then t0 = core.get_us_time() end
     local net_id = instatubes_net_id[hash(pos)]
     local network = instatube.networks[net_id]
     if not network then
+        if s then record_can_insert(s, t0, true) end
         return true -- the network is created when the item arrives
     end
     local machines = get_dispatch(network, stack:get_name(), pos)
@@ -388,10 +527,12 @@ local function instatube_can_insert(pos, node, stack, vel, owner)
                 not machine.tube.can_insert
                 or machine.tube.can_insert(mpos, machine.node, stack, { x = 0, y = 0, z = 0, speed = 1 }, owner)
             then
+                if s then record_can_insert(s, t0, true) end
                 return true
             end
         end
     end
+    if s then record_can_insert(s, t0, false) end
     return false
 end
 instatube.can_insert = instatube_can_insert
@@ -1090,6 +1231,95 @@ end
 
 local fsdata = {}
 
+local function pad_profile_lines(lines)
+    for i = #lines + 1, 7 do
+        lines[i] = ""
+    end
+    return lines
+end
+
+local function network_profile_lines(chosen_net_id, chosen_net)
+    local machines = chosen_net.machines or {}
+    local generic = chosen_net.generic or {}
+    local by_item = chosen_net.by_item or {}
+    local buckets = 0
+    for _ in pairs(by_item) do
+        buckets = buckets + 1
+    end
+    local filtered = #machines - #generic
+
+    local static = {}
+    local tally = {}
+    for _, m in ipairs(machines) do
+        local name = m.node.name
+        tally[name] = (tally[name] or 0) + 1
+    end
+    local best_name, best_count
+    for name, count in pairs(tally) do
+        if not best_count or count > best_count then
+            best_name, best_count = name, count
+        end
+    end
+    if best_name then table.insert(static, S("Most common machine: @1 (x@2)", best_name, tostring(best_count))) end
+    table.insert(static, S("@1 of @2 machines have item filters", tostring(filtered), tostring(#machines)))
+
+    local lines = {
+        S(
+            "Network @1 - @2 machines, @3 generic, @4 item types",
+            tostring(chosen_net_id),
+            tostring(#machines),
+            tostring(#generic),
+            tostring(buckets)
+        ),
+    }
+
+    if not stats then
+        table.insert(static, 1, S("Profiling off - use /instatube_stats on for timing"))
+    else
+        local net = stats.by_net[chosen_net_id]
+        if not net or net.calls == 0 then
+            table.insert(lines, S("No profile data for this network yet"))
+        else
+            table.insert(
+                lines,
+                S(
+                    "@1 calls, @2 us total (@3 us avg, @4 us max)",
+                    tostring(net.calls),
+                    tostring(net.us),
+                    stats_avg(net.calls, net.us),
+                    tostring(net.max_us)
+                )
+            )
+            local delivered = 0
+            if net.items > 0 then delivered = math.floor((net.items - net.back) * 100 / net.items) end
+            table.insert(
+                lines,
+                S(
+                    "@1 items in, @2 items back (@3% delivered)",
+                    tostring(net.items),
+                    tostring(net.back),
+                    tostring(delivered)
+                )
+            )
+            table.insert(lines, S("Top item: @1 (x@2)", net.top_name or "?", tostring(net.top_items)))
+            table.insert(
+                lines,
+                S(
+                    "@1 accepted calls of @2 (@3%), @4 network creates",
+                    tostring(net.accepted_calls),
+                    tostring(net.calls),
+                    tostring(net.calls > 0 and math.floor(net.accepted_calls * 100 / net.calls) or 0),
+                    tostring(net.creates)
+                )
+            )
+        end
+    end
+    for _, line in ipairs(static) do
+        table.insert(lines, line)
+    end
+    return pad_profile_lines(lines)
+end
+
 local function display_formspec(username)
     local chosen_net_id = fsdata[username].chosen_net
     if not chosen_net_id then
@@ -1103,12 +1333,19 @@ local function display_formspec(username)
     end
     local fs = [[
 formspec_version[7]
-size[10,11]
+size[13,13]
 label[0,0.5;Select Network:]
-dropdown[5,0.25;5,0.5;nets;%s;%s;false]
+dropdown[8,0.25;5,0.5;nets;%s;%s;false]
 tablecolumns[text;text;text]
-table[0,1;10,9;machines;Type,Position,Priority,%s;1]
-button_exit[0,10;10,1;exit;Exit]
+table[0,1;13,9;machines;Type,Position,Priority,%s;1]
+label[0,10.50;%s]
+label[0,10.70;%s]
+label[0,10.90;%s]
+label[0,11.10;%s]
+label[0,11.30;%s]
+label[0,11.50;%s]
+label[0,11.70;%s]
+button_exit[0,12;13,1;exit;Exit]
 ]]
     local netpos = fsdata[username].pos
     local nets_at_pos = pos2network[hash(netpos)]
@@ -1134,18 +1371,51 @@ button_exit[0,10;10,1;exit;Exit]
         table_text[#table_text + 1] = core.formspec_escape(vector.to_string(v.pos))
         table_text[#table_text + 1] = v.priority
     end
-    fs = string.format(fs, table.concat(dropdown_text, ","), dropdown_id, table.concat(table_text, ","))
+    local profile_lines = network_profile_lines(chosen_net_id, chosen_net)
+    fs = string.format(
+        fs,
+        table.concat(dropdown_text, ","),
+        dropdown_id,
+        table.concat(table_text, ","),
+        profile_lines[1],
+        profile_lines[2],
+        profile_lines[3],
+        profile_lines[4],
+        profile_lines[5],
+        profile_lines[6],
+        profile_lines[7]
+    )
     core.show_formspec(username, "sbz_instatube:dbg_tool_fs", fs)
 end
 
 core.register_on_player_receive_fields(function(player, formname, fields)
     local username = player:get_player_name()
     if formname == "sbz_instatube:dbg_tool_fs" and fsdata[username] then
-        if fields.nets and not fields.quit and not fields.exit then
+        if fields.machines and not fields.quit and not fields.exit then
+            local event = core.explode_table_event(fields.machines)
+            if event.type == "CHG" or event.type == "DCL" then
+                local row = event.row
+                local chosen_net = instatube.networks[fsdata[username].chosen_net]
+                local machine = chosen_net and chosen_net.machines[row]
+                if machine and sbz_api.set_waypoint then
+                    local waypoint_id = sbz_api.set_waypoint(machine.pos, {
+                        name = machine.node.name,
+                        dist = 0,
+                        max_dist = 1000,
+                        precision = 0,
+                        image = "instatube_debug_tool.png",
+                    })
+                    core.after(20, function()
+                        sbz_api.remove_waypoint(waypoint_id)
+                    end)
+                end
+            end
+        elseif fields.nets and not fields.quit and not fields.exit then
             local net_id = tonumber(fields.nets)
-            if not net_id then return end
-            fsdata[username].chosen_net = net_id
-            display_formspec(username)
+            if net_id and net_id ~= fsdata[username].chosen_net then
+                fsdata[username].chosen_net = net_id
+                display_formspec(username)
+            end
         end
     end
 end)
@@ -1188,4 +1458,169 @@ core.register_craft({
     type = "shapeless",
     output = "sbz_instatube:dbg_tool",
     recipe = { "sbz_screwdriver:screwdriver", "sbz_instatube:instant_tube" },
+})
+
+core.register_chatcommand("instatube_stats", {
+    description = S("Show instatube performance stats; /instatube_stats on|off|reset"),
+    privs = { ["server"] = true },
+    func = function(name, param)
+        if param == "on" then
+            if not stats then stats = stats_saved or new_stats() end
+            return true, S("Instatube stats collection enabled")
+        elseif param == "off" then
+            if stats then
+                stats_saved = stats
+                stats = nil
+            end
+            return true, S("Instatube stats collection disabled")
+        elseif param == "reset" then
+            if stats then
+                stats = new_stats()
+            elseif stats_saved then
+                stats_saved = new_stats()
+            end
+            return true, S("Instatube stats reset")
+        end
+
+        if not stats then return true, S("Instatube stats collection is off; use /instatube_stats on") end
+
+        local out = {}
+        table.insert(out, S("--- Instatube stats ---"))
+        table.insert(out, S("@1s elapsed", string.format("%.1f", (core.get_us_time() - stats.since) / 1e6)))
+        table.insert(out, "")
+        table.insert(
+            out,
+            S(
+                "insert_object: @1 calls, @2 items in, @3 items back, @4 us total, @5 us avg, @6 us max",
+                tostring(stats.insert_calls),
+                tostring(stats.insert_items),
+                tostring(stats.insert_back),
+                tostring(stats.insert_us),
+                stats_avg(stats.insert_calls, stats.insert_us),
+                tostring(stats.insert_max_us)
+            )
+        )
+        if stats.max_detail then
+            table.insert(
+                out,
+                "  max: "
+                    .. stats.max_detail.name
+                    .. " x"
+                    .. tostring(stats.max_detail.items)
+                    .. " ("
+                    .. stats.max_detail.ord
+                    .. ", net_existed="
+                    .. tostring(stats.max_detail.net_existed)
+                    .. ")"
+            )
+        end
+        for _, ord in ipairs({ "default", "cycle", "randomized" }) do
+            local entry = stats.by_ordering[ord]
+            if entry and entry.calls > 0 then
+                table.insert(
+                    out,
+                    "  "
+                        .. ord
+                        .. ": "
+                        .. tostring(entry.calls)
+                        .. " calls, "
+                        .. tostring(entry.us)
+                        .. " us ("
+                        .. stats_avg(entry.calls, entry.us)
+                        .. " us avg)"
+                )
+            end
+        end
+        table.insert(out, "")
+        table.insert(
+            out,
+            S(
+                "accepted: @1 calls, @2 us avg | rejected: @3 calls, @4 us avg",
+                tostring(stats.insert_accepted_calls),
+                stats_avg(stats.insert_accepted_calls, stats.insert_accepted_us),
+                tostring(stats.insert_rejected_calls),
+                stats_avg(stats.insert_rejected_calls, stats.insert_rejected_us)
+            )
+        )
+        local top = {}
+        for name, bin in pairs(stats.by_name) do
+            if bin.back > 0 then
+                table.insert(top, { name = name, back = bin.back, items = bin.items, calls = bin.calls })
+            end
+        end
+        table.sort(top, function(a, b)
+            return a.back > b.back
+        end)
+        for i = 1, math.min(5, #top) do
+            local t = top[i]
+            table.insert(
+                out,
+                "  reject "
+                    .. t.name
+                    .. ": "
+                    .. tostring(t.back)
+                    .. " of "
+                    .. tostring(t.items)
+                    .. " items back ("
+                    .. tostring(t.calls)
+                    .. " calls)"
+            )
+        end
+        table.insert(out, "")
+        table.insert(
+            out,
+            S(
+                "can_insert: @1 calls, @2 accepts, @3 rejects, @4 us total, @5 us avg, @6 us max",
+                tostring(stats.can_insert_calls),
+                tostring(stats.can_insert_accepts),
+                tostring(stats.can_insert_rejects),
+                tostring(stats.can_insert_us),
+                stats_avg(stats.can_insert_calls, stats.can_insert_us),
+                tostring(stats.can_insert_max_us)
+            )
+        )
+        table.insert(out, "")
+
+        local netlines = {}
+        for net_id, net in pairs(stats.by_net) do
+            local network = instatube.networks[net_id]
+            if network then
+                local buckets = 0
+                for _ in pairs(network.by_item) do
+                    buckets = buckets + 1
+                end
+                local parts = {
+                    S("net @1", tostring(net_id)),
+                    S("machines=@1", tostring(#network.machines)),
+                    S("generic=@1", tostring(#network.generic)),
+                    S("buckets=@1", tostring(buckets)),
+                }
+                if net.calls > 0 then
+                    table.insert(
+                        parts,
+                        S(
+                            "@1 calls, @2 us (@3 us avg, @4 us max, @5 creates)",
+                            tostring(net.calls),
+                            tostring(net.us),
+                            stats_avg(net.calls, net.us),
+                            tostring(net.max_us),
+                            tostring(net.creates)
+                        )
+                    )
+                end
+                table.insert(netlines, { us = net.us, text = table.concat(parts, ", ") })
+            end
+        end
+        table.sort(netlines, function(a, b)
+            return a.us > b.us
+        end)
+        table.insert(out, S("networks with activity: @1", tostring(#netlines)))
+        local cap = math.min(25, #netlines)
+        for i = 1, cap do
+            table.insert(out, "  " .. netlines[i].text)
+        end
+        if #netlines > cap then table.insert(out, S("... and @1 more", tostring(#netlines - cap))) end
+
+        return true, table.concat(out, "\n")
+    end,
 })
