@@ -13,17 +13,9 @@ local function get_next_network_id()
     return max_net_id
 end
 
-local function add_to_pos2network(pos, net)
-    local p2n = pos2network[core.hash_node_position(pos)]
-    if p2n then
-        p2n[#p2n + 1] = net
-    else
-        pos2network[core.hash_node_position(pos)] = { net }
-    end
-end
-
 instatube.special_insert_logic = {} -- table<nodename, function>, changes if network takes a path
 instatube.special_filter_logic = {} -- table<nodename, function>, different in that it accepts the stack as an argument
+instatube.special_filter_accepts = {} -- table<nodename, function>, returns the item names a filter accepts, used to bucket machines by item type
 instatube.special_priority = {}
 local special_insert_logic = instatube.special_insert_logic
 local regnodes = core.registered_nodes
@@ -42,11 +34,23 @@ local wallmounted_to_dir = {
 }
 
 local function iter_around(pos, rope, filter_logic, added_priority, seen, net_id)
-    --add_to_pos2network(pos, net_id)
     local hpos = core.hash_node_position(pos)
     local p2n = pos2network[hpos]
     if p2n then
-        p2n[#p2n + 1] = net_id
+        -- prune dead network ids and drop duplicates, networks are rebuilt in
+        -- place, so without this the ids here would pile up over time
+        local live = {}
+        local found = false
+        for i = 1, #p2n do
+            local id = p2n[i]
+            if id == net_id then
+                found = true
+            elseif instatube.networks[id] then
+                live[#live + 1] = id
+            end
+        end
+        if not found then live[#live + 1] = net_id end
+        pos2network[hpos] = live
     else
         pos2network[hpos] = { net_id }
     end
@@ -65,6 +69,75 @@ local function iter_around(pos, rope, filter_logic, added_priority, seen, net_id
         end
     end
     return rope
+end
+
+local function sort_by_priority(a, b)
+    return a.priority > b.priority
+end
+
+-- The set of item names a machine's filter path can accept, nil if it could
+-- accept anything (no filters, or only filters with no known item set), or an
+-- empty set if it can never accept anything.
+local function accepted_item_names(machine)
+    local filter_logic = machine.filter_logic
+    if #filter_logic == 0 then return nil end
+    local accepts
+    for i = 1, #filter_logic do
+        local filter = filter_logic[i]
+        local accept_f = instatube.special_filter_accepts[filter.node.name]
+        if accept_f then
+            local names = accept_f(filter.pos, filter.node)
+            local set = {}
+            if names then
+                for j = 1, #names do
+                    set[names[j]] = true
+                end
+            end
+            if accepts then -- every filter on the path must pass, so intersect
+                for name in pairs(accepts) do
+                    if not set[name] then accepts[name] = nil end
+                end
+            else
+                accepts = set
+            end
+        end
+        -- filters without an accepts function can't constrain the item set
+    end
+    return accepts
+end
+
+-- Split the network's machines into dispatch lists: generic ones (which could
+-- accept anything) and per item lists (generic plus the machines whose filter
+-- path accepts that item). Both preserve the machine order.
+local function build_dispatch(network)
+    local machines = network.machines
+    local generic = {}
+    local item_names = {}
+    local accepts_of = {}
+    for i = 1, #machines do
+        local machine = machines[i]
+        machine.idx = i -- position in the canonical list, used by cycling inputs
+        local accepts = accepted_item_names(machine)
+        accepts_of[i] = accepts
+        if accepts == nil then
+            generic[#generic + 1] = machine
+        else
+            for name in pairs(accepts) do
+                item_names[name] = true
+            end
+        end
+    end
+    local by_item = {}
+    for name in pairs(item_names) do
+        local list = {}
+        for i = 1, #machines do
+            local accepts = accepts_of[i]
+            if accepts == nil or accepts[name] then list[#list + 1] = machines[i] end
+        end
+        by_item[name] = list
+    end
+    network.generic = generic
+    network.by_item = by_item
 end
 
 sbz_api.instatube.create_instatube_network = function(start_pos, ordering)
@@ -155,12 +228,10 @@ sbz_api.instatube.create_instatube_network = function(start_pos, ordering)
     sbz_api.vm_commit()
 
     if ordering == nil then -- by priority
-        table.sort(machines, function(a, b)
-            return a.priority > b.priority
-            -- wrongsort xD, sort that is maximally incorrect, but for my purpourses, maximally correct...?
-        end)
+        table.sort(machines, sort_by_priority)
     end
-    -- else, the other sorts change with every item being inserted to instatube
+    -- cycle/randomized inputs keep the BFS order, they rotate the scan at dispatch time
+    build_dispatch(network)
     return net_id
 end
 
@@ -195,53 +266,81 @@ You will still interact with pipeworks just much less...
 
 local instatubes_net_id = {}
 
+local function machine_passes_filters(machine, stack)
+    local filter_logic = machine.filter_logic
+    for i = 1, #filter_logic do
+        local filter = filter_logic[i]
+        local filter_f = instatube.special_filter_logic[filter.node.name]
+        if not filter_f(filter.pos, filter.node, filter.dir, stack) then return false end
+    end
+    return true
+end
+
+-- first index in the bucket whose machine sits at or after the given position
+-- in the full machine list, cycling inputs advance through the full list, so
+-- the bucket scan must start at the same spot the full list scan would
+local function bucket_start(bucket, start_full)
+    local lo, hi = 1, #bucket
+    while lo < hi do
+        local mid = math.floor((lo + hi) / 2)
+        if bucket[mid].idx >= start_full then
+            hi = mid
+        else
+            lo = mid + 1
+        end
+    end
+    if bucket[lo].idx < start_full then
+        return 1 -- wrap around
+    end
+    return lo
+end
+
+-- returns the machine list for this item (the unfiltered machines plus the
+-- ones whose filter path accepts it) and the index to start scanning at.
+-- cycling and randomizing are O(1) here, no per item shuffling or rotation.
+local function get_dispatch(network, item_name, pos, ordering)
+    local machines = network.by_item[item_name] or network.generic
+    local len = #machines
+    if ordering == "cycle" then
+        local meta = core.get_meta(pos)
+        local cycle = meta:get_int("cycle")
+        local full_len = #network.machines
+        if full_len > 0 then
+            meta:set_string("infotext", "Cycle #" .. (cycle % full_len))
+            meta:set_int("cycle", (cycle + 1) % full_len)
+            local offset = network.cycle_offset or 0
+            network.cycle_offset = (offset + 1) % full_len
+            if len > 0 then
+                local start_full = ((full_len - 1) - offset) % full_len + 1
+                return machines, bucket_start(machines, start_full)
+            end
+        end
+        return machines, 1
+    end
+    if len == 0 or ordering == nil then return machines, 1 end
+    return machines, math.random(len) -- randomized
+end
+
 local instatube_insert_object = function(pos, _, stack, _, owner, ordering)
-    local net_id = instatubes_net_id[hash(pos)] or -1
+    local net_id = instatubes_net_id[hash(pos)]
     local network = instatube.networks[net_id]
     if not network then
         net_id = sbz_api.instatube.create_instatube_network(pos, ordering)
         instatubes_net_id[hash(pos)] = net_id
         network = instatube.networks[net_id]
     end
-    local machines = network.machines
-    if ordering == "randomized" then
-        table.shuffle(machines)
-    elseif ordering == "cycle" then
-        local meta = core.get_meta(pos)
-        local shifted_table = {}
-        local len = #machines
+    local machines, start = get_dispatch(network, stack:get_name(), pos, ordering)
+    local len = #machines
 
-        for i = 1, len do
-            shifted_table[(i % len) + 1] = machines[i]
-        end
-        network.machines = shifted_table
-        machines = shifted_table
-        local cycle = meta:get_int("cycle")
-        meta:set_string("infotext", "Cycle #" .. (cycle % len))
-        meta:set_int("cycle", (cycle + 1) % len)
-    end
     -- next up... machines!
-
-    for index = 1, #network.machines do
-        local machine = network.machines[index]
+    for i = 1, len do
+        local machine = machines[(i + start - 2) % len + 1]
         if stack:is_empty() then break end
 
-        local mnode = machine.node
-        local can_insert = true
-        local mpos = machine.pos
-        mpos = { x = mpos.x, y = mpos.y, z = mpos.z } -- copy
+        if machine_passes_filters(machine, stack) then -- filters first, this is the cheap check
+            local mnode = machine.node
+            local mpos = { x = machine.pos.x, y = machine.pos.y, z = machine.pos.z } -- copy
 
-        if can_insert then
-            local filter_logic = machine.filter_logic
-            local filter
-            for i = 1, #filter_logic do
-                filter = filter_logic[i]
-                local filter_f = instatube.special_filter_logic[filter.node.name]
-                can_insert = can_insert and filter_f(filter.pos, filter.node, filter.dir, stack)
-            end
-        end
-
-        if can_insert then
             if not machine.is_tube then
                 if machine.tube.insert_object then
                     stack = machine.tube.insert_object(mpos, mnode, stack, { x = 0, y = 0, z = 0, speed = 1 }, owner)
@@ -254,6 +353,7 @@ local instatube_insert_object = function(pos, _, stack, _, owner, ordering)
                     stack,
                     owner
                 )
+                local can_insert = true
                 if machine.tube.can_go then
                     can_insert = can_insert
                         and machine.tube.can_go(mpos, mnode, { x = 0, y = 0, z = 0, speed = 1 }, stack, {})
@@ -274,28 +374,23 @@ end
 instatube.insert_object = instatube_insert_object
 
 local function instatube_can_insert(pos, node, stack, vel, owner)
-    local net_id = instatubes_net_id[hash(pos)] or -1
+    local net_id = instatubes_net_id[hash(pos)]
     local network = instatube.networks[net_id]
     if not network then
-        instatubes_net_id[hash(pos)] = net_id
-        return true -- create the network
+        return true -- the network is created when the item arrives
     end
-    for _, machine in ipairs(network.machines) do
-        local mnode = machine.node
-        local can_insert = true
-        local mpos = table.copy(machine.pos)
-        if machine.tube.can_insert then
-            can_insert = can_insert
-                and machine.tube.can_insert(mpos, mnode, stack, { x = 0, y = 0, z = 0, speed = 1 }, owner)
-        end
-        if can_insert then
-            local filter_logic = machine.filter_logic
-            for _, filter in ipairs(filter_logic) do
-                local filter_f = instatube.special_filter_logic[filter.node.name]
-                can_insert = can_insert and filter_f(filter.pos, filter.node, filter.dir, stack)
+    local machines = get_dispatch(network, stack:get_name(), pos)
+    for i = 1, #machines do
+        local machine = machines[i]
+        if machine_passes_filters(machine, stack) then -- filters first, this is the cheap check
+            local mpos = { x = machine.pos.x, y = machine.pos.y, z = machine.pos.z } -- copy
+            if
+                not machine.tube.can_insert
+                or machine.tube.can_insert(mpos, machine.node, stack, { x = 0, y = 0, z = 0, speed = 1 }, owner)
+            then
+                return true
             end
         end
-        if can_insert then return true end
     end
     return false
 end
@@ -411,6 +506,8 @@ end
 
 -- now the item filter
 
+local filtlist_cache = sbz_api.make_cache("filtlist_cache", 0)
+
 core.register_node(
     "sbz_instatube:item_filter",
     unifieddyes.def({
@@ -472,24 +569,43 @@ listring[]
             local stack_copy = ItemStack(stack)
             stack_copy:set_count(1)
             inv:set_stack(listname, index, stack_copy)
+            filtlist_cache.data[hash(pos)] = nil
+            sbz_api.instatube.remove_all_nets_around(pos) -- the dispatch buckets depend on the filter contents
             return 0
         end,
         allow_metadata_inventory_take = function(pos, listname, index, stack, player)
             if not pipeworks.may_configure(pos, player) then return 0 end
             local inv = core.get_meta(pos):get_inventory()
             inv:set_stack(listname, index, ItemStack(""))
+            filtlist_cache.data[hash(pos)] = nil
+            sbz_api.instatube.remove_all_nets_around(pos) -- the dispatch buckets depend on the filter contents
             return 0
         end,
         allow_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
             if not pipeworks.may_configure(pos, player) then return 0 end
             local inv = core.get_meta(pos):get_inventory()
             inv:set_stack(from_list, from_index, ItemStack(""))
+            filtlist_cache.data[hash(pos)] = nil
+            sbz_api.instatube.remove_all_nets_around(pos) -- the dispatch buckets depend on the filter contents
             return 0
         end,
     })
 )
 
-local filtlist_cache = sbz_api.make_cache("filtlist_cache", 0)
+instatube.special_filter_accepts["sbz_instatube:item_filter"] = function(pos)
+    local inv = core.get_meta(pos):get_inventory()
+    local list = inv:get_list("filter")
+    local names = {}
+    if not list then return names end
+    for i = 1, 5 do
+        local fstack = list[i]
+        if fstack then
+            local name = fstack:get_name()
+            if name ~= "" then names[#names + 1] = name end
+        end
+    end
+    return names
+end
 
 instatube.special_filter_logic["sbz_instatube:item_filter"] = function(pos, node, dir, stack)
     local filtlist = filtlist_cache.data[hash(pos)]
