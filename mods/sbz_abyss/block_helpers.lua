@@ -5,6 +5,14 @@ local last_stand_on = {}
 local last_node_in = {}
 sbz_realms.area_of_effect = { effects = {} }
 local aoe_cache = {}
+local aoe_scan_timer = {}
+local aoe_last_scan_pos = {}
+local aoe_names = {}
+
+local AOE_SCAN_INTERVAL = 0.5
+local AOE_MOVE_THRESHOLD = 1
+local AOE_RANGE = 20
+local AOE_OFFSET = vector.new(AOE_RANGE, AOE_RANGE, AOE_RANGE)
 
 core.register_globalstep(function(dtime)
     local players = core.get_connected_players()
@@ -12,7 +20,7 @@ core.register_globalstep(function(dtime)
         -- Get what blocks a player is on
         local name = player:get_player_name()
         local ppos = player:get_pos()
-        --fixing the stupid lua player plancement
+        --fixing the stupid lua player placement
         local standing = { x = math.floor(ppos.x + 0.5), y = math.floor(ppos.y - 0.5), z = math.floor(ppos.z + 0.5) }
         local feet = vector.add(standing, vector.new(0, 1, 0))
         local node_on = core.get_node(standing)
@@ -63,21 +71,64 @@ core.register_globalstep(function(dtime)
             end
         end
 
-        --Handle aoe
-        local mins = vector.subtract(ppos, vector.new(40, 40, 40))
-        local maxs = vector.add(ppos, vector.new(40, 40, 40))
-        if type(aoe_cache[name]) ~= "table" then aoe_cache[name] = {} end
+        -- Handle AOE: only scan for effect nodes when they can be in range
+        if #aoe_names > 0 then
+            local cache = aoe_cache[name]
+            if type(cache) ~= "table" then
+                cache = {}
+                aoe_cache[name] = cache
+            end
 
-        for k, v in pairs(sbz_realms.area_of_effect.effects) do
-            local nodes = core.find_nodes_in_area(mins, maxs, k)
-            if #nodes > 0 or aoe_cache[name][k] == true then
-                if #nodes == 0 then
-                    aoe_cache[name][k] = nil
-                else
-                    aoe_cache[name][k] = true
+            local do_scan = false
+            local last_scan_pos = aoe_last_scan_pos[name]
+            if not last_scan_pos then
+                do_scan = true
+            elseif vector.distance(ppos, last_scan_pos) >= AOE_MOVE_THRESHOLD then
+                do_scan = true
+            end
+
+            if not do_scan and next(cache) ~= nil then
+                aoe_scan_timer[name] = (aoe_scan_timer[name] or 0) + dtime
+                if aoe_scan_timer[name] >= AOE_SCAN_INTERVAL then
+                    aoe_scan_timer[name] = 0
+                    do_scan = true
                 end
-                sbz_realms.sort_vectors_by_distance(ppos, nodes)
-                if type(v) == "function" then v(player, k, nodes) end
+            end
+
+            if do_scan then
+                aoe_last_scan_pos[name] = ppos
+
+                local mins = vector.subtract(ppos, AOE_OFFSET)
+                local maxs = vector.add(ppos, AOE_OFFSET)
+
+                local by_name
+                local nodes = core.find_nodes_in_area(mins, maxs, aoe_names)
+                if #nodes > 0 then
+                    by_name = {}
+                    for i = 1, #nodes do
+                        local n = core.get_node(nodes[i]).name
+                        local list = by_name[n]
+                        if not list then
+                            list = {}
+                            by_name[n] = list
+                        end
+                        list[#list + 1] = nodes[i]
+                    end
+                end
+
+                for k, v in pairs(sbz_realms.area_of_effect.effects) do
+                    local list = by_name and by_name[k]
+                    if list or cache[k] == true then
+                        if list then
+                            cache[k] = true
+                            sbz_realms.sort_vectors_by_distance(ppos, list)
+                            if type(v) == "function" then v(player, k, list) end
+                        else
+                            cache[k] = nil
+                            if type(v) == "function" then v(player, k, {}) end
+                        end
+                    end
+                end
             end
         end
     end
@@ -94,8 +145,13 @@ function sbz_realms.sort_vectors_by_distance(origin, vectors)
     end)
 end
 
+-- The range of this is bound by AOE_RANGE.
 function sbz_realms.register_aoe(nodename, todo)
     sbz_realms.area_of_effect.effects[nodename] = todo
+    aoe_names = {}
+    for k in pairs(sbz_realms.area_of_effect.effects) do
+        aoe_names[#aoe_names + 1] = k
+    end
 end
 
 function sbz_realms.get_actions(pos, player, realm_type)
