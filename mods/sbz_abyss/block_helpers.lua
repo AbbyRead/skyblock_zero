@@ -9,8 +9,13 @@ local aoe_scan_timer = {}
 local aoe_last_scan_pos = {}
 local aoe_names = {}
 
+-- Rescan AOE when either:
+-- a. The player has moved the amount of nodes specified by AOE_MOVE_THRESHOLD, or
+-- b. The timer interval specified by AOE_SCAN_INTERVAL has elapsed.
+-- When nothing is near, an idle player never rescans.
 local AOE_SCAN_INTERVAL = 0.5
 local AOE_MOVE_THRESHOLD = 1
+-- Max effect radius of any registered effect.
 local AOE_RANGE = 20
 local AOE_OFFSET = vector.new(AOE_RANGE, AOE_RANGE, AOE_RANGE)
 local FEET_OFFSET = vector.new(0, 1, 0)
@@ -33,6 +38,9 @@ core.register_globalstep(function(dtime)
             if ndef and type(ndef.on_step) == "function" then
                 ndef.on_step(player, standing, node_on, last_stand_on[name])
             end
+
+            -- Capture the previous node before overwriting it, so
+            -- on_step_off actually fires against it.
             local prev_stand_on = last_stand_on[name]
             if prev_stand_on ~= node_on.name then
                 ndef = core.registered_nodes[node_on.name]
@@ -46,6 +54,8 @@ core.register_globalstep(function(dtime)
                 last_stand_on[name] = node_on.name
             end
 
+            -- Realm-gated trigger events. Trigger blocks only exist in realm
+            -- rooms and their handlers no-op outside one anyway.
             local in_realm = sbz_realms.get_realm_id_by_pos(ppos)
 
             if in_realm then
