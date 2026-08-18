@@ -24,17 +24,15 @@ core.register_globalstep(function(dtime)
             if ndef and type(ndef.on_step) == "function" then
                 ndef.on_step(player, standing, node_on, last_stand_on[name])
             end
-            ndef = core.registered_nodes[node_on.name]
-            if last_stand_on[name] ~= node_on.name then
+            local prev_stand_on = last_stand_on[name]
+            if prev_stand_on ~= node_on.name then
+                ndef = core.registered_nodes[node_on.name]
                 if ndef and type(ndef.on_step_on) == "function" then
-                    ndef.on_step_on(player, standing, node_on, last_stand_on[name])
+                    ndef.on_step_on(player, standing, node_on, prev_stand_on)
                 end
-                last_stand_on[name] = node_on.name
-            end
-            ndef = core.registered_nodes[last_stand_on[name]]
-            if last_stand_on[name] ~= node_on.name then
+                ndef = core.registered_nodes[prev_stand_on]
                 if ndef and type(ndef.on_step_off) == "function" then
-                    ndef.on_step_off(player, standing, node_on, last_stand_on[name])
+                    ndef.on_step_off(player, standing, node_on, prev_stand_on)
                 end
                 last_stand_on[name] = node_on.name
             end
