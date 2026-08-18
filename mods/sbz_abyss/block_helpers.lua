@@ -37,20 +37,26 @@ core.register_globalstep(function(dtime)
                 last_stand_on[name] = node_on.name
             end
 
-            ndef = core.registered_nodes[node_in.name]
-            if ndef and type(ndef.on_enter) == "function" then
-                ndef.on_enter(player, feet, node_in, last_node_in[name])
+            local in_realm = sbz_realms.get_realm_id_by_pos(ppos)
+
+            if in_realm then
+                ndef = core.registered_nodes[node_in.name]
+                if ndef and type(ndef.on_enter) == "function" then
+                    ndef.on_enter(player, feet, node_in, last_node_in[name])
+                end
             end
 
             if last_node_in[name] ~= node_in.name then
-                ndef = core.registered_nodes[node_in.name]
-                if ndef and type(ndef.on_enter_node) == "function" then
-                    ndef.on_enter_node(player, feet, node_in, last_node_in[name])
-                end
+                if in_realm then
+                    ndef = core.registered_nodes[node_in.name]
+                    if ndef and type(ndef.on_enter_node) == "function" then
+                        ndef.on_enter_node(player, feet, node_in, last_node_in[name])
+                    end
 
-                ndef = core.registered_nodes[last_node_in[name]]
-                if ndef and type(ndef.on_exit_node) == "function" then
-                    ndef.on_exit_node(player, feet, node_in, last_node_in[name])
+                    ndef = core.registered_nodes[last_node_in[name]]
+                    if ndef and type(ndef.on_exit_node) == "function" then
+                        ndef.on_exit_node(player, feet, node_in, last_node_in[name])
+                    end
                 end
 
                 last_node_in[name] = node_in.name
