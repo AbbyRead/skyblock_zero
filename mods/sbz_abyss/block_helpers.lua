@@ -135,6 +135,15 @@ core.register_globalstep(function(dtime)
     end
 end)
 
+core.register_on_leaveplayer(function(player)
+    local name = player:get_player_name()
+    last_stand_on[name] = nil
+    last_node_in[name] = nil
+    aoe_cache[name] = nil
+    aoe_scan_timer[name] = nil
+    aoe_last_scan_pos[name] = nil
+end)
+
 function sbz_realms.sort_vectors_by_distance(origin, vectors)
     local ox, oy, oz = origin.x, origin.y, origin.z
     table.sort(vectors, function(a, b)
