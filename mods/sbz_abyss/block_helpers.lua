@@ -13,6 +13,7 @@ local AOE_SCAN_INTERVAL = 0.5
 local AOE_MOVE_THRESHOLD = 1
 local AOE_RANGE = 20
 local AOE_OFFSET = vector.new(AOE_RANGE, AOE_RANGE, AOE_RANGE)
+local FEET_OFFSET = vector.new(0, 1, 0)
 
 core.register_globalstep(function(dtime)
     local players = core.get_connected_players()
@@ -22,7 +23,7 @@ core.register_globalstep(function(dtime)
         local ppos = player:get_pos()
         --fixing the stupid lua player placement
         local standing = { x = math.floor(ppos.x + 0.5), y = math.floor(ppos.y - 0.5), z = math.floor(ppos.z + 0.5) }
-        local feet = vector.add(standing, vector.new(0, 1, 0))
+        local feet = vector.add(standing, FEET_OFFSET)
         local node_on = core.get_node(standing)
         local node_in = core.get_node(feet)
         if node_on.name ~= "ignore" and node_in.name ~= "ignore" then
