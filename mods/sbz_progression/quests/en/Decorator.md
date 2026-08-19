@@ -64,17 +64,36 @@ Requires: qid_antimatter, qid_introduction
 
 ### Text
 
-Do you want shapes that aren't blocks, like stairs or slabs?  
-Oh do I have the machine for you!  
+Do you want shapes that aren't just full blocks, like stairs or slabs? Well get ready, because you're about to be spoiled for choice! With a CNC machine, you can cut certain block materials into ANY 2x2x2 shape!
   
-With a CNC machine you can make all sorts of stairs and slabs....  
-Craft one, put in the block of your choosing*, and boom!  
-  
-*The node needs to be compatible with the CNC machine, it usually will have a grey "You can make stairs with it!" text.
+Craft one, plop it down, power it, and put in a valid block type to have a selection of 21 unique shapes. 21 happens to be the necessary amount of shapes to form any 2x2x2 formation of sub-block cubes via facedir rotation (see Luanti documentation regarding facedir and param2 values).
+
+*The node needs to be compatible with the CNC machine, it should have "This node can be cut using the CNC machine." as part of its mouse-over description text if it's cuttable.
 
 ### Meta
 
 Requires: qid_emittrium_circuits
+
+## Info: Sub-Block Shapes
+### ID: qid_info_sub_block_shapes
+
+### Text
+
+A sub-block, or sometimes just called a "shape" refers to the kind of blocks you get as output from the CNC Machine. These are made up of "clumps", which is what we call single-octant portions of the 2x2x2 sub-block range.
+
+Many shapes can be cut further into shapes with fewer clumps.You can also recombine them into full-blocks via the crafting grid, or even in-world! Seriously, try plopping some down.
+
+In-world placement has robust rotation mechanics based on where you click on the side of a block when putting one down. This is intended as a way to avoid needing to use the screwdriver more than necessary.
+
+When placing sub-blocks in-world, one on top of another, they will merge if possible, so long as you click an inner side.  So if you want to avoid that, just click on the outer portion (one of the sides that hits the full node border grid).
+
+Note: Since sub-block shapes are implemented as actual nodes, you can't mix and match materials. So if you want to transition between materials, it has to be on the full node boundary, otherwise there will be a gap between materials.
+
+PS: The luacontroller also supports sub-blocks! Kind of. It's mostly DIY right now, but there are some working examples in the luacontroller's build-in documentation. Just think, you can make animating in-world voxel displays if you try hard enough!
+
+### Meta
+
+Requires: qid_cnc_machines
 
 ## Factory Flooring
 ### ID: qid_factory_flooring
