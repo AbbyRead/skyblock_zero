@@ -1,3 +1,91 @@
+# Release 47
+
+### New Content / Added Features
+
+* **Made screwdriver rotation much more intuitive** (@AbbyRead) in PR #155 - `33164a50`
+* **Added support for modders to add custom music via sbz_api** (@AbbyRead) in PR #151 - `5491fa8d`
+* **Added modding support for meteorites and the settings screen** (@f3mboy-phoenix) in PR #153 - `03608743`
+* **Exposed instatube insert/can_insert on public API** (@f3mboy-phoenix) in PR #150 - `2fab7f6a`
+* **Added reinforcement paste and crushed dwarf orb** (@f3mboy-phoenix) in PR #150 - `21f18db5`
+* **Added reinforced emittrium glass node and recipe** (@f3mboy-phoenix) in PR #150 - `7d357323`
+* **Added reinforced power cable and an airtight variant** (@f3mboy-phoenix) in PR #150 - `45e2f95b`
+* **Added power and battery instatubes for combined item and power transport** (@f3mboy-phoenix) in PR #150 - `70760416`
+* **Reworked sbz_stairs into its own thing: sbz_sub_blocks** (@AbbyRead) in PR #152 - `5e8d19e8`
+* **Added layered snow mechanics** (@AbbyRead) - `29065673`
+* **Added Abyss content** (@AbbyRead) in PR #157 - `61f711e6`
+* **Made Abyssal Orb teleport out of abyss** (@JaneJuice) in PR #157 - `be1dfffc`
+* **Made abyssal orb ore spawn in gravity well realm** (@JaneJuice) in PR #157 - `6b01db04`
+* **Added abyssal orb ore node** (@JaneJuice) in PR #157 - `2e48b3aa`
+* **Added mysterious orb recipe** (@JaneJuice) in PR #157 - `5897b28b`
+* **Added super jetpack textures** (@JaneJuice) in PR #157 - `422cf059`
+* **Added super jetpack** (@JaneJuice) in PR #157 - `0e9f58a8`
+* **Made super jetpack parts appear in loot containers** (@JaneJuice) in PR #157 - `7cad6589`
+* **Added jumpdrive remote controller** (@JaneJuice) in PR #160 - `4a57a154`
+
+### Major Bug Fixes
+
+* **Fixed memory controller** (@ilikecats) in PR #147 - `b74c1ff2`
+* **Fixed a luacontroller crash from bad arg to wait()** (@frogTheSecond) - `121f2a01`
+* **Fixed nil `max` variable use in battery tubes** (@JaneJuice) in PR #154 - `8d5c9178`
+* **Added realm regen command and fixed dev_abyss_state crash** (@JaneJuice) in PR #157 - `5afb11af`
+* **Fixed conf shadowing with local** (@JaneJuice) in PR #157 - `3f244ae1`
+* **Fixed stale vm and stale cache jumpdrive issues** (@JaneJuice) in PR #160 - `2a3a428e`
+* **Fixed smartshop crash when buying without payment** (@JaneJuice) in PR #159 - `dd09c03c`
+
+### Fixes & Improvements
+
+* **Fixed string wrapping (as much as possible given Luanti's gettext implementation)** (@AbbyRead) - `43da1071`
+* **Fixed qb discrepancy noticed by Maxoo** (@AbbyRead) in PR #145 - `4a0a73ea`
+* **Fixed qb discrepancy noticed by Forburnt** (@AbbyRead) in PR #145 - `aea97e71`
+* **Reassigned room container ID** (@ilikecats) in PR #147 - `3a450d7e`
+* **Updated questbook credits** (@chefzander) - `94cc8f04`
+* **Added tomsterBG to the list of contributors in the credits** (@AbbyRead) - `5282ed54`
+* **Made emittrium drop from emitters if puncher's inventory is full** (@AbbyRead) in PR #146 - `1bebe899`
+* **Documented the Gamer Processing Unit** (@frogTheSecond) in PR #148 - `bfcbf1e7`
+* **Fixed a bug and merged changes** (@frogTheSecond) - `dae26293`
+* **Fixed background formspec element in theming** (@f3mboy-phoenix) in PR #153 - `384a8c56`
+* **Disabled colorium powder meteorite** (@AbbyRead) - `89f401c9`
+* **Optimized switching station performance with batteries** (@JaneJuice) in PR #154 - `af56cb94`
+* **Created an sbz_tools modpack to house orphan tool item mods** (@AbbyRead) - `779c3fff`
+* **Removed unneeded aliases from screwdriver** (@AbbyRead) in PR #155 - `e08ea594`
+* **Modified colorium floor's look a bit** (@AbbyRead) - `dde68ea5`
+* **Fixed color parsing garbage on poorly-wrapped string when placing protector blocks** (@AbbyRead) - `a2e0f441`
+* **Made strange blob spread match sub-block shape** (@JaneJuice) - `025e2e2f`
+* **Added failure notification to builder when it's used on protected zones** (@AbbyRead) - `c1f8b49e`
+* **Updated pebble enhancer questbook entry** (@JaneJuice) in PR #156 - `24ef9665`
+* **Made dying not briefly take out of abyss** (@JaneJuice) in PR #157 - `f0b2bdba`
+* **Removed PD()** (@JaneJuice) in PR #157 - `f3082be0`
+* **Added VoxelManip for realm walls and floors** (@JaneJuice) in PR #157 - `d1d0abf5`
+* **Added Abyss dependency declarations** (@JaneJuice) in PR #157 - `eab60e73`
+* **Applied Stylua pass** (@JaneJuice) in PR #157 - `92e5edb1`
+* **Fixed sbz_stairs rename in abyss blocks** (@JaneJuice) in PR #157 - `d336a6c1`
+* **Hid creative parts of abyss from encyclopedia** (@JaneJuice) in PR #157 - `e71c556a`
+* **Fixed sbz_sub_blocks registration in abyss blocks** (@JaneJuice) in PR #157 - `31e58cca`
+* **Made super jetpack respect no fly list** (@JaneJuice) in PR #157 - `d2be423d`
+* **Fixed rebase issues with colorium floor** (@JaneJuice) in PR #157 - `036e6fc3`
+* **Changed voxelmanip to get_or_load for networks** (@JaneJuice) - `f0e7d7c6`
+* **Fixed clump placement and merge against south-facing block side** (@AbbyRead) in PR #162 - `06cc52bf`
+* **Made storinators and drawers get items they are placed on** (@JaneJuice) in PR #161 - `84b0de78`
+* **Made drawers not breakable by bare hand** (@JaneJuice) in PR #161 - `52b61bd5`
+* **Fixed formatting error in smartshop code** (@JaneJuice) in PR #159 - `7849597b`
+* **Converted extended_placement submodule to regular directory** (@AbbyRead) in PR #158 - `004e76b3`
+* **Updated extended_placement license and fork info** (@AbbyRead) in PR #158 - `c349fd52`
+* **Reformatted extended_placement** (@AbbyRead) in PR #158 - `733f24d0`
+* **Updated the game's readme and split the copyright info into its own doc** (@AbbyRead) - `7ac1ddcd`
+* **Gated trigger events to realm rooms only** (@AbbyRead) in PR #165 - `e5aa6945`
+* **Improved AOE scan logic and performance in block_helpers.lua** (@AbbyRead) in PR #165 - `3ac12233`
+* **Changed a per-tick vector allocation to a module-level constant** (@AbbyRead) in PR #165 - `6fb20da1`
+* **Cleaned up block_helpers per-player state on disconnect** (@AbbyRead) in PR #165 - `e268f8bf`
+* **Added explanatory comments to block_helpers.lua** (@AbbyRead) in PR #165 - `81256b92`
+* **Fixed dead on_step_off code in block_helpers.lua** (@AbbyRead) in PR #165 - `38fb2ca9`
+* **Added Instatube net filter per item and avoided table shuffle** (@JaneJuice) in PR #164 - `3a6b974e`
+* **Improved Instatube profiling and debug tool** (@JaneJuice) in PR #164 - `5b6e8574`
+* **Moved super jetpack main portion of the texture down a pixel** (@AbbyRead) in PR #166 - `42dab48c`
+* **Removed a corner pixel from each side of the super jetpack harness and incorporated wings and mounts into it** (@AbbyRead) in PR #166 - `722a2d6b`
+* **Reverted super jetpack thruster texture scaling and did slight contouring** (@AbbyRead) in PR #166 - `2aef7429`
+* **Ran optipng over abyss mod texture files for better file size** (@AbbyRead) in PR #166 - `bb0553fc`
+* **Fixed octant bitmask facedir chart html generator script** (@AbbyRead) - `51d97094`
+
 # Release 46
 
 ### New Content / Added Features

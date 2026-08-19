@@ -3,7 +3,7 @@ local S = core.get_translator("sbz_base")
 ---@diagnostic disable-next-line: lowercase-global
 sbz_api = {
     version = 47,
-    is_version_dev = true,
+    is_version_dev = false,
     gravity = 9.8 / 2,
     server_optimizations = (core.settings:get("sbz_server_mode") or "auto"),
     deg2rad = math.pi / 180,
