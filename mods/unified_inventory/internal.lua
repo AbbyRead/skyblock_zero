@@ -168,15 +168,15 @@ local function formspec_add_categories(player, formspec, player_ui)
         player_ui.page_x,
         player_ui.form_header_y - 0.2,
     }
-    sbz_api.ui.set_player(player)
-    formspec[n] = sbz_api.ui.box(
+    sbz_ui.set_player(player)
+    formspec[n] = sbz_ui.box(
         player_ui.page_x - 0.15,
         categories_scroll_pos[2],
         (player_ui.btn_spc * player_ui.pagecols) + 0.2,
         1
     )
     n = n + 1
-    sbz_api.ui.del_player(player)
+    sbz_ui.del_player(player)
 
     -- formspec[n] = string.format("label[%f,%f;%s]",
     -- 	player_ui.page_x,
@@ -237,8 +237,8 @@ local function formspec_add_search_box(player, formspec, player_ui)
 
     formspec[n] = "field_close_on_enter[searchbox;false]"
 
-    sbz_api.ui.set_player(player)
-    formspec[n + 1] = sbz_api.ui.field(
+    sbz_ui.set_player(player)
+    formspec[n + 1] = sbz_ui.field(
         player_ui.page_buttons_x,
         player_ui.page_buttons_y,
         player_ui.searchwidth - 0.1,
@@ -247,7 +247,7 @@ local function formspec_add_search_box(player, formspec, player_ui)
         "",
         F(ui.current_searchbox[player_name])
     )
-    sbz_api.ui.del_player(player)
+    sbz_ui.del_player(player)
     formspec[n + 2] = string.format(
         "image_button[%f,%f;%f,%f;ui_search_icon.png;searchbutton;]",
         player_ui.page_buttons_x + player_ui.searchwidth,

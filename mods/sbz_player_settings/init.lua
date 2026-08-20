@@ -34,7 +34,7 @@ local buttons = {
             local is_double = meta:get_int("hotbar_rows") == 2 and "true" or "false"
 
             local fs = {
-                sbz_api.ui.box(0.4, 0.4, 19, 19.2),
+                sbz_ui.box(0.4, 0.4, 19, 19.2),
                 "container[0.6,1]",
 
                 ("checkbox[0,0;autohide_hp;Autohide HP;%s]"):format(
@@ -44,14 +44,14 @@ local buttons = {
                 -- Hotbar Size field
                 "field_close_on_enter[hotbar_size;false]",
                 "field_enter_after_edit[hotbar_size;true]",
-                sbz_api.ui.field(0, 1.5, 5, 1, "hotbar_size", S("Hotbar Slots"), player:hud_get_hotbar_itemcount()),
+                sbz_ui.field(0, 1.5, 5, 1, "hotbar_size", S("Hotbar Slots"), player:hud_get_hotbar_itemcount()),
 
                 -- Specify if hotbar is double (since that's a client-side detail unavailable to the server)
                 ("checkbox[6,2.0;cb_double_row;Raise Damage/Breath Bars;%s]"):format(is_double),
 
                 "field_close_on_enter[zoom_fov;false]",
                 "field_enter_after_edit[zoom_fov;true]",
-                sbz_api.ui.field(0, 3.5, 8, 1, "zoom_fov", S("Zoom FOV"), player:get_properties().zoom_fov),
+                sbz_ui.field(0, 3.5, 8, 1, "zoom_fov", S("Zoom FOV"), player:get_properties().zoom_fov),
 
                 "container_end[]",
             }
@@ -64,10 +64,10 @@ local buttons = {
         get_formspec = function(player, _)
             local fs = {}
             local w, h = 8, 4
-            table.insert(fs, sbz_api.ui.window((26 - w) / 2, (20 - w) / 2, w, h))
+            table.insert(fs, sbz_ui.window((26 - w) / 2, (20 - w) / 2, w, h))
             table.insert(
                 fs,
-                sbz_api.ui.hypertext(0, 0.2, w - 1.4, 1, "", "<mono><center>Adjust BGM Volume</center></mono>")
+                sbz_ui.hypertext(0, 0.2, w - 1.4, 1, "", "<mono><center>Adjust BGM Volume</center></mono>")
             )
 
             local pmeta = player:get_meta()
@@ -76,10 +76,10 @@ local buttons = {
             if pmeta:get_int("has_set_volume") == 1 then volume = pmeta:get_int("bgm_volume") end
             if volume > 100 then volume = 100 end
             table.insert(fs, "scrollbaroptions[min=0;max=100]")
-            table.insert(fs, sbz_api.ui.scrollbar(0.2, 1.5, w - 0.4, 0.5, "horizontal", "bgm_slider", volume))
+            table.insert(fs, sbz_ui.scrollbar(0.2, 1.5, w - 0.4, 0.5, "horizontal", "bgm_slider", volume))
             table.insert(fs, ("label[0.2,2.5;%s]"):format("Volume: " .. volume .. "%"))
 
-            table.insert(fs, sbz_api.ui.window_end())
+            table.insert(fs, sbz_ui.window_end())
             return table.concat(fs)
         end,
         no_container = true,
@@ -103,16 +103,16 @@ end)
 local formname = "sbz_base:player_settings"
 
 local function display_settings_formspec(fields, player, prepend)
-    sbz_api.ui.set_player(player)
+    sbz_ui.set_player(player)
 
-    local pal = sbz_api.ui.get_theme().palette or sbz_api.default_palette
-    local data = sbz_api.ui.get_playerdata(formname) or { selected = buttons[1].name }
+    local pal = sbz_ui.get_theme().palette or sbz_api.default_palette
+    local data = sbz_ui.get_playerdata(formname) or { selected = buttons[1].name }
 
     local formspec = { settings_prepend }
     if prepend then table.insert(formspec, "no_prepend[]" .. prepend) end -- for themes
 
-    table.insert(formspec, sbz_api.ui.box(0.4, 0.4, 5.6, 19.2))
-    table.insert(formspec, sbz_api.ui.big_hypertext(0.6, 0.6, 5.8, 2, "_", S("Player Settings")))
+    table.insert(formspec, sbz_ui.box(0.4, 0.4, 5.6, 19.2))
+    table.insert(formspec, sbz_ui.big_hypertext(0.6, 0.6, 5.8, 2, "_", S("Player Settings")))
 
     local selected_button_data = buttons_by_name[data.selected]
 
@@ -129,9 +129,9 @@ local function display_settings_formspec(fields, player, prepend)
     if not selected_button_data.no_container then table.insert(formspec, "container_end[]") end
 
     core.show_formspec(player:get_player_name(), formname .. "_" .. data.selected, table.concat(formspec))
-    sbz_api.ui.set_playerdata(formname, data)
+    sbz_ui.set_playerdata(formname, data)
 
-    sbz_api.ui.del_player()
+    sbz_ui.del_player()
 end
 
 sbz_api.show_settings_formspec = display_settings_formspec -- Any setting sub-menu is in charge of calling this
@@ -152,10 +152,10 @@ core.register_on_player_receive_fields(function(player, supplied_formname, field
         if quit_window then selected_button = buttons[1].name end
 
         if selected_button ~= nil then
-            sbz_api.ui.set_player(player)
-            local pdata = sbz_api.ui.get_playerdata(formname)
+            sbz_ui.set_player(player)
+            local pdata = sbz_ui.get_playerdata(formname)
             pdata.selected = selected_button
-            sbz_api.ui.del_player()
+            sbz_ui.del_player()
             sbz_api.show_settings_formspec(fields, player)
             return true
         end

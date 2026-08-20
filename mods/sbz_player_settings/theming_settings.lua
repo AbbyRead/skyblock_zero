@@ -29,8 +29,8 @@ local function show_gui(player, _)
 
     local fs = { "formspec_version[10]size[20,20]style_type[label;font_size=20]" }
 
-    fs[#fs + 1] = sbz_api.ui.box(0.5, 0.5, 5, 19)
-    fs[#fs + 1] = sbz_api.ui.box(6, 0.5, 13.5, 19)
+    fs[#fs + 1] = sbz_ui.box(0.5, 0.5, 5, 19)
+    fs[#fs + 1] = sbz_ui.box(6, 0.5, 13.5, 19)
     fs[#fs + 1] = select_theme_buttons
     fs[#fs + 1] = [[
 label[0.8,1;Themes]

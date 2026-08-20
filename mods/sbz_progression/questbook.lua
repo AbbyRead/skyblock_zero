@@ -126,7 +126,7 @@ end
 local function get_questbook_formspec(selected_quest_index, player_name, quests_to_show, search_text)
     local player_ref = core.get_player_by_name(player_name)
     if not player_ref then return "" end
-    sbz_api.ui.set_player(player_ref)
+    sbz_ui.set_player(player_ref)
 
     local lang = player_lang(player_name)
 
@@ -145,7 +145,7 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
     local default_indent = "1"
     if search_text ~= "" then default_indent = "0" end
 
-    local pal = sbz_api.ui.get_theme().palette or sbz_api.default_palette
+    local pal = sbz_ui.get_theme().palette or sbz_api.default_palette
 
     local creative_mode = core.settings:get_bool("creative_mode")
         or core.get_player_privs(player_name).creative
@@ -199,7 +199,7 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
     ---@diagnostic disable-next-line: cast-local-type
     quest_list = table.concat(quest_list, ",")
 
-    local table_style = sbz_api.get_font_style(sbz_api.ui.get_player_and_theme_and_config())
+    local table_style = sbz_api.get_font_style(sbz_ui.get_player_and_theme_and_config())
     if table_style ~= "" then table_style = ("style_type[table%s]"):format(table_style) end
 
     local formspec = ([[
@@ -221,7 +221,7 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
 		tooltip[font_add;%s]
 		tooltip[font_sub;%s]
 ]]):format(
-        sbz_api.ui.hypertext(
+        sbz_ui.hypertext(
             0.3,
             0.25,
             5.6,
@@ -229,15 +229,15 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
             "",
             S("Quest List (✓ @1 / ► @2 / ✕ @3)", completed_count, available_count, quest_count - completed_count)
         ),
-        sbz_api.ui.box_shadow(0.2, 0.7, 5.6, 11.3, 2),
+        sbz_ui.box_shadow(0.2, 0.7, 5.6, 11.3, 2),
         table_style,
         quest_list,
         selected_quest_index,
-        sbz_api.ui.field(0.2, 12, 5.25, 0.5, "search", "", search_text),
+        sbz_ui.field(0.2, 12, 5.25, 0.5, "search", "", search_text),
         core.formspec_escape(S("Makes font larger")),
         core.formspec_escape(S("Makes font smaller"))
     )
-    formspec = formspec .. sbz_api.ui.box(5.85, 0.2, 11.2, 11.8)
+    formspec = formspec .. sbz_ui.box(5.85, 0.2, 11.2, 11.8)
 
     local font_size = player_ref:get_meta():get_int("font_size")
     if font_size == 0 then font_size = 16 end -- the default font size according to some undocumented C++ luanti code
@@ -250,8 +250,8 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
     %s
     label[7.35,12.25;%s]
     ]]):format(
-        sbz_api.ui.big_hypertext(6, 0.3, 100, 100, "", "%s"),
-        sbz_api.ui.hypertext(
+        sbz_ui.big_hypertext(6, 0.3, 100, 100, "", "%s"),
+        sbz_ui.hypertext(
             6.1,
             1.3,
             10.8,
@@ -333,7 +333,7 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
         to_player = player_name,
         gain = 1,
     })
-    sbz_api.ui.del_player()
+    sbz_ui.del_player()
 
     return formspec
 end
