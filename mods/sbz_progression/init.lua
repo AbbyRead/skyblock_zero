@@ -135,6 +135,7 @@ local achievement_table = {
     ["drawers:upgrade_template"] = "qid_drawer_upgrades",
     ["drawers:controller"] = "qid_drawer_controller",
     ["sbz_chem:compressor_off"] = "qid_compressor",
+    ["sbz_chem:high_density_stacking_compressor_off"] = "qid_high_density_stacking",
     ["sbz_chem:crystal_grower_off"] = "qid_crystal_grower",
     ["sbz_power:very_advanced_battery"] = "qid_very_advanced_batteries",
 

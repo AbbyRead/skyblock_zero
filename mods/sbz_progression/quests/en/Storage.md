@@ -128,3 +128,21 @@ Warning: The power input functionality may not work correctly on servers (by def
 ### Meta
 
 Requires: qid_warpshrooms
+
+## High-Density Stacking Compressor
+### ID: qid_high_density_stacking
+
+### Text
+
+At some point, individual stacks of items are just too limited. The High-Density Stacking Compressor merges multiple stacks into a single output stack, pushing its size far beyond what a normal stack can hold.
+
+The machine is not very efficient however, compressing costs power that grows exponentially with the size of the stack being worked on.
+You are very unlikely to create a singularity this way.
+
+With how expensive large stacks can get, you want to be careful not to unintentionally split one of your large stacks.
+
+Warning: Leaving this machine unattended with sufficient input could drain your entire power network.
+
+### Meta
+
+Requires: qid_compressor, qid_storinators, qid_very_advanced_batteries
