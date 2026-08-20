@@ -1,32 +1,7 @@
---[=[
-This file is part of unified_inventory mod.
-
-Original mod.
-Copyright (C) 2012-2024 Original unified_inventory Mod Contributors
-
-Modifications for Skyblock: Zero.
-Copyright (C) 2024-2026 Skyblock: Zero unified_inventory Mod Contributors
-
-Please see COPYRIGHT.md for names of authors and contributors.
-
-This library is free software; you can redistribute it and/or
-modify it under the terms of the GNU Library General Public
-License as published by the Free Software Foundation; either
-version 2 of the License, or (at your option) any later version.
-
-This library is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-Library General Public License for more details.
-
-You should have received a copy of the GNU Library General Public
-License along with this program.  If not, see <https://www.gnu.org/licenses/>.
-]=]
-
 local S = core.get_translator("unified_inventory")
 local ui = unified_inventory
 
-unified_inventory.registered_group_items = {}
+ui.registered_group_items = {}
 
 function unified_inventory.extract_groupnames(groupname)
     local specname = ItemStack(groupname):get_name()
@@ -35,23 +10,8 @@ function unified_inventory.extract_groupnames(groupname)
     return table.concat(group_names, S(" and ")), #group_names
 end
 
--- This is used when displaying craft recipes, where an ingredient is
--- specified by group rather than as a specific item.  A single-item group
--- is represented by that item, with the single-item status signalled
--- in the "sole" field.  If the group contains no items at all, the item
--- field will be nil.
---
--- Within a multiple-item group, we prefer to use an item that has the
--- same specific name as the group, and if there are more than one of
--- those items we prefer the one registered for the group by a mod.
--- Among equally-preferred items, we just pick the one with the
--- lexicographically earliest name.
---
--- The parameter to this function isn't just a single group name.
--- It may be a comma-separated list of group names.  This is really a
--- "group:..." ingredient specification, minus the "group:" prefix.
-
--- TODO Replace this with the more efficient spec matcher (below)
+-- See documentation of `unified_inventory.get_group_item`
+-- Used in the craft guide to show a group item
 local function compute_group_item(group_name_list)
     local group_names = group_name_list:split(",")
     local candidate_items = {}
@@ -74,7 +34,7 @@ local function compute_group_item(group_name_list)
     local registered_rep = {}
     for _, group_name in ipairs(group_names) do
         is_group[group_name] = true
-        local rep = unified_inventory.registered_group_items[group_name]
+        local rep = ui.registered_group_items[group_name]
         if rep then registered_rep[rep] = true end
     end
     local bestitem = ""
@@ -86,6 +46,7 @@ local function compute_group_item(group_name_list)
         elseif string.sub(item, 1, 8) == "default:" and is_group[string.sub(item, 9)] then
             pref = 3
         elseif is_group[item:gsub("^[^:]*:", "")] then
+            -- The item name happens to match the group name
             pref = 2
         else
             pref = 1
@@ -126,13 +87,13 @@ end
 Retrieves all matching items
 
 Arguments:
-	specname (string): Item name or group(s) to filter
+    specname (string): Item name or group(s) to filter
 
 Output:
-	{
-		matchingitem1 = true,
-		...
-	}
+    {
+        matchingitem1 = true,
+        ...
+    }
 ]]
 function unified_inventory.get_matching_items(specname)
     if specname:sub(1, 6) ~= "group:" then return { [specname] = true } end

@@ -1,37 +1,9 @@
---[=[
-This file is part of unified_inventory mod.
-
-Original mod.
-Copyright (C) 2012-2024 Original unified_inventory Mod Contributors
-
-Modifications for Skyblock: Zero.
-Copyright (C) 2024-2026 Skyblock: Zero unified_inventory Mod Contributors
-
-Please see COPYRIGHT.md for names of authors and contributors.
-
-This library is free software; you can redistribute it and/or
-modify it under the terms of the GNU Library General Public
-License as published by the Free Software Foundation; either
-version 2 of the License, or (at your option) any later version.
-
-This library is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-Library General Public License for more details.
-
-You should have received a copy of the GNU Library General Public
-License along with this program.  If not, see <https://www.gnu.org/licenses/>.
-]=]
-
--- Unified Inventory
-
 local modpath = core.get_modpath(core.get_current_modname())
 local worldpath = core.get_worldpath()
 
 -- Data tables definitions
 unified_inventory = {
     activefilter = {},
-    active_search_direction = {},
     alternate = {},
     current_page = {},
     current_searchbox = {},
@@ -125,6 +97,7 @@ ui.style_full = {
     -- Generic sizes
     btn_spc = 0.85,
     btn_size = 0.75,
+    -- "main" inventory list position
     std_inv_x = 0.3,
     std_inv_y = 5.75,
 }
@@ -166,6 +139,7 @@ ui.style_lite = {
     -- Generic sizes
     btn_spc = 0.8,
     btn_size = 0.7,
+    -- "main" inventory list position
     std_inv_x = 0.1,
     std_inv_y = 4.6,
 }
@@ -180,7 +154,7 @@ for _, style in ipairs({ ui.style_full, ui.style_lite }) do
         style.std_inv_y + ui.list_img_offset
     )
 
-    style.standard_inv_bg = ui.make_inv_img_grid(style.std_inv_x, style.std_inv_y, 8, 1, true)
+    style.standard_inv_bg = ui.make_inv_img_grid(style.std_inv_x, style.std_inv_y, 8, 1, false)
         .. ui.make_inv_img_grid(style.std_inv_x, style.std_inv_y + ui.imgscale, 8, 3)
 
     style.craft_grid = table.concat({

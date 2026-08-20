@@ -1,28 +1,3 @@
---[=[
-This file is part of unified_inventory mod.
-
-Original mod.
-Copyright (C) 2012-2024 Original unified_inventory Mod Contributors
-
-Modifications for Skyblock: Zero.
-Copyright (C) 2024-2026 Skyblock: Zero unified_inventory Mod Contributors
-
-Please see COPYRIGHT.md for names of authors and contributors.
-
-This library is free software; you can redistribute it and/or
-modify it under the terms of the GNU Library General Public
-License as published by the Free Software Foundation; either
-version 2 of the License, or (at your option) any later version.
-
-This library is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-Library General Public License for more details.
-
-You should have received a copy of the GNU Library General Public
-License along with this program.  If not, see <https://www.gnu.org/licenses/>.
-]=]
-
 local S = core.get_translator("unified_inventory")
 local NS = function(s)
     return s
@@ -150,8 +125,10 @@ ui.register_page("craft", {
                 slot_y + ui.list_img_offset
             )
             .. ("tooltip[%f,%f;%f,%f;%s]"):format(
-                slot_x, slot_y,
-                ui.imgscale, ui.imgscale,
+                slot_x,
+                slot_y,
+                ui.imgscale,
+                ui.imgscale,
                 core.formspec_escape(S("Drop an item here to look up its recipes."))
             )
 
@@ -224,10 +201,6 @@ local prev_alt_text = {
     recipe = S("Show previous recipe"),
     usage = S("Show previous usage"),
 }
-local other_dir = {
-    recipe = "usage",
-    usage = "recipe",
-}
 
 ui.register_page("craftguide", {
     get_formspec = function(player, perplayer_formspec)
@@ -261,7 +234,6 @@ ui.register_page("craftguide", {
         if desc then item_name_shown = S("@1 (@2)", desc, item_name) end
 
         local dir = ui.current_craft_direction[player_name]
-        local rdir = dir == "recipe" and "usage" or "recipe"
 
         local crafts = ui.crafts_for[dir][item_name]
         local alternate = ui.alternate[player_name]
@@ -326,7 +298,7 @@ ui.register_page("craftguide", {
                 craftguidey,
                 1.2,
                 1.2,
-                "item_button_" .. other_dir[dir] .. "_",
+                "item_button_",
                 ItemStack(item_name)
             )
             if has_give then formspec[n + 3] = giveme_form end
@@ -337,7 +309,7 @@ ui.register_page("craftguide", {
                 craftguidey,
                 1.2,
                 1.2,
-                "item_button_" .. rdir .. "_",
+                "item_button_",
                 ItemStack(craft.output)
             )
             n = n + 1
@@ -395,7 +367,7 @@ ui.register_page("craftguide", {
                             craftguidey - 1.25 + yof,
                             bsize,
                             bsize,
-                            "item_button_recipe_",
+                            "item_button_",
                             ItemStack(item)
                         )
                     else
@@ -408,6 +380,7 @@ ui.register_page("craftguide", {
                             bsize
                         )
                     end
+
                     n = n + 1
                 end
             end

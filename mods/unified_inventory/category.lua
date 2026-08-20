@@ -1,33 +1,10 @@
---[=[
-This file is part of unified_inventory mod.
-
-Original mod.
-Copyright (C) 2012-2024 Original unified_inventory Mod Contributors
-
-Modifications for Skyblock: Zero.
-Copyright (C) 2024-2026 Skyblock: Zero unified_inventory Mod Contributors
-
-Please see COPYRIGHT.md for names of authors and contributors.
-
-This library is free software; you can redistribute it and/or
-modify it under the terms of the GNU Library General Public
-License as published by the Free Software Foundation; either
-version 2 of the License, or (at your option) any later version.
-
-This library is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-Library General Public License for more details.
-
-You should have received a copy of the GNU Library General Public
-License along with this program.  If not, see <https://www.gnu.org/licenses/>.
-]=]
-
 local S = core.get_translator("unified_inventory")
 
 unified_inventory.registered_categories = {}
 unified_inventory.registered_category_items = {}
 unified_inventory.category_list = {}
+
+local ui = unified_inventory
 
 local function char_to_sort_index(char_code)
     if char_code <= 32 then
@@ -78,7 +55,7 @@ function update_category_list()
         symbol = "sbz_resources:matter_dust",
         index = -1,
     })
-    for category, def in pairs(unified_inventory.registered_categories) do
+    for category, def in pairs(ui.registered_categories) do
         table.insert(category_list, {
             name = category,
             label = def.label or category,
@@ -90,28 +67,26 @@ function update_category_list()
     table.sort(category_list, function(a, b)
         return a.index < b.index
     end)
-    unified_inventory.category_list = category_list
+    ui.category_list = category_list
 end
 
 local function ensure_category_exists(category_name)
-    if not unified_inventory.registered_categories[category_name] then
-        unified_inventory.registered_categories[category_name] = {
+    if not ui.registered_categories[category_name] then
+        ui.registered_categories[category_name] = {
             symbol = "unknown_item.png",
             label = category_name,
         }
     end
-    if not unified_inventory.registered_category_items[category_name] then
-        unified_inventory.registered_category_items[category_name] = {}
-    end
+    if not ui.registered_category_items[category_name] then ui.registered_category_items[category_name] = {} end
 end
 
 function unified_inventory.register_category(category_name, config)
     ensure_category_exists(category_name)
     config = config or {}
-    if config.symbol then unified_inventory.set_category_symbol(category_name, config.symbol) end
-    if config.label then unified_inventory.set_category_label(category_name, config.label) end
-    if config.index then unified_inventory.set_category_index(category_name, config.index) end
-    if config.items then unified_inventory.add_category_items(category_name, config.items) end
+    if config.symbol then ui.set_category_symbol(category_name, config.symbol) end
+    if config.label then ui.set_category_label(category_name, config.label) end
+    if config.index then ui.set_category_index(category_name, config.index) end
+    if config.items then ui.add_category_items(category_name, config.items) end
     update_category_list()
 end
 
@@ -119,22 +94,19 @@ end
 
 function unified_inventory.set_category_symbol(category_name, symbol)
     ensure_category_exists(category_name)
-    unified_inventory.registered_categories[category_name].symbol = symbol
+    ui.registered_categories[category_name].symbol = symbol
     update_category_list()
 end
-
 function unified_inventory.set_category_label(category_name, label)
     ensure_category_exists(category_name)
-    unified_inventory.registered_categories[category_name].label = label
+    ui.registered_categories[category_name].label = label
     update_category_list()
 end
-
 function unified_inventory.set_category_index(category_name, index)
     ensure_category_exists(category_name)
-    unified_inventory.registered_categories[category_name].index = index
+    ui.registered_categories[category_name].index = index
     update_category_list()
 end
-
 function unified_inventory.add_category_item(category_name, item)
     if type(item) ~= "string" then
         core.log("warning", "[unified_inventory] Cannot register category item: " .. dump(item))
@@ -142,38 +114,34 @@ function unified_inventory.add_category_item(category_name, item)
     end
 
     ensure_category_exists(category_name)
-    unified_inventory.registered_category_items[category_name][item] = true
+    ui.registered_category_items[category_name][item] = true
 end
-
 function unified_inventory.add_category_items(category_name, items)
     for _, item in ipairs(items) do
-        unified_inventory.add_category_item(category_name, item)
+        ui.add_category_item(category_name, item)
     end
 end
-
 function unified_inventory.remove_category_item(category_name, item)
-    unified_inventory.registered_category_items[category_name][item] = nil
+    ui.registered_category_items[category_name][item] = nil
 end
-
 function unified_inventory.remove_category(category_name)
-    unified_inventory.registered_categories[category_name] = nil
-    unified_inventory.registered_category_items[category_name] = nil
+    ui.registered_categories[category_name] = nil
+    ui.registered_category_items[category_name] = nil
     update_category_list()
 end
 
 function unified_inventory.find_category(item)
     -- Returns the first category the item exists in
     -- Best for checking if an item has any category at all
-    for category, items in pairs(unified_inventory.registered_category_items) do
+    for category, items in pairs(ui.registered_category_items) do
         if items[item] then return category end
     end
 end
-
 function unified_inventory.find_categories(item)
     -- Returns all the categories the item exists in
     -- Best for listing all categories
     local categories = {}
-    for category, items in pairs(unified_inventory.registered_category_items) do
+    for category, items in pairs(ui.registered_category_items) do
         if items[item] then table.insert(categories, category) end
     end
     return categories

@@ -2,39 +2,37 @@
 -- Find and automatically move inventory items to the crafting grid
 -- according to the recipe.
 
+local ui = unified_inventory
+
 --[[
 Retrieve items from inventory lists and calculate their total count.
 Return a table of "item name" - "total count" pairs.
 
 Arguments:
-	inv: minetest inventory reference
-	lists: names of inventory lists to use
+    inv: InvRef
+    lists: names of inventory lists to use
 
 Example usage:
-	-- Count items in "main" and "craft" lists of player inventory
-	unified_inventory.count_items(player_inv_ref, {"main", "craft"})
+    -- Count items in "main" and "craft" lists of player inventory
+    unified_inventory.count_items(player_inv_ref, {"main", "craft"})
 
 Example output:
-	{
-		["default:pine_wood"] = 2,
-		["default:acacia_wood"] = 4,
-		["default:chest"] = 3,
-		["default:axe_diamond"] = 2, -- unstackable item are counted too
-		["wool:white"] = 6
-	}
+    {
+        ["default:pine_wood"] = 2,
+        ["default:acacia_wood"] = 4,
+        ["default:chest"] = 3,
+        ["default:axe_diamond"] = 2, -- unstackable item are counted too
+        ["wool:white"] = 6
+    }
 ]]
 --
 function unified_inventory.count_items(inv, lists)
     local counts = {}
 
-    for i = 1, #lists do
-        local name = lists[i]
-        local size = inv:get_size(name)
-        local list = inv:get_list(name)
+    for _, listname in ipairs(lists) do
+        local items = inv:get_list(listname)
 
-        for j = 1, size do
-            local stack = list[j]
-
+        for _, stack in ipairs(items) do
             if not stack:is_empty() then
                 local item = stack:get_name()
                 local count = stack:get_count()
@@ -56,20 +54,19 @@ if items were placed on a 3x3 grid. Also note that craft can contain
 groups of items with "group:" prefix.
 
 Arguments:
-	craft: minetest craft recipe
+    craft: Craft recipe (same as for `core.register_craft`)
 
 Example output:
-	-- Bed recipe
-	{
-		["wool:white"] = {[1] = true, [2] = true, [3] = true}
-		["group:wood"] = {[4] = true, [5] = true, [6] = true}
-	}
+    -- Bed recipe
+    {
+        ["wool:white"] = {[1] = true, [2] = true, [3] = true}
+        ["group:wood"] = {[4] = true, [5] = true, [6] = true}
+    }
 --]]
 function unified_inventory.count_craft_positions(craft)
     local positions = {}
     local craft_items = craft.items
-    local craft_type = unified_inventory.registered_craft_types[craft.type]
-        or unified_inventory.craft_type_defaults(craft.type, {})
+    local craft_type = ui.registered_craft_types[craft.type] or ui.craft_type_defaults(craft.type, {})
     local display_width = craft_type.dynamic_display_size and craft_type.dynamic_display_size(craft).width
         or craft_type.width
     local craft_width = craft_type.get_shaped_craft_width and craft_type.get_shaped_craft_width(craft) or display_width
@@ -109,26 +106,26 @@ Return a table of "craft item name" - "set of matching inventory items"
 pairs.
 
 Arguments:
-	inv_items: table with items names as keys
-	craft_items: table with items names or groups as keys
+    inv_items: table with items names as keys
+    craft_items: table with items names or groups as keys
 
 Example output:
-	{
-		["group:wood"] = {
-			["default:pine_wood"] = true,
-			["default:acacia_wood"] = true
-		},
-		["wool:white"] = {
-			["wool:white"] = true
-		}
-	}
+    {
+        ["group:wood"] = {
+            ["default:pine_wood"] = true,
+            ["default:acacia_wood"] = true
+        },
+        ["wool:white"] = {
+            ["wool:white"] = true
+        }
+    }
 --]]
 function unified_inventory.find_usable_items(inv_items, craft_items)
     local result = {}
 
     for craft_item in pairs(craft_items) do
         -- may specify group:type1,type2
-        local items = unified_inventory.get_matching_items(craft_item)
+        local items = ui.get_matching_items(craft_item)
 
         local found = {}
         for itemname, _ in pairs(items) do
@@ -152,19 +149,19 @@ Return a table of "matched item name" - "set of craft positions" pairs
 and overall match count.
 
 Arguments:
-	inv_counts: table of inventory items counts from "count_items"
-	craft_positions: table of craft positions from "count_craft_positions"
+    inv_counts: table of inventory items counts from "count_items"
+    craft_positions: table of craft positions from "count_craft_positions"
 
 Example output:
-	match_table = {
-		["wool:white"] = {[1] = true, [2] = true, [3] = true}
-		["default:acacia_wood"] = {[4] = true, [6] = true}
-		["default:pine_wood"] = {[5] = true}
-	}
-	match_count = 2
+    match_table = {
+        ["wool:white"] = {[1] = true, [2] = true, [3] = true}
+        ["default:acacia_wood"] = {[4] = true, [6] = true}
+        ["default:pine_wood"] = {[5] = true}
+    }
+    match_count = 2
 --]]
 function unified_inventory.match_items(inv_counts, craft_positions)
-    local usable = unified_inventory.find_usable_items(inv_counts, craft_positions)
+    local usable = ui.find_usable_items(inv_counts, craft_positions)
     local match_table = {}
     local match_count
     local matches = {}
@@ -219,9 +216,9 @@ This function replicates the inv:remove_item function but can accept
 multiple lists.
 
 Arguments:
-	inv: minetest inventory reference
-	lists: names of inventory lists
-	stack: minetest item stack
+    inv: InvRef
+    lists: names of inventory lists
+    stack: ItemStack
 --]]
 function unified_inventory.remove_item(inv, lists, stack)
     local removed = ItemStack(nil)
@@ -246,9 +243,9 @@ This function replicates the inv:add_item function but can accept
 multiple lists.
 
 Arguments:
-	inv: minetest inventory reference
-	lists: names of inventory lists
-	stack: minetest item stack
+    inv: InvRef
+    lists: names of inventory lists
+    stack: ItemStack
 --]]
 function unified_inventory.add_item(inv, lists, stack)
     local leftover = ItemStack(stack)
@@ -267,10 +264,10 @@ Move items from source list to destination list if possible.
 Skip positions specified in exclude set.
 
 Arguments:
-	inv: minetest inventory reference
-	src_list: name of source list
-	dst_list: name of destination list
-	exclude: set of positions to skip
+    inv: InvRef
+    src_list: name of source list
+    dst_list: name of destination list
+    exclude: set of positions to skip
 --]]
 function unified_inventory.swap_items(inv, src_list, dst_list, exclude)
     local size = inv:get_size(src_list)
@@ -300,11 +297,11 @@ then function tries to (in that order):
 3. Drop it to the ground if nothing else is possible.
 
 Arguments:
-	player: minetest player object
-	src_list: name of source list
-	dst_list: name of destination list
-	match_table: table of matched items
-	amount: amount of items per every position
+    player: ObjectRef
+    src_list: name of source list
+    dst_list: name of destination list
+    match_table: table of matched items
+    amount: amount of items per every position
 --]]
 function unified_inventory.move_match(player, src_list, dst_list, match_table, amount)
     local inv = player:get_inventory()
@@ -323,7 +320,7 @@ function unified_inventory.move_match(player, src_list, dst_list, match_table, a
         stack:set_count(bounded_amount)
 
         for pos in pairs(pos_set) do
-            needed[pos] = unified_inventory.remove_item(inv, dst_src_list, stack)
+            needed[pos] = ui.remove_item(inv, dst_src_list, stack)
         end
     end
 
@@ -333,11 +330,11 @@ function unified_inventory.move_match(player, src_list, dst_list, match_table, a
         inv:set_stack(dst_list, pos, stack)
 
         if not occupied:is_empty() then
-            local leftover = unified_inventory.add_item(inv, src_dst_list, occupied)
+            local leftover = ui.add_item(inv, src_dst_list, occupied)
 
             if not leftover:is_empty() then
                 inv:set_stack(dst_list, pos, leftover)
-                local oversize = unified_inventory.add_item(inv, src_dst_list, stack)
+                local oversize = ui.add_item(inv, src_dst_list, stack)
 
                 if not oversize:is_empty() then item_drop(oversize, player, player:get_pos()) end
             end
@@ -347,36 +344,37 @@ function unified_inventory.move_match(player, src_list, dst_list, match_table, a
     end
 
     -- Swap items from unused positions to src (moved positions excluded)
-    unified_inventory.swap_items(inv, dst_list, src_list, moved)
+    ui.swap_items(inv, dst_list, src_list, moved)
 end
 
 --[[
 Find craft match and move matched items to the destination list.
 
-If match cannot be found or match count is smaller than the desired
-amount then do nothing.
+If match cannot be found, do nothing.
 
-If amount passed is -1 then amount is defined by match count itself.
-This is used to indicate "craft All" case.
+If the match count is smaller than the desired
+amount then do as many as possible.
+
+amount == -1 means "Craft All". Take the largest possible amount.
 
 Arguments:
-	player: minetest player object
-	src_list: name of source list
-	dst_list: name of destination list
-	craft: minetest craft recipe
-	amount: desired amount of output items
+    player: ObjectRef
+    src_list: name of source list
+    dst_list: name of destination list
+    craft: Craft recipe (same as for `core.register_craft`)
+    amount: Desired count of craft steps to match and move
 --]]
 function unified_inventory.craftguide_match_craft(player, src_list, dst_list, craft, amount)
     local inv = player:get_inventory()
     local src_dst_list = { src_list, dst_list }
 
-    local counts = unified_inventory.count_items(inv, src_dst_list)
-    local positions = unified_inventory.count_craft_positions(craft)
-    local match_table, match_count = unified_inventory.match_items(counts, positions)
+    local counts = ui.count_items(inv, src_dst_list)
+    local positions = ui.count_craft_positions(craft)
+    local match_table, match_count = ui.match_items(counts, positions)
 
     if match_table == nil or match_count < amount then return end
 
     if amount == -1 then amount = match_count end
 
-    unified_inventory.move_match(player, src_list, dst_list, match_table, amount)
+    ui.move_match(player, src_list, dst_list, match_table, amount)
 end
