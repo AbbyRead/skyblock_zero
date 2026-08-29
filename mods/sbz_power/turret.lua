@@ -77,7 +77,6 @@ sbz_api.register_machine("sbz_power:turret", {
         S("Shoots things like lasers."),
         PS("Range: @1 node", "Range: @1 nodes", range, tostring(range)),
     },
-    power_needed = 50,
     tiles = { "gravitational_repulsor.png" },
     inventory_image = "gravitational_repulsor.png^turret_inv.png",
     wield_image = "gravitational_repulsor.png^turret_inv.png",
