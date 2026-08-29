@@ -75,6 +75,7 @@ sbz_api.register_stateful_machine("sbz_chem:high_density_stacking_compressor", {
         local inv = meta:get_inventory()
         inv:set_size("src", 64)
         inv:set_size("dst", 8)
+        meta:set_int("max_compression", 1000)
 
         meta:set_string(
             "formspec",
@@ -88,6 +89,9 @@ label[7.3,0.15;Output]
 list[context;dst;7.3,0.45;1,8;]
 style_type[list;spacing=0.2;size=.8]
 list[current_player;main;0.3,8.8;8,4;]
+field_enter_after_edit[max_compression;true]
+field[0.3,7.35;4.6,0.8;max_compression;Max compression;${max_compression}]
+button[5.1,7.35;3.2,0.8;set_max_compression;Set]
 listring[current_player;main]
 listring[context;src]
 listring[current_player;main]
@@ -95,6 +99,16 @@ listring[context;dst]
 listring[current_player;main]
     ]]
         )
+    end,
+    on_receive_fields = function(pos, formname, fields, sender)
+        if fields.set_max_compression or fields.max_compression then
+            local n = tonumber(fields.max_compression)
+            if n and n >= 1 then
+                n = math.floor(n)
+                -- whatever the user asks for, never go past the engine limit
+                core.get_meta(pos):set_int("max_compression", math.min(n, MAX_COMPRESSED_COUNT))
+            end
+        end
     end,
     after_place_node = pipeworks.after_place,
     after_dig_node = pipeworks.after_dig,
@@ -104,12 +118,16 @@ listring[current_player;main]
         local src = inv:get_list("src")
         local dst = inv:get_list("dst")
 
+        local cap = meta:get_int("max_compression")
+        if cap <= 0 then cap = MAX_COMPRESSED_COUNT end
+        cap = math.min(cap, MAX_COMPRESSED_COUNT)
+
         local function find_output(name)
             local empty
             for i = 1, 8 do
                 local stack = dst[i]
                 if stack:get_name() == name then
-                    if stack:get_count() < MAX_COMPRESSED_COUNT then return i, stack:get_count() end
+                    if stack:get_count() < cap then return i, stack:get_count() end
                 elseif empty == nil and stack:is_empty() then
                     empty = i
                 end
@@ -135,7 +153,7 @@ listring[current_player;main]
                     if idx == nil then
                         blocked_full = true
                     else
-                        local room = MAX_COMPRESSED_COUNT - count
+                        local room = cap - count
                         local amount = math.min(stack:get_count(), room)
                         local cost = compression_cost(count, amount)
 
