@@ -1,0 +1,39 @@
+---@meta _
+
+---@class sbz_bio.HabitatNode
+---@field conduct boolean
+---@field storage number
+---@field array_name? "plants" | "co2_sources"
+---@field array_idx? integer -- Valid for root[array_name]
+---@field parent_pos vector
+---@field changed? boolean
+---@field root sbz_bio.HabitatRoot
+
+---@class sbz_bio.HabitatRoot
+---@field changes vector[] -- Keeps track of nodes we need to invalidate
+---@field stack vector[] -- Keeps track of nodes we need to try expanding from
+---@field seen table<integer, boolean> -- Hash map reflection of the stack
+---@field size integer
+---@field storage integer
+---@field plants vector[]
+---@field co2_sources vector[]
+
+-- Invariants (Guaranteed outside of sbz_api.assemble_habitat_tree):
+-- 1) size, storage, arrays
+-- 1.1) habitat_root.size = COUNT(habitat_nodes[pos].conduct if habitat_nodes[pos].root = habitat_root)
+-- 1.2) habitat_root.storage = SUM(habitat_nodes[pos].storage if habitat_nodes[pos].root = habitat_root)
+-- 1.3) IF habitat_root.plants[i] = pos THEN habitat_nodes[pos].array_idx = i and habitat_nodes[pos].array_name = "plants", likewise for co2_sources
+-- 2) block types and changes
+-- 2.1) IF habitat_nodes[pos].conduct THEN EITHER get_node(pos) is air-like OR habitat_nodes[pos].changed OR BOTH
+-- 2.2) IF habitat_nodes[pos].storage = s THEN EITHER get_node(pos).storage = s OR habitat_nodes[pos].changed OR BOTH
+-- 2.3) IF habitat_nodes[pos].array_name = "plants" THEN EITHER get_node(pos) is plant-like OR habitat_nodes[pos].changed OR BOTH, likewise for co2_sources
+-- 3) single root for the tree
+-- 3.1) IF habitat_root.changes[i] = pos THEN habitat_nodes[pos].root = habitat_root
+-- 3.2) IF habitat_node = habitat_nodes[pos] != nil THEN habitat_nodes[habitat_node.parent_pos].root = habitat_node.root
+-- 3.3) EITHER habitat_nodes[pos].parent_pos = pos +- wallmounted_to_dir OR habitat_nodes[pos].root = habitat_roots[pos]
+-- 4) stack / seen
+-- 4.1) habitat_root.seen[pos] == true IFF habitat_root.stack contain pos
+-- 4.2) IF habitat_nodes[pos].conduct THEN EITHER habitat_nodes[pos +- wallmounted_to_dir].root = habitat_root OR habitat_root.seen[pos] OR BOTH
+-- 5) max size
+-- 5.1) habitat_root.size < habitat_max_size + #wallmounted_to_dir
+-- 5.2) IF habitat_root.size < habitat_max_size THEN #habitat_root.stack = 0
