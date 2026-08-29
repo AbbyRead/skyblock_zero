@@ -502,7 +502,12 @@ core.register_entity("drawers:visual", {
         if #stack:get_meta():get_keys() > 0 then return 0 end
 
         -- don't allow unstackable stacks
-        if self.itemName == "" and stack:get_stack_max() ~= 1 then return stack:get_count() end
+        if self.itemName == "" and stack:get_stack_max() ~= 1 then
+            -- cap on the drawer's would-be capacity, so oversized stacks
+            -- (compressed stacks) are split across slots instead of overloading
+            -- a single one
+            return math.min(stack:get_count(), stack:get_stack_max() * math.max(self.stackMaxFactor, 1))
+        end
 
         if self.itemName ~= stack:get_name() then return 0 end
 
