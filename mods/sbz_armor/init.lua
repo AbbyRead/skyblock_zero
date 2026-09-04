@@ -269,14 +269,14 @@ armor.register_piecetype({ -- boots
 
 -- NOW the inventory!
 
-unified_inventory.register_button("armor", {
+unified_inventory.register_button("sbz_armor", {
     type = "image",
     image = "armor_icon.png",
     tooltip = S("Armor"),
 })
 
 -- todo: bars for what is protected against, and
-unified_inventory.register_page("armor", {
+unified_inventory.register_page("sbz_armor", {
     get_formspec = function(player)
         local hyper_text = {} -- hypertext text, got it?
         local player_armor = player:get_armor_groups()
