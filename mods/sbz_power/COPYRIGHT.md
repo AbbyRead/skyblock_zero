@@ -49,14 +49,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/charged_field_residue.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
-`textures/cooler_front_off.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
-
-`textures/cooler_front_on.ase` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
-
-`textures/cooler_front_on.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
-
-`textures/cooler_top.png` blue square frame with teal fill by TheEt1234.
-
 `textures/creative_battery.png` blue square frame with dark fill by TheEt1234.
 
 `textures/creative_battery_power_gen.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
@@ -155,14 +147,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/manual_crafter.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/melter_front_off.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
-
-`textures/melter_front_on.ase` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
-
-`textures/melter_front_on.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
-
-`textures/melter_top.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
-
 `textures/node_detector.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/phlogiston_fuser_off.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
@@ -179,13 +163,13 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/photon_energy_converter.png` Copyright (C)TheEt1234. CC BY-SA 4.0.
 
-`textures/power_battery_instatube.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
+`textures/power_battery_instatube.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
 
-`textures/power_instatube.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
+`textures/power_instatube.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
 
-`textures/power_tube_noctr.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
+`textures/power_tube_noctr.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
 
-`textures/power_tube_plain.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
+`textures/power_tube_plain.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
 
 `textures/power_lamp_off.png` grey square frame with grey fill by TheEt1234.
 
@@ -220,9 +204,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/reactor_shell.png` dark blue square frame by TheEt1234.
 
-`textures/rein_power_pipe.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
+`textures/rein_power_pipe.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
 
-`textures/rein_airtight_power_cable.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
+`textures/rein_airtight_power_cable.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
 
 `textures/sensor_linker.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 

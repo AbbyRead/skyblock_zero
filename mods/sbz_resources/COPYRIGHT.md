@@ -70,6 +70,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/conversion_chamber.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
+`textures/cooling_coils.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+							   - Modifications by F3mboyPhoenix. CC BY-SA 4.0.
+
 `textures/core_dust.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
 `textures/core_particle.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
@@ -78,7 +81,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/dust.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/dwarf_orb_crushed.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
+`textures/dwarf_orb_crushed.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
 
 `textures/emitter.png`
 
@@ -211,7 +214,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/red_stone.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/reinf_paste.png` Copyright (C) 2026 F3mboyPhoenix. GPL v3.
+`textures/reinf_paste.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
 
 `textures/reinforced_antimatter.png` Copyright (C) 2024 birdlover32767. CC BY-SA 4.0.
 

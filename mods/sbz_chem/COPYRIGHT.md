@@ -48,6 +48,14 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/compressor_side.png` yellow square frame with dark square fill by TheEt1234.
 
+`textures/cooler_front_off.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+
+`textures/cooler_front_on.ase` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+
+`textures/cooler_front_on.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+
+`textures/cooler_top.png` blue square frame with teal fill by TheEt1234.
+
 `textures/crusher_side.png` Copyright (C) 2024 theidealist, TheEt1234. CC BY-SA 4.0.
 
 `textures/crusher_top.png` Copyright (C) 2024 theidealist, TheEt1234. CC BY-SA 4.0.
@@ -71,6 +79,15 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/fuel_rod.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
+`textures/infuser_front_off.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+						- Modifications by F3mboyPhoenix, 2026. CC BY-SA 4.0.
+
+`textures/infuser_front_on.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+						- Modifications by F3mboyPhoenix, 2026. CC BY-SA 4.0.
+
+`textures/infuser_top.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+						- Modifications by F3mboyPhoenix, 2026. CC BY-SA 4.0.
+
 `textures/hpef_front.aseprite` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/hpef_front.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
@@ -82,6 +99,14 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/ingot.png`
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+
+`textures/melter_front_off.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+
+`textures/melter_front_on.ase` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+
+`textures/melter_front_on.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+
+`textures/melter_top.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/powder.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 

@@ -95,6 +95,50 @@ do -- Fluid Pipe recipe scope
     })
 end
 
+core.register_node("sbz_power:power_fluid_pipe", {
+    description = S("Power Fluid Pipe"),
+    sounds = sbz_audio.glass(),
+    info_extra = S("Transports liquid and power"),
+
+    connects_to = { "group:fluid_pipe_connects", "group:pipe_connects" },
+    connect_sides = { "top", "bottom", "front", "left", "back", "right" },
+
+    tiles = { "power_fluid_pipe.png" },
+
+    drawtype = "nodebox",
+    light_source = 3,
+    paramtype = "light",
+    sunlight_propagates = true,
+
+    groups = { matter = 1, cracky = 3, fluid_pipe_connects = 1, ui_fluid = 1, sbz_fluid_conducts = 1, pipe_connects = 1, pipe_conducts = 1, },
+
+    node_box = {
+        type = "connected",
+        disconnected = wire(wire_size),
+        connect_top = wire(wire_size, "top"),
+        connect_bottom = wire(wire_size, "bottom"),
+        connect_front = wire(wire_size, "front"),
+        connect_back = wire(wire_size, "back"),
+        connect_left = wire(wire_size, "left"),
+        connect_right = wire(wire_size, "right"),
+    },
+    use_texture_alpha = "clip",
+})
+
+do -- Power Fluid Pipe recipe scope
+    local Power_Fluid_Pipe = "sbz_power:power_fluid_pipe"
+    local amount = 2
+    local RPP = "sbz_power:reinf_power_pipe"
+    local FP = "sbz_power:fluid_pipe"
+    core.register_craft({
+        output = Power_Fluid_Pipe .. " " .. tostring(amount),
+        recipe = {
+            { RPP, RPP, RPP },
+            { RPP, FP, RPP },
+        },
+    })
+end
+
 local animation_def = {
     type = "vertical_frames",
     aspect_w = 16,

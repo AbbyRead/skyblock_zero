@@ -381,3 +381,37 @@ Fluid Cell Fillers fill empty fluid cells in their inventories.
 ### Meta
 
 Requires: qid_fluid_storage_tanks
+
+## Melter
+### ID: qid_melter
+
+### Text
+
+Melters melt metal blocks and store them. You can take out the melted fluid with a fluid pump.
+
+### Meta
+
+Requires: qid_fluid_storage_tanks, qid_fluid_pipes
+
+## Cooler
+### ID: qid_cooler
+
+### Text
+
+Coolers cool liquids and store the blocks in their inventories. You can take out the Cooled blocks with an Automatic Filter-Injector.
+
+### Meta
+
+Requires: qid_fluid_storage_tanks, qid_fluid_pipes
+
+## Infuser
+### ID: qid_infuser
+
+### Text
+
+Takes in an item and a fluid and "infuses" it into an item.
+It will also fill empty cells in its inventory.
+
+### Meta
+
+Requires: qid_melter, qid_cooler

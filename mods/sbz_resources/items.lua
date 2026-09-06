@@ -185,6 +185,26 @@ do -- Heating Element recipe scope
     })
 end
 
+core.register_craftitem("sbz_resources:cooling_coils", {
+    description = S("Cooling Coils"),
+    inventory_image = "cooling_coils.png",
+})
+
+do -- Cooling Coils recipe scope
+    local Cooling_Coils = "sbz_resources:cooling_coils"
+    local CI = "sbz_chem:copper_ingot"
+    local TA = "sbz_chem:titanium_alloy_ingot"
+    local EC = "sbz_resources:emittrium_circuit"
+    core.register_craft({
+        output = Cooling_Coils,
+        recipe = {
+            { CI, CI, CI },
+            { TA, TA, TA },
+            { EC, EC, EC },
+        },
+    })
+end
+
 core.register_craftitem("sbz_resources:sensor_casing_plate", {
     description = S("Sensor Casing Plate"),
     inventory_image = "sensor_casing_plate.png",
