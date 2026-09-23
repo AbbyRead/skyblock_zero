@@ -279,6 +279,15 @@ local function make_display_nodebox(horizontal_reach, vertical_reach)
 	}
 end
 
+local function can_dig(pos, player)
+    -- Require the owner of the protector to be able to break the protector (not a member)
+    if player == nil then
+        return true
+    end
+    local meta = core.get_meta(pos)
+    return player:get_player_name() == meta:get_string("owner")
+end
+
 local area_protector_sounds = {
     footstep = { name = "gen_metallic_hit", gain = 1.0, pitch = 1.0, fade = 0.0 },
     dig = { name = "mix_thunk_slightly_metallic", gain = 0.2, pitch = 1.0, fade = 0.0 },
@@ -305,6 +314,7 @@ core.register_node("areasprotector:protector_large", {
     after_dig_node = function(pos, oldnode, oldmetadata, digger)
         after_dig(pos, oldnode, oldmetadata, digger, "large")
     end,
+    can_dig = can_dig,
     on_punch = function(pos, node, puncher)
         on_punch(pos, node, puncher, "large")
     end,
@@ -329,6 +339,7 @@ core.register_node("areasprotector:protector_small", {
     after_dig_node = function(pos, oldnode, oldmetadata, digger)
         after_dig(pos, oldnode, oldmetadata, digger, "small")
     end,
+    can_dig = can_dig,
     on_punch = function(pos, node, puncher)
         on_punch(pos, node, puncher, "small")
     end,
