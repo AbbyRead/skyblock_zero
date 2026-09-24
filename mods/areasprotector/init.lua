@@ -284,6 +284,10 @@ local function can_dig(pos, player)
     if player == nil then
         return true
     end
+    -- If they can bypass protection and/or have 'server' priv (i.e. server admin or staff)
+    if core.check_player_privs(player, "protection_bypass") or core.check_player_privs(player, "server") then
+        return true
+    end
     local meta = core.get_meta(pos)
     return player:get_player_name() == meta:get_string("owner")
 end
