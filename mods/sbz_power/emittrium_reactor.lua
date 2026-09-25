@@ -541,6 +541,7 @@ local function core_tick(pos)
         local watermeta = core.get_meta(water)
         local waterinv = core.deserialize(watermeta:get_string("liquid_inv"))
         if waterinv[1].count == 0 then
+			infometa:set_string("err", S("Not enough coolant"))
             sbz_api.turn_off(pos)
             return
         end
