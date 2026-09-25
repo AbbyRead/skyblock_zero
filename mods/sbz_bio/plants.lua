@@ -305,7 +305,7 @@ playereffects.register_effect_type(
     "fx_poison.png",
     { "clearable", "negative", "speed", "health", "negative_health" },
     function(player)
-        unlock_achievement(player:get_player_name(), "qid_poisoned")
+        unlock_achievement(player:get_player_name(), "qid_secret_poisoned")
         player:set_hp(math.max(0, player:get_hp() - 1))
         player_monoids.speed:add_change(player, 0.5, "sbz_bio:poison")
     end,
