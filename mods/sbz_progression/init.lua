@@ -65,7 +65,7 @@ local achievement_table = {
     ["sbz_chem:simple_alloy_furnace_off"] = "qid_simple_alloy_furnace",
     ["sbz_meteorites:meteorite_radar"] = "qid_meteorites",
     ["sbz_meteorites:gravitational_attractor"] = "qid_neutronium",
-    ["sbz_meteorites:gravitational_repulsor"] = "qid_neutronium",
+    ["sbz_meteorites:gravitational_repulsor"] = "qid_antineutronium",
     ["sbz_resources:robotic_arm"] = "qid_bear_arms",
     ["pipeworks:automatic_filter_injector"] = "qid_automatic_filter_injectors",
     ["pipeworks:tube_1"] = "qid_tubes",
@@ -283,7 +283,6 @@ local achievement_in_inventory_table = {
 }
 
 local achievement_on_dig_table = {
-    ["sbz_meteorites:antineutronium"] = "qid_antineutronium",
     ["sbz_resources:strange_blob"] = "qid_its_strange",
     ["sbz_resources:movable_emitter"] = "qid_movable_emitters",
     ["sbz_bio:colorium_emitter"] = "qid_colorium_emitters",
