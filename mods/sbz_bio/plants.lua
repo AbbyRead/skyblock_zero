@@ -373,7 +373,7 @@ core.register_craftitem("sbz_bio:razorgrass", {
 -- grows slowly
 
 playereffects.register_effect_type("immune", "Immune", "fx_immunity.png", { "immunity" }, function(player)
-    unlock_achievement(player:get_player_name(), "qid_immune")
+    unlock_achievement(player:get_player_name(), "qid_secret_immune")
     playereffects.cancel_effect_group("clearable", player:get_player_name())
 end, function(fx, player) end, false, true, 0.1)
 
