@@ -176,7 +176,7 @@ local achievement_table = {
     ["sbz_power:switch_private_off"] = "qid_switches",
 
     ["sbz_power:manual_crafter"] = "qid_manual_crafters",
-    ["sbz_resources:nuclear_crafting_processor"] = "qid_craftageddon",
+    ["sbz_resources:extremely_fast_crafting_processor"] = "qid_craftageddon",
     ["sbz_area_containers:room_container"] = "qid_room_containers",
 
     ["sbz_power:luanium_fuser_off"] = "qid_luanium_fuser",
