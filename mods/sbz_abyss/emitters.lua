@@ -21,6 +21,8 @@ local function abyssal_core_interact(pos, node, puncher, itemstack, pointed_thin
         { pos = pos, max_hear_distance = 4 }
     )
     if multi and multi ~= 0 then n = multi end
+
+    local drops = {}
     for _ = 1, n do
         local items = {
             "sbz_resources:core_dust",
@@ -32,14 +34,18 @@ local function abyssal_core_interact(pos, node, puncher, itemstack, pointed_thin
         --         no quests yet...
         --         unlock_achievement(puncher:get_player_name(), "qid_introduction")
 
-        local inv = puncher:get_inventory()
+        drops[item] = (drops[item] or 0) + 1
+    end
 
-        if inv then
-            core.after(0, function() -- engine bug makes things weird... if you remove this, troubles may arise
-                local leftover = inv:add_item("main", item)
+    local inv = puncher:get_inventory()
+
+    if inv then
+        core.after(0, function() -- engine bug makes things weird... if you remove this, troubles may arise
+            for item, count in pairs(drops) do
+                local leftover = inv:add_item("main", ItemStack(item .. " " .. count))
                 if not leftover:is_empty() then core.add_item(pos, leftover) end
-            end)
-        end
+            end
+        end)
     end
 end
 
@@ -53,9 +59,17 @@ local action = function(pos, _, puncher)
         core.sound_play({ name = "foley_annoying_honk", gain = 0.8, pitch = 0.9 }, { pos = pos, max_hear_distance = 4 })
         if puncher.is_fake_player then return end
         sbz_api.displayDialogLine(puncher:get_player_name(), "Emitters can only be mined using tools or machines.")
+        return
     end
+
+    local count = 0
     for _ = 1, core.get_item_group(tool_name, "core_drop_multi") do
-        if math.random(1, 3) == 1 then puncher:get_inventory():add_item("main", "sbz_abyss:muonium") end
+        if math.random(1, 3) == 1 then count = count + 1 end
+    end
+
+    if count > 0 then
+        local leftover = puncher:get_inventory():add_item("main", ItemStack("sbz_abyss:muonium " .. count))
+        if not leftover:is_empty() then core.add_item(pos, leftover) end
     end
 end
 

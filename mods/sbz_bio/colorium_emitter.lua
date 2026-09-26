@@ -11,29 +11,40 @@ local action = function(pos, _, puncher)
             puncher:get_player_name(),
             S("Colorium Emitters can only be mined using tools or machines.")
         )
+        return
     end
+
+    local drops = {}
+    local rune_count = 0
+
     for _ = 1, core.get_item_group(tool_name, "core_drop_multi") do
         local items = { "sbz_bio:colorium_sapling", "sbz_bio:colorium_tree", "sbz_bio:colorium_leaves" }
         local item = items[math.random(#items)]
-
-        if puncher and puncher:is_player() then
-            local inv = puncher:get_inventory()
-            if inv then
-                local leftover = inv:add_item("main", item)
-                if not leftover:is_empty() then core.add_item(pos, leftover) end
-            end
-
-            unlock_achievement(puncher:get_player_name(), "qid_colorium_emitters")
-        end
+        drops[item] = (drops[item] or 0) + 1
 
         -- Halo Rune drop
         if math.random(1, 10000000) == 1 then -- 1/10m
-            local rune = ItemStack("sbz_runes:halo_rune")
-            local inv = puncher:get_inventory()
-            local rune_leftover = inv:add_item("main", rune)
+            rune_count = rune_count + 1
+        end
+    end
 
-            if not rune_leftover:is_empty() then core.add_item(pos, rune_leftover) end
+    if puncher and puncher:is_player() then
+        local inv = puncher:get_inventory()
+        if inv then
+            for item, count in pairs(drops) do
+                local leftover = inv:add_item("main", ItemStack(item .. " " .. count))
+                if not leftover:is_empty() then core.add_item(pos, leftover) end
+            end
 
+            if rune_count > 0 then
+                local rune_leftover = inv:add_item("main", ItemStack("sbz_runes:halo_rune " .. rune_count))
+                if not rune_leftover:is_empty() then core.add_item(pos, rune_leftover) end
+            end
+        end
+
+        unlock_achievement(puncher:get_player_name(), "qid_colorium_emitters")
+
+        if rune_count > 0 then
             core.chat_send_all("⌠ " .. S("Crazy Rare Drop: @1 just dropped a Halo Rune!", puncher:get_player_name()) .. " ⌡")
         end
     end

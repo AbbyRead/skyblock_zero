@@ -12,15 +12,14 @@ local action = function(pos, _, puncher)
         core.sound_play({ name = "foley_annoying_honk", gain = 0.8, pitch = 0.9 }, { pos = pos, max_hear_distance = 4 })
         if puncher.is_fake_player then return end
         sbz_api.displayDialogLine(puncher:get_player_name(), S("Emitters can only be mined using tools or machines."))
+        return
     end
-    for _ = 1, core.get_item_group(tool_name, "core_drop_multi") do
-        if math.random(1, 10) == 1 then
-            local inv = puncher:get_inventory()
-            if inv then
-                local leftover = inv:add_item("main", "sbz_resources:raw_emittrium")
-                if not leftover:is_empty() then core.add_item(pos, leftover) end
-            end
 
+    local drops = {}
+    for _ = 1, core.get_item_group(tool_name, "core_drop_multi") do
+        local item
+        if math.random(1, 10) == 1 then
+            item = "sbz_resources:raw_emittrium"
             if not puncher.is_fake_player then
                 core.add_particlespawner({
                     amount = 50,
@@ -44,14 +43,17 @@ local action = function(pos, _, puncher)
             end
         else
             local items = { "sbz_resources:core_dust", "sbz_resources:matter_dust", "sbz_resources:charged_particle" }
-            local item = items[math.random(#items)]
-
-            local inv = puncher:get_inventory()
-            if inv then
-                local leftover = inv:add_item("main", item)
-                if not leftover:is_empty() then core.add_item(pos, leftover) end
-            end
+            item = items[math.random(#items)]
             if not puncher.is_fake_player then unlock_achievement(puncher:get_player_name(), "qid_introduction") end
+        end
+        drops[item] = (drops[item] or 0) + 1
+    end
+
+    local inv = puncher:get_inventory()
+    if inv then
+        for item, count in pairs(drops) do
+            local leftover = inv:add_item("main", ItemStack(item .. " " .. count))
+            if not leftover:is_empty() then core.add_item(pos, leftover) end
         end
     end
 end
@@ -169,30 +171,41 @@ local function core_interact(pos, node, puncher, itemstack, pointed_thing)
         { pos = pos, max_hear_distance = 4 }
     )
     if multi and multi ~= 0 then n = multi end
+
+    local drops = {}
+    local rune_count = 0
+
     for _ = 1, n do
         local items = { "sbz_resources:core_dust", "sbz_resources:matter_dust", "sbz_resources:charged_particle" }
         local item = items[math.random(#items)]
-        unlock_achievement(puncher:get_player_name(), "qid_introduction")
+        drops[item] = (drops[item] or 0) + 1
 
-        local inv = puncher:get_inventory()
-
-        if inv then
-            core.after(0, function() -- engine bug makes things weird... if you remove this, troubles may arise
-                local leftover = inv:add_item("main", item)
-                if not leftover:is_empty() then core.add_item(pos, leftover) end
-
-                if math.random(1, 10000000) == 1 then -- 1/10m
-                    local rune = ItemStack("sbz_runes:core_rune")
-                    local rune_leftover = inv:add_item("main", rune)
-
-                    if not rune_leftover:is_empty() then core.add_item(pos, rune_leftover) end
-
-                    core.chat_send_all(
-                        "⌠ Crazy Rare Drop: " .. puncher:get_player_name() .. " just dropped a Core Rune! ⌡"
-                    )
-                end
-            end)
+        if math.random(1, 10000000) == 1 then -- 1/10m
+            rune_count = rune_count + 1
         end
+    end
+
+    unlock_achievement(puncher:get_player_name(), "qid_introduction")
+
+    local inv = puncher:get_inventory()
+
+    if inv then
+        core.after(0, function() -- engine bug makes things weird... if you remove this, troubles may arise
+            for item, count in pairs(drops) do
+                local leftover = inv:add_item("main", ItemStack(item .. " " .. count))
+                if not leftover:is_empty() then core.add_item(pos, leftover) end
+            end
+
+            if rune_count > 0 then
+                local rune_leftover = inv:add_item("main", ItemStack("sbz_runes:core_rune " .. rune_count))
+
+                if not rune_leftover:is_empty() then core.add_item(pos, rune_leftover) end
+
+                core.chat_send_all(
+                    "⌠ Crazy Rare Drop: " .. puncher:get_player_name() .. " just dropped a Core Rune! ⌡"
+                )
+            end
+        end)
     end
 end
 
