@@ -23,6 +23,24 @@ core.register_node("sbz_luacontroller_devices:node_inspector", {
     end,
 
     _luacomm_receive = function(pos, msg, from_pos)
+        if type(msg) == "table" and type(msg.x) ~= "number" and type(msg.y) ~= "number" and type(msg.z) ~= "number" then
+            if msg.type == "find" then
+                local min
+                local max
+                if msg.min == nil or msg.max == nil then
+                    local offset = vector.new(range,range,range)
+                    min = vector.subtract(pos, offset)
+                    max = vector.add(pos, offset)
+                else
+                    min = msg.min
+                    max = msg.max
+                end
+                if not sbz_luacs.in_square_area(min, pos, range) then return end
+                if not sbz_luacs.in_square_area(max, pos, range) then return end
+                if type(msg.nodes) ~= "string" and type(msg.nodes) ~= "table" then return end
+                sbz_luacs.send_luacomm_message(from_pos, core.find_nodes_in_area(min, max, msg.nodes), pos)
+            end
+        end
         local meta = core.get_meta(pos)
         if msg == "verbose" then
             meta:set_int("verbose", 1)

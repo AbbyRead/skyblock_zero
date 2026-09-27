@@ -1,5 +1,6 @@
 # Node Inspector
 The node inspector allows the luacontroller to get information about nodes.
+It also allows you to find nodes in a area.
 
 ## Non-verbose mode
 Example:
@@ -55,6 +56,19 @@ The response may look like:
 }
 ```
 Verbose mode is not enabled by default because the amount of information that it gives may be too large to send.
+
+## Find mode
+You can instead find nodes in a area this is how the msg is structed
+
+```
+	{
+	type = "find"
+	nodes = { "nodetype1" , "nodetype2" } -- nodes can be one string or a table
+	min = posmin -- the position for the mininum for the bounding box if unset it will pick the max size
+	max = posmax
+
+
+```
 
 # Limitations
 - It won't get you information on nodes that the person who placed the node inspector doesn't have access to
