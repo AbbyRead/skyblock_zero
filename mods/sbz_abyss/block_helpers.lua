@@ -54,28 +54,23 @@ core.register_globalstep(function(dtime)
                 last_stand_on[name] = node_on.name
             end
 
-            -- Realm-gated trigger events. Trigger blocks only exist in realm
-            -- rooms and their handlers no-op outside one anyway.
-            local in_realm = sbz_realms.get_realm_id_by_pos(ppos)
+            --on_enter on_enter_node and on_exit_node are like on step on and step off but for when the player is in the node like for example a plant
+            -- This should not be realm gated
 
-            if in_realm then
-                ndef = core.registered_nodes[node_in.name]
-                if ndef and type(ndef.on_enter) == "function" then
-                    ndef.on_enter(player, feet, node_in, last_node_in[name])
-                end
+            ndef = core.registered_nodes[node_in.name]
+            if ndef and type(ndef.on_enter) == "function" then
+                ndef.on_enter(player, feet, node_in, last_node_in[name])
             end
 
             if last_node_in[name] ~= node_in.name then
-                if in_realm then
-                    ndef = core.registered_nodes[node_in.name]
-                    if ndef and type(ndef.on_enter_node) == "function" then
-                        ndef.on_enter_node(player, feet, node_in, last_node_in[name])
-                    end
+                ndef = core.registered_nodes[node_in.name]
+                if ndef and type(ndef.on_enter_node) == "function" then
+                    ndef.on_enter_node(player, feet, node_in, last_node_in[name])
+                end
 
-                    ndef = core.registered_nodes[last_node_in[name]]
-                    if ndef and type(ndef.on_exit_node) == "function" then
-                        ndef.on_exit_node(player, feet, node_in, last_node_in[name])
-                    end
+                ndef = core.registered_nodes[last_node_in[name]]
+                if ndef and type(ndef.on_exit_node) == "function" then
+                    ndef.on_exit_node(player, feet, node_in, last_node_in[name])
                 end
 
                 last_node_in[name] = node_in.name
