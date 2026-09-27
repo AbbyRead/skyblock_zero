@@ -730,6 +730,53 @@ listring[]
             sbz_api.instatube.remove_all_nets_around(pos) -- the dispatch buckets depend on the filter contents
             return 0
         end,
+        _luacomm_receive = function(pos, msg, from_pos)
+            if type(msg) ~= "table" then
+                return
+            end
+
+            if msg.type ~= "write" then
+                return
+            end
+
+            if type(msg.data) ~= "table" then
+                return
+            end
+
+            local inv = core.get_meta(pos):get_inventory()
+
+            -- Clear the existing filter entries first.
+            inv:set_list("filter", {})
+
+            local slot = 1
+
+            for _, item in ipairs(msg.data) do
+                if slot > 5 then
+                    break
+                end
+
+                local stack
+
+                if type(item) == "string" then
+                    stack = ItemStack(item)
+                elseif type(item) == "table" then
+                    -- Allows entries such as:
+                    -- { name = "default:stone" }
+                    -- { name = "default:stone", count = 1 }
+                    stack = ItemStack(item.name or "")
+                end
+
+                if stack and not stack:is_empty() then
+                    stack:set_count(1)
+                    inv:set_stack("filter", slot, stack)
+                    slot = slot + 1
+                end
+            end
+
+            -- The filter contents affect dispatch bucket selection.
+            filtlist_cache.data[hash(pos)] = nil
+            sbz_api.instatube.remove_all_nets_around(pos)
+        end,
     })
 )
 
