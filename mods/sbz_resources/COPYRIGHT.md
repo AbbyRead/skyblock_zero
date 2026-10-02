@@ -84,7 +84,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/dwarf_orb_crushed.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
 
-`textures/dynamite_unlit.png` Copyright (C) 2026 AbbyRead. CC0.
+`textures/tnt_stick_unlit.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `textures/emitter.png`
 

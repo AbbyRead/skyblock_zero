@@ -17,7 +17,7 @@ core.register_entity("sbz_resources:bomb_stick_entity", {
         pointable = false,
         collide_with_objects = true,
         physical = true,
-        textures = { "bomb_stick_inv.png" },
+        textures = { "tnt_stick_unlit.png" },
         glow = 14,
         static_save = false,
     },
@@ -47,7 +47,7 @@ core.register_craftitem("sbz_resources:bomb_stick", {
     ),
     wield_scale = { x = 1, y = 1, z = 2.5 },
     wield_image = "bomb_stick_wield.png",
-    inventory_image = "bomb_stick_inv.png",
+    inventory_image = "tnt_stick_unlit.png",
     on_use = function(stack, placer, pointed)
         local look_dir = placer:get_look_dir()
         local name = placer:get_player_name()
