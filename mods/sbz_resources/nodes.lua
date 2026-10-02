@@ -695,7 +695,7 @@ core.register_abm({
 
 core.register_node("sbz_resources:clay", {
     description = S("Clay"),
-    tiles = { "clay.png" },
+    tiles = { "clay_blob.png" },
     groups = { matter = 1, charged = 1, sand = 1, falling_node = 1, explody = 40 },
     walkable = true,
     sounds = sbz_audio.matter(),

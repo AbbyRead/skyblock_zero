@@ -22,8 +22,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/basalt.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/clay.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
-
 `textures/dead_core_piece.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/dwarf_orb.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.

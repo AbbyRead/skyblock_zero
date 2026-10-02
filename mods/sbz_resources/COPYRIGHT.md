@@ -22,9 +22,9 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-# Assets
+## Assets
 
-## Sound Effects and Audio
+### Sound Effects and Audio
 
 `sounds/gen_lazy_zap.ogg` Copyright (C) 2026 AbbyRead. CC0 1.0.
 
@@ -32,7 +32,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `sounds/kazoo.1.ogg` through `sounds/kazoo.6.ogg` Copyright (C) insanity54 (Freesound). Pixabay Content License. Derived from <https://pixabay.com/sound-effects/film-special-effects-kazoo-99784/>
 
-## Images and Textures
+### Images and Textures
 
 `textures/accelerated_silicon_crafting_processor.png` Copyright (C) 2025 ChefZander. CC BY-SA 4.0.
 
@@ -58,7 +58,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/charged_particle.png` Copyright (C) 2024 ChefZander, TheEt1234. CC BY-SA 4.0.
 
-`textures/clay.png` Copyright (C) 2025 ChefZander. CC BY-SA 4.0.
+`textures/clay_blob.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `textures/colorium_floor.png` Copyright (C) 2026 lnee. CC BY-SA 4.0.
 
@@ -71,7 +71,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/conversion_chamber.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
 `textures/cooling_coils.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
-							   - Modifications by F3mboyPhoenix. CC BY-SA 4.0.
+
+    - Modifications by F3mboyPhoenix. CC BY-SA 4.0.
 
 `textures/core_dust.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
@@ -82,6 +83,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/dust.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/dwarf_orb_crushed.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
+
+`textures/dynamite_unlit.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `textures/emitter.png`
 
@@ -292,3 +295,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
 `textures/water_animated.png` Copyright (C) 2025 watilin. CC BY-SA 4.0.
+
+`textures/wormhole.png`
+
+- Copyright (C) 2026 ChefZander. CC BY-SA 4.0.
+- Copyright (C) 2026 AbbyRead. CC BY-SA 4.0.
