@@ -22,7 +22,6 @@ core.register_node("sbz_bio:moss", {
         matter = 3,
         oddly_breakable_by_hand = 3,
         burn = 2,
-        habitat_conducts = 1,
         transparent = 1,
         attached_node = 1,
         explody = 100,
@@ -68,7 +67,7 @@ core.register_node("sbz_bio:algae", {
     paramtype2 = "wallmounted",
     walkable = false,
     buildable_to = true,
-    groups = { matter = 3, oddly_breakable_by_hand = 3, burn = 2, habitat_conducts = 1, transparent = 1, explody = 100 },
+    groups = { matter = 3, oddly_breakable_by_hand = 3, burn = 2, transparent = 1, explody = 100 },
     spread = function(pos)
         local vec = vector.new(1, 1, 1)
         local water = core.find_nodes_in_area(pos - vec, pos + vec, "sbz_resources:water_source")

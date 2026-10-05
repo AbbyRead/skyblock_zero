@@ -37,7 +37,7 @@ core.register_node(
         paramtype2 = "color",
         sunlight_propagates = true,
 
-        groups = { matter = 1, cracky = 3, pipe_connects = 1, pipe_conducts = 1, habitat_conducts = 1, explody = 100 },
+        groups = { matter = 1, cracky = 3, pipe_connects = 1, pipe_conducts = 1, explody = 100 },
 
         node_box = {
             type = "connected",
@@ -80,7 +80,7 @@ core.register_node("sbz_power:airtight_power_cable", {
     paramtype2 = "wallmounted",
     sunlight_propagates = true,
 
-    groups = { matter = 1, cracky = 3, pipe_connects = 1, pipe_conducts = 1, habitat_conducts = 0, explody = 100 },
+    groups = { matter = 1, cracky = 3, pipe_connects = 1, pipe_conducts = 1, explody = 100 },
 
     use_texture_alpha = "clip",
 })
@@ -107,7 +107,7 @@ core.register_node("sbz_power:reinf_power_pipe", {
     paramtype = "light",
     sunlight_propagates = true,
 
-    groups = { matter = 1, cracky = 3, pipe_connects = 1, pipe_conducts = 1, habitat_conducts = 1 },
+    groups = { matter = 1, cracky = 3, pipe_connects = 1, pipe_conducts = 1, },
 
     node_box = {
         type = "connected",
@@ -148,7 +148,7 @@ core.register_node("sbz_power:reinf_airtight_power_cable", {
     paramtype2 = "wallmounted",
     sunlight_propagates = true,
 
-    groups = { matter = 1, cracky = 3, pipe_connects = 1, pipe_conducts = 1, habitat_conducts = 0 },
+    groups = { matter = 1, cracky = 3, pipe_connects = 1, pipe_conducts = 1, },
 
     use_texture_alpha = "clip",
 })
@@ -179,7 +179,7 @@ pipeworks.register_tube("sbz_power:power_tube", {
 		paramtype = "light",
 		sunlight_propagates = true,
 
-		groups = { matter = 1, cracky = 3, pipe_connects = 1, pipe_conducts = 1, habitat_conducts = 1 },
+		groups = { matter = 1, cracky = 3, pipe_connects = 1, pipe_conducts = 1, },
 
 		node_box = {
 			type = "connected",
@@ -228,7 +228,7 @@ pipeworks.register_tube("sbz_power:power_battery_tube", {
 		paramtype = "light",
 		sunlight_propagates = true,
 
-		groups = { matter = 1, cracky = 3, pipe_connects = 1, pipe_conducts = 1, habitat_conducts = 1, sbz_battery = 1, sbz_machine = 1 },
+		groups = { matter = 1, cracky = 3, pipe_connects = 1, pipe_conducts = 1, sbz_battery = 1, sbz_machine = 1 },
 		battery_max = battery_capacity,
 
 		node_box = {

@@ -67,12 +67,11 @@ function sbz_api.assemble_habitat(start_pos, seen)
             if
                 (
                     name == "air"
-                    or IG(name, "habitat_conducts") > 0
                     or pos == start_pos
                     or def.walkable == false
                     or def.collision_box ~= nil
                     or def.node_box ~= nil
-                ) and name ~= "sbz_bio:airlock"
+                ) and (IG(name, "habitat_solid") <= 0)
             then
                 for i = 0, 5 do
                     to_add = wallmounted_to_dir[i]

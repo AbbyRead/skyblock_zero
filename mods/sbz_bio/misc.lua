@@ -80,7 +80,7 @@ core.register_node("sbz_bio:airlock", {
     paramtype = "light",
     sunlight_propagates = true,
     walkable = false,
-    groups = { matter = 1, transparent = 1 },
+    groups = { matter = 1, transparent = 1, habitat_solid = 1 },
 })
 
 do -- Airlock recipe scope

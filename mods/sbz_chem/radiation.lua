@@ -213,7 +213,6 @@ core.register_node("sbz_chem:radon", {
     diggable = false,
     groups = {
         not_in_creative_inventory = 1,
-        habitat_conducts = 1,
         explody = 10000, --[[weak_radioactive = 50,--]]
     }, -- not radioactive so that maybe its more performant?
     sunlight_propagates = true,
@@ -342,7 +341,7 @@ core.register_node("sbz_chem:radioactive_water", {
         { name = "water.png^[multiply:" .. water_color .. "^[opacity:200", backface_culling = true },
     },
     use_texture_alpha = "blend",
-    groups = { liquid = 3, habitat_conducts = 1, not_in_creative_inventory = 1, weak_radioactive = 80 },
+    groups = { liquid = 3, not_in_creative_inventory = 1, weak_radioactive = 80 },
     light_source = 14,
     post_effect_color = water_color,
     post_effect_color_shaded = true,

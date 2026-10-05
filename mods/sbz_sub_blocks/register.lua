@@ -80,7 +80,6 @@ local SAFE_GROUPS = {
     transparent = true,
     moss_growable = true,
     ud_param2_colorable = true,
-    habitat_conducts = true,
     falling_node = true,
     float = true,
 
@@ -278,7 +277,6 @@ local function register_shape_node(name, def, reg_def, shape, is_machine_base, h
     def_copy.groups[shape] = 1
     def_copy.groups.cnc = 1 -- lets already-cut sub-blocks go back into the CNC
     def_copy.groups.not_in_creative_inventory = 1
-    def_copy.groups.habitat_conducts = 1
     def_copy.tiles = expand_tiles(reg_def.tiles or def_copy.tiles)
 
     local node_box = {

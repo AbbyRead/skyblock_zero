@@ -9,7 +9,6 @@ core.register_node("sbz_decor:photonlamp", {
     tiles = { "photonlamp.png" },
     groups = {
         matter = 1,
-        habitat_conducts = 1,
     },
     light_source = 14,
     selection_box = {
@@ -304,7 +303,6 @@ core.register_node(
         groups = {
             matter = 3,
             explody = 3,
-            habitat_conducts = 1,
         },
         paramtype = "light",
         paramtype2 = "facedir",
@@ -366,7 +364,6 @@ core.register_node(
         groups = {
             matter = 3,
             explody = 3,
-            habitat_conducts = 1,
         },
         light_source = 3,
         paramtype = "light",

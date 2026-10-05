@@ -255,7 +255,6 @@ sbz_api.register_leaves(
             matter = 3,
             oddly_breakable_by_hand = 3,
             burn = 2,
-            habitat_conducts = 1,
             transparent = 1,
             explody = 10,
             leaves = 1,

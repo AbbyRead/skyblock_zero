@@ -65,7 +65,6 @@ local register_one_tube = function(name, tname, dropname, desc, plain, noctrs, s
         axey = 1,
         handy = 1,
         pickaxey = 1,
-        habitat_conducts = 1,
     }
     local tubedesc = string.format("%s %s", desc, dump(connects))
     local wscale = { x = 1, y = 1, z = 1 }
@@ -80,7 +79,6 @@ local register_one_tube = function(name, tname, dropname, desc, plain, noctrs, s
             axey = 1,
             handy = 1,
             pickaxey = 1,
-            habitat_conducts = 1,
         }
         tubedesc = desc
         outboxes = pipeworks.tube_short

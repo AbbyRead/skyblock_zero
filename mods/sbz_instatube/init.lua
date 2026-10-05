@@ -566,7 +566,6 @@ core.register_node(
             matter = 1,
             instatube = 1,
             cracky = 3,
-            habitat_conducts = 1,
 
             tubedevice_receiver = 1,
             tubedevice = 1,
@@ -615,7 +614,6 @@ core.register_node(
             matter = 1,
             instatube = 1,
             cracky = 3,
-            habitat_conducts = 1,
 
             tubedevice_receiver = 1,
             tubedevice = 1,
@@ -693,7 +691,6 @@ listring[]
             matter = 1,
             instatube = 1,
             cracky = 3,
-            habitat_conducts = 1,
 
             tubedevice_receiver = 1,
             tubedevice = 1,
@@ -851,7 +848,6 @@ core.register_node(
             matter = 1,
             instatube = 1,
             cracky = 3,
-            habitat_conducts = 1,
 
             tubedevice_receiver = 1,
             tubedevice = 1,
@@ -898,7 +894,6 @@ core.register_node(
             matter = 1,
             instatube = 1,
             cracky = 3,
-            habitat_conducts = 1,
 
             tubedevice_receiver = 1,
             tubedevice = 1,
@@ -960,7 +955,6 @@ core.register_node(
             matter = 1,
             instatube = 1,
             cracky = 3,
-            habitat_conducts = 1,
 
             tubedevice_receiver = 1,
             tubedevice = 1,
@@ -1042,8 +1036,7 @@ core.register_node(
             matter = 1,
             instatube = 1,
             cracky = 3,
-            habitat_conducts = 1,
-
+            
             tubedevice_receiver = 1,
             tubedevice = 1,
         },
@@ -1088,7 +1081,6 @@ core.register_node(
             matter = 1,
             instatube = 1,
             cracky = 3,
-            habitat_conducts = 1,
 
             tubedevice_receiver = 1,
             tubedevice = 1,
@@ -1133,7 +1125,6 @@ core.register_node(
         groups = {
             matter = 1,
             cracky = 3,
-            habitat_conducts = 1,
             
             instatube = 1,
 			pipe_connects = 1,
@@ -1184,7 +1175,6 @@ core.register_node(
         groups = {
             matter = 1,
             cracky = 3,
-            habitat_conducts = 1,
             instatube = 1,
 			pipe_connects = 1,
 			pipe_conducts = 1,

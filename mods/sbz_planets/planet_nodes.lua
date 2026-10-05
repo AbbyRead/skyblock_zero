@@ -347,7 +347,7 @@ core.register_node("sbz_planets:water_source_nofall", {
     },
     inventory_image = (core.inventorycube("water.png")) .. "^[colorize:blue:50",
     use_texture_alpha = "blend",
-    groups = { liquid = 3, habitat_conducts = 1, transparent = 1, liquid_capturable = 0, water = 1 },
+    groups = { liquid = 3, transparent = 1, liquid_capturable = 0, water = 1 },
     post_effect_color = water_color,
     post_effect_color_shaded = true,
     paramtype = "light",

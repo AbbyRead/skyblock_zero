@@ -11,7 +11,7 @@ core.register_node("sbz_bio:rope", {
     climbable = true,
     inventory_image = "rope_inventory.png",
     wield_image = "rope_inventory.png",
-    groups = { matter = 3, burn = 1, habitat_conducts = 1, transparent = 1 },
+    groups = { matter = 3, burn = 1, transparent = 1 },
     node_placement_prediction = "",
     on_place = sbz_api.on_place_precedence(function(itemstack, user, pointed)
         if pointed.type ~= "node" then return end

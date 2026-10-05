@@ -13,7 +13,6 @@ signs_lib.register_sign("sbz_decor:antimatter_sign", {
         matter = 1,
         antimatter = 1,
         explody = 5,
-        habitat_conducts = 1,
         sign_luac_compatible = 1,
         ui_luacs = 1,
     },
@@ -36,7 +35,6 @@ signs_lib.register_sign("sbz_decor:matter_sign", {
         matter = 1,
         antimatter = 1,
         explody = 5,
-        habitat_conducts = 1,
 
         sign_luac_compatible = 1,
         ui_luacs = 1,
