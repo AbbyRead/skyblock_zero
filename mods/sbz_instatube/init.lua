@@ -631,9 +631,17 @@ core.register_node(
                 return { velocity }
             end,
             can_insert = function(pos, node, stack, direction)
-                return vector.equals(pipeworks.facedir_to_right_dir(node.param2), direction)
+                if not vector.equals(pipeworks.facedir_to_right_dir(node.param2), direction) then
+                    return false
+                end
+                return instatube_can_insert(pos, node, stack, direction)
             end,
-            insert_object = instatube_insert_object,
+            insert_object = function(pos, node, stack, dir, owner, ordering)
+                if not vector.equals(pipeworks.facedir_to_right_dir(node.param2), dir) then
+                    return stack
+                end
+                return instatube_insert_object(pos, node, stack, dir, owner, ordering)
+            end,
             priority = 80,
         },
         on_rotate = function(pos, ...)
@@ -641,9 +649,11 @@ core.register_node(
         end,
     })
 )
+
+local vector_zero = vector.zero()
 -- i hope indexing this is faster than indexing node def
 special_insert_logic["sbz_instatube:one_way_instatube"] = function(pos, node, dir)
-    return vector.equals(pipeworks.facedir_to_right_dir(node.param2), dir)
+    return vector.equals(pipeworks.facedir_to_right_dir(node.param2), dir) or vector.equals(vector_zero, dir)
 end
 
 -- now the item filter
