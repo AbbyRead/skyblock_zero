@@ -446,7 +446,8 @@ local function record_can_insert(s, t0, accepted)
     end
 end
 
-local instatube_insert_object = function(pos, _, stack, _, owner, ordering)
+local instatube_insert_object = function(pos, _, stack, dir, owner, ordering)
+    local coming_from = vector.subtract(pos, dir)
     local s = stats
     local t0
     local in_items, in_name, net_existed
@@ -471,7 +472,7 @@ local instatube_insert_object = function(pos, _, stack, _, owner, ordering)
         local machine = machines[(i + start - 2) % len + 1]
         if stack:is_empty() then break end
 
-        if machine_passes_filters(machine, stack) then -- filters first, this is the cheap check
+        if not vector.equals(coming_from, machine.pos) and machine_passes_filters(machine, stack) then -- filters first, this is the cheap check
             local mnode = machine.node
             local mpos = { x = machine.pos.x, y = machine.pos.y, z = machine.pos.z } -- copy
 
