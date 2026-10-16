@@ -95,9 +95,9 @@ local achievement_table = {
     ["sbz_power:fluid_capturer_off"] = "qid_fluid_capturers",
     ["sbz_power:fluid_tank"] = "qid_fluid_storage_tanks",
     ["sbz_power:fluid_cell_filler"] = "qid_fluid_cell_fillers",
-    ["sbz_chem:melter"] = "qid_melter",
-    ["sbz_chem:cooler"] = "qid_cooler",
-    ["sbz_chem:infuser"] = "qid_infuser",
+    ["sbz_chem:melter_off"] = "qid_melter",
+    ["sbz_chem:cooler_off"] = "qid_cooler",
+    ["sbz_chem:infuser_off"] = "qid_infuser",
 
     ["sbz_power:reactor_shell"] = "qid_reactor_shells",
     ["sbz_power:reactor_glass"] = "qid_reactor_glass",
