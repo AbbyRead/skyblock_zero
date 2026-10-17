@@ -2,8 +2,8 @@ local S = core.get_translator("sbz_base")
 
 ---@diagnostic disable-next-line: lowercase-global
 sbz_api = {
-    version = 47,
-    is_version_dev = false,
+    version = 48,
+    is_version_dev = true,
     gravity = 9.8 / 2,
     server_optimizations = (core.settings:get("sbz_server_mode") or "auto"),
     deg2rad = math.pi / 180,
@@ -90,14 +90,14 @@ Server Optimizations: %s
 ]]):format("\x1b", sbz_api.version, sbz_api.is_version_dev and "true" or "false", sbz_api.server_optimizations, "\x1b"))
 
 sbz_api.get_version_string = function()
-    local gamename = S("Skyblock: Zero") .. " "
-    local version_string = "Release" .. " " .. sbz_api.version
+    local game_name = "Skyblock: Zero "
+    local version_string = "Release " .. sbz_api.version
     if sbz_api.is_version_dev then version_string = version_string .. "-dev" end
 
     if sbz_api.debug then version_string = version_string .. " debug " end
     if sbz_api.server_optimizations then version_string = version_string .. " server-optimized" end
 
-    return gamename .. "(" .. version_string .. ")"
+    return game_name .. "(" .. version_string .. ")"
 end
 
 sbz_api.get_simple_version_string = function()
