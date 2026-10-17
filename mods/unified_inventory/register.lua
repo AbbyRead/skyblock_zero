@@ -253,15 +253,12 @@ ui.register_page("craftguide", {
 
         local n = #formspec + 1
 
+        -- item_def is nil for unregistered items
         local item_def = core.registered_items[item_name]
-        local item_name_shown
+        local item_name_shown = item_name
 
-        local desc = item_def.short_description or item_def.description
-        if item_def and desc then
-            item_name_shown = S("@1 (@2)", desc, item_name)
-        else
-            item_name_shown = item_name
-        end
+        local desc = item_def and (item_def.short_description or item_def.description)
+        if desc then item_name_shown = S("@1 (@2)", desc, item_name) end
 
         local dir = ui.current_craft_direction[player_name]
         local rdir = dir == "recipe" and "usage" or "recipe"
@@ -304,7 +301,7 @@ ui.register_page("craftguide", {
             .. ","
             .. (craftguidey + 2.9)
             .. ";0.75,0.5;craftguide_giveme_1;1]"
-        if item_def.type ~= "tool" then
+        if item_def and item_def.type ~= "tool" then
             giveme_form = giveme_form
                 .. "button["
                 .. (give_x + 0.8)
