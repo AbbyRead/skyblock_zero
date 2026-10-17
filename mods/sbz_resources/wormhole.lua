@@ -1,8 +1,12 @@
 local S = core.get_translator("sbz_resources")
 
 local active_wormholes = {}
+local wormhole_open = {}
+local last_wormhole_formspec = {}
 
 local function close_wormhole(player_name)
+    wormhole_open[player_name] = nil
+    last_wormhole_formspec[player_name] = nil
     local pos = active_wormholes[player_name]
     if pos then
         core.forceload_free_block(pos, true)
@@ -41,6 +45,15 @@ local function get_wormhole_inv(player_name, target_pos)
         end
     end
 
+    local function force_resync_all_from_node(detached_inv)
+        local real_inv = get_real_inv()
+        if not real_inv then return end
+
+        for listname in pairs(real_inv:get_lists()) do
+            force_resync_from_node(detached_inv, listname)
+        end
+    end
+
     local function sync_to_node(detached_inv, ...)
         local real_inv = get_real_inv()
         if not real_inv then return end
@@ -57,6 +70,18 @@ local function get_wormhole_inv(player_name, target_pos)
         if pos then
             -- NEEDED: Flags meta as dirty, forcing engine to save, stops dupe
             core.get_meta(pos):set_int("wormhole:last_sync", os.time())
+        end
+    end
+
+    local function call_node_inventory_callback(callback_name, ...)
+        local pos = active_wormholes[player_name]
+        if not pos then return end
+
+        local node = core.get_node_or_nil(pos)
+        local def = node and core.registered_nodes[node.name]
+        local callback = def and def[callback_name]
+        if callback then
+            callback(pos, ...)
         end
     end
 
@@ -112,19 +137,22 @@ local function get_wormhole_inv(player_name, target_pos)
                 return math.min(count, remote_from_stack:get_count())
             end,
 
-            on_put = function(detached_inv, listname)
+            on_put = function(detached_inv, listname, index, stack, player)
                 sync_to_node(detached_inv, listname)
-                force_resync_from_node(detached_inv, listname)
+                call_node_inventory_callback("on_metadata_inventory_put", listname, index, stack, player)
+                force_resync_all_from_node(detached_inv)
             end,
 
-            on_take = function(detached_inv, listname)
+            on_take = function(detached_inv, listname, index, stack, player)
                 sync_to_node(detached_inv, listname)
-                force_resync_from_node(detached_inv, listname)
+                call_node_inventory_callback("on_metadata_inventory_take", listname, index, stack, player)
+                force_resync_all_from_node(detached_inv)
             end,
 
             on_move = function(detached_inv, from_list, from_index, to_list, to_index, count, player)
                 sync_to_node(detached_inv, from_list, to_list)
-                force_resync_from_node(detached_inv, from_list, to_list)
+                call_node_inventory_callback("on_metadata_inventory_move", from_list, from_index, to_list, to_index, count, player)
+                force_resync_all_from_node(detached_inv)
             end,
         }, player_name)
     end
@@ -139,11 +167,55 @@ local function get_wormhole_inv(player_name, target_pos)
     return inv_name
 end
 
+local function show_wormhole_formspec(player_name)
+    local target_pos = active_wormholes[player_name]
+    if not target_pos or not wormhole_open[player_name] then return end
+
+    local formspec = core.get_meta(target_pos):get_string("formspec")
+    if formspec == "" then return end
+
+    local detached_name = "wormhole_" .. player_name
+    local loc = "detached:" .. detached_name
+
+    formspec = formspec:gsub("list%[context;", "list[" .. loc .. ";")
+    formspec = formspec:gsub("listring%[context;", "listring[" .. loc .. ";")
+    formspec = formspec:gsub("list%[nodemeta:[%d%.,%-]+;", "list[" .. loc .. ";")
+    if formspec == last_wormhole_formspec[player_name] then return end
+
+    last_wormhole_formspec[player_name] = formspec
+    core.show_formspec(player_name, "sbz_resources:wormhole_ui", formspec)
+end
+
 core.register_on_player_receive_fields(function(player, formname, fields)
     if formname == "sbz_resources:wormhole_ui" then
+        local player_name = player:get_player_name()
+        local target_pos = active_wormholes[player_name]
         if fields.quit then
-            close_wormhole(player:get_player_name())
+            close_wormhole(player_name)
+            return
         end
+
+        if target_pos then
+            local node = core.get_node_or_nil(target_pos)
+            local def = node and core.registered_nodes[node.name]
+            if def and def.on_receive_fields then
+                def.on_receive_fields(target_pos, formname, fields, player)
+            end
+        end
+
+        last_wormhole_formspec[player_name] = nil
+        show_wormhole_formspec(player_name)
+    end
+end)
+
+local refresh_timer = 0
+core.register_globalstep(function(dtime)
+    refresh_timer = refresh_timer + dtime
+    if refresh_timer < 0.5 then return end
+    refresh_timer = refresh_timer - 0.5
+
+    for player_name in pairs(wormhole_open) do
+        show_wormhole_formspec(player_name)
     end
 end)
 
@@ -201,16 +273,10 @@ core.register_tool("sbz_resources:wormhole", {
         local formspec = meta:get_string("formspec")
 
         if formspec ~= "" then
-            local detached_name = get_wormhole_inv(player_name, target_pos)
-            local loc = "detached:" .. detached_name
-
-            -- I do not speak formspec, its magical ways are lost on me.
-            -- I have absolutely no idea what this does, but it seems to fix everything? thank you ChadGPT
-            formspec = formspec:gsub("list%[context;", "list[" .. loc .. ";")
-            formspec = formspec:gsub("listring%[context;", "listring[" .. loc .. ";")
-            formspec = formspec:gsub("list%[nodemeta:[%d%.,%-]+;", "list[" .. loc .. ";")
-
-            core.show_formspec(player_name, "sbz_resources:wormhole_ui", formspec)
+            get_wormhole_inv(player_name, target_pos)
+            wormhole_open[player_name] = true
+            last_wormhole_formspec[player_name] = nil
+            show_wormhole_formspec(player_name)
         end
 
         return itemstack
