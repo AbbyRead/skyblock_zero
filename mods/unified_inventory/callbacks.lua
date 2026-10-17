@@ -16,6 +16,11 @@ local function is_safe_ui_item(itemname)
     return get_ui_items_set()[itemname] == true
 end
 
+-- Check a client-supplied item name against the registry
+local function is_registered_item(itemname)
+    return itemname ~= "" and (core.registered_items[itemname] or core.registered_aliases[itemname]) ~= nil
+end
+
 local function lookup_item(player, itemname)
     local player_name = player:get_player_name()
     ui.current_item[player_name] = itemname
@@ -240,6 +245,8 @@ core.register_on_player_receive_fields(function(player, formname, fields)
                 apply_new_filter(player, clicked_item, new_dir)
                 return
             end
+            -- Ignore forged or stale item names
+            if not is_registered_item(clicked_item) then return end
             if new_dir == "recipe" or new_dir == "usage" then
                 unified_inventory.current_craft_direction[player_name] = new_dir
             end
