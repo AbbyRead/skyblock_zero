@@ -173,6 +173,7 @@ local achievement_table = {
 
     ["sbz_power:sensor_linker"] = "qid_sensor_linker",
     ["sbz_power:lgate_buffer_off"] = "qid_logic_gates",
+    ["sbz_power:machine_controller_off"] = "qid_logic_gates",
     ["sbz_power:delayer_off"] = "qid_delayer",
     ["sbz_power:light_sensor_off"] = "qid_light_sensor",
     ["sbz_power:node_sensor_off"] = "qid_node_sensor",
