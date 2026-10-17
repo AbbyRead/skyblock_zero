@@ -3,5 +3,5 @@
     "completion.autoRequire": false,
     "diagnostic.disable": [ "lowercase-global" ],
     "workspace.checkThirdParty": "Apply",
-    "workspace.library": ["third_party/luanti_lsp_definitions/library"],
+    "workspace.library": ["third_party/luanti_lsp_defs/library"],
 }
