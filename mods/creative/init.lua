@@ -1,6 +1,3 @@
--- creative/init.lua
-
--- Load support for MT game translation.
 local S = core.get_translator("creative")
 
 creative = {}
@@ -14,15 +11,14 @@ core.register_privilege("creative", {
 
 -- Override the engine's creative mode function
 local old_is_creative_enabled = core.is_creative_enabled
-
-function core.is_creative_enabled(name)
-    if name == "" then return old_is_creative_enabled(name) end
-    return core.check_player_privs(name, { creative = true }) or old_is_creative_enabled(name)
+function core.is_creative_enabled(player_name)
+    if player_name == "" then return old_is_creative_enabled(player_name) end
+    return core.check_player_privs(player_name, { creative = true }) or core.settings:get_bool("creative_mode") or old_is_creative_enabled(name)
 end
 
 -- For backwards compatibility:
-function creative.is_enabled_for(name)
-    return core.is_creative_enabled(name)
+function creative.is_enabled_for(player_name)
+    return core.is_creative_enabled(player_name)
 end
 
 if core.is_creative_enabled("") then
@@ -67,6 +63,7 @@ end)
 
 -- Don't pick up if the item is already in the inventory
 local old_handle_node_drops = core.handle_node_drops
+---@diagnostic disable-next-line: duplicate-set-field
 function core.handle_node_drops(pos, drops, digger)
     if not digger or not digger:is_player() or not core.is_creative_enabled(digger:get_player_name()) then
         return old_handle_node_drops(pos, drops, digger)
