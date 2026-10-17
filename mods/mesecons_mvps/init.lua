@@ -1,3 +1,11 @@
+---@class core.NodeDef
+--[[
+Called by `sbz_api.move_node` immediately before moving this node.
+The move-stopper and destination buildability checks have already
+passed, but the node has not yet been moved.
+]]
+---@field before_movenode? fun(start_pos: ivec, end_pos: ivec)
+
 sbz_api.mvps_stoppers = {}
 sbz_api.on_mvps_move = {}
 
