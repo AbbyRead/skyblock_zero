@@ -1,0 +1,25 @@
+site_name: Flow Documentation
+docs_dir: doc
+theme: readthedocs
+extra_javascript:
+    - playground-links.js
+markdown_extensions:
+    - footnotes
+nav:
+    - Introduction: index.md
+    - Elements/widgets:
+        - layout-elements.md
+        - All other elements: elements.md
+    - Other features:
+        - styling.md
+        - padding.md
+        - tooltips.md
+        - hiding-elements.md
+        - inventory.md
+        - manual-positioning.md
+        - experimental.md
+        - popovers.md
+    - Development tools:
+        - Flow Inspector: https://content.luanti.org/packages/luk3yx/flow_inspector/
+        - Flow Playground / Tutorial: https://luk3yx.gitlab.io/minetest-flow-playground/
+        - Snippets: https://content.luanti.org/packages/luk3yx/snippets/
