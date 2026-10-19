@@ -1,10 +1,8 @@
+-- Demo form for /flow-extras-example. Not loaded by the mod; see docs/DEVELOPMENT.md.
 ---@module '../../flow/init.lua'
 local flow = _G.flow --[[@as flow]]
 
 local gui = flow.widgets
-
----@class minetest
-local minetest = minetest
 
 ---@class flow_extras
 local flow_extras = flow_extras
@@ -44,11 +42,13 @@ local example_form = flow.make_gui(function ()
 		}
 	}
 end)
-assert(minetest.is_singleplayer())
-minetest.register_chatcommand("flow-extras-example", {
+assert(core.is_singleplayer())
+core.register_chatcommand("flow-extras-example", {
 	privs = { server = true },
-	help = "Shows an example flow-extras formspec",
+	params = "",
+	description = "Shows an example flow-extras formspec",
 	func = function (name)
-		example_form:show(minetest.get_player_by_name(name))
+		example_form:show(core.get_player_by_name(name))
+		return true, ""
 	end
 })

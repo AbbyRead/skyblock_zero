@@ -1,20 +1,17 @@
 ---@class flow_extras
 local flow_extras = _G.flow_extras
 
----@package
----@alias TruthTable table<any, boolean>
-
 ---@module '../../formspec_ast/init.lua'
 local formspec_ast = _G.formspec_ast --[[@as formspec_ast]]
+
+-- Types: lua_ls/search.meta.lua
 
 --- Truth table of flow element types (in their lowercase format) that are considered to be walkable.
 ---@see flow_extras.walk
 ---@type TruthTable
 flow_extras.flow_container_elms = {
-	-- TODO: are these needed?
-	-- I'm pretty sure they don't work in flow.
-	-- container = true,
-	-- scroll_container = true,
+	-- Flow never emits a bare `container`, but ScrollableVBox wraps its content in a scroll_container.
+	scroll_container = true,
 	hbox = true,
 	vbox = true,
 	stack = true,
@@ -28,20 +25,6 @@ flow_extras.flow_container_elms = {
 function flow_extras.walk(tree)
 	return formspec_ast.walk(tree, flow_extras.flow_container_elms)
 end
-
-
----Arguments given to flow_extras.search and others
----@see flow_extras.search
----@class flow_extras.search_Args
----@field tree FlowTree Tree to search within
----@field key? string Key to search for, defaulting to `"type"`
----@field value? any Value to look for on that key. Uses equals
---luacheck: push no max comment line length
----@field values? any[] If flow_extras.search.Args.value not provided, any value in this is looked for instead. Uses equals
---luacheck: pop
----@field first_of_each? boolean Given multiple values, each value will only be found one time.
----@field check_root? boolean Should we check the root?
-flow_extras.search_Args = nil
 
 ---Return an iterator to search for matches to a pattern, given a tree.
 ---@param args flow_extras.search_Args

@@ -18,17 +18,17 @@ local function ident(v)
 	end
 end
 
-local minetest = {
+local core = {
 	register_on_player_receive_fields = nilfn,
 	register_on_leaveplayer = nilfn,
 	register_chatcommand = nilfn
 }
-minetest.is_singleplayer = ident(true)
-minetest.get_translator = ident(ident)
+core.is_singleplayer = ident(true)
+core.get_translator = ident(ident)
 
 local FORMSPEC_AST_PATH = '../formspec_ast'
 _G.FORMSPEC_AST_PATH = FORMSPEC_AST_PATH
-function minetest.get_modpath(modname)
+function core.get_modpath(modname)
 	if modname == "flow" then return "../flow" end
 	if modname == "formspec_ast" then return FORMSPEC_AST_PATH end
 	assert(modname == "flow_extras", "modname must be flow_extras. was " .. modname)
@@ -36,8 +36,7 @@ function minetest.get_modpath(modname)
 end
 dofile(FORMSPEC_AST_PATH .. '/init.lua')
 
-_G.minetest = minetest -- Must be defined after formspec_ast runs
-_G.core = minetest
+_G.core = core -- Must be defined after formspec_ast runs
 
 local flow
 dofile"../flow/init.lua"
@@ -173,6 +172,7 @@ describe("List", function ()
 	describe("remainders", function ()
 		it("can be rendered horizontally", function ()
 			assert.same(gui.HBox{
+				spacing = 0.25,
 				gui.Stack{
 					align_h = "center",
 					align_v = "center",
@@ -218,6 +218,7 @@ describe("List", function ()
 		end)
 		it("can be rendered vertically", function ()
 			assert.same(gui.VBox{
+				spacing = 0.25,
 				gui.Stack{
 					align_h = "center",
 					align_v = "center",
@@ -265,6 +266,7 @@ describe("List", function ()
 	describe("alignments", function ()
 		it("works in vertical mode", function ()
 			assert.same(gui.VBox{
+				spacing = 0.25,
 				align_h = "c",
 				align_v = "d",
 				gui.Stack{
@@ -295,6 +297,7 @@ describe("List", function ()
 		end)
 		it("works in horizontal mode", function ()
 			assert.same(gui.HBox{
+				spacing = 0.25,
 				align_h = "c",
 				align_v = "d",
 				gui.Stack{
@@ -326,6 +329,7 @@ describe("List", function ()
 	end)
 	it("supports starting item index", function ()
 		assert.same(gui.HBox{
+			spacing = 0.25,
 			gui.Stack{
 				align_h = "center",
 				align_v = "center",
@@ -348,6 +352,7 @@ describe("List", function ()
 	end)
 	it("has listring support", function ()
 		assert.are.same(gui.HBox{
+			spacing = 0.25,
 			gui.Stack{
 				align_h = "center",
 				align_v = "center",
@@ -392,6 +397,7 @@ describe("List", function ()
 	it("supports spacing variables", function ()
 		-- NOTE: we didn't change the Style attribute of the list, because that's global. We assume you do that elsewhere
 		assert.same(gui.HBox{
+			spacing = 1,
 			gui.Stack{
 				align_h = "center",
 				align_v = "center",
@@ -665,10 +671,7 @@ describe("tools", function ()
 				assert.equal(true, value, "all values must be exactly true")
 			end
 		end)
-		-- I'm unsure how to test this. If I hardcode it, then the test is pointless, but directly referencing isn't possible.
-		-- TODO: Perhaps contrasting the behavior of .walk with the two sets would work? This would still require hardcoding
-		-- for the demo - even if I had property testing.
-		--pending"is a superset of the formspec_ast container list"
+		-- Missing test: container list vs formspec_ast; see docs/TODO.md.
 	end)
 	describe("walk", function ()
 		it("is a function on flow_extras", function ()
@@ -704,11 +707,10 @@ describe("tools", function ()
 				}
 			end
 			make_fake_tree_after"fake" -- Fakes aren't marked
-			-- make_fake_tree_after("container", true)
 			make_fake_tree_after("hbox", true)
 			make_fake_tree_after("stack", true)
 			make_fake_tree_after("vbox", true)
-			-- make_fake_tree_after("scroll_container", true)
+			make_fake_tree_after("scroll_container", true)
 			assert.same(collection, modified_collection)
 			assert.Nil(the_tree.marked, "Just like in formspec_ast.walk, the tree itself is not iterated.")
 		end)
@@ -764,6 +766,14 @@ describe("tools", function ()
 				gui.Box{ color = "green", visited = true },
 				gui.Label{ label = "the text", visited = true }
 			}, tree)
+		end)
+		it("finds widgets inside a ScrollableVBox", function ()
+			-- Same shape as the tree gui.ScrollableVBox builds.
+			local label = gui.Label{ label = "deep" }
+			local tree = gui.HBox{
+				{ type = "scroll_container", gui.VBox{ label } },
+			}
+			assert.equal(label, flow_extras.search{ tree = tree, value = "label" }())
 		end)
 		it("can search via differnt property instead of type", function ()
 			local tree = {
@@ -946,7 +956,7 @@ describe("tools", function ()
 			it("returns what flow provides and ignores a set (yes flow, yes wrap, but they differ)", function ()
 				local f_ctx = {}
 				local w_ctx = {}
-				spy.on(minetest, "log")
+				spy.on(core, "log")
 				_requires_flow_get_context(f_ctx, {--[[player]]}, function ()
 					local before_ctx = flow_extras.get_context()
 					assert.same(f_ctx, before_ctx)
@@ -962,7 +972,7 @@ describe("tools", function ()
 					assert.same(f_ctx, after_ctx)
 					assert.equal(f_ctx, after_ctx)
 				end)
-				assert.spy(minetest.log).was_called_with(
+				assert.spy(core.log).was_called_with(
 					"warning",
 					"[flow_extras] you can't use set_wrapped_context to replace or override the context"
 				)
@@ -973,7 +983,7 @@ describe("tools", function ()
 				function f_player.is_player() return true end
 				local w_ctx = {}
 				local w_player = { is_player = f_player.is_player }
-				spy.on(minetest, "log")
+				spy.on(core, "log")
 				_requires_flow_get_context(f_ctx, f_player, function ()
 					local before_ctx, before_player = flow_extras.get_context()
 					assert.same(f_ctx, before_ctx)
@@ -995,33 +1005,34 @@ describe("tools", function ()
 					assert.same(f_player, after_player)
 					assert.equal(f_player, after_player)
 				end)
-				assert.spy(minetest.log).was_called_with(
+				assert.spy(core.log).was_called_with(
 					"warning",
 					"[flow_extras] you can't use set_wrapped_context to replace or override the context"
 				)
 			end)
 			it("logs a warning if called within itself", function ()
-				spy.on(minetest, "log")
+				spy.on(core, "log")
 				flow_extras.set_wrapped_context({}, function ()
 					return flow_extras.set_wrapped_context({}, function ()
 						return gui.Label{ label = "hi" }
 					end)
 				end)
 				assert
-					.spy(minetest.log)
+					.spy(core.log)
 					.was_called_with("warning", "[flow_extras] set_wrapped_context was called within itself (recursive).")
 			end)
 			it("logs a warning if called within itself with player", function ()
-				spy.on(minetest, "log")
+				spy.on(core, "log")
 				local fake_player = {}
 				function fake_player.is_player() return true end
 				flow_extras.set_wrapped_context({}, fake_player, function ()
+					---@diagnostic disable-next-line: missing-fields
 					return flow_extras.set_wrapped_context({}, { is_player=fake_player.is_player }, function ()
 						return gui.Label{ label = "hi" }
 					end)
 				end)
 				assert
-					.spy(minetest.log)
+					.spy(core.log)
 					.was_called_with("warning", "[flow_extras] set_wrapped_context was called within itself (recursive).")
 			end)
 			it("returns the callback return", function ()
@@ -1317,63 +1328,4 @@ describe("tools", function ()
 		end)
 	end)
 end)
-pending"fake"
---[[
-describe("fake", function ()
-	it("is a table on flow_extras", function ()
-		assert.are.equal("table", type(flow_extras.fake))
-	end)
-	describe("Tabheader", function ()
-		-- A fake tabheader[] element using buttons.
-		-- It's more important that it works than if it looks good so transparency
-		-- and borders might not be considered or supported.
-		it("is a function inside the fake table on flow_extras", function ()
-			assert.are.equal("function", type(flow_extras.fake.Tabheader))
-		end)
-		it("has a pointer to it on flow_extras that could also point to the real api for forward compatibility", function ()
-			assert(flow_extras.Tabheader == flow_extras.fake.Tabheader or flow_extras.Tabheader == flow.widgets.Tabheader)
-		end)
-		-- * `H`: height of the tabheader. Width is automatically determined with this syntax.
-		it("h", function ()
-			assert.same(flow_extras.fake.Tabheader{
-				h = 2,
-				captions = { "a", "b", "c" },
-				current_tab = 2,
-				name = "testname"
-			}, gui.HBox{
-				name = "testname",
-				gui.Button{ label = "a", name = "testname_1", h = 2 - 0.3 },
-				gui.Button{ label = "b", name = "testname_2", h = 2 },
-				gui.Button{ label = "c", name = "testname_3", h = 2 - 0.3 }
-			})
-		end)
-		-- * `W` and `H`: width and height of the tabheader
-		it("w + h", function ()
-			assert.same(flow_extras.fake.Tabheader{
-				h = 2,
-				w = 1, -- make it so small that it will only show the first.
-				captions = { "HJOFSIDF", "*", "oo", "0" },
-				current_tab = 3,
-				name = "nameeee"
-			}, gui.HBox{
-				-- The buttons that can't be rendered must be sliced into their
-				-- own "page" of the tabheader, navvable via a pair of left and
-				-- right buttons, right aligned in the HBox. To do this would
-				-- require getting context, and behaving much like the
-				-- flow.ScrollContainer thing
-				name = "nameeee",
-				max_w = 1,
-				gui.Button{ label = "HJOFSIDF", name = "nameeee_1", h = 1 - 0.3 },
-				--gui.Button{ label = "*",        name = "nameeee_2", h = 1 - 0.3 },
-				--gui.Button{ label = "oo",       name = "nameeee_3", h = 1 },
-				--gui.Button{ label = "0",        name = "nameeee_4", h = 1 - 0.3 }
-				gui.Button{ label = "<", name = "nameeee_left", h = 1, align_h = "end" },
-				gui.Button{ label = ">", name = "nameeee_right", h = 1, align_h = "end" }
-			})
-		end)
-		pending"has ctx info that is updated on button click"
-		pending"transparent" -- * `transparent` (optional): show transparent
-		pending"draw_border" -- * `draw_border` (optional): draw border
-		pending"left and right arrows for overflow (even though I could do better)"
-	end)
-end)]]
+pending"fake" -- Unfinished tests moved to docs/TODO.md

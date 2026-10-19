@@ -1,4 +1,6 @@
 #!/bin/bash
+# Usage: update-tags.sh MAJOR MINOR PATCH [REV]
+# Force-move MAJOR, MAJOR.MINOR and MAJOR.MINOR.PATCH tags to REV (default HEAD).
 case "$4" in
 	"") location=HEAD ;;
 	*) location=$4 ;;

@@ -1,0 +1,11 @@
+---@meta flow_extras.grid
+--luacheck: no max comment line length
+
+---@class flow_extras.Grid_fields
+---@field w number number of things wide
+---@field h number number of things high
+---@field VBox? flow.widgets.VBox If needed, an outer box that ensures multiple vertical things
+---@field HBox? flow.widgets.HBox If needed, a middle box that ensures multiple horizontal things
+---@field children_by_index? fun(index:number): FlowTree
+---@field [number] FlowTree
+---@field children_by_coords? fun(x:number, y:number): FlowTree uses children_by_index if not present

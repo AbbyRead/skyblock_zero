@@ -3,29 +3,9 @@ local flow_extras = flow_extras
 
 local unpack = table.unpack or unpack
 
----Given for-style iterator args, retun a function expecting a callback called with the same params as a for loop.
----
----```lua
----gui.HBox{
----	table.unpack(
----		flow_extras.For(ipairs{ "a", "b", "c" })(function (index, letter)
----			return gui.Label{ label = letter }
----		end)
----	)
----}
----```
----
----```lua
----local a = flow_extras.For(pairs{ k="v"})(function (key, value)
----	return key..value
----end)
----assert.equals("kv", a)
----```
----
+---Build a list by calling `callback` once per step of a for-style iterator. Examples: API.md
 ---@generic I, C, V, R
---luacheck: push no max comment line length
----@param iterator fun(invariant: I, control: C): C, ...:V Such an iterator can be `next`. ipairs and pairs both return `next` along with the other values you need.
---luacheck: pop
+---@param iterator fun(invariant: I, control: C): C, ...:V Iterator function, such as `next`.
 ---@param invariant? I
 ---@param control? C
 ---@return fun(callback:fun(control:C, ...:V):R): R[] # The final function builds a list and returns it
