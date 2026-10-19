@@ -1,40 +1,11 @@
---
--- formspec_ast: An abstract syntax tree for formspecs.
---
--- This does not actually depend on Minetest and could probably run in
--- standalone Lua.
---
--- The MIT License (MIT)
---
--- Copyright © 2019-2022 by luk3yx.
---
--- Permission is hereby granted, free of charge, to any person obtaining a copy
--- of this software and associated documentation files (the "Software"), to
--- deal in the Software without restriction, including without limitation the
--- rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
--- sell copies of the Software, and to permit persons to whom the Software is
--- furnished to do so, subject to the following conditions:
---
--- The above copyright notice and this permission notice shall be included in
--- all copies or substantial portions of the Software.
---
--- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
--- IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
--- FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
--- AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
--- LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
--- FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
--- IN THE SOFTWARE.
---
+local formspec_ast, core = formspec_ast, formspec_ast.core
 
-local formspec_ast, minetest = formspec_ast, formspec_ast.minetest
-
--- Expose minetest.formspec_escape for use outside of Minetest
-formspec_ast.formspec_escape = minetest.formspec_escape
+-- Expose core.formspec_escape for use outside of Luanti
+formspec_ast.formspec_escape = core.formspec_escape
 
 -- Parses and unparses plain formspecs and just unparses AST trees.
 function formspec_ast.interpret(spec, custom_handlers)
-    local ast = spec
+    local ast = spec --[[@as formspec_ast.Tree?]]
     if type(spec) == 'string' then
         local err
         ast, err = formspec_ast.parse(spec, custom_handlers)
@@ -42,7 +13,7 @@ function formspec_ast.interpret(spec, custom_handlers)
             return nil, err
         end
     end
-    return formspec_ast.unparse(ast)
+    return formspec_ast.unparse(ast --[[@as formspec_ast.Tree]])
 end
 
 local function walk_inner(tree, container_elems)
@@ -93,6 +64,7 @@ end
 -- Returns an iterator over all nodes in a formspec AST, including ones in
 -- containers.
 local default_container_elems = {container = true, scroll_container = true}
+---@param provided_container_elms? table<string, true>
 function formspec_ast.walk(tree, provided_container_elms)
     return walk_inner(tree, provided_container_elms or default_container_elems)
 end
@@ -156,11 +128,11 @@ function formspec_ast.flatten(tree)
     return res
 end
 
--- Similar to minetest.show_formspec, however is passed through
+-- Similar to core.show_formspec, however is passed through
 -- formspec_ast.interpret first and will return an error message if the
 -- formspec could not be parsed.
 function formspec_ast.show_formspec(player, formname, formspec)
-    if minetest.is_player(player) then
+    if core.is_player(player) then
         player = player:get_player_name()
     end
     if type(player) ~= 'string' or player == '' then
@@ -169,9 +141,9 @@ function formspec_ast.show_formspec(player, formname, formspec)
 
     local new_fs, err = formspec_ast.interpret(formspec)
     if new_fs then
-        minetest.show_formspec(player, formname, new_fs)
+        core.show_formspec(player, formname, new_fs)
     else
-        minetest.log('warning', 'formspec_ast.show_formspec(): ' ..
+        core.log('warning', 'formspec_ast.show_formspec(): ' ..
             tostring(err))
         return err
     end

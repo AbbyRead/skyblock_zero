@@ -2,7 +2,6 @@
 #
 # A primitive script to parse lua_api.txt for formspec elements.
 # This script needs Python 3.8+ and ruamel.yaml to work.
-#
 
 import copy, json, lua_dump, os, re, ruamel.yaml, urllib.request
 

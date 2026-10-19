@@ -1,31 +1,3 @@
---
--- formspec_ast: An abstract syntax tree for formspecs.
---
--- This verifies that formspecs from untrusted sources are safe(-ish) to
--- display, provided they are passed through formspec_ast.interpret.
---
--- The MIT License (MIT)
---
--- Copyright © 2019-2022 by luk3yx.
---
--- Permission is hereby granted, free of charge, to any person obtaining a copy
--- of this software and associated documentation files (the "Software"), to
--- deal in the Software without restriction, including without limitation the
--- rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
--- sell copies of the Software, and to permit persons to whom the Software is
--- furnished to do so, subject to the following conditions:
---
--- The above copyright notice and this permission notice shall be included in
--- all copies or substantial portions of the Software.
---
--- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
--- IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
--- FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
--- AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
--- LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
--- FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
--- IN THE SOFTWARE.
---
 
 -- Similar to ast.walk(), however returns nil if walk() would crash. Use this
 -- for untrusted formspecs, otherwise use walk() for speed.
@@ -86,7 +58,7 @@ function ensure.boolean(bool)
 end
 
 function ensure.integer(obj)
-    return math.floor(ensure.number(obj))
+    return math.floor(ensure.number(obj) --[[@as number]])
 end
 
 function ensure.texture(obj)
@@ -185,6 +157,7 @@ validate.image_button_exit = validate.item_image_button
 
 -- Ensure that an AST tree is safe to display. The resulting tree will be
 -- flattened for simplicity.
+---@diagnostic disable-next-line: duplicate-set-field
 function formspec_ast.safe_parse(tree, custom_handlers)
     if type(tree) == 'string' then
         tree = formspec_ast.parse(tree, custom_handlers)

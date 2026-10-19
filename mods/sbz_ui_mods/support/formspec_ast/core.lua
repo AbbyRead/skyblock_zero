@@ -1,37 +1,9 @@
---
--- formspec_ast: An abstract syntax tree for formspecs.
---
--- This does not actually depend on Minetest and could probably run in
--- standalone Lua.
---
--- The MIT License (MIT)
---
--- Copyright © 2019-2022 by luk3yx.
---
--- Permission is hereby granted, free of charge, to any person obtaining a copy
--- of this software and associated documentation files (the "Software"), to
--- deal in the Software without restriction, including without limitation the
--- rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
--- sell copies of the Software, and to permit persons to whom the Software is
--- furnished to do so, subject to the following conditions:
---
--- The above copyright notice and this permission notice shall be included in
--- all copies or substantial portions of the Software.
---
--- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
--- IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
--- FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
--- AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
--- LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
--- FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
--- IN THE SOFTWARE.
---
-
-local formspec_ast, minetest = formspec_ast, formspec_ast.minetest
+local formspec_ast, core = formspec_ast, formspec_ast.core
 
 local BACKSLASH, SEMICOLON, COMMA, RBRACKET = ('\\;,]'):byte(1, 4)
+local table_concat = table.concat
 
--- Parse a formspec into a "raw" non-AST state.
+-- Convert a formspec string into a raw, non-AST table representation.
 -- Input: size[5,2]button[0,0;5,1;name;Label] image[0,1;1,1;air.png]
 -- Output:
 -- {
@@ -39,7 +11,8 @@ local BACKSLASH, SEMICOLON, COMMA, RBRACKET = ('\\;,]'):byte(1, 4)
 --     {type='button', {'0', '0'}, {'5', '1'}, 'name', 'label'},
 --     {type='image', {'0', '1'}, {'1', '1'}, 'air.png'},
 -- }
-local table_concat = table.concat
+---@param spec string
+---@return formspec_ast.RawElement[]
 local function raw_parse(spec)
     local res = {}
     local end_idx = 0
@@ -105,8 +78,10 @@ local function raw_parse(spec)
     return res
 end
 
--- Unparse raw formspecs
+-- Convert a raw non-AST table back into a formspec string.
 -- WARNING: This will modify the table passed to it.
+---@param data table[]
+---@return string
 local function raw_unparse(data)
     local res = {}
     for _, parts in ipairs(data) do
@@ -114,11 +89,11 @@ local function raw_unparse(data)
         for i = 1, #parts do
             if type(parts[i]) == 'table' then
                 for j, e in ipairs(parts[i]) do
-                    parts[i][j] = minetest.formspec_escape(e)
+                    parts[i][j] = core.formspec_escape(e)
                 end
                 parts[i] = table_concat(parts[i], ',')
             else
-                parts[i] = minetest.formspec_escape(parts[i])
+                parts[i] = core.formspec_escape(parts[i])
             end
         end
         res[#res + 1] = '['
@@ -130,9 +105,11 @@ end
 
 -- Elements
 -- The element format is currently not intuitive.
+---@type formspec_ast.ElementRegistry
 local elements = assert(loadfile(formspec_ast.modpath .. '/elements.lua'))()
 
 -- Parsing
+---@type table<string, fun(raw: any, ...: any): any>
 local types = {}
 
 function types.undefined()
@@ -151,7 +128,7 @@ end
 
 function types.boolean(bool)
     if bool ~= '' then
-        return minetest.is_yes(bool)
+        return core.is_yes(bool)
     end
 end
 
@@ -173,6 +150,7 @@ function types.null(null)
     assert(null:trim() == '', 'No value expected!')
 end
 
+-- Parse and type-cast raw element arguments using a structural template.
 local function parse_value(elems, template)
     local elems_l, template_l = #elems, #template
     if elems_l < template_l or (elems_l > template_l and
@@ -237,6 +215,7 @@ types['...'] = function(elems, obj, res)
         for _, n in ipairs(val) do
             if n then
                 local k, v = next(n)
+                ---@cast k -nil
                 t[k] = v
             end
         end
@@ -250,6 +229,7 @@ types['...'] = function(elems, obj, res)
 end
 
 local parse_mt
+-- Parse a single raw element table into a fully typed AST node.
 local function parse_elem(elem, custom_handlers)
     local data = elements[elem.type]
     if not data then
@@ -290,45 +270,7 @@ local function parse_elem(elem, custom_handlers)
         tostring(ast_elem)
 end
 
--- Parse a formspec into a formspec AST.
--- Input: size[5,2] style[name;bgcolor=blue;textcolor=yellow]
---            button[0,0;5,1;name;Label] image[0,1;1,1;air.png]
--- Output:
--- {
---     formspec_version = 1,
---     {
---         type = "size",
---         w = 5,
---         h = 2,
---     },
---     {
---         type = "style",
---         name = "name",
---         props = {
---             bgcolor = "blue",
---             textcolor = "yellow",
---         },
---     },
---     {
---         type = "button",
---         x = 0,
---         y = 0,
---         w = 5,
---         h = 1,
---         name = "name",
---         label = "Label",
---     },
---     {
---         type = "image",
---         x = 0,
---         y = 1,
---         w = 1,
---         h = 1,
---         texture_name = "air.png",
---     }
--- }
-
-
+-- Parse a formspec string into a formspec AST. See API.md for an example.
 function formspec_ast.parse(fs, custom_handlers)
     local spec = raw_parse(fs)
     local res = {formspec_version=1}
@@ -343,7 +285,7 @@ function formspec_ast.parse(fs, custom_handlers)
         if (ast_elem.type == 'container' or
                 ast_elem.type == 'scroll_container') and not err then
             table.insert(containers, container)
-            container = ast_elem
+            container = ast_elem --[[@as table]]
         elseif ast_elem.type == 'end' or ast_elem.type == 'container_end' or
                 ast_elem.type == 'scroll_container_end' then
             container[#container] = nil
@@ -363,6 +305,7 @@ end
 -- Unparsing
 local compat_keys = {listelems = "listelem", items = "item",
     captions = "caption"}
+-- Unparse a variable-length list (ellipsis) argument into raw representation.
 local function unparse_ellipsis(elem, obj1, res, inner)
     if obj1[2] == 'table' then
         local value = elem[obj1[1]]
@@ -396,6 +339,7 @@ local function unparse_ellipsis(elem, obj1, res, inner)
     end
 end
 
+-- Convert an AST element's properties back into a raw array of strings using a template.
 local function unparse_value(elem, template)
     local res = {}
     for i, obj in ipairs(template) do
@@ -438,6 +382,7 @@ do
         return nonempty, strings, total_length
     end
 
+    -- Compare non-empty fields and lengths to sort element formats for unparsing.
     function compare_blanks(a, b)
         local a_n, a_strings, a_l = get_nonempty(a)
         local b_n, b_strings, b_l = get_nonempty(b)
@@ -453,6 +398,7 @@ do
     end
 end
 
+-- Unparse a single AST element node into raw elements and append them to the destination table.
 local function unparse_elem(elem, res, force)
     if (elem.type == 'container' or
             elem.type == 'scroll_container') and not force then
@@ -494,33 +440,8 @@ local function unparse_elem(elem, res, force)
     end
 end
 
--- Convert a formspec AST back into a formspec.
--- Input:
--- {
---     {
---         type = "size",
---         w = 5,
---         h = 2,
---     },
---     {
---         type = "button",
---         x = 0,
---         y = 0,
---         w = 5,
---         h = 1,
---         name = "name",
---         label = "Label",
---     },
---     {
---         type = "image",
---         x = 0,
---         y = 1,
---         w = 1,
---         h = 1,
---         texture_name = "air.png",
---     }
--- }
--- Output: size[5,2]button[0,0;5,1;name;Label]image[0,1;1,1;air.png]
+-- Convert a formspec AST back into a formspec string. See API.md for an
+-- example.
 function formspec_ast.unparse(tree)
     local raw_spec = {}
     if tree.formspec_version and tree.formspec_version ~= 1 then
@@ -538,11 +459,6 @@ function formspec_ast.unparse(tree)
     end
     return raw_unparse(raw_spec)
 end
-
--- Allow other mods to access raw_parse and raw_unparse. Note that these may
--- change or be removed at any time.
--- formspec_ast._raw_parse = raw_parse
--- formspec_ast._raw_unparse = raw_unparse
 
 -- Register custom elements
 parse_mt = {}

@@ -1,6 +1,10 @@
+-- CLI Usage Example:
+-- $ busted test.lua --output=gtest --verbose
+
 dofile('init.lua')
 
 -- luacheck: read_globals assert it describe
+---@diagnostic disable: inject-field, assign-type-mismatch
 
 local function test_parse(fs, expected_tree)
     -- Make single elements lists and add formspec_version
@@ -78,6 +82,7 @@ it("can round-trip most elements", function()
         button_url[1,2;3,4;test;Test;https://example.com]
         button_url_exit[1,2;3,4;test2;Test 2;https://example.com]
     ]]
+    -- Strip leading newlines and all indentation spaces from the multi-line string
     fs = ('\n' .. fs):gsub('\n[ \n]*', '')
 
     test_parse_unparse(fs, {
@@ -406,6 +411,7 @@ local function remove_trailing_params(elem_s, elem, ...)
     local res = {}
     local strings = {}
     local optional_params = {...}
+    -- Iterate backward through optional parameter groups to strip one parameter at a time
     for i = #optional_params, 1, -1 do
         local p = optional_params[i]
         local no_copy = {}
@@ -419,9 +425,11 @@ local function remove_trailing_params(elem_s, elem, ...)
 
         res[i] = elem
         strings[i] = elem_s
+        -- Substitution: strip the last argument (semicolon followed by non-semicolon chars up to closing bracket)
         elem_s = elem_s:gsub(";[^;]+%]$", "]")
         local old_elem = elem
         elem = {}
+        -- Copy over properties, omitting keys present in the current optional parameter group
         for k, v in pairs(old_elem) do
             if not no_copy[k] then
                 elem[k] = v

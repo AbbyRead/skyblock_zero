@@ -1,0 +1,25 @@
+{
+    "$schema": "https://raw.githubusercontent.com/sumneko/vscode-lua/master/setting/schema.json",
+
+    "runtime.version": "LuaJIT",
+
+    "workspace.library": [
+        "../../../third_party/luanti_lsp_defs/library"
+    ],
+
+    "workspace.checkThirdParty": false,
+
+    "diagnostics.globals": [
+        "core",
+        "flow",
+        "update_hudbar_positions",
+        "ItemStack",
+        "ObjectRef",
+        "fakelib",
+        "doors",
+        "stamina",
+        "sbz_api",
+        "hb",
+        "playersettings"
+    ]
+}

@@ -2,7 +2,7 @@ max_line_length = 80
 
 globals = {
     'formspec_ast',
-    'minetest',
+    'core',
 }
 
 read_globals = {
@@ -21,3 +21,6 @@ files['init.lua'].globals = read_globals
 -- This error is thrown for methods that don't use the implicit "self"
 -- parameter.
 ignore = {"212/self"}
+
+-- LuaLS annotation files are not runtime code.
+exclude_files = {"lua_ls/**"}
