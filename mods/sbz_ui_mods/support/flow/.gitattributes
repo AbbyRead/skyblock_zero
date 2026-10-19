@@ -1,5 +1,5 @@
 .*          export-ignore
-doc         export-ignore
+docs        export-ignore
 *.py        export-ignore
 mkdocs.yml  export-ignore
 test.lua    export-ignore

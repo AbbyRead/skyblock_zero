@@ -1,29 +1,13 @@
---
 -- Flow: Unit tests
---
--- Copyright © 2022-2025 by luk3yx
---
--- This program is free software: you can redistribute it and/or modify
--- it under the terms of the GNU Lesser General Public License as published by
--- the Free Software Foundation, either version 2.1 of the License, or
--- (at your option) any later version.
---
--- This program is distributed in the hope that it will be useful,
--- but WITHOUT ANY WARRANTY; without even the implied warranty of
--- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
--- GNU Lesser General Public License for more details.
---
--- You should have received a copy of the GNU Lesser General Public License
--- along with this program.  If not, see <https://www.gnu.org/licenses/>.
---
 
 -- luacheck: ignore
+---@diagnostic disable: missing-fields, undefined-field, undefined-global, duplicate-set-field
 
 -- Load formspec_ast
 _G.FORMSPEC_AST_PATH = '../formspec_ast'
 dofile(FORMSPEC_AST_PATH .. '/init.lua')
 
--- Stub Minetest API
+-- Stub Luanti API
 _G.core = {}
 
 function core.is_yes(str)
@@ -37,7 +21,7 @@ function core.register_on_player_receive_fields(func)
     callback = func
 end
 
-local function dummy() end
+local function dummy(...) end
 core.register_on_leaveplayer = dummy
 core.is_singleplayer = dummy
 core.get_player_information = dummy
@@ -56,7 +40,7 @@ function core.get_translator(modname)
     return function(str) return str end
 end
 
--- Stub minetest player api
+-- Stub Luanti player api
 local function stub_player(name)
     assert(type(name) == "string")
     local self = {}
@@ -139,7 +123,7 @@ local gui = flow.widgets
 local function normalise_tree(tree)
     tree = formspec_ast.flatten(tree)
     tree.formspec_version = 6
-    return assert(formspec_ast.parse(formspec_ast.unparse(tree)))
+    return assert(formspec_ast.parse(formspec_ast.unparse(tree) --[[@as string]]))
 end
 
 local function render(build_func, ctx, fs_ver)

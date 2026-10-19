@@ -1,5 +1,5 @@
 site_name: Flow Documentation
-docs_dir: doc
+docs_dir: docs
 theme: readthedocs
 extra_javascript:
     - playground-links.js
@@ -7,6 +7,7 @@ markdown_extensions:
     - footnotes
 nav:
     - Introduction: index.md
+    - Getting started: getting-started.md
     - Elements/widgets:
         - layout-elements.md
         - All other elements: elements.md

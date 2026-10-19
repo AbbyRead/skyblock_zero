@@ -12,7 +12,9 @@ It is a dependency needed for Flow to work at all.
 
 ### `flow`
 
-This is a hard copy of the [Luanti flow mod](https://gitlab.com/luk3yx/minetest-flow), taken at commit e886742134d12b96f478e3068fc00bacd5bbd16b.
+This is a hard fork of the [Luanti flow mod](https://gitlab.com/luk3yx/minetest-flow), started from commit e886742134d12b96f478e3068fc00bacd5bbd16b.
+
+This mod makes it much easier to create and arrange UI elements, compared to using raw formspecs.
 
 ### `flow_extras`
 

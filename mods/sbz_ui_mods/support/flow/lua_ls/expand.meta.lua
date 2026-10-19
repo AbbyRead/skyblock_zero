@@ -1,0 +1,22 @@
+---@meta expand
+
+---How an element is placed in extra space.<br>
+---`fill` stretches it and `auto` picks a sensible default. `left`, `right`,
+---`top` and `bottom` are aliases of `start` and `end`.
+---@alias flow.Align
+---| '"auto"'
+---| '"fill"'
+---| '"start"'
+---| '"end"'
+---| '"centre"'
+---| '"center"'
+---| '"left"'
+---| '"right"'
+---| '"top"'
+---| '"bottom"'
+
+---@class flow.NodeBase
+---@field expand? boolean Grow to use free space in the parent box.
+---@field align_h? flow.Align Horizontal alignment.
+---@field align_v? flow.Align Vertical alignment.
+---@field visible? boolean Set to `false` to hide the element while keeping its space.

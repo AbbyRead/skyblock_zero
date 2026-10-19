@@ -1,22 +1,3 @@
---
--- Flow: Formspec input processor
---
--- Copyright © 2022-2025 by luk3yx
---
--- This program is free software: you can redistribute it and/or modify
--- it under the terms of the GNU Lesser General Public License as published by
--- the Free Software Foundation, either version 2.1 of the License, or
--- (at your option) any later version.
---
--- This program is distributed in the hope that it will be useful,
--- but WITHOUT ANY WARRANTY; without even the implied warranty of
--- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
--- GNU Lesser General Public License for more details.
---
--- You should have received a copy of the GNU Lesser General Public License
--- along with this program.  If not, see <https://www.gnu.org/licenses/>.
---
-
 local ceil, floor, max = math.ceil, math.floor, math.max
 
 local function chain_cb(f1, f2)
@@ -44,6 +25,7 @@ end
 
 -- Functions that transform field values into the easiest to use type
 local C1_CHARS = "\194[\128-\159]"
+---@type table<string, fun(node: table, tablecolumn_count: integer, formspec_version: integer?): any>
 local field_value_transformers = {
     field = simple_transformer(function(value)
         -- Remove control characters and newlines
@@ -159,7 +141,8 @@ local function parse_callbacks(tree, ctx_form, auto_name_id,
     local btn_callbacks = {}
     local saved_fields = {}
     local tablecolumn_count = 1
-    for node in formspec_ast.walk(tree) do
+    -- Flow adds fields that formspec_ast nodes do not declare
+    for node in formspec_ast.walk(tree) --[[@as fun(): table<string, any>]] do
         if node.type == "container" then
             if node.bgcolor then
                 local padding = node.padding or 0
@@ -201,7 +184,7 @@ local function parse_callbacks(tree, ctx_form, auto_name_id,
                 node.type = "image"
             end
         elseif node.type == "scroll_container" then
-            -- Work around a Minetest bug with scroll containers not scrolling
+            -- Work around a Luanti bug with scroll containers not scrolling
             -- backgrounds.
             replace_backgrounds = true
         end
@@ -247,7 +230,7 @@ local function parse_callbacks(tree, ctx_form, auto_name_id,
                     node[value_field] = value
                 end
 
-                -- Add the corresponding value transformer transformer to
+                -- Add the corresponding value transformer to
                 -- saved_fields
                 local get_transformer = field_value_transformers[node.type]
                 saved_fields[node_name] = get_transformer and

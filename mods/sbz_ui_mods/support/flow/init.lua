@@ -1,23 +1,4 @@
---
--- Flow: Luanti formspec layout engine
---
--- Copyright © 2022-2025 by luk3yx
---
--- This program is free software: you can redistribute it and/or modify
--- it under the terms of the GNU Lesser General Public License as published by
--- the Free Software Foundation, either version 2.1 of the License, or
--- (at your option) any later version.
---
--- This program is distributed in the hope that it will be useful,
--- but WITHOUT ANY WARRANTY; without even the implied warranty of
--- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
--- GNU Lesser General Public License for more details.
---
--- You should have received a copy of the GNU Lesser General Public License
--- along with this program.  If not, see <https://www.gnu.org/licenses/>.
---
-
-local DEBUG_MODE = false
+local DEBUG = false
 flow = {}
 local modpath = core.get_modpath("flow")
 
@@ -334,20 +315,14 @@ end
 
 local function prepare_form(self, player, formname, ctx, auto_name_id)
     local name = player:get_player_name()
-    -- local t = DEBUG_MODE and core.get_us_time()
     local info = core.get_player_information(name)
     local tree, form_info = self:_render(player, ctx,
         info and info.formspec_version, auto_name_id, false,
         info and info.lang_code)
 
-    -- local t2 = DEBUG_MODE and core.get_us_time()
     local fs = assert(formspec_ast.unparse(tree))
-    -- local t3 = DEBUG_MODE and core.get_us_time()
 
     form_info.formname = formname
-    -- if DEBUG_MODE then
-    --     print(t3 - t, t2 - t, t3 - t2)
-    -- end
     return fs, form_info
 end
 
@@ -410,7 +385,7 @@ end
 local fs_process_events
 
 -- Prevent collisions in forms, but also ensure they don't happen across
--- mutliple embedded forms within a single parent.
+-- multiple embedded forms within a single parent.
 -- Unique per-user to prevent players from making the counter wrap around for
 -- other players.
 local render_to_formspec_auto_name_ids = {}
@@ -500,6 +475,7 @@ Form.embed = assert(loadfile(modpath .. "/embed.lua"))(function(new_context)
 end)
 
 local form_mt = {__index = Form}
+---@diagnostic disable-next-line: duplicate-set-field
 function flow.make_gui(build_func)
     return setmetatable({_build = build_func}, form_mt)
 end
@@ -592,9 +568,11 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 
     if formname == "" then
         -- Special case for inventory forms
+        ---@diagnostic disable-next-line: undefined-field
         if redraw_fs or (fields.quit and form_info.ctx_form_modified) then
             form_info.self:set_as_inventory_for(player)
         end
+    ---@diagnostic disable-next-line: undefined-field
     elseif fields.quit then
         open_formspecs[name] = nil
     elseif redraw_fs then
@@ -616,18 +594,21 @@ if core.is_singleplayer() then
     local example_form
     core.register_chatcommand("flow-example", {
         privs = {server = true},
-        help = S("Shows an example form"),
+        params = "",
+        description = S("Shows an example form"),
         func = function(name)
             -- Only load example.lua when it's needed
             if not example_form then
                 example_form = dofile(modpath .. "/example.lua")
             end
             example_form:show(core.get_player_by_name(name))
+            return true, ""
         end,
     })
 end
 
-if DEBUG_MODE then
+if DEBUG then
+    -- Run the local, git-ignored scratch file (not part of the repository)
     local f, err = loadfile(modpath .. "/test-fs.lua")
     if f then
         return f()
