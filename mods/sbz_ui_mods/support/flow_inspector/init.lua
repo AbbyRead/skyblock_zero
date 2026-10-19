@@ -1,21 +1,4 @@
---
 -- Luanti flow inspector
---
--- Copyright © 2023 by luk3yx
---
--- This program is free software: you can redistribute it and/or modify
--- it under the terms of the GNU Lesser General Public License as published by
--- the Free Software Foundation, either version 2.1 of the License, or
--- (at your option) any later version.
---
--- This program is distributed in the hope that it will be useful,
--- but WITHOUT ANY WARRANTY; without even the implied warranty of
--- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
--- GNU Lesser General Public License for more details.
---
--- You should have received a copy of the GNU Lesser General Public License
--- along with this program.  If not, see <https://www.gnu.org/licenses/>.
---
 
 -- Note: A lot of this code relies on undocumented features and implementation
 -- details of flow, this may break in the future (and please don't rely on
@@ -28,13 +11,13 @@ local gui = flow.widgets
 
 local in_terminal = os.getenv("TERM") ~= nil and os.getenv("TERM") ~= ""
 
--- Returns a human-readable type for the node
 local type_cache = {
     button_url = "ButtonURL",
     tablecolumns = "TableColumns",
     tableoptions = "TableOptions",
     scrollbaroptions = "ScrollbarOptions",
 }
+-- Return a human-readable type for the node
 local function human_readable_type(node)
     -- Allow overriding the displayed type
     if node.inspector_type then
@@ -64,8 +47,7 @@ local function human_readable_type(node)
     return type_cache[t]
 end
 
--- These icons are from Glade under the LGPL v2 license, see LICENSE.md for
--- more information.
+-- Icons from Glade (LGPL-2.0), see COPYRIGHT.md.
 local icons = {
     Button = "flow_inspector_widget_button.png",
     ButtonExit = "flow_inspector_widget_button.png",
@@ -187,7 +169,7 @@ local function path_to_elem(path, elem)
     return elem
 end
 
--- Used as a key to store flow_inspector's own data in ctx to prevent conflicts
+-- Key for the inspector's private data in ctx
 local ctx_key = {}
 
 -- Allow loading flow_inspector multiple times to inspect itself
@@ -232,11 +214,10 @@ local function get_geometry(node, parents)
     return x, y, w, h, align_h, align_v
 end
 
--- This function builds a container with buttons to be overlayed on top of the
--- form for "pick element" functionality
 local tooltip_properties = {"padding", "expand", "align_h", "align_v",
     "texture_name", "item_name", "color", "on_event", "inventory_location",
     "list_name"}
+-- Build a container of buttons to overlay on the form for picking an element
 local function build_overlay(node, elements, parents)
     local padding = node.padding or 0
 
@@ -303,7 +284,7 @@ local function build_overlay(node, elements, parents)
     return overlay
 end
 
--- Opens a debug shell
+-- Open a debug shell
 local function run_debug_shell(player, ctx)
     print()
     print("The server will be unresponsive while the debug shell is running.")
@@ -330,6 +311,7 @@ local function run_debug_shell(player, ctx)
     return true
 end
 
+-- Reload the file that defines the inspected form (see docs/usage.md)
 local function hot_reload(player, ctx)
     local ictx = ctx[ctx_key]
 
@@ -340,7 +322,6 @@ local function hot_reload(player, ctx)
         return true
     end
 
-    -- Load the file
     local f, load_err = loadfile(info.source:sub(2))
     if not f then
         ictx.error = tostring(load_err)
@@ -350,6 +331,7 @@ local function hot_reload(player, ctx)
     -- Override flow.make_gui to get the GUI object from the file
     local old_make_gui = flow.make_gui
     local new_form
+    ---@diagnostic disable-next-line: duplicate-set-field
     function flow.make_gui(...)
         assert(new_form == nil,
             "flow.make_gui called multiple times in the file!")
@@ -357,7 +339,6 @@ local function hot_reload(player, ctx)
         return new_form
     end
 
-    -- Run the file
     local ok, err = xpcall(f, debug.traceback)
 
     -- Restore the original flow.make_gui
@@ -376,7 +357,7 @@ local function hot_reload(player, ctx)
     return true
 end
 
--- Detects errors in flow and translates them into something that makes sense
+-- Translate cryptic flow errors into readable ones
 local function translate_error_message(err)
     if err:find("attempt to get length of local", 1, true) and
             err:find(DIR_DELIM .. "flow" .. DIR_DELIM ..
@@ -422,7 +403,7 @@ end
 local inspector_players = {}
 local old_log = core.log
 inspector = flow.make_gui(function(player, ctx)
-    -- Catch any warnings printed
+    -- Capture logged warnings
     local ictx = ctx[ctx_key]
     local warnings = setmetatable({}, warnings_mt)
     function core.log(...)
@@ -442,13 +423,10 @@ inspector = flow.make_gui(function(player, ctx)
         debug_infos = {}
     end
 
-    -- local t1 = core.get_us_time()
     local ok, tree = xpcall(function()
         return ictx.inspected_form._build(player, ctx)
     end, debug.traceback)
-    -- local elapsed = core.get_us_time() - t1
 
-    -- Show any errors
     if not ok then
         ictx.error = tree
         tree = gui.Spacer{inspector_type = "(error building GUI)"}
@@ -627,12 +605,6 @@ inspector = flow.make_gui(function(player, ctx)
                 name = table_name,
             },
 
-            -- The debug.getinfo code will add some overhead making this
-            -- inaccurate
-            -- gui.Label{
-            --     label = ("Build time: %.1f ms"):format(elapsed / 1000)
-            -- },
-
             gui.Checkbox{
                 name = table_name .. "hide_right_pane",
                 label = S("Hide side pane"),
@@ -682,7 +654,7 @@ inspector = flow.make_gui(function(player, ctx)
             -- Only show debug button when running in terminal
             in_terminal and gui.Button{
                 label = S("Open debug shell"),
-                tooltip = S("The debug shell will be opened in Minetest's " ..
+                tooltip = S("The debug shell will be opened in Luanti's " ..
                     "console.\nThe server will be unresponsive until the " ..
                     "debug shell is exited."),
                 on_event = run_debug_shell,
@@ -719,8 +691,10 @@ inspector = flow.make_gui(function(player, ctx)
     }
 end)
 
--- Store the line number of created widgets
 local commonly_incorrect_types = {"name", "label", "default"}
+
+-- Wrap a widget constructor to record its source line and warn about
+-- non-string attributes
 local function wrap_func(func)
     if type(func) ~= "function" then return func end
     return function(def, ...)
@@ -767,15 +741,19 @@ for k, v in pairs(gui) do
     gui[k] = wrap_func(v)
 end
 
--- API functions
+-- Public API (see README.md)
+
+-- Enable the inspector for the player
 function flow_inspector.enable(player)
     inspector_players[player:get_player_name()] = true
 end
 
+-- Disable the inspector for the player
 function flow_inspector.disable(player)
     inspector_players[player:get_player_name()] = nil
 end
 
+-- Open the inspector for a specific form
 function flow_inspector.inspect(player, form)
     return inspector:show(player, {[ctx_key] = {inspected_form = form}})
 end
@@ -834,6 +812,7 @@ end
 
 core.register_chatcommand("inspector", {
     privs = {server = true},
+    params = "",
     description = S("Toggles the flow inspector"),
     func = function(name, param)
         if param == "" then
@@ -842,6 +821,7 @@ core.register_chatcommand("inspector", {
                 S("Inspector disabled!")
         end
 
+        ---@diagnostic disable-next-line: missing-return-value
         return false
     end,
 })
