@@ -84,6 +84,23 @@ local function get_wormhole_inv(player_name, target_pos)
             callback(pos, ...)
         end
     end
+    
+    local function node_allow(callback_name, count, ...)
+		if count <= 0 then return 0 end
+
+		local pos = active_wormholes[player_name]
+		if not pos then return 0 end
+
+		local node = core.get_node_or_nil(pos)
+		local def = node and core.registered_nodes[node.name]
+		local callback = def and def[callback_name]
+		if not callback then return count end
+
+		local allowed = callback(pos, ...)
+		if allowed == nil then return 0 end
+		if allowed < 0 then return count end -- -1 means "allow, don't modify count"
+		return math.min(count, allowed)
+	end
 
     if not inv then
         inv = core.create_detached_inventory(inv_name, {
@@ -96,15 +113,16 @@ local function get_wormhole_inv(player_name, target_pos)
 
                 force_resync_from_node(detached_inv, listname)
 
+                local count = 0
                 local remote_stack = real_inv:get_stack(listname, index)
                 if remote_stack:is_empty() then
-                    return stack:get_count()
+                    count = stack:get_count()
                 elseif remote_stack:get_name() == stack:get_name() then
                     local free_space = remote_stack:get_stack_max() - remote_stack:get_count()
-                    return math.min(stack:get_count(), free_space)
+                    count = math.min(stack:get_count(), free_space)
                 end
 
-                return 0
+                return node_allow("allow_metadata_inventory_put", count, listname, index, stack, player)
             end,
 
             allow_take = function(detached_inv, listname, index, stack, player)
@@ -118,7 +136,8 @@ local function get_wormhole_inv(player_name, target_pos)
                     return 0
                 end
 
-                return math.min(stack:get_count(), remote_stack:get_count())
+                local count = math.min(stack:get_count(), remote_stack:get_count())
+                return node_allow("allow_metadata_inventory_take", count, listname, index, stack, player)
             end,
 
             allow_move = function(detached_inv, from_list, from_index, to_list, to_index, count, player)
@@ -134,7 +153,9 @@ local function get_wormhole_inv(player_name, target_pos)
                     return 0
                 end
 
-                return math.min(count, remote_from_stack:get_count())
+                count = math.min(count, remote_from_stack:get_count())
+                return node_allow("allow_metadata_inventory_move", count,
+                    from_list, from_index, to_list, to_index, count, player)
             end,
 
             on_put = function(detached_inv, listname, index, stack, player)
@@ -171,7 +192,8 @@ local function show_wormhole_formspec(player_name)
     local target_pos = active_wormholes[player_name]
     if not target_pos or not wormhole_open[player_name] then return end
 
-    local formspec = core.get_meta(target_pos):get_string("formspec")
+	local meta = core.get_meta(target_pos)
+    local formspec = meta:get_string("formspec")
     if formspec == "" then return end
 
     local detached_name = "wormhole_" .. player_name
@@ -180,20 +202,36 @@ local function show_wormhole_formspec(player_name)
     formspec = formspec:gsub("list%[context;", "list[" .. loc .. ";")
     formspec = formspec:gsub("listring%[context;", "listring[" .. loc .. ";")
     formspec = formspec:gsub("list%[nodemeta:[%d%.,%-]+;", "list[" .. loc .. ";")
+    
+    formspec = formspec:gsub("%${(.-)}", function(key)
+        return core.formspec_escape(meta:get_string(key))
+    end)
+    
     if formspec == last_wormhole_formspec[player_name] then return end
 
     last_wormhole_formspec[player_name] = formspec
     core.show_formspec(player_name, "sbz_resources:wormhole_ui", formspec)
 end
 
+local function resync_detached(player_name)
+    local pos = active_wormholes[player_name]
+    if not pos then return end
+
+    local detached = core.get_inventory({type = "detached", name = "wormhole_" .. player_name})
+    if not detached then return end
+
+    local real_inv = core.get_meta(pos):get_inventory()
+    for listname, list in pairs(real_inv:get_lists()) do
+        detached:set_size(listname, real_inv:get_size(listname))
+        detached:set_list(listname, list)
+    end
+end
+
+
 core.register_on_player_receive_fields(function(player, formname, fields)
     if formname == "sbz_resources:wormhole_ui" then
         local player_name = player:get_player_name()
         local target_pos = active_wormholes[player_name]
-        if fields.quit then
-            close_wormhole(player_name)
-            return
-        end
 
         if target_pos then
             local node = core.get_node_or_nil(target_pos)
@@ -201,6 +239,12 @@ core.register_on_player_receive_fields(function(player, formname, fields)
             if def and def.on_receive_fields then
                 def.on_receive_fields(target_pos, formname, fields, player)
             end
+            resync_detached(player_name) 
+        end
+        
+        if fields.quit then
+            close_wormhole(player_name)
+            return
         end
 
         last_wormhole_formspec[player_name] = nil
@@ -215,6 +259,7 @@ core.register_globalstep(function(dtime)
     refresh_timer = refresh_timer - 0.5
 
     for player_name in pairs(wormhole_open) do
+		resync_detached(player_name)
         show_wormhole_formspec(player_name)
     end
 end)
