@@ -15,6 +15,7 @@ The following licenses are used within this work.
 - [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Full text copy should be provided within the work. If not, a copy is available in [`docs/`](docs).
 - [LGPL-3.0](https://www.gnu.org/licenses/lgpl-3.0.html). Full text copy should be provided within the work along with GPL-3.0. If not, a copy is available in [`docs/`](docs).
 - [LGPL-2.1](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html). Full text copy should be provided within the work. If not, a copy is available in [`docs/`](docs).
+- [LGPL-2.0](https://www.gnu.org/licenses/old-licenses/lgpl-2.0.html). Full text copy should be provided within the work. If not, a copy is available in [`docs/`](docs).
 - [MIT](https://opensource.org/license/mit). Full text copy should be provided within the work by the author, simply saying *MIT License* is insufficient. Because the full text is also a copyright notice including the authors' names, a fallback copy cannot be provided.
 - [0BSD](https://opensource.org/license/0bsd)
 - [Unlicense](https://unlicense.org/)
@@ -54,6 +55,8 @@ The following licenses are used within this work.
 | stairs                    | <https://github.com/luanti-org/minetest_game/tree/master/mods/stairs>                                                                 | LGPLv-2.1-or-later | CC BY-SA 3.0                        |    ✅    |                                            |
 | sbz_screwdriver               | <https://github.com/luanti-org/minetest_game/tree/master/mods/screwdriver>                                                            | LGPL-2.1-or-later  | CC BY-SA 3.0                        |    ✅    |                                            |
 | sbz_wrench                | <https://github.com/mt-mods/wrench>                                                                                                   | LGPL-2.1-or-later  | CC BY-SA 4.0                        |    ✅    |                                            |
+| flow                       | <https://gitlab.com/luk3yx/minetest-flow>                                                                                              | LGPL-2.1-or-later  | N/A                                 |    ✅     |                                            |
+| flow_inspector             | <https://gitlab.com/luk3yx/minetest-flow_inspector>                                                                                    | LGPL-2.1-or-later  | LGPL-2.1, LGPL-2.0                  |    ✅     | Glade icons are LGPL-2.0                   |
 | unified_inventory         | <https://github.com/minetest-mods/unified_inventory>                                                                                  | LGPL-2.0-or-later  | 🔴 Mix of many licenses             |    ✅    | Removed or replaced all risky media        |
 | creative                  | <https://github.com/luanti-org/minetest_game/tree/master/mods/creative>                                                               | MIT                | CC BY-SA 3.0                        |    ✅    |                                            |
 | vizlib                    | <https://github.com/OgelGames/vizlib/>                                                                                                | MIT                | CC0                                 |    ✅    |                                            |
@@ -61,6 +64,8 @@ The following licenses are used within this work.
 | drawers                   | <https://github.com/minetest-mods/drawers/>,<br><https://github.com/pandorabox-io/pandorabox_custom/blob/master/chat/drawers_fix.lua> | MIT                | Unspecified/Same as Code License    |    ✅    |                                            |
 | hudbars                   | <https://codeberg.org/Wuzzy/minetest_hudbars>                                                                                         | MIT                | CC BY-SA 3.0, MIT                   |    ✅    |                                            |
 | playereffects             | <https://codeberg.org/Wuzzy/minetest_playereffects>                                                                                   | MIT                | Unspecified/Same as Code License    |    ✅    |                                            |
+| flow_extras                | <https://github.com/Lazerbeak12345/flow-extras>                                                                                        | MIT                | CC BY-SA 3.0                        |    ✅     |                                            |
+| formspec_ast               | <https://gitlab.com/luk3yx/minetest-formspec_ast>                                                                                      | MIT                | N/A                                 |    ✅     | Some files derived from Luanti (see below) |
 | areasprotector            | <https://cheapiesystems.com/git/areasprotector/>                                                                                      | The Unlicense      | N/A                                 |    ✅    |                                            |
 | slua                      | <https://codeberg.org/skyblock_zero/slua>                                                                                             | MIT                | N/A                                 |    ❌    | Contains code for the entire tl transpiler |
 | minetest-fmod (fmod)      | <https://github.com/fluxionary/luanti-fmod>                                                                                           | LGPL-3.0-only      | N/A                                 |    ❌    |                                            |
@@ -78,6 +83,7 @@ The following licenses are used within this work.
 | hotbar_switching          | <https://github.com/TheEt1234/hotbar_switching/>                                                                                      | 0BSD               | N/A                                 |    ❌    |                                            |
 
 - 🔴 means the mod features risky/improper licensing of a category of work. e.g. images licensed as GPL-3.0 make little sense is generally risky to use.
+- `formspec_ast`: `lua_dump.py` is partly inspired by Luanti's `builtin/common/serialize.lua` (MIT, Fabien Fleutot). `make_elements.py`, `elements.yaml` and `elements.lua` are generated from Luanti's `lua_api.txt` (LGPL-2.1-or-later).
 - If you find any copyright information errors/inaccuracies, please make an issue or a pull request correcting it.
 - Table sorted by this logic:
   1. Modified work is prioritized.
