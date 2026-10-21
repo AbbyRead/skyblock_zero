@@ -681,11 +681,12 @@ core.register_node("sbz_power:switching_station", {
 do -- Switching Station recipe scope
     local Switching_Station = "sbz_power:switching_station"
     local MP = "sbz_resources:matter_plate"
+    local AB = "sbz_resources:antimatter_blob"
     core.register_craft({
         output = Switching_Station,
         recipe = {
             { "", MP, "" },
-            { MP, MP, MP },
+            { MP, AB, MP },
             { "", MP, "" },
         },
     })

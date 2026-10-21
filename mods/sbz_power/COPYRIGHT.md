@@ -232,6 +232,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
+- Copyright (C) 2026 AbbyRead. CC BY-SA 4.0.
 
 `textures/switch_end.png`
 
