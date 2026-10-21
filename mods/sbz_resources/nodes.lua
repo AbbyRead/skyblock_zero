@@ -256,7 +256,8 @@ core.register_node(
         groups = { matter = 1, moss_growable = 1, charged = 1 },
         walkable = true,
         sounds = sbz_audio.matter(),
-        recycle_into = "sbz_resources:pebble 8",
+        recycle_into = "sbz_resources:gravel 2",
+        recycle_type = "crushing",
     })
 )
 
