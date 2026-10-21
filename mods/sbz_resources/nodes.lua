@@ -578,6 +578,7 @@ core.register_node("sbz_resources:compressed_core_dust", {
     },
     groups = { matter = 2, oddly_breakable_by_hand = 1, explody = 10, charged = 1 },
     sounds = sbz_audio.matter(),
+    recycle_into = "sbz_resources:core_dust 8"
 })
 
 do -- Compressed Core Dust recipe scope
@@ -591,7 +592,14 @@ do -- Compressed Core Dust recipe scope
             CD, CD, CD, CD,
             CD, CD, CD, CD,
         },
-        sbz_sub_blocks.register(Compressed_Core_Dust),
+    })
+    sbz_api.register_recycle_recipe(Compressed_Core_Dust)
+    sbz_sub_blocks.register(Compressed_Core_Dust)
+    -- Convenience recipe to let the compressor compress core dust
+    sbz_api.recipe.register_craft({
+        output = Compressed_Core_Dust,
+        type = "compressing",
+        items = { CD .. " 8" },
     })
 end
 
