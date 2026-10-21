@@ -195,16 +195,17 @@ listring[current_player;main]listring[context;input]listring[current_player;main
 
 do -- Crusher recipe scope
     local Crusher = "sbz_chem:crusher"
-    local Ch = "sbz_power:simple_charged_field"
-    local AD = "sbz_resources:antimatter_dust"
+    local RM = "sbz_resources:reinforced_matter"
+    local MP = "sbz_resources:matter_plate"
     local MB = "sbz_resources:matter_blob"
-    local St = "sbz_resources:stone"
+    local RC = "sbz_resources:retaining_circuit"
+    local SC = "sbz_resources:simple_circuit"
     core.register_craft({
         output = Crusher,
         recipe = {
-            { Ch, AD, Ch },
-            { MB, St, MB },
-            { Ch, MB, Ch },
+            { RM, MP, RM },
+            { MB, SC, MB },
+            { MB, RC, MB },
         },
     })
 end

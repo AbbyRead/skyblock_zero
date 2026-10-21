@@ -121,17 +121,15 @@ listring[context;dst]
 
 do -- Compressor recipe scope
     local Compressor = "sbz_chem:compressor"
-    local SC = "sbz_power:simple_charged_field"
-    local BI = "sbz_chem:bronze_ingot"
+    local SC = "sbz_resources:simple_circuit"
     local MB = "sbz_resources:matter_blob"
-    local EC = "sbz_resources:emittrium_circuit"
-    local II = "sbz_chem:invar_ingot"
+    local CC = "sbz_resources:compressed_core_dust"
     core.register_craft({
         output = Compressor,
         recipe = {
-            { SC, BI, SC },
-            { MB, EC, MB },
-            { SC, II, SC },
+            { CC, MB, CC },
+            { MB, SC, MB },
+            { CC, MB, CC },
         },
     })
 end
