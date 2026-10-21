@@ -284,21 +284,17 @@ core.register_node("sbz_resources:reinforced_matter", {
     walkable = true,
     sounds = sbz_audio.matter(),
     recycle_into = "sbz_resources:matter_dust 16",
-    -- 2 blobs = 8 platforms means 1 blob per 4 platforms; 2 blobs is 16 dust
+    -- 16 dust = 2 blobs = 8 plates = 1 reinforced block
     recycle_type = "crushing",
 })
 
 do -- Reinforced Matter recipe scope
     local Reinforced_Matter = "sbz_resources:reinforced_matter"
-    local MP = "sbz_resources:matter_plate"
-    local MB = "sbz_resources:matter_blob"
-    core.register_craft({
+    sbz_api.recipe.register_craft({
+        type = "compressing",
         output = Reinforced_Matter,
-        recipe = {
-            { "", MP, "" },
-            { MP, MB, MP },
-            { "", MP, "" },
-        },
+        -- 1 blob = 4 plates; 8 plates compresses to 1 reinforced blob
+        items = { "sbz_resources:matter_plate 8" },
     })
     sbz_api.register_recycle_recipe(Reinforced_Matter)
     sbz_sub_blocks.register(Reinforced_Matter)
