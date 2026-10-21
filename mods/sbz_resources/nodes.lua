@@ -308,21 +308,17 @@ core.register_node("sbz_resources:reinforced_antimatter", {
     walkable = true,
     sounds = sbz_audio.antimatter(),
     recycle_into = "sbz_resources:antimatter_dust 16",
-    -- 2 blobs = 8 platforms means 1 blob per 4 platforms; 2 blobs is 16 dust
+    -- 16 dust = 2 blobs = 8 plates = 1 reinforced block
     recycle_type = "crushing",
 })
 
 do -- Reinforced Antimatter recipe scope
     local Reinforced_Antimatter = "sbz_resources:reinforced_antimatter"
-    local AP = "sbz_resources:antimatter_plate"
-    local AB = "sbz_resources:antimatter_blob"
-    core.register_craft({
+    sbz_api.recipe.register_craft({
+        type = "compressing",
         output = Reinforced_Antimatter,
-        recipe = {
-            { "", AP, "" },
-            { AP, AB, AP },
-            { "", AP, "" },
-        },
+        -- 1 blob = 4 plates; 8 plates compresses to 1 reinforced blob
+        items = { "sbz_resources:antimatter_plate 8" },
     })
     sbz_api.register_recycle_recipe(Reinforced_Antimatter)
     sbz_sub_blocks.register(Reinforced_Antimatter)
