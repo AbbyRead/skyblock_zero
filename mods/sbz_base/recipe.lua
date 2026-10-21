@@ -36,6 +36,11 @@ function sbz_api.recipe.register_craft_type(def)
 end
 
 function sbz_api.recipe.register_craft(def)
+    -- Allow def.items to be passed as a single itemstring instead of a table of itemstrings
+    if type(def.items) == "string" then
+        def.items = { def.items }
+    end
+
     -- i know i know its a HACK: - it allows for registering crafts for craft types which haven't loaded in yet
     core.after(0, function()
         table.insert(reg_crafts, def)
