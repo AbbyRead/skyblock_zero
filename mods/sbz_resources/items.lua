@@ -1,5 +1,24 @@
 local S = core.get_translator("sbz_resources")
 
+core.register_craftitem("sbz_resources:rock", {
+    description = S("Rock"),
+    inventory_image = "rock.png",
+    stack_max = 128,
+})
+
+do -- Rock recipe scope
+    local Rock = "sbz_resources:rock"
+    local MB = "sbz_resources:matter_blob"
+    sbz_api.recipe.register_craft({
+        type = "compressing",
+        output = "sbz_resources:rock",
+        items = { "sbz_resources:matter_blob 4" },
+    })
+end
+
+core.register_alias("sbz_resources:pebble", "sbz_resources:rock")
+
+
 core.register_craftitem("sbz_resources:matter_plate", {
     description = S("Matter Plate"),
     inventory_image = "matter_plate.png",
@@ -44,24 +63,6 @@ core.register_craftitem("sbz_resources:conversion_chamber", {
     stack_max = 1,
     groups = { not_in_creative_inventory = 1 },
 })
-
-core.register_craftitem("sbz_resources:pebble", {
-    description = S("Pebble"),
-    inventory_image = "pebble.png",
-    stack_max = 128,
-    recycle_into = "sbz_resources:matter_blob 3"
-})
-
-do -- Pebble recipe scope
-    local Pebble = "sbz_resources:pebble"
-    local MB = "sbz_resources:matter_blob"
-    core.register_craft({
-        type = "shapeless",
-        output = Pebble,
-        recipe = { MB, MB, MB },
-    })
-    sbz_api.register_recycle_recipe(Pebble)
-end
 
 -- Angel's Wing
 core.register_tool("sbz_resources:angels_wing", {

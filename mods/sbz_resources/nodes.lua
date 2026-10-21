@@ -262,14 +262,14 @@ core.register_node(
 
 do -- Stone recipe scope
     local Stone = "sbz_resources:stone"
-    local Pe = "sbz_resources:pebble"
+    local Ro = "sbz_resources:rock"
     core.register_craft({
         output = Stone,
         type = "shapeless",
         --stylua: ignore
         recipe = {
-            Pe, Pe, Pe, Pe,
-            Pe, Pe, Pe, Pe,
+            Ro, Ro, Ro, Ro,
+            Ro, Ro, Ro, Ro,
         },
     })
     sbz_api.register_recycle_recipe(Stone)

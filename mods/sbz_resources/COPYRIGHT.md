@@ -231,6 +231,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/robotic_arm.png` Copyright (C) 2024-2025 TheEt1234. CC BY-SA 4.0.
 
+`textures/rock.png` Copyright (C) 2026 AbbyRead. CC0 1.0.
+
 `textures/sand.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/sensor_casing_plate.png` blue square frame with light blue fill by TheEt1234.

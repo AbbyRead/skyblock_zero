@@ -376,70 +376,70 @@ core.register_node("sbz_planets:colorium_mapgen_sapling", {
 
 do -- Blue Stone recipe scope
     local Blue_Stone = "sbz_planets:blue_stone"
-    local Pe = "sbz_resources:pebble"
+    local Ro = "sbz_resources:rock"
     local RE = "sbz_resources:raw_emittrium"
     core.register_craft({
         output = Blue_Stone,
         recipe = {
-            { Pe, Pe, Pe },
-            { Pe, RE, Pe },
-            { Pe, Pe, Pe },
+            { Ro, Ro, Ro },
+            { Ro, RE, Ro },
+            { Ro, Ro, Ro },
         },
     })
 end
 
 do -- Red Stone recipe scope
     local Red_Stone = "sbz_planets:red_stone"
-    local Pe = "sbz_resources:pebble"
+    local Ro = "sbz_resources:rock"
     local CD = "sbz_resources:core_dust"
     core.register_craft({
         output = Red_Stone,
         recipe = {
-            { Pe, Pe, Pe },
-            { Pe, CD, Pe },
-            { Pe, Pe, Pe },
+            { Ro, Ro, Ro },
+            { Ro, CD, Ro },
+            { Ro, Ro, Ro },
         },
     })
 end
 
 do -- Basalt recipe scope
     local Basalt = "sbz_planets:basalt"
-    local Pe = "sbz_resources:pebble"
+    local Ro = "sbz_resources:rock"
     local CP = "sbz_resources:charged_particle"
     core.register_craft({
         output = Basalt,
         recipe = {
-            { Pe, Pe, Pe },
-            { Pe, CP, Pe },
-            { Pe, Pe, Pe },
+            { Ro, Ro, Ro },
+            { Ro, CP, Ro },
+            { Ro, Ro, Ro },
         },
     })
 end
 
 do -- Marble recipe scope
     local Marble = "sbz_planets:marble"
-    local Pe = "sbz_resources:pebble"
+    local Ro = "sbz_resources:rock"
     local WS = "sbz_resources:white_sand"
     core.register_craft({
         output = Marble,
         recipe = {
-            { Pe, Pe, Pe },
-            { Pe, WS, Pe },
-            { Pe, Pe, Pe },
+            { Ro, Ro, Ro },
+            { Ro, WS, Ro },
+            { Ro, Ro, Ro },
         },
     })
 end
 
 do -- Granite recipe scope
     local Granite = "sbz_planets:granite"
-    local Pe = "sbz_resources:pebble"
+    local Ro = "sbz_resources:rock"
     local Sa = "sbz_resources:sand"
     core.register_craft({
         output = Granite,
         recipe = {
-            { Pe, Pe, Pe },
-            { Pe, Sa, Pe },
-            { Pe, Pe, Pe },
+            { Ro, Ro, Ro },
+            { Ro, Sa, Ro },
+            { Ro, Ro, Ro },
         },
     })
 end

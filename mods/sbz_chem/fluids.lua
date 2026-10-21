@@ -60,13 +60,13 @@ core.register_craftitem(empty_cell, {
 
 do -- Empty Fluid Cell recipe scope
     local Empty_Fluid_Cell = "sbz_chem:empty_fluid_cell"
-    local Pe = "sbz_resources:pebble"
+    local Ro = "sbz_resources:rock"
     core.register_craft({
         output = Empty_Fluid_Cell,
         recipe = {
-            { "", Pe, "" },
-            { Pe, "", Pe },
-            { "", Pe, "" },
+            { "", Ro, "" },
+            { Ro, "", Ro },
+            { "", Ro, "" },
         },
     })
 end

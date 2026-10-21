@@ -16,12 +16,12 @@ do -- Dwarf Orb multiply recipe scope
     local Dwarf_Orb = "sbz_planets:dwarf_orb"
     local amount = 16
     local Ne = "sbz_meteorites:neutronium"
-    local Pe = "sbz_resources:pebble"
+    local Ro = "sbz_resources:rock"
     local Dw = Dwarf_Orb
     core.register_craft({
         type = "shapeless",
         output = Dwarf_Orb .. " " .. tostring(amount),
-        recipe = { Ne, Pe, Dw },
+        recipe = { Ne, Ro, Dw },
     })
 end
 

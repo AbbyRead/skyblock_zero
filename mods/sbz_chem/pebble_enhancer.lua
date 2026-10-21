@@ -11,7 +11,7 @@ sbz_api.recipe.register_craft({
     output = "sbz_chem:enhanced_pebble",
     type = "pebble_enhancing",
     items = {
-        "sbz_resources:pebble",
+        "sbz_resources:rock",
     },
 })
 
