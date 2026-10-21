@@ -50,9 +50,11 @@ do -- Matter Plate recipe scope
     local Matter_Plate = "sbz_resources:matter_plate"
     local MB = "sbz_resources:matter_blob"
     core.register_craft({
-        type = "shapeless",
-        output = Matter_Plate .. " 4",
-        recipe = { MB },
+        output = Matter_Plate .. " 16",
+        recipe = {
+            { MB, MB },
+            { MB, MB }
+        },
     })
     sbz_api.register_recycle_recipe(Matter_Plate)
 end
