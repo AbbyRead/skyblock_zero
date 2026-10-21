@@ -23,6 +23,30 @@ sbz_api.recipe.register_craft({
     },
 })
 
+core.register_node("sbz_chem:enhanced_gravel", {
+    description = S("Enhanced Gravel"),
+    tiles = { "gravel.png^[colorize:#7f0099:20" },
+    groups = { matter = 1, charged = 1, sand = 1, falling_node = 1, explody = 40 },
+    walkable = true,
+    sounds = sbz_audio.sand(),
+    light_source = 8,
+    recycle_into = "sbz_chem:enhanced_pebbles 8",
+})
+
+do -- Enhanced Gravel recipe scope
+    local Enhanced_Gravel = "sbz_chem:enhanced_gravel"
+    local EP = "sbz_chem:enhanced_pebbles" -- old, singular "pebble" is now "rock"
+    core.register_craft({
+        output = Enhanced_Gravel,
+        type = "shapeless",
+        recipe = {
+            EP, EP, EP, EP,
+            EP, EP, EP, EP,
+        },
+    })
+    sbz_api.register_recycle_recipe(Enhanced_Gravel)
+end
+
 sbz_api.register_stateful_machine("sbz_chem:pebble_enhancer", {
     description = S("Pebble Enhancer"),
     info_extra = S("Makes shiny, potentially radioactive rocks and pebbles."),
