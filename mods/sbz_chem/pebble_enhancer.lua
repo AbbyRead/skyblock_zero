@@ -47,6 +47,29 @@ do -- Enhanced Gravel recipe scope
     sbz_api.register_recycle_recipe(Enhanced_Gravel)
 end
 
+-- Radioactive Stone
+-- Not for stairs or painting.  Basically just compact storage.
+core.register_node("sbz_chem:enhanced_stone", {
+        description = S("Enhanced Stone"),
+        tiles = { "stone.png^[colorize:#7f0099:30" },
+        groups = { matter = 1, moss_growable = 1, charged = 1 },
+        walkable = true,
+        sounds = sbz_audio.matter(),
+    recycle_into = "sbz_chem:enhanced_gravel 2",
+    recycle_type = "crushing",
+    }
+)
+
+do -- Enhanced Gravel recipe scope
+    local Enhanced_Stone = "sbz_chem:enhanced_stone"
+    sbz_api.recipe.register_craft({
+        type = "compressing",
+        output = Enhanced_Stone,
+        items = { "sbz_chem:enhanced_gravel 2" }
+    })
+    sbz_api.register_recycle_recipe(Enhanced_Stone)
+end
+
 sbz_api.register_stateful_machine("sbz_chem:pebble_enhancer", {
     description = S("Pebble Enhancer"),
     info_extra = S("Makes shiny, potentially radioactive rocks and pebbles."),
