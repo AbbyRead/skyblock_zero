@@ -36,7 +36,7 @@ local achievement_table = {
     ["sbz_resources:matter_plate"] = "qid_matter_plates",
     ["sbz_resources:retaining_circuit"] = "qid_retaining_circuits",
     ["sbz_resources:storinator"] = "qid_storinators",
-    ["sbz_resources:pebble"] = "qid_pretty_pebbles",
+    ["sbz_resources:pebbles"] = "qid_pretty_pebbles",
     ["sbz_resources:stone"] = "qid_concrete_plan",
 
     ["sbz_resources:compressed_core_dust"] = "qid_compressed_core_dust",

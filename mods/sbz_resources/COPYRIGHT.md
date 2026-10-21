@@ -188,6 +188,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2024-2025 TheEt1234. CC BY-SA 4.0.
 
+`textures/pebbles.png` Copyright (C) 2026 AbbyRead. CC0 1.0.
+
 `textures/pebble_enhancer_side.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/pebble_enhancer_top.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
