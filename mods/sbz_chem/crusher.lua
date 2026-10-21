@@ -12,7 +12,7 @@ for k, v in pairs(sbz_api.crusher_drops) do
         output = v,
         type = "crushing",
         items = {
-            "sbz_resources:pebble",
+            "sbz_resources:pebbles",
         },
     })
 end
@@ -49,7 +49,7 @@ for k, v in pairs(sbz_api.crusher_drops_enhanced) do
         output = v,
         type = "crushing",
         items = {
-            "sbz_chem:enhanced_pebble",
+            "sbz_chem:enhanced_pebbles",
         },
     })
 end
@@ -158,7 +158,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
             meta:set_string("infotext", S("Output inventory full"))
             return 0
         end
-        if itemname == "sbz_resources:pebble" then -- HACK: FIXME: TODO: WHATEVER: THIS IS HORRIBLE
+        if itemname == "sbz_resources:pebbles" then -- HACK: FIXME: TODO: WHATEVER: THIS IS HORRIBLE
             if inv:contains_item("output", "sbz_chem:empty_fluid_cell") then
                 inv:remove_item("output", "sbz_chem:empty_fluid_cell")
                 if inv:room_for_item("output", "sbz_chem:water_fluid_cell") then

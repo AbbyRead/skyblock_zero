@@ -47,7 +47,7 @@ sbz_api.recipe.register_craft({
 
 sbz_api.recipe.register_craft({
     type = "centrifuging",
-    output = "sbz_resources:pebble 4",
+    output = "sbz_resources:pebbles 4",
     items = { "sbz_bio:dirt" },
 })
 

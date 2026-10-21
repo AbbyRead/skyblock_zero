@@ -115,12 +115,10 @@ for k, v in ipairs({
     1,
 }) do
     sbz_api.recipe.register_craft({
-        output = "sbz_resources:pebble",
+        output = "sbz_resources:pebbles 2",
         chance = v,
         type = "centrifuging",
-        items = {
-            "sbz_resources:gravel",
-        },
+        items = { "sbz_resources:gravel" },
     })
 end
 

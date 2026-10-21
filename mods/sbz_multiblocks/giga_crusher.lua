@@ -216,8 +216,8 @@ core.register_node(
                 inventory:set_stack("input", 1, new_input)
                 inventory:add_item("output", out)
 
-                -- Pebble → water cell bonus (same as single-block crusher)
-                if input_stack:get_name() == "sbz_resources:pebble" then
+                -- Pebble --> water cell bonus (same as single-block crusher)
+                if input_stack:get_name() == "sbz_resources:pebbles" then
                     if inventory:contains_item("output", "sbz_chem:empty_fluid_cell") then
                         inventory:remove_item("output", "sbz_chem:empty_fluid_cell")
                         if inventory:room_for_item("output", "sbz_chem:water_fluid_cell") then
