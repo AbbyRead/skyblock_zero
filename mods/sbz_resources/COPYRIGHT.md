@@ -111,6 +111,10 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/enhanced_pebble.png` orange square frame with dark fill by TheEt1234.
 
+`textures/enhanced_pebbles.png` Copyright (C) 2026 AbbyRead. CC0 1.0.
+
+`textures/enhanced_rock.png` Copyright (C) 2026 AbbyRead. CC0 1.0.
+
 `textures/error_particle.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
 `textures/fast_crafting_processor.png` Copyright (C) 2025 ChefZander. CC BY-SA 4.0.

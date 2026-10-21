@@ -8,7 +8,15 @@ sbz_api.recipe.register_craft_type({
 })
 
 sbz_api.recipe.register_craft({
-    output = "sbz_chem:enhanced_pebble",
+    output = "sbz_chem:enhanced_pebbles",
+    type = "pebble_enhancing",
+    items = {
+        "sbz_resources:pebbles",
+    },
+})
+
+sbz_api.recipe.register_craft({
+    output = "sbz_chem:enhanced_rock",
     type = "pebble_enhancing",
     items = {
         "sbz_resources:rock",
@@ -17,7 +25,7 @@ sbz_api.recipe.register_craft({
 
 sbz_api.register_stateful_machine("sbz_chem:pebble_enhancer", {
     description = S("Pebble Enhancer"),
-    info_extra = S("Makes shiny, potentially radioactive pebbles."),
+    info_extra = S("Makes shiny, potentially radioactive rocks and pebbles."),
     tiles = {
         "pebble_enhancer_top.png",
         "pebble_enhancer_side.png",
