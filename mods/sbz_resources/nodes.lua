@@ -645,7 +645,23 @@ core.register_node("sbz_resources:gravel", {
     walkable = true,
     sounds = sbz_audio.sand(),
     light_source = 3,
+    recycle_into = "sbz_resources:pebbles 8",
 })
+
+do -- Gravel recipe scope
+    local Gravel = "sbz_resources:gravel"
+    local Pe = "sbz_resources:pebbles" -- old, singular "pebble" is now "rock"
+    core.register_craft({
+        output = Gravel,
+        type = "shapeless",
+        --stylua: ignore
+        recipe = {
+            Pe, Pe, Pe, Pe,
+            Pe, Pe, Pe, Pe,
+        },
+    })
+    sbz_api.register_recycle_recipe(Gravel)
+end
 
 core.register_node("sbz_resources:dust", {
     description = S("Dust"),
