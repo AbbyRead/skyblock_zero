@@ -277,6 +277,151 @@ do -- Stone recipe scope
     sbz_sub_blocks.register(Stone)
 end
 
+local basic_sub_blocks = { "clump", "slab", "stair" }
+-- component_amount refers to amount of rocks or clumps
+--stylua: ignore
+local component_amounts = {
+    clump = 1,
+    step = 2, hateful_bow = 2, triagonal = 2,
+    half_stair = 3, boot = 3, triple_diagonal = 3,
+    slab = 4, hinge = 4, checkered = 4, sconce = 4, hedgehog = 4, lefty = 4, righty = 4,
+    corner = 5, cubby = 5, triple_notched = 5,
+    stair = 6, triagonally_notched = 6, rabbit = 6,
+    notched = 7,
+}
+
+for _, sub_block_type in ipairs(basic_sub_blocks) do
+    local item = core.registered_items["sbz_resources:stone_" .. sub_block_type]
+    if item and item.groups then item.groups.not_in_creative_inventory = 0 end
+end
+
+do -- Back-crafting from stone
+    local stone = "sbz_resources:stone"
+    for sub_block_type, component_amount in pairs(component_amounts) do
+        local variant = stone .. "_" .. sub_block_type
+        if core.registered_items[variant] then
+            -- Back-craft the stone sub-blocks
+            core.register_craft({
+                output = "sbz_resources:rock " .. tostring(component_amount),
+                type = "shapeless",
+                recipe = { variant },
+            })
+            -- Crush into pebbles instead of rocks to be akin to making gravel
+            sbz_api.recipe.register_craft({
+                output = "sbz_resources:pebbles " .. tostring(component_amount * 2),
+                type = "crushing",
+                items = { variant },
+            })
+        end
+    end
+    -- Back-craft the full stone block
+    core.register_craft({
+        output = "sbz_resources:rock 8",
+        type = "shapeless",
+        recipe = { stone },
+    })
+end
+
+-- Make stone clumps directly from rocks
+core.register_craft({
+    output = "sbz_resources:stone_clump",
+    type = "shapeless",
+    recipe = { "sbz_resources:rock" },
+})
+sbz_api.recipe.register_craft({
+    output = "sbz_resources:stone_clump",
+    type = "compressing",
+    items = { "sbz_resources:rock" },
+})
+
+do -- Stone Clump-Based recipes scope
+    local Stone_Step = "sbz_resources:stone_step"
+    local Stone_Half_Stair = "sbz_resources:stone_half_stair"
+    local Stone_Slab = "sbz_resources:stone_slab"
+    local Stone = "sbz_resources:stone"
+    local SC = "sbz_resources:stone_clump"
+    local Ro = "sbz_resources:rock"
+    core.register_craft({
+        output = Stone_Step,
+        recipe = { { SC, SC } },
+    })
+    core.register_craft({
+        output = Stone_Step,
+        recipe = { { Ro, Ro } },
+    })
+    core.register_craft({
+        output = Stone_Half_Stair,
+        recipe = {
+            { "", SC },
+            { SC, SC },
+        },
+    })
+    core.register_craft({
+        output = Stone_Half_Stair,
+        recipe = {
+            { "", Ro },
+            { Ro, Ro },
+        },
+    })
+    core.register_craft({
+        output = Stone_Slab,
+        recipe = {
+            { SC, SC },
+            { SC, SC },
+        },
+    })
+    core.register_craft({
+        output = Stone_Slab,
+        recipe = {
+            { Ro, Ro },
+            { Ro, Ro },
+        },
+    })
+    core.register_craft({
+        output = Stone,
+        type = "shapeless",
+        --stylua: ignore
+        recipe = {
+            SC, SC, SC, SC,
+            SC, SC, SC, SC,
+        },
+    })
+    core.register_craft({
+        output = Stone,
+        type = "shapeless",
+        --stylua: ignore
+        recipe = {
+            Ro, Ro, Ro, Ro,
+            Ro, Ro, Ro, Ro,
+        },
+    })
+end
+
+do -- Other Stone Sub-Block recipes scope
+    local Stone_Stair = "sbz_resources:stone_stair"
+    local Stone_Slab = "sbz_resources:slab"
+    local half_stair = "sbz_resources:stone_half_stair"
+    local Sp = "sbz_resources:stone_step"
+    core.register_craft({
+        output = Stone_Stair,
+        recipe = { { half_stair, half_stair } },
+    })
+    core.register_craft({
+        output = Stone_Stair,
+        recipe = {
+            { "", Sp },
+            { Sp, Sp },
+        },
+    })
+    core.register_craft({
+        output = Stone_Slab,
+        recipe = {
+            { Sp },
+            { Sp },
+        },
+    })
+end
+
 core.register_node("sbz_resources:reinforced_matter", {
     description = S("Reinforced Matter"),
     tiles = { "reinforced_matter.png" },
