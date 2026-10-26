@@ -68,6 +68,7 @@ core.register_on_joinplayer(function(player)
     ui.current_index[player_name] = 1 -- Item (~page) index
     ui.filtered_items_list[player_name] = ui.items_list
     ui.activefilter[player_name] = ""
+    ui.active_search_direction[player_name] = "nochange"
     ui.current_searchbox[player_name] = ""
     ui.current_category[player_name] = "all"
     ui.current_category_scroll[player_name] = 0
@@ -98,16 +99,16 @@ end)
 core.register_on_mods_loaded(function()
     core.register_on_joinplayer(function(player)
         -- After everything is initialized, set up the formspec
-        ui.apply_filter(player, "")
+        ui.apply_filter(player, "", "nochange")
         ui.set_inventory_formspec(player, ui.default)
     end)
 end)
 
-local function apply_new_filter(player, search_text)
+local function apply_new_filter(player, search_text, new_dir)
     local player_name = player:get_player_name()
 
     core.sound_play("ui_click", { to_player = player_name, gain = 0.1 })
-    ui.apply_filter(player, search_text)
+    ui.apply_filter(player, search_text, new_dir)
     ui.current_searchbox[player_name] = search_text
     ui.set_inventory_formspec(player, ui.current_page[player_name])
 end
@@ -123,15 +124,23 @@ local function receive_fields_searchbox(player, formname, fields)
 
     if fields.searchbutton or fields.key_enter_field == "searchbox" then
         if ui.current_searchbox[player_name] ~= ui.activefilter[player_name] then
-            ui.apply_filter(player, ui.current_searchbox[player_name])
+            ui.apply_filter(player, ui.current_searchbox[player_name], "nochange")
             ui.set_inventory_formspec(player, ui.current_page[player_name])
+            local paging_sound = "paperflip2"
+            local paging_pitch = 1.0
+            local paging_gain = 1.0
+            if core.get_modpath("sbz_audio") then
+                paging_sound = "foley_page_turn"
+                paging_pitch = 0.8
+                paging_gain = 0.7
+            end
             core.sound_play(
-                { name = "foley_page_turn", gain = 0.7, pitch = 0.8 },
+                { name = paging_sound, gain = paging_gain, pitch = paging_pitch },
                 { to_player = player_name }
             )
         end
     elseif fields.searchresetbutton then
-        if ui.activefilter[player_name] ~= "" then apply_new_filter(player, "") end
+        if ui.activefilter[player_name] ~= "" then apply_new_filter(player, "", "nochange") end
     end
 end
 
@@ -171,7 +180,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 
     if clicked_category and clicked_category ~= ui.current_category[player_name] then
         ui.current_category[player_name] = clicked_category
-        ui.apply_filter(player, ui.current_searchbox[player_name])
+        ui.apply_filter(player, ui.current_searchbox[player_name], "nochange")
         ui.set_inventory_formspec(player, ui.current_page[player_name])
     end
 
@@ -197,7 +206,9 @@ core.register_on_player_receive_fields(function(player, formname, fields)
     -- Inventory page controls
     local start = math.floor(ui.current_index[player_name] / ui_peruser.items_per_page + 1)
     local start_i = start
-    local pagemax = math.floor((#ui.get_active_browser_list(player_name) - 1) / ui_peruser.items_per_page + 1)
+    local pagemax = math.floor(
+        (#ui.get_active_browser_list(player_name) - 1) / ui_peruser.items_per_page + 1
+    )
 
     if fields.start_list then start_i = 1 end
     if fields.rewind1 then start_i = start_i - 1 end
@@ -223,13 +234,13 @@ core.register_on_player_receive_fields(function(player, formname, fields)
     -- Check clicked item image button
     local clicked_item
     for name, value in pairs(fields) do
-        local mangled_item = string.match(name, "^[0-9]*_?item_button_(.*)$")
-        if mangled_item then
+        local new_dir, mangled_item = string.match(name, "^[0-9]*_?item_button_([a-z]+)_(.*)$")
+        if new_dir and mangled_item then
             clicked_item = ui.demangle_for_formspec(mangled_item)
             if string.sub(clicked_item, 1, 6) == "group:" then
                 -- Change search filter to this group
                 ui.current_category[player_name] = "all"
-                apply_new_filter(player, clicked_item)
+                apply_new_filter(player, clicked_item, new_dir)
                 return
             end
             -- Ignore forged or stale item names
@@ -237,14 +248,10 @@ core.register_on_player_receive_fields(function(player, formname, fields)
             if new_dir == "recipe" or new_dir == "usage" then
                 ui.current_craft_direction[player_name] = new_dir
             end
+            break
         end
     end
     if clicked_item then
-        if ui.current_item[player_name] == clicked_item then
-            -- Flip usage/recipe
-            local dir = ui.current_craft_direction[player_name]
-            ui.current_craft_direction[player_name] = dir == "recipe" and "usage" or "recipe"
-        end
         core.sound_play("ui_click", { to_player = player_name, gain = 0.1 })
         local page = ui.current_page[player_name]
         local player_creative = ui.is_creative(player_name)

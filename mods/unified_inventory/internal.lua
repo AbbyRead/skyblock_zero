@@ -14,6 +14,7 @@ local ui = unified_inventory
 function ui.mangle_for_formspec(str)
     -- gsub here finds the any character non-alphanumeric character and uses an anonymous replacement function
     return string.gsub(str, "([^A-Za-z0-9])", function(c)
+        -- The replacement function replaces the character found with it's byte value in decimal, surrounded by underscores
         return string.format("_%d_", string.byte(c))
     end)
 end
@@ -21,12 +22,13 @@ end
 function ui.demangle_for_formspec(str)
     -- gsub here finds underscore-delimited digits and uses an anonymous replacement function
     return string.gsub(str, "_([0-9]+)_", function(v)
+        -- The replacement function re-encodes the unwrapped string of digits as a character byte
         return string.char(v)
     end)
 end
 
 -- Get the player-specific unified_inventory style
-function unified_inventory.get_per_player_formspec(player_name)
+function ui.get_per_player_formspec(player_name)
     local draw_lite_mode = ui.lite_mode and not core.check_player_privs(player_name, { ui_full = true })
 
     local style = table.copy(draw_lite_mode and ui.style_lite or ui.style_full)
@@ -143,8 +145,12 @@ local function formspec_add_categories(player, formspec, player_ui)
         player_ui.form_header_y - 0.2,
     }
     sbz_ui.set_player(player)
-    formspec[n] =
-        sbz_ui.box(player_ui.page_x - 0.15, categories_scroll_pos[2], (player_ui.btn_spc * player_ui.pagecols) + 0.2, 1)
+    formspec[n] = sbz_ui.box(
+        player_ui.page_x - 0.15,
+        categories_scroll_pos[2],
+        (player_ui.btn_spc * player_ui.pagecols) + 0.2,
+        1
+    )
     n = n + 1
     sbz_ui.del_player(player)
 
@@ -299,12 +305,12 @@ local function formspec_add_item_browser(player, formspec, player_ui)
     -- Controls to flip items pages
 
     local button_list = {
-        { "ui_skip_icon.png^[transformFX", "start_list", S("First page") },
-        { "ui_double_icon.png^[transformFX", "rewind3", S("Back three pages") },
-        { "ui_dir_icon.png^[transformFX", "rewind1", S("Back one page") },
-        { "ui_dir_icon.png", "forward1", S("Forward one page") },
-        { "ui_double_icon.png", "forward3", S("Forward three pages") },
-        { "ui_skip_icon.png", "end_list", S("Last page") },
+        { "ui_skip_icon.png^[transformFX",   "start_list", S("First page") },
+        { "ui_double_icon.png^[transformFX", "rewind3",    S("Back three pages") },
+        { "ui_dir_icon.png^[transformFX",    "rewind1",    S("Back one page") },
+        { "ui_dir_icon.png",                 "forward1",   S("Forward one page") },
+        { "ui_double_icon.png",              "forward3",   S("Forward three pages") },
+        { "ui_skip_icon.png",                "end_list",   S("Last page") },
     }
 
     if player_ui.is_lite_mode then
@@ -338,6 +344,7 @@ local function formspec_add_item_browser(player, formspec, player_ui)
         return
     end
 
+    local dir = ui.active_search_direction[player_name]
     local list_index = ui.current_index[player_name]
     local current_page_number = math.floor(list_index / player_ui.items_per_page + 1)
     local total_pages = math.floor((#active_list - 1) / player_ui.items_per_page + 1)
@@ -346,7 +353,20 @@ local function formspec_add_item_browser(player, formspec, player_ui)
             local name = active_list[list_index]
             local item = core.registered_items[name]
             if item then
-                local button_name = "item_button_" .. ui.mangle_for_formspec(name)
+                -- Clicked on current item: Flip crafting direction
+                if name == ui.current_item[player_name] then
+                    local clicked_dir = ui.current_craft_direction[player_name]
+                    if clicked_dir == "recipe" then
+                        dir = "usage"
+                    elseif clicked_dir == "usage" then
+                        dir = "recipe"
+                    end
+                else
+                    -- Default: use active search direction by default
+                    dir = ui.active_search_direction[player_name]
+                end
+
+                local button_name = "item_button_" .. dir .. "_" .. ui.mangle_for_formspec(name)
                 formspec[n] = ("item_image_button[%f,%f;%f,%f;%s;%s;]"):format(
                     player_ui.page_x + x * player_ui.btn_spc,
                     player_ui.page_y + y * player_ui.btn_spc,
@@ -379,7 +399,7 @@ local function formspec_add_item_browser(player, formspec, player_ui)
     )
 end
 
-function unified_inventory.get_formspec(player, page)
+function ui.get_formspec(player, page)
     if not player then return "" end
 
     local player_name = player:get_player_name()
@@ -422,11 +442,11 @@ function unified_inventory.get_formspec(player, page)
     return table.concat(fs)
 end
 
-function unified_inventory.set_inventory_formspec(player, page)
+function ui.set_inventory_formspec(player, page)
     if player then player:set_inventory_formspec(ui.get_formspec(player, page)) end
 end
 
-function unified_inventory.is_itemdef_listable(def)
+function ui.is_itemdef_listable(def)
     return (not def.groups.not_in_creative_inventory or def.groups.not_in_creative_inventory == 0)
         and def.description
         and def.description ~= ""
@@ -443,15 +463,17 @@ end
 -- Which list backs the browsing widget for this player right now.
 -- Must mirror the creative/page check in callbacks.lua's click handler
 -- (core.register_on_player_receive_fields), or clicks and display disagree.
-function unified_inventory.get_active_browser_list(player_name)
+function ui.get_active_browser_list(player_name)
     local creative = ui.is_creative(player_name)
     local page = ui.current_page[player_name]
-    if creative and page ~= "craftguide" then return ui.filtered_items_list[player_name] end
+    if creative and page ~= "craftguide" then
+        return ui.filtered_items_list[player_name]
+    end
     return ui.filtered_craftguide_items_list[player_name]
 end
 
 -- Apply filter to the inventory list (create filtered copy of full one)
-function unified_inventory.apply_filter(player, filter)
+function ui.apply_filter(player, filter, search_dir)
     if not player then return false end
     local player_name = player:get_player_name()
 
@@ -569,6 +591,7 @@ function unified_inventory.apply_filter(player, filter)
     ui.filtered_craftguide_items_list[player_name] = filtered_craftguide_items
     ui.current_index[player_name] = 1
     ui.activefilter[player_name] = filter
+    ui.active_search_direction[player_name] = search_dir
     ui.set_inventory_formspec(player, ui.current_page[player_name])
 end
 
