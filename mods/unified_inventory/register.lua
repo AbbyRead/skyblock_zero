@@ -201,6 +201,10 @@ local prev_alt_text = {
     recipe = S("Show previous recipe"),
     usage = S("Show previous usage"),
 }
+local other_dir = {
+    recipe = "usage",
+    usage = "recipe",
+}
 
 ui.register_page("craftguide", {
     get_formspec = function(player, perplayer_formspec)
@@ -234,6 +238,7 @@ ui.register_page("craftguide", {
         if desc then item_name_shown = S("@1 (@2)", desc, item_name) end
 
         local dir = ui.current_craft_direction[player_name]
+        local rdir = dir == "recipe" and "usage" or "recipe"
 
         local crafts = ui.crafts_for[dir][item_name]
         local alternate = ui.alternate[player_name]
@@ -298,7 +303,7 @@ ui.register_page("craftguide", {
                 craftguidey,
                 1.2,
                 1.2,
-                "item_button_",
+                "item_button_" .. other_dir[dir] .. "_",
                 ItemStack(item_name)
             )
             if has_give then formspec[n + 3] = giveme_form end
@@ -309,7 +314,7 @@ ui.register_page("craftguide", {
                 craftguidey,
                 1.2,
                 1.2,
-                "item_button_",
+                "item_button_" .. rdir .. "_",
                 ItemStack(craft.output)
             )
             n = n + 1
@@ -367,7 +372,7 @@ ui.register_page("craftguide", {
                             craftguidey - 1.25 + yof,
                             bsize,
                             bsize,
-                            "item_button_",
+                            "item_button_recipe_",
                             ItemStack(item)
                         )
                     else
@@ -380,7 +385,6 @@ ui.register_page("craftguide", {
                             bsize
                         )
                     end
-
                     n = n + 1
                 end
             end
