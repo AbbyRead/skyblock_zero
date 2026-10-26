@@ -579,32 +579,7 @@ end
 
 ---------------- List getters ----------------
 
-local warned_get_recipe_list = false
 function unified_inventory.get_recipe_list(output)
-    if not warned_get_recipe_list then
-        warned_get_recipe_list = true
-        core.log(
-            "warning",
-            debug.traceback("Deprecated call to 'get_recipe_list'. " .. "Please use 'get_recipe_list2' instead.")
-        )
-    end
-
-    local recipes = ui.crafts_for.recipe[output]
-    if not recipes then return nil end
-
-    -- Slow backwards compat
-    local list = {}
-    for _, recipe in ipairs(recipes) do
-        if #recipe.output == 1 then
-            recipe = table.copy(recipe)
-            recipe.output = recipe.output[1]:to_string()
-            table.insert(list, recipe)
-        end
-    end
-    return list
-end
-
-function unified_inventory.get_recipe_list2(output)
     assert(type(output) == "string")
     return ui.crafts_for.recipe[output]
 end
