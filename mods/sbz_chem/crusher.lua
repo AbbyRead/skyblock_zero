@@ -17,30 +17,16 @@ for k, v in pairs(sbz_api.crusher_drops) do
     })
 end
 
--- Old singular pebble becomes rock
-core.register_alias("sbz_chem:enhanced_pebble", "sbz_chem:enhanced_rock")
-
-core.register_craftitem("sbz_chem:enhanced_rock", {
-    description = S("Enhanced rock"),
-    inventory_image = "enhanced_rock.png",
-})
-
-core.register_craftitem("sbz_chem:enhanced_pebbles", {
-    description = S("Enhanced Pebbles"),
-    inventory_image = "enhanced_pebbles.png",
-    stack_max = 256,
-})
-
 -- Convert enhanced rock to enhanced pebbles
 -- TODO: At some point this should also unleash radiation.
 --   the idea is that you can radiate more efficiently by
 --   doing so while the item is its larger version.
 --   so there should be an extra difficulty as a trade-off.
 sbz_api.recipe.register_craft({
-    output = "sbz_chem:enhanced_pebbles 2",
+    output = "sbz_resources:enhanced_pebbles 2",
     type = "crushing",
     items = {
-        "sbz_chem:enhanced_rock",
+        "sbz_resources:enhanced_rock",
     },
 })
 
@@ -49,7 +35,7 @@ for k, v in pairs(sbz_api.crusher_drops_enhanced) do
         output = v,
         type = "crushing",
         items = {
-            "sbz_chem:enhanced_pebbles",
+            "sbz_resources:enhanced_pebbles",
         },
     })
 end

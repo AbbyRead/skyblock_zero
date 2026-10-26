@@ -1,43 +1,5 @@
 local S = core.get_translator("sbz_resources")
 
-core.register_craftitem("sbz_resources:rock", {
-    description = S("Rock"),
-    inventory_image = "rock.png",
-    stack_max = 128,
-})
-
-do -- Rock recipe scope
-    local Rock = "sbz_resources:rock"
-    local MB = "sbz_resources:matter_blob"
-    sbz_api.recipe.register_craft({
-        type = "compressing",
-        output = "sbz_resources:rock",
-        items = { "sbz_resources:matter_blob 4" },
-    })
-end
-
-core.register_alias("sbz_resources:pebble", "sbz_resources:rock")
-
-core.register_craftitem("sbz_resources:pebbles", {
-    description = S("Pebbles"),
-    inventory_image = "pebbles.png",
-    stack_max = 256,
-})
-
--- Compress 2 sets of pebbles into a rock
-sbz_api.recipe.register_craft({
-    type = "compressing",
-    output = "sbz_resources:rock",
-    items = { "sbz_resources:pebbles 2" },
-})
-
--- Rock to pebbles conversion
-sbz_api.recipe.register_craft({
-    output = "sbz_resources:pebbles 2",
-    type = "crushing",
-    items = { "sbz_resources:rock" },
-})
-
 core.register_craftitem("sbz_resources:matter_plate", {
     description = S("Matter Plate"),
     inventory_image = "matter_plate.png",
