@@ -163,12 +163,6 @@ core.register_craft({
     recipe = { "sbz_resources:rock" },
 })
 
-sbz_api.recipe.register_craft({
-    output = "sbz_resources:stone_clump",
-    type = "compressing",
-    items = { "sbz_resources:rock" },
-})
-
 do -- Stone Clump-Based Recipes
     local Stone_Step = "sbz_resources:stone_step"
     local Stone_Chevron = "sbz_resources:stone_chevron"
@@ -283,12 +277,6 @@ do -- Enhanced Stone Recipes
         recipe = { Enhanced_Stone },
     })
 end
-
-sbz_api.recipe.register_craft({
-    output = "sbz_resources:enhanced_stone_clump",
-    type = "compressing",
-    items = { "sbz_resources:enhanced_rock" },
-})
 
 do -- Enhanced Stone Clump-Based Recipes
     local Enhanced_Stone_Clump = "sbz_resources:enhanced_stone_clump"
