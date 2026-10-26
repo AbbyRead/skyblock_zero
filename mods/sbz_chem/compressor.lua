@@ -7,13 +7,6 @@ sbz_api.recipe.register_craft_type({
     single = true,
 })
 
--- Compress 2 sets of pebbles into a rock
-sbz_api.recipe.register_craft({
-    type = "compressing",
-    output = "sbz_resources:enhanced_rock",
-    items = { "sbz_resources:enhanced_pebbles 2" },
-})
-
 local function allow_metadata_inventory_put(pos, listname, index, stack, player)
     if listname == "dst" then return 0 end
     return stack:get_count()
