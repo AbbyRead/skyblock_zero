@@ -1,7 +1,6 @@
 ---@module '../../flow/init.lua'
 local flow = _G.flow --[[@as flow]]
 
----@class flow.widgets
 local gui = flow.widgets
 
 ---@class flow_extras
@@ -16,8 +15,8 @@ local DEFAULT_LIST_SPACING = 0.25
 ---Create a list with background images behind the tiles.
 ---
 ---List tiles must be transparent for the images to show.
----@see flow.widgets.List
----@see flow.widgets.Listcolors
+---@see flow.Widget.List
+---@see flow.Widget.Listcolors
 ---@param fields ThemableList_fields
 ---@return FlowTree
 local function ThemableList(fields)

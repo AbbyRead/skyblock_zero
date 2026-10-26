@@ -21,8 +21,9 @@ local function deserialize_tube(hash, str)
     local sep = str:sub(2, 2) == ":"
     local cr = tonumber(str:sub(1, 1))
     local channel = str:sub(3)
-    if sep and cr and channel then
-        local pos = core.get_position_from_hash(tonumber(hash))
+    local hash_num = tonumber(hash)
+    if sep and cr and channel and hash_num then
+        local pos = core.get_position_from_hash(hash_num)
         return { x = pos.x, y = pos.y, z = pos.z, cr = cr, channel = channel }
     end
 end

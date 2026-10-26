@@ -47,7 +47,7 @@ local requires_sep_trim = requires_sep:trim()
 
 local function ltrim(text) -- trim each line separately
     return table.concat(
-        table.foreach(text:split("\n", true), function(v)
+        sbz_api.for_each(text:split("\n", true), function(v)
             return v:trim()
         end, true),
         "\n"
@@ -184,7 +184,7 @@ local function decode_text_and_meta(lines, line_index, quest)
                 if starts_with(line, "Requires: ") then
                     local raw = string.sub(line, #"Requires: " + 1):trim()
                     if raw ~= "" then
-                        quest.requires = table.foreach(
+                        quest.requires = sbz_api.for_each(
                             string.split(raw, requires_sep_trim, false, math.huge, false),
                             string.trim,
                             true

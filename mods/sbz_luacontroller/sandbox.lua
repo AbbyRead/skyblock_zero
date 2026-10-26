@@ -13,9 +13,9 @@
 ---@field dead boolean
 ---@field shared_table table|nil
 
----@type { [string]: luac_sandbox }
 local S = core.get_translator("sbz_luacontroller")
 
+---@type { [string]: luac_sandbox }
 sbz_luacs.sandboxes = {}
 
 function sbz_luacs.update_sandbox_pos(sandbox, new_pos)

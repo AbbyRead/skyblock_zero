@@ -103,7 +103,7 @@ function formspec_ast.flatten(tree) end
 
 ---Like `core.show_formspec`, but takes a player object or name, and
 ---accepts an AST as well as a string.
----@param player string|table Player name or `ObjectRef`.
+---@param player string|table Player name or `core.PlayerRef`.
 ---@param formname string
 ---@param formspec string|formspec_ast.Tree
 ---@return string? err Set when the player is invalid or the formspec fails to parse.

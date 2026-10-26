@@ -360,7 +360,7 @@ end
 -- Translate cryptic flow errors into readable ones
 local function translate_error_message(err)
     if err:find("attempt to get length of local", 1, true) and
-            err:find(DIR_DELIM .. "flow" .. DIR_DELIM ..
+            err:find("/flow/" ..
                 "[^\n]-: in function 'naive_str_width'") then
         err = "A value in an attribute of an element is not a string, but " ..
             "flow expects it to be one.\nFull error:\n" .. err
@@ -372,8 +372,7 @@ end
 local inspector, debug_infos
 local function get_element_source(debug_info)
     if debug_info and debug_info.currentline > 0 then
-        local src = debug_info.short_src:gsub("^%.%.%..-" .. DIR_DELIM ..
-            "mods" .. DIR_DELIM, "..." .. DIR_DELIM)
+        local src = debug_info.short_src:gsub("^%.%.%..-/mods/.../")
         return S("Created on line @1 in @2", debug_info.currentline, src)
     end
 end
@@ -406,7 +405,8 @@ inspector = flow.make_gui(function(player, ctx)
     -- Capture logged warnings
     local ictx = ctx[ctx_key]
     local warnings = setmetatable({}, warnings_mt)
-    function core.log(...)
+    ---@param ... any
+    local function capture_log(...)
         local level, msg = ...
         if (level == "warning" or level == "deprecated" or
                 level == "error") and msg then
@@ -414,6 +414,7 @@ inspector = flow.make_gui(function(player, ctx)
         end
         return old_log(...)
     end
+    core.log = capture_log
     core.after(0, function() core.log = old_log end)
 
     local name = player:get_player_name()
@@ -644,7 +645,8 @@ inspector = flow.make_gui(function(player, ctx)
             gui.Textarea{w = 6, h = 3, expand = ictx.error == nil,
                 default = table.concat(selected_info, "\n")},
             gui.Label{label = ictx.error and S("Error") or S("Warnings")},
-            gui.Textarea{w = 6, h = 3, default = warnings,
+            -- `warnings` is converted with __tostring when rendered (see warnings_mt)
+            gui.Textarea{w = 6, h = 3, default = warnings --[[@as string]],
                 expand = ictx.error ~= nil},
             gui.Button{
                 label = S("Hot reload"),

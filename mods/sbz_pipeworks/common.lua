@@ -3,7 +3,7 @@ local S = core.get_translator("pipeworks")
 -- Random variables
 
 pipeworks.expect_infinite_stacks = true
-if core.get_modpath("unified_inventory") or not core.settings:get_bool("creative_mode") then
+if core.get_modpath("sbz_ui") or not core.settings:get_bool("creative_mode") then
     pipeworks.expect_infinite_stacks = false
 end
 
@@ -198,7 +198,7 @@ function fs_helpers.on_receive_fields(pos, fields)
             local l = field:split(":")
             local new_value = tonumber(l[2])
             local meta_name = l[3]
-            meta:set_int(meta_name, new_value)
+            if new_value and meta_name then meta:set_int(meta_name, new_value) end
         end
     end
 end

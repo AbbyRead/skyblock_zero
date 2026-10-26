@@ -33,10 +33,10 @@ jumpdrive.fleet.get_fleet_data = function(pos, target_pos, engines_pos_list)
             local engine_target_pos = nil
             local engine_distance = nil
             local engine_power_req = 0
-            if target_pos then
+            if target_pos and delta_vector then
                 engine_target_pos = vector.add(engine_pos, delta_vector)
                 engine_distance = vector.distance(engine_pos, engine_target_pos)
-                engine_power_req = jumpdrive.calculate_power(radius, engine_distance, engine_pos, engine_target_pos)
+                engine_power_req = jumpdrive.calculate_power(radius, engine_distance)
                 if engine_power_req > max_power_req then max_power_req = engine_power_req end
                 total_power_req = total_power_req + engine_power_req
             end
@@ -110,7 +110,7 @@ jumpdrive.fleet.digiline_async_simulate = function(pos, owner, engines, notify)
                 msg = msg,
             })
             meta:set_int("active", 0)
-            jumpdrive.fleet.update_formspec(meta, pos)
+            jumpdrive.fleet.update_formspec(meta)
             return
         end
         table.insert(msglist, msg)
@@ -127,12 +127,12 @@ jumpdrive.fleet.digiline_async_simulate = function(pos, owner, engines, notify)
                 msgs = msglist,
             })
             meta:set_int("active", 0)
-            jumpdrive.fleet.update_formspec(meta, pos)
+            jumpdrive.fleet.update_formspec(meta)
         end
     end
     meta:set_string("jump_list", core.serialize(engines))
     meta:set_int("active", 1)
-    jumpdrive.fleet.update_formspec(meta, pos)
+    jumpdrive.fleet.update_formspec(meta)
     core.after(1, async_check)
 end
 
@@ -180,7 +180,7 @@ jumpdrive.fleet.digiline_async_jump = function(pos, target_pos, owner, engines, 
                     msgs = msglist,
                 })
                 meta:set_int("active", 0)
-                jumpdrive.fleet.update_formspec(meta, pos)
+                jumpdrive.fleet.update_formspec(meta)
             end
         else
             local t1 = core.get_us_time()
@@ -191,12 +191,12 @@ jumpdrive.fleet.digiline_async_jump = function(pos, target_pos, owner, engines, 
                 time = t1 - t0,
             })
             meta:set_int("active", 0)
-            jumpdrive.fleet.update_formspec(meta, pos)
+            jumpdrive.fleet.update_formspec(meta)
         end
     end
     meta:set_string("jump_list", core.serialize(engines))
     meta:set_int("active", 1)
-    jumpdrive.fleet.update_formspec(meta, pos)
+    jumpdrive.fleet.update_formspec(meta)
     core.after(1, async_jump)
 end
 
@@ -228,7 +228,7 @@ jumpdrive.fleet.logic_effector = function(pos, msg, from_pos)
         meta:set_int("x", pos.x)
         meta:set_int("y", pos.y)
         meta:set_int("z", pos.z)
-        jumpdrive.fleet.update_formspec(meta, pos)
+        jumpdrive.fleet.update_formspec(meta)
     elseif msg.command == "set" then
         if jumpdrive.fleet.is_active(pos) then
             notify({
@@ -242,7 +242,7 @@ jumpdrive.fleet.logic_effector = function(pos, msg, from_pos)
         if is_int(msg.x) then meta:set_int("x", jumpdrive.sanitize_coord(msg.x)) end
         if is_int(msg.y) then meta:set_int("y", jumpdrive.sanitize_coord(msg.y)) end
         if is_int(msg.z) then meta:set_int("z", jumpdrive.sanitize_coord(msg.z)) end
-        jumpdrive.fleet.update_formspec(meta, pos)
+        jumpdrive.fleet.update_formspec(meta)
     elseif msg.command == "simulate" or msg.command == "show" then
         if jumpdrive.fleet.is_active(pos) then
             return notify({

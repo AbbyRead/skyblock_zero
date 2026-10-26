@@ -76,7 +76,7 @@ local function wielder_action(def, pos, node, index)
     }
     local retval = def.action(fakeplayer, pointed)
     if def.eject_drops then
-        for i, stack in ipairs(inv:get_list("main")) do
+        for i, stack in ipairs(inv:get_list("main") or {}) do
             if not stack:is_empty() then
                 local item_pos = vector.add(pos, vector.multiply(dir, 0.4))
                 pipeworks.tube_inject_direct(item_pos, pos, vector.add(pos, dir), dir, stack)
@@ -152,7 +152,7 @@ function pipeworks.register_wielder(def)
             core.swap_node(pos, node)
         end,
         after_dig_node = function(pos, oldnode, oldmetadata, digger)
-            local digger_inv = digger:get_inventory()
+            local digger_inv = assert(digger:get_inventory())
             for _, stack in ipairs(oldmetadata.inventory[def.wield_inv.name] or {}) do
                 if not stack:is_empty() then
                     local leftover = digger_inv:add_item("main", stack)

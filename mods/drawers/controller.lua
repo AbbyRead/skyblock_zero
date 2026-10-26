@@ -234,7 +234,7 @@ end
 local function controller_on_construct(pos)
     local meta = core.get_meta(pos)
     meta:set_string("drawers_table_index", "")
-    meta:set_string("formspec", controller_formspec(pos))
+    meta:set_string("formspec", controller_formspec())
 
     meta:get_inventory():set_size("src", 1)
 end

@@ -4,6 +4,7 @@ local storage = core.get_mod_storage()
 local eat = core.item_eat(0)
 
 core.register_craftitem("sbz_abyss:muonium", {
+    ui_category = { "parts", "weird" },
     description = S("Muonium"),
     inventory_image = "muonium.png",
     stack_max = 256,
@@ -12,6 +13,7 @@ core.register_craftitem("sbz_abyss:muonium", {
 core.register_alias("sbz_abyss:muonium_glue", "sbz_abyss:muonium_paste")
 
 core.register_craftitem("sbz_abyss:muonium_paste", {
+    ui_category = { "consumables", "weird" },
     description = S("Muonium Paste"),
     inventory_image = "muonium_paste.png",
     stack_max = 256,
@@ -52,6 +54,7 @@ playereffects.register_effect_type(
 )
 
 core.register_craftitem("sbz_abyss:mysterious_orb", {
+    ui_category = { "consumables", "weird" },
     description = S("Mysterious Orb"),
     inventory_image = "mysterious_orb.png",
     on_use = sbz_api.on_place_precedence(function(itemstack, user, pointed)
@@ -79,6 +82,7 @@ do -- Mysterious Orb recipe scope
 end
 
 core.register_craftitem("sbz_abyss:abyssal_orb", {
+    ui_category = { "consumables", "weird" },
     description = S("Abyssal Orb"),
     inventory_image = "abyssal_orb.png",
     on_use = sbz_api.on_place_precedence(function(itemstack, user, pointed)

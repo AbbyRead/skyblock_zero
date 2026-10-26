@@ -168,7 +168,6 @@ function sbz_realms.set_area_to_air(pos1, pos2)
 
     vm:set_data(data)
     vm:write_to_map()
-    vm:update_map()
 end
 
 --The node id cache
@@ -321,9 +320,9 @@ function sbz_realms.mapgen(minp, maxp, seed, settings, realm)
 end
 
 function sbz_realms.update_map_features(pos, maxpos, realm)
-    local nodes = core.find_nodes_in_area(pos, maxpos, "group:update_when_generated")
-    for k, v in pairs(nodes) do
+    local local_nodes = core.find_nodes_in_area(pos, maxpos, "group:update_when_generated")
+    for k, v in pairs(local_nodes) do
         local ndef = core.registered_nodes[core.get_node(v).name]
-        if type(ndef) == "table" and type(ndef["on_construct"]) == "function" then ndef["on_construct"](v, realm) end
+        if type(ndef) == "table" and type(ndef["on_construct"]) == "function" then ndef["on_construct"](v) end
     end
 end

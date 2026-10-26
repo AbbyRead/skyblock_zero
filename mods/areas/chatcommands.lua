@@ -53,7 +53,7 @@ core.register_chatcommand("protect", {
         )
 
         local canAdd, errMsg = areas:canPlayerAddArea(pos1, pos2, name)
-        if not canAdd then return false, S("You can't protect that area: @1", errMsg) end
+        if not canAdd then return false, S("You can't protect that area: @1", errMsg or "") end
 
         local id = areas:add(name, param, pos1, pos2, nil)
         areas:save()
@@ -64,7 +64,8 @@ core.register_chatcommand("protect", {
 
 core.register_chatcommand("set_owner", {
     params = S("<PlayerName>") .. " " .. S("<AreaName>"),
-    description = S("Protect an area between two positions and give"
+    description = S(
+        "Protect an area between two positions and give"
             .. " a player access to it without setting the parent of the"
             .. " area to any existing area"
     ),
@@ -105,7 +106,8 @@ core.register_chatcommand("set_owner", {
 
 core.register_chatcommand("add_owner", {
     params = S("<ParentID>") .. " " .. S("<PlayerName>") .. " " .. S("<AreaName>"),
-    description = S("Give a player access to a sub-area between two"
+    description = S(
+        "Give a player access to a sub-area between two"
             .. " positions that have already been protected,"
             .. " Use set_owner if you don't want the parent to be set."
     ),
@@ -294,17 +296,18 @@ core.register_chatcommand("change_owner", {
         local id, newOwner = param:match("^(%d+)%s(%S+)$")
         if not id then return false, S("Invalid usage, see" .. " /help @1.", "change_owner") end
 
-        if not areas:player_exists(newOwner) then return false, S("The player \"@1\" does not exist.", newOwner) end
+        if not areas:player_exists(newOwner) then return false, S('The player "@1" does not exist.', newOwner) end
 
-        id = tonumber(id)
-        if not areas:isAreaOwner(id, name) then
-            return false, S("Area @1 does not exist or is not owned by you.", id)
+        local area_id = tonumber(id)
+        if not area_id then return false, S("Invalid usage, see" .. " /help @1.", "change_owner") end
+        if not areas:isAreaOwner(area_id, name) then
+            return false, S("Area @1 does not exist or is not owned by you.", area_id)
         end
-        areas.areas[id].owner = newOwner
+        areas.areas[area_id].owner = newOwner
         areas:save()
         core.chat_send_player(
             newOwner,
-            S('@1 has given you control over the area "@2" (ID @3).', name, areas.areas[id].name, id)
+            S('@1 has given you control over the area "@2" (ID @3).', name, areas.areas[area_id].name, area_id)
         )
         return true, S("Owner changed.")
     end,
@@ -353,15 +356,14 @@ if areas.factions_available then
             else
                 table.remove(fnames, pos)
             end
-            if #fnames == 0 then
-                -- Save {} as nil to avoid inflating the DB.
-                fnames = nil
-            end
-            areas.areas[id].faction_open = fnames
+            -- Save {} as nil to avoid inflating the DB.
+            local stored = #fnames > 0 and fnames or nil
+            areas.areas[id].faction_open = stored
             areas:save()
             return true,
-                fnames and S("Area is open for members of: @1", table.concat(fnames, ", "))
-                or S("Area closed for faction members.")
+                stored and S("Area is open for members of: @1", table.concat(stored, ", ")) or S(
+                    "Area closed for faction members."
+                )
         end,
     })
 end
@@ -413,12 +415,12 @@ core.register_chatcommand("area_info", {
         table.insert(lines, self_prot_line)
         -- Privilege information
         local priv_line = has_prot_priv and S('You have the necessary privilege ("@1").', prot_priv)
-            or S("You don't have the necessary privilege (\"@1\").", prot_priv)
+            or S('You don\'t have the necessary privilege ("@1").', prot_priv)
         table.insert(lines, priv_line)
         if privs.areas then
-            table.insert(lines, S("You are an area administrator (\"@1\" privilege).", "areas"))
+            table.insert(lines, S('You are an area administrator ("@1" privilege).', "areas"))
         elseif has_high_limit then
-            table.insert(lines, S("You have extended area protection limits (\"@1\" privilege).", "areas_high_limit"))
+            table.insert(lines, S('You have extended area protection limits ("@1" privilege).', "areas_high_limit"))
         end
 
         -- Area count
@@ -437,10 +439,7 @@ core.register_chatcommand("area_info", {
             table.insert(lines, S("@1 spanning up to @2x@3x@4.", str, size.x, size.y, size.z))
         end
         local function priv_limit_info(lpriv, lmax_count, lmax_size)
-            size_info(
-                S("Players with the \"@1\" privilege can protect up to @2 areas.", lpriv, lmax_count),
-                lmax_size
-            )
+            size_info(S('Players with the "@1" privilege can protect up to @2 areas.', lpriv, lmax_count), lmax_size)
         end
         if self_prot then
             if privs.areas then
@@ -463,14 +462,17 @@ core.register_chatcommand("areas_cleanup", {
 
         local aareas = areas.areas
         for id, _ in pairs(aareas) do
-            local owner = aareas[id].owner
+            local area = aareas[id]
+            if area then
+                local owner = area.owner
 
-            if not areas:player_exists(owner) then
-                areas:remove(id)
-                count = count + 1
+                if not areas:player_exists(owner) then
+                    areas:remove(id)
+                    count = count + 1
+                end
+
+                total = total + 1
             end
-
-            total = total + 1
         end
         areas:save()
 

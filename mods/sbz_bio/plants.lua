@@ -398,6 +398,7 @@ sbz_api.register_plant("cleargrass", {
 })
 
 core.register_craftitem("sbz_bio:cleargrass", {
+    ui_category = "flora",
     description = S("Cleargrass"),
     inventory_image = "cleargrass_4.png",
     groups = { burn = 0, eat = 0 },
@@ -603,7 +604,7 @@ core.register_node("sbz_bio:fiberweed", {
     after_dig_node = function(pos, node, meta, user)
         core.set_node(pos, { name = "sbz_bio:dirt" })
         unlock_achievement(user:get_player_name(), "qid_fiberweed")
-        local inv = user:get_inventory()
+        local inv = assert(user:get_inventory())
         local drop = inv:add_item("main", "sbz_bio:fiberweed " .. math.floor(node.param2 / 8))
         if drop then core.add_item(pos + up, drop) end
     end,

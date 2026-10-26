@@ -1,3 +1,6 @@
+-- Mapgen environment: `core` is the restricted mapgen table, not the main one.
+local core = _G.core --[[@as sbz.MapgenCore]]
+
 --The node id cache
 local nodes = {}
 

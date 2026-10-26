@@ -142,7 +142,7 @@ core.register_craftitem("sbz_resources:raw_emittrium", {
     stack_max = 256,
 })
 
-unified_inventory.register_craft({
+sbz_ui.register_craft({
     output = "sbz_resources:raw_emittrium",
     type = "punching",
     items = {

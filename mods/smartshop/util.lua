@@ -26,7 +26,8 @@ function util.string_to_pos(pos_as_string)
     -- can't just use core.string_to_pos, for sake of backward compatibility
     if not pos_as_string or type(pos_as_string) ~= "string" then return nil end
     local x, y, z = pos_as_string:match("^%s*%(?%s*(%-?%d+)[%s,]+(%-?%d+)[%s,]+(%-?%d+)%s*%)?%s*$")
-    if x and y and z then return v_new(tonumber(x), tonumber(y), tonumber(z)) end
+    local nx, ny, nz = tonumber(x), tonumber(y), tonumber(z)
+    if nx and ny and nz then return v_new(nx, ny, nz) end
 end
 
 function util.player_is_admin(player_or_name)

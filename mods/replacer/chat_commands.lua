@@ -30,7 +30,8 @@ replacer.chatcommand_mute = {
         local usage = rb.ccm_params .. "\n" .. rb.ccm_description
         if 2 > #parts then return false, usage end
 
-        local command, value, key = parts[1], parts[2]
+        local command, value = parts[1], parts[2]
+        local key
         if "chat" == command then
             key = "replacer_mute"
         elseif "audio" == command then
@@ -41,15 +42,16 @@ replacer.chatcommand_mute = {
             return false, usage
         end
 
+        local int_value
         if tOff[value] then
-            value = 1
+            int_value = 1
         elseif tOn[value] then
-            value = 0
+            int_value = 0
         else
             return false, usage
         end
 
-        meta:set_int(key, value)
+        meta:set_int(key, int_value)
         return true, ""
     end,
 }

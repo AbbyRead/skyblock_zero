@@ -33,7 +33,8 @@ function getplanet(id, filter)
     local a = sbz_api.planets.area
     local area = a:get_area(id, true, true)
     if not area then return core.debug("not found") end
-    local deserialized_data = core.deserialize(area.data)
+    local deserialized_data = core.deserialize(area.data) --[[@as sbz_planets.Data?]]
+    if not deserialized_data then return core.debug("invalid planet data") end
     if filter then
         if filter(unpack(deserialized_data)) == false then
             if id + 1 == sbz_api.num_planets then return core.debug("Not found") end

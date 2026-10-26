@@ -100,8 +100,14 @@ end
 
 local function create_particles(player, name, ground)
     local def = core.registered_nodes[ground.name] or {}
-    local tile = def.tiles and def.tiles[1] or def.inventory_image
-    if type(tile) == "table" then tile = tile.name end
+    local tile_def = def.tiles and def.tiles[1] or def.inventory_image
+    ---@type string?
+    local tile
+    if type(tile_def) == "string" then
+        tile = tile_def
+    elseif type(tile_def) == "table" then
+        tile = tile_def.name
+    end
     if not tile then return end
 
     local pos = player:get_pos()

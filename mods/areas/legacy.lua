@@ -48,22 +48,25 @@ function areas:node_ownership_load()
     local filename = core.get_worldpath() .. "/owners.tbl"
     local tables, err
     tables, err = loadfile(filename)
-    if err then return err end
+    if err or not tables then return err end
 
     tables = tables()
+    if not tables or not tables[1] then return "Invalid legacy format" end
     for idx = 1, #tables do
         local tolinkv, tolinki = {}, {}
-        for i, v in pairs(tables[idx]) do
-            if type(v) == "table" and tables[v[1]] then table.insert(tolinkv, { i, tables[v[1]] }) end
-            if type(i) == "table" and tables[i[1]] then table.insert(tolinki, { i, tables[i[1]] }) end
-        end
-        -- link values, first due to possible changes of indices
-        for _, v in ipairs(tolinkv) do
-            tables[idx][v[1]] = v[2]
-        end
-        -- link indices
-        for _, v in ipairs(tolinki) do
-            tables[idx][v[2]], tables[idx][v[1]] = tables[idx][v[1]], nil
+        if tables[idx] then
+            for i, v in pairs(tables[idx]) do
+                if type(v) == "table" and tables[v[1]] then table.insert(tolinkv, { i, tables[v[1]] }) end
+                if type(i) == "table" and tables[i[1]] then table.insert(tolinki, { i, tables[i[1]] }) end
+            end
+            -- link values, first due to possible changes of indices
+            for _, v in ipairs(tolinkv) do
+                tables[idx][v[1]] = v[2]
+            end
+            -- link indices
+            for _, v in ipairs(tolinki) do
+                tables[idx][v[2]], tables[idx][v[1]] = tables[idx][v[1]], nil
+            end
         end
     end
     self.areas = tables[1]

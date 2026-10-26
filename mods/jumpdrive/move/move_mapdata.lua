@@ -121,7 +121,6 @@ function jumpdrive.move_mapdata(source_pos1, source_pos2, target_pos1, target_po
     manip:set_light_data(target_param1)
     manip:set_param2_data(target_param2)
     manip:write_to_map()
-    manip:update_map()
 
     return movenode_list
 end

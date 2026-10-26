@@ -161,22 +161,23 @@ sbz_power.register_battery("sbz_power:teleport_battery", {
     on_receive_fields = function(pos, formname, fields, player)
         local meta = core.get_meta(pos)
         if fields.save == "Save" or fields.key_enter == "true" then
-            if tonumber(fields.maxpower) == nil then
+            local maxpower = tonumber(fields.maxpower)
+            if maxpower == nil then
                 if fields.maxpower ~= "" then
                     core.chat_send_player(player:get_player_name(), S("This field only accepts numbers."))
                 end
                 meta:set_int("maxpower", 10000)
             else
-                if tonumber(fields.maxpower) > 10000 then
+                if maxpower > 10000 then
                     core.chat_send_player(
                         player:get_player_name(),
                         S("The power limit it too high. Try setting it lower.")
                     )
                 else
-                    if tonumber(fields.maxpower) < 0 then
+                    if maxpower < 0 then
                         core.chat_send_player(player:get_player_name(), S("Please input a positive number."))
                     else
-                        meta:set_int("maxpower", tonumber(fields.maxpower))
+                        meta:set_int("maxpower", maxpower)
                     end
                 end
             end
@@ -231,13 +232,9 @@ sbz_power.register_battery("sbz_power:teleport_battery", {
                 end
                 if string.len(msg.channel) < 256 then
                     if username_flag ~= index and username_flag ~= -1 or index == 1 then
-                        if
-                            tonumber(msg.maxpower) ~= nil
-                            and msg.maxpower ~= ""
-                            and tonumber(msg.maxpower) <= 10000
-                            and tonumber(msg.maxpower) >= 0
-                        then
-                            meta:set_int("maxpower", tonumber(msg.maxpower))
+                        local maxpower = tonumber(msg.maxpower)
+                        if maxpower ~= nil and msg.maxpower ~= "" and maxpower <= 10000 and maxpower >= 0 then
+                            meta:set_int("maxpower", maxpower)
                         end
                         meta:set_string("channel", msg.channel)
                     end

@@ -227,6 +227,7 @@ core.register_node(
         get_schematic = make_schem,
         after_dig_node = sbz_api.multiblocks.after_dig_controller("sbz_multiblocks:large_liquid_storage_controller"),
         before_movenode = sbz_api.multiblocks.before_movenode,
+        ---@param lqinv sbz.LiquidInv
         on_liquid_inv_update = function(pos, lqinv)
             local meta = core.get_meta(pos)
             if lqinv[1].name == "any" then
@@ -248,7 +249,6 @@ core.register_node(
     "sbz_multiblocks:large_liquid_storage_casing",
     unifieddyes.def({
         description = S("Large Liquid Storage Casing"),
-        sounds = sbz_audio.machine(),
         groups = {
             matter = 1,
             wallsharing = 1,

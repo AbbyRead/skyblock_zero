@@ -83,7 +83,7 @@ core.register_tool("sbz_resources:angels_wing", {
         wear = wear + (65535 / 100) -- 65535 is the max wear value in Minetest. 100 uses means wear increases by 655.35 per use.
 
         if wear >= 65535 then
-            core.sound_play({ name = "mix_sad_crackly_poof" }, { pos = user.pos })
+            core.sound_play({ name = "mix_sad_crackly_poof" }, { pos = user:get_pos() })
             itemstack:clear() -- Remove the item if it's worn out
             unlock_achievement(user:get_player_name(), "qid_secret_fragile")
         else

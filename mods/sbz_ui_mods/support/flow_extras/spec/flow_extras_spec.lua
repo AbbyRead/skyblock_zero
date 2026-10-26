@@ -9,6 +9,11 @@ local pending = busted.pending
 
 local assert = busted.assert
 
+---Markers the walk and search specs set on elements.
+---@class flow.NodeBase
+---@field marked? boolean
+---@field visited? boolean
+
 local spy = busted.spy
 
 local function nilfn() end
@@ -194,7 +199,7 @@ describe("List", function ()
 					gui.List{ inventory_location = "a", list_name = "b", w = 3, h = 2 }
 				},
 				gui.VBox{
-					align_v = "d",
+					align_v = "end",
 					gui.Stack{
 						align_h = "center",
 						align_v = "center",
@@ -213,7 +218,7 @@ describe("List", function ()
 				h = 2,
 				remainder = 2,
 				bgimg = "c",
-				remainder_align = "d" -- included so we can see if the alignment box is a vbox or an hbox
+				remainder_align = "end" -- included so we can see if the alignment box is a vbox or an hbox
 			})
 		end)
 		it("can be rendered vertically", function ()
@@ -240,7 +245,7 @@ describe("List", function ()
 					gui.List{ inventory_location = "a", list_name = "b", w = 3, h = 2 }
 				},
 				gui.HBox{
-					align_h = "d",
+					align_h = "end",
 					gui.Stack{
 						align_h = "center",
 						align_v = "center",
@@ -259,7 +264,7 @@ describe("List", function ()
 				bgimg = "c",
 				remainder = 2,
 				remainder_v = true,
-				remainder_align = "d" -- included so we can see if the alignment box is a vbox or an hbox
+				remainder_align = "end" -- included so we can see if the alignment box is a vbox or an hbox
 			})
 		end)
 	end)
@@ -267,8 +272,8 @@ describe("List", function ()
 		it("works in vertical mode", function ()
 			assert.same(gui.VBox{
 				spacing = 0.25,
-				align_h = "c",
-				align_v = "d",
+				align_h = "start",
+				align_v = "end",
 				gui.Stack{
 					align_h = "center",
 					align_v = "center",
@@ -276,7 +281,7 @@ describe("List", function ()
 					gui.List{ inventory_location = "a", list_name = "b", w = 1, h = 1 }
 				},
 				gui.HBox{
-					align_h = "e",
+					align_h = "fill",
 					gui.Stack{
 						align_h = "center",
 						align_v = "center",
@@ -289,17 +294,17 @@ describe("List", function ()
 				list_name = "b",
 				w = 1, h = 1,
 				remainder_v = true,
-				align_h = "c",
-				align_v = "d",
-				remainder_align = "e",
+				align_h = "start",
+				align_v = "end",
+				remainder_align = "fill",
 				remainder = 1
 			})
 		end)
 		it("works in horizontal mode", function ()
 			assert.same(gui.HBox{
 				spacing = 0.25,
-				align_h = "c",
-				align_v = "d",
+				align_h = "start",
+				align_v = "end",
 				gui.Stack{
 					align_h = "center",
 					align_v = "center",
@@ -307,7 +312,7 @@ describe("List", function ()
 					gui.List{ inventory_location = "a", list_name = "b", w = 1, h = 1 }
 				},
 				gui.VBox{
-					align_v = "e",
+					align_v = "fill",
 					gui.Stack{
 						align_h = "center",
 						align_v = "center",
@@ -320,9 +325,9 @@ describe("List", function ()
 				list_name = "b",
 				w = 1, h = 1,
 				remainder_v = false,
-				align_h = "c",
-				align_v = "d",
-				remainder_align = "e",
+				align_h = "start",
+				align_v = "end",
+				remainder_align = "fill",
 				remainder = 1
 			})
 		end)

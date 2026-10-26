@@ -1,0 +1,35 @@
+---@meta player_theme
+
+---Resolved theme state of one player. Valid while the stored theme name and
+---config strings and the theme table stay the same, so direct meta writes by
+---other code are picked up without any invalidation call.
+---@class ThemeSnapshot
+---@field theme ThemeDef
+---@field id string
+---@field name_raw string
+---@field config_raw string
+---@field raw ThemeConfig
+---@field config ThemeConfig
+---@field colors table<string, core.ColorString>
+---@field list_colors string[]
+---@field box_border { width: number, color: string }|nil
+---@field slot_icon_color string|false
+---@field background string|nil Lazily filled
+---@field hypertext string|nil Lazily filled
+
+---@class sbz_ui
+---@field get_theme_name fun(player: core.PlayerRef): string Raw stored theme name; "" when unset (use `get_theme_id` for the theme actually in use)
+---@field migrate_theme_names fun(player: core.PlayerRef) Moves a saved theme choice and its settings from renamed theme ids to the current ids (see `renamed_themes` in player_theme.lua); idempotent, runs on join
+---@field get_theme_id fun(player: core.PlayerRef): string Registered id of the theme in use: the stored name, or `default_theme` when unset or no longer registered
+---@field get_theme fun(player: core.PlayerRef): ThemeDef Chosen theme, or the default when unset or no longer registered
+---@field get_theme_config fun(player: core.PlayerRef, raw_config?: boolean): ThemeConfig Saved config validated against the theme's settings (invalid, stale or unknown entries fall back to defaults); a private copy. `raw_config` skips resolving colors, protocol_version and setting fragments
+---@field invalidate_theme_cache fun(player: core.PlayerRef) Drops the cached theme state of a player. Needed only after changing a theme table in place; stored theme name/config changes are detected on their own and leaving players are cleared automatically
+---@field get_slot_icon_texture fun(player: core.PlayerRef, texture: string): string `texture` tinted with the theme's `slot_icon_color`; unchanged when the theme has none
+---@field get_theme_colors fun(player: core.PlayerRef): table<string, core.ColorString> A private copy
+---@field get_theme_color fun(player: core.PlayerRef, key: string): core.ColorString|nil One resolved theme color without copying the table
+---@field get_theme_list_colors fun(player: core.PlayerRef): string[] A private copy of the theme's `list_colors` as plain color strings (hue applied); empty when the theme has none
+---@field get_theme_box_border fun(player: core.PlayerRef): ThemeBoxBorder|nil
+---@field prepend_from_theme fun(theme: ThemeDef, config: ThemeConfig): string Builds the full formspec_prepend[] string for a theme and config (`config` may be nil)
+---@field update_theme fun(player: core.PlayerRef): string Rebuilds and applies the player's formspec_prepend[]; returns it
+---@field get_theme_background fun(player: core.PlayerRef): string Background image path with `@@KEY` substituted. Themes without a background fall back to the default theme, then to the first theme that has one (with that theme's own config); "" if none has
+---@field get_hypertext_prepend fun(player: core.PlayerRef, theme?: ThemeDef, config?: ThemeConfig): string Theme tags for standalone hypertext[] strings; with neither `theme` nor `config`, uses the player's own theme (cached)

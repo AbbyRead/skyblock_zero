@@ -15,7 +15,7 @@ Consult the [Flow documentation](https://luk3yx.gitlab.io/minetest-flow/) if you
 
 Other mods add their own pages and tab buttons:
 
-``` lua
+```lua
 sbz_ui.register_page("mypage", {
     build = function(player, ctx, style)
         return flow.widgets.Label{ label = "Hello" }

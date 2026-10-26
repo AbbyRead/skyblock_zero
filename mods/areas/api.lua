@@ -75,7 +75,7 @@ function areas:getAreasAtPos(pos)
         local a = self.store:get_areas_for_pos(pos, false, true)
         for store_id, store_area in pairs(a) do
             local id = tonumber(store_area.data)
-            res[id] = self.areas[id]
+            if id then res[id] = self.areas[id] end
         end
     else
         local px, py, pz = pos.x, pos.y, pos.z
@@ -96,7 +96,7 @@ function areas:getAreasIntersectingArea(pos1, pos2)
         local a = self.store:get_areas_in_area(pos1, pos2, true, false, true)
         for store_id, store_area in pairs(a) do
             local id = tonumber(store_area.data)
-            res[id] = self.areas[id]
+            if id then res[id] = self.areas[id] end
         end
     else
         self:sortPos(pos1, pos2)
@@ -123,11 +123,13 @@ function areas:getSmallestAreaAtPos(pos)
     local smallest_area, smallest_id, volume
     local smallest_volume = math.huge
     for id, area in pairs(self:getAreasAtPos(pos)) do
-        volume = (area.pos2.x - area.pos1.x + 1) * (area.pos2.y - area.pos1.y + 1) * (area.pos2.z - area.pos1.z + 1)
-        if smallest_volume >= volume then
-            smallest_area = area
-            smallest_id = id
-            smallest_volume = volume
+        if area and area.pos1 and area.pos2 then
+            volume = (area.pos2.x - area.pos1.x + 1) * (area.pos2.y - area.pos1.y + 1) * (area.pos2.z - area.pos1.z + 1)
+            if smallest_volume >= volume then
+                smallest_area = area
+                smallest_id = id
+                smallest_volume = volume
+            end
         end
     end
     return smallest_area, smallest_id

@@ -17,7 +17,8 @@ function replacer.common_list_items(list1, list2)
     if "table" ~= type(list1) or "table" ~= type(list2) then return {} end
     if 0 == #list1 or 0 == #list2 then return {} end
 
-    local common, index1, total2, index2 = {}, #list1, #list2
+    local common, index1, total2 = {}, #list1, #list2
+    local index2
     repeat
         index2 = total2
         repeat

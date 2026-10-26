@@ -48,7 +48,8 @@ sbz_realms.register_trigger("sbz_abyss:teleporter", "on_enter_node", "teleport",
 
     -- add_velocity works and set_velocity does not so I subtract the player velocity from it
     local v = actions.player:get_velocity()
-    actions.player:add_velocity(vector.subtract(sbz_realms.rotate_vector(v, vector.zero(), r), v))
+    local rotated = sbz_realms.rotate_vector(v, vector.zero(), r)
+    if v and rotated then actions.player:add_velocity(vector.subtract(rotated, v)) end
 
     core.after(0, function(actions, tv, other_org, v, r)
         if not actions.player then return end
@@ -170,7 +171,7 @@ core.register_node("sbz_abyss:loot_container", {
         )
         meta:set_string("infotext", S("Loot Container"))
         local inv = meta:get_inventory()
-        inv:set_list("main", nil)
+        inv:set_list("main", {})
         inv:set_size("main", 8 * 4)
         local realm_type
         if realm then realm_type = realm.realm_type end

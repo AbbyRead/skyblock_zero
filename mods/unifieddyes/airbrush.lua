@@ -171,6 +171,7 @@ local function color_block(stack, player, pointed)
     local indx = meta:get_int("selected_index")
 
     local paramtype = def.paramtype2
+    if not paramtype then return end
     local rotation = 0
     rotation = n.param2 - core.strip_param2_color(n.param2, paramtype)
 

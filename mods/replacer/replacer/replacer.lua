@@ -227,6 +227,7 @@ function replacer.on_use(itemstack, player, pt, right_clicked)
     end
 
     local pos = core.get_pointed_thing_position(pt, right_clicked)
+    if not pos then return end
     local node_old = core_get_node_or_nil(pos)
 
     if not node_old then

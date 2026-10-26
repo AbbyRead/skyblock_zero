@@ -54,7 +54,7 @@ local function vacuum(pos, radius, inv)
     local min_pos = vector.subtract(pos, radius)
     local max_pos = vector.add(pos, radius)
     for _, obj in pairs(core.get_objects_in_area(min_pos, max_pos)) do
-        local entity = obj:get_luaentity()
+        local entity = obj:get_luaentity() --[[@as core.ItemEntity?]]
         if entity and entity.name == "__builtin:item" then
             if entity.itemstring ~= "" then
                 local leftover = inv:add_item("main", ItemStack(entity.itemstring))
@@ -72,7 +72,7 @@ core.register_chatcommand("clearitems", {
     privs = { ["server"] = true },
     func = function(name, param)
         for k, obj in pairs(core.object_refs) do
-            local entity = obj:get_luaentity()
+            local entity = obj:get_luaentity() --[[@as core.ItemEntity?]]
             if entity and entity.name == "__builtin:item" then obj:remove() end
         end
         return true, "Done"

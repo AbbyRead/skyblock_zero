@@ -66,6 +66,7 @@ mesecon.register_mvps_stopper("sbz_abyss:factory_floor_tiling")
 core.register_node(
     "sbz_abyss:muonium_blob",
     unifieddyes.def({
+        ui_category = { "nodes", "weird" },
         description = S("Muonium Blob"),
         tiles = { "muonium_blob.png" },
         groups = { matter = 1, cracky = 3, explody = 3, moss_growable = 1 },
@@ -94,6 +95,7 @@ core.register_abm({
 core.register_node(
     "sbz_abyss:unstable_muonium_floor",
     unifieddyes.def({
+        ui_category = { "nodes", "weird" },
         description = S("Unstable Muonium Floor"),
         tiles = { "unstable_muonium_floor.png" },
         groups = { matter = 1, cracky = 3, explody = 3, moss_growable = 1 },
@@ -159,6 +161,7 @@ end
 core.register_node(
     "sbz_abyss:antigravity_projector",
     unifieddyes.def({
+        ui_category = { "machines", "weird" },
         description = S("Antigravity Projector"),
         tiles = { "antigravity_projector.png" },
         groups = { matter = 1, cracky = 3, explody = 3, moss_growable = 1 },
@@ -186,6 +189,7 @@ end)
 core.register_node(
     "sbz_abyss:deep_stone",
     unifieddyes.def({
+        ui_category = "nodes",
         description = S("Deep Stone"),
         tiles = { "deep_stone.png" },
         groups = { matter = 1, moss_growable = 1, charged = 1, level = 2 },
@@ -209,6 +213,7 @@ core.register_node(
 )
 
 core.register_node("sbz_abyss:abyssal_orb_ore", {
+    ui_category = { "nodes", "weird" },
     description = S("Abyssal Orb Ore"),
     sounds = sbz_audio.matter(),
     groups = { matter = 1, antimatter = 1, ore = 1, level = 2 },

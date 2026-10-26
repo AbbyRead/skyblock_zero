@@ -65,6 +65,7 @@ local function craft(user, meta)
 
     local crafter_inv = meta:get_inventory()
     local crafter_craft = crafter_inv:get_list("configure_craft")
+    if not crafter_craft then return end
     local required_items = {}
     for i = 1, #crafter_craft do
         local name = crafter_craft[i]:get_name()
@@ -73,6 +74,7 @@ local function craft(user, meta)
 
     local user_inv = user:get_inventory()
     local user_list = user_inv:get_list("main")
+    if not user_list then return end
 
     local items = {}
     for name, _ in pairs(required_items) do -- patch a funny loophole, where the for loop below that one below, and that one, won't run cuz items would be empty
@@ -182,6 +184,7 @@ core.register_entity("sbz_power:manual_crafter_visual", {
 })
 
 local manual_crafter_def = {
+    ui_category = "machines",
     description = S("Manual Crafter"),
     info_extra = S("May be faster than navigating the inventory. See questbook for controls."),
     tiles = {

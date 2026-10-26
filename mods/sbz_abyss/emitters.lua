@@ -91,6 +91,7 @@ core.register_node("sbz_abyss:the_abyssal_core", {
 mesecon.register_mvps_stopper("sbz_abyss:the_abyssal_core")
 
 core.register_node("sbz_abyss:movable_muonium_emitter", {
+    ui_category = { "nodes", "weird" },
     description = S("Movable Muonium Emitter"),
     tiles = { "movable_muonium_emitter.png" },
     groups = { transparent = 1, matter = 1, level = 2 },

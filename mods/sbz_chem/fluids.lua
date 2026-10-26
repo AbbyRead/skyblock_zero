@@ -34,6 +34,7 @@ end
 
 -- Empty
 core.register_craftitem(empty_cell, {
+    ui_category = "parts",
     description = S("Empty Fluid Cell (Empty)"),
     inventory_image = "fluid_cell.png",
     liquids_pointable = true,
@@ -46,7 +47,7 @@ core.register_craftitem(empty_cell, {
             core.remove_node(pointed.under)
             itemstack:take_item()
             if itemstack:is_empty() then return ItemStack(fluid_cell) end
-            local inv = user:get_inventory()
+            local inv = assert(user:get_inventory())
             if inv:room_for_item("main", fluid_cell) then
                 inv:add_item("main", fluid_cell)
             else
@@ -72,6 +73,7 @@ do -- Empty Fluid Cell recipe scope
 end
 
 sbz_api.register_fluid_cell("sbz_chem:water_fluid_cell", {
+    ui_category = "compounds",
     description = S("Water Fluid Cell (H₂O)"),
     sound = {
         footstep = { name = "gen_water_step", gain = 0.5, pitch = 0.8 },

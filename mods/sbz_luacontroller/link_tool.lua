@@ -173,6 +173,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 end)
 
 core.register_craftitem("sbz_luacontroller:luacontroller_linker", {
+    ui_category = "tools",
     description = S("Luacontroller Linker"),
     short_description = S("Luacontroller Linker"),
     info_extra = {

@@ -1,31 +1,9 @@
--- Maybe the simplest armor mod out of all of them?
---[[
-    IDEA:
-    each armor has these callbacks:
-        - on_punched(...) - yes
-          - if it returns true, no damage will be taken
-        - on_equip(player) - yes
-        - on_unequip(player) - yes
-
-    each armor can add/remove to an armor group
-        - armor_groups = {} or function(player, stack) end // yes, STACK
-
-    each armor piece is in player meta
-    each armor piece overrides the player skin
-    each armor piece is visible, in a interface inventory
-]]
 local S = core.get_translator("sbz_armor")
 local armor = {
     piece_types = {
         by_id = {},
         by_name = {},
     },
-
-    -- matter weaponry: standard swords n crap
-    -- light weaponry: lasers, fairly easy to make them not effective, hard to completely get rid of
-    -- antimatter weaponry: more powerful than matter, get your armor
-    -- strange weaponry: either it kills you instantly, or it does no damage
-    -- force: explosions or charges
     armor_groups = { fall_damage_add_percent = -100, matter = 100, light = 100, antimatter = 100, strange = 100 },
     armor_group_descriptions = {
         matter = S("Matter Protection"),
@@ -44,11 +22,10 @@ sbz_api.armor = armor
 ---@return table
 armor.get_armor_pieces = function(ref)
     local meta = ref:get_meta()
-    local armor_data = core.deserialize(meta:get_string("armor")) or {}
+    local armor_data = core.deserialize(meta:get_string("armor")) --[[@as table?]] or {}
     return armor_data
 end
 
--- does texture and armor group stuff
 armor.load_armor_pieces = function(ref, data)
     local armor_groups = table.copy(armor.armor_groups)
     local texture_mod = ""
@@ -87,8 +64,10 @@ armor.load_armor_pieces = function(ref, data)
     ref:set_armor_groups(armor_groups)
     armor.pieces_to_inventory(data, core.get_inventory({ type = "detached", name = "sbz_armor:" .. name }))
 
-    -- nice trick directly copied from https://github.com/minetest-mods/3d_armor/blob/c224a73df74ae8559507421ee50e82bc1f85b61f/3d_armor_ui/init.lua#L17C1-L20C5
-    if unified_inventory.current_page[name] == "armor" then unified_inventory.set_inventory_formspec(ref, "armor") end
+    -- Redraw the armor page so it shows the new equipment. The context does not
+    -- exist yet while this runs from our own on_joinplayer, hence the check.
+    local ctx = sbz_ui.get_context(ref)
+    if ctx and ctx.page == "sbz_armor" then sbz_ui.refresh(ref) end
 end
 
 armor.pieces_to_inventory = function(data, inv)
@@ -151,7 +130,7 @@ core.register_on_joinplayer(function(player)
             if callback_player:get_player_name() ~= player:get_player_name() then
                 return 0
             else
-                if callback_player:get_inventory():get_stack(from_index, from_index):get_definition().armor_type then
+                if callback_player:get_inventory():get_stack(from_list, from_index):get_definition().armor_type then
                     return count
                 else
                     return 0
@@ -269,38 +248,49 @@ armor.register_piecetype({ -- boots
 
 -- NOW the inventory!
 
-unified_inventory.register_button("sbz_armor", {
-    type = "image",
+sbz_ui.register_button("sbz_armor", {
     image = "armor_icon.png",
     tooltip = S("Armor"),
 })
 
+local gui = flow.widgets
+local SLOT_COLS = 2
+local MODEL_W, MODEL_H = 3, 5
+local TEXT_W, TEXT_H = 3.5, 5
+
 -- todo: bars for what is protected against, and
-unified_inventory.register_page("sbz_armor", {
-    get_formspec = function(player)
-        local hyper_text = {} -- hypertext text, got it?
+sbz_ui.register_page("sbz_armor", {
+    ---@param player core.PlayerRef
+    build = function(player)
+        local protections = {}
         local player_armor = player:get_armor_groups()
         for group, desc in pairs(armor.armor_group_descriptions) do
             local protection = (1 - ((player_armor[group] or 0) / armor.armor_groups[group])) * 100
-            hyper_text[#hyper_text + 1] = ("%s%% %s"):format(protection, desc) -- HEY THERE!!!! SOMEONE!!! if you don't understand what the hell that format string was, please learn how to use string.format, it's important!!! Its not that difficult like regex
+            protections[#protections + 1] = ("%s%% %s"):format(protection, desc)
         end
-        local name = player:get_player_name()
+        table.sort(protections) -- pairs() order is not stable
+
+        local location = "detached:sbz_armor:" .. player:get_player_name()
         local props = player:get_properties()
-        return {
-            formspec = string.format(
-                [[
-list[detached:sbz_armor:%s;main;0.2,0.2;2,10;]
-listring[detached:sbz_armor:%s;main]
-listring[current_player;main]
-model[3.3,0.2;3,5;model;%s;%s;0,180]
-hypertext[6.5,0.2;3,5;htext;%s]
-        ]],
-                name,
-                name,
-                props.mesh,
-                table.concat(props.textures, ","),
-                core.formspec_escape(table.concat(hyper_text, "\n"))
-            ),
+        return gui.HBox{
+            spacing = 0.4,
+            gui.List{
+                inventory_location = location,
+                list_name = "main",
+                w = SLOT_COLS,
+                h = math.ceil(#piece_types.by_id / SLOT_COLS),
+            },
+            gui.Listring{ inventory_location = location, list_name = "main" },
+            gui.Listring{ inventory_location = "current_player", list_name = "main" },
+            gui.Model{
+                w = MODEL_W,
+                h = MODEL_H,
+                mesh = props.mesh,
+                textures = props.textures,
+                rotation_x = 0,
+                rotation_y = 180,
+            },
+            sbz_ui.hypertext(player, { w = TEXT_W, h = TEXT_H, text = table.concat(protections, "\n") }),
         }
     end,
 })

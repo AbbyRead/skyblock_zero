@@ -1,7 +1,7 @@
 ---@meta hud_fs
 
 ---Player object or player name.
----@alias hud_fs.Player ObjectRef|string
+---@alias hud_fs.Player core.PlayerRef|string
 
 ---A formspec string, a formspec_ast tree, or a list of HUD element
 ---definitions (the tables sent to `hud_add`). See API.md.
@@ -19,13 +19,13 @@ hud_fs = {}
 ---An empty formspec closes the HUD. Skip calls when nothing has changed,
 ---see docs/performance.md.
 ---@param player hud_fs.Player
----@param formname string
+---@param formname string|table Unique key of the HUD; flow passes its `Form`.
 ---@param formspec hud_fs.Formspec
 function hud_fs.show_hud(player, formname, formspec) end
 
 ---Close the HUD `formname`. Equivalent to showing an empty formspec.
 ---@param player hud_fs.Player
----@param formname string
+---@param formname string|table
 function hud_fs.close_hud(player, formname) end
 
 ---Set the scale of the HUD `formname`.

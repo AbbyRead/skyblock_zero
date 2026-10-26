@@ -92,7 +92,7 @@ core.register_node("pipeworks:item_sorter", {
                     if not tube_def or not tube_def.can_insert or tube_def.can_insert(npos, node, stack, vect) then
                         local invname = "line" .. i
                         local is_empty = true
-                        for _, st in ipairs(inv:get_list(invname)) do
+                        for _, st in ipairs(inv:get_list(invname) or {}) do
                             if not st:is_empty() then
                                 is_empty = false
                                 if st:get_name() == name then
@@ -124,7 +124,7 @@ core.register_node("pipeworks:item_sorter", {
         meta:set_string("infotext", S("Item Sorter"))
     end,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
-        if placer and placer:is_player() and placer:get_player_control().aux1 then
+        if placer and placer:is_player() and (placer --[[@as core.PlayerRef]]):get_player_control().aux1 then
             local meta = core.get_meta(pos)
             for i = 1, 6 do
                 meta:set_int("l" .. tostring(i) .. "s", 0)
@@ -156,7 +156,7 @@ core.register_node("pipeworks:item_sorter", {
         if not pipeworks.may_configure(pos, player) then return 0 end
         item_sorter_formspec(pos) -- For old tubes
         local inv = core.get_meta(pos):get_inventory()
-        inv:set_stack(listname, index, ItemStack(""))
+        inv:set_stack(listname, index, ItemStack())
         return 0
     end,
     allow_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)

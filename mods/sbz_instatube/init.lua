@@ -1229,6 +1229,7 @@ core.register_on_mods_loaded(function()
             local og_destruct = def.on_destruct
             local og_on_rotate = def.on_rotate
 
+            ---@type function|false
             local new_on_rotate = function(pos, ...)
                 remove_all_nets_around(pos)
                 if og_on_rotate then return og_on_rotate(pos, ...) end

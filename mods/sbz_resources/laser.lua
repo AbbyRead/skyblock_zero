@@ -36,7 +36,7 @@ core.register_tool("sbz_resources:laser_weapon", {
                 local pointed = ray:next()
                 if pointed and pointed.type == "object" then
                     local ref = pointed.ref
-                    local luaentity = ref:get_luaentity()
+                    local luaentity = ref:get_luaentity() --[[@as sbz.Meteorite?]]
                     if luaentity and luaentity.name == "sbz_meteorites:meteorite" then
                         core.after(0.1, function()
                             if ref and ref:is_valid() then sbz_api.meteorite_explode(ref:get_pos(), luaentity.type) end

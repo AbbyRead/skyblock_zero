@@ -588,6 +588,7 @@ core.register_node(
 )
 
 core.register_node("sbz_resources:red_sand", {
+    ui_category = "nodes",
     description = S("Red Sand"),
     tiles = { "sand.png^[colorize:red:128" },
     groups = { matter = 1, charged = 1, sand = 1, falling_node = 1, float = 1, explody = 80 },
@@ -644,6 +645,7 @@ core.register_abm({
 })
 
 core.register_node("sbz_resources:clay", {
+    ui_category = "nodes",
     description = S("Clay"),
     tiles = { "clay_blob.png" },
     groups = { matter = 1, charged = 1, sand = 1, falling_node = 1, explody = 40 },

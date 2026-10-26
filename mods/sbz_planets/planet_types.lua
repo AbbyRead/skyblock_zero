@@ -174,6 +174,7 @@ sbz_api.planets.register_type({
                     mapgen(x, y, z)
                     if
                         should_have_rings
+                        and angles
                         and dist >= (rrad - (width + 5))
                         and dist <= (rrad + width + 5)
                         and random_noise[ni] > 0.95
@@ -291,6 +292,7 @@ sbz_api.planets.register_type({
                     mapgen(x, y, z)
                     if
                         should_have_rings
+                        and angles
                         and dist >= (rrad - (width + 5))
                         and dist <= (rrad + width + 5)
                         and random_noise[ni] > 0.95
@@ -438,6 +440,7 @@ sbz_api.planets.register_type({
                     mapgen(x, y, z)
                     if
                         should_have_rings
+                        and angles
                         and dist >= (rrad - (width + 5))
                         and dist <= (rrad + width + 5)
                         and random_noise[ni] > 0.95

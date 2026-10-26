@@ -7,6 +7,7 @@ for _, variant in pairs({ "public", "private" }) do
     sbz_api.register_stateful(
         "sbz_power:switch_" .. variant,
         unifieddyes.def({
+            ui_category = "machines",
             description = S("Switch (@1)", variant),
             tiles = {
                 "lgate_base.png",

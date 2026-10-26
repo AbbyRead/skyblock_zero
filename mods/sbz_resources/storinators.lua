@@ -7,6 +7,7 @@ local function update_node_texture(pos)
     local count = 0
 
     local list = inv:get_list("main")
+    if not list then return end
     local invsize = #list
     for i = 1, invsize do
         if not list[i]:is_empty() then count = count + 1 end
@@ -135,10 +136,12 @@ local function register_storinator(added_name, def)
                     if fields.sort then
                         local inv = meta:get_inventory()
                         local list = inv:get_list("main")
-                        table.sort(list, function(x, y)
-                            return x:get_name() > y:get_name()
-                        end)
-                        inv:set_list("main", list)
+                        if list then
+                            table.sort(list, function(x, y)
+                                return x:get_name() > y:get_name()
+                            end)
+                            inv:set_list("main", list)
+                        end
                     elseif fields.rename then
                         meta:set_string("infotext", fields.rename)
                     end
@@ -221,6 +224,7 @@ listring[]
 end
 
 register_storinator("", {
+    ui_category = "storage",
     description = S("Storinator"),
     sounds = sbz_audio.matter(),
     level = 0,

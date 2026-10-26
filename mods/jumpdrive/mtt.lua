@@ -1,10 +1,3 @@
--- stylua: ignore start
-local pos1 = { x = -50, y = -10, z = -50 }
-local pos2 = { x =  50, y =  50, z =  50 }
--- stylua: ignore stop
-
-mtt.emerge_area(pos1, pos2)
-
 mtt.register("basic move-test", function(callback)
     -- stylua: ignore start
     local source_pos1 = { x =  0, y =  0, z =  0 }
@@ -13,7 +6,6 @@ mtt.register("basic move-test", function(callback)
     local target_pos2 = { x = 15, y = 15, z = 15 }
     -- stylua: ignore stop
 
-    core.get_voxel_manip(source_pos1, source_pos1)
     local src_node = core.get_node(source_pos1)
 
     areas:add("dummy", "landscape", source_pos1, source_pos2)
@@ -30,7 +22,6 @@ mtt.register("basic move-test", function(callback)
     assert(not core.is_protected(target_pos1, "dummy"))
     assert(core.is_protected(target_pos1, "dummy2"))
 
-    core.get_voxel_manip(target_pos1, target_pos1)
     local target_node = core.get_node(target_pos1)
 
     if target_node.name ~= src_node.name then error("moved node name does not match") end

@@ -1,19 +1,12 @@
 ---@meta init
 
----Minimal player object that merges with the Luanti API definitions if they
----are loaded. The catch-all field avoids false warnings without them.
----@class ObjectRef
----@field get_player_name fun(self: ObjectRef): string
----@field set_inventory_formspec fun(self: ObjectRef, formspec: string)
----@field [string] any
-
 ---Per-form state. Fields other than `form` are free for your own use.
 ---@class flow.Context
 ---@field form table<string, any> Values of named elements, such as `ctx.form.my_field`. May be `nil` for elements that have not been drawn yet.
 ---@field [string] any
 
 ---Builds the root element. May be called at any time by flow.
----@alias flow.BuildFunc fun(player: ObjectRef, ctx: flow.Context): flow.Node
+---@alias flow.BuildFunc fun(player: core.PlayerRef, ctx: flow.Context): flow.Node
 
 ---Selector table for inline styles. String keys are style properties and
 ---array entries are sub-styles. Numbers and booleans are converted to strings.
@@ -37,7 +30,7 @@
 
 ---Root element settings. Only used on the element returned by the build
 ---function.
----@class flow.ContainerBase
+---@class flow.ContainerBase: flow.NodeBase
 ---@field no_prepend? boolean Stop prepends from `player:set_formspec_prepend()` applying to this form.
 ---@field window_position? flow.WindowVector Where on the screen the form is placed. `0` is the top/left of the screen and `1` the bottom/right.
 ---@field window_anchor? flow.WindowVector Which part of the form is placed at the position. `0` is the top/left of the form and `1` the bottom/right.
@@ -56,39 +49,39 @@
 local Form = {}
 
 ---Show the form to a player. Passing a player name is deprecated.
----@param player ObjectRef|string
+---@param player core.PlayerRef|string
 ---@param ctx? table<string, any> Initial context.
 function Form:show(player, ctx) end
 
 ---Show the form as a non-interactive HUD. Requires the hud_fs mod.
----@param player ObjectRef
+---@param player core.PlayerRef
 ---@param ctx? table<string, any> Initial context.
 function Form:show_hud(player, ctx) end
 
 ---Close the form if it is the one the player has open.
----@param player ObjectRef
+---@param player core.PlayerRef
 function Form:close(player) end
 
 ---Remove the HUD created by `show_hud`.
----@param player ObjectRef
+---@param player core.PlayerRef
 function Form:close_hud(player) end
 
 ---Use the form as the player's inventory. Reuses the existing context if
 ---`ctx` is not given.
----@param player ObjectRef
+---@param player core.PlayerRef
 ---@param ctx? table<string, any>
 function Form:set_as_inventory_for(player, ctx) end
 
 ---Reset the player's inventory formspec if it was set by this form.
----@param player ObjectRef
+---@param player core.PlayerRef
 function Form:unset_as_inventory_for(player) end
 
 ---Redraw the form for a player if they have it open.
----@param player ObjectRef
+---@param player core.PlayerRef
 function Form:update(player) end
 
 ---Redraw the form for every player with it open where `func` returns true.
----@param func fun(player: ObjectRef, ctx: flow.Context): boolean?
+---@param func fun(player: core.PlayerRef, ctx: flow.Context): boolean?
 function Form:update_where(func) end
 
 ---Render to a formspec string (Luanti's text format for menus), for use by
@@ -97,8 +90,8 @@ function Form:update_where(func) end
 ---`info`, unless `standalone` is true.<br>
 ---The returned function takes submitted fields and returns true when the
 ---form must be rendered again.
----@overload fun(self: flow.Form, player: ObjectRef, ctx: table<string, any>?, standalone: true): string, fun(fields: table<string, any>): boolean?
----@param player ObjectRef
+---@overload fun(self: flow.Form, player: core.PlayerRef, ctx: table<string, any>?, standalone: true): string, fun(fields: table<string, any>): boolean?
+---@param player core.PlayerRef
 ---@param ctx? table<string, any>
 ---@param standalone? false
 ---@return string formspec
@@ -110,5 +103,5 @@ function Form:render_to_formspec_string(player, ctx, standalone) end
 ---@class flow
 ---@field widgets flow.Widgets Element constructors.
 ---@field make_gui fun(build_func: flow.BuildFunc): flow.Form Create a form.
----@field get_context fun(): flow.Context, ObjectRef Context and player of the form being built. Errors outside a build function.
+---@field get_context fun(): flow.Context, core.PlayerRef Context and player of the form being built. Errors outside a build function.
 flow = {}

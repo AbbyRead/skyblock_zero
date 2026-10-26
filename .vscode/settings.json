@@ -1,22 +1,4 @@
 {
-    "Lua.runtime.version": "LuaJIT",
-    "Lua.diagnostics.globals": [
-        "minetest",
-        "core",
-        "PcgRandom",
-        "PerlinNoise",
-        "vector",
-        "ItemStack",
-        "table",
-        "dump",
-        "VoxelArea",
-        "factions",
-        "dbg"
-    ],
-    "Lua.diagnostics.disable": [
-        "lowercase-global",
-    ],
-    "Lua.completion.autoRequire": false,
     "C_Cpp.files.exclude": {
         "**/.vscode": true,
         "**/.vs": true,

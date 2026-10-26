@@ -41,18 +41,21 @@ end
 -- Load the areas table from the save file
 function areas:load()
     local file, err = io.open(self.config.filename, "r")
-    if err then
+    if err or not file then
         self.areas = self.areas or {}
         return err
     end
     local data = file:read("*a")
-    if data:sub(1, 1) == "[" then
-        self.areas, err = core.parse_json(data)
-    else
-        self.areas, err = core.deserialize(data)
+    if data then
+        local loaded
+        if data:sub(1, 1) == "[" then
+            loaded, err = core.parse_json(data)
+        else
+            loaded, err = core.deserialize(data)
+        end
+        self.areas = type(loaded) == "table" and loaded or {}
+        if err and #data > 10 then core.log("error", "[areas] Failed to load area data: " .. tostring(err)) end
     end
-    if type(self.areas) ~= "table" then self.areas = {} end
-    if err and #data > 10 then core.log("error", "[areas] Failed to load area data: " .. tostring(err)) end
     file:close()
     self:populateStore()
 
@@ -121,9 +124,10 @@ function areas:add(owner, name, pos1, pos2, parent)
 end
 
 --- Remove an area, and optionally its children recursively.
--- If an area is deleted non-recursively the children will
--- have the removed area's parent as their new parent.
 function areas:remove(id, recurse)
+    local current_area = self.areas[id]
+    if not current_area then return end
+
     if recurse then
         -- Recursively find child entries and remove them
         local cids = self:getChildren(id)
@@ -132,12 +136,12 @@ function areas:remove(id, recurse)
         end
     else
         -- Update parents
-        local parent = self.areas[id].parent
+        local parent = current_area.parent
         local children = self:getChildren(id)
         for _, cid in pairs(children) do
-            -- The subarea parent will be niled out if the
-            -- removed area does not have a parent
-            self.areas[cid].parent = parent
+            if self.areas[cid] then
+                self.areas[cid].parent = parent
+            end
         end
     end
 

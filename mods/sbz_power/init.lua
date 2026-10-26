@@ -46,13 +46,12 @@ function sbz_api.add_tube_support(def)
             function def.after_place_node(...)
                 local retval = { old_after_place(...) }
                 pipeworks.after_place(...)
-                return unpack(retval)
+                return retval[1]
             end
 
             function def.after_dig_node(...)
-                local retval = { old_after_dig(...) }
+                old_after_dig(...)
                 pipeworks.after_dig(...)
-                return unpack(retval)
             end
         end
     end

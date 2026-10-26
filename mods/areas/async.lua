@@ -5,8 +5,10 @@ if safe_file_write == nil then
     safe_file_write = function(path, content)
         local file, err = io.open(path, "w")
         if err then return err end
-        file:write(content)
-        file:close()
+        if file then
+            file:write(content)
+            file:close()
+        end
     end
 end
 

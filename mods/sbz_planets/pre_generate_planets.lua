@@ -23,7 +23,7 @@ if not (core.global_exists("mtt") and mtt.enabled) then
     local area = planets.area
 
     area:reserve(planets.num_planets) -- Improves performance i hope
-    local random = PcgRandom(core.get_mapgen_setting("seed"))
+    local random = PcgRandom(assert(tonumber(core.get_mapgen_setting("seed"))))
 
     for planet_type, planet_def in pairs(planets.types) do
         for _ = 1, planet_def.num_planets do

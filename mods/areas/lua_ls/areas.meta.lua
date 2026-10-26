@@ -1,0 +1,23 @@
+---@meta
+
+---Protected region owned by a player.
+---@class areas.Area
+---@field name string
+---@field owner string
+---@field pos1 vector
+---@field pos2 vector
+---@field parent? integer Id of the enclosing area; owners of the parent may edit this area
+---@field open? true Any player may interact
+---@field faction_open? string[] Factions that may interact
+---@field canPvP? true PvP is blocked inside the area (set by /area_pvp)
+---@field id? integer Legacy format only; removed on conversion
+---@field x1? number Legacy format only; replaced by `pos1`
+---@field y1? number Legacy format only
+---@field z1? number Legacy format only
+---@field x2? number Legacy format only; replaced by `pos2`
+---@field y2? number Legacy format only
+---@field z2? number Legacy format only
+
+---@class areas
+---@field areas table<integer, areas.Area> Keyed by area id; the lowest unused id is assigned on add
+---@field store_ids table<integer, integer> Area id to AreaStore id

@@ -1,11 +1,13 @@
 local S = core.get_translator("sbz_resources")
 
 core.register_craftitem("sbz_resources:strange_dust", {
+    ui_category = { "parts", "weird" },
     description = S("Strange Dust"),
     inventory_image = "strange_dust.png",
 })
 
 core.register_node("sbz_resources:strange_blob", {
+    ui_category = { "nodes", "weird" },
     description = S("Strange Blob"),
     info_extra = S("It sure is strange looking"),
     tiles = { "strange_blob.png" },
@@ -164,6 +166,7 @@ end
 core.register_node(
     "sbz_resources:stable_strange_blob",
     unifieddyes.def({
+        ui_category = { "nodes", "weird" },
         description = S("Stabilized Strange Blob"),
         tiles = { "stable_strange_blob.png" },
         paramtype2 = "color",

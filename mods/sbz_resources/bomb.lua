@@ -21,21 +21,25 @@ core.register_entity("sbz_resources:bomb_stick_entity", {
         glow = 14,
         static_save = false,
     },
+    ---@param self sbz.OwnedEntity
     on_activate = function(self, staticdata, dtime_s)
-        staticdata = core.deserialize(staticdata)
+        local data = core.deserialize(staticdata) --[[@as sbz.ProjectileStatic]]
         self.object:set_armor_groups({ matter = 100, antimatter = 100 })
-        self.owner = staticdata.owner
-        self.direction = staticdata.direction
+        self.owner = data.owner
+        self.direction = data.direction
         self.object:set_acceleration(vector.new(0, -sbz_api.gravity, 0))
-        self.object:set_velocity(vector.multiply(vector.add(speed_vec, staticdata.vel), self.direction))
+        self.object:set_velocity(vector.multiply(vector.add(speed_vec, data.vel), self.direction))
     end,
+    ---@param self sbz.OwnedEntity
     on_punch = function(self)
         -- use to defend yourself i guess idk lmfao good luck!
         detonate(self.object, self.owner)
     end,
+    ---@param self sbz.OwnedEntity
     on_death = function(self, killer)
         detonate(self.object, self.owner)
     end,
+    ---@param self sbz.OwnedEntity
     on_step = function(self, dtime, moveresult)
         if moveresult.collides then detonate(self.object, self.owner) end
     end,
@@ -99,6 +103,7 @@ core.register_entity("sbz_resources:bomb_entity", {
         pointable = true,
     },
 
+    ---@param self sbz.OwnedEntity
     on_activate = function(self, staticdata)
         self.object:set_armor_groups({ immortal = 1, can_move = 1 })
         self.time = time
@@ -106,6 +111,7 @@ core.register_entity("sbz_resources:bomb_entity", {
         self.object:add_velocity(vector.new(0, 1, 0))
         self.object:set_acceleration(vector.new(0, -sbz_api.gravity, 0))
     end,
+    ---@param self sbz.OwnedEntity
     on_step = function(self, dtime, moveresult)
         self.time = self.time - dtime
         self.object:set_acceleration(vector.new(0, -sbz_api.gravity, 0))
@@ -146,10 +152,11 @@ core.register_node("sbz_resources:bomb", {
         })
     end,
     on_blast = function(pos, power, original_pos, owner, r)
-        if core.is_protected(pos, owner) then return end
+        local name = owner and owner:get_player_name() or ""
+        if core.is_protected(pos, name) then return end
 
         core.remove_node(pos)
-        core.add_entity(pos, "sbz_resources:bomb_entity", owner)
+        core.add_entity(pos, "sbz_resources:bomb_entity", name)
     end,
 })
 
@@ -177,6 +184,7 @@ core.register_entity("sbz_resources:fission_bomb_entity", {
         pointable = true,
     },
 
+    ---@param self sbz.OwnedEntity
     on_activate = function(self, staticdata)
         self.object:set_armor_groups({ immortal = 1, can_move = 1 })
         self.time = fission_time
@@ -185,6 +193,7 @@ core.register_entity("sbz_resources:fission_bomb_entity", {
         self.object:set_acceleration(vector.new(0, -sbz_api.gravity, 0))
     end,
 
+    ---@param self sbz.OwnedEntity
     on_step = function(self, dtime, moveresult)
         self.time = self.time - dtime
         self.object:set_acceleration(vector.new(0, -sbz_api.gravity, 0))
@@ -229,7 +238,8 @@ core.register_node("sbz_resources:fission_bomb", {
     end,
 
     on_blast = function(pos, power, original_pos, owner)
-        if core.is_protected(pos, owner) then return end
+        local name = owner and owner:get_player_name() or ""
+        if core.is_protected(pos, name) then return end
 
         core.remove_node(pos)
         core.add_entity(pos, "sbz_resources:fission_bomb_entity", owner)

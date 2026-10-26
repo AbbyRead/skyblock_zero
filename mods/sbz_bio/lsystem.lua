@@ -207,13 +207,12 @@ local removing_probability = 5
 local max_size = 100
 
 local rule_chars = "abcd"
-local characters = "FFFfffTT" .. rule_chars:upper() .. rule_chars:lower() .. "+-&^/*["
+local character_string = "FFFfffTT" .. rule_chars:upper() .. rule_chars:lower() .. "+-&^/*["
 
-local temp = {}
-for i = 1, #characters do
-    temp[#temp + 1] = string.sub(characters, i, i)
+local characters = {}
+for i = 1, #character_string do
+    characters[#characters + 1] = string.sub(character_string, i, i)
 end
-characters = temp
 
 -- HORRIBLY OPTIMIZED
 local function mutate_lsystem(axiom, random)

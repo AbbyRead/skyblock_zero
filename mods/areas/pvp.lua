@@ -68,9 +68,18 @@ core.register_on_punchplayer(punchplayer_func)
 
 -- i added
 local knockback = core.calculate_knockback
-function core.calculate_knockback(player, hitter, tflp, tool_capabilities, dir, distance, damage)
+---@param player core.PlayerRef
+---@param hitter core.ObjectRef
+---@param tflp number
+---@param tool_capabilities core.ToolCapabilities
+---@param dir vector
+---@param distance number
+---@param damage integer
+---@return number|vector
+local function calculate_knockback(player, hitter, tflp, tool_capabilities, dir, distance, damage)
     if punchplayer_func(player, hitter, tflp, tool_capabilities, dir, damage, true) == true then
         return vector.zero()
     end
     return knockback(player, hitter, tflp, tool_capabilities, dir, distance, damage)
 end
+core.calculate_knockback = calculate_knockback

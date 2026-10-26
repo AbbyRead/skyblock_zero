@@ -45,7 +45,7 @@ local function render_links(dtime)
             local itemmeta = wielded_item:get_meta()
             local linked_pos_data = itemmeta:get_string("linked")
             if linked_pos_data ~= "" then
-                local linked_pos = core.deserialize(linked_pos_data)
+                local linked_pos = core.deserialize(linked_pos_data) --[[@as vector]]
                 local linked_node = sbz_api.get_or_load_node(linked_pos)
                 local linked_meta = core.get_meta(linked_pos)
                 local radius = core.registered_nodes[linked_node.name].linking_range
@@ -57,7 +57,7 @@ local function render_links(dtime)
                     infinite = false,
                     time = render_links_delay + 0.1,
                 })
-                local links = core.deserialize(linked_meta:get_string("links"))
+                local links = core.deserialize(linked_meta:get_string("links")) --[[@as table<string, vector[]>?]]
                 if type(links) == "table" then
                     for name, vector_array in pairs(links) do
                         for _, position in pairs(vector_array) do
@@ -77,8 +77,7 @@ local function try_to_link_to_tool(stack, pos, placer)
     local name = placer:get_player_name()
     local node = sbz_api.get_or_load_node(pos)
     if not node then return end
-    node = node.name
-    local ndef = core.registered_nodes[node]
+    local ndef = core.registered_nodes[node.name]
     if not ndef then return end
     if not ndef.can_sensor_link then return sbz_api.displayDialogLine(name, S("Can't link with that.")) end
     -- ok yeah it can link
@@ -96,11 +95,10 @@ local function make_link(meta, pos, placer)
     local placer_name = placer:get_player_name()
     if linked == "" then return core.chat_send_player(placer_name, S("Tool isn't linked to any machine.")) end
 
-    local linked_pos = core.deserialize(linked)
+    local linked_pos = core.deserialize(linked) --[[@as vector?]]
+    if type(linked_pos) ~= "table" then return err_link_invalid(placer) end
     local linked_node = sbz_api.get_or_load_node(linked_pos)
-    linked_node = linked_node.name
-
-    local ndef = core.registered_nodes[linked_node]
+    local ndef = core.registered_nodes[linked_node.name]
     if ndef == nil then return err_link_invalid(placer) end
     if not ndef.can_sensor_link then
         return core.chat_send_player(
@@ -138,7 +136,7 @@ local function make_link(meta, pos, placer)
     if ndef.add_link then
         ndef.add_link(meta, pos, placer)
     else
-        local links = core.deserialize(linked_meta:get_string("links")) or {}
+        local links = core.deserialize(linked_meta:get_string("links")) --[[@as table<string, vector[]>?]] or {}
         links[name] = links[name] or {}
         links[name][#links[name] + 1] = pos
 
@@ -177,13 +175,13 @@ core.register_on_player_receive_fields(function(player, formname, fields)
     if formname ~= "sbz_power:sensor_linker_form" then return end
     local name = fields.set_name
     local wield_item = player:get_wielded_item()
-    if wield_item:get_name() ~= "sbz_power:sensor_linker" then return true, "sus" end
+    if wield_item:get_name() ~= "sbz_power:sensor_linker" then return true end
 
     wield_item:get_meta():set_string("name", (name or ""):trim())
     if player:get_meta():get_string("target") then
         local target = player:get_meta():get_string("target")
         local target_pos = vector.from_string(target)
-        if target_pos == nil then return true, "???" end
+        if target_pos == nil then return true end
         make_link(wield_item:get_meta(), target_pos, player)
         player:set_wielded_item(wield_item)
     end
@@ -191,6 +189,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 end)
 
 core.register_craftitem("sbz_power:sensor_linker", {
+    ui_category = "tools",
     description = S("Sensor Linker"),
     info_extra = {
         S("Right click: asks for a name, if a block is pointed to, links to the to the sensor."),
@@ -201,6 +200,7 @@ core.register_craftitem("sbz_power:sensor_linker", {
     inventory_image = "sensor_linker.png",
     range = 10,
     liquids_pointable = true,
+    ---@param placer core.PlayerRef
     on_place = function(stack, placer, pointed)
         if pointed.type ~= "node" then return end
         if core.is_protected(pointed.under, placer:get_player_name()) then
@@ -226,6 +226,7 @@ core.register_craftitem("sbz_power:sensor_linker", {
         end
         return stack
     end,
+    ---@param placer core.PlayerRef
     on_use = function(stack, placer, pointed)
         if pointed.type ~= "node" then return end
         if core.is_protected(pointed.under, placer:get_player_name()) then

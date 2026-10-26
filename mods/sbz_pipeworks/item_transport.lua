@@ -8,7 +8,11 @@ if enable_max_limit == nil then enable_max_limit = true end
 function pipeworks.tube_inject_item(pos, start_pos, velocity, item, owner)
     -- Take item in any format
     local stack = ItemStack(item)
-    local obj = luaentity.add_entity(pos, "pipeworks:tubed_item")
+    local obj = luaentity.add_entity(pos, "pipeworks:tubed_item") --[[@as pipeworks.TubedItem?]]
+    if not obj then
+        core.log("warning", "[pipeworks] luaentities not loaded, dropping tube item " .. stack:to_string())
+        return
+    end
     obj:set_item(stack:to_string())
     obj.start_pos = vector.copy(start_pos)
     obj:set_velocity(velocity)
@@ -269,8 +273,11 @@ core.register_entity("pipeworks:tubed_item", {
             self.object:remove()
             return
         end
-        local item = core.deserialize(staticdata)
-        pipeworks.tube_inject_item(self.object:get_pos(), item.start_pos, item.velocity, item.itemstring)
+        local item = core.deserialize(staticdata) --[[@as pipeworks.LegacyTubedItemData?]]
+        local pos = self.object:get_pos()
+        if item and pos then
+            pipeworks.tube_inject_item(pos, item.start_pos, item.velocity, item.itemstring)
+        end
         self.object:remove()
     end,
 })
@@ -431,7 +438,7 @@ luaentity.register_entity("pipeworks:tubed_item", {
         elseif is_multimode(multimode) then
             -- create new stacks according to returned data.
             local s = self.start_pos
-            for _, split in ipairs(multimode) do
+            for _, split in ipairs(multimode --[=[@as pipeworks.TubeSplit[]]=]) do
                 pipeworks.tube_inject_item(s, s, split.velocity, split.itemstack, self.owner)
             end
             -- remove ourself now the splits are sent

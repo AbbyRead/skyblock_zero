@@ -152,7 +152,6 @@ local function get_new_room_pos(room_world_area, room_size)
             ),
             room_size
         )
-        ---@diagnostic disable-next-line: param-type-mismatch
         if
             not (
                 next(sbz_room_containers.room_areastore:get_areas_for_pos(pos, false, false))
@@ -294,6 +293,7 @@ end
 function sbz_area_containers.get_room_size_by_id(id)
     if not id then return end
     local data = sbz_room_containers.room_areastore:get_area(id, true, false)
+    if not data then return end
     return vector.add(vector.subtract(data.max ,data.min), vector.new(1,1,1) )
 end
 
@@ -351,8 +351,6 @@ function sbz_area_containers.delete_room(id)
 
     vm:set_data(data)
     vm:write_to_map()
-    vm:update_map()
-
 
     sbz_room_containers.room_areastore:remove_area(id)
     sbz_room_containers.player_container_ids = container_ids
@@ -423,6 +421,7 @@ core.register_node(
             local ids = sbz_room_containers.room_areastore:get_areas_for_pos(pos, true, false)
             if not next(ids) then return end
             local id, room = next(ids)
+            if not room then return end
 
             -- code inspired by sbz connectors
             -- the sbz power system is totally fine and normal
@@ -489,7 +488,8 @@ core.register_node("sbz_area_containers:room_container", {
         end
     end,
     on_punch = function(pos, node, puncher, pointed_thing)
-        if not (puncher and puncher:is_player() and puncher:get_player_control()["aux1"]) then
+        local player = puncher and puncher:is_player() and puncher --[[@as core.PlayerRef]]
+        if not (player and player:get_player_control()["aux1"]) then
             core.node_punch(pos, node, puncher, pointed_thing)
             return
         end
@@ -599,7 +599,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 	local pos = sbz_area_containers.player_container_formloc[name]
 	if not pos then return end
 	local meta = core.get_meta(pos)
-	for k, v in pairs(fields) do
+	for k, _ in pairs(fields) do
 		if string.sub(k, 1, 2) == "id" then
 			-- I spent too long trying to find a func to get reach distance. 16 nodes is probably ok
 			if vector.distance(player:get_pos(), pos) > 16 then
@@ -610,12 +610,12 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 			local id = string.sub(k, 3)
 			local owned_ids = sbz_area_containers.player_container_ids[name]
 			if not owned_ids then
-				core.chat_send_player("You do not have any registered room IDs")
+				core.chat_send_player(name, "You do not have any registered room IDs")
 				goto continue
 			end
-			for k, v in pairs(owned_ids) do
+			for _, v in pairs(owned_ids) do
 				if v == tonumber(id) then
-					meta:set_int("id", id)
+					meta:set_int("id", v)
 					meta:set_string("infotext", "Linked with room #" .. id)
 					goto continue
 				end

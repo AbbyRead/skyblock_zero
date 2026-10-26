@@ -1,6 +1,6 @@
 local S = core.get_translator("sbz_resources")
 
-unified_inventory.register_craft_type("punching", {
+sbz_ui.register_craft_type("punching", {
     description = S("Punching"),
     icon = "robotic_arm.png^[transformR90",
     width = 1,
@@ -17,7 +17,7 @@ core.register_craftitem("sbz_resources:core_dust", {
     stack_max = 256,
 })
 
-unified_inventory.register_craft({
+sbz_ui.register_craft({
     output = "sbz_resources:core_dust",
     type = "punching",
     items = {
@@ -25,7 +25,7 @@ unified_inventory.register_craft({
     },
 })
 
-unified_inventory.register_craft({
+sbz_ui.register_craft({
     output = "sbz_resources:core_dust",
     type = "punching",
     items = {
@@ -38,14 +38,14 @@ core.register_craftitem("sbz_resources:matter_dust", {
     inventory_image = "matter_dust.png",
     stack_max = 256,
 })
-unified_inventory.register_craft({
+sbz_ui.register_craft({
     output = "sbz_resources:matter_dust",
     type = "punching",
     items = {
         "sbz_resources:the_core",
     },
 })
-unified_inventory.register_craft({
+sbz_ui.register_craft({
     output = "sbz_resources:matter_dust",
     type = "punching",
     items = {
@@ -59,14 +59,14 @@ core.register_craftitem("sbz_resources:charged_particle", {
     stack_max = 256,
 })
 
-unified_inventory.register_craft({
+sbz_ui.register_craft({
     output = "sbz_resources:charged_particle",
     type = "punching",
     items = {
         "sbz_resources:the_core",
     },
 })
-unified_inventory.register_craft({
+sbz_ui.register_craft({
     output = "sbz_resources:charged_particle",
     type = "punching",
     items = {

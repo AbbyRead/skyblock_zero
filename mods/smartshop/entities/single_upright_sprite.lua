@@ -36,6 +36,7 @@ core.register_entity("smartshop:single_upright_sprite", {
     },
     smartshop2 = true,
 
+    ---@param self smartshop.Entity
     get_staticdata = function(self)
         return serialize({
             self.pos,
@@ -43,8 +44,9 @@ core.register_entity("smartshop:single_upright_sprite", {
         })
     end,
 
+    ---@param self smartshop.Entity
     on_activate = function(self, staticdata, dtime_s)
-        local pos, item = unpack(deserialize(staticdata))
+        local pos, item = unpack(deserialize(staticdata) --[[@as smartshop.SingleUprightSpriteData?]] or {})
         local obj = self.object
 
         if not (pos and item and api.is_shop(pos)) then

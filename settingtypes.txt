@@ -41,3 +41,25 @@ metatool_storage_size (Max tool storage size in bytes) int 1024 0 65535
 # metatool_copytool_teleport_tube_protection_bypass_read = interact
 # metatool_copytool_filter_protection_bypass_read = interact
 # metatool_copytool_autocrafter_protection_bypass_read = interact
+
+# sbz_ui checkboxes relevant to unified_inventory_plus additions
+sbz_ui_enable_craft_all (enable "all" button) bool true
+sbz_ui_enable_craft_organize (enable template buttons) bool true
+sbz_ui_enable_craft_rotate (enable rotate buttons) bool true
+sbz_ui_enable_craft_clear (enable "clear" button) bool true
+
+# sbz_ui text field relevant to unified_inventory_plus additions
+# Disable the "craft all" feature if saturation (from the stamina mod) is below a given value.
+# Set to -1 always allow "craft all".
+sbz_ui_craft_all_min_saturation (Minimum saturation for "craft all") int 1 -1 20
+
+sbz_ui_trash (Enable trash slot) bool true
+sbz_ui_lite (Lite inventory mode by default) bool false
+sbz_ui_hide_disabled_buttons (Hide disabled tab buttons) bool true
+sbz_ui_hide_uncraftable_items (Hide items with no recipe) bool false
+sbz_ui_only_names (HUD item name: first line only) bool true
+sbz_ui_max_item_name_length (Max HUD item name length) int 80
+sbz_ui_drop_equipment_on_death (Drop worn equipment on death) bool false
+
+sbz_ui_enable_craftguide_craft (Enable send to craft grid buttons) bool false
+sbz_ui_enable_craftguide_give (Enable give to player buttons) bool false

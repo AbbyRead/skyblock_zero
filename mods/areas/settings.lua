@@ -11,7 +11,7 @@ local function setting(name, tp, default)
     elseif tp == "string" then
         value = core.settings:get(full_name)
     elseif tp == "v3f" then
-        value = core.setting_get_pos(full_name)
+        value = core.settings:get_pos(full_name)
         default = value == nil and core.string_to_pos(default)
     elseif tp == "float" or tp == "int" then
         value = tonumber(core.settings:get(full_name))
@@ -30,11 +30,15 @@ local function setting(name, tp, default)
 end
 
 local file = io.open(areas.modpath .. "/settingtypes.txt", "r")
-for line in file:lines() do
-    local name, tp, value = line:match("^areas%.(%S+) %(.*%) (%S+) (.*)")
-    if value then setting(name, tp, value) end
+if file then
+    for line in file:lines() do
+        if line then
+            local name, tp, value = line:match("^areas%.(%S+) %(.*%) (%S+) (.*)")
+            if value then setting(name, tp, value) end
+        end
+    end
+    file:close()
 end
-file:close()
 
 --------------
 -- Settings --

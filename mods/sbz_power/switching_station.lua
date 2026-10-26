@@ -66,15 +66,16 @@ end
 ---@param seen table|nil
 ---@param parent_net_id number|nil
 ---@param job table|nil
+---@return (integer|table)? net_id_or_network Network id, or the network table when `parent_net_id` is given. Nil when aborted because the network changed.
 function sbz_api.assemble_network(start_pos, seen, parent_net_id, job)
     local t0 = sbz_api.clock_ms()
     local by_connector = parent_net_id
     seen = seen or {}
     local running = coroutine.running()
 
-    local net_id, network
+    local net_id = parent_net_id or get_next_network_id()
+    local network
     if not by_connector then
-        net_id = get_next_network_id()
         if job then job.net_id = net_id end
 
         networks[net_id] = {
@@ -103,7 +104,6 @@ function sbz_api.assemble_network(start_pos, seen, parent_net_id, job)
         }
         network = networks[net_id]
     else
-        net_id = parent_net_id
         network = {
             generators = {},
             machines = {},
@@ -1110,6 +1110,7 @@ core.register_chatcommand("teleport_to_laggiest_switching_station", {
         end
         if pos == nil then return false, S("Could not find a switching station like that") end
         local player = core.get_player_by_name(name)
+        if not player then return false end
         player:set_pos(pos)
         return true, S("Done")
     end,

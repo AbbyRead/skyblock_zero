@@ -73,9 +73,12 @@ jumpdrive.read_from_book = function(pos)
             stack_meta = stack:get_meta()
             text = stack_meta:get_string("text")
             local data = core.deserialize(text)
-            if has_nil(data) then
+
+            -- Ensure data is actually a table before running your custom has_nil check
+            if type(data) ~= "table" or has_nil(data) then
                 -- put book back where it was, it may contain other information
                 inv:set_stack("main", i, stack)
+                if nil ~= player_name then core.chat_send_player(player_name, S("Invalid book coordinate format")) end
             else
                 target_pos = {
                     x = tonumber(data.x),
@@ -90,6 +93,7 @@ jumpdrive.read_from_book = function(pos)
                     if nil ~= player_name then core.chat_send_player(player_name, S("Invalid coordinates")) end
                     return
                 end
+
                 sanitize_and_set_coordinates(meta, target_pos)
                 -- put book back to next free slot
                 inv:add_item("main", stack)

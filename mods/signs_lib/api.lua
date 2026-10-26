@@ -12,7 +12,8 @@ local function log(level, messagefmt, ...)
     core.log(level, "[signs_lib] " .. messagefmt:format(...))
 end
 
-local function get_sign_formspec() end
+---@type fun(pos: vector, nodename: string): string
+local get_sign_formspec
 
 signs_lib.glow_item = "basic_materials:energy_crystal_simple"
 
@@ -206,7 +207,7 @@ function signs_lib.spawn_entity(pos, texture, glow)
     local def = core.registered_items[node.name]
     if not def or not def.entity_info then return end
 
-    local text_scale = (node and node.text_scale) or signs_lib.default_text_scale
+    local text_scale = def.text_scale or signs_lib.default_text_scale
     local objects = core.get_objects_inside_radius(pos, 0.5)
     local obj
 
@@ -220,6 +221,7 @@ function signs_lib.spawn_entity(pos, texture, glow)
     end
 
     if not obj then obj = core.add_entity(pos, "signs_lib:text") end
+    if not obj then return end
 
     local yaw = def.entity_info.yaw[node.param2 + 1]
     local pitch = 0
@@ -378,7 +380,7 @@ end
 -- Returns image_w, image_h.
 -- Only the LSB is read from each field!
 function signs_lib.read_image_size(filename)
-    local f = file_exists(filename, true, "rb")
+    local f = io.open(filename, "rb")
     -- file might not exist (don't crash the game)
     if not f then return 0, 0 end
     f:seek("set", 0x0)
@@ -392,6 +394,7 @@ function signs_lib.read_image_size(filename)
     f:seek("set", 0x17)
     local hs = f:read(1)
     f:close()
+    if not (ws and hs) then return end
     return ws:byte(), hs:byte()
 end
 
@@ -514,6 +517,7 @@ local function make_line_texture(
     local def = core.registered_items[node.name]
     local default_color = def.default_color or 0
 
+    ---@type integer?
     local cur_color = tonumber(default_color, 16)
 
     -- We check which chars are available here.
@@ -884,6 +888,7 @@ end
 
 function signs_lib.check_for_pole(pos, pointed_thing)
     local ppos = core.get_pointed_thing_position(pointed_thing)
+    if not ppos then return end
     local pnode = core.get_node(ppos)
     local pdef = core.registered_items[pnode.name]
 
@@ -907,6 +912,7 @@ end
 
 function signs_lib.check_for_horizontal_pole(pos, pointed_thing)
     local ppos = core.get_pointed_thing_position(pointed_thing)
+    if not ppos then return end
     local pnode = core.get_node(ppos)
     local pdef = core.registered_items[pnode.name]
 

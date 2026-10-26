@@ -1,5 +1,4 @@
 local S, PS = core.get_translator(core.get_current_modname())
-PS = PS or {}
 
 local creative_mode = core.settings:get_bool("creative_mode")
 
@@ -70,8 +69,8 @@ local function on_receive_fields(pos, formname, fields, sender, horizontal_reach
         return
     end
 
-    local owners = core.deserialize(meta:get_string("owners")) or {}
-    local owners_area_id = core.deserialize(meta:get_string("owners_area_id")) or {}
+    local owners = core.deserialize(meta:get_string("owners")) --[[@as string[]?]] or {}
+    local owners_area_id = core.deserialize(meta:get_string("owners_area_id")) --[[@as integer[]?]] or {}
 
     local remove_these = {}
 
@@ -227,7 +226,7 @@ local function after_dig(pos, oldnode, oldmetadata, digger, sizeword)
         local owner = oldmetadata.fields.owner
         local id = tonumber(oldmetadata.fields.area_id)
         if areas.areas[id] and areas:isAreaOwner(id, owner) then areas:remove(id) end
-        for k, v in pairs(core.deserialize(oldmetadata.fields.owners_area_id) or {}) do
+        for k, v in pairs(core.deserialize(oldmetadata.fields.owners_area_id) --[[@as integer[]?]] or {}) do
             if areas.areas[v] and areas:isAreaOwner(v, areas.areas[v].owner) then areas:remove(v) end
         end
         areas:save()
@@ -357,7 +356,7 @@ mesecon.register_on_mvps_move(function(moved)
             if core.get_item_group(moved_node.node.name, "protector") > 0 then
                 local meta = core.get_meta(moved_node.pos)
                 local id = meta:get_int("area_id")
-                local owners_area_id = core.deserialize(meta:get_string("owners_area_id") or "") or {}
+                local owners_area_id = core.deserialize(meta:get_string("owners_area_id") or "") --[[@as integer[]?]] or {}
                 local newpos1 = vector.add(vector.subtract(areas.areas[id].pos1, moved_node.oldpos), moved_node.pos)
                 local newpos2 = vector.add(vector.subtract(areas.areas[id].pos2, moved_node.oldpos), moved_node.pos)
                 if not core.is_area_protected(newpos1, newpos2, areas.areas[id].owner) then

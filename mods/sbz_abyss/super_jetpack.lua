@@ -52,6 +52,7 @@ end
 sbz_api.deactivate_super_jetpack = deactivate_super_jetpack
 
 core.register_tool("sbz_abyss:super_jetpack", {
+    ui_category = "wearables",
     description = S("Super Jetpack"),
     info_extra = S("4x the battery, 2x the speed, and the ability to fly. Drains power while switched on"),
     inventory_image = "super_jetpack_off.png",

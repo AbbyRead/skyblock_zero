@@ -91,7 +91,7 @@ listring[]
     action = function(pos, node, meta, supply, demand)
         local power_needed = 15
         local inv = meta:get_inventory()
-		local lqinv = core.deserialize(meta:get_string("liquid_inv"))
+		local lqinv = core.deserialize(meta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
 		local slot = lqinv[1]
 		local fluid_name, amount
 		if not slot.name or not slot.count then
@@ -129,7 +129,7 @@ listring[]
             end
 
             local out, count, decremented = sbz_api.recipe.resolve_craft({ItemStack(slot.name), inv:get_stack("src", 1) }, "infusing", false)
-            if out == nil then
+            if out == nil or decremented == nil then
                 meta:set_string("infotext", "Invalid/no recipe")
                 return 0
             end

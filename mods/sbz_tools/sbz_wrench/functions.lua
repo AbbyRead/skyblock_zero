@@ -75,12 +75,21 @@ local function save_data(stack, data, desc)
     return stack
 end
 
+---Serialized node stored in a wrench item's metadata.
+---@class sbz.WrenchData
+---@field name string Item to place back
+---@field version integer
+---@field meta { fields: table<string, string>, inventory: table<string, string[]>, inventories?: table } `inventory` holds itemstrings
+---@field timer? { timeout: number, elapsed: number }
+
+---@param stack core.ItemStack
+---@return sbz.WrenchData?
 local function get_data(stack)
     local meta = stack:get_meta()
-    local data = meta:get("data")
-    if not data then return nil end
-    if meta:get("wrench_compressed") == "true" then data = core.decompress(core.decode_base64(data), "deflate") end
-    data = core.deserialize(data)
+    local raw = meta:get("data")
+    if not raw then return nil end
+    if meta:get("wrench_compressed") == "true" then raw = core.decompress(core.decode_base64(raw), "deflate") end
+    local data = core.deserialize(raw) --[[@as sbz.WrenchData?]]
     if not data or not data.version or not data.name then return nil end
     return data
 end
@@ -131,13 +140,16 @@ function wrench.pickup_node(pos, player)
     local data = {
         name = def.drop or node.name,
         version = SERIALIZATION_VERSION,
-        meta = tmeta, -- { fields = fields, inventory = inventory (list of lists)}
+        -- inventory: lists of itemstrings, filled below
+        meta = { fields = tmeta.fields, inventory = {} },
     }
     -- validate lists
-    for listname, list in pairs(data.meta.inventory) do
+    for listname, list in pairs(tmeta.inventory) do
+        local strings = {}
+        data.meta.inventory[listname] = strings
         for i, stack in ipairs(list) do
             if stack:is_empty() then
-                list[i] = ""
+                strings[i] = ""
             else
                 if wrench.blacklisted_items[stack:get_name()] then
                     local desc = stack:get_description()
@@ -147,7 +159,7 @@ function wrench.pickup_node(pos, player)
                 if sdata and sdata.meta.inventories and next(sdata.meta.inventories) ~= nil then
                     return false, errors.nested
                 end
-                list[i] = stack:to_string()
+                strings[i] = stack:to_string()
             end
         end
     end
@@ -159,7 +171,12 @@ function wrench.pickup_node(pos, player)
     }
 
     local drop_node = table.copy(node)
-    if def.drop then drop_node.name = def.drop end
+    local drop = def.drop
+    if drop then
+        -- drop tables do not name a single node
+        if type(drop) ~= "string" then return false, errors.cant_dig end
+        drop_node.name = drop
+    end
     if not core.registered_nodes[drop_node.name] then return false, errors.cant_dig end
 
     local stack = ItemStack(drop_node.name)

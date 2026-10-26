@@ -193,7 +193,7 @@ core.register_node("pipeworks:automatic_filter_injector", {
         local function grabAndFire(from_inv_name, filter_for)
             local sposes = {}
             if not from_inv_name or not from_inv:get_list(from_inv_name) then return end
-            for spos, stack in ipairs(from_inv:get_list(from_inv_name)) do
+            for spos, stack in ipairs(from_inv:get_list(from_inv_name) or {}) do
                 local matches
                 if filter_for == "" then
                     matches = stack:get_name() ~= ""
@@ -348,6 +348,7 @@ core.register_node("pipeworks:automatic_filter_injector", {
                 end
             end
 
+            ---@type vec|{ speed: number }
             local vel = vector.copy(to_dir)
             vel.speed = 1
             if to_def.tube and to_def.tube.can_go then

@@ -194,7 +194,7 @@ core.register_craftitem("sbz_resources:firework", {
         -- Firework Rune drop
         if math.random(1, 1000000) == 1 then -- 1/1m
             local player_name = user:get_player_name()
-            local inv = user:get_inventory()
+            local inv = assert(user:get_inventory())
             local drop = ItemStack("sbz_runes:firework_rune")
 
             if inv:room_for_item("main", drop) then

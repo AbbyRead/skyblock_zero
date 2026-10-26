@@ -1,7 +1,22 @@
 {
+    "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
     "runtime.version": "LuaJIT",
     "completion.autoRequire": false,
-    "diagnostic.disable": [ "lowercase-global" ],
+    "diagnostics.disable": ["lowercase-global"],
     "workspace.checkThirdParty": "Apply",
-    "workspace.library": ["third_party/luanti_lsp_defs/library"],
+    "workspace.ignoreDir": ["mods/sbz_ui_mods/support/flow/test.lua"],
+    "workspace.library": [
+        "third_party/luanti_lsp_defs/library",
+        "mods/controls",
+        "mods/fakelib",
+        "mods/hotbar_switching",
+        "mods/minetest-fmod",
+        "mods/minetest-futil",
+        "mods/modlib",
+        "mods/player_api",
+        "mods/sethome",
+        "mods/slua",
+        "mods/stubes",
+        "mods/visible_wielditem"
+    ]
 }

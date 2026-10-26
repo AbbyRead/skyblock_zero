@@ -1,7 +1,20 @@
 local S = core.get_translator("drawers")
 
----@class drawers.Visual Drawer visual entity
+---@class drawers.Visual: core.Entity Drawer visual entity
 ---@field object core.ObjectRef
+---@field meta core.MetaDataRef Owning drawer node meta
+---@field take_items fun(self: drawers.Visual, count: integer): core.ItemStack? Remove up to `count` items
+---@field take_stack fun(self: drawers.Visual): core.ItemStack? Remove one stack
+---@field can_insert_stack fun(self: drawers.Visual, stack: core.ItemStack): integer Free capacity for the stack
+---@field try_insert_stack fun(self: drawers.Visual, itemstack: core.ItemStack, insert_all: boolean): core.ItemStack Returns the leftover
+---@field dropStack fun(self: drawers.Visual, stack: core.ItemStack)
+---@field dropItemOverload fun(self: drawers.Visual)
+---@field setStackMaxFactor fun(self: drawers.Visual, stack_max_factor: integer)
+---@field updateInfotext fun(self: drawers.Visual)
+---@field saveMetaData fun(self: drawers.Visual)
+---@field update_texture fun(self: drawers.Visual)
+---@field play_insert_sound fun(self: drawers.Visual)
+---@field play_take_sound fun(self: drawers.Visual)
 ---@field parent_pos vector Owning drawer node
 ---@field drawerType integer 1, 2 or 4 slots
 ---@field visualId string|integer "" for 1x1 drawers, else the slot index
@@ -110,6 +123,7 @@ core.register_entity(VISUAL_ENTITY, {
         is_visible = true,
     },
 
+    ---@param self drawers.Visual
     get_staticdata = function(self)
         return core.serialize({
             drawer_posx = self.parent_pos.x,
@@ -121,16 +135,30 @@ core.register_entity(VISUAL_ENTITY, {
         })
     end,
 
+    ---@param self drawers.Visual
     on_activate = function(self, staticdata)
         local data = core.deserialize(staticdata)
+
+        -- Combine table check and coordinate checks into a single guard clause
+        if type(data) ~= "table" or not (data.drawer_posx and data.drawer_posy and data.drawer_posz) then
+            self.object:remove()
+            return
+        end
+
         self.parent_pos = vector.new(data.drawer_posx, data.drawer_posy, data.drawer_posz)
         self.drawerType = data.drawerType
         self.visualId = data.visualId
         if data.yaw then self.object:set_yaw(data.yaw) end
         if data.rotation then self.object:set_rotation(data.rotation) end
 
-        local node = core.get_node(self.parent_pos)
-        if core.get_item_group(node.name, "drawer") == 0 then
+        local node = core.get_node_or_nil(self.parent_pos)
+
+        -- If the chunk is unloaded (nil), just return without crashing or deleting the entity.
+        -- It will re-check the next time the object activates or steps.
+        if not node then return end
+
+        -- If the chunk is loaded, but it's still "ignore" or not a drawer, the drawer was dug.
+        if node.name == "ignore" or core.get_item_group(node.name, "drawer") == 0 then
             self.object:remove()
             return
         end
@@ -154,6 +182,8 @@ core.register_entity(VISUAL_ENTITY, {
         self.object:set_properties(props)
         self.object:set_armor_groups({ immortal = 1 })
     end,
+    ---@param self drawers.Visual
+    ---@param clicker core.PlayerRef
     on_rightclick = function(self, clicker)
         if core.is_protected(self.parent_pos, clicker:get_player_name()) then
             core.record_protection_violation(self.parent_pos, clicker:get_player_name())
@@ -199,6 +229,8 @@ core.register_entity(VISUAL_ENTITY, {
         if inventoryChanged then self:play_insert_sound() end
     end,
 
+    ---@param self drawers.Visual
+    ---@param puncher core.PlayerRef
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir)
         local node = core.get_node(self.object:get_pos())
 
@@ -233,6 +265,7 @@ core.register_entity(VISUAL_ENTITY, {
         end
     end,
 
+    ---@param self drawers.Visual
     take_items = function(self, removeCount)
         if self.count <= 0 then return end
 
@@ -252,10 +285,12 @@ core.register_entity(VISUAL_ENTITY, {
         return stack
     end,
 
+    ---@param self drawers.Visual
     take_stack = function(self)
         return self:take_items(ItemStack(self.itemName):get_stack_max())
     end,
 
+    ---@param self drawers.Visual
     can_insert_stack = function(self, stack)
         if stack:get_name() == "" or stack:get_count() <= 0 then return 0 end
 
@@ -276,6 +311,7 @@ core.register_entity(VISUAL_ENTITY, {
         return self.maxCount - self.count
     end,
 
+    ---@param self drawers.Visual
     try_insert_stack = function(self, itemstack, insert_all)
         local stackCount = itemstack:get_count()
         local stackName = itemstack:get_name()
@@ -307,11 +343,13 @@ core.register_entity(VISUAL_ENTITY, {
         return itemstack
     end,
 
+    ---@param self drawers.Visual
     updateInfotext = function(self)
         local itemDescription = ""
         if core.registered_items[self.itemName] then
             itemDescription = core.registered_items[self.itemName].short_description
                 or core.registered_items[self.itemName].description
+                or ""
         end
 
         if self.count <= 0 then
@@ -328,10 +366,12 @@ core.register_entity(VISUAL_ENTITY, {
         })
     end,
 
+    ---@param self drawers.Visual
     update_texture = function(self)
         self.object:set_properties(visual_properties(self.itemName, self.drawerType))
     end,
 
+    ---@param self drawers.Visual
     dropStack = function(self, itemStack)
         -- print warning if dropping higher stack counts than allowed
         if itemStack:get_count() > itemStack:get_stack_max() then
@@ -348,6 +388,7 @@ core.register_entity(VISUAL_ENTITY, {
         core.item_drop(itemStack, nil, dropPos)
     end,
 
+    ---@param self drawers.Visual
     dropItemOverload = function(self)
         -- drop stacks until there are no more items than allowed
         while self.count > self.maxCount do
@@ -367,6 +408,7 @@ core.register_entity(VISUAL_ENTITY, {
         end
     end,
 
+    ---@param self drawers.Visual
     setStackMaxFactor = function(self, stackMaxFactor)
         self.stackMaxFactor = stackMaxFactor
         self.maxCount = self.stackMaxFactor * self.itemStackMax
@@ -377,6 +419,7 @@ core.register_entity(VISUAL_ENTITY, {
         self:saveMetaData()
     end,
 
+    ---@param self drawers.Visual
     play_insert_sound = function(self)
         core.sound_play("gen_slide_brippy_in", {
             pos = self.object:get_pos(),
@@ -385,6 +428,7 @@ core.register_entity(VISUAL_ENTITY, {
         })
     end,
 
+    ---@param self drawers.Visual
     play_take_sound = function(self)
         core.sound_play("gen_slide_brippy_out", {
             pos = self.object:get_pos(),
@@ -393,6 +437,7 @@ core.register_entity(VISUAL_ENTITY, {
         })
     end,
 
+    ---@param self drawers.Visual
     saveMetaData = function(self)
         self.meta:set_int("count" .. self.visualId, self.count)
         self.meta:set_string("name" .. self.visualId, self.itemName)

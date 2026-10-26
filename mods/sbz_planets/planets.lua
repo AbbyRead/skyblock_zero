@@ -7,6 +7,10 @@ sbz_api.planets = {
     ring_size = 100,
 }
 
+---@param type integer Index into `sbz_api.planets.types`
+---@param radius integer
+---@return boolean has_rings
+---@return vector? angles Ring rotation (radians), only when the planet has rings
 local function has_rings(type, radius)
     local def = sbz_api.planets.types[type]
     if not def.ring_chance then return false end
@@ -15,7 +19,7 @@ local function has_rings(type, radius)
         return true, vector.new(rand:next(0, 360) * sbz_api.deg2rad, rand:next(0, 360) * sbz_api.deg2rad, 0)
         -- yes i knowww im using the radius as a seed... proabbly shouldnt xD
     end
-    return false, 0
+    return false
 end
 sbz_api.planets.has_rings = has_rings
 

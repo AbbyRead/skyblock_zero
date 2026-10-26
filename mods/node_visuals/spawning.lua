@@ -35,7 +35,7 @@ function node_visuals.find_visuals(pos, entity_name)
     entity_name = entity_name or node_visuals.DISPLAY_ENTITY
     local found = {}
     for _, obj in ipairs(core.get_objects_inside_radius(pos, SEARCH_RADIUS)) do
-        local luaobj = obj:get_luaentity()
+        local luaobj = obj:get_luaentity() --[[@as node_visuals.Display?]]
         if luaobj and luaobj.name == entity_name and luaobj.parent_pos and vector.equals(luaobj.parent_pos, pos) then
             found[#found + 1] = obj
         end
@@ -48,15 +48,17 @@ end
 ---@param param2 integer Node param2
 ---@param item_name? string Item to display
 ---@param opts? node_visuals.Opts
----@return core.ObjectRef
+---@return core.ObjectRef? obj Nil if the entity could not be added.
 function node_visuals.spawn_visual(pos, param2, item_name, opts)
     opts = opts or {}
     local offset = opts.offset or DEFAULT_OFFSET
     local spawn_pos = vector.add(pos, world_offset(param2, offset))
     local obj = core.add_entity(spawn_pos, opts.entity_name or node_visuals.DISPLAY_ENTITY, opts.staticdata)
+    if not obj then return end
     obj:set_rotation(node_visuals.get_object_rotation(node_visuals.get_facedir(param2)))
 
-    local luaobj = obj:get_luaentity()
+    local luaobj = obj:get_luaentity() --[[@as node_visuals.Display?]]
+    if not luaobj then return obj end
     luaobj.parent_pos = vector.copy(pos)
     if item_name then luaobj:set_item(item_name, opts.size or DEFAULT_SIZE) end
     return obj
@@ -99,7 +101,7 @@ end
 --
 -- Visuals are respawned, not moved: clients interpolate moved entities.
 ---@param respawn fun(pos: vector) Rebuilds the visuals for the node's new param2
----@return fun(pos: vector, node: core.Node, user: core.PlayerRef, mode: integer, new_param2: integer): boolean
+---@return fun(pos: vector, node: core.Node.get, user: core.PlayerRef, mode: integer, new_param2: integer): boolean
 function node_visuals.on_rotate(respawn)
     return function(pos, node, _, _, new_param2)
         node.param2 = new_param2

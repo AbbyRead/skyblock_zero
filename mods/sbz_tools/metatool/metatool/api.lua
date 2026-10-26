@@ -53,6 +53,7 @@ local function register_metatool_item(itemname, definition)
     core.register_craftitem(itemname, {
         description = description,
         inventory_image = texture,
+        ui_category = definition.ui_category,
         groups = groups,
         stack_max = stack_max,
         wield_image = definition.wield_image or texture,

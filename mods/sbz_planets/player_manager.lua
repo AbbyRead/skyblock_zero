@@ -13,9 +13,12 @@ core.register_globalstep(function(dtime)
             local pos = v:get_pos()
             local planets = sbz_api.planets.area:get_areas_in_area(pos - area, pos + area, true, true, true)
 
-            if next(planets) ~= nil then -- Translates to: If the amount of planets that the player is inside of isn't zero
-                local _, planet = next(planets)
-                local data = assert(core.deserialize(planet.data), "Something went horribly wrong")
+            local _, planet = next(planets)
+            if planet then -- Translates to: If the amount of planets that the player is inside of isn't zero
+                local data = assert(
+                    core.deserialize(planet.data) --[[@as sbz_planets.Data?]],
+                    "Something went horribly wrong"
+                )
                 local type = data[1]
                 local type_def = sbz_api.planets.types[type]
                 if type_def.light and not sbz_api.forced_light[v:get_player_name()] then

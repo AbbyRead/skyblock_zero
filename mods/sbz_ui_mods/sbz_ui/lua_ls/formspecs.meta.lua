@@ -1,0 +1,29 @@
+---@meta formspecs
+
+---@class IconSlotDef
+---@field inventory_location string
+---@field list_name string|nil Defaults to "main"
+---@field icon string Texture drawn above the slot
+---@field icon_size number Icon width and height, in formspec units
+---@field tooltip string|nil
+---@field expand boolean|nil
+---@field align_h string|nil
+---@field align_v string|nil
+
+---@class sbz_ui
+---@field play_click fun(player_name: string)
+---@field main_inventory fun(player: core.PlayerRef): table Main inventory list; with a theme `list_bg_hotbar`, the first N slots (N = the hotbar size) get that texture
+---@field list fun(player: core.PlayerRef, fields: flow_extras.List_fields): table `flow_extras.List` that draws the player's theme `list_bg` behind each slot, or nothing when the theme has none (an explicit `fields.bgimg` wins)
+---@field labeled fun(label: string, widget: table): table
+---@field can_give fun(player: core.PlayerRef): boolean
+---@field can_use_trash fun(player: core.PlayerRef): boolean
+---@field icon_slot fun(player: core.PlayerRef, def: IconSlotDef): table Single list slot with an icon drawn above it (for slots that never keep an item). The icon is tinted by the theme's `slot_icon_color`
+---@field trash_slot fun(player: core.PlayerRef): table Destroy-on-drop slot (an `icon_slot`)
+---@field themed_field fun(player: core.PlayerRef, def: table): table Field (`def` is a gui.Field definition) with a themed box behind it when the theme defines one
+---@field panel fun(player: core.PlayerRef, content: table): table Content on a themed box panel
+---@field hypertext fun(player: core.PlayerRef, def: table, wrap?: string): table Hypertext with the theme tags prepended
+---@field big_hypertext fun(player: core.PlayerRef, def: table): table Heading; uses the theme's `big` tag when it defines one
+---@field grid fun(widgets: table[], cols: integer, cell_size: number, opts: { rows: integer?, spacing: number? }|nil): table Fixed-column grid; blank cells of `cell_size` pad the last row (and missing rows, with `opts.rows`) so the size never changes
+---@field play_error fun(player_name: string) Low-pitched click for failures
+---@field clicking fun(handler: function): function Wraps an on_event handler so it plays the click sound first
+---@field notice_banner fun(player: core.PlayerRef, notice: string, max_w: number): table Error banner overlay (see `sbz_ui.show_error`)

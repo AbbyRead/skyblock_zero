@@ -33,8 +33,21 @@ local function link_remote(stack, pos, placer)
     core.chat_send_player(player_name, S("Jumpdrive remote linked to ") .. core.pos_to_string(pos))
 end
 
+---Parse a serialized position from item meta.
+---@param serialized string
+---@return vector? pos Nil if empty or malformed.
+local function parse_pos(serialized)
+    local pos = core.deserialize(serialized) --[[@as vector?]]
+    if type(pos) == "table" and type(pos.x) == "number" and type(pos.y) == "number" and type(pos.z) == "number" then
+        return pos
+    end
+end
+
+---@param item_meta core.ItemStackMetaRef
+---@param player_name string
+---@return vector? linked Position of the linked jumpdrive or fleet controller
 local function get_linked_pos(item_meta, player_name)
-    local linked = core.deserialize(item_meta:get_string("linked"))
+    local linked = parse_pos(item_meta:get_string("linked"))
     if not linked then
         core.chat_send_player(player_name, S("Not linked!"))
         return nil
@@ -88,7 +101,7 @@ local function set_target(item_meta, pointed_pos, placer)
     local def = core.registered_nodes[node.name]
     if not def or not def.on_receive_fields then return end
 
-    local anchor_offset = core.deserialize(item_meta:get_string("anchor_offset")) or vector.new(0, 0, 0)
+    local anchor_offset = parse_pos(item_meta:get_string("anchor_offset")) or vector.new(0, 0, 0)
     local target = vector.subtract(pointed_pos, anchor_offset)
 
     local fields = {
@@ -184,7 +197,7 @@ if has_vizlib then
         for _, player in ipairs(core.get_connected_players()) do
             if player:get_player_control().sneak and player:get_wielded_item():get_name() == "jumpdrive:remote" then
                 local item_meta = player:get_wielded_item():get_meta()
-                local linked = core.deserialize(item_meta:get_string("linked"))
+                local linked = parse_pos(item_meta:get_string("linked"))
                 if linked then
                     vizlib.draw_cube(linked, 1.0, {
                         player = player,
@@ -193,7 +206,7 @@ if has_vizlib then
                         time = highlight_delay + 0.1,
                     })
 
-                    local anchor_offset = core.deserialize(item_meta:get_string("anchor_offset"))
+                    local anchor_offset = parse_pos(item_meta:get_string("anchor_offset"))
                     if anchor_offset then
                         waypoint_ids[#waypoint_ids + 1] = sbz_api.set_waypoint(vector.add(linked, anchor_offset), {
                             name = S("Jumpdrive anchor"),
@@ -223,7 +236,7 @@ end
 
 local function update_stack_link(stack, source_pos1, source_pos2, delta)
     local item_meta = stack:get_meta()
-    local linked = core.deserialize(item_meta:get_string("linked"))
+    local linked = parse_pos(item_meta:get_string("linked"))
     if not linked or not is_in_cube(linked, source_pos1, source_pos2) then return false end
 
     local new_linked = vector.add(linked, delta)
@@ -273,6 +286,7 @@ core.register_tool("jumpdrive:remote", {
     inventory_image = "jumpdrive_remote.png",
     stack_max = 1,
 
+    ---@param user core.PlayerRef
     on_use = function(itemstack, user, pointed_thing)
         local control = user:get_player_control()
 

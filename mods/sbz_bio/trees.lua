@@ -467,8 +467,7 @@ core.register_node("sbz_bio:colorium_tree_core", {
     },
     drop = "",
     on_dig = function(pos, node, digger)
-        local item = "sbz_bio:colorium_tree_core"
-        item = ItemStack(item)
+        local item = ItemStack("sbz_bio:colorium_tree_core")
         item:get_meta():set_string("dna", core.get_meta(pos):get_string("dna"))
         item:get_meta():set_string(
             "description",
@@ -493,6 +492,7 @@ core.register_node("sbz_bio:colorium_tree_core", {
 
         core.remove_node(pos)
         core.check_for_falling(pos)
+        return true
     end,
 })
 

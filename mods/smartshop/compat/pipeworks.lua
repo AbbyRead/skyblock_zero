@@ -21,11 +21,13 @@ local function pipeworks_override(itemstring)
         tube = {
             can_insert = function(pos, node, stack, direction)
                 local obj = get_object(pos)
+                if not obj then return false end
                 local inv = obj.inv
                 return inv:room_for_item("main", stack) and stack:get_wear() == 0 and stack:is_known()
             end,
             insert_object = function(pos, node, stack, direction)
                 local obj = get_object(pos)
+                if not obj then return stack end
                 local inv = obj.inv
                 local remainder = inv:add_item("main", stack)
 

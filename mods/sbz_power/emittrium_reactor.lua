@@ -538,8 +538,9 @@ local function core_tick(pos)
         local powermeta = core.get_meta(nodes.power)
         powermeta:set_string("linked_coords", vector.to_string(pos))
         local water = nodes.coolant
+        if not water then return end -- err is set when missing
         local watermeta = core.get_meta(water)
-        local waterinv = core.deserialize(watermeta:get_string("liquid_inv"))
+        local waterinv = core.deserialize(watermeta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
         if waterinv[1].count == 0 then
 			infometa:set_string("err", S("Not enough coolant"))
             sbz_api.turn_off(pos)

@@ -1,6 +1,7 @@
 local S = core.get_translator("jumpdrive")
 
 core.register_node("jumpdrive:backbone", {
+    ui_category = "machines",
     description = S("Jumpdrive Backbone"),
 
     tiles = { "jumpdrive_backbone.png" },

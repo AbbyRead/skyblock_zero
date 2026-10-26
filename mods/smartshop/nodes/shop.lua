@@ -44,7 +44,7 @@ local smartshop_def = {
     on_rotate = function(pos, node, user, mode, new_param2)
         if not smartshop.api.is_shop(pos) then return false end
         local shop = smartshop.api.get_object(pos)
-        if not shop:is_owner(user) then return false end
+        if not shop or not shop:is_owner(user) then return false end
         node.param2 = new_param2 % 4
         core.swap_node(pos, node)
         smartshop.api.clear_entities(pos)

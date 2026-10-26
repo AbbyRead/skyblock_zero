@@ -1,10 +1,11 @@
 local S = core.get_translator("sbz_abyss")
 local E = core.formspec_escape
 
+---@return table?
 local function get_conf_def(ndef, meta, pos)
     local conf_base
     if ndef.conf then return ndef.conf end
-    conf_base = core.deserialize(meta:get_string("conf_def"), true)
+    conf_base = core.deserialize(meta:get_string("conf_def"), true) --[[@as table?]]
     if conf_base then return conf_base end
     local id = sbz_realms.get_realm_id_by_pos(pos)
     if id then
@@ -238,6 +239,7 @@ core.register_tool("sbz_abyss:conf_wand", {
     inventory_image = "conf_wand.png",
     stack_max = 1,
     groups = { disable_repair = 1, creative = 1, hidden_from_encyclopedia = 1 },
+    ---@param user core.PlayerRef
     on_use = function(itemstack, user, pointed_thing)
         local keys = user:get_player_control()
         local node = pointed_thing.under
@@ -253,6 +255,7 @@ core.register_tool("sbz_abyss:conf_wand", {
             sbz_realms.show_conf(user, node)
         end
     end,
+    ---@param user core.PlayerRef
     on_place = function(itemstack, user, pointed_thing)
         if pointed_thing.type == "node" then
             local name = user:get_player_name()

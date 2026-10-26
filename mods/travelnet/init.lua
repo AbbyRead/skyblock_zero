@@ -95,6 +95,8 @@ if core.get_modpath("mesecons_mvps") then
 end
 ]]
 if travelnet.travelnet_effect_enabled then
+    ---@class travelnet.Effect: core.Entity
+    ---@field anz_rotations integer
     core.register_entity("travelnet:effect", {
         hp_max = 1,
         physical = false,
@@ -111,6 +113,7 @@ if travelnet.travelnet_effect_enabled then
 
         anz_rotations = 0,
 
+        ---@param self travelnet.Effect
         on_step = function(self)
             -- this is supposed to be more flickering than smooth animation
             self.object:set_yaw(self.object:get_yaw() + 1)

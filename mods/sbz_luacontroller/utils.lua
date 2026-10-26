@@ -34,8 +34,8 @@ function sbz_luacs.kill_itemstacks(t)
     for k, v in pairs(t) do
         if type(v) == "table" then
             t[k] = sbz_luacs.kill_itemstacks(v)
-        elseif type(v) == "userdata" and v.to_table then
-            t[k] = v:to_table()
+        elseif type(v) == "userdata" and (v --[[@as core.ItemStack]]).to_table then
+            t[k] = (v --[[@as core.ItemStack]]):to_table()
         end
     end
     return t

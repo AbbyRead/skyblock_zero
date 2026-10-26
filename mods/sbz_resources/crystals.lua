@@ -11,14 +11,16 @@ core.register_entity("sbz_resources:warp_crystal_entity", {
         glow = 14,
         static_save = false,
     },
+    ---@param self sbz.OwnedEntity
     on_activate = function(self, staticdata, dtime_s)
-        staticdata = core.deserialize(staticdata)
+        local data = core.deserialize(staticdata) --[[@as sbz.ProjectileStatic]]
         self.object:set_armor_groups({ matter = 100, antimatter = 100 })
-        self.owner = staticdata.owner
-        self.direction = staticdata.direction
+        self.owner = data.owner
+        self.direction = data.direction
         self.object:set_acceleration(vector.new(0, -sbz_api.gravity, 0))
-        self.object:set_velocity(vector.multiply(vector.add(vector.new(30, 30, 30), staticdata.vel), self.direction))
+        self.object:set_velocity(vector.multiply(vector.add(vector.new(30, 30, 30), data.vel), self.direction))
     end,
+    ---@param self sbz.OwnedEntity
     on_punch = function(self)
         -- looks like your throwing got interrupted, teleport the owner
         if core.get_player_by_name(self.owner) then
@@ -26,12 +28,14 @@ core.register_entity("sbz_resources:warp_crystal_entity", {
         end
         self.object:remove()
     end,
+    ---@param self sbz.OwnedEntity
     on_death = function(self, killer)
         if core.get_player_by_name(self.owner) then
             core.get_player_by_name(self.owner):set_pos(self.object:get_pos())
         end
         self.object:remove()
     end,
+    ---@param self sbz.OwnedEntity
     on_step = function(self, dtime, moveresult)
         if moveresult.collides then
             local player = core.get_player_by_name(self.owner)
@@ -88,16 +92,19 @@ sbz_api.recipe.register_craft({
 })
 
 core.register_craftitem(":sbz_chem:uranium_crystal", {
+    ui_category = "elements",
     description = S("Uranium Crystal"),
     inventory_image = "uranium_crystal.png",
 })
 
 core.register_craftitem(":sbz_chem:thorium_crystal", {
+    ui_category = "elements",
     description = S("Thorium Crystal"),
     inventory_image = "thorium_crystal.png",
 })
 
 core.register_craftitem(":sbz_chem:silicon_crystal", {
+    ui_category = "elements",
     description = S("Silicon Crystal"),
     inventory_image = "silicon_crystal.png",
 })
@@ -169,20 +176,24 @@ core.register_entity("sbz_resources:shock_crystal_entity", {
         glow = 14,
         static_save = false,
     },
+    ---@param self sbz.OwnedEntity
     on_activate = function(self, staticdata, dtime_s)
-        staticdata = core.deserialize(staticdata)
+        local data = core.deserialize(staticdata) --[[@as sbz.ProjectileStatic]]
         self.object:set_armor_groups({ matter = 100, antimatter = 100 })
-        self.owner = staticdata.owner
-        self.direction = staticdata.direction
+        self.owner = data.owner
+        self.direction = data.direction
         self.object:set_acceleration(vector.new(0, -sbz_api.gravity, 0))
-        self.object:set_velocity(vector.multiply(vector.add(vector.new(30, 30, 30), staticdata.vel), self.direction))
+        self.object:set_velocity(vector.multiply(vector.add(vector.new(30, 30, 30), data.vel), self.direction))
     end,
+    ---@param self sbz.OwnedEntity
     on_punch = function(self)
         zap(self.object, self.owner)
     end,
+    ---@param self sbz.OwnedEntity
     on_death = function(self, killer)
         zap(self.object, self.owner)
     end,
+    ---@param self sbz.OwnedEntity
     on_step = function(self, dtime, moveresult)
         if moveresult.collides then
             zap(self.object, self.owner)

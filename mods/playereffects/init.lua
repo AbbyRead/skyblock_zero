@@ -45,12 +45,16 @@ do
         local string = file:read()
         io.close(file)
         if string ~= nil then
-            local savetable = core.deserialize(string)
-            playereffects.inactive_effects = savetable.inactive_effects
-            core.log("verbose", "[playereffects] playereffects.mt successfully read.")
-            core.log("verbose", "[playereffects] inactive_effects = " .. dump(playereffects.inactive_effects))
-            playereffects.last_effect_id = savetable.last_effect_id
-            core.log("verbose", "[playereffects] last_effect_id = " .. dump(playereffects.last_effect_id))
+            local savetable = core.deserialize(string) --[[@as playereffects.SaveData?]]
+            if savetable then
+                playereffects.inactive_effects = savetable.inactive_effects
+                core.log("verbose", "[playereffects] playereffects.mt successfully read.")
+                core.log("verbose", "[playereffects] inactive_effects = " .. dump(playereffects.inactive_effects))
+                playereffects.last_effect_id = savetable.last_effect_id
+                core.log("verbose", "[playereffects] last_effect_id = " .. dump(playereffects.last_effect_id))
+            else
+                core.log("error", "[playereffects] could not parse playereffects.mt")
+            end
         end
     end
 end
@@ -275,8 +279,8 @@ function playereffects.cancel_effect(effect_id)
         local player = core.get_player_by_name(effect.playername)
         local hudinfo = playereffects.hudinfos[effect.playername][effect_id]
         if hudinfo ~= nil then
-            if hudinfo.text_id ~= nil then player:hud_remove(hudinfo.text_id) end
-            if hudinfo.icon_id ~= nil then player:hud_remove(hudinfo.icon_id) end
+            if player and hudinfo.text_id ~= nil then player:hud_remove(hudinfo.text_id) end
+            if player and hudinfo.icon_id ~= nil then player:hud_remove(hudinfo.icon_id) end
             playereffects.hudinfos[effect.playername][effect_id] = nil
         end
         playereffects.effect_types[effect.effect_type_id].cancel(effect, player)

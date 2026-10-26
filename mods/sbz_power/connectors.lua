@@ -3,6 +3,7 @@ local S = core.get_translator("sbz_power")
 local hash = core.hash_node_position
 
 core.register_node("sbz_power:connector_off", {
+    ui_category = "cables",
     description = S("Connector"),
     sounds = sbz_audio.matter(),
     drawtype = "nodebox",
@@ -97,7 +98,7 @@ core.register_node("sbz_power:connector_on", {
         seen[hash(pos)] = true
         local self_dir = vector.copy(core.wallmounted_to_dir(node.param2))
         if self_dir + dir == vector.zero() or self_dir - dir == vector.zero() then
-            local new_network = sbz_api.assemble_network(pos + dir, seen, parent_net_id)
+            local new_network = sbz_api.assemble_network(pos + dir, seen, parent_net_id) --[[@as table]]
             for k, val in pairs(new_network) do
                 if type(val) ~= "table" and k ~= "dirty" then
                     if k == "battery_capacity" then

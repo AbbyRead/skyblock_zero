@@ -25,7 +25,7 @@ core.register_node("jumpdrive:fleet_controller", {
         local meta = core.get_meta(pos)
         -- owner of fleet_controller
         meta:set_string("owner", placer:get_player_name() or "")
-        jumpdrive.fleet.update_formspec(meta, pos)
+        jumpdrive.fleet.update_formspec(meta)
     end,
 
     on_construct = function(pos)
@@ -44,7 +44,7 @@ core.register_node("jumpdrive:fleet_controller", {
         local inv = meta:get_inventory()
         inv:set_size("main", 8)
 
-        jumpdrive.fleet.update_formspec(meta, pos)
+        jumpdrive.fleet.update_formspec(meta)
     end,
 
     can_dig = function(pos, player)
@@ -67,13 +67,13 @@ core.register_node("jumpdrive:fleet_controller", {
 
         if fields.read_book then
             jumpdrive.read_from_book(pos)
-            jumpdrive.fleet.update_formspec(meta, pos)
+            jumpdrive.fleet.update_formspec(meta)
             return
         end
 
         if fields.reset then
             jumpdrive.reset_coordinates(pos)
-            jumpdrive.fleet.update_formspec(meta, pos)
+            jumpdrive.fleet.update_formspec(meta)
             return
         end
 
@@ -92,7 +92,7 @@ core.register_node("jumpdrive:fleet_controller", {
         meta:set_int("x", jumpdrive.sanitize_coord(x))
         meta:set_int("y", jumpdrive.sanitize_coord(y))
         meta:set_int("z", jumpdrive.sanitize_coord(z))
-        jumpdrive.fleet.update_formspec(meta, pos)
+        jumpdrive.fleet.update_formspec(meta)
 
         local t0 = core.get_us_time()
         local engines_pos_list = jumpdrive.fleet.find_engines(pos)
@@ -113,14 +113,14 @@ core.register_node("jumpdrive:fleet_controller", {
         if fields.jump then
             local ok, msg = jumpdrive.fleet.check_overlaps(pos, targetPos, engines_pos_list)
             if not ok then
-                core.chat_send_player(sender:get_player_name(), msg)
+                core.chat_send_player(sender:get_player_name(), tostring(msg))
                 return
             end
 
             meta:set_int("active", 1)
             meta:set_int("jump_index", 1)
             meta:set_string("jump_list", core.serialize(engines_pos_list))
-            jumpdrive.fleet.update_formspec(meta, pos)
+            jumpdrive.fleet.update_formspec(meta)
 
             local timer = core.get_node_timer(pos)
             timer:start(2.0)
@@ -130,7 +130,7 @@ core.register_node("jumpdrive:fleet_controller", {
             meta:set_int("active", 0)
             local timer = core.get_node_timer(pos)
             timer:stop()
-            jumpdrive.fleet.update_formspec(meta, pos)
+            jumpdrive.fleet.update_formspec(meta)
         end
 
         if fields.show then
@@ -144,7 +144,7 @@ core.register_node("jumpdrive:fleet_controller", {
 
             local ok, msg = jumpdrive.fleet.check_overlaps(pos, targetPos, engines_pos_list)
             if not ok then
-                core.chat_send_player(playername, msg)
+                core.chat_send_player(playername, tostring(msg))
             end
 
             local index = 1
@@ -209,13 +209,13 @@ core.register_node("jumpdrive:fleet_controller", {
             if success then
                 if not is_last then
                     meta:set_int("jump_index", jump_index + 1)
-                    jumpdrive.fleet.update_formspec(meta, pos)
+                    jumpdrive.fleet.update_formspec(meta)
 
                     local timer = core.get_node_timer(pos)
                     timer:start(2.0)
                 else
                     meta:set_int("active", 0)
-                    jumpdrive.fleet.update_formspec(meta, pos)
+                    jumpdrive.fleet.update_formspec(meta)
                 end
                 if playername then
                     local time_millis = math.floor(msg / 1000)
@@ -223,13 +223,13 @@ core.register_node("jumpdrive:fleet_controller", {
                 end
             else
                 meta:set_int("active", 0)
-                jumpdrive.fleet.update_formspec(meta, pos)
+                jumpdrive.fleet.update_formspec(meta)
                 meta:set_string("infotext", S("Engine @1 failed with: @2", core.pos_to_string(node_pos), msg))
-                if playername then core.chat_send_player(playername, msg) end
+                if playername then core.chat_send_player(playername, tostring(msg)) end
             end
         else
             meta:set_int("active", 0)
-            jumpdrive.fleet.update_formspec(meta, pos)
+            jumpdrive.fleet.update_formspec(meta)
         end
     end,
 })

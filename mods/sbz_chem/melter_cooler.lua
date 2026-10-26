@@ -112,7 +112,7 @@ listring[]
                 return 0
             end
 
-            local lqinv = core.deserialize(meta:get_string("liquid_inv"))
+            local lqinv = core.deserialize(meta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
             local slot = lqinv[1]
             --reset type if empty so it can be used with multi fluids
             if slot.count <= 0 then 
@@ -227,7 +227,7 @@ listring[]
             meta:set_string("infotext", S("Not enough power"))
             return power_needed, false
         else
-            local lqinv = core.deserialize(meta:get_string("liquid_inv"))
+            local lqinv = core.deserialize(meta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
 
             local slot = lqinv[1]
 

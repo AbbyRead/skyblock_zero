@@ -71,6 +71,7 @@ do -- Burner recipe scope
 end
 
 core.register_node("sbz_bio:airlock", {
+    ui_category = "machines",
     description = S("Airlock"),
     drawtype = "glasslike",
     tiles = { { name = "airlock.png^[opacity:192", animation = { type = "vertical_frames", length = 0.25 } } },

@@ -42,7 +42,7 @@ jumpdrive.simulate_jump = function(pos, player, show_marker)
     end
 
     -- load chunk
-    core.get_voxel_manip():read_from_map(target_pos1, target_pos2)
+    local manip = core.get_voxel_manip():read_from_map(target_pos1, target_pos2)
 
     if show_marker and has_vizlib then
         vizlib.draw_cube(targetPos, radius + 0.5, { color = "#ff0000" })
@@ -91,7 +91,7 @@ jumpdrive.simulate_jump = function(pos, player, show_marker)
         success = false
     end
 
-    local power_req = jumpdrive.calculate_power(radius, distance, pos, targetPos)
+    local power_req = jumpdrive.calculate_power(radius, distance)
     local powerstorage = meta:get_int("power")
     -- now... attempt to get power from network
     local usable_power = powerstorage
@@ -134,7 +134,7 @@ jumpdrive.execute_jump = function(pos, player)
     local targetPos = jumpdrive.get_meta_pos(pos)
 
     local distance = vector.distance(pos, targetPos)
-    local power_req = jumpdrive.calculate_power(radius, distance, pos, targetPos)
+    local power_req = jumpdrive.calculate_power(radius, distance)
 
     local radius_vector = { x = radius, y = radius, z = radius }
     local source_pos1 = vector.subtract(pos, radius_vector)

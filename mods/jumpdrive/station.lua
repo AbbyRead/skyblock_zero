@@ -1,6 +1,7 @@
 local S = core.get_translator("jumpdrive")
 
 core.register_node("jumpdrive:station", {
+    ui_category = "machines",
     description = S("Jumpdrive Station"),
     tiles = {
         "jumpdrive_station.png",

@@ -52,6 +52,13 @@ local function get_perpendiculars(dir)
     return perp, vector.cross(dir, perp)
 end
 
+---@param meta core.MetaDataRef
+---@return sbz_meteorites.Counts
+local function get_counts(meta)
+    return core.deserialize(meta:get_string("counts")) --[[@as sbz_meteorites.Counts?]] or {}
+end
+
+---@param counts sbz_meteorites.Counts?
 local function get_meteorite_maker_formspec(pos, meta, counts)
     local discard_button = ""
     local choose_type = ""
@@ -116,6 +123,14 @@ end
 local power_consume = 800
 local power_consume_when_holding_meteorite = 80
 
+---@class sbz.EmergingMeteorite.static
+---@field type string
+---@field origin vector
+
+---@class sbz.EmergingMeteorite: core.Entity
+---@field type string Meteorite type, also the texture prefix.
+---@field origin vector Where it was launched from.
+
 core.register_entity("sbz_meteorites:emerging_meteorite", {
     initial_properties = {
         visual = "cube",
@@ -125,17 +140,19 @@ core.register_entity("sbz_meteorites:emerging_meteorite", {
         physical = false,
         static_save = false,
     },
+    ---@param self sbz.EmergingMeteorite
     on_activate = function(self, staticdata, dtime)
         self.object:set_rotation(vector.new(math.random() * 2, math.random(), math.random() * 2) * math.pi)
-        staticdata = core.deserialize(staticdata) -- why does the engine make me do this crap? xd
+        local data = core.deserialize(staticdata) --[[@as sbz.EmergingMeteorite.static]]
 
-        self.type = staticdata.type
-        self.origin = staticdata.origin
+        self.type = data.type
+        self.origin = data.origin
 
         local texture = self.type .. ".png^meteorite.png"
         self.object:set_properties({ textures = { texture, texture, texture, texture, texture, texture } })
         self.object:set_armor_groups({ no_move = 1, matter = 100 })
     end,
+    ---@param self sbz.EmergingMeteorite
     on_punch = function(self)
         self.object:remove()
     end,
@@ -161,7 +178,7 @@ end
 local function cancel_meteorite(pos, meta, param2)
     local dir = -core.wallmounted_to_dir(param2)
     local center_pos = pos + dir * 4
-    local counts = core.deserialize(meta:get_string("counts"))
+    local counts = get_counts(meta)
     for item, v in pairs(counts) do
         local items = split_stack_to_correct_items(ItemStack(item .. " " .. v.current))
         for k, v in pairs(items) do
@@ -173,7 +190,7 @@ local function cancel_meteorite(pos, meta, param2)
     meta:set_string("infotext", "")
     local entities = core.get_objects_inside_radius(center_pos, 1)
     for k, v in pairs(entities) do
-        local luaentity = v:get_luaentity()
+        local luaentity = v:get_luaentity() --[[@as sbz.EmergingMeteorite?]]
         if luaentity and luaentity.name == "sbz_meteorites:emerging_meteorite" and luaentity.origin
             and core.hash_node_position(luaentity.origin) == core.hash_node_position(pos) then
             v:remove()
@@ -197,7 +214,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
             local old_center = pos + -core.wallmounted_to_dir(node.param2) * 4
             local entities = core.get_objects_inside_radius(old_center, 1)
             for k, v in pairs(entities) do
-                local le = v:get_luaentity()
+                local le = v:get_luaentity() --[[@as sbz.EmergingMeteorite?]]
                 if le and le.name == "sbz_meteorites:emerging_meteorite" and le.origin
                     and core.hash_node_position(le.origin) == core.hash_node_position(pos) then
                     v:remove()
@@ -219,7 +236,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
     on_destruct = function(pos)
         local meta = core.get_meta(pos)
         if meta:get_string("type") ~= "" then
-            local counts = core.deserialize(meta:get_string("counts"))
+            local counts = get_counts(meta)
             for item, c in pairs(counts) do
                 local items = split_stack_to_correct_items(ItemStack(item .. " " .. c.current))
                 for k, v in pairs(items) do
@@ -228,7 +245,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
             end
             local entities = core.get_objects_inside_radius(pos, 10)
             for k, v in pairs(entities) do
-                local le = v:get_luaentity()
+                local le = v:get_luaentity() --[[@as sbz.EmergingMeteorite?]]
                 if le and le.name == "sbz_meteorites:emerging_meteorite" and le.origin
                     and core.hash_node_position(le.origin) == core.hash_node_position(pos) then
                     v:remove()
@@ -289,7 +306,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
         local our_meteorite = nil
 
         for k, v in pairs(entities) do
-            local luaentity = v:get_luaentity()
+            local luaentity = v:get_luaentity() --[[@as sbz.EmergingMeteorite?]]
             if luaentity and luaentity.name == "sbz_meteorites:emerging_meteorite" then
                 if luaentity.origin and core.hash_node_position(luaentity.origin) == core.hash_node_position(pos) then
                     our_meteorite = v
@@ -313,7 +330,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
             end
         end
 
-        local counts = core.deserialize(meta:get_string("counts"))
+        local counts = get_counts(meta)
 
         local sum_max = 0
         local sum_current = 0
@@ -423,7 +440,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
 
         meta:set_string(
             "formspec",
-            get_meteorite_maker_formspec(pos, meta, core.deserialize(meta:get_string("counts")))
+            get_meteorite_maker_formspec(pos, meta, get_counts(meta))
         )
     end,
     output_inv = "main",

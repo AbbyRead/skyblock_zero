@@ -11,10 +11,13 @@ core.register_privilege("creative", {
 
 -- Override the engine's creative mode function
 local old_is_creative_enabled = core.is_creative_enabled
-function core.is_creative_enabled(player_name)
-    if player_name == "" then return old_is_creative_enabled(player_name) end
-    return core.check_player_privs(player_name, { creative = true }) or core.settings:get_bool("creative_mode") or old_is_creative_enabled(name)
+---@param player_name string?
+---@return boolean
+local function is_creative_enabled(player_name)
+    if not player_name or player_name == "" then return old_is_creative_enabled(player_name) end
+    return core.check_player_privs(player_name, { creative = true }) or core.settings:get_bool("creative_mode") or old_is_creative_enabled(player_name)
 end
+core.is_creative_enabled = is_creative_enabled
 
 -- For backwards compatibility:
 function creative.is_enabled_for(player_name)

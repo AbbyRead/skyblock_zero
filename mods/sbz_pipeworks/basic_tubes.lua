@@ -186,6 +186,7 @@ do -- Low Priority Tube recipe scope
 end
 
 core.register_node("pipeworks:one_way_tube", {
+    ui_category = "tubes",
     description = S("One-Way Tube"),
     sounds = sbz_audio.glass(),
     tiles = {

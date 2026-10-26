@@ -85,6 +85,7 @@ drawers.register_drawer_upgrade("drawers:infinite_upgrade", {
 })
 
 core.register_craftitem("drawers:upgrade_template", {
+    ui_category = "upgrades",
     description = S("Drawer Upgrade Template"),
     inventory_image = "drawers_upgrade_template.png",
 })

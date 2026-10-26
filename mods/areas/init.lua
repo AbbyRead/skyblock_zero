@@ -2,6 +2,7 @@
 -- Based on node_ownership
 -- License: LGPLv2+
 
+---@class areas
 areas = {}
 
 areas.factions_available = core.get_modpath("playerfactions") and true

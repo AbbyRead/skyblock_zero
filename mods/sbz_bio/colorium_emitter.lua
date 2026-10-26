@@ -53,6 +53,7 @@ end
 core.register_node(
     "sbz_bio:colorium_emitter",
     unifieddyes.def({
+        ui_category = "machines",
         description = S("Colorium Emitter"),
         tiles = { "colorium_emitter.png" },
         groups = { unbreakable = 1, transparent = 1, matter = 1, level = 2 },

@@ -152,8 +152,8 @@ local function calculate_base_damage(node_pos, object_pos, strength)
     local shielding = 0
     local dist = vector.distance(node_pos, object_pos)
 
-    for ray_pos in Raycast(node_pos, vector.multiply(vector.direction(node_pos, object_pos), dist), false, false) do
-        ray_pos = ray_pos.under
+    for pointed in Raycast(node_pos, vector.multiply(vector.direction(node_pos, object_pos), dist), false, false) do
+        local ray_pos = pointed.under
         local shield_name = core.get_node(ray_pos).name
         shielding = shielding + node_radiation_resistance(shield_name) * 0.025
     end

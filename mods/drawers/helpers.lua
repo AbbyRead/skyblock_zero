@@ -43,7 +43,7 @@ function drawers.update_drawer_upgrades(pos)
     local storagePercent = 100
 
     -- get info of all upgrades
-    local inventory = core.get_meta(pos):get_inventory():get_list("upgrades")
+    local inventory = core.get_meta(pos):get_inventory():get_list("upgrades") or {}
     for _, itemStack in pairs(inventory) do
         local iname = itemStack:get_name()
         local idef = core.registered_items[iname]

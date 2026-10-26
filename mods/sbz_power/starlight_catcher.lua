@@ -30,6 +30,7 @@ local remove_nets = function(pos)
 end
 
 core.register_node("sbz_power:starlight_catcher", {
+    ui_category = "machines",
     description = S("Starlight Catcher"),
     sounds = sbz_audio.matter(),
     info_extra = S(

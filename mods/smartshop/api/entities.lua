@@ -16,7 +16,7 @@ function api.get_entities(pos)
     local objects = {}
 
     for _, obj in ipairs(get_objects_in_area(v_sub(pos, 0.5), v_add(pos, 0.5))) do
-        local ent = obj:get_luaentity()
+        local ent = obj:get_luaentity() --[[@as smartshop.Entity?]]
         if ent and ent.name:sub(1, 10) == "smartshop:" then
             local ent_pos = ent.pos
             if not ent_pos then
@@ -42,7 +42,7 @@ function api.iterate_entities(pos)
 
             if not obj then return end
 
-            local ent = obj:get_luaentity()
+            local ent = obj:get_luaentity() --[[@as smartshop.Entity?]]
 
             if ent and ent.name:sub(1, 10) == "smartshop:" then
                 local ent_pos = ent.pos
@@ -58,7 +58,7 @@ end
 
 function api.clear_entities(pos)
     for _, obj in ipairs(get_objects_in_area(v_sub(pos, 0.5), v_add(pos, 0.5))) do
-        local ent = obj:get_luaentity()
+        local ent = obj:get_luaentity() --[[@as smartshop.Entity?]]
 
         if ent then
             local ent_pos = ent.pos

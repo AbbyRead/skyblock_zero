@@ -1,0 +1,16 @@
+{
+    "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+    "runtime.version": "LuaJIT",
+    "workspace.checkThirdParty": false,
+    "workspace.library": [
+        "../../../third_party/luanti_lsp_defs/library",
+        "../../../lua_ls",
+        "../support/flow",
+        "../support/flow_extras",
+        "../support/formspec_ast",
+        "../support/hud_fs",
+        "../../fakelib",
+        "../../hudbars",
+        "../../sbz_base"
+    ]
+}

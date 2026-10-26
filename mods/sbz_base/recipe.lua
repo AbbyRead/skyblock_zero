@@ -32,7 +32,7 @@ function sbz_api.recipe.register_craft_type(def)
     end
     reg_crafts_by_type[def.type] = {}
     reg_craft_types[def.type] = def
-    unified_inventory.register_craft_type(def.type, def)
+    sbz_ui.register_craft_type(def.type, def)
 end
 
 function sbz_api.recipe.register_craft(def)
@@ -44,7 +44,7 @@ function sbz_api.recipe.register_craft(def)
     -- i know i know its a HACK: - it allows for registering crafts for craft types which haven't loaded in yet
     core.after(0, function()
         table.insert(reg_crafts, def)
-        unified_inventory.register_craft(def)
+        sbz_ui.register_craft(def)
 
         local type = def.type
         local craft_def = reg_craft_types[type]
@@ -96,7 +96,7 @@ end
 --- Decremented is simply the input items if recipe is not of type single
 --- and decremented is only for one count, not multiple, if that makes sense
 --- Count is how many times it can do the recipe
----@return ItemStack?, integer?, integer|ItemStack[]?, integer?
+---@return core.ItemStack?, integer?, integer|core.ItemStack[]?, integer?
 function sbz_api.recipe.resolve_craft(item_or_list, type, is_list)
     local craft_def = reg_craft_types[type]
     assert(craft_def, type .. " is not a valid craft type")

@@ -17,7 +17,7 @@ jumpdrive.logic_effector = function(pos, msg, from_pos)
     local targetPos = jumpdrive.get_meta_pos(pos)
 
     local distance = vector.distance(pos, targetPos)
-    local power_req = jumpdrive.calculate_power(radius, distance, pos, targetPos)
+    local power_req = jumpdrive.calculate_power(radius, distance)
 
     if msg.command == "get" then
         notify({

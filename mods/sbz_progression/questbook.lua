@@ -122,11 +122,27 @@ function is_quest_available(player_name, quest_id)
     return true
 end
 
+-- Positional formspec pieces. Box, field and table styling comes from the
+-- player's formspec prepend; hypertext needs its tags passed explicitly.
+local function hypertext_element(prepend, x, y, w, h, text)
+    -- Escape "%" in the prepend only: callers pass "%s" placeholders in text
+    local tagged = prepend:gsub("%%", "%%%%") .. text
+    return ("hypertext[%s,%s;%s,%s;;%s]"):format(x, y, w, h, core.formspec_escape(tagged))
+end
+
+local function search_field(player, x, y, w, h, name, default)
+    local backdrop = ""
+    local box_color = sbz_ui.get_theme_colors(player).box
+    if box_color then
+        backdrop = ("box[%s,%s;%s,%s;%s]style[%s;border=false]"):format(x, y, w, h, box_color, name)
+    end
+    return backdrop .. ("field[%s,%s;%s,%s;%s;;%s]"):format(x, y, w, h, name, core.formspec_escape(default))
+end
+
 -- Function to create the formspec
 local function get_questbook_formspec(selected_quest_index, player_name, quests_to_show, search_text)
     local player_ref = core.get_player_by_name(player_name)
     if not player_ref then return "" end
-    sbz_ui.set_player(player_ref)
 
     local lang = player_lang(player_name)
 
@@ -145,7 +161,9 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
     local default_indent = "1"
     if search_text ~= "" then default_indent = "0" end
 
-    local pal = sbz_ui.get_theme().palette or sbz_api.default_palette
+    local theme = sbz_ui.get_theme(player_ref)
+    local pal = theme.palette or sbz_ui.default_palette
+    local prepend = sbz_ui.get_hypertext_prepend(player_ref, theme, sbz_ui.get_theme_config(player_ref))
 
     local creative_mode = core.settings:get_bool("creative_mode")
         or core.get_player_privs(player_name).creative
@@ -199,45 +217,40 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
     ---@diagnostic disable-next-line: cast-local-type
     quest_list = table.concat(quest_list, ",")
 
-    local table_style = sbz_api.get_font_style(sbz_ui.get_player_and_theme_and_config())
-    if table_style ~= "" then table_style = ("style_type[table%s]"):format(table_style) end
-
     local formspec = ([[
-        formspec_version[7]
-        size[17.25,12.8]
-        padding[0.01,0.01]
-        %s
-        tablecolumns[color;tree,width=0.5;text;text]
-        %s
-        %s
-        table[0.2,0.7;5.6,11.3;quest_list;%s;%s]
-        field_close_on_enter[search;false]
-        %s
-        image_button[5.25,12;0.5,0.5;ui_search_icon.png;dummybutton;]
-        image_button[5.75,12;0.5,0.5;ui_reset_icon.png;search_reset;]
+formspec_version[7]
+size[17.25,12.8]
+padding[0.01,0.01]
+%s
+tablecolumns[color;tree,width=0.5;text;text]
+%s
+table[0.2,0.7;5.6,11.3;quest_list;%s;%s]
+field_close_on_enter[search;false]
+%s
+image_button[5.25,12;0.5,0.5;ui_search_icon.png;dummybutton;]
+image_button[5.75,12;0.5,0.5;ui_reset_icon.png;search_reset;]
 
-		button[5.25,0.35;0.3,0.3;font_add;+]
-		button[5.55,0.35;0.3,0.3;font_sub;-]
-		tooltip[font_add;%s]
-		tooltip[font_sub;%s]
+button[5.25,0.35;0.3,0.3;font_add;+]
+button[5.55,0.35;0.3,0.3;font_sub;-]
+tooltip[font_add;%s]
+tooltip[font_sub;%s]
 ]]):format(
-        sbz_ui.hypertext(
+        hypertext_element(
+            prepend,
             0.3,
             0.25,
             5.6,
             0.5,
-            "",
-            S("Quest List (✓ @1 / ► @2 / ✕ @3)", completed_count, available_count, quest_count - completed_count)
+            S("Stats: ✓@1  ►@2  ✕@3", completed_count, available_count, quest_count - completed_count)
         ),
-        sbz_ui.box_shadow(0.2, 0.7, 5.6, 11.3, 2),
-        table_style,
+        "box[0.2,0.7;5.6,11.3;]",
         quest_list,
         selected_quest_index,
-        sbz_ui.field(0.2, 12, 5.25, 0.5, "search", "", search_text),
+        search_field(player_ref, 0.2, 12, 5.25, 0.5, "search", search_text),
         core.formspec_escape(S("Makes font larger")),
         core.formspec_escape(S("Makes font smaller"))
     )
-    formspec = formspec .. sbz_ui.box(5.85, 0.2, 11.2, 11.8)
+    formspec = formspec .. ("box[%s,%s;%s,%s;]"):format(5.85, 0.2, 11.2, 11.8) -- (x, y, w, h)
 
     local font_size = player_ref:get_meta():get_int("font_size")
     if font_size == 0 then font_size = 16 end -- the default font size according to some undocumented C++ luanti code
@@ -250,13 +263,13 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
     %s
     label[7.35,12.25;%s]
     ]]):format(
-        sbz_ui.big_hypertext(6, 0.3, 100, 100, "", "%s"),
-        sbz_ui.hypertext(
+        hypertext_element(prepend, 6, 0.3, 100, 100, "%s"),
+        hypertext_element(
+            prepend,
             6.1,
             1.3,
             10.8,
             10.3,
-            "",
             ("<global size=%s><tag name=dash color=%s>%%s"):format(font_size, pal.bright_orange)
         ),
         "%s"
@@ -333,7 +346,6 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
         to_player = player_name,
         gain = 1,
     })
-    sbz_ui.del_player()
 
     return formspec
 end
@@ -411,6 +423,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 end)
 
 core.register_craftitem("sbz_progression:questbook", {
+    ui_category = "tools",
     description = S("Quest Book"),
     inventory_image = "questbook.png",
     stack_max = 1,

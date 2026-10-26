@@ -26,11 +26,18 @@ else
         return text
     end
     core.log = print
-    function string.trim(str)
+    ---@param str string
+    ---@return string
+    local function trim(str)
         return (str:gsub("^%s*(.-)%s*$", "%1"))
     end
+    string.trim = trim
     -- Mostly copied from https://stackoverflow.com/a/26367080
-    function table.copy(obj, s)
+    ---@generic T
+    ---@param obj T
+    ---@param s? table Already copied tables.
+    ---@return T
+    local function copy(obj, s)
         if type(obj) ~= 'table' then return obj end
         if s and s[obj] ~= nil then return s[obj] end
         s = s or {}
@@ -39,6 +46,7 @@ else
         for k, v in pairs(obj) do res[table.copy(k, s)] = table.copy(v, s) end
         return res
     end
+    table.copy = copy
     formspec_ast.core = core
 end
 

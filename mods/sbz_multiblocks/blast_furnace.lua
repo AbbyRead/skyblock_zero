@@ -316,7 +316,7 @@ core.register_node(
                     end
                 end
             end
-            if not out or out:is_empty() then return false end
+            if not out or out:is_empty() or not cost then return false end
             -- S M E L T, TODO: yeah i'm sure this can be easily optimized but ehh a for loop "woorks"
             for i = 1, efficiency do
                 if
@@ -420,6 +420,7 @@ core.register_node(
 core.register_node(
     "sbz_multiblocks:blast_furnace_heater",
     ud({
+        ui_category = "machines",
         description = S("Blast Furnace Heater"),
         sounds = sbz_audio.machine(),
         heater_power_use = 5,

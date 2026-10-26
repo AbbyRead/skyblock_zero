@@ -29,7 +29,7 @@ local quest_files = {
 --- So sbz_api.quests_from_file_md
 ---@deprecated
 function sbz_api.quests_from_file(path)
-    table.foreach(assert(loadfile(path))(), sbz_api.register_quest, true)
+    sbz_api.for_each(assert(loadfile(path))(), sbz_api.register_quest, true)
 end
 
 -- Parses a markdown file and returns the quest list, or nil if the file doesn't exist.
@@ -46,11 +46,11 @@ local t0 = core.get_us_time()
 
 -- Load the canonical English files first.
 -- These establish all quest IDs — every other language patches on top of this.
-table.foreach(quest_files, function(name)
+sbz_api.for_each(quest_files, function(name)
     local path = modpath .. "/quests/en/" .. name .. ".md"
     local qdata = parse_md_file(path)
     assert(qdata, "[sbz_progression] Missing required English quest file: " .. path)
-    table.foreach(qdata, sbz_api.register_quest, true)
+    sbz_api.for_each(qdata, sbz_api.register_quest, true)
 end, true)
 
 -- The Credits quest is hardcoded so that developer names and quotes can be

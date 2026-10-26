@@ -1,6 +1,7 @@
 local S = core.get_translator("sbz_runes")
 
 core.register_craftitem("sbz_runes:meteoric_rune", {
+    ui_category = "weird",
     description = S("¤ Meteoric Rune\n") .. core.colorize(
         "#00FFFF",
         S("Cosmetic: Surrounds you with meteorite particles.")
@@ -11,6 +12,7 @@ core.register_craftitem("sbz_runes:meteoric_rune", {
 })
 
 core.register_craftitem("sbz_runes:core_rune", {
+    ui_category = "weird",
     description = S("¤ Core Rune\n") .. core.colorize(
         "#00FFFF",
         S("Cosmetic: Surrounds you with core particles like The Core.")
@@ -21,6 +23,7 @@ core.register_craftitem("sbz_runes:core_rune", {
 })
 
 core.register_craftitem("sbz_runes:firework_rune", {
+    ui_category = "weird",
     description = S("¤ Firework Rune\n") .. core.colorize(
         "#00FFFF",
         S("Cosmetic: Occasionally fires off firework rockets on it's own.")
@@ -31,6 +34,7 @@ core.register_craftitem("sbz_runes:firework_rune", {
 })
 
 core.register_craftitem("sbz_runes:halo_rune", {
+    ui_category = "weird",
     description = S("¤ Halo Rune\n")
         .. core.colorize("#00FFFF", S("Cosmetic: A divine ring of light floats above you."))
         .. "\n"
@@ -41,6 +45,7 @@ core.register_craftitem("sbz_runes:halo_rune", {
 })
 
 core.register_craftitem("sbz_runes:singularity_rune", {
+    ui_category = "weird",
     description = S("¤ Singularity Rune\n")
         .. core.colorize("#00FFFF", S("Cosmetic: Reality bends around you."))
         .. "\n"

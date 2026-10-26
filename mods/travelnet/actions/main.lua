@@ -6,7 +6,7 @@ travelnet.actions = {}
 
 function travelnet.actions.navigate_page(node_info, fields, _)
     local page = 1
-    local network = travelnet.get_network(node_info.props.owner_name, node_info.props.station_network)
+    local network = travelnet.get_network(node_info.props.owner_name, node_info.props.station_network) or {}
     local station_count = 0
     for _ in pairs(network) do
         station_count = station_count + 1

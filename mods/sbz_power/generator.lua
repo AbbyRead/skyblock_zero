@@ -277,7 +277,7 @@ core.register_node("sbz_power:solid_charged_field", {
             max_hear_distance = 32,
             pos = pos,
         })
-        core.node_dig(pos, node, digger)
+        return core.node_dig(pos, node, digger)
     end,
 })
 

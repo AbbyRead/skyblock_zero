@@ -330,7 +330,7 @@
 ---Options for the scrollbars that follow it. Invisible.
 ---@class flow.Widget.ScrollbarOptions: flow.NodeBase
 ---@field type? "scrollbaroptions"
----@field opts table<string, string> Option names and values.
+---@field opts table<string, string|number> Option names and values; values are converted with `tostring`.
 
 ---Give keyboard focus to the element called `name`. Place before it.
 ---@class flow.Widget.SetFocus: flow.NodeBase
@@ -380,7 +380,7 @@
 ---Appearance of the table that follows it. Invisible.
 ---@class flow.Widget.TableOptions: flow.NodeBase
 ---@field type? "tableoptions"
----@field opts table<string, string> Option names and values.
+---@field opts table<string, string|number> Option names and values; values are converted with `tostring`.
 
 ---Multi-line text input. Read-only text if `name` is unset.
 ---@class flow.Widget.Textarea: flow.NodeBase

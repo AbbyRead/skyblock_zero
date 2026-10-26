@@ -2,6 +2,7 @@ local S = core.get_translator("sbz_pipeworks")
 
 local max_entity_id = 1000000000000 -- If you need more, there's a problem with your code
 
+---@class pipeworks.LuaEntitySystem
 local luaentity = {}
 pipeworks.luaentity = luaentity
 
@@ -14,11 +15,13 @@ local function read_file()
     local t = f:read("*all")
     f:close()
     if t == "" or t == nil then return {} end
-    return core.deserialize(t) or {}
+    return core.deserialize(t) --[[@as table<integer, pipeworks.LuaEntity>?]] or {}
 end
 
+---@param tbl table<integer, pipeworks.LuaEntity>
 local function write_file(tbl)
-    local f = io.open(filename, "w")
+    local f, err = io.open(filename, "w")
+    assert(f, err)
     f:write(core.serialize(tbl))
     f:close()
 end
@@ -162,6 +165,7 @@ local entitydef_default = {
         local object = core.add_entity(entity_pos, entity.name)
         if not object then return end
         local ent = object:get_luaentity()
+        ---@cast ent pipeworks.AttachedEntity
         ent:from_data(entity.data)
         ent.parent_id = self._id
         ent.attached_id = index
@@ -269,6 +273,10 @@ end
 --	 return luaentity.registered_entities[entity.name]
 -- end
 
+---Returns nil when entities are not loaded yet; a blank entity is then created later.
+---@param pos vector
+---@param name string
+---@return pipeworks.LuaEntity?
 function luaentity.add_entity(pos, name)
     if not luaentity.entities then
         core.after(0, luaentity.add_entity, vector.new(pos), name)
@@ -301,12 +309,15 @@ function luaentity.add_entity(pos, name)
 end
 
 -- todo: check if remove in get_staticdata works
+---@param self pipeworks.AttachedEntity
 function luaentity.get_staticdata(self)
-    local parent = luaentity.entities[self.parent_id]
+    local parent = luaentity.entities and luaentity.entities[self.parent_id]
     if parent and parent._remove_attached then parent:_remove_attached(self.attached_id) end
     return "toremove"
 end
 
+---@param self pipeworks.AttachedEntity
+---@param staticdata string
 function luaentity.on_activate(self, staticdata)
     if staticdata == "toremove" then self.object:remove() end
 end
@@ -331,10 +342,10 @@ local move_entities_globalstep_part2 = function(dtime)
             local master_def = master and entity._attached_entities[master]
             local master_entity = master_def and master_def.entity
             local master_entity_pos = master_entity and master_entity:get_pos()
-            if master_entity_pos then
+            if master_def and master_entity and master_entity_pos then
                 entity._pos = vector.subtract(master_entity_pos, master_def.offset)
                 entity._velocity = master_entity:get_velocity()
-                entity._acceleration = master_entity:get_acceleration()
+                entity._acceleration = master_entity:get_acceleration() or vector.new(0, 0, 0)
             else
                 entity._velocity = entity._velocity or vector.new(0, 0, 0)
                 entity._acceleration = entity._acceleration or vector.new(0, 0, 0)

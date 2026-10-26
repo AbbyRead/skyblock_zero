@@ -15,25 +15,31 @@ sbz_api.register_element = function(name, color, description, def, mod)
     local disabled, part_of_crusher_drops, radioactive = def.disabled, def.part_of_crusher_drops, def.radioactive
     if disabled == nil then disabled = false end
     local disabled_group = disabled and 1 or nil
+    ---Add the disabled-element groups when the element is disabled.
+    ---@param groups table<string, number>
+    ---@return table<string, number>
+    local function disabled_groups(groups)
+        if disabled then
+            groups.not_in_creative_inventory = 1
+            groups.chem_disabled = 1
+        end
+        return groups
+    end
     core.register_craftitem(mod .. name .. "_powder", {
-        groups = {
+        groups = disabled_groups({
             chem_element = 1,
             powder = 1,
-            not_in_creative_inventory = disabled_group,
-            chem_disabled = disabled_group,
             radioactive = radioactive,
-        },
+        }),
         description = string.format(description, S("Powder")),
         inventory_image = "powder.png^[colorize:" .. color .. ":150",
     })
     core.register_craftitem(mod .. name .. "_ingot", {
-        groups = {
+        groups = disabled_groups({
             chem_element = 1,
             ingot = 1,
-            not_in_creative_inventory = disabled_group,
-            chem_disabled = disabled_group,
             radioactive = radioactive,
-        },
+        }),
         description = string.format(description, S("Ingot")),
         inventory_image = "ingot.png^[multiply:" .. color --[[.. ":150"]],
     })
@@ -242,20 +248,20 @@ core.after(0, function()
     for k, v in pairs(sbz_api.unused_chem) do
         local powder = v .. "_powder"
         local ingot = v .. "_ingot"
-        if unified_inventory.get_recipe_list(powder) then
+        if sbz_ui.get_recipe_list(powder) then
             core.log(
                 "This chemical: "
                     .. powder
                     .. " is disabled, and shouldn't have any use.. right... but it has!!! \n details: "
-                    .. dump(unified_inventory.get_recipe_list(powder))
+                    .. dump(sbz_ui.get_recipe_list(powder))
             )
         end
-        if unified_inventory.get_recipe_list(ingot) then
+        if sbz_ui.get_recipe_list(ingot) then
             core.log(
                 "This chemical: "
                     .. ingot
                     .. " is disabled, and shouldn't have any use.. right... but it has!!! \n details: "
-                    .. dump(unified_inventory.get_recipe_list(ingot))
+                    .. dump(sbz_ui.get_recipe_list(ingot))
             )
         end
     end

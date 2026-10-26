@@ -139,14 +139,14 @@ function areas:setPos1(name, pos)
     if old_pos then
         -- TODO: use `core.objects_inside_radius` after Luanti 5.10.0 is well established.
         for _, object in ipairs(core.get_objects_inside_radius(old_pos, 0.01)) do
-            local luaentity = object:get_luaentity()
+            local luaentity = object:get_luaentity() --[[@as areas.PosEntity?]]
             if luaentity and luaentity.name == "areas:pos1" and luaentity.player == name then object:remove() end
         end
     end
 
     local entity = core.add_entity(pos, "areas:pos1")
     if entity then
-        local luaentity = entity:get_luaentity()
+        local luaentity = entity:get_luaentity() --[[@as areas.PosEntity?]]
         if luaentity then luaentity.player = name end
     end
 end
@@ -159,14 +159,14 @@ function areas:setPos2(name, pos)
     if old_pos then
         -- TODO: use `core.objects_inside_radius` after Luanti 5.10.0 is well established.
         for _, object in ipairs(core.get_objects_inside_radius(old_pos, 0.01)) do
-            local luaentity = object:get_luaentity()
+            local luaentity = object:get_luaentity() --[[@as areas.PosEntity?]]
             if luaentity and luaentity.name == "areas:pos2" and luaentity.player == name then object:remove() end
         end
     end
 
     local entity = core.add_entity(pos, "areas:pos2")
     if entity then
-        local luaentity = entity:get_luaentity()
+        local luaentity = entity:get_luaentity() --[[@as areas.PosEntity?]]
         if luaentity then luaentity.player = name end
     end
 end
@@ -202,6 +202,9 @@ function areas:sortPos(pos1, pos2)
     end
     return pos1, pos2
 end
+
+---@class areas.PosEntity: core.Entity
+---@field player string Name of the player that owns the marker.
 
 core.register_entity("areas:pos1", {
     initial_properties = {

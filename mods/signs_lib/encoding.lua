@@ -231,7 +231,8 @@ local nmdc = {
 }
 
 function signs_lib.AnsiToUtf8(s)
-    local r, b = ""
+    local r = ""
+    local b
     for i = 1, s and s:len() or 0 do
         b = s:byte(i)
         if b < 128 then
@@ -252,7 +253,8 @@ function signs_lib.AnsiToUtf8(s)
 end
 
 function signs_lib.Utf8ToAnsi(s)
-    local r, b = ""
+    local r = ""
+    local b
     local scope
     local j, l, u
     for i = 1, s and s:len() or 0 do

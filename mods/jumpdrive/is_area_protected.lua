@@ -9,7 +9,7 @@ jumpdrive.is_area_protected = function(pos1, pos2, playername)
     local check_pos2 = vector.add(pos2, radius_vector)
 
     -- preload area with voxel manip
-    core.get_voxel_manip(check_pos1, check_pos2)
+    local manip = core.get_voxel_manip(check_pos1, check_pos2)
 
     if core.is_area_protected then
         -- use area protection check

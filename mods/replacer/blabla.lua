@@ -1,22 +1,3 @@
-if not core.translate then
-    function core.translate(_, str, ...)
-        local arg = { n = select("#", ...), ... }
-        return str:gsub("@(.)", function(matched)
-            local c = string.byte(matched)
-            if string.byte("1") <= c and c <= string.byte("9") then
-                return arg[c - string.byte("0")]
-            else
-                return matched
-            end
-        end)
-    end
-
-    function core.get_translator(textdomain)
-        return function(str, ...)
-            return core.translate(textdomain or "", str, ...)
-        end
-    end
-end -- backward compatibility
 replacer.S = core.get_translator("replacer")
 local S = replacer.S
 

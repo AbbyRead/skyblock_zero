@@ -19,14 +19,20 @@ jumpdrive.fleet.check_overlaps = function(controllerPos, targetPos, engine_pos_l
             -- Engine i (farther) jumps before engine j (closer).
             -- If closer engine is within farther source cube, it would be moved away
             -- before its own jump, making the stored position in the jump list stale.
-            local in_source =
-                pos_b.x >= pos_a.x - radius_a and pos_b.x <= pos_a.x + radius_a
-                and pos_b.y >= pos_a.y - radius_a and pos_b.y <= pos_a.y + radius_a
-                and pos_b.z >= pos_a.z - radius_a and pos_b.z <= pos_a.z + radius_a
+            local in_source = pos_b.x >= pos_a.x - radius_a
+                and pos_b.x <= pos_a.x + radius_a
+                and pos_b.y >= pos_a.y - radius_a
+                and pos_b.y <= pos_a.y + radius_a
+                and pos_b.z >= pos_a.z - radius_a
+                and pos_b.z <= pos_a.z + radius_a
             if in_source then
                 return false,
-                    S("Engine at @1 is within the jump cube (radius @2) of engine @3 and would be moved before its turn",
-                        core.pos_to_string(pos_b), radius_a, core.pos_to_string(pos_a))
+                    S(
+                        "Engine at @1 is within the jump cube (radius @2) of engine @3 and would be moved before its turn",
+                        core.pos_to_string(pos_b),
+                        radius_a,
+                        core.pos_to_string(pos_a)
+                    )
             end
 
             -- Check if target areas overlap.
@@ -44,8 +50,11 @@ jumpdrive.fleet.check_overlaps = function(controllerPos, targetPos, engine_pos_l
             local overlap_z = target_a_1.z <= target_b_2.z and target_a_2.z >= target_b_1.z
             if overlap_x and overlap_y and overlap_z then
                 return false,
-                    S("Target areas of engine @1 and engine @2 overlap the first jump would fill the second engine's destination",
-                        core.pos_to_string(pos_a), core.pos_to_string(pos_b))
+                    S(
+                        "Target areas of engine @1 and engine @2 overlap the first jump would fill the second engine's destination",
+                        core.pos_to_string(pos_a),
+                        core.pos_to_string(pos_b)
+                    )
             end
         end
     end
@@ -66,7 +75,7 @@ jumpdrive.fleet.apply_coordinates = function(controllerPos, targetPos, engine_po
         -- set destination position
         jumpdrive.set_meta_pos(node_pos, new_pos)
         -- update formspec to reflect new positions
-        jumpdrive.update_formspec(core.get_meta(node_pos), node_pos)
+        jumpdrive.update_formspec(core.get_meta(node_pos))
     end
 end
 
@@ -90,7 +99,7 @@ jumpdrive.fleet.find_engines = function(pos, visited_hashes, engine_pos_list)
 
     -- load far-away areas
     local manip = core.get_voxel_manip()
-    manip:read_from_map(pos1, pos2)
+    local emerged_min, emerged_max = manip:read_from_map(pos1, pos2)
 
     local engine_nodes = core.find_nodes_in_area(pos1, pos2, { "jumpdrive:engine" })
 

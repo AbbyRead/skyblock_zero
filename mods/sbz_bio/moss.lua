@@ -1,6 +1,7 @@
 local S = core.get_translator("sbz_bio")
 
 core.register_node("sbz_bio:moss", {
+    ui_category = "flora",
     description = S("Moss"),
     sounds = {
         footstep = { name = "foley_leaf_step", gain = 0.1, pitch = 0.5 },
@@ -50,6 +51,7 @@ core.register_node("sbz_bio:moss", {
 })
 
 core.register_node("sbz_bio:algae", {
+    ui_category = "flora",
     description = S("Algae"),
     sounds = {
         footstep = { name = "foley_leaf_step", gain = 0.1, pitch = 0.5 },

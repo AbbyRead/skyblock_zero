@@ -57,7 +57,7 @@ metatool.merge_tool_settings = function(toolname, tooldef)
     -- Allow server admins to override which privileges a tool requires.
     -- e.g. metatool_copytool_privs = interact,server
     local overridden_privs = get_setting(toolname, "privs")
-    if overridden_privs then
+    if type(overridden_privs) == "string" then
         local priv_table = {}
         for priv in string.gmatch(overridden_privs, "[^, %s]+") do
             priv_table[priv] = true

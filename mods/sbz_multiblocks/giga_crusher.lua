@@ -296,6 +296,7 @@ core.register_node(
 core.register_node(
     "sbz_multiblocks:crusher_motor",
     ud({
+        ui_category = "machines",
         description = S("Crusher Motor"),
         sounds = sbz_audio.machine(),
         groups = {

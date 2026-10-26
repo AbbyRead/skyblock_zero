@@ -28,7 +28,7 @@ replacer.has_circular_saw = false
 replacer.has_colormachine_mod = false
 replacer.has_technic_mod = false
 replacer.has_unifieddyes_mod = false
-replacer.has_unified_inventory_mod = true
+replacer.has_sbz_ui_mod = true
 replacer.has_xcompat_mod = false
 
 replacer.sounds = {

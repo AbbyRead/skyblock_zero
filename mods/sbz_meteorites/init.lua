@@ -42,8 +42,9 @@ core.register_chatcommand("spawn_meteorite", {
             pos = core.get_player_by_name(name):get_pos()
             if tonumber(split[2]) ~= nil then num_of_meteorites = math.max(1, tonumber(split[2])) end
         else
-            if tonumber(split[1]) ~= nil and tonumber(split[2]) ~= nil and tonumber(split[3]) ~= nil then
-                pos = vector.new(tonumber(split[1]), tonumber(split[2]), tonumber(split[3]))
+            local x, y, z = tonumber(split[1]), tonumber(split[2]), tonumber(split[3])
+            if x ~= nil and y ~= nil and z ~= nil then
+                pos = vector.new(x, y, z)
                 if tonumber(split[4]) ~= nil then num_of_meteorites = math.min(1, tonumber(split[4])) end
             end
         end

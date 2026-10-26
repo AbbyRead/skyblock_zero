@@ -47,6 +47,7 @@ end
 sbz_api.deactivate_jetpack = deactivate_jetpack
 
 core.register_tool("sbz_resources:jetpack", {
+    ui_category = "wearables",
     description = S("Jetpack"),
     info_extra = S("Idea originated from techage"),
     inventory_image = "jetpack_off.png",

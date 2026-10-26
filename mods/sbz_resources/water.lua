@@ -18,6 +18,7 @@ local source_animation = {
 }
 
 core.register_node("sbz_resources:water_source", {
+    ui_category = "compounds",
     description = S("Water Source"),
     sounds = {
         footstep = { name = "gen_water_step", gain = 0.3, pitch = 0.8 },

@@ -8,16 +8,16 @@ sbz_realms.prefab_cache = {}
 local function pickup_node(pos)
     local node = core.get_node(pos)
     local tmeta = core.get_meta(pos):to_table()
+    ---@type table<string, string[]> Inventory lists as itemstrings
+    local inventory = {}
     for listname, list in pairs(tmeta.inventory) do
+        local strings = {}
         for i, stack in ipairs(list) do
-            if stack:is_empty() then
-                list[i] = ""
-            else
-                list[i] = stack:to_string()
-            end
+            strings[i] = stack:is_empty() and "" or stack:to_string()
         end
+        inventory[listname] = strings
     end
-    return { node = node, meta = tmeta }
+    return { node = node, meta = { fields = tmeta.fields, inventory = inventory } }
 end
 
 local function place_node(pos, data)
@@ -173,9 +173,14 @@ core.register_on_player_receive_fields(function(player, formname, fields)
     if fields.buffer then
         core.chat_send_player(name, S("Loading prefab"))
 
-        local ret, msg = sbz_realms.load_prefab(actions.apos.min, actions.apos.max, sbz_realms.prefab_cache[name])
+        local prefab = sbz_realms.prefab_cache[name]
+        if not (actions and actions.apos and prefab) then
+            core.chat_send_player(name, S("No prefab loaded, or you are not inside a realm."))
+            return
+        end
+        local ret, msg = sbz_realms.load_prefab(actions.apos.min, actions.apos.max, prefab)
         if ret == false then
-            core.chat_send_player(name, S(msg))
+            core.chat_send_player(name, S(msg or "Unknown error"))
             return
         end
     end

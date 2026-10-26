@@ -146,6 +146,7 @@ local animation_def = {
     length = 1,
 }
 
+---@param inv sbz.LiquidInv
 local function liquid_inv_add_item(inv, stack, on_update, pos)
     local max_count_in_each_stack = inv.max_count_in_each_stack
     local changed = false
@@ -223,7 +224,7 @@ function fluid_transport.pump(start_pos, liquid_stack, frompos)
         local node = (sbz_api.get_or_load_node(current_pos) or {}).name
 
         local meta = core.get_meta(current_pos)
-        local liquid_inventory = core.deserialize(meta:get_string("liquid_inv"))
+        local liquid_inventory = core.deserialize(meta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
         local changed
         liquid_stack, changed = liquid_inv_add_item(
             liquid_inventory,
@@ -286,7 +287,7 @@ sbz_api.register_stateful_machine("sbz_power:pump", {
 
             local frommeta = core.get_meta(frompos)
 
-            local from_liquid_inv = core.deserialize(frommeta:get_string("liquid_inv"))
+            local from_liquid_inv = core.deserialize(frommeta:get_string("liquid_inv")) --[[@as sbz.LiquidInv?]]
             if from_liquid_inv == nil then
                 meta:set_string("infotext", S("The node you are pulling from doesn't have a liquid inventory."))
                 return 0
@@ -533,6 +534,7 @@ core.register_node("sbz_power:fluid_tank", {
         )
         meta:set_string("infotext", S("Waiting for a liquid..."))
     end,
+    ---@param lqinv sbz.LiquidInv
     on_liquid_inv_update = function(pos, lqinv)
         local meta = core.get_meta(pos)
         if lqinv[1].name == "any" then
@@ -600,7 +602,7 @@ sbz_api.register_stateful_machine("sbz_power:fluid_capturer", {
             return 0
         end
 
-        local lqinv = core.deserialize(meta:get_string("liquid_inv"))
+        local lqinv = core.deserialize(meta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
 
         local expect = lqinv[1].name
 
@@ -734,7 +736,7 @@ listring[context;input]listring[]
         local input = inv:get_stack("input", 1)
         local output = inv:get_stack("input", 1)
 
-        local lqinv = core.deserialize(meta:get_string("liquid_inv"))
+        local lqinv = core.deserialize(meta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
 
         if lqinv[1].count == 0 then
             meta:set_string("infotext", S("Not enough fluid inside"))

@@ -59,6 +59,7 @@ core.register_on_player_receive_fields(function(user, formname, fields)
 end)
 
 core.register_craftitem("sbz_bio:book", {
+    ui_category = "tools",
     description = S("Book"),
     inventory_image = "book.png",
     info_extra = S("You can write stuff in this!"),

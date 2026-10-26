@@ -2,6 +2,7 @@ local S = core.get_translator("travelnet")
 
 return function(node_info, fields, player)
     local network = travelnet.get_network(node_info.props.owner_name, node_info.props.station_network)
+    if not network then return false, S("Station '@1' does not exist (anymore?)" .. " " .. "on this network.", fields.target or "?") end
 
     if node_info.node ~= nil and node_info.props.is_elevator then
         for k, _ in pairs(network) do

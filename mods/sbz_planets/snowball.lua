@@ -147,16 +147,17 @@ core.register_entity("sbz_planets:snowball_entity", {
 		collisionbox = { -0.1, -0.1, -0.1, 0.1, 0.1, 0.1 },
 	},
 
+	---@param self sbz.OwnedEntity
 	on_activate = function(self, staticdata)
-		staticdata = core.deserialize(staticdata)
-		if not staticdata then return end
+		local data = core.deserialize(staticdata) --[[@as sbz.ProjectileStatic?]]
+		if not data then return end
 
-		self.owner = staticdata.owner
-		self.direction = staticdata.direction
+		self.owner = data.owner
+		self.direction = data.direction
 
 		self.object:set_acceleration(vector.new(0, -sbz_api.gravity, 0))
 
-		local vel = vector.multiply(vector.add(vector.new(15, 15, 15), staticdata.vel), self.direction)
+		local vel = vector.multiply(vector.add(vector.new(15, 15, 15), data.vel), self.direction)
 		self.object:set_velocity(vel)
 		self._last_velocity = vel
 
@@ -165,6 +166,7 @@ core.register_entity("sbz_planets:snowball_entity", {
 		self._object_collision_delay = 0.15
 	end,
 
+	---@param self sbz.OwnedEntity
 	on_step = function(self, dtime, moveresult)
 		if self._object_collision_delay then
 			self._object_collision_delay = self._object_collision_delay - dtime

@@ -88,6 +88,15 @@ end
 
 sbz_api.meteorite_explode = meteorite_explode
 
+---@class sbz.Meteorite: core.Entity
+---@field type string Meteorite type, also the texture prefix.
+---@field sound? integer Sound handle of the engine loop.
+---@field waypoint? integer Waypoint id.
+---@field time_since number Seconds since the waypoint was last moved.
+---@field explode fun(self: sbz.Meteorite, pos?: vector)
+---@field decelerate fun(self: sbz.Meteorite, dvel: number)
+---@field check_node fun(self: sbz.Meteorite, pos: vector, decelmul: number, explosionpos?: vector): boolean
+
 core.register_entity("sbz_meteorites:meteorite", {
     initial_properties = {
         visual = "cube",
@@ -97,6 +106,7 @@ core.register_entity("sbz_meteorites:meteorite", {
         selectionbox = { -1, -1, -1, 1, 1, 1 },
         physical = false, --so they enter unloaded chunks properly
     },
+    ---@param self sbz.Meteorite
     on_activate = function(self, staticdata, dtime)
         -- the "dtime" variable name is a lie in this case, its meant to be "time that it was unloaded" i believe?
         if dtime and dtime > 600 then
@@ -139,14 +149,17 @@ core.register_entity("sbz_meteorites:meteorite", {
         self.waypoint = nil
         self.time_since = 100
     end,
+    ---@param self sbz.Meteorite
     on_deactivate = function(self)
         if not self.type then return end
         if self.sound then core.sound_fade(self.sound, 0.1, 0) end
         if self.waypoint then sbz_api.remove_waypoint(self.waypoint) end
     end,
+    ---@param self sbz.Meteorite
     get_staticdata = function(self)
         return self.type
     end,
+    ---@param self sbz.Meteorite
     explode = function(self, pos)
     	pos = pos or self.object:get_pos()
         meteorite_explode(pos:round(), self.type)
@@ -156,6 +169,7 @@ core.register_entity("sbz_meteorites:meteorite", {
         )
         self.object:remove()
     end,
+    ---@param self sbz.Meteorite
     decelerate = function(self, dvel)
     	local initvel = self.object:get_velocity()
     	local velmag = initvel:length()
@@ -165,6 +179,7 @@ core.register_entity("sbz_meteorites:meteorite", {
 		end
 		self.object:add_velocity(initvel * (-dvel / velmag))
     end,
+    ---@param self sbz.Meteorite
     check_node = function(self, pos, decelmul, explosionpos)
     	local nodename = core.get_node(pos).name
     	if nodename == "ignore" or nodename == "air" then return false end
@@ -182,6 +197,7 @@ core.register_entity("sbz_meteorites:meteorite", {
 		self:explode(explosionpos)
 		return true
     end,
+    ---@param self sbz.Meteorite
     on_step = function(self, dtime)
         if not self.type then return end
         local object = self.object
@@ -227,6 +243,7 @@ core.register_entity("sbz_meteorites:meteorite", {
         end
         sbz_api.move_waypoint(self.waypoint, pos)
     end,
+    ---@param self sbz.Meteorite
     show_waypoint = function(self)
         if not self.waypoint then
             self.waypoint = sbz_api.set_waypoint(self.object:get_pos(), {
@@ -245,6 +262,7 @@ local function meteorite_player_collision(dtime)
         for obj in core.objects_inside_radius(ref:get_pos(), 1) do
             local lt = obj:get_luaentity()
             if lt and lt.name == "sbz_meteorites:meteorite" then
+                ---@cast lt sbz.Meteorite
             	lt:explode()
             end
         end

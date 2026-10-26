@@ -1,0 +1,53 @@
+---@meta equipment
+
+---@class EquipmentInfo
+---@field list string Slot list name
+---@field index integer Slot number
+---@field kind "storage"|"utility" Kind of the item
+---@field joined boolean|nil Re-applied on join
+---@field left boolean|nil Cleared on leave
+---@field died boolean|nil Cleared on death
+---@field respawned boolean|nil Re-applied on respawn
+---@field toggled boolean|nil Switched with the On/Off button
+---@field removed boolean|nil Removed by sbz_ui.collect_equipment
+
+---Argument of `core.register_allow_player_inventory_action`; which fields are set depends on the action.
+---@class PlayerInventoryActionInfo
+---@field count integer Moves only
+---@field from_list string|nil Moves only
+---@field from_index integer|nil Moves only
+---@field to_list string|nil Moves only
+---@field listname string|nil Puts and takes only
+---@field index integer|nil Puts and takes only
+---@field stack core.ItemStack|nil Puts and takes only
+
+---@class EquipmentDef
+---@field kind "storage"|"utility"
+---@field capacity integer|nil Storage slots (storage kind)
+---@field item table|nil Tool definition; when set, the item is registered too
+---@field toggleable boolean|nil Show an On/Off button (utility kind; default true)
+---@field can_equip fun(player: core.PlayerRef, stack: core.ItemStack, info: EquipmentInfo): boolean|nil
+---@field on_equip fun(player: core.PlayerRef, stack: core.ItemStack, info: EquipmentInfo)|nil
+---@field on_unequip fun(player: core.PlayerRef, stack: core.ItemStack, info: EquipmentInfo)|nil
+---@field on_step fun(player: core.PlayerRef, stack: core.ItemStack, dtime: number)|nil Runs only for worn, switched-on items
+
+---Internals shared by equipment.lua and equipment_page.lua. Not public API.
+---@class EquipmentInternal
+---@field SLOTS integer
+---@field SLOTS_PER_ROW integer
+---@field BAG_PREFIX string
+---@field slot_list fun(i: integer): string
+---@field storinator_page fun(i: integer): string
+---@field inv_name fun(player: core.PlayerRef): string
+---@field get_stack fun(player: core.PlayerRef, i: integer): core.ItemStack
+---@field get_def fun(stack: core.ItemStack): EquipmentDef|nil
+---@field get_storage_slots fun(stack: core.ItemStack): integer|nil
+---@field is_disabled fun(stack: core.ItemStack): boolean
+---@field slot_bag_list fun(player: core.PlayerRef, i: integer): string|nil
+---@field toggle_slot fun(player: core.PlayerRef, list: string): boolean
+
+---@class sbz_ui
+---@field equipment EquipmentInternal
+---@field registered_equipment table<string, EquipmentDef>
+---@field register_equipment fun(name: string, def: EquipmentDef) Declares an item as equipment. With `def.item` the item is registered as a tool as well; otherwise it must already be registered elsewhere. Storage items get the `bagslots` group so other code can read their capacity.
+---@field collect_equipment fun(player: core.PlayerRef): core.ItemStack[] Removes every worn item (running `on_unequip` with `removed`) and returns the stacks, each carrying its packed contents. For death handling and for other mods (bones, ...) that need the gear, which is invisible to code scanning the player's own inventory lists.

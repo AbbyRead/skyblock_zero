@@ -15,7 +15,7 @@ core.register_on_mods_loaded(function()
                     local station_name = meta:get_string("station_name")
                     local station_network = meta:get_string("station_network")
                     local stations = travelnet.get_travelnets(owner_name)
-                    if stations[station_network] and stations[station_network][station_name] then
+                    if stations and stations[station_network] and stations[station_network][station_name] then
                         -- update station with new position
                         stations[station_network][station_name].pos = to_pos
                         travelnet.set_travelnets(owner_name, stations)

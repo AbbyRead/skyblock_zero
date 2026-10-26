@@ -26,13 +26,13 @@ sbz_api = {
     logic_gate_linking_range = 15,
     welcome_messages = core.settings:get_bool("sbz_welcome_message", true),
     bgm_playlist = {
-        {name = "bgm1", length = 280},
-        {name = "bgm2", length = 207},
-        {name = "bgm3", length = 143},
-        {name = "bgm4", length = 121},
-        {name = "bgm5", length = 151},
-        {name = "bgm6", length = 106},
-        {name = "bgm7", length = 104},
+        { name = "bgm1", length = 280 },
+        { name = "bgm2", length = 207 },
+        { name = "bgm3", length = 143 },
+        { name = "bgm4", length = 121 },
+        { name = "bgm5", length = 151 },
+        { name = "bgm6", length = 106 },
+        { name = "bgm7", length = 104 },
     },
     bgm_on = true,
     play_random_bgm = function(player) -- you can override
@@ -131,12 +131,9 @@ container_end[]
     end,
 })
 
--- not the exact implementations of table.foreach/i
--- try not using them i guess, only when its really elegant and you are like proud of it
-
 ---@param key_last boolean
 ---@diagnostic disable-next-line: duplicate-set-field
-table.foreach = function(t, f, key_last)
+sbz_api.for_each = function(t, f, key_last)
     for k, v in pairs(t) do
         local ret
         if key_last then
@@ -145,19 +142,6 @@ table.foreach = function(t, f, key_last)
             ret = f(k, v)
         end
         if ret then t[k] = ret end
-    end
-    return t
-end
-
----@param key_last boolean
----@diagnostic disable-next-line: duplicate-set-field
-table.foreachi = function(t, f, key_last)
-    for k, v in ipairs(t) do
-        if key_last then
-            f(v, k)
-        else
-            f(k, v)
-        end
     end
     return t
 end
@@ -250,14 +234,20 @@ core.register_chatcommand("core", {
 
 -- sound play override for fakeplayer safety
 local old_sound_play = core.sound_play
-function core.sound_play(spec, parameters)
+---@param spec core.SimpleSoundSpec
+---@param parameters? core.SoundParamter
+---@param ephemeral? false
+---@return core.SoundID
+---@overload fun(spec: core.SimpleSoundSpec, parameters: core.SoundParamter, ephemeral: true)
+local function sound_play(spec, parameters, ephemeral)
     if parameters and parameters.object and type(parameters.object) == "table" then
         if type(parameters.object.get_pos) == "function" then parameters.pos = parameters.object:get_pos() end
         parameters.object = nil
     end
 
-    return old_sound_play(spec, parameters)
+    return old_sound_play(spec, parameters, ephemeral)
 end
+core.sound_play = sound_play
 
 -- bgm stuffs
 local handles = {}
@@ -335,9 +325,7 @@ core.register_on_joinplayer(function(player)
     end
 
     -- play bgm
-    if sbz_api.bgm_on then
-        sbz_api.play_random_bgm(player)
-    end
+    if sbz_api.bgm_on then sbz_api.play_random_bgm(player) end
 
     -- disable the sun, moon, clouds, stars and sky
     sbz_api.reset_skybox(player)
@@ -353,7 +341,7 @@ core.register_on_joinplayer(function(player)
     player_monoids.step_up_mode:add_change(player, "floaty") -- non-jank block jump physics/logic
 
     local pinfo = core.get_player_information(player:get_player_name())
-    if pinfo.protocol_version < 44 then -- 44 = 5.9.0
+    if pinfo and pinfo.protocol_version < 44 then -- 44 = 5.9.0
         -- <b>bold</b> of me to be using hypertext haha
         core.show_formspec(
             player:get_player_name(),
@@ -401,7 +389,7 @@ core.register_chatcommand("killme", {
     func = function(name)
         local player = core.get_player_by_name(name)
         if not player then return false, "???" end
-        player:set_hp(0, "/killme")
+        player:set_hp(0, { type = "set_hp", from = "mod" })
     end,
 })
 
@@ -451,7 +439,7 @@ function sbz_api.collect_dropped_items(pos, insert_fn)
     local min_pos = vector.subtract(pos, 0.5 + padding)
     local max_pos = vector.add(pos, 0.5 + padding)
     for _, obj in pairs(core.get_objects_in_area(min_pos, max_pos)) do
-        local entity = obj:get_luaentity()
+        local entity = obj:get_luaentity() --[[@as core.ItemEntity?]]
         if entity and entity.name == "__builtin:item" then
             local itemstring = entity.itemstring
             if itemstring ~= "" then
@@ -720,7 +708,7 @@ local function process_explosion_batch(ctx)
             if pointed.type == "node" then
                 local target_pos = pointed.under
                 local nodename = core.get_node(target_pos).name
-                local ndef = core.registered_nodes[nodename]
+                local ndef = core.registered_nodes[nodename] --[[@as core.NodeDef]]
                 if not ndef then break end
 
                 wear = wear + (1 / core.get_item_group(nodename, "explody"))
@@ -824,7 +812,7 @@ sbz_api.on_place_recharge = function(charge_per_1_wear, after)
 end
 
 sbz_api.powertool_charge = function(charge_per_1_wear, after)
-    ---@return ItemStack, number
+    ---@return core.ItemStack, number
     return function(stack, usable_power)
         local used_power = 0
         local wear = stack:get_wear()
@@ -858,7 +846,7 @@ end
 function sbz_api.benchmark(name, f)
     local t0 = os.clock()
     f()
-    core.debug(name .. " TOOK: " .. (os.clock() - t0) * 1000 .. "ms")
+    core.log("verbose", name .. " TOOK: " .. (os.clock() - t0) * 1000 .. "ms")
 end
 
 core.register_entity("sbz_base:debug_entity", {
@@ -903,9 +891,13 @@ core.register_entity("sbz_base:debug_entity", {
 -- errors come last.
 local old_handler = core.error_handler
 
-core.error_handler = function(error, stack_level)
+---@param error any
+---@param stack_level integer
+---@return string
+local function error_handler(error, stack_level)
     return (old_handler(error, stack_level) or "")
         .. ("\n==============\n%s\n=============="):format(sbz_api.get_version_string())
 end
+core.error_handler = error_handler
 
 core.log("verbose", "Skyblock: Zero's Base Mod has finished loading.")

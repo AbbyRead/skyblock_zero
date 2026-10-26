@@ -19,6 +19,7 @@ end
 
 -- Register the base tool
 local tool_cleared = metatool:register_tool("copytool", {
+    ui_category = "tools",
     description = S("Copy Tool"),
     name = S("CopyTool"),
     texture = "copytool_cleared.png",
@@ -34,6 +35,8 @@ local tool_assigned = metatool:register_tool("copytool_assigned", {
     texture = "copytool_assigned.png",
     stack_max = 1,
 })
+
+assert(tool_cleared and tool_assigned, "copytool: tool registration failed")
 
 -- Keep minetest.conf configuration overrides in sync between the two states
 tool_assigned.settings = tool_cleared.settings

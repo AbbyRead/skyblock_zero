@@ -79,19 +79,7 @@ local tabs = {
 }
 
 function sbz_luacs.ui(pos, meta, fields, sender)
-    local ui_set = false
-    if sender then
-        sbz_ui.set_player(sender)
-        ui_set = true
-    else
-        local owner = meta:get_string("owner")
-        local owner_player = core.get_player_by_name(owner)
-
-        if owner_player then
-            sbz_ui.set_player(owner_player)
-            ui_set = true
-        end
-    end
+    local viewer = sender or core.get_player_by_name(meta:get_string("owner"))
     fields = fields or { tab = meta:get_string("current_tab") }
 
     if fields.tab == "0" or not fields.tab then fields.tab = meta:get_string("current_tab") end
@@ -126,8 +114,9 @@ function sbz_luacs.ui(pos, meta, fields, sender)
         local code_box
 
         local padding = 0.1
-        if ui_set then
-            code_box = sbz_ui.box(0 - padding, 0 - padding, 19.2 + padding, 12.6 + padding)
+        if viewer then
+            -- Empty color: the viewer's theme prepend styles box[]
+            code_box = ("box[%s,%s;%s,%s;]"):format(0 - padding, 0 - padding, 19.2 + padding, 12.6 + padding)
         else
             code_box = "box[0,0;19.2,12.6;#000000ff]"
         end
@@ -149,7 +138,6 @@ function sbz_luacs.ui(pos, meta, fields, sender)
     end
 
     meta:set_string("formspec", table.concat(fs))
-    sbz_ui.del_player()
 end
 
 function sbz_luacs.on_receive_fields(pos, _, fields, sender)

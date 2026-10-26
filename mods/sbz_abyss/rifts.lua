@@ -1,6 +1,7 @@
 local S = core.get_translator("sbz_abyss")
 
 core.register_node("sbz_abyss:abyssal_rift", {
+    ui_category = "nodes",
     description = S("Abyssal Rift"),
     tiles = {
         { name = "rift2.png" },
@@ -50,6 +51,7 @@ sbz_realms.register_aoe("sbz_abyss:abyssal_rift", function(player, nodename, nod
 end)
 
 core.register_node("sbz_abyss:creative_rift", {
+    ui_category = "nodes",
     description = S("Creative Rift"),
     tiles = {
         { name = "creative_rift.png" },
@@ -101,6 +103,7 @@ core.register_node("sbz_abyss:creative_rift", {
 })
 
 core.register_node("sbz_abyss:factory", {
+    ui_category = "nodes",
     description = S("Factory Realm"),
     tiles = {
         { name = "factory_block.png" },

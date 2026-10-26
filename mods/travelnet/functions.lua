@@ -36,7 +36,9 @@ function travelnet.node_description(pos)
 end
 
 function travelnet.find_nearest_elevator_network(pos, owner_name)
+    ---@type string|false
     local nearest_network = false
+    ---@type integer|false
     local nearest_dist = false
     local nearest_dist_x
     local nearest_dist_z
@@ -104,6 +106,9 @@ function travelnet.param2_to_yaw(param2)
     end
 end
 
+---@param owner_name string
+---@param network_name string
+---@return travelnet.Network? network Nil if the owner has no such network.
 function travelnet.get_network(owner_name, network_name)
     local player_travelnets = travelnet.get_travelnets(owner_name)
 
@@ -328,7 +333,7 @@ function travelnet.edit_box(pos, fields, meta, player_name)
             description = description,
             is_elevator = is_elevator,
         },
-    }, fields, core.get_player_name(player_name))
+    }, fields, core.get_player_by_name(player_name))
     if not success then core.chat_send_player(player_name, result) end
 end
 
@@ -345,7 +350,7 @@ function travelnet.edit_elevator(pos, fields, meta, player_name)
             description = description,
             is_elevator = is_elevator,
         },
-    }, fields, core.get_player_name(player_name))
+    }, fields, core.get_player_by_name(player_name))
     if not success then core.chat_send_player(player_name, result) end
 end
 

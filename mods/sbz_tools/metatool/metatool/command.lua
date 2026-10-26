@@ -35,13 +35,15 @@ local metatool_privileged_give = function(name, params)
         return
     end
     if #params > 1 then
-        count = tonumber(params[2])
-        if not count or math.floor(count) ~= count or count < 1 or count > 99 then
+        local given = tonumber(params[2])
+        if not given or math.floor(given) ~= given or given < 1 or given > 99 then
             core.chat_send_player(name, S("Tool count must be between @1 and @2.", 1, 99))
             return
         end
+        count = given
     end
     local player = core.get_player_by_name(name)
+    if not player then return end
     if not core.check_player_privs(player, tooldef.privs) then
         core.chat_send_player(name, S("Tool not available: @1", toolname))
         return
@@ -72,8 +74,8 @@ metatool.chat.register_command_give = function()
     if not core.registered_chatcommands["metatool:give"] then
         metatool.chat.register_command(
             "metatool:give",
-            "[<" .. S2("tool name") .. "> [<" .. S2("amount") .. ">]]",
-            S2("Add tool to your inventory"),
+            "[<" .. S("tool name") .. "> [<" .. S("amount") .. ">]]",
+            S("Add tool to your inventory"),
             nil,
             1,
             2,

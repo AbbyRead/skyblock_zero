@@ -22,6 +22,8 @@ A flexible sprint mod supporting stamina, hunger and coexistance with other phys
 
 hbSprint can be played with Minetest 0.4.16 or above. It has no dependencies, but supports [hudbars](https://repo.or.cz/minetest_hudbars.git) and [player_monoids](https://github.com/minetest-mods/player_monoids).
 
+hbSprint can be played with Minetest 0.4.16 or above. It has no dependencies, but supports [hudbars](https://repo.or.cz/minetest_hudbars.git) and [player_monoids](https://github.com/minetest-mods/player_monoids).
+
 Compatible hunger mods: [hbhunger](https://repo.or.cz/minetest_hbhunger.git) or [hunger_ng](https://gitlab.com/4w/hunger_ng).
 
 ## List of features
@@ -43,6 +45,10 @@ Compatible hunger mods: [hbhunger](https://repo.or.cz/minetest_hbhunger.git) or 
 You can report bugs or suggest ideas by [filing an issue](http://github.com/tacotexmex/hbsprint/issues/new).
 
 ## Links
+
+- [Download ZIP](https://github.com/minetest-mods/hbsprint/archive/master.zip)
+- [Source](https://github.com/minetest-mods/hbsprint)
+- [Forum thread](https://forum.minetest.net/viewtopic.php?f=9&t=18069&p=282981)
 
 - [Download ZIP](https://github.com/minetest-mods/hbsprint/archive/master.zip)
 - [Source](https://github.com/minetest-mods/hbsprint)

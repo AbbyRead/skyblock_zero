@@ -272,6 +272,7 @@ function M.open(player, where)
         return false, "No examples found. Check the docs folder."
     end
 
+    ---@type integer?
     local index = last_index[player:get_player_name()] or 1
     where = where and where:trim() or ""
     if tonumber(where) then
@@ -298,7 +299,7 @@ function M.open(player, where)
     end
 
     local ctx = {}
-    visit(player, ctx, math.floor(index))
+    visit(player, ctx, math.floor(index or 1))
     viewer:show(player, ctx)
     return true
 end

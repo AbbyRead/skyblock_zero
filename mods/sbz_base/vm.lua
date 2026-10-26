@@ -35,8 +35,8 @@ end
 -- table.
 --
 -- Contents of the table are:
--- “vm” → the VoxelManipulator
--- “dirty” → true if data has been modified
+-- "vm" --> the VoxelManipulator
+-- "dirty" --> true if data has been modified
 --
 -- Nil if no VM-based transaction is in progress.
 local vm_cache = nil
@@ -66,7 +66,6 @@ function sbz_api.vm_commit()
         if tbl.dirty then
             local vm = tbl.vm
             vm:write_to_map(vm_update_light)
-            vm:update_map()
         end
     end
     vm_cache = nil
@@ -82,6 +81,7 @@ end
 
 -- Gets the cache entry covering a position, populating it if necessary.
 local function vm_get_or_create_entry(pos)
+    assert(vm_cache, "no VoxelManip transaction in progress")
     local hash = hash_blockpos(pos)
     local tbl = vm_cache[hash]
     if not tbl then
@@ -94,6 +94,7 @@ end
 -- Gets the node at a given position during a VoxelManipulator-based
 -- transaction.
 function sbz_api.vm_get_node(pos)
+    assert(vm_node_cache, "no VoxelManip transaction in progress")
     local hash = core.hash_node_position(pos)
     local node = vm_node_cache[hash]
     if not node then
@@ -103,7 +104,7 @@ function sbz_api.vm_get_node(pos)
     return node.name ~= "ignore" and { name = node.name, param1 = node.param1, param2 = node.param2 } or nil
 end
 
--- Sets a node’s name during a VoxelManipulator-based transaction.
+-- Sets a node's name during a VoxelManipulator-based transaction.
 --
 -- Existing param1, param2, and metadata are left alone.
 --
@@ -115,6 +116,7 @@ function sbz_api.vm_swap_node(pos, name, update_light)
     -- If one node needs a light update, all VMs should use light updates to
     -- prevent newly calculated light from being overwritten by other VMs.
     vm_update_light = vm_update_light or update_light ~= false
+    assert(vm_node_cache, "no VoxelManip transaction in progress")
 
     local tbl = vm_get_or_create_entry(pos)
     local hash = core.hash_node_position(pos)
@@ -132,18 +134,16 @@ end
 -- not, respecting a transaction if one is in progress.
 --
 -- Outside a VM transaction, if the mapblock is not loaded, it is pulled into
--- the server’s main map data cache and then accessed from there.
+-- the server's main map data cache and then accessed from there.
 --
--- Inside a VM transaction, the transaction’s VM cache is used.
+-- Inside a VM transaction, the transaction's VM cache is used.
 function sbz_api.get_node_force(pos)
     if vm_cache then
         return sbz_api.vm_get_node(pos)
     else
         local node = core.get_node_or_nil(pos)
         if node == nil then
-            -- Node is not currently loaded; use a VoxelManipulator to prime
-            -- the mapblock cache and try again.
-            core.get_voxel_manip(pos, pos)
+            core.load_area(pos)
             node = core.get_node_or_nil(pos)
         end
         return node
@@ -154,11 +154,11 @@ end
 -- not, respecting a transaction if one is in progress.
 --
 -- Outside a VM transaction, if the mapblock is not loaded, it is pulled into
--- the server’s main map data cache and then accessed from there.
+-- the server's main map data cache and then accessed from there.
 --
--- Inside a VM transaction, the transaction’s VM cache is used.
+-- Inside a VM transaction, the transaction's VM cache is used.
 --
--- This function can only be used to change the node’s name, not its parameters
+-- This function can only be used to change the node's name, not its parameters
 -- or metadata.
 --
 -- The swap will necessitate a light update unless update_light equals false.
@@ -169,6 +169,7 @@ function sbz_api.swap_node_force(pos, name, update_light)
         -- This serves to both ensure the mapblock is loaded and also hand us
         -- the old node table so we can preserve param2.
         local node = sbz_api.get_node_force(pos)
+        assert(node, "swap_node_force: no node at " .. core.pos_to_string(pos))
         node.name = name
         core.swap_node(pos, node)
     end

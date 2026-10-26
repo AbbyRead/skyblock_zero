@@ -90,7 +90,7 @@ core.register_node("sbz_luacontroller_devices:item_database", {
 
             local key = cmd.type == "get_recipe" and "recipe" or "usage"
 
-            local recipes = unified_inventory.crafts_for[key][item]
+            local recipes = sbz_ui.crafts_for[key][item]
             recipes = make_serializable(recipes)
 
             sbz_luacs.send_luacomm_message(from_pos, recipes, pos)

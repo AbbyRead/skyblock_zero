@@ -4,6 +4,7 @@ local S = core.get_translator("sbz_chem")
 
 core.register_craftitem("sbz_chem:thorium_fuel_rod", {
     groups = { chem_element = 1, fuel_rod = 1, radioactive = 1 },
+    ui_category = "parts",
     description = S("Thorium Fuel Rod"),
     inventory_image = "fuel_rod.png^[multiply:#d633af",
 })
@@ -16,6 +17,7 @@ sbz_api.recipe.register_craft({
 
 core.register_craftitem("sbz_chem:uranium_fuel_rod", {
     groups = { chem_element = 1, fuel_rod = 2, radioactive = 3 },
+    ui_category = "parts",
     description = S("Uranium Fuel Rod"),
     inventory_image = "fuel_rod.png^[multiply:#47681e",
 })
@@ -28,6 +30,7 @@ sbz_api.recipe.register_craft({
 
 core.register_craftitem("sbz_chem:plutonium_fuel_rod", {
     groups = { chem_element = 1, fuel_rod = 3, radioactive = 5 },
+    ui_category = "parts",
     description = S("Plutonium Fuel Rod"),
     info_extra = S("Not for noobs..."),
     inventory_image = "fuel_rod.png^[multiply:#1d2aba",
@@ -110,6 +113,7 @@ listring[]
         core.get_meta(pos):set_string("owner", placer:get_player_name())
         return pipeworks.after_place(pos)
     end,
+    ---@param lqinv sbz.LiquidInv
     on_liquid_inv_update = function(pos, lqinv)
         local meta = core.get_meta(pos)
         meta:set_string(
@@ -134,7 +138,7 @@ listring[]
     autostate = true,
     action = function(pos, _, meta, supply, demand)
         local inv = meta:get_inventory()
-        local lqinv = core.deserialize(meta:get_string("liquid_inv"))
+        local lqinv = core.deserialize(meta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
         if not lqinv then -- the reactor already exploded, it seems like?
             return 0
         end

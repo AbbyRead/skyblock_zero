@@ -1,3 +1,6 @@
+-- Mapgen environment: `core` is the restricted mapgen table, not the main one.
+local core = _G.core --[[@as sbz.MapgenCore]]
+
 -- THE MAPGEN THAT EXECUTES CODE FROM planet_types.lua
 local c = core.get_content_id
 
@@ -85,7 +88,9 @@ local noises = {
 
 local data = {}
 local planet_area = AreaStore()
-planet_area:from_string(core.ipc_get("sbz_planets:store"))
+local planet_store = core.ipc_get("sbz_planets:store")
+assert(type(planet_store) == "string", "sbz_planets:store missing from IPC")
+planet_area:from_string(planet_store)
 
 core.register_on_generated(function(vm, minp, maxp, seed)
     local t0 = os.clock()
@@ -107,10 +112,11 @@ core.register_on_generated(function(vm, minp, maxp, seed)
 
     for _, planet in pairs(planets_in_area) do
         local center = (vector.subtract(planet.max, planet.min) / 2) + planet.min
-        local pdata = core.deserialize(planet.data)
-        local ptype = pdata[1]
-        local ptype_def = planets.types[ptype]
-        ptype_def.mapgen(area, minp, maxp, seed, noises, data, pdata, center, vm)
+        local pdata = core.deserialize(planet.data) --[[@as sbz_planets.Data?]]
+        local ptype_def = pdata and planets.types[pdata[1]]
+        if pdata and ptype_def then
+            ptype_def.mapgen(area, minp, maxp, seed, noises, data, pdata, center, vm)
+        end
     end
 
     vm:set_data(data)

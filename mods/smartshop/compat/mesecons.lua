@@ -39,11 +39,12 @@ end
 
 local old_shop_initialize_metadata = shop_class.initialize_metadata
 
-function shop_class:initialize_metadata(player)
+local function shop_initialize_metadata(self, player)
     old_shop_initialize_metadata(self, player)
 
     self:set_state(0) -- is this actually needed by mesecons, or what?
 end
+shop_class.initialize_metadata = shop_initialize_metadata
 
 --------------------
 
@@ -55,7 +56,7 @@ local mesein_descriptions = {
 }
 
 local old_build_storage_formspec = smartshop.api.build_storage_formspec
-function smartshop.api.build_storage_formspec(storage)
+local function build_storage_formspec(storage)
     local fs_parts = { old_build_storage_formspec(storage) }
 
     local mesein = storage:get_mesein()
@@ -66,6 +67,7 @@ function smartshop.api.build_storage_formspec(storage)
 
     return table.concat(fs_parts, "")
 end
+smartshop.api.build_storage_formspec = build_storage_formspec
 
 local storage_class = smartshop.storage_class
 
@@ -85,13 +87,14 @@ function storage_class:toggle_mesein()
 end
 
 local old_storage_initialize_metadata = storage_class.initialize_metadata
-function storage_class:initialize_metadata(player)
+local function storage_initialize_metadata(self, player)
     old_storage_initialize_metadata(self, player)
     self:set_mesein(0)
 end
+storage_class.initialize_metadata = storage_initialize_metadata
 
 local old_storage_receive_fields = storage_class.receive_fields
-function storage_class:receive_fields(player, fields)
+local function storage_receive_fields(self, player, fields)
     if fields.mesesin and self:is_owner(player) then
         self:toggle_mesein()
         self:show_formspec(player)
@@ -99,6 +102,7 @@ function storage_class:receive_fields(player, fields)
         old_storage_receive_fields(self, player, fields)
     end
 end
+storage_class.receive_fields = storage_receive_fields
 
 --------------------
 

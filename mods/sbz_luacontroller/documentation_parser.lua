@@ -180,13 +180,10 @@ local function parse(markdown)
 end
 
 local function get_hypertext_prepend(user)
-    if user then sbz_ui.set_player(user) end
-    local pal = (sbz_ui.get_theme() or {}).palette or sbz_api.default_palette
+    local theme = user and sbz_ui.get_theme(user) or sbz_ui.theme_data[sbz_ui.default_theme]
+    local pal = theme.palette or sbz_ui.default_palette
     local hypertext_prepend = ""
-    if user then
-        hypertext_prepend = sbz_api.get_hypertext_prepend(user, sbz_ui.get_theme(), sbz_ui.get_theme_config())
-    end
-    sbz_ui.del_player()
+    if user then hypertext_prepend = sbz_ui.get_hypertext_prepend(user, theme, sbz_ui.get_theme_config(user)) end
 
     return hypertext_prepend
         .. table.concat({

@@ -680,14 +680,14 @@ sbz_api.register_machine("sbz_decor:cnc", {
             end
 
             -- Debit the rest from the live source block
-            if needed_from_src > 0 then
+            local option, base_name = resolve_slot_option(meta, index)
+            if needed_from_src > 0 and option and base_name then
                 -- Play the pop/cut sound here since a fresh source block was just cut:
                 core.sound_play(
                     { name = "sbz_cnc_pop_cut" },
                     { pos = pos, max_hear_distance = 8, pitch = 2.0, gain = 0.4 }
                 )
                 local srcstack = inv:get_stack("src", 1)
-                local option, base_name = resolve_slot_option(meta, index)
 
                 local src_cost = needed_from_src
                 if option.yield > 1 then src_cost = math.ceil(needed_from_src / option.yield) end

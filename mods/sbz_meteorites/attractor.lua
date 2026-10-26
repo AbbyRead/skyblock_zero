@@ -74,6 +74,9 @@ end
 
 sbz_api.attract_meteorites = attract_meteorites
 
+---@class sbz.AttractorEntity: core.Entity
+---@field type 1|-1 `1` attracts, `-1` repels.
+
 core.register_entity("sbz_meteorites:gravitational_attractor_entity", {
     initial_properties = {
         visual = "cube",
@@ -83,6 +86,7 @@ core.register_entity("sbz_meteorites:gravitational_attractor_entity", {
         physical = false,
         pointable = false,
     },
+    ---@param self sbz.AttractorEntity
     on_activate = function(self)
         local node = core.get_node(vector.round(self.object:get_pos())).name
         self.object:set_armor_groups({ no_move = 1 }) -- meteorite explosions => gets knocked back and dies
@@ -98,6 +102,7 @@ core.register_entity("sbz_meteorites:gravitational_attractor_entity", {
         self.object:set_properties({ textures = { t, t, t, t, t, t } })
         self.object:set_rotation(vector.new(math.random() * 2, math.random(), math.random() * 2) * math.pi)
     end,
+    ---@param self sbz.AttractorEntity
     on_step = function(self, dtime)
         local pos = self.object:get_pos()
         local node = core.get_node(vector.round(pos)).name
@@ -109,6 +114,7 @@ core.register_entity("sbz_meteorites:gravitational_attractor_entity", {
 })
 
 core.register_node("sbz_meteorites:gravitational_attractor", {
+    ui_category = "machines",
     description = S("Gravitational Attractor"),
     drawtype = "glasslike",
     tiles = { "gravitational_attractor.png" },
@@ -139,6 +145,7 @@ do -- Gravitational Attractor recipe scope
 end
 
 core.register_node("sbz_meteorites:gravitational_repulsor", {
+    ui_category = "machines",
     description = S("Gravitational Repulsor"),
     drawtype = "glasslike",
     tiles = { "gravitational_repulsor.png" },

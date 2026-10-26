@@ -267,17 +267,12 @@ function sbz_api.creative_pump_fs(player, liquid_list, selected_liquid, flow, is
     -- find theme border styling; fallback to hardcoded if not found
     local border_colors = "#ffffffc0"
     local border_widths = -2
-    if player then
-        local colors = sbz_api.get_theme_colors(player)
-        if colors.box_border then
-            if "function" == type(colors.box_border.color) then
-                local config = sbz_api.get_theme_config(player)
-                border_colors = colors.box_border.color(config)
-            else
-                border_colors = colors.box_border.color
-            end
+    if player and sbz_ui.get_theme_box_border then
+        local box_border = sbz_ui.get_theme_box_border(player)
+        if box_border then
+            border_colors = box_border.color
+            border_widths = box_border.width
         end
-        if colors.box_border then border_widths = colors.box_border.width end
     end
 
     -- a fixed size, invisible box is needed inside the scroll container

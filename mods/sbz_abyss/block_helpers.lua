@@ -359,6 +359,11 @@ function sbz_realms.find_myself_withconf(actions, key, value)
     return out
 end
 
+---Rotate `pos` around `org` on the Y axis; Y is unchanged.
+---@param pos vector?
+---@param org vector?
+---@param yaw number? Radians.
+---@return vector? rotated Nil if any argument is missing.
 function sbz_realms.rotate_vector(pos, org, yaw)
     if not pos or not org or not yaw then return end
     local n = vector.subtract(pos, org)

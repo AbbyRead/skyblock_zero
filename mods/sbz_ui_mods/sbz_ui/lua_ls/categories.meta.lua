@@ -1,0 +1,68 @@
+---@meta categories
+
+---Config accepted by `sbz_ui.register_category`; any field may be omitted to
+---leave that aspect of an already-registered category unchanged.
+---@class CategoryDef
+---@field symbol string|nil Item name shown as the category's button icon
+---@field label string|nil Display name; defaults to the category's internal name
+---@field description string|nil Second tooltip line explaining what belongs here
+---@field index number|nil Sort position among categories
+---@field condition (fun(player: core.PlayerRef): boolean)|nil Returns false to hide the button for that player
+---@field items string[]|nil Item names to add to the category immediately
+
+---A registered category's own stored fields (as kept in `sbz_ui.registered_categories`).
+---`index` is only present once `sbz_ui.set_category_index` (or `register_category`'s
+---`config.index`) has been called; until then `update_category_list` uses index 0 and sorts by name.
+---@class RegisteredCategoryDef
+---@field symbol string
+---@field label string
+---@field description string|nil
+---@field index number|nil
+---@field condition (fun(player: core.PlayerRef): boolean)|nil
+
+---A resolved entry in `sbz_ui.category_list`, always fully populated
+---(unlike `CategoryDef`, whose fields are optional overrides).
+---@class CategoryListEntry
+---@field name string
+---@field label string
+---@field description string
+---@field symbol string
+---@field index number
+---@field condition (fun(player: core.PlayerRef): boolean)|nil
+
+---Result of `sbz_ui.get_group_item` for a given `group:`-style spec.
+---@class GroupItemResult
+---@field item string|nil The best representative item for the group, if any match
+---@field sole boolean Whether `item` is the only matching item
+
+---@class sbz_ui
+---@field registered_group_items table<string, string> Preferred representative item for common group names
+---@field registered_categories table<string, RegisteredCategoryDef> Category definitions, keyed by name
+---@field registered_category_items table<string, table<string, boolean>> Item name set belonging to each category
+---@field category_list CategoryListEntry[] Categories in display/sort order
+---@field category_items_sorted table<string, string[]> Sorted item name list per category
+---@field extract_groupnames fun(groupname: string): (string|nil), integer Human-readable joined group names, and how many
+---@field get_group_item fun(group_name: string): GroupItemResult
+---@field get_matching_items fun(specname: string): table<string, boolean> Item name set matching an item name or `group:` spec
+---@field init_matching_cache fun() Builds the group-to-item lookup behind `get_matching_items`; must run once after `sbz_ui.items_list` is populated
+---@field build_category_sorted_lists fun() Rebuilds every entry in `category_items_sorted`
+---@field register_category fun(category_name: string, config: CategoryDef|nil)
+---@field set_category_symbol fun(category_name: string, symbol: string)
+---@field set_category_label fun(category_name: string, label: string)
+---@field get_visible_categories fun(player: core.PlayerRef): CategoryListEntry[]
+---@field is_category_visible fun(category_name: string, player: core.PlayerRef): boolean
+---@field set_category_description fun(category_name: string, description: string)
+---@field item_tags table<string, string[]> Curated item -> category tags
+---@field category_reasons table<string, { category: string, source: string }[]> Why each item is in each category
+---@field all_items_list string[] Every registered item name, hidden ones included
+---@field tag_item fun(name: string, categories: string|string[])
+---@field tag_items fun(map: table<string, string|string[]>)
+---@field tag_category fun(category: string, names: string[])
+---@field explain_categories fun(name: string): { category: string, source: string }[]
+---@field set_category_index fun(category_name: string, index: number)
+---@field add_category_item fun(category_name: string, item: string)
+---@field add_category_items fun(category_name: string, items: string[])
+---@field remove_category_item fun(category_name: string, item: string)
+---@field remove_category fun(category_name: string)
+---@field find_category fun(item: string): string|nil First category containing `item`
+---@field find_categories fun(item: string): string[] Every category containing `item`

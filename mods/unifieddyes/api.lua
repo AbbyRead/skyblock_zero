@@ -94,7 +94,8 @@ local function node_dig_without_color(pos, node, digger)
     if wielded then
         local wdef = wielded:get_definition()
         local tp = wielded:get_tool_capabilities()
-        local dp = core.get_dig_params(def and def.groups, tp, wielded:get_wear())
+        local node_def = core.registered_nodes[node.name]
+        local dp = core.get_dig_params(node_def and node_def.groups or {}, tp, wielded:get_wear())
         if wdef and wdef.after_use then
             wielded = wdef.after_use(wielded, digger, node, dp) or wielded
         else
@@ -228,6 +229,7 @@ end
 
 function unifieddyes.make_colored_itemstack(item, palette, color)
     local paletteidx = unifieddyes.getpaletteidx(color, palette)
+    assert(paletteidx, "unifieddyes: no palette index for " .. tostring(color))
     local stack = ItemStack(item)
     stack:get_meta():set_int("palette_index", paletteidx)
     return stack:to_string(), paletteidx
@@ -253,7 +255,8 @@ local function register_c(craft, h, sat, val)
     local recipe = core.serialize(craft.recipe)
     recipe = string.gsub(recipe, "MAIN_DYE", dye)
     recipe = string.gsub(recipe, "NEUTRAL_NODE", craft.neutral_node)
-    local newrecipe = core.deserialize(recipe)
+    local newrecipe = core.deserialize(recipe) --[=[@as string[][]?]=]
+    assert(newrecipe, "unifieddyes: invalid recipe")
 
     local coutput = craft.output or ""
     local output = coutput
@@ -506,7 +509,7 @@ function unifieddyes.get_color_from_dye_name(name)
     local item = core.registered_items[name]
     if not item then return end
     local inv_image = item.inventory_image
-    if not inv_image then return end
+    if type(inv_image) ~= "string" then return end
     return string.match(inv_image, "colorize:#(......):200")
 end
 

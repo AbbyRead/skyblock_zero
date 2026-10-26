@@ -20,7 +20,7 @@ local all_same_face_drawtypes = {
 ---@param tile string|table|nil
 ---@param fallback string?
 ---@return string?
-local function tile_to_image(tile, fallback)
+local function resolve_tile(tile, fallback)
     if not tile then return fallback end
     if type(tile) == "string" then return tile end
     if type(tile) == "table" then
@@ -32,6 +32,13 @@ local function tile_to_image(tile, fallback)
         return img
     end
     return fallback
+end
+
+---@param tile string|table|nil
+---@param fallback string
+---@return string
+local function tile_to_image(tile, fallback)
+    return resolve_tile(tile, fallback) or fallback
 end
 
 ---@param face string
@@ -49,12 +56,11 @@ function node_visuals.get_inventory_image(item_name)
     local def = core.registered_items[item_name]
     if not def then return fallback end
 
-    if def.inventory_image and #def.inventory_image > 0 then
-        return def.inventory_image
-    end
-    if def.wield_image and #def.wield_image > 0 then
-        return def.wield_image
-    end
+    -- Item images may be animated definitions (`{name = ..., animation = ...}`).
+    local inventory_image = resolve_tile(def.inventory_image)
+    if inventory_image and #inventory_image > 0 then return inventory_image end
+    local wield_image = resolve_tile(def.wield_image)
+    if wield_image and #wield_image > 0 then return wield_image end
 
     local tiles = def.tiles
     if not tiles or #tiles == 0 then
@@ -74,14 +80,14 @@ function node_visuals.get_inventory_image(item_name)
     -- Composite the overlay (tiles[2]) over the base (tiles[1]).
     if drawtype == "connected" then
         local base = tile_to_image(tiles[1], fallback)
-        local overlay = tile_to_image(tiles[2])
+        local overlay = resolve_tile(tiles[2])
         return cube(overlay and (base .. "^" .. overlay) or base)
     end
 
     -- tiles[2] is the inner fill, tiles[1] the frame drawn on top.
     if drawtype == "glasslike_framed" or drawtype == "glasslike_framed_optional" then
         local frame = tile_to_image(tiles[1], fallback)
-        local fill = tile_to_image(tiles[2])
+        local fill = resolve_tile(tiles[2])
         return cube(fill and (fill .. "^" .. frame) or frame)
     end
 
@@ -99,8 +105,9 @@ function node_visuals.is_3d_node(item_name)
     local def = core.registered_items[item_name]
     if not def then return false end
 
-    local has_2d = (def.inventory_image and #def.inventory_image > 0)
-        or (def.wield_image and #def.wield_image > 0)
+    local inventory_image = resolve_tile(def.inventory_image)
+    local wield_image = resolve_tile(def.wield_image)
+    local has_2d = (inventory_image and #inventory_image > 0) or (wield_image and #wield_image > 0)
 
     if def.drawtype == "nodebox" or def.drawtype == "mesh" then
         return not has_2d
@@ -122,7 +129,7 @@ end
 ---@param item_name string
 ---@param size node_visuals.Size Sprite size
 ---@param node_size? node_visuals.Size Size of 3D node visuals (default: size)
----@return table properties For ObjectRef:set_properties
+---@return table properties For core.PlayerRef:set_properties
 function node_visuals.get_visual_properties(item_name, size, node_size)
     if node_visuals.is_3d_node(item_name) then
         node_size = node_size or size

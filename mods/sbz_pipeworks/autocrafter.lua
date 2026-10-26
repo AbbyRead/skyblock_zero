@@ -528,7 +528,7 @@ core.register_node("pipeworks:autocrafter", {
         end
 
         -- Execute default behavior for the remainder of this function
-        core.node_dig(pos, node, digger)
+        return core.node_dig(pos, node, digger)
     end,
     on_destruct = function(pos)
         autocrafterCache[core.hash_node_position(pos)] = nil

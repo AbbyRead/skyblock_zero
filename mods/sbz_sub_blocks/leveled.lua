@@ -106,6 +106,7 @@ core.register_craftitem("sbz_sub_blocks:leveled_node_tool", {
     range = 10,
     liquids_pointable = true,
 
+    ---@param user core.PlayerRef
     on_place = function(itemstack, user, pointed_thing)
         if not user or not user:is_player() then return itemstack end
         if pointed_thing.type ~= "node" then return itemstack end
@@ -150,6 +151,7 @@ core.register_craftitem("sbz_sub_blocks:leveled_node_tool", {
         return itemstack
     end,
 
+    ---@param user core.PlayerRef
     on_use = function(itemstack, user, pointed_thing)
         if not user or not user:is_player() then return itemstack end
         if pointed_thing.type ~= "node" then return itemstack end

@@ -49,7 +49,7 @@ core.register_node("jumpdrive:engine", {
         meta:set_int("radius", 5)
         meta:set_int("power", 0)
 
-        jumpdrive.update_formspec(meta, pos)
+        jumpdrive.update_formspec(meta)
     end,
 
     can_dig = function(pos, player)
@@ -72,13 +72,13 @@ core.register_node("jumpdrive:engine", {
 
         if fields.read_book then
             jumpdrive.read_from_book(pos)
-            jumpdrive.update_formspec(meta, pos)
+            jumpdrive.update_formspec(meta)
             return
         end
 
         if fields.reset then
             jumpdrive.reset_coordinates(pos)
-            jumpdrive.update_formspec(meta, pos)
+            jumpdrive.update_formspec(meta)
             return
         end
 
@@ -106,7 +106,7 @@ core.register_node("jumpdrive:engine", {
         meta:set_int("y", jumpdrive.sanitize_coord(y))
         meta:set_int("z", jumpdrive.sanitize_coord(z))
         meta:set_int("radius", radius)
-        jumpdrive.update_formspec(meta, pos)
+        jumpdrive.update_formspec(meta)
 
         if fields.jump then
             local success, msg = jumpdrive.execute_jump(pos, sender)
@@ -114,14 +114,14 @@ core.register_node("jumpdrive:engine", {
                 local time_millis = math.floor(msg / 1000)
                 core.chat_send_player(sender:get_player_name(), S("Jump executed in @1 ms.", time_millis))
             else
-                core.chat_send_player(sender:get_player_name(), msg)
+                core.chat_send_player(sender:get_player_name(), tostring(msg))
             end
         end
 
         if fields.show then
             local success, msg = jumpdrive.simulate_jump(pos, sender, true)
             if not success then
-                core.chat_send_player(sender:get_player_name(), msg)
+                core.chat_send_player(sender:get_player_name(), tostring(msg))
                 return
             end
             core.chat_send_player(sender:get_player_name(), S("Simulation successful."))

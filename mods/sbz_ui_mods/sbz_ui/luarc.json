@@ -1,0 +1,29 @@
+{
+    "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+
+    "runtime.version": "LuaJIT",
+
+    "workspace.library": [
+        "../../../third_party/luanti_lsp_defs/library"
+    ],
+    "workspace.checkThirdParty": false,
+
+    "diagnostics.globals": [
+        "core",
+        "vector",
+        "ItemStack",
+        "dump",
+
+        "flow",
+        "flow_extras",
+        "sbz_api",
+
+        "fakelib",
+        "hb",
+        "stamina",
+        "update_hudbar_positions",
+
+        "sbz_ui",
+        "unified_inventory"
+    ]
+}

@@ -230,6 +230,7 @@ sbz_api.register_machine("sbz_bio:habitat_regulator", {
 })
 
 core.register_node("sbz_bio:co2_compactor", {
+    ui_category = "machines",
     description = S("CO2 Compactor"),
     sounds = sbz_audio.matter(),
     info_extra = S("Stores 30 CO₂. Habitat regulator doesn't consider it a wall, but it can be passed through"),

@@ -18,7 +18,7 @@ core.register_node("sbz_meteorites:meteoric_matter", {
     after_dig_node = function(pos, oldnode, oldmetadata, digger)
         if math.random(1, 100000) == 1 then -- 1/100k
             local player_name = digger:get_player_name()
-            local inv = digger:get_inventory()
+            local inv = assert(digger:get_inventory())
             local drop = ItemStack("sbz_runes:meteoric_rune")
 
             if inv:room_for_item("main", drop) then
@@ -94,6 +94,7 @@ core.register_node("sbz_meteorites:meteoric_metal", {
 })
 
 core.register_node("sbz_meteorites:neutronium", {
+    ui_category = { "nodes", "weird" },
     description = S("Neutronium"),
     tiles = { "neutronium.png" },
     paramtype = "light",
@@ -102,6 +103,7 @@ core.register_node("sbz_meteorites:neutronium", {
     sounds = sbz_audio.matter(),
 })
 core.register_node("sbz_meteorites:antineutronium", {
+    ui_category = { "nodes", "weird" },
     description = S("Antineutronium"),
     tiles = { "neutronium.png^[invert:rgb" },
     paramtype = "light",

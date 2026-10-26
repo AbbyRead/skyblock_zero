@@ -137,18 +137,17 @@ Player Monoids does not provide anything special for persistent effects with lim
 ```
 local speed = player_monoids.speed
 
-local function apply(player)
-  speed:add_change(player, 2, "mymod:2x_speed")
-end
+    local function apply(player)
+      speed:add_change(player, 2, "mymod:2x_speed")
+    end
 
-local function cancel(player)
-  speed:del_change(player, "mymod:2x_speed")
-end
+    local function cancel(player)
+      speed:del_change(player, "mymod:2x_speed")
+    end
 
-local groups = { "mymod:2x_speed" }
+    local groups = { "mymod:2x_speed" }
 
-playereffects.register_effect_type("mymod:2x_speed", "2x Speed", groups, apply, cancel)
-```
+    playereffects.register_effect_type("mymod:2x_speed", "2x Speed", groups, apply, cancel)
 
 Note that this effect does NOT use the "speed" effect group. As long as other speed effects use the speed monoid, we do not want them to be cancelled, since the goal is to combine the effects together. It does use a singleton group to prevent multiple instances of the same effect. I think that playereffects require effects to belong to at least one group, but I am not sure.
 

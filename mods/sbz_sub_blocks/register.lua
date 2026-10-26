@@ -258,7 +258,6 @@ local function register_legacy_alias(name, shape, def_copy, shape_node_name)
     legacy_def.description = ""
     legacy_def.drop = shape_node_name
     legacy_def.groups = table.copy(def_copy.groups)
-    legacy_def.groups.not_in_creative_inventory = 1
     legacy_def._doc_items_create_entry = false
 
     core.register_node(legacy_name, legacy_def)
@@ -276,8 +275,13 @@ local function register_shape_node(name, def, reg_def, shape, is_machine_base, h
     def_copy.groups = def_copy.groups or {}
     def_copy.groups[shape] = 1
     def_copy.groups.cnc = 1 -- lets already-cut sub-blocks go back into the CNC
-    def_copy.groups.not_in_creative_inventory = 1
+    def_copy.groups.sub_block = 1
     def_copy.tiles = expand_tiles(reg_def.tiles or def_copy.tiles)
+
+    -- Recipes built around this shape (the back-crafting recipes) are
+    -- secondary/utility recipes, not a node's "main" recipe -- push them
+    -- to the bottom of the Recipe tab's alternates list.
+    def_copy.ui_sort_recipe = 21
 
     local node_box = {
         type = "fixed",

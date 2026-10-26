@@ -420,12 +420,13 @@ local function render(tree, possibly_using_gles, scale, z_index, window)
 
             -- Support new type field on MT 5.8 and older
             if legacy_type_field then
-                node.hud_elem_type = node.type
-                node.type = nil
+                local hud_elem = node --[[@as table<string, any>]]
+                hud_elem.hud_elem_type = hud_elem.type
+                hud_elem.type = nil
             end
         elseif nodes[node_type] then
             add_node(node_type, node)
-        elseif node_type == nil and node.hud_elem_type then
+        elseif node_type == nil and (node --[[@as table<string, any>]]).hud_elem_type then
             -- Pass through legacy HUD elements
             hud_elems[#hud_elems + 1] = node
 
@@ -433,8 +434,9 @@ local function render(tree, possibly_using_gles, scale, z_index, window)
             -- still be useful for element types that hud_fs doesn't know about
             -- yet
             if not legacy_type_field then
-                node.type = node.hud_elem_type
-                node.hud_elem_type = nil
+                local hud_elem = node --[[@as table<string, any>]]
+                hud_elem.type = hud_elem.hud_elem_type
+                hud_elem.hud_elem_type = nil
             end
         end
     end
@@ -450,7 +452,9 @@ local hud_elems = {}
 --     [4] = formspec queued to show once updates are unblocked,
 -- }
 
--- Returns needs_replacing, differences
+-- Returns needs_replacing, differences (nil when needs_replacing)
+---@return boolean needs_replacing
+---@return string[]? differences
 local function compare_elems(old_elem, new_elem)
     local differences = {}
     for k, v in pairs(old_elem) do
@@ -619,7 +623,7 @@ function hud_fs.show_hud(player, formname, formspec)
         local old_elem = elems[i]
         if old_elem then
             local needs_replacing, diff = compare_elems(old_elem, new_elem)
-            if needs_replacing or #diff > 2 then
+            if needs_replacing or not diff or #diff > 2 then
                 -- Resend the entire element if there are more than two
                 -- differences as this only sends two packets to the client.
                 player:hud_remove(ids[i])

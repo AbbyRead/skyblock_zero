@@ -4,6 +4,7 @@ local mg_limit = tonumber(core.settings:get("mapgen_limit")) or 31007
 local mg_vector = vector.new(mg_limit, mg_limit, mg_limit)
 core.register_node("sbz_planets:planet_teleporter", {
     info_extra = S("Teleports you to a planet. Insert a warp crystal to get teleported."),
+    ui_category = "machines",
     description = S("Planet Teleporter"),
     sounds = sbz_audio.matter(),
     tiles = { "planet_teleporter.png" },
@@ -15,10 +16,11 @@ core.register_node("sbz_planets:planet_teleporter", {
             core.chat_send_player(clicker_name, S("You must be holding a warp crystal for this to work."))
             return stack
         end
-        core.sound_play({ name = "gen_teleport_warp_woosh" }, { pos = clicker.pos })
+        core.sound_play({ name = "gen_teleport_warp_woosh" }, { pos = clicker:get_pos() })
         local id = math.random(0, sbz_api.planets.num_planets)
         local content = sbz_api.planets.area:get_area(id, true, true)
-        local data = core.deserialize(content.data)
+        local data = core.deserialize(content.data) --[[@as sbz_planets.Data?]]
+        if not data then return stack end
         local pos_to_tp_to = (vector.subtract(content.max, content.min) / 2) + content.min
         pos_to_tp_to.y = content.max.y + 60
         if not vector.in_area(pos_to_tp_to, -mg_vector, mg_vector) then

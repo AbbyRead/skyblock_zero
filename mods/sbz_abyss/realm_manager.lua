@@ -643,7 +643,7 @@ sbz_api.allow_players_in_abyss = {}
 
 --Timer managers
 
-local active_timers = core.deserialize(storage:get_string("active_timers"), true)
+local active_timers = core.deserialize(storage:get_string("active_timers"), true) --[[@as sbz_abyss.ActiveTimers?]]
 if active_timers == nil then active_timers = {} end
 
 sbz_realms.timers = {}

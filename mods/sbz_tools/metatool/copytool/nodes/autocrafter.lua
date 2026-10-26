@@ -65,7 +65,7 @@ function definition:paste(node, pos, player, data)
 
     -- Toggle the enabled state. The field name is the opposite of the target state:
     -- send "on" to turn it off, "off" to turn it on (the node handler inverts it).
-    nodedef.on_receive_fields(pos, "", { [data.enabled == 0 and "on" or "off"] = 1 }, player)
+    nodedef.on_receive_fields(pos, "", { [data.enabled == 0 and "on" or "off"] = "1" }, player)
 end
 
 return definition

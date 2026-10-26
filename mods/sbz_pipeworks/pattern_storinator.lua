@@ -71,6 +71,7 @@ core.register_node(
                 end
                 inv_cache.data[h(pos)] = cache
                 local storage, pattern = cache.storage, cache.pattern
+                if not storage or not pattern then return stack end
 
                 if meta:get_int("output_mode") == 1 then
                     local is_storage_empty = inv:is_empty("storage")
@@ -120,6 +121,7 @@ core.register_node(
 
                 local storage = inv:get_list("storage")
                 local pattern = inv:get_list("pattern")
+                if not storage or not pattern then return false end
 
                 if meta:get_int("output_mode") == 1 then
                     local is_storage_empty = true
