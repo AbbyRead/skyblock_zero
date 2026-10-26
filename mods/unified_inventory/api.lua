@@ -361,14 +361,10 @@ end
 
 function unified_inventory.register_craft(options)
     if not options.output then return end
-
-    options.method = nil -- unused, compat.
-    assert(type(options.items) == "table")
+    local itemstack = ItemStack(options.output)
+    if itemstack:is_empty() then return end
 
     if recipes_initialized then
-        -- If you're getting this warning, do use either:
-        --   a)  ui.register_craft(...)
-        --   b)  core.register_on_mods_loaded(...)
         core.log(
             "warning",
             "[unified_inventory] Recipe registered too late: "
@@ -386,41 +382,12 @@ function unified_inventory.register_craft(options)
         }
     end
 
-    do
-        -- Convert the the 'output' field into a table for convenience
-        local outputs = options.output
-        if type(outputs) == "string" then
-            -- Most common
-            outputs = { outputs }
-        elseif type(outputs) == "userdata" and outputs.add_item then
-            -- Rare: ItemStack
-            outputs = { outputs }
-        end
-        assert(type(outputs) == "table", "Invalid 'output' field: " .. type(options.output))
+    local item_name = itemstack:get_name()
+    if not ui.crafts_for.recipe[item_name] then ui.crafts_for.recipe[item_name] = {} end
+    table.insert(ui.crafts_for.recipe[item_name], options)
 
-        options.output = {}
-        for _, itemstack in ipairs(outputs) do
-            itemstack = ItemStack(itemstack)
-            -- Discard empty outputs
-            if not itemstack:is_empty() then table.insert(options.output, itemstack) end
-        end
-    end
-
-    -- Fuels have no output. Run the callback with empty output.
-    local fake_output = #options.output > 0 and options.output or { ItemStack("") }
-
-    for _, itemstack in ipairs(fake_output) do
-        local item_name = itemstack:get_name()
-        if not ui.crafts_for.recipe[item_name] then ui.crafts_for.recipe[item_name] = {} end
-        table.insert(ui.crafts_for.recipe[item_name], options)
-    end
-
-    -- Run callbacks
-    for _, itemstack in ipairs(fake_output) do
-        local item_name = itemstack:get_name()
-        for _, callback in ipairs(ui.craft_registered_callbacks) do
-            callback(item_name, options)
-        end
+    for _, callback in ipairs(ui.craft_registered_callbacks) do
+        callback(item_name, options)
     end
 end
 
