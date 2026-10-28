@@ -25,11 +25,11 @@ core.register_tool("sbz_resources:laser_weapon", {
 
             core.sound_play(
                 { name = "gen_laser_pew", gain = 0.5, pitch = sound_pitch, fade = 3.0 },
-                { pos = sound_pos, max_hear_distance = 8 }
+                { object = player, max_hear_distance = 8 }
             )
             core.sound_play(
                 { name = "gen_laser_pew", gain = 0.5, pitch = sound_pitch, fade = 3.0 },
-                { pos = end_pos, max_hear_distance = 8 }
+                { object = player, max_hear_distance = 8 }
             )
 
             repeat
@@ -72,7 +72,7 @@ core.register_tool("sbz_resources:laser_weapon", {
                 glow = 14,
             })
         end
-        core.sound_play({ name = "foley_dud_click" }, { pos = player.pos, max_hear_distance = 8 })
+        core.sound_play({ name = "foley_dud_click" }, { object = player, max_hear_distance = 8 })
 
         return stack
     end,
