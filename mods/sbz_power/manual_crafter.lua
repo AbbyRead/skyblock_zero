@@ -156,10 +156,300 @@ local function craft(user, meta)
     end
 end
 
+-- Copied from `drawers/visuals.lua`
+local halfpi = math.pi / 2
+local facedir_to_objrot = {
+	vector.new(0, 0, 0) * halfpi,
+	vector.new(0, 3, 0) * halfpi,
+	vector.new(0, 2, 0) * halfpi,
+	vector.new(0, 1, 0) * halfpi,
+	vector.new(3, 1, 1) * halfpi,
+	vector.new(2, 1, 1) * halfpi,
+	vector.new(1, 1, 1) * halfpi,
+	vector.new(0, 1, 1) * halfpi,
+	vector.new(1, 3, 1) * halfpi,
+	vector.new(0, 3, 1) * halfpi,
+	vector.new(3, 3, 1) * halfpi,
+	vector.new(2, 3, 1) * halfpi,
+	vector.new(0, 0, 1) * halfpi,
+	vector.new(3, 0, 1) * halfpi,
+	vector.new(2, 0, 1) * halfpi,
+	vector.new(1, 0, 1) * halfpi,
+	vector.new(2, 2, 1) * halfpi,
+	vector.new(1, 2, 1) * halfpi,
+	vector.new(0, 2, 1) * halfpi,
+	vector.new(3, 2, 1) * halfpi,
+	vector.new(0, 0, 2) * halfpi,
+	vector.new(0, 1, 2) * halfpi,
+	vector.new(0, 2, 2) * halfpi,
+	vector.new(0, 3, 2) * halfpi,
+	vector.new(0, 0, 0) * halfpi,
+	vector.new(0, 3, 0) * halfpi,
+	vector.new(0, 2, 0) * halfpi,
+	vector.new(0, 1, 0) * halfpi,
+	vector.new(3, 1, 1) * halfpi,
+	vector.new(2, 1, 1) * halfpi,
+	vector.new(1, 1, 1) * halfpi,
+	vector.new(0, 1, 1) * halfpi,
+	vector.new(1, 3, 1) * halfpi,
+	vector.new(0, 3, 1) * halfpi,
+	vector.new(3, 3, 1) * halfpi,
+	vector.new(3, 3, 1) * halfpi,
+	vector.new(0, 0, 0) * halfpi,
+	vector.new(0, 3, 0) * halfpi,
+	vector.new(0, 2, 0) * halfpi,
+	vector.new(0, 1, 0) * halfpi,
+	vector.new(3, 1, 1) * halfpi,
+	vector.new(2, 1, 1) * halfpi,
+	vector.new(1, 1, 1) * halfpi,
+	vector.new(0, 1, 1) * halfpi,
+	vector.new(1, 3, 1) * halfpi,
+	vector.new(0, 3, 1) * halfpi,
+	vector.new(3, 3, 1) * halfpi,
+	vector.new(2, 3, 1) * halfpi,
+	vector.new(0, 0, 1) * halfpi,
+	vector.new(3, 0, 1) * halfpi,
+	vector.new(2, 0, 1) * halfpi,
+	vector.new(1, 0, 1) * halfpi,
+	vector.new(2, 2, 1) * halfpi,
+	vector.new(1, 2, 1) * halfpi,
+	vector.new(0, 2, 1) * halfpi,
+	vector.new(3, 2, 1) * halfpi,
+	vector.new(0, 0, 2) * halfpi,
+	vector.new(0, 1, 2) * halfpi,
+	vector.new(0, 2, 2) * halfpi,
+	vector.new(0, 3, 2) * halfpi,
+}
+
+-- Copied from `drawers/visuals.lua`
+local flat_sprite_drawtypes = {
+    torchlike = true,
+    signlike = true,
+    plantlike = true,
+    plantlike_rooted = true,
+    firelike = true,
+    raillike = true,
+}
+
+-- Copied from `drawers/visuals.lua`
+local all_same_face_drawtypes = {
+    allfaces = true,
+    allfaces_optional = true,
+    glasslike = true,
+    liquid = true,
+    flowingliquid = true,
+}
+
+-- Same as `drawers/visuals.lua`.
+local function facedir(param2)
+    return param2 % 32 -- Ignore colour bits
+end
+
+--- @param tile? string|table
+--- @param fallback_image? string
+--- @return string
+-- Modified from `drawers/utilities.lua`
+local function tile_to_image(tile, fallback_image)
+    if not tile then
+        assert(fallback_image, "No tile or fallback image.")
+        return fallback_image
+    end
+
+    local tile_type = type(tile)
+
+    if tile_type == "string" then
+        return tile
+    end
+
+    assert(tile_type == "table", "Tile definition is not a string or table.")
+
+    local image = tile.name or tile.image
+    assert(image, "Tile definition has no image file specified.")
+
+    if tile.color then
+        local colorstr = core.colorspec_to_colorstring(tile.color)
+        if colorstr then
+            return image .. "^[multiply:" .. colorstr
+        end
+    end
+
+    return image
+end
+
+--- @param name string
+--- @return string
+-- Modified from `drawers/utilities.lua`. Original name: `drawers.get_inv_image`
+local function get_visual_texture(name)
+    local texture = "blank.png"
+    local def = core.registered_items[name]
+
+    if not def then
+        return texture
+    end
+
+    if def.inventory_image and #def.inventory_image > 0 then
+        return def.inventory_image
+    end
+
+    if def.wield_image and #def.wield_image > 0 then
+        return def.wield_image
+    end
+
+    if not def.tiles then
+        return texture
+    end
+
+    if def.drawtype and flat_sprite_drawtypes[def.drawtype] then
+        return tile_to_image(def.tiles[1]) or texture
+    end
+
+    if def.drawtype and all_same_face_drawtypes[def.drawtype] then
+        local face = tile_to_image(def.tiles[1]) or texture
+        return core.inventorycube(face, face, face)
+    end
+
+    if def.drawtype == "connected" then
+        local base = tile_to_image(def.tiles[1], texture)
+        local overlay = def.tiles[2] and tile_to_image(def.tiles[2]) or nil
+        local face = overlay and (base .. "^" .. overlay) or base
+        return core.inventorycube(face, face, face)
+    end
+
+    if def.drawtype == "glasslike_framed" or def.drawtype == "glasslike_framed_optional" then
+        local fill = def.tiles[2] and tile_to_image(def.tiles[2]) or nil
+        local frame = tile_to_image(def.tiles[1], texture)
+        local face = fill and (fill .. "^" .. frame) or frame
+        return core.inventorycube(face, face, face)
+    end
+
+    local tiles = table.copy(def.tiles)
+    local top = tile_to_image(tiles[1])
+    local right = tile_to_image(tiles[3], tiles[2] or top)
+    local left = tile_to_image(tiles[6], right)
+    return core.inventorycube(top, left, right)
+end
+
+-- Modified from `drawers/visuals.lua`
+local function spawn_visuals(pos)
+    local node = core.get_node(pos)
+
+    sbz_power.last_crafter_pos = pos
+
+    local node_rotation = node.param2 % 32
+    local fdir = -core.facedir_to_dir(node_rotation)
+    local meta = core.get_meta(pos)
+    local inv = meta:get_inventory()
+    local output_item = inv:get_list("configure_craft_output")[1]:get_name()
+
+    sbz_power.last_texture = get_visual_texture(output_item)
+
+    local pos2 = vector.add(pos, vector.multiply(fdir, 0.51))
+    local obj = core.add_entity(pos2, "sbz_power:manual_crafter_visual")
+
+    if not obj then
+        return
+    end
+
+    obj:set_rotation(facedir_to_objrot[node_rotation + 1])
+    sbz_power.last_texture = nil
+end
+
+-- Modified from `drawers/visuals.lua`
+local function remove_visuals(pos)
+    local objs = core.get_objects_inside_radius(pos, 1)
+    if not objs then
+        return
+    end
+
+    for _, obj in pairs(objs) do
+        if obj and obj:get_luaentity() and obj:get_luaentity().name == "sbz_power:manual_crafter_visual" then
+            obj:remove()
+        end
+    end
+end
+
+-- Modified from `drawers/visuals.lua`
+core.register_entity("sbz_power:manual_crafter_visual", {
+    initial_properties = {
+        hp_map = 1,
+        physical = false,
+        collide_with_objects = false,
+        collisionbox = { -0.4374, -0.4374, 0, 0.4374, 0.4374, 0 },
+        visual = "upright_sprite",
+        visual_size = { x = 0.6, y = 0.6 },
+        textures = { "blank.png" },
+        spritediv = { x = 1, y = 1 },
+        initial_sprite_basepos = { x = 0, y = 0 },
+        is_visible = true,
+        pointable = false,
+    },
+
+    get_staticdata = function(self)
+        return core.serialize({
+            crafter_posx = self.crafter_pos.x,
+            crafter_posy = self.crafter_pos.y,
+            crafter_posz = self.crafter_pos.z,
+            texture = self.texture,
+            rotation = self.object:get_rotation(),
+        })
+    end,
+
+    on_activate = function(self, staticdata, _)
+        local data = core.deserialize(staticdata)
+
+        if data then
+            self.crafter_pos = {
+                x = data.crafter_posx,
+                y = data.crafter_posy,
+                z = data.crafter_posz,
+            }
+            self.texture = data.texture
+
+            if data.rotation then
+                self.object:set_rotation(data.rotation)
+            end
+        else
+            self.crafter_pos = sbz_power.last_crafter_pos
+            self.texture = sbz_power.last_texture or "blank.png"
+        end
+
+        local node = core.get_node(self.crafter_pos)
+        if not node then
+            self.object:remoe()
+        end
+
+        self.meta = core.get_meta(self.crafter_pos)
+        local inv = self.meta:get_inventory()
+        local crafter_output = inv:get_list("configure_craft_output")[1]
+
+        local visual_size = { x = 0.6, y = 0.6}
+
+        self.item_name = crafter_output:get_name()
+
+        local colbox
+
+        if facedir(node.param2) == 1 or facedir(node.param2) == 3 then
+            colbox = { 0, -0.4374, -0.4374, 0, 0.4374, 0.4374 }
+        else
+            colbox = { -0.4374, -0.4374, 0, 0, 0.4374, 0.4374, 0 }
+        end
+
+        self.object:set_properties({
+            collisionbox = colbox,
+            visual = "upright_sprite",
+            textures = { self.texture },
+            visual_size = visual_size
+        })
+
+        self.object:set_armor_groups({ immortal = 1 })
+    end,
+})
+
 core.register_node("sbz_power:manual_crafter", {
     description = S("Manual Crafter"),
     info_extra = S("May be faster than navigating the inventory. See questbook for controls."),
     tiles = { "manual_crafter.png" },
+    paramtype2 = "facedir",
     on_construct = function(pos)
         local meta = core.get_meta(pos)
         local inv = meta:get_inventory()
@@ -177,6 +467,8 @@ core.register_node("sbz_power:manual_crafter", {
                 button[8,0.25;2,1;configure;Configure]
             ]]
         )
+
+        spawn_visuals(pos)
     end,
     groups = { matter = 2 },
     on_punch = function(pos, _, puncher, _, _)
@@ -190,6 +482,10 @@ core.register_node("sbz_power:manual_crafter", {
 
     on_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
         validate_craft(pos)
+
+        -- Clear any existing visual entities and spawn a new one.
+        remove_visuals(pos)
+        spawn_visuals(pos)
     end,
 
     allow_metadata_inventory_put = function(pos, listname, index, stack, player)
@@ -203,6 +499,11 @@ core.register_node("sbz_power:manual_crafter", {
                 validate_craft(pos)
             end
         end
+
+        -- Clear any existing visual entities and spawn a new one.
+        remove_visuals(pos)
+        spawn_visuals(pos)
+
         return 0
     end,
 
@@ -226,8 +527,17 @@ core.register_node("sbz_power:manual_crafter", {
                 validate_craft(pos)
             end
         end
+
+        -- Clear any existing visual entities and spawn a new one.
+        remove_visuals(pos)
+        spawn_visuals(pos)
+
         return 0
     end,
+
+    on_destruct = function(pos)
+        remove_visuals(pos)
+    end
 })
 
 do -- Manual Crafter recipe scope
