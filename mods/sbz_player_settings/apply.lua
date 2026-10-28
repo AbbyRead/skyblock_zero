@@ -2,21 +2,36 @@ local base_formname = "sbz_base:player_settings"
 local receive = core.register_on_player_receive_fields
 local on_join = core.register_on_joinplayer
 
---- BGM
+-- BGM
 receive(function(player, formname, fields)
     if formname ~= (base_formname .. "_bgm") then return end
-    local scrollbar = core.explode_scrollbar_event(fields.bgm_slider)
-    if scrollbar.type ~= "CHG" then return end
+    if not fields.bgm_slider then return end
 
+    local scrollbar = core.explode_scrollbar_event(fields.bgm_slider)
+    if not scrollbar or not scrollbar.value then return end
+
+    -- Accept both CHG and DRG so it fires continuously while dragging
+    if scrollbar.type ~= "CHG" and scrollbar.type ~= "DRG" then return end
+
+    local player_name = player:get_player_name()
     local pmeta = player:get_meta()
     local new_value = math.min(100, math.max(0, scrollbar.value))
+
     pmeta:set_int("bgm_volume", new_value)
     pmeta:set_int("has_set_volume", 1)
 
-    local handle = sbz_api.bgm_handles[player:get_player_name()]
-    if handle then core.sound_fade(handle, 4, (new_value / 100) + 0.001) end -- HACK: +0.001 so that it doesn't delete the sound
+    local handle = sbz_api.bgm_handles and sbz_api.bgm_handles[player_name]
+    if handle then
+         -- HACK: +0.001 at the end so that it doesn't delete the sound
+        core.sound_fade(handle, 5.0, (new_value / 100) + 0.001)
+    else
+        if sbz_api.update_player_bgm then
+            sbz_api.update_player_bgm(player, new_value / 100)
+        end
+    end
 
-    sbz_api.show_settings_formspec(fields, player)
+    -- DO NOT call sbz_api.show_settings_formspec() here.
+    -- Reshowing the formspec drops the scrollbar nubbin.
 end)
 
 local PREDICTED_ROW_MAX = 22
@@ -26,7 +41,7 @@ local function update_positions(player, rows)
     if update_hudbar_positions then update_hudbar_positions(player, rows * HOTBAR_ROW_SIZE) end
 end
 
---- HUD/Inventory settings
+-- HUD/Inventory settings
 receive(function(player, formname, fields)
     if formname ~= (base_formname .. "_hud") then return end
     if fields.quit then return end

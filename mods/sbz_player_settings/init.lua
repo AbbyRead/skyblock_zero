@@ -63,21 +63,32 @@ local buttons = {
         name = "bgm",
         get_formspec = function(player, _)
             local fs = {}
-            local w, h = 8, 4
-            table.insert(fs, sbz_ui.window((26 - w) / 2, (20 - w) / 2, w, h))
+            local w, h = 8, 3
+            table.insert(fs, sbz_ui.window((26 - w) / 2, (20 - h) / 2, w, h))
             table.insert(
                 fs,
-                sbz_ui.hypertext(0, 0.2, w - 1.4, 1, "", "<mono><center>Adjust BGM Volume</center></mono>")
+                sbz_ui.hypertext(0.5, 0.3, w - 1.7, 1, "", "<mono><left>Adjust BGM Volume</left></mono>")
             )
 
             local pmeta = player:get_meta()
-            local volume = 100 -- Default volume level (anything above only adjusts fade length)
+            local volume = 100 -- Default volume level
 
             if pmeta:get_int("has_set_volume") == 1 then volume = pmeta:get_int("bgm_volume") end
             if volume > 100 then volume = 100 end
+
             table.insert(fs, "scrollbaroptions[min=0;max=100]")
-            table.insert(fs, sbz_ui.scrollbar(0.2, 1.5, w - 0.4, 0.5, "horizontal", "bgm_slider", volume))
-            table.insert(fs, ("label[0.2,2.5;%s]"):format("Volume: " .. volume .. "%"))
+            -- Place slider leaving room on the right for the value display container
+            table.insert(fs, sbz_ui.scrollbar(0.5, 1.8, w - 2.8, 0.5, "horizontal", "bgm_slider", volume))
+
+            -- HACK: A scroll container with 101 labels in it is used here because showing the formspec
+            --       again on update would cause the little nubbin to get dropped, meaning we couldn't
+            --       have continuous scrolling to adjust volume seemlessly.  That sucks, so I used a trick
+            --       shared on a GitHub issue about the very same problem: https://github.com/luanti-org/luanti/issues/13993
+            table.insert(fs, "scroll_container[5.7,1.8;1.8,0.6;bgm_slider;vertical;1]")
+            for i = 0, 100 do
+                table.insert(fs, ("label[0.2,%s;%s%%]"):format(i + 0.25, i))
+            end
+            table.insert(fs, "scroll_container_end[]")
 
             table.insert(fs, sbz_ui.window_end())
             return table.concat(fs)
