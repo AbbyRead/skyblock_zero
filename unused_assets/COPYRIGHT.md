@@ -1,4 +1,4 @@
-# Home for Unused Assets (Take your pick!)
+# Unused Assets (Take your pick!)
 
 ## Notes
 
