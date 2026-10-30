@@ -1,5 +1,7 @@
 # Source Code
 
+Luanti Mod Storage Drawers - A Mod adding storage drawers
+
 Original mod. <https://github.com/minetest-mods/drawers>
 - Copyright (C) 2017-2020 Linus Jahn. MIT
 - Copyright (C) 2016 Mango Tango. MIT
@@ -10,6 +12,10 @@ Original mod. <https://github.com/minetest-mods/drawers>
 
 Modifications for Skyblock: Zero. <https://github.com/ChefZander/skyblock_zero/tree/master/mods/drawers>
 - Copyright (C) 2024-2026 TheEt1234. MIT.
+
+## Full License Text
+
+A copy of the full license text can be found in the game root's `licenses/` directory as `MIT.md`.
 
 # Assets
 

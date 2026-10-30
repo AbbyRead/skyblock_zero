@@ -22,7 +22,7 @@ You should have received a copy of the GNU Lesser General Public License along w
 
 ## License Text
 
-Full text of LGPL-2.1: in the game root `docs/` folder, file name `LGPL-2.1.txt`.
+Full text of LGPL-2.1: in the game root `licenses/` folder, file name `LGPL-2.1.txt`.
 
 ## Assets
 

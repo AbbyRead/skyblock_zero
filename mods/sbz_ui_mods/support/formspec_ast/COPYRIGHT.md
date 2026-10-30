@@ -19,7 +19,7 @@ Copyright (C) 2026 AbbyRead. MIT License.
 
 ## License Text
 
-The MIT License requires a full text copy be put with any substantial portion of the software. You may find it in `docs/` as `LICENSE.md`.
+The MIT License requires a full text copy be put with any substantial portion of the software. You may find it in `licenses/` as `LICENSE.md`.
 
 ## Assets
 

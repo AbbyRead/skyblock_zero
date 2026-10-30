@@ -1,34 +1,3 @@
---[[
-Luanti Mod Storage Drawers - A Mod adding storage drawers
-
-Original Mod:
-Copyright (C) 2017-2020 Linus Jahn <lnj@kaidan.im>
-Copyright (C) 2016 Mango Tango <mtango688@gmail.com>
-
-Modifications for Skyblock: Zero:
-Copyright (C) 2026 Skyblock: Zero Contributors
-
-MIT License
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-]]
-
 local S = core.get_translator("drawers")
 
 do -- Drawer node box scope
@@ -285,17 +254,7 @@ function drawers.register_drawer(name, def)
     def.on_metadata_inventory_put = drawers.add_drawer_upgrade
     def.on_metadata_inventory_take = drawers.remove_drawer_upgrade
 
-    if core.get_modpath("sbz_screwdriver") and sbz_screwdriver then
-        def.on_rotate = function(pos, node, user, mode, new_param2)
-            node.param2 = new_param2
-            core.swap_node(pos, node)
-
-            drawers.remove_visuals(pos)
-            drawers.spawn_visuals(pos)
-
-            return true
-        end
-    end
+    def.on_rotate = node_visuals.on_rotate(drawers.respawn_visuals)
 
     if core.get_modpath("pipeworks") and pipeworks then
         def.groups.tubedevice = 1
@@ -561,8 +520,7 @@ core.register_chatcommand("drawers_fix", {
         local pos_list = core.find_nodes_in_area(pos1, pos2, { "group:drawer" })
 
         for _, pos in ipairs(pos_list) do
-            drawers.remove_visuals(pos)
-            drawers.spawn_visuals(pos)
+            drawers.respawn_visuals(pos)
         end
 
         local t2 = sbz_api.clock_ms()

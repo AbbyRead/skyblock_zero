@@ -1,43 +1,8 @@
---[[
-Luanti Mod Storage Drawers - A Mod adding storage drawers
-
-Original Mod:
-Copyright (C) 2021 by Pandorabox
-Copyright (C) 2017-2020 Linus Jahn <lnj@kaidan.im>
-
-Modifications for Skyblock: Zero:
-Copyright (C) 2026 Skyblock: Zero Contributors
-
-MIT License
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-]]
-
 local S = core.get_translator("drawers")
 
 local function upgrade_desc(material, multiplier)
     return S("@1 Drawer Upgrade (@2x)", material, tostring(multiplier))
 end
-
---
--- Register drawers
---
 
 drawers.register_drawer("drawers:drawer", {
     description = S("Matter Drawer"),
@@ -76,8 +41,6 @@ drawers.register_connector("drawers:drawer_connector", {
     info_extra = S("For use with the Drawer Controller; transfers items through it to adjacent drawers."),
 })
 
--- Register drawer upgrades
-
 drawers.register_drawer_upgrade("drawers:bronze_upgrade", {
     description = upgrade_desc(S("Bronze"), 2),
     inventory_image = "drawers_upgrade_bronze.png",
@@ -107,8 +70,6 @@ drawers.register_drawer_upgrade("drawers:warpshroom_upgrade", {
     recipe_item = "sbz_bio:warpshroom",
 })
 
--- TODO: DIAMOND UPGRADE in-between as 16x
-
 drawers.register_drawer_upgrade("drawers:neutronium_upgrade", { -- neutronium is super expensive so yea
     description = upgrade_desc(S("Neutronium"), 32),
     inventory_image = "drawers_upgrade_neutronium.png",
@@ -122,8 +83,6 @@ drawers.register_drawer_upgrade("drawers:infinite_upgrade", {
     groups = { drawer_upgrade = 1000100, creative = 1, hidden_from_encyclopedia = 1 },
     no_craft = true,
 })
-
--- Register drawer upgrade template
 
 core.register_craftitem("drawers:upgrade_template", {
     description = S("Drawer Upgrade Template"),

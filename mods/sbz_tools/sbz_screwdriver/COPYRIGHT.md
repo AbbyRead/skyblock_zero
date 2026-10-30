@@ -7,6 +7,8 @@ Original mod. <https://github.com/luanti-org/minetest_game/tree/master/mods/scre
 Modifications for Skyblock: Zero. <https://codeberg.org/skyblock_zero/skyblock_zero/src/branch/master/mods/sbz_screwdriver>
 - Copyright (C) 2024-2026 TheEt1234, AbbyRead. LGPL-2.1-or-later
 
+## LGPL 2.1 Disclaimer
+
 This is free software; you can redistribute it and/or
 modify it under the terms of the GNU Lesser General Public
 License as published by the Free Software Foundation; either
@@ -20,8 +22,12 @@ Lesser General Public License for more details.
 You should have received a copy of the GNU Lesser General Public
 License along with this software; if not, see <https://www.gnu.org/licenses/>.
 
-# Assets
+### Full License Text
 
-## Images and Textures
+The full LGPL-2.1 license text can be found in licenses/LGPL-2.1.md in the game root.
+
+## Assets
+
+### Images and Textures
 
 `textures/sbz_screwdriver.png` by TheEt1234. CC0. Replaces the original mod asset.

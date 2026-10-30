@@ -1,246 +1,90 @@
---[[
-Luanti Mod Storage Drawers - A Mod adding storage drawers
-
-Original Mod:
-Copyright (C) 2017-2019 Linus Jahn <lnj@kaidan.im>
-
-Modifications for Skyblock: Zero:
-Copyright (C) 2026 Skyblock: Zero Contributors
-
-MIT License
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-]]
-
 local S = core.get_translator("drawers")
 
--- Finicky drawer visual rendering (vs for "visual size")
-local small_vs = 0.25
-local large_vs = 0.5
+---@class drawers.Visual Drawer visual entity
+---@field object core.ObjectRef
+---@field parent_pos vector Owning drawer node
+---@field drawerType integer 1, 2 or 4 slots
+---@field visualId string|integer "" for 1x1 drawers, else the slot index
+---@field itemName string
+---@field count integer
+---@field maxCount integer
+---@field itemStackMax integer
+---@field stackMaxFactor integer
 
-local function facedir(param2)
-    return param2 % 32 -- ignore color bits
-end
+local VISUAL_ENTITY = "drawers:visual"
 
--- Nodes whose geometry can't be meaningfully represented as a flat sprite.
--- Use visual = "node" so the engine renders the actual mesh.
-local COMPLEX_DRAWTYPES = {
-    nodebox = true,
-    mesh = true,
-    -- also a check below for animated blocks to render the same way
+-- Drawer fronts are recessed, so visuals sit closer than a full cube face.
+local FACE_Z = 0.45
+local SLOT = 0.225
+local SLOTS = {
+    [1] = { { x = 0, y = 0 } },
+    [2] = { { x = 0, y = SLOT }, { x = 0, y = -SLOT } },
+    [4] = {
+        { x = SLOT, y = SLOT },
+        { x = -SLOT, y = SLOT },
+        { x = SLOT, y = -SLOT },
+        { x = -SLOT, y = -SLOT },
+    },
 }
-local function use_node_visual(item_def)
-    if not item_def then return false end
-    if COMPLEX_DRAWTYPES[item_def.drawtype] then
-        local has_2d = (item_def.inventory_image and #item_def.inventory_image > 0)
-            or (item_def.wield_image and #item_def.wield_image > 0)
-        return not has_2d
+
+-- Drawer types 2 and 4 show smaller visuals.
+---@param item_name string
+---@param drawer_type integer
+---@return table properties
+local function visual_properties(item_name, drawer_type)
+    if drawer_type > 1 then
+        return node_visuals.get_visual_properties(item_name, { x = 0.3, y = 0.3 }, { x = 0.25, y = 0.25 })
     end
-    -- Animated tiles with no explicit 2D image: render as node so the
-    -- engine handles the animation rather than us mangling the spritesheet.
-    if item_def.tiles then
-        for _, tile in ipairs(item_def.tiles) do
-            if type(tile) == "table" and tile.animation then
-                local has_2d = (item_def.inventory_image and #item_def.inventory_image > 0)
-                    or (item_def.wield_image and #item_def.wield_image > 0)
-                return not has_2d
-            end
-        end
-    end
-    return false
+    return node_visuals.get_visual_properties(item_name, { x = 0.6, y = 0.6 }, { x = 0.5, y = 0.5 })
 end
 
-local halfpi = math.pi / 2
-local facedir_to_objrot = {
-	vector.new(0, 0, 0) * halfpi,
-	vector.new(0, 3, 0) * halfpi,
-	vector.new(0, 2, 0) * halfpi,
-	vector.new(0, 1, 0) * halfpi,
-	vector.new(3, 1, 1) * halfpi,
-	vector.new(2, 1, 1) * halfpi,
-	vector.new(1, 1, 1) * halfpi,
-	vector.new(0, 1, 1) * halfpi,
-	vector.new(1, 3, 1) * halfpi,
-	vector.new(0, 3, 1) * halfpi,
-	vector.new(3, 3, 1) * halfpi,
-	vector.new(2, 3, 1) * halfpi,
-	vector.new(0, 0, 1) * halfpi,
-	vector.new(3, 0, 1) * halfpi,
-	vector.new(2, 0, 1) * halfpi,
-	vector.new(1, 0, 1) * halfpi,
-	vector.new(2, 2, 1) * halfpi,
-	vector.new(1, 2, 1) * halfpi,
-	vector.new(0, 2, 1) * halfpi,
-	vector.new(3, 2, 1) * halfpi,
-	vector.new(0, 0, 2) * halfpi,
-	vector.new(0, 1, 2) * halfpi,
-	vector.new(0, 2, 2) * halfpi,
-	vector.new(0, 3, 2) * halfpi,
-	vector.new(0, 0, 0) * halfpi,
-	vector.new(0, 3, 0) * halfpi,
-	vector.new(0, 2, 0) * halfpi,
-	vector.new(0, 1, 0) * halfpi,
-	vector.new(3, 1, 1) * halfpi,
-	vector.new(2, 1, 1) * halfpi,
-	vector.new(1, 1, 1) * halfpi,
-	vector.new(0, 1, 1) * halfpi,
-	vector.new(1, 3, 1) * halfpi,
-	vector.new(0, 3, 1) * halfpi,
-	vector.new(3, 3, 1) * halfpi,
-	vector.new(3, 3, 1) * halfpi,
-	vector.new(0, 0, 0) * halfpi,
-	vector.new(0, 3, 0) * halfpi,
-	vector.new(0, 2, 0) * halfpi,
-	vector.new(0, 1, 0) * halfpi,
-	vector.new(3, 1, 1) * halfpi,
-	vector.new(2, 1, 1) * halfpi,
-	vector.new(1, 1, 1) * halfpi,
-	vector.new(0, 1, 1) * halfpi,
-	vector.new(1, 3, 1) * halfpi,
-	vector.new(0, 3, 1) * halfpi,
-	vector.new(3, 3, 1) * halfpi,
-	vector.new(2, 3, 1) * halfpi,
-	vector.new(0, 0, 1) * halfpi,
-	vector.new(3, 0, 1) * halfpi,
-	vector.new(2, 0, 1) * halfpi,
-	vector.new(1, 0, 1) * halfpi,
-	vector.new(2, 2, 1) * halfpi,
-	vector.new(1, 2, 1) * halfpi,
-	vector.new(0, 2, 1) * halfpi,
-	vector.new(3, 2, 1) * halfpi,
-	vector.new(0, 0, 2) * halfpi,
-	vector.new(0, 1, 2) * halfpi,
-	vector.new(0, 2, 2) * halfpi,
-	vector.new(0, 3, 2) * halfpi,
-}
-
-local facedir_to_up_table = {
-[0]=vector.new( 0,  1,  0),
-	vector.new( 0,  0,  1),
-	vector.new( 0,  0, -1),
-	vector.new( 1,  0,  0),
-	vector.new(-1,  0,  0),
-	vector.new( 0, -1,  0),
-}
-
--- Compute up direction from facedir value so all 24 orientations are correct.
--- Used like core.facedir_to_dir but for the relative up direction rather than the backward direction.
--- facedir is the rotation component of the param2 of the drawer node.
-local facedir_to_up = function(facedir)
-	return facedir_to_up_table[math.floor(facedir/4)]
+-- Flat box on the node front, which is the YZ plane for facedir 1 and 3.
+---@param drawer_type integer
+---@param param2 integer
+---@return number[] box
+local function collisionbox(drawer_type, param2)
+    local w = drawer_type == 4 and 0.2187 or 0.4374
+    local h = drawer_type == 1 and 0.4374 or 0.2187
+    local facedir = node_visuals.get_facedir(param2)
+    if facedir == 1 or facedir == 3 then return { 0, -h, -w, 0, h, w } end
+    return { -w, -h, 0, w, h, 0 }
 end
 
+---@param pos vector Drawer node position
 function drawers.spawn_visuals(pos)
     local node = core.get_node(pos)
-    local ndef = core.registered_nodes[node.name]
-    local drawerType = ndef.groups.drawer
+    local drawer_type = core.registered_nodes[node.name].groups.drawer
 
-    -- data for the new visual
-    drawers.last_drawer_pos = pos
-    drawers.last_drawer_type = drawerType
-
-	local noderot = facedir(node.param2)
-    local fdir = -core.facedir_to_dir(noderot)
-    local udir = facedir_to_up(noderot)
-    if drawerType == 1 then -- 1x1 drawer
-        drawers.last_visual_id = ""
-        drawers.last_texture = drawers.get_inv_image(core.get_meta(pos):get_string("name"))
-
-        local pos2 = vector.add(pos, vector.multiply(fdir, 0.45))
-
-        local obj = core.add_entity(pos2, "drawers:visual")
-        if not obj then return end
-
-        obj:set_rotation(facedir_to_objrot[noderot + 1])
-
-        drawers.last_texture = nil
-    elseif drawerType == 2 then
-
-		local fdir1 = fdir + udir * 0.5
-		local fdir2 = fdir - udir * 0.5
-
-        -- Fix: declare objs and capture both entities so the rotation loop works
-        local objs = {}
-
-        drawers.last_visual_id = 1
-        drawers.last_texture = drawers.get_inv_image(core.get_meta(pos):get_string("name1"))
-        local pos1 = vector.add(pos, vector.multiply(fdir1, 0.45))
-        objs[1] = core.add_entity(pos1, "drawers:visual")
-
-        drawers.last_visual_id = 2
-        drawers.last_texture = drawers.get_inv_image(core.get_meta(pos):get_string("name2"))
-        local pos2 = vector.add(pos, vector.multiply(fdir2, 0.45))
-        objs[2] = core.add_entity(pos2, "drawers:visual")
-
-        for _, obj in pairs(objs) do
-            obj:set_rotation(facedir_to_objrot[noderot + 1])
-        end
-    else -- 2x2 drawer
-        local rdir = vector.cross(fdir, udir)
-
-		local fdir1 = fdir + ( udir + rdir) * 0.5
-		local fdir2 = fdir + ( udir - rdir) * 0.5
-		local fdir3 = fdir + (-udir + rdir) * 0.5
-		local fdir4 = fdir + (-udir - rdir) * 0.5
-
-        local objs = {}
-
-        drawers.last_visual_id = 1
-        drawers.last_texture = drawers.get_inv_image(core.get_meta(pos):get_string("name1"))
-        local pos1 = vector.add(pos, vector.multiply(fdir1, 0.45))
-        objs[1] = core.add_entity(pos1, "drawers:visual")
-
-        drawers.last_visual_id = 2
-        drawers.last_texture = drawers.get_inv_image(core.get_meta(pos):get_string("name2"))
-        local pos2 = vector.add(pos, vector.multiply(fdir2, 0.45))
-        objs[2] = core.add_entity(pos2, "drawers:visual")
-
-        drawers.last_visual_id = 3
-        drawers.last_texture = drawers.get_inv_image(core.get_meta(pos):get_string("name3"))
-        local pos3 = vector.add(pos, vector.multiply(fdir3, 0.45))
-        objs[3] = core.add_entity(pos3, "drawers:visual")
-
-        drawers.last_visual_id = 4
-        drawers.last_texture = drawers.get_inv_image(core.get_meta(pos):get_string("name4"))
-        local pos4 = vector.add(pos, vector.multiply(fdir4, 0.45))
-        objs[4] = core.add_entity(pos4, "drawers:visual")
-
-        for i, obj in pairs(objs) do
-            obj:set_rotation(facedir_to_objrot[noderot + 1])
-        end
+    for i, slot in ipairs(SLOTS[drawer_type]) do
+        node_visuals.spawn_visual(pos, node.param2, nil, {
+            entity_name = VISUAL_ENTITY,
+            offset = { x = slot.x, y = slot.y, z = FACE_Z },
+            staticdata = core.serialize({
+                drawer_posx = pos.x,
+                drawer_posy = pos.y,
+                drawer_posz = pos.z,
+                drawerType = drawer_type,
+                visualId = drawer_type == 1 and "" or i,
+            }),
+        })
     end
 end
 
+---@param pos vector Drawer node position
 function drawers.remove_visuals(pos)
-    local objs = core.get_objects_inside_radius(pos, 0.56)
-    if not objs then return end
-
-    for _, obj in pairs(objs) do
-        if obj and obj:get_luaentity() and obj:get_luaentity().name == "drawers:visual" then obj:remove() end
-    end
+    node_visuals.remove_visuals(pos, VISUAL_ENTITY)
 end
 
---[[
-	Returns the visual object for the visualid of the drawer at pos.
+---@param pos vector Drawer node position
+function drawers.respawn_visuals(pos)
+    drawers.remove_visuals(pos)
+    drawers.spawn_visuals(pos)
+end
 
-	visualid can be: "", "1", "2", ... or 1, 2, ...
-]]
+--- Returns the visual for the visualid of the drawer at pos.
+---@param pos vector Drawer node position
+---@param visualid string|integer "", "1", "2", ... or 1, 2, ...
+---@return drawers.Visual?
 function drawers.get_visual(pos, visualid)
     local drawer_visuals = drawers.drawer_visuals[core.hash_node_position(pos)]
     if not drawer_visuals then return nil end
@@ -252,7 +96,7 @@ function drawers.get_visual(pos, visualid)
     return drawer_visuals[index]
 end
 
-core.register_entity("drawers:visual", {
+core.register_entity(VISUAL_ENTITY, {
     initial_properties = {
         hp_max = 1,
         physical = false,
@@ -268,93 +112,35 @@ core.register_entity("drawers:visual", {
 
     get_staticdata = function(self)
         return core.serialize({
-            drawer_posx = self.drawer_pos.x,
-            drawer_posy = self.drawer_pos.y,
-            drawer_posz = self.drawer_pos.z,
-            texture = self.texture,
+            drawer_posx = self.parent_pos.x,
+            drawer_posy = self.parent_pos.y,
+            drawer_posz = self.parent_pos.z,
             drawerType = self.drawerType,
             visualId = self.visualId,
             rotation = self.object:get_rotation(),
         })
     end,
 
-    on_activate = function(self, staticdata, dtime_s)
-        -- Restore data
+    on_activate = function(self, staticdata)
         local data = core.deserialize(staticdata)
-        if data then
-            self.drawer_pos = {
-                x = data.drawer_posx,
-                y = data.drawer_posy,
-                z = data.drawer_posz,
-            }
-            self.texture = data.texture
-            self.drawerType = data.drawerType or 1
-            self.visualId = data.visualId or ""
+        self.parent_pos = vector.new(data.drawer_posx, data.drawer_posy, data.drawer_posz)
+        self.drawerType = data.drawerType
+        self.visualId = data.visualId
+        if data.yaw then self.object:set_yaw(data.yaw) end
+        if data.rotation then self.object:set_rotation(data.rotation) end
 
-            -- Restore rotation saved at serialize time
-            if data.yaw then self.object:set_yaw(data.yaw) end
-            if data.rotation then self.object:set_rotation(data.rotation) end
-
-            -- backwards compatibility
-            if self.texture == "drawers_empty.png" then self.texture = "blank.png" end
-        else
-            self.drawer_pos = drawers.last_drawer_pos
-            self.texture = drawers.last_texture or "blank.png"
-            self.visualId = drawers.last_visual_id
-            self.drawerType = drawers.last_drawer_type
-        end
-
-        local node = core.get_node(self.object:get_pos())
+        local node = core.get_node(self.parent_pos)
         if core.get_item_group(node.name, "drawer") == 0 then
             self.object:remove()
             return
         end
 
-        -- add self to public drawer visuals
-        -- this is needed because there is no other way to get this class
-        -- only the underlying LuaEntitySAO
-        -- PLEASE contact me, if this is wrong
-        local vId = self.visualId
-        if vId == "" then vId = 1 end
-        local posstr = core.hash_node_position(self.drawer_pos)
-        if not drawers.drawer_visuals[posstr] then
-            drawers.drawer_visuals[posstr] = { [vId] = self }
-        else
-            drawers.drawer_visuals[posstr][vId] = self
-        end
+        -- Register for lookup by node position; only the SAO is reachable otherwise.
+        local posstr = core.hash_node_position(self.parent_pos)
+        drawers.drawer_visuals[posstr] = drawers.drawer_visuals[posstr] or {}
+        drawers.drawer_visuals[posstr][self.visualId == "" and 1 or self.visualId] = self
 
-        -- get meta
-        self.meta = core.get_meta(self.drawer_pos)
-
-        -- collisionbox
-        -- Fix: use facedir() to strip color bits before comparing param2
-        node = core.get_node(self.drawer_pos)
-        local colbox
-        if self.drawerType ~= 2 then
-            if facedir(node.param2) == 1 or facedir(node.param2) == 3 then
-                colbox = { 0, -0.4374, -0.4374, 0, 0.4374, 0.4374 }
-            else
-                colbox = { -0.4374, -0.4374, 0, 0.4374, 0.4374, 0 } -- for param2 = 0 or 2
-            end
-            -- only half the size if it's a small drawer
-            if self.drawerType > 1 then
-                for i, j in pairs(colbox) do
-                    colbox[i] = j * 0.5
-                end
-            end
-        else
-            if facedir(node.param2) == 1 or facedir(node.param2) == 3 then
-                colbox = { 0, -0.2187, -0.4374, 0, 0.2187, 0.4374 }
-            else
-                colbox = { -0.4374, -0.2187, 0, 0.4374, 0.2187, 0 } -- for param2 = 0 or 2
-            end
-        end
-
-        -- visual size
-        local visual_size = { x = 0.6, y = 0.6 }
-        if self.drawerType >= 2 then visual_size = { x = 0.3, y = 0.3 } end
-
-        -- drawer values
+        self.meta = core.get_meta(self.parent_pos)
         local vid = self.visualId
         self.count = self.meta:get_int("count" .. vid)
         self.itemName = self.meta:get_string("name" .. vid)
@@ -362,38 +148,15 @@ core.register_entity("drawers:visual", {
         self.itemStackMax = self.meta:get_int("base_stack_max" .. vid)
         self.stackMaxFactor = self.meta:get_int("stack_max_factor" .. vid)
 
-        -- infotext
-        local infotext = self.meta:get_string("entity_infotext" .. vid) .. "\n\n\n\n\n"
-
-        -- Use the same two-branch logic as updateTexture so node visuals
-        -- don't try to load the item name as a texture filename on reload
-        local item_def = core.registered_items[self.itemName]
-        if use_node_visual(item_def) then
-            local _visual_size = (self.drawerType >= 2) and { x = small_vs, y = small_vs, z = 0.0001 }
-                or { x = large_vs, y = large_vs, z = 0.0001 }
-            self.object:set_properties({
-                collisionbox = colbox,
-                infotext = infotext,
-                visual = "node",
-                node = { name = self.itemName },
-                visual_size = _visual_size,
-            })
-        else
-            self.object:set_properties({
-                collisionbox = colbox,
-                infotext = infotext,
-                visual = "upright_sprite",
-                textures = { self.texture },
-                visual_size = visual_size,
-            })
-        end
-
-        -- make entity undestroyable
+        local props = visual_properties(self.itemName, self.drawerType)
+        props.collisionbox = collisionbox(self.drawerType, node.param2)
+        props.infotext = self.meta:get_string("entity_infotext" .. vid) .. "\n\n\n\n\n"
+        self.object:set_properties(props)
         self.object:set_armor_groups({ immortal = 1 })
     end,
     on_rightclick = function(self, clicker)
-        if core.is_protected(self.drawer_pos, clicker:get_player_name()) then
-            core.record_protection_violation(self.drawer_pos, clicker:get_player_name())
+        if core.is_protected(self.parent_pos, clicker:get_player_name()) then
+            core.record_protection_violation(self.parent_pos, clicker:get_player_name())
             return
         end
 
@@ -444,8 +207,8 @@ core.register_entity("drawers:visual", {
             return
         end
         local add_stack = not puncher:get_player_control().sneak
-        if core.is_protected(self.drawer_pos, puncher:get_player_name()) then
-            core.record_protection_violation(self.drawer_pos, puncher:get_player_name())
+        if core.is_protected(self.parent_pos, puncher:get_player_name()) then
+            core.record_protection_violation(self.parent_pos, puncher:get_player_name())
             return
         end
         local inv = puncher:get_inventory()
@@ -471,8 +234,6 @@ core.register_entity("drawers:visual", {
     end,
 
     take_items = function(self, removeCount)
-        local meta = core.get_meta(self.drawer_pos)
-
         if self.count <= 0 then return end
 
         if removeCount > self.count then removeCount = self.count end
@@ -556,7 +317,6 @@ core.register_entity("drawers:visual", {
         if self.count <= 0 then
             self.itemName = ""
             self.meta:set_string("name" .. self.visualId, self.itemName)
-            self.texture = "blank.png"
             itemDescription = S("Empty")
         end
 
@@ -569,25 +329,7 @@ core.register_entity("drawers:visual", {
     end,
 
     update_texture = function(self)
-        local item_def = core.registered_items[self.itemName]
-        if use_node_visual(item_def) then
-            local _visual_size = (self.drawerType >= 2) and { x = small_vs, y = small_vs, z = 0.0001 }
-                or { x = large_vs, y = large_vs, z = 0.0001 }
-            self.texture = self.itemName
-            self.object:set_properties({
-                visual = "node",
-                node = { name = self.itemName },
-                visual_size = _visual_size,
-            })
-        else
-            self.texture = drawers.get_inv_image(self.itemName)
-            local _visual_size = (self.drawerType >= 2) and { x = 0.3, y = 0.3 } or { x = 0.6, y = 0.6 }
-            self.object:set_properties({
-                visual = "upright_sprite",
-                visual_size = _visual_size,
-                textures = { self.texture },
-            })
-        end
+        self.object:set_properties(visual_properties(self.itemName, self.drawerType))
     end,
 
     dropStack = function(self, itemStack)
@@ -596,7 +338,7 @@ core.register_entity("drawers:visual", {
             core.log("warning", "[drawers] Dropping item stack with higher count than allowed")
         end
         -- find a position containing air
-        local dropPos = core.find_node_near(self.drawer_pos, 1, { "air" }, false)
+        local dropPos = core.find_node_near(self.parent_pos, 1, { "air" }, false)
         -- if no pos found then drop on the top of the drawer
         if not dropPos then
             dropPos = self.object:get_pos()
@@ -651,7 +393,7 @@ core.register_entity("drawers:visual", {
         })
     end,
 
-    saveMetaData = function(self, meta)
+    saveMetaData = function(self)
         self.meta:set_int("count" .. self.visualId, self.count)
         self.meta:set_string("name" .. self.visualId, self.itemName)
         self.meta:set_int("max_count" .. self.visualId, self.maxCount)
@@ -660,7 +402,7 @@ core.register_entity("drawers:visual", {
     end,
 })
 
-mesecon.register_mvps_kill("drawers:visual")
+mesecon.register_mvps_kill(VISUAL_ENTITY)
 
 core.register_lbm({
     name = "drawers:restore_visual",
@@ -673,22 +415,7 @@ core.register_lbm({
         -- set the formspec
         meta:set_string("formspec", drawers.drawer_formspec)
 
-        -- count the drawer visuals
         local drawerType = core.registered_nodes[node.name].groups.drawer
-        local foundVisuals = 0
-        local objs = core.get_objects_inside_radius(pos, 0.56)
-        if objs then
-            for _, obj in pairs(objs) do
-                if obj and obj:get_luaentity() and obj:get_luaentity().name == "drawers:visual" then
-                    foundVisuals = foundVisuals + 1
-                end
-            end
-        end
-        -- if all drawer visuals were found, return
-        if foundVisuals == drawerType then return end
-
-        -- not enough visuals found, remove existing and create new ones
-        drawers.remove_visuals(pos)
-        drawers.spawn_visuals(pos)
+        if #node_visuals.find_visuals(pos, VISUAL_ENTITY) ~= drawerType then drawers.respawn_visuals(pos) end
     end,
 })

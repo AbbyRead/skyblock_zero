@@ -202,7 +202,7 @@ function wrench.restore_node(pos, player, stack, pointed)
             timer:set(data.timer.timeout, data.timer.elapsed)
         end
     end
-    if def.groups and (def.groups.drawer or 0) > 0 then drawers.spawn_visuals(pos) end
+    if def.groups and (def.groups.drawer or 0) > 0 then drawers.parse_drawer_type(pos) end
     --[[
 	if def.after_place_node then
 		def.after_place_node(pos, player, stack, pointed)
