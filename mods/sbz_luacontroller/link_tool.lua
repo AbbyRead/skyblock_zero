@@ -217,7 +217,7 @@ do
     local LN = "sbz_resources:luanium"
     local WC = "sbz_resources:warp_crystal"
     core.register_craft({
-        output = "sbz_logic:luacontroller_linker",
+        output = "sbz_luacontroller:luacontroller_linker",
         recipe = {
             { LN, LN, LN },
             { LN, WC, LN },

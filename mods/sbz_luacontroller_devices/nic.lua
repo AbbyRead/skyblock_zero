@@ -70,7 +70,7 @@ core.register_node("sbz_luacontroller_devices:nic", {
         then
             return
         end
-        if msg.data ~= nil and (type(msg.data) ~= "table" or type(msg.data) ~= "string") then return end
+        if msg.data ~= nil and (type(msg.data) ~= "table" and type(msg.data) ~= "string") then return end
 
         http.fetch({
             url = msg.url,
@@ -98,3 +98,6 @@ do -- NIC recipe scope
         },
     })
 end
+
+-- Only exists when the HTTP API is available, like the node itself.
+core.register_alias("sbz_logic_devices:nic", "sbz_luacontroller_devices:nic")

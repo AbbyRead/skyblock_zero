@@ -378,7 +378,7 @@ core.register_node(
     })
 )
 
-core.register_alias_force("sbz_decor:anitmatter_ladder", "sbz_decor:antimatter_ladder")
+core.register_alias("sbz_decor:anitmatter_ladder", "sbz_decor:antimatter_ladder")
 
 do -- Antimatter Ladder recipe scope
     local Antimatter_Ladder = "sbz_decor:antimatter_ladder"

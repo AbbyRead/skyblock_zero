@@ -316,7 +316,7 @@ sbz_api.register_stateful_generator("sbz_power:antimatter_generator", {
 core.register_lbm({
     label = "Migrate antimatter generator to single-input listring style",
     name = "sbz_power:antimatter_generator_upgrade_v2",
-    nodenames = { "sbz_power:antimatter_generator" },
+    nodenames = { "sbz_power:antimatter_generator_off", "sbz_power:antimatter_generator_on" },
     action = function(pos, node)
         local meta = core.get_meta(pos)
         local inv = meta:get_inventory()

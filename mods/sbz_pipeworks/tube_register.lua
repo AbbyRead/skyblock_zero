@@ -2,7 +2,7 @@
 local tubenodes = {}
 pipeworks.tubenodes = tubenodes
 
-core.register_alias("pipeworks:tube", "pipeworks:tube_000000")
+core.register_alias("pipeworks:tube", "pipeworks:tube_1")
 
 -- now, a function to define the tubes
 

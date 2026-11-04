@@ -25,7 +25,7 @@ end
 -- No titles as values; qid slugs are the permanent, not-to-be-localized keys, present as identifiers.
 local achievement_table = {
     ["sbz_resources:matter_blob"] = "qid_a_bigger_platform",
-    ["sbz_resources:matter_stair"] = "qid_matter_stairs",
+    ["sbz_resources:matter_blob_stair"] = "qid_matter_stairs",
     ["sbz_resources:antimatter_dust"] = "qid_antimatter",
     ["sbz_resources:matter_annihilator"] = "qid_annihilator",
     ["sbz_power:simple_charged_field"] = "qid_charged_field",
@@ -106,8 +106,6 @@ local achievement_table = {
     ["sbz_power:reactor_coolant_port"] = "qid_reactor_coolant_ports",
     ["sbz_power:reactor_item_input"] = "qid_reactor_emittrium_input",
     ["sbz_power:reactor_core_off"] = "qid_reactor_core",
-
-    ["sbz_logic:knowledge_station"] = "qid_knowledge_stations",
 
     ["sbz_decor:matter_sign"] = "qid_signs",
     ["sbz_decor:antimatter_sign"] = "qid_signs",
