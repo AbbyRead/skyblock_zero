@@ -358,6 +358,7 @@ local legacy_key_map = {
     -- special
     ["Emptiness"] = "qid_emptiness",
     ["Credits"] = "qid_credits",
+    ["qid_glued"] = "qid_stuck",
 }
 
 core.register_on_joinplayer(function(player)

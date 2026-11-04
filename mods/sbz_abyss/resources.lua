@@ -9,43 +9,42 @@ core.register_craftitem("sbz_abyss:muonium", {
     stack_max = 256,
 })
 
-core.register_craftitem("sbz_abyss:muonium_glue", {
-    description = S("Muonium Glue (DO NOT EAT IT)"),
-    inventory_image = "muonium_glue.png",
+core.register_alias("sbz_abyss:muonium_glue", "sbz_abyss:muonium_paste")
+
+core.register_craftitem("sbz_abyss:muonium_paste", {
+    description = S("Muonium Paste"),
+    inventory_image = "muonium_paste.png",
     stack_max = 256,
     on_use = sbz_api.on_place_precedence(function(itemstack, user, pointed)
         eat(itemstack, user, pointed)
-        playereffects.apply_effect_type("glued", 60, user)
+        playereffects.apply_effect_type("stuck", 60, user)
     end),
 })
 
-do -- Muonium Glue recipe scope
-    local MG = "sbz_abyss:muonium_glue"
+
+do -- Muonium Paste recipe scope
+    local Muonium_Paste = "sbz_abyss:muonium_paste"
     local MU = "sbz_abyss:muonium"
     local EM = "sbz_resources:raw_emittrium"
     local CD = "sbz_resources:core_dust"
     core.register_craft({
         type = "shapeless",
-        output = MG,
-        recipe = {
-            MU,
-            CD,
-            EM,
-        },
+        output = Muonium_Paste ,
+        recipe = { MU, CD, EM, },
     })
 end
 
 playereffects.register_effect_type(
-    "glued",
-    "Glued",
-    "muonium_glue.png",
+    "stuck",
+    "Stuck",
+    "muonium_paste.png",
     { "clearable", "negative", "chat" },
     function(player)
-        unlock_achievement(player:get_player_name(), "qid_glued")
-        player_monoids.speed:add_change(player, 0.1, "sbz_abyss:glued")
+        unlock_achievement(player:get_player_name(), "qid_stuck")
+        player_monoids.speed:add_change(player, 0.1, "sbz_abyss:stuck")
     end,
     function(fx, player)
-        player_monoids.speed:del_change(player, "sbz_abyss:glued")
+        player_monoids.speed:del_change(player, "sbz_abyss:stuck")
     end,
     false,
     true,
@@ -64,13 +63,13 @@ core.register_craftitem("sbz_abyss:mysterious_orb", {
 })
 
 do -- Mysterious Orb recipe scope
+    local Mysterious_Orb = "sbz_abyss:mysterious_orb"
     local GR = "sbz_meteorites:gravitational_repulsor"
     local FF = "sbz_resources:refined_firmament"
     local DO = "sbz_planets:dwarf_orb"
     local WC = "sbz_resources:warp_crystal"
-    local MO = "sbz_abyss:mysterious_orb"
     core.register_craft({
-        output = MO,
+        output = Mysterious_Orb,
         recipe = {
             { GR, GR, GR },
             { FF, DO, FF },
@@ -115,45 +114,45 @@ core.register_craftitem("sbz_abyss:super_jetpack_thruster", {
 })
 
 do -- Movable Emitter recipe scope
-    local Mg = "sbz_abyss:muonium_glue"
-    local Ph = "sbz_resources:phlogiston_blob"
-    local Ef = "sbz_abyss:emitter_fragment"
-    local ME = "sbz_resources:movable_emitter"
+    local Movable_Emitter = "sbz_resources:movable_emitter"
+    local MP = "sbz_abyss:muonium_paste"
+    local PB = "sbz_resources:phlogiston_blob"
+    local EF = "sbz_abyss:emitter_fragment"
     core.register_craft({
-        output = ME,
+        output = Movable_Emitter,
         recipe = {
-            { Ph, Ef, Ph },
-            { Ef, Mg, Ef },
-            { Ph, Ef, Ph },
+            { PB, EF, PB },
+            { EF, MP, EF },
+            { PB, EF, PB },
         },
     })
 end
 
 do -- Movable Muonium Emitter recipe scope
-    local Mg = "sbz_planets:dead_core"
-    local Ph = "sbz_abyss:muonium_glue"
-    local Ef = "sbz_abyss:emitter_fragment"
-    local ME = "sbz_abyss:movable_muonium_emitter"
+    local Movable_Muonium_Emitter = "sbz_abyss:movable_muonium_emitter"
+    local DC = "sbz_planets:dead_core"
+    local MP = "sbz_abyss:muonium_paste"
+    local EF = "sbz_abyss:emitter_fragment"
     core.register_craft({
-        output = ME,
+        output = Movable_Muonium_Emitter,
         recipe = {
-            { Ph, Ef, Ph },
-            { Ef, Mg, Ef },
-            { Ph, Ef, Ph },
+            { MP, EF, MP },
+            { EF, DC, EF },
+            { MP, EF, MP },
         },
     })
 end
 
 do -- Emittrium Block Bounce recipe scope
-    local Mg = "sbz_abyss:muonium_glue"
-    local Em = "sbz_resources:raw_emittrium"
-    local Eb = "sbz_resources:emittrium_block_bounce"
+    local Emittrium_Block_Bounce = "sbz_resources:emittrium_block_bounce"
+    local MP = "sbz_abyss:muonium_paste"
+    local RE = "sbz_resources:raw_emittrium"
     core.register_craft({
-        output = Eb,
+        output = Emittrium_Block_Bounce,
         recipe = {
-            { Em, Em, Em },
-            { Em, Mg, Em },
-            { Em, Em, Em },
+            { RE, RE, RE },
+            { RE, MP, RE },
+            { RE, RE, RE },
         },
     })
 end

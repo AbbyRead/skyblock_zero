@@ -81,9 +81,9 @@ It will also make you immune to the Attracted effect, but the repulsors/attracto
 
 Requires:
 
-## Secret: We warned you
+## Secret: Bad Aftertaste
 
-### ID: qid_glued
+### ID: qid_stuck
 
 ### Text
 

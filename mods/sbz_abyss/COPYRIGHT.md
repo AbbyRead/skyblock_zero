@@ -50,7 +50,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/muonium_blob.png` Copyright (C) 2026 lnee94. CC BY 4.0.
 
-`textures/muonium_glue.png` Copyright (C) 2026 lnee94, AbbyRead. CC BY 4.0.
+`textures/muonium_paste.png` Copyright (C) 2026 lnee94, AbbyRead. CC BY 4.0.
 
 `textures/muonium.png` Copyright (C) 2026 lnee94, AbbyRead. CC BY 4.0.
 

@@ -432,12 +432,12 @@ do -- Colorium Floor recipe scope
     local Colorium_Floor = "sbz_resources:colorium_floor"
     local amount = 8
     local CG = "sbz_resources:colorium_glass"
-    local Mg = "sbz_abyss:muonium_glue"
+    local MP = "sbz_abyss:muonium_paste"
     core.register_craft({
         output = Colorium_Floor .. " " .. tostring(amount),
         recipe = {
             { CG, CG, CG },
-            { CG, Mg, CG },
+            { CG, MP, CG },
             { CG, CG, CG },
         },
     })
