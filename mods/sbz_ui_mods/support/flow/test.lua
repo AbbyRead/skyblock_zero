@@ -123,7 +123,7 @@ local gui = flow.widgets
 local function normalise_tree(tree)
     tree = formspec_ast.flatten(tree)
     tree.formspec_version = 6
-    return assert(formspec_ast.parse(formspec_ast.unparse(tree) --[[@as string]]))
+    return assert(formspec_ast.formspec_to_ast(formspec_ast.ast_to_formspec(tree) --[[@as string]]))
 end
 
 local function render(build_func, ctx, fs_ver)
@@ -140,7 +140,7 @@ local function test_render(build_func, output, description)
     local tree = render(build_func)
     local expected_tree = output
     if type(output) == "string" then
-        expected_tree = assert(formspec_ast.parse(output), "expected output must parse")
+        expected_tree = assert(formspec_ast.formspec_to_ast(output), "expected output must parse")
     end
     if expected_tree.type then
         expected_tree = assert(render(expected_tree), "if expected output is a flow form, it must render")
@@ -368,7 +368,7 @@ describe("Flow", function()
             gui.Field{name = "4", label = "Test", align_v = "fill"},
             gui.Field{name = "5", label = "", align_v = "fill"},
 
-            gui.Label{label = "Test", align_h = "centre"},
+            gui.Label{label = "Test", align_h = "center"},
 
             gui.List{inventory_location = "a", list_name = "b", w = 2, h = 2},
             gui.Style{selectors = {"test"}, props = {prop = "value"}},
@@ -458,7 +458,7 @@ describe("Flow", function()
             local build_func = function()
                 return gui.VBox{
                     gui.Box{w = 1, h = 1},
-                    gui.Label{label = "Test", align_h = "centre"},
+                    gui.Label{label = "Test", align_h = "center"},
                     gui.Field{name = "4", label = "Test", align_v = "fill"}
                 }
             end
@@ -471,7 +471,7 @@ describe("Flow", function()
             local build_func = function()
                 return gui.VBox{
                     gui.Box{w = 1, h = 1},
-                    gui.Label{label = "Test", align_h = "centre"},
+                    gui.Label{label = "Test", align_h = "center"},
                     gui.Field{name = "4", label = "Test", align_v = "fill"}
                 }
             end

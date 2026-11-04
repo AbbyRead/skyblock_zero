@@ -1,26 +1,93 @@
-site_name: Flow Documentation
+site_name: Flow Unofficial Documentation
 docs_dir: docs
-theme: readthedocs
-extra_javascript:
-    - playground-links.js
+
+validation:
+      anchors: warn
+
+plugins:
+    - search
+    - print-site
+    - to-pdf
+
+theme:
+      name: material
+      variant: modern
+      features:
+            - header.autohide
+            - navigation.sections
+            - navigation.expand
+            - navigation.footer
+            - content.code.copy
+      palette:
+            - media: "(prefers-color-scheme: light)"
+              scheme: default
+              primary: indigo
+              accent: indigo
+              toggle:
+                    icon: material/weather-sunny
+                    name: Switch to dark mode
+            - media: "(prefers-color-scheme: dark)"
+              scheme: slate
+              primary: indigo
+              accent: indigo
+              toggle:
+                    icon: material/weather-night
+                    name: Switch to light mode
+      font:
+            text: Roboto
+            code: Roboto Mono
+
+extra_css:
+      - extra.css
+
 markdown_extensions:
-    - footnotes
+      - admonition
+      - pymdownx.highlight:
+              line_spans: __span
+              pygments_lang_class: true
+      - pymdownx.inlinehilite
+      - pymdownx.snippets
+      - pymdownx.superfences
+      - footnotes
+      - pymdownx.emoji:
+              emoji_index: !!python/name:pymdownx.emoji.gemoji
+              emoji_generator: !!python/name:pymdownx.emoji.to_svg
+
+      - pymdownx.arithmatex:
+              generic: true
+
+extra_javascript:
+      - https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js
+
 nav:
-    - Introduction: index.md
-    - Getting started: getting-started.md
-    - Elements/widgets:
-        - layout-elements.md
-        - All other elements: elements.md
-    - Other features:
-        - styling.md
-        - padding.md
-        - tooltips.md
-        - hiding-elements.md
-        - inventory.md
-        - manual-positioning.md
-        - experimental.md
-        - popovers.md
-    - Development tools:
-        - Flow Inspector: https://content.luanti.org/packages/luk3yx/flow_inspector/
-        - Flow Playground / Tutorial: https://luk3yx.gitlab.io/minetest-flow-playground/
-        - Snippets: https://content.luanti.org/packages/luk3yx/snippets/
+      - Start Here:
+              - Home: index.md
+              - Introduction: introduction.md
+              - Getting Started: getting-started.md
+              - Updating Forms: updating-forms.md
+              - Terms Used: glossary.md
+      - Layout:
+              - Layout Elements: layout-elements.md
+              - Padding and Spacing: padding.md
+              - Hiding Elements: hiding-elements.md
+              - Manual Positioning: manual-positioning.md
+      - Elements:
+              - Common Aspects: common-aspects.md
+              - Functional Elements: functional-elements.md
+              - Hypertext Markup: hypertext.md
+              - Tooltips: tooltips.md
+      - Display:
+              - Inventory: inventory.md
+              - HUDs: huds.md
+              - Styling: styling.md
+      - Other Features:
+              - Experimental: experimental.md
+              - Advanced: advanced.md
+              - Popovers: popovers.md
+      - Limitations:
+              - Unsupported Features: not-supported.md
+              - Security: security.md
+      - Development Tools:
+              - Flow Inspector: https://content.luanti.org/packages/luk3yx/flow_inspector/
+              - Flow Playground / Tutorial: https://luk3yx.gitlab.io/minetest-flow-playground/
+              - Snippets: https://content.luanti.org/packages/luk3yx/snippets/

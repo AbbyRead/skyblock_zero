@@ -271,7 +271,7 @@ local function parse_elem(elem, custom_handlers)
 end
 
 -- Parse a formspec string into a formspec AST. See API.md for an example.
-function formspec_ast.parse(fs, custom_handlers)
+function formspec_ast.formspec_to_ast(fs, custom_handlers)
     local spec = raw_parse(fs)
     local res = {formspec_version=1}
     local containers = {}
@@ -440,9 +440,8 @@ local function unparse_elem(elem, res, force)
     end
 end
 
--- Convert a formspec AST back into a formspec string. See API.md for an
--- example.
-function formspec_ast.unparse(tree)
+-- Convert a formspec AST back into a formspec string. See API.md for an example.
+function formspec_ast.ast_to_formspec(tree)
     local raw_spec = {}
     if tree.formspec_version and tree.formspec_version ~= 1 then
         raw_spec[1] = {

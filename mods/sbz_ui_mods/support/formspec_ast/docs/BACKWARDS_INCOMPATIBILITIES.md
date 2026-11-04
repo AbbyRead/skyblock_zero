@@ -1,6 +1,14 @@
-# Recent Backwards Incompatibilities
+# Recent Backwards (In)compatibilities
 
 Sometimes backwards incompatibilities are necessary to either fix bugs in formspec_ast or for implementing new formspec features.
+
+## October 2026 -- AbbyRead
+
+- SBZ-specific modifications:
+  - `formspec_ast` namespace is aliased as `fast` (for our game specifically). 😎
+  - `parse` is now `formspec_to_ast`; `unparse` is now `ast_to_formspec` (parse/unparse sucked).
+  - So, it's `formspec_ast.formspec_to_ast` and `formspec_ast.ast_to_formspec` for clarity/readability. 🥰
+  - You could still use the old specifiers though if you really want to (same thing).
 
 ## April 2023
 

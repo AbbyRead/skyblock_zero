@@ -8,12 +8,12 @@ function formspec_ast.interpret(spec, custom_handlers)
     local ast = spec --[[@as formspec_ast.Tree?]]
     if type(spec) == 'string' then
         local err
-        ast, err = formspec_ast.parse(spec, custom_handlers)
+        ast, err = formspec_ast.formspec_to_ast(spec, custom_handlers)
         if not ast then
             return nil, err
         end
     end
-    return formspec_ast.unparse(ast --[[@as formspec_ast.Tree]])
+    return formspec_ast.ast_to_formspec(ast --[[@as formspec_ast.Tree]])
 end
 
 local function walk_inner(tree, container_elems)

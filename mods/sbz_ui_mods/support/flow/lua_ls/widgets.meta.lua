@@ -60,7 +60,7 @@
 ---@field type string
 ---@field [integer] flow.Node
 
----Equivalent to Luanti's `animated_image[]` element.
+---Picture that plays an animation. The texture holds all frames stacked vertically.
 ---@class flow.Widget.AnimatedImage: flow.NodeBase
 ---@field type? "animated_image"
 ---@field w number Width.
@@ -75,41 +75,41 @@
 ---@field middle_x2? number Nine-slice right inset.
 ---@field middle_y2? number Nine-slice bottom inset.
 
----Equivalent to Luanti's `background[]` element.
+---Picture drawn behind all other elements. Prefer `bgimg` on a container.
 ---@class flow.Widget.Background: flow.NodeBase
 ---@field type? "background"
 ---@field w? number Width (automatic if unset).
 ---@field h? number Height (automatic if unset).
 ---@field texture_name string Texture name.
----@field auto_clip? boolean Clip the background to the formspec area.
+---@field auto_clip? boolean Clip to the form, ignoring `w` and `h`.
 
----Equivalent to Luanti's `background9[]` element.
+---Nine-slice picture drawn behind all other elements.
 ---@class flow.Widget.Background9: flow.NodeBase
 ---@field type? "background9"
 ---@field w? number Width (automatic if unset).
 ---@field h? number Height (automatic if unset).
 ---@field texture_name string Texture name.
----@field auto_clip? boolean Clip the background to the formspec area.
+---@field auto_clip? boolean Clip to the form, ignoring `w` and `h`.
 ---@field middle_x number Nine-slice left/right inset.
 ---@field middle_y? number Nine-slice top/bottom inset.
 ---@field middle_x2? number Nine-slice right inset.
 ---@field middle_y2? number Nine-slice bottom inset.
 
----Equivalent to Luanti's `bgcolor[]` element.
+---Background colours of the form. Prefer the options of the root element.
 ---@class flow.Widget.Bgcolor: flow.NodeBase
 ---@field type? "bgcolor"
 ---@field bgcolor string Background color (ColorString).
 ---@field fullscreen? boolean|"both"|"neither" Apply to the whole screen. May be `both` or `neither`.
 ---@field fbgcolor? string Fullscreen background color (ColorString).
 
----Equivalent to Luanti's `box[]` element.
+---Solid rectangle of one colour. Set `w` and `h`.
 ---@class flow.Widget.Box: flow.NodeBase
 ---@field type? "box"
 ---@field w? number Width (automatic if unset).
 ---@field h? number Height (automatic if unset).
 ---@field color string Fill color (ColorString).
 
----Equivalent to Luanti's `button[]` element.
+---Clickable button. Sized to fit its label if `w` and `h` are unset.
 ---@class flow.Widget.Button: flow.NodeBase
 ---@field type? "button"
 ---@field w? number Width (automatic if unset).
@@ -117,7 +117,7 @@
 ---@field name? string Element name. Assigned automatically if unset.
 ---@field label? string Text label.
 
----Equivalent to Luanti's `button_exit[]` element.
+---Button that also closes the form.
 ---@class flow.Widget.ButtonExit: flow.NodeBase
 ---@field type? "button_exit"
 ---@field w? number Width (automatic if unset).
@@ -125,7 +125,7 @@
 ---@field name? string Element name. Assigned automatically if unset.
 ---@field label? string Text label.
 
----Equivalent to Luanti's `button_url[]` element.
+---Button that offers to open `url` in a web browser.
 ---@class flow.Widget.ButtonURL: flow.NodeBase
 ---@field type? "button_url"
 ---@field w? number Width (automatic if unset).
@@ -134,7 +134,7 @@
 ---@field label? string Text label.
 ---@field url string URL to open.
 
----Equivalent to Luanti's `button_url_exit[]` element.
+---Button that offers to open `url` in a web browser and closes the form.
 ---@class flow.Widget.ButtonUrlExit: flow.NodeBase
 ---@field type? "button_url_exit"
 ---@field w? number Width (automatic if unset).
@@ -143,21 +143,21 @@
 ---@field label? string Text label.
 ---@field url string URL to open.
 
----Equivalent to Luanti's `checkbox[]` element.
+---Tick box. `ctx.form[name]` is a boolean.
 ---@class flow.Widget.Checkbox: flow.NodeBase
 ---@field type? "checkbox"
 ---@field name? string Element name. The value is stored in `ctx.form[name]`.
 ---@field label? string Text label.
 ---@field selected? boolean Initially selected.
 
----Equivalent to Luanti's `container[]` element.
+---Group of elements positioned by hand with `x` and `y`.
 ---@class flow.Widget.Container: flow.ContainerBase
 ---@field type? "container"
 ---@field w? number Width. Measured from the content if unset.
 ---@field h? number Height. Measured from the content if unset.
 ---@field [integer] flow.Node|formspec_ast.Node
 
----Equivalent to Luanti's `dropdown[]` element.
+---Drop-down list. `ctx.form[name]` is the selected item's text, or its number with `index_event`.
 ---@class flow.Widget.Dropdown: flow.NodeBase
 ---@field type? "dropdown"
 ---@field w? number Width (automatic if unset).
@@ -165,9 +165,9 @@
 ---@field name? string Element name. The value is stored in `ctx.form[name]`.
 ---@field items string[] List entries.
 ---@field selected_idx? number Selected entry (1-based).
----@field index_event? boolean Send the index instead of the text on change.
+---@field index_event? boolean Store the item number in `ctx.form` instead of its text.
 
----Equivalent to Luanti's `field[]` element.
+---Single-line text input. `ctx.form[name]` is the text.
 ---@class flow.Widget.Field: flow.NodeBase
 ---@field type? "field"
 ---@field w? number Width (automatic if unset).
@@ -179,19 +179,19 @@
 ---@field close_on_enter? boolean Close the form when Enter is pressed.
 ---@field enter_after_edit? boolean Submit the field after editing on mobile.
 
----Equivalent to Luanti's `field_close_on_enter[]` element.
+---Set whether Enter closes the form for a field. Prefer `Field.close_on_enter`.
 ---@class flow.Widget.FieldCloseOnEnter: flow.NodeBase
 ---@field type? "field_close_on_enter"
 ---@field name? string Element name. Assigned automatically if unset.
----@field close_on_enter? boolean Close the formspec on Enter.
+---@field close_on_enter? boolean Close the form on Enter.
 
----Equivalent to Luanti's `field_enter_after_edit[]` element.
+---Experimental and Android only. Prefer `Field.enter_after_edit`.
 ---@class flow.Widget.FieldEnterAfterEdit: flow.NodeBase
 ---@field type? "field_enter_after_edit"
 ---@field name? string Element name. Assigned automatically if unset.
 ---@field enter_after_edit? boolean Send the field on Enter after editing.
 
----Equivalent to Luanti's `hypertext[]` element.
+---Formatted text with links, written in a markup language.
 ---@class flow.Widget.Hypertext: flow.NodeBase
 ---@field type? "hypertext"
 ---@field w number Width.
@@ -199,7 +199,7 @@
 ---@field name? string Element name. The value is stored in `ctx.form[name]`.
 ---@field text string Hypertext markup.
 
----Equivalent to Luanti's `image[]` element.
+---Picture stretched to `w` by `h`.
 ---@class flow.Widget.Image: flow.NodeBase
 ---@field type? "image"
 ---@field w number Width.
@@ -210,7 +210,7 @@
 ---@field middle_x2? number Nine-slice right inset.
 ---@field middle_y2? number Nine-slice bottom inset.
 
----Equivalent to Luanti's `image_button[]` element.
+---Button drawn as a picture.
 ---@class flow.Widget.ImageButton: flow.NodeBase
 ---@field type? "image_button"
 ---@field w number Width.
@@ -218,11 +218,11 @@
 ---@field texture_name string Texture name.
 ---@field name? string Element name. Assigned automatically if unset.
 ---@field label? string Text label.
----@field noclip? boolean Draw outside the formspec bounds.
+---@field noclip? boolean Draw outside the form.
 ---@field drawborder? boolean Draw the button border.
 ---@field pressed_texture_name? string Texture name while pressed.
 
----Equivalent to Luanti's `image_button_exit[]` element.
+---Picture button that also closes the form.
 ---@class flow.Widget.ImageButtonExit: flow.NodeBase
 ---@field type? "image_button_exit"
 ---@field w number Width.
@@ -230,18 +230,18 @@
 ---@field texture_name string Texture name.
 ---@field name? string Element name. Assigned automatically if unset.
 ---@field label? string Text label.
----@field noclip? boolean Draw outside the formspec bounds.
+---@field noclip? boolean Draw outside the form.
 ---@field drawborder? boolean Draw the button border.
 ---@field pressed_texture_name? string Texture name while pressed.
 
----Equivalent to Luanti's `item_image[]` element.
+---Inventory picture of an item or node.
 ---@class flow.Widget.ItemImage: flow.NodeBase
 ---@field type? "item_image"
 ---@field w number Width.
 ---@field h number Height.
 ---@field item_name string Item name.
 
----Equivalent to Luanti's `item_image_button[]` element.
+---Button that shows the inventory picture of an item or node.
 ---@class flow.Widget.ItemImageButton: flow.NodeBase
 ---@field type? "item_image_button"
 ---@field w number Width.
@@ -250,21 +250,21 @@
 ---@field name? string Element name. Assigned automatically if unset.
 ---@field label? string Text label.
 
----Equivalent to Luanti's `label[]` element.
+---Text without automatic line breaks. Use `\n` for new lines.
 ---@class flow.Widget.Label: flow.NodeBase
 ---@field type? "label"
 ---@field label string Text label.
 
----Equivalent to Luanti's `list[]` element.
+---Grid of inventory slots showing one inventory list.
 ---@class flow.Widget.List: flow.NodeBase
 ---@field type? "list"
 ---@field inventory_location "current_player"|"current_node"|string Inventory location, e.g. `current_player` or `nodemeta:x,y,z`.
 ---@field list_name string Inventory list name.
 ---@field w number Width.
 ---@field h number Height.
----@field starting_item_index? number Index of the first displayed slot.
+---@field starting_item_index? number Index of the first displayed slot. Starts at 0.
 
----Equivalent to Luanti's `listcolors[]` element.
+---Colours of inventory slots. Invisible, place before the lists.
 ---@class flow.Widget.Listcolors: flow.NodeBase
 ---@field type? "listcolors"
 ---@field slot_bg_normal string Slot background color.
@@ -273,13 +273,13 @@
 ---@field tooltip_bgcolor? string Tooltip background color.
 ---@field tooltip_fontcolor? string Tooltip font color.
 
----Equivalent to Luanti's `listring[]` element.
+---Add a list to the shift-click ring. With no fields, adds the last two lists.
 ---@class flow.Widget.Listring: flow.NodeBase
 ---@field type? "listring"
 ---@field inventory_location? "current_player"|"current_node"|string Inventory location, e.g. `current_player` or `nodemeta:x,y,z`.
 ---@field list_name? string Inventory list name.
 
----Equivalent to Luanti's `model[]` element.
+---3D model that the player can rotate.
 ---@class flow.Widget.Model: flow.NodeBase
 ---@field type? "model"
 ---@field w number Width.
@@ -295,7 +295,7 @@
 ---@field frame_loop_end? number Last frame of the loop.
 ---@field animation_speed? number Animation speed.
 
----Equivalent to Luanti's `pwdfield[]` element.
+---Single-line text input that hides what is typed.
 ---@class flow.Widget.Pwdfield: flow.NodeBase
 ---@field type? "pwdfield"
 ---@field w? number Width (automatic if unset).
@@ -304,7 +304,7 @@
 ---@field label? string Text label.
 ---@field on_key_enter? flow.EventCallback Called when Enter is pressed.
 
----Equivalent to Luanti's `scroll_container[]` element.
+---Clipped area whose contents move with a scrollbar. Prefer `ScrollableVBox`.
 ---@class flow.Widget.ScrollContainer: flow.ContainerBase
 ---@field type? "scroll_container"
 ---@field w? number Width, measured from the content if unset (automatic if unset).
@@ -314,7 +314,7 @@
 ---@field scroll_factor? number Scroll speed multiplier.
 ---@field [integer] flow.Node|formspec_ast.Node
 
----Equivalent to Luanti's `scrollbar[]` element.
+---Slider. `ctx.form[name]` is its position.
 ---@class flow.Widget.Scrollbar: flow.NodeBase
 ---@field type? "scrollbar"
 ---@field w? number Width (automatic if unset).
@@ -327,35 +327,35 @@
 ---@field arrow_up? string Up arrow texture.
 ---@field arrow_down? string Down arrow texture.
 
----Equivalent to Luanti's `scrollbaroptions[]` element.
+---Options for the scrollbars that follow it. Invisible.
 ---@class flow.Widget.ScrollbarOptions: flow.NodeBase
 ---@field type? "scrollbaroptions"
 ---@field opts table<string, string> Option names and values.
 
----Equivalent to Luanti's `set_focus[]` element.
+---Give keyboard focus to the element called `name`. Place before it.
 ---@class flow.Widget.SetFocus: flow.NodeBase
 ---@field type? "set_focus"
 ---@field name? string Element name. Assigned automatically if unset.
 ---@field force? boolean Force focus.
 
----Equivalent to Luanti's `style[]` element.
+---Style properties for elements with the given names. Invisible.
 ---@class flow.Widget.Style: flow.NodeBase
 ---@field type? "style"
 ---@field selectors? string[] Element names or types to style.
 ---@field props table<string, string|number|boolean> Style properties.
 ---@field name? string Legacy single selector.
 
----Equivalent to Luanti's `style_type[]` element.
+---Style properties for every element of the given types. Invisible.
 ---@class flow.Widget.StyleType: flow.NodeBase
 ---@field type? "style_type"
 ---@field selectors? string[] Element names or types to style.
 ---@field props table<string, string|number|boolean> Style properties.
 ---@field name? string Legacy single selector.
 
----Equivalent to Luanti's `tabheader[]` element.
+---Row of tabs. `ctx.form[name]` is the selected tab. Set `w` and `h`.
 ---@class flow.Widget.Tabheader: flow.NodeBase
 ---@field type? "tabheader"
----@field h? number Height (automatic if unset).
+---@field h? number Height. Set it, flow cannot measure this element.
 ---@field name? string Element name. The value is stored in `ctx.form[name]`.
 ---@field captions string[] Tab captions.
 ---@field current_tab? number Selected tab (1-based).
@@ -363,7 +363,7 @@
 ---@field draw_border? boolean Draw a border.
 ---@field w? number Width (automatic if unset).
 
----Equivalent to Luanti's `table[]` element.
+---Scrollable table. `ctx.form[name]` is the selected row. Set `w` and `h`.
 ---@class flow.Widget.Table: flow.NodeBase
 ---@field type? "table"
 ---@field w? number Width (automatic if unset).
@@ -372,17 +372,17 @@
 ---@field cells string[] Cell values.
 ---@field selected_idx? number Selected entry (1-based).
 
----Equivalent to Luanti's `tablecolumns[]` element.
+---Columns of the table that follows it. Invisible.
 ---@class flow.Widget.TableColumns: flow.NodeBase
 ---@field type? "tablecolumns"
 ---@field tablecolumns formspec_ast.TableColumn[]
 
----Equivalent to Luanti's `tableoptions[]` element.
+---Appearance of the table that follows it. Invisible.
 ---@class flow.Widget.TableOptions: flow.NodeBase
 ---@field type? "tableoptions"
 ---@field opts table<string, string> Option names and values.
 
----Equivalent to Luanti's `textarea[]` element.
+---Multi-line text input. Read-only text if `name` is unset.
 ---@class flow.Widget.Textarea: flow.NodeBase
 ---@field type? "textarea"
 ---@field w? number Width (automatic if unset).
@@ -391,7 +391,7 @@
 ---@field label? string Text label.
 ---@field default? string Default text.
 
----Equivalent to Luanti's `textlist[]` element.
+---Scrollable list of text rows. `ctx.form[name]` is the selected row.
 ---@class flow.Widget.Textlist: flow.NodeBase
 ---@field type? "textlist"
 ---@field w? number Width (automatic if unset).
@@ -401,7 +401,7 @@
 ---@field selected_idx? number Selected entry (1-based).
 ---@field transparent? boolean Draw without a background.
 
----Equivalent to Luanti's `tooltip[]` element.
+---Tooltip (with optional colours) for the element called `gui_element_name`.
 ---@class flow.Widget.Tooltip: flow.NodeBase
 ---@field type? "tooltip"
 ---@field tooltip_text string Tooltip text.
@@ -409,7 +409,7 @@
 ---@field fontcolor? string Font color (ColorString).
 ---@field gui_element_name string Name of the element to attach the tooltip to.
 
----Equivalent to Luanti's `vertlabel[]` element.
+---Text drawn vertically, one letter below the other.
 ---@class flow.Widget.Vertlabel: flow.NodeBase
 ---@field type? "vertlabel"
 ---@field label string Text label.
@@ -443,7 +443,7 @@
 ---@field type? "container"
 
 ---Vertical box inside a scroll container with an automatic scrollbar.<br>
----Falls back to `PaginatedVBox` on clients older than formspec version 4.
+---Falls back to `PaginatedVBox` on clients older than Luanti 5.4 (formspec version 4).
 ---@class flow.Widget.ScrollableVBox: flow.NodeBase
 ---@field type? "vbox"
 ---@field name string Unique name, used for the scrollbar state.

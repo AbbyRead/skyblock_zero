@@ -3,7 +3,10 @@
 image: python:3.13-slim
 
 before_script:
-  - pip install mkdocs==1.6.1
+  # WeasyPrint (used by mkdocs-to-pdf) needs these system libraries.
+  - apt-get update
+  - apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+  - pip install mkdocs==1.6.1 mkdocs-material==9.7.6 mkdocs-to-pdf==0.12.1 mkdocs-print-site-plugin==2.9
 
 pages:
   stage: deploy

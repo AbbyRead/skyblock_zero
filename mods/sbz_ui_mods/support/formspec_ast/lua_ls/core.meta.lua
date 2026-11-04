@@ -32,14 +32,14 @@
 ---@param custom_handlers? formspec_ast.CustomHandlers Handlers for unknown elements.
 ---@return formspec_ast.Tree? tree
 ---@return string? err Reason the parse failed.
-function formspec_ast.parse(fs, custom_handlers) end
+function formspec_ast.formspec_to_ast(fs, custom_handlers) end
 
 ---Convert an AST back into a formspec string. Picks the shortest element
 ---format that keeps every field.
 ---@param tree formspec_ast.Tree
 ---@return string? formspec
 ---@return string? err Reason the unparse failed.
-function formspec_ast.unparse(tree) end
+function formspec_ast.ast_to_formspec(tree) end
 
 ---Register a parser for a formspec element. Several functions may be
 ---registered for one name and are tried in order.<br>

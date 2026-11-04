@@ -1,3 +1,4 @@
 test-fs.lua
 *.old
 luacov.*.out
+site/

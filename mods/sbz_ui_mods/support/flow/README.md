@@ -18,7 +18,7 @@ It's highly recommended that you use the [Flow Unofficial Documentation](https:/
 - The size of elements can optionally expand to fit larger spaces
 - Elements which get their size based on their label length automatically become larger/smaller to fit long translations[^1].
 
-### Other features
+### Other Features
 
 - No form names. Form names are still used internally, however they are hidden from the API.
 - No having to worry about state.
@@ -55,13 +55,6 @@ These utilities likely aren't compatible with flow.
   - It may be possible to use kuto's components with flow somehow as they both use formspec_ast internally.
   - kuto was the the source of the "on_event" function idea.
 - [My web-based formspec editor](https://forum.luanti.org/viewtopic.php?f=14&t=24130) lets you add elements and drag+drop them, however it doesn't support all formspec features.
-
-## Documentation
-
-More detailed documentation is available at
-<https://luk3yx.gitlab.io/minetest-flow/>. Some code snippets have a "run" button
-which will open them in a web-based playground, not all of these will work
-properly as the playground doesn't support all formspec elements.
 
 ## Original Flow Mod's Code Copyright
 

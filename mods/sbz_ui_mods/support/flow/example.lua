@@ -2,7 +2,7 @@ local gui = flow.widgets
 local S = core.get_translator("flow")
 
 local elements = {"box", "label", "image", "field", "checkbox", "list"}
-local alignments = {"auto", "start", "end", "centre", "fill"}
+local alignments = {"auto", "start", "end", "center", "fill"}
 
 local my_gui = flow.make_gui(function(player, ctx)
     local hbox = {
@@ -181,7 +181,7 @@ local my_gui = flow.make_gui(function(player, ctx)
                 gui.Dropdown{
                     name = "align_h",
                     items = {"auto (default)", "start / top / left",
-                             "end / bottom / right", "centre / center", "fill"},
+                             "end / bottom / right", "center / center", "fill"},
                     index_event = true,
                 }
             },
@@ -190,7 +190,7 @@ local my_gui = flow.make_gui(function(player, ctx)
                 gui.Dropdown{
                     name = "align_v",
                     items = {"auto (default)", "start / top / left",
-                             "end / bottom / right", "centre / center", "fill"},
+                             "end / bottom / right", "center / center", "fill"},
                     index_event = true,
                 }
             },

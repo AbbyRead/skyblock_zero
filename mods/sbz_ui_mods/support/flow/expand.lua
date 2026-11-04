@@ -5,7 +5,7 @@ local align_types = {}
 function align_types.fill(node, x, w, extra_space)
     -- Special cases
     if node.type == "list" or node.type == "checkbox" or node._label_hack then
-        return align_types.centre(node, x, w, extra_space)
+        return align_types.center(node, x, w, extra_space)
     elseif node.type == "label" then
         if x == "y" then
             node.y = node.y + extra_space / 2
@@ -86,7 +86,7 @@ end
 align_types.top, align_types.bottom = align_types.start, align_types["end"]
 align_types.left, align_types.right = align_types.start, align_types["end"]
 
-function align_types.centre(node, x, w, extra_space)
+function align_types.center(node, x, w, extra_space)
     if node.type == "label" then
         return align_types.fill(node, x, w, extra_space)
     elseif node.type == "checkbox" and x == "y" then
@@ -96,15 +96,15 @@ function align_types.centre(node, x, w, extra_space)
     node[x] = node[x] + extra_space / 2
 end
 
-align_types.center = align_types.centre
+align_types.center = align_types.center
 
 -- Try to guess at what the best expansion setting is
-local auto_align_centre = {
+local auto_align_center = {
     image = true, animated_image = true, model = true, item_image_button = true
 }
 function align_types.auto(node, x, w, extra_space, cross)
-    if auto_align_centre[node.type] then
-        return align_types.centre(node, x, w, extra_space)
+    if auto_align_center[node.type] then
+        return align_types.center(node, x, w, extra_space)
     end
 
     if x == "y" or (node.type ~= "label" and node.type ~= "checkbox") or

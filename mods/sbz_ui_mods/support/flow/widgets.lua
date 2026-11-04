@@ -25,7 +25,7 @@ local gui = setmetatable({
     embed = function(fs, w, h)
         core.log("warning", "[flow] gui.embed() is deprecated")
         if type(fs) ~= "table" then
-            fs = formspec_ast.parse(fs)
+            fs = formspec_ast.formspec_to_ast(fs)
         end
         fs.type = "container"
         fs.w = w
@@ -90,7 +90,7 @@ function gui.PaginatedVBox(def)
             },
             gui.Label {
                 label = S("Page @1 of @2", current_page, #pages),
-                align_h = "centre",
+                align_h = "center",
                 expand = true,
             },
             gui.Button {
@@ -167,8 +167,8 @@ function gui.Flow(def)
         type = "vbox",
         bgcolor = def.bgcolor,
         bgimg = def.bgimg,
-        align_h = "centre",
-        align_v = "centre",
+        align_h = "center",
+        align_v = "center",
     }
     local width = assert(def.w)
 

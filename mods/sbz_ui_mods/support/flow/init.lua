@@ -320,7 +320,7 @@ local function prepare_form(self, player, formname, ctx, auto_name_id)
         info and info.formspec_version, auto_name_id, false,
         info and info.lang_code)
 
-    local fs = assert(formspec_ast.unparse(tree))
+    local fs = assert(formspec_ast.ast_to_formspec(tree))
 
     form_info.formname = formname
     return fs, form_info
@@ -405,7 +405,7 @@ function Form:render_to_formspec_string(player, ctx, standalone)
             formspec_version = tree.formspec_version}
         tree.formspec_version = nil
     end
-    local fs = assert(formspec_ast.unparse(tree))
+    local fs = assert(formspec_ast.ast_to_formspec(tree))
     render_to_formspec_auto_name_ids[name] = form_info.auto_name_id
     local function event(fields)
         -- Just in case the player goes offline, we should not keep the player

@@ -38,10 +38,10 @@
 ---Root element settings. Only used on the element returned by the build
 ---function.
 ---@class flow.ContainerBase
----@field no_prepend? boolean Disable formspec prepends.
----@field window_position? flow.WindowVector Where on the screen the form is placed (`position[]`).
----@field window_anchor? flow.WindowVector Which part of the form is placed at the position (`anchor[]`).
----@field window_padding? flow.WindowVector Minimum padding around the form, as a fraction of the screen (`padding[]`).
+---@field no_prepend? boolean Stop prepends from `player:set_formspec_prepend()` applying to this form.
+---@field window_position? flow.WindowVector Where on the screen the form is placed. `0` is the top/left of the screen and `1` the bottom/right.
+---@field window_anchor? flow.WindowVector Which part of the form is placed at the position. `0` is the top/left of the form and `1` the bottom/right.
+---@field window_padding? flow.WindowVector Minimum padding around the form, as a fraction of the screen. Larger forms are scaled down.
 ---@field fbgcolor? string Fullscreen background color (ColorString).
 ---@field bg_fullscreen? boolean|"both"|"neither" Apply `bgcolor` to the whole screen.
 
@@ -91,7 +91,8 @@ function Form:update(player) end
 ---@param func fun(player: ObjectRef, ctx: flow.Context): boolean?
 function Form:update_where(func) end
 
----Render to a formspec string, for use by mods that expect one. The
+---Render to a formspec string (Luanti's text format for menus), for use by
+---mods that expect one. The
 ---`formspec_version[]` and `size[]` elements are left out and returned in
 ---`info`, unless `standalone` is true.<br>
 ---The returned function takes submitted fields and returns true when the

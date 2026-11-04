@@ -176,7 +176,7 @@ local ctx_key = {}
 local table_name = ("*flow_inspector*%x"):format(math.random(0, 2^30))
 local tabheader_name = table_name .. "_tab"
 
-local auto_align_centre = {
+local auto_align_center = {
     image = true, animated_image = true, model = true,
     item_image_button = true, list = true
 }
@@ -185,7 +185,7 @@ local function get_geometry(node, parents)
     local align_h, align_v = node.align_h, node.align_v
     if node.type == "label" then
         y = y - (node._flow_font_height or 0.4) / 2
-        if align_h == "centre" or align_h == "center" then
+        if align_h == "center" or align_h == "center" then
             align_h = "fill"
         elseif not align_h or align_h == "auto" and parents[node] and
                 parents[node].type == "vbox" then
@@ -200,15 +200,15 @@ local function get_geometry(node, parents)
         y = y - h
     end
 
-    if ((not align_h or align_h == "auto") and auto_align_centre[node.type]) or
+    if ((not align_h or align_h == "auto") and auto_align_center[node.type]) or
             (align_h == "fill" and node.type == "list") then
-        align_h = "centre"
+        align_h = "center"
     end
-    if ((not align_v or align_v == "auto") and (auto_align_centre[node.type] or
+    if ((not align_v or align_v == "auto") and (auto_align_center[node.type] or
             node.type == "label" or node.type == "checkbox")) or
             (align_v == "fill" and (node.type == "list" or
             node.type == "label" or node.type == "checkbox")) then
-        align_v = "centre"
+        align_v = "center"
     end
 
     return x, y, w, h, align_h, align_v
@@ -471,7 +471,7 @@ inspector = flow.make_gui(function(player, ctx)
             min_h = 1,
             gui.Label{
                 label = S("Error when laying out GUI"),
-                align_h = "centre"
+                align_h = "center"
             }
         }
     end
@@ -567,10 +567,10 @@ inspector = flow.make_gui(function(player, ctx)
         end
     end
 
-    -- Centre the form and add a background if required
+    -- center the form and add a background if required
     tree.expand = true
-    tree.align_h = "centre"
-    tree.align_v = "centre"
+    tree.align_h = "center"
+    tree.align_v = "center"
     if add_bgimg then
         tree.bgimg = "flow_inspector_bg.png"
         tree.bgimg_middle = 32

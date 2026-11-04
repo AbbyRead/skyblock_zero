@@ -160,7 +160,7 @@ validate.image_button_exit = validate.item_image_button
 ---@diagnostic disable-next-line: duplicate-set-field
 function formspec_ast.safe_parse(tree, custom_handlers)
     if type(tree) == 'string' then
-        tree = formspec_ast.parse(tree, custom_handlers)
+        tree = formspec_ast.formspec_to_ast(tree, custom_handlers)
     end
 
     if type(tree) ~= 'table' then

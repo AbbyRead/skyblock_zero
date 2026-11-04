@@ -13,7 +13,7 @@ local tree = formspec_ast.formspec_to_ast("size[5,2]label[0,0;Hello]")
 for elem in formspec_ast.find(tree, "label") do
     elem.label = "Hi"
 end
-local fs = formspec_ast.unparse(tree)
+local fs = formspec_ast.ast_to_formspec(tree)
 ```
 
 ## Documentation

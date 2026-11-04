@@ -223,8 +223,8 @@ local field_elems = {field = true, pwdfield = true, textarea = true}
 local function apply_padding(node, x, y)
     local w, h = get_and_fill_in_sizes(node)
 
-    -- Labels are positioned from the centre of the first line and checkboxes
-    -- are positioned from the centre.
+    -- Labels are positioned from the center of the first line and checkboxes
+    -- are positioned from the center.
     if node.type == "label" then
         y = y + (node._flow_font_height or LABEL_HEIGHT) / 2
     elseif node.type == "checkbox" then

@@ -15,13 +15,13 @@ local function test_parse(fs, expected_tree)
         expected_tree.formspec_version = 1
     end
 
-    local tree = assert(formspec_ast.parse(fs))
+    local tree = assert(formspec_ast.formspec_to_ast(fs))
     assert.same(tree, expected_tree)
 end
 
 local function test_parse_unparse(fs, expected_tree)
     test_parse(fs, expected_tree)
-    local unparsed_fs = assert(formspec_ast.unparse(expected_tree))
+    local unparsed_fs = assert(formspec_ast.ast_to_formspec(expected_tree))
     assert.equals(fs, unparsed_fs)
 end
 
@@ -485,7 +485,7 @@ it("can parse dropdown[]", function()
     local expected = 'dropdown[0,0;1,2;test;abc,def,ghi,jkl;2;true]'
     assert.equals(
         expected,
-        assert(formspec_ast.unparse({
+        assert(formspec_ast.ast_to_formspec({
             {
                 type = "dropdown",
                 x = 0,
@@ -501,7 +501,7 @@ it("can parse dropdown[]", function()
     )
     assert.equals(
         expected,
-        assert(formspec_ast.unparse({
+        assert(formspec_ast.ast_to_formspec({
             {
                 type = "dropdown",
                 x = 0,
@@ -522,7 +522,7 @@ it("can unparse style with name", function()
     local expected = 'style_type[test;abc=def]'
     assert.equals(
         expected,
-        assert(formspec_ast.unparse({
+        assert(formspec_ast.ast_to_formspec({
             {
                 type = 'style_type',
                 name = 'test',
@@ -534,7 +534,7 @@ it("can unparse style with name", function()
     )
     assert.equals(
         expected,
-        assert(formspec_ast.unparse({
+        assert(formspec_ast.ast_to_formspec({
             {
                 type = 'style_type',
                 selectors = {
@@ -553,7 +553,7 @@ it("flattens formspecs correctly", function()
     assert.equals(
         'label[0,0;abc]label[2,2;def]scroll_container[1,1;2,2;test;vertical]' ..
             'image[1,1;1,1;def]scroll_container_end[]',
-        formspec_ast.unparse(formspec_ast.flatten(assert(formspec_ast.parse([[
+        formspec_ast.ast_to_formspec(formspec_ast.flatten(assert(formspec_ast.formspec_to_ast([[
             label[0,0;abc]
             container[3,2]
                 container[-1,0]
@@ -652,9 +652,9 @@ it("can parse tabheader", function()
 end)
 
 it("does not parse invalid tabheader elements", function()
-    assert.is_nil(formspec_ast.parse("tabheader[1,2;name;a,b,c]"))
-    assert.is_nil(formspec_ast.parse("tabheader[1,2;name;a,b,c;1;false]"))
-    assert.is_nil(formspec_ast.parse("tabheader[1,2;3,4;name;a,b,c;1]"))
+    assert.is_nil(formspec_ast.formspec_to_ast("tabheader[1,2;name;a,b,c]"))
+    assert.is_nil(formspec_ast.formspec_to_ast("tabheader[1,2;name;a,b,c;1;false]"))
+    assert.is_nil(formspec_ast.formspec_to_ast("tabheader[1,2;3,4;name;a,b,c;1]"))
 end)
 
 describe("helpers", function ()

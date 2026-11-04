@@ -1,3 +1,4 @@
+
 formspec_ast = {}
 
 local modpath
@@ -56,5 +57,9 @@ function formspec_ast.safe_parse(...)
 end
 
 function formspec_ast.safe_interpret(tree)
-    return formspec_ast.unparse(formspec_ast.safe_parse(tree))
+    return formspec_ast.ast_to_formspec(formspec_ast.safe_parse(tree))
 end
+
+-- Aliases for backward compatibility
+formspec_ast.parse   = formspec_ast.formspec_to_ast
+formspec_ast.unparse = formspec_ast.ast_to_formspec
