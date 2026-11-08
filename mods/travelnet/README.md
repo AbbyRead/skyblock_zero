@@ -1,15 +1,12 @@
 # Skyblock: Zero Forked Mod
 
-Currently synchronized with commit 8aa7126fe2bf2ee7d0d0655545b05def487e227a from upstream: <https://github.com/mt-mods/travelnet>.
+Currently synchronized with commit 8aa7126fe2bf2ee7d0d0655545b05def487e227a from upstream: https://github.com/mt-mods/travelnet.
 
 See `COPYRIGHT.md` for up-to-date copyright information. README contents below is preserved from the original mod.
 
 # Travelnet
 
-
-[![luacheck](https://github.com/mt-mods/travelnet/workflows/luacheck/badge.svg)](https://github.com/mt-mods/travelnet/actions?query=workflow%3Aluacheck)
-[![test](https://github.com/mt-mods/travelnet/workflows/test/badge.svg)](https://github.com/mt-mods/travelnet/actions?query=workflow%3Atest)
-[![ContentDB](https://content.minetest.net/packages/mt-mods/travelnet/shields/downloads/)](https://content.minetest.net/packages/mt-mods/travelnet/)
+[![luacheck](https://github.com/mt-mods/travelnet/workflows/luacheck/badge.svg)](https://github.com/mt-mods/travelnet/actions?query=workflow%3Aluacheck) [![test](https://github.com/mt-mods/travelnet/workflows/test/badge.svg)](https://github.com/mt-mods/travelnet/actions?query=workflow%3Atest) [![ContentDB](https://content.minetest.net/packages/mt-mods/travelnet/shields/downloads/)](https://content.minetest.net/packages/mt-mods/travelnet/)
 
 ## How this works
 
@@ -20,43 +17,31 @@ See `COPYRIGHT.md` for up-to-date copyright information. README contents below i
 - punch it to update the list of stations on that network
 - right-click to use the travelbox
 
-An unconfigured travelnet box can be configured by anyone. If it is misconfigured, just dig it and place it anew.
-All stations that have the same network name set and are owned by the same user connect to the same network.
-
+An unconfigured travelnet box can be configured by anyone. If it is misconfigured, just dig it and place it anew. All stations that have the same network name set and are owned by the same user connect to the same network.
 
 ## Crafting
-The Travelnet mod provides five craftable items.
-See [doc/crafting.md](https://github.com/mt-mods/travelnet/blob/master/doc/crafting.md).
 
+The Travelnet mod provides five craftable items. See [doc/crafting.md](https://github.com/mt-mods/travelnet/blob/master/doc/crafting.md).
 
 ## Settings
 
 See [settingtypes.txt](https://github.com/mt-mods/travelnet/blob/master/settingtypes.txt).
 
-
 ## Documentation
 
-* [API](./doc/api.md)
-
-## Screenshots
-
-![](screenshot.png)
-![](screenshot_day.png)
-![](screenshot_night.png)
+- [API](./doc/api.md)
 
 ## Chatcommands
 
-* `/travelnet [network?]` Shows the travelnet formspec for the network (needs the `teleport` priv)
+- `/travelnet [network?]` Shows the travelnet formspec for the network (needs the `teleport` priv)
 
 ## License
 
-The mod was written by me, Sokomine, and includes small contributions from other contributors.
-License: GPLv3 (see [`LICENSE`](https://github.com/mt-mods/travelnet/blob/master/LICENSE) for more information)
+The mod was written by me, Sokomine, and includes small contributions from other contributors. License: GPLv3 (see [`LICENSE`](https://github.com/mt-mods/travelnet/blob/master/LICENSE) for more information)
 
-The models and textures as found in the textures/ and models/ folders where created by VanessaE
-and are provided under the [CC0](https://creativecommons.org/publicdomain/zero/1.0/) license.
+The models and textures as found in the textures/ and models/ folders where created by VanessaE and are provided under the [CC0](https://creativecommons.org/publicdomain/zero/1.0/) license.
 
 Exceptions:
 
-* `textures/travelnet_top.png` [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) https://github.com/minetest/minetest_game (`default_steel_block.png`)
-* `textures/travelnet_bottom.png` [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) https://github.com/minetest/minetest_game (`default_clay.png`)
+- `textures/travelnet_top.png` [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) https://github.com/minetest/minetest_game (`default_steel_block.png`)
+- `textures/travelnet_bottom.png` [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) https://github.com/minetest/minetest_game (`default_clay.png`)

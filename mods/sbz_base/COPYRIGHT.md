@@ -1,36 +1,33 @@
 # Source Code
 
-Original Skyblock: Zero Mod. <https://github.com/ChefZander/skyblock_zero/tree/master/mods/sbz_base>
+Original Skyblock: Zero Mod. https://github.com/ChefZander/skyblock_zero/tree/master/mods/sbz_base
+
 - Copyright (C) 2024-2025 ChefZander. GPL-3.0-only.
 - Copyright (C) 2024-2026 TheEt1234. GPL-3.0-only.
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, version 3 of the License.
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 of the License.
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
+You should have received a copy of the GNU General Public License along with this program. If not, see https://www.gnu.org/licenses/.
 
 # Assets
 
 ## Models
 
-`models/voxelmodel.obj` 16x16x16 cube by Noodlemire. <https://github.com/Noodlemire/voxelmodel/blob/eb25ae4c761b59c866237e346a6ace85a5832b95/models/voxelmodel.obj>
+`models/voxelmodel.obj` 16x16x16 cube by Noodlemire. https://github.com/Noodlemire/voxelmodel/blob/eb25ae4c761b59c866237e346a6ace85a5832b95/models/voxelmodel.obj
 
 ## Images and Textures
 
-`textures/sb_back.png`, `textures/sb_bot.png`, `textures/sb_front.png`, `textures/sb_left.png`, `textures/sb_right.png` and `textures/sb_top.png` together making up a skybox is "Space Skyboxes" by StumpyStrust. CC0. <https://opengameart.org/content/space-skyboxes-0>
+`textures/sb_back.png`, `textures/sb_bot.png`, `textures/sb_front.png`, `textures/sb_left.png`, `textures/sb_right.png` and `textures/sb_top.png` together making up a skybox is "Space Skyboxes" by StumpyStrust. CC0. https://opengameart.org/content/space-skyboxes-0
 
 `textures/hotbar_selected.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0
 - Copyright (C) 2025 Aredon. CC BY-SA 4.0
 
 `textures/hotbar.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0
 - Copyright (C) 2025 Aredon. CC BY-SA 4.0
 

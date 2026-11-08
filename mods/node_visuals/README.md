@@ -6,7 +6,7 @@ Offsets are node-local: `x` = right, `y` = up, `z` = out of the front face.
 
 ## Typical usage (single display)
 
-```lua
+``` lua
 local OPTS = { offset = { x = 0, y = 0, z = 0.51 }, size = { x = 0.6, y = 0.6 } }
 
 local function respawn(pos)
@@ -36,10 +36,8 @@ node_visuals.set_visual(pos, item_name, OPTS)
 - `get_inventory_image(item_name)`, `is_3d_node(item_name)` - item rendering helpers.
 - `get_facedir`, `get_object_rotation`, `get_node_vectors` - facedir math.
 
-Visuals are matched to their node by the entity's `parent_pos`, so custom entities
-must persist `parent_pos` in their staticdata.
+Visuals are matched to their node by the entity's `parent_pos`, so custom entities must persist `parent_pos` in their staticdata.
 
 `node_visuals:display` is not pointable, so clicks reach the node.
 
-Rotate by respawning, not by moving the entity: clients interpolate moved
-entities, which looks loose.
+Rotate by respawning, not by moving the entity: clients interpolate moved entities, which looks loose.

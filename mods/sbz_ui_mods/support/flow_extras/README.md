@@ -1,12 +1,10 @@
 # Flow Extras
 
-An experimental collection of extra widgets for [flow].
+An experimental collection of extra widgets for [flow](https://github.com/luk3yx/minetest-flow).
 
 > Not officially associated with flow
 
 Hard fork of [flow-extras](https://github.com/Lazerbeak12345/flow-extras) for Skyblock Zero. Upstream is also on [ContentDB](https://content.minetest.net/packages/lazerbeak12345/flow_extras/) and the [Minetest forums](https://forum.minetest.net/viewtopic.php?t=29766).
-
-[flow]: https://github.com/luk3yx/minetest-flow
 
 ## Dependencies
 
@@ -14,19 +12,19 @@ Hard fork of [flow-extras](https://github.com/Lazerbeak12345/flow-extras) for Sk
 
 ## Usage
 
-```lua
+``` lua
 local gui = flow.widgets
 
 local form = flow.make_gui(function ()
-	return gui.VBox{
-		flow_extras.List{
-			inventory_location = "current_player",
-			list_name = "main",
-			w = 5, h = 4,
-			remainder = 4,
-			remainder_v = true
-		}
-	}
+    return gui.VBox{
+        flow_extras.List{
+            inventory_location = "current_player",
+            list_name = "main",
+            w = 5, h = 4,
+            remainder = 4,
+            remainder_v = true
+        }
+    }
 end)
 ```
 

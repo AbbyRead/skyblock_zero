@@ -2,8 +2,6 @@
 
 A probably buggy[^1] inspector for flow GUIs to help with debugging layouting.
 
-[^1]: I'm not really happy with how hacky this mod is but it works.
-
 Depends on `flow`. Optionally uses `dbg` for the debug shell.
 
 ## Usage
@@ -22,3 +20,5 @@ The inspector also offers hot reload and an optional debug shell, see [docs/usag
 
 - [docs/](docs/): usage notes and leftover todos.
 - [COPYRIGHT.md](COPYRIGHT.md): fork notice, licenses, and asset credits.
+
+[^1]: I'm not really happy with how hacky this mod is but it works.

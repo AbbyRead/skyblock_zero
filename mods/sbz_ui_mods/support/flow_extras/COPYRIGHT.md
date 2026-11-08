@@ -21,7 +21,7 @@ Full text: `docs/LICENSE.md`
 ### Images
 
 | File | Author | License | Source / notes |
-|------|--------|---------|----------------|
+| - | - | - | - |
 | `flow_extras_list_bg.png` | BlockMen | CC BY-SA 3.0 | Renamed from `gui_hb_bg.png` |
 | `flow_extras_list_inactive.png` | BlockMen | CC BY-SA 3.0 | TODO(verify): byte-identical copy of `flow_extras_list_bg.png`; origin not recorded |
 

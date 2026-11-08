@@ -1,22 +1,17 @@
 # Source Code
 
-Original Skyblock: Zero Mod. <https://github.com/ChefZander/skyblock_zero/tree/master/mods/sbz_bio>
+Original Skyblock: Zero Mod. https://github.com/ChefZander/skyblock_zero/tree/master/mods/sbz_bio
+
 - Copyright (C) 2024 theidealist. GPL-3.0-only.
 - Copyright (C) 2024-2026 TheEt1234. GPL-3.0-only.
 - Copyright (C) 2024-2025 ChefZander. GPL-3.0-only.
 - Copyright (C) 2025 cx384. GPL-3.0-only.
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, version 3 of the License.
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 of the License.
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
+You should have received a copy of the GNU General Public License along with this program. If not, see https://www.gnu.org/licenses/.
 
 # Assets
 
@@ -31,6 +26,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/book.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/burner.png`
+
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
@@ -65,6 +61,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/dirt_with_grass_y.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/dirt.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
@@ -102,6 +99,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/giant_colorium_sapling.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/habitat_regulator.png`
+
 - Copyright (C) 2024 Aredron. CC BY-SA 4.0.
 - Copyright (C) 2025 theidealist. CC BY-SA 4.0.
 
@@ -126,6 +124,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/paper.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/pyrograss_1.png`
+
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
@@ -134,6 +133,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/pyrograss_3.png` Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 
 `textures/pyrograss_4.png`
+
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
@@ -150,6 +150,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/rope_inventory.png` Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 
 `textures/screen_inverter_potion.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+
                                     - Modifications by AbbyRead 2026. CC BY-SA 4.0.
 
 `textures/shockshroom_1.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
@@ -178,4 +179,4 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 `textures/warpshroom_4.png` Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 
-`textures/wilting_palette.png ` palette by theidealist.
+`textures/wilting_palette.png` palette by theidealist.

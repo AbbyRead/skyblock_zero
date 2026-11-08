@@ -1,20 +1,14 @@
 # Source Code
 
-Original Skyblock Zero Mod. <https://codeberg.org/skyblock_zero/skyblock_zero/src/branch/master/mods/sbz_abyss>
+Original Skyblock Zero Mod. https://codeberg.org/skyblock_zero/skyblock_zero/src/branch/master/mods/sbz_abyss
 
 - Copyright (C) 2026 lnee94. GPL-3.0-only.
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, version 3 of the License.
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 of the License.
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
+You should have received a copy of the GNU General Public License along with this program. If not, see https://www.gnu.org/licenses/.
 
 # Assets
 

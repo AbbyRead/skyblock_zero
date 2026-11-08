@@ -1,22 +1,17 @@
 # Source Code
 
-Original Skyblock: Zero Mod. <https://github.com/ChefZander/skyblock_zero/tree/master/mods/sbz_chem>
+Original Skyblock: Zero Mod. https://github.com/ChefZander/skyblock_zero/tree/master/mods/sbz_chem
+
 - Copyright (C) 2024-2025 ChefZander. GPL-3.0-only.
 - Copyright (C) 2024 theidealist. GPL-3.0-only.
 - Copyright (C) 2024-2026 TheEt1234. GPL-3.0-only.
 - Copyright (C) 2025 cx384. GPL-3.0-only.
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, version 3 of the License.
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 of the License.
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
+You should have received a copy of the GNU General Public License along with this program. If not, see https://www.gnu.org/licenses/.
 
 # Assets
 
@@ -75,18 +70,18 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/flowing_chemical_source.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/fluid_cell.png` Copyright (C) 2024 ChefZander, TheEt1234. CC BY-SA 4.0.
-                        - Modifications by AbbyRead, 2026. CC BY-SA 4.0.
+Modifications by AbbyRead, 2026. CC BY-SA 4.0.
 
 `textures/fuel_rod.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/infuser_front_off.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
-						- Modifications by F3mboyPhoenix, 2026. CC BY-SA 4.0.
+Modifications by F3mboyPhoenix, 2026. CC BY-SA 4.0.
 
 `textures/infuser_front_on.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
-						- Modifications by F3mboyPhoenix, 2026. CC BY-SA 4.0.
+Modifications by F3mboyPhoenix, 2026. CC BY-SA 4.0.
 
 `textures/infuser_top.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
-						- Modifications by F3mboyPhoenix, 2026. CC BY-SA 4.0.
+Modifications by F3mboyPhoenix, 2026. CC BY-SA 4.0.
 
 `textures/hpef_front.aseprite` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
@@ -97,6 +92,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 `textures/hpef_top.png` orange square frame with dark square fill by TheEt1234.
 
 `textures/ingot.png`
+
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
@@ -128,6 +124,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 ## Sounds and SFX
 
-`sounds/050597_ice-crusher-38522.ogg` by TheEt1234. CC0. Derivative of "Ice Crusher" by karinalarasart. CC0. <https://freesound.org/s/440759/>.
+`sounds/050597_ice-crusher-38522.ogg` by TheEt1234. CC0. Derivative of "Ice Crusher" by karinalarasart. CC0. https://freesound.org/s/440759/.
 
 `sounds/simple_alloy_furnace_running.ogg` by corpserot. CC0.

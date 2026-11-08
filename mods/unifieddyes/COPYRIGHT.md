@@ -1,25 +1,20 @@
 # Source Code
 
-Original mod. <https://github.com/mt-mods/unifieddyes>
+Original mod. https://github.com/mt-mods/unifieddyes
+
 - Copyright (C) 2012-2021 Vanessa Dannenberg. GPL-2.0-or-later.
 - Copyright (C) 2012-2025 various contributors. See respective project's git history for information about authors and contributors. GPL-2.0-or-later.
 
-Modifications for Skyblock: Zero. <https://github.com/ChefZander/skyblock_zero/tree/master/mods/unifieddyes>
+Modifications for Skyblock: Zero. https://github.com/ChefZander/skyblock_zero/tree/master/mods/unifieddyes
+
 - Copyright (C) 2024-2026 TheEt1234. GPL-2.0-or-later.
 - Copyright (C) 2026 ChefZander. GPL-2.0-or-later.
 
-This program is free software; you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation; either version 2 of the License, or
-(at your option) any later version.
+This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-You should have received a copy of the GNU General Public License along
-with this program; if not, see <https://www.gnu.org/licenses/>.
+You should have received a copy of the GNU General Public License along with this program; if not, see https://www.gnu.org/licenses/.
 
 # Assets
 

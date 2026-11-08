@@ -1,18 +1,17 @@
 # Skyblock: Zero Forked Mod
 
-Currently synchronized with commit 638768f198718e156f6427bc3d79e4b90112b211 from upstream: <https://github.com/S-S-X/metatool>. Removed/Replaced a lot of things from the original mod.
+Currently synchronized with commit 638768f198718e156f6427bc3d79e4b90112b211 from upstream: https://github.com/S-S-X/metatool. Removed/Replaced a lot of things from the original mod.
 
 See `COPYRIGHT.md` for up-to-date copyright information. README contents below is preserved from the original mod.
 
----
+------------------------------------------------------------------------
 
-![luacheck](https://github.com/S-S-X/metatool/workflows/luacheck/badge.svg)
-![mineunit](https://github.com/S-S-X/metatool/workflows/mineunit/badge.svg)
+![luacheck](https://github.com/S-S-X/metatool/workflows/luacheck/badge.svg) ![mineunit](https://github.com/S-S-X/metatool/workflows/mineunit/badge.svg)
 
-![](https://byob.yarr.is/S-S-X/metatool/metatool-coverage)
-![](https://byob.yarr.is/S-S-X/metatool/sharetool-coverage)
-![](https://byob.yarr.is/S-S-X/metatool/containertool-coverage)
-![](https://byob.yarr.is/S-S-X/metatool/tubetool-coverage)
+![MetaTool test coverage](https://byob.yarr.is/S-S-X/metatool/metatool-coverage)
+![ShareTool test coverage](https://byob.yarr.is/S-S-X/metatool/sharetool-coverage)
+![ContainerTool test coverage](https://byob.yarr.is/S-S-X/metatool/containertool-coverage)
+![TubeTool test coverage](https://byob.yarr.is/S-S-X/metatool/tubetool-coverage)
 
 [![ContentDB](https://content.minetest.net/packages/-SX-/metatool/shields/downloads/)](https://content.minetest.net/packages/-SX-/metatool/)
 
@@ -26,8 +25,7 @@ Basic functionality for tools come as two primary functions: copy and paste.
 
 - Special+left click for copy function.
 - Left click for paste function.
-- Sneak+left click for optional "info" function which might not be available for all nodes.
-  If third function is not implemented then sneak+left click triggers copy function.
+- Sneak+left click for optional "info" function which might not be available for all nodes. If third function is not implemented then sneak+left click triggers copy function.
 
 Privileged tools without recipe will be given by using special `/metatool:give` command.
 
@@ -46,15 +44,9 @@ For more complete and tool specific documentation go see README.md files in subd
 
 ## Configuration
 
-Metatool is configured via `minetest.conf`. Because metatool is bundled inside
-skyblock_zero, its settings are declared in the game-level `settingtypes.txt`,
-as Luanti only reads the game-level file for the main menu UI when a mod is
-part of a game. Settings appear under the Games category in the main menu and
-can also be set directly in `minetest.conf`.
+Metatool is configured via `minetest.conf`. Because metatool is bundled inside skyblock_zero, its settings are declared in the game-level `settingtypes.txt`, as Luanti only reads the game-level file for the main menu UI when a mod is part of a game. Settings appear under the Games category in the main menu and can also be set directly in `minetest.conf`.
 
-Note: `core.settings:get()` returns nil for settings not explicitly written to
-`minetest.conf`, even if a default is declared in `settingtypes.txt`. You only
-need to add entries to `minetest.conf` when overriding the defaults.
+Note: `core.settings:get()` returns nil for settings not explicitly written to `minetest.conf`, even if a default is declared in `settingtypes.txt`. You only need to add entries to `minetest.conf` when overriding the defaults.
 
 ```
 # Increase storage for tools that handle large node configs
@@ -70,7 +62,7 @@ See `settingtypes.txt` for the full list of settings and their formats.
 
 Example to add support for technic:injector
 
-```lua
+``` lua
 local definition = {
     name = "sci",
     nodes = "technic:injector",
@@ -94,7 +86,7 @@ local definition = {
 
 Supply above definition for tool, mytool variable is returned from metatool:register_tool method
 
-```lua
+``` lua
 mytool:load_node_definition(definition)
 ```
 
@@ -112,7 +104,7 @@ Callback `on_read_info(tooldef, player, pointed_thing, node, pos, nodedef)`
 
 Example definition:
 
-```lua
+``` lua
     on_read_info = function(tooldef, player, pointed_thing, node, pos, nodedef)
         tooldef:info(node, pos, player)
     end,
@@ -122,7 +114,7 @@ Callback `data, group, description = on_read_node(tooldef, player, pointed_thing
 
 Example definition:
 
-```lua
+``` lua
     on_read_node = function(tooldef, player, pointed_thing, node, pos, nodedef)
         local data, group = tooldef:copy(node, pos, player)
         local description = type(data) == 'table' and data.description or ('Data from ' .. core.pos_to_string(pos))
@@ -134,7 +126,7 @@ Callback `on_write_node(tooldef, data, group, player, pointed_thing, node, pos, 
 
 Example definition:
 
-```lua
+``` lua
     on_write_node = function(tooldef, data, group, player, pointed_thing, node, pos, nodedef)
         tooldef:paste(node, pos, player, data, group)
     end,
@@ -146,7 +138,7 @@ Callback `data = copy(node, pos, player)`
 
 Example definition:
 
-```lua
+``` lua
     copy = function(self, node, pos, player)
         return { description = "new description", myvalue = "any value" }
     end,
@@ -156,32 +148,23 @@ Callback `paste(node, pos, player, data)`
 
 Example definition:
 
-```lua
+``` lua
     paste = function(self, node, pos, player, data)
         core.log("verbose", "Used on " .. node.name .. " by " .. player:get_player_name())
     end,
 ```
 
-Parameter `protection_bypass_info = "privilege1,privilege2"`
-Bypass all info protection checks when using tool if player has listed privs.
+Parameter `protection_bypass_info = "privilege1,privilege2"` Bypass all info protection checks when using tool if player has listed privs.
 
-Parameter `protection_bypass_read = "privilege1,privilege2"`
-Bypass all read protection checks when using tool if player has listed privs.
+Parameter `protection_bypass_read = "privilege1,privilege2"` Bypass all read protection checks when using tool if player has listed privs.
 
-Parameter `protection_bypass_write = { "privilege1,privilege2" }`
-Bypass all write protection checks when using tool if player has listed privs.
+Parameter `protection_bypass_write = { "privilege1,privilege2" }` Bypass all write protection checks when using tool if player has listed privs.
 
-Callback `allowed = before_info(nodedef, pos, player)`
-Executed before node info is called, this method can override all protection checks.
-Above protection_bypass_info parameters might not work if this is overridden.
+Callback `allowed = before_info(nodedef, pos, player)` Executed before node info is called, this method can override all protection checks. Above protection_bypass_info parameters might not work if this is overridden.
 
-Callback `allowed = before_read(nodedef, pos, player)`
-Executed before node reading is called, this method can override all protection checks.
-Above protection_bypass_read parameters might not work if this is overridden.
+Callback `allowed = before_read(nodedef, pos, player)` Executed before node reading is called, this method can override all protection checks. Above protection_bypass_read parameters might not work if this is overridden.
 
-Callback `allowed = before_write(nodedef, pos, player)`
-Executed before node reading is called, this method can override all protection checks.
-Above protection_bypass_write parameters might not work if this is overridden.
+Callback `allowed = before_write(nodedef, pos, player)` Executed before node reading is called, this method can override all protection checks. Above protection_bypass_write parameters might not work if this is overridden.
 
 ### Metatool API methods (commonly used)
 
@@ -199,8 +182,6 @@ Above protection_bypass_write parameters might not work if this is overridden.
 
 ## Minetest protection checks
 
-Protection checks are done automatically for all tool uses, node registration does not need any protection checks.
-By default tools cannot be used to read data from protected nodes and cannot be used to write data to protected nodes.
+Protection checks are done automatically for all tool uses, node registration does not need any protection checks. By default tools cannot be used to read data from protected nodes and cannot be used to write data to protected nodes.
 
-In addition to global configuration, tools can override default tool wide protection behavior and also node definition
-can override default protection behavior for nodes. See `before_*` callbacks and `protection_bypass_*` attributes.
+In addition to global configuration, tools can override default tool wide protection behavior and also node definition can override default protection behavior for nodes. See `before_*` callbacks and `protection_bypass_*` attributes.

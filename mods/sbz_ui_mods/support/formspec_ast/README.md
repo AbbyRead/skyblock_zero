@@ -8,8 +8,8 @@ None.
 
 ## Basic Usage Example
 
-```lua
-local tree = formspec_ast.parse("size[5,2]label[0,0;Hello]")
+``` lua
+local tree = formspec_ast.formspec_to_ast("size[5,2]label[0,0;Hello]")
 for elem in formspec_ast.find(tree, "label") do
     elem.label = "Hi"
 end

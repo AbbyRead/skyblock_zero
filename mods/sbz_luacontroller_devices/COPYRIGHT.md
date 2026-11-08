@@ -1,20 +1,15 @@
 # Source Code
 
-Original Skyblock: Zero Mod. <https://github.com/ChefZander/skyblock_zero/tree/master/mods/sbz_logic_devices>
+Original Skyblock: Zero Mod. https://github.com/ChefZander/skyblock_zero/tree/master/mods/sbz_logic_devices
+
 - Copyright (C) 2024-2026 TheEt1234. GPL-3.0-only.
 - Copyright (C) 2025 Kyle. GPL-3.0-only.
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, version 3 of the License.
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 of the License.
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
+You should have received a copy of the GNU General Public License along with this program. If not, see https://www.gnu.org/licenses/.
 
 # Assets
 
@@ -72,30 +67,30 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 ## Sounds and SFX
 
-`sounds/noise.ogg` is a computer generated noise sound by cheapie. File originally from <https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_noise.ogg>.
+`sounds/noise.ogg` is a computer generated noise sound by cheapie. File originally from https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_noise.ogg.
 
-`sounds/pulse5.ogg` is a standard synthesized waveform sound by cheapie. File originally from <https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse5.ogg>.
+`sounds/pulse5.ogg` is a standard synthesized waveform sound by cheapie. File originally from https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse5.ogg.
 
-`sounds/pulse10.ogg` is a standard synthesized waveform sound by cheapie. File originally from <https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse10.ogg>.
+`sounds/pulse10.ogg` is a standard synthesized waveform sound by cheapie. File originally from https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse10.ogg.
 
-`sounds/pulse15.ogg` is a standard synthesized waveform sound by cheapie. File originally from <https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse15.ogg>.
+`sounds/pulse15.ogg` is a standard synthesized waveform sound by cheapie. File originally from https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse15.ogg.
 
-`sounds/pulse20.ogg` is a standard synthesized waveform sound by cheapie. File originally from <https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse20.ogg>.
+`sounds/pulse20.ogg` is a standard synthesized waveform sound by cheapie. File originally from https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse20.ogg.
 
-`sounds/pulse25.ogg` is a standard synthesized waveform sound by cheapie. File originally from <https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse25.ogg>.
+`sounds/pulse25.ogg` is a standard synthesized waveform sound by cheapie. File originally from https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse25.ogg.
 
-`sounds/pulse30.ogg` is a standard synthesized waveform sound by cheapie. File originally from <https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse30.ogg>.
+`sounds/pulse30.ogg` is a standard synthesized waveform sound by cheapie. File originally from https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse30.ogg.
 
-`sounds/pulse35.ogg` is a standard synthesized waveform sound by cheapie. File originally from <https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse35.ogg>.
+`sounds/pulse35.ogg` is a standard synthesized waveform sound by cheapie. File originally from https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse35.ogg.
 
-`sounds/pulse40.ogg` is a standard synthesized waveform sound by cheapie. File originally from <https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse40.ogg>.
+`sounds/pulse40.ogg` is a standard synthesized waveform sound by cheapie. File originally from https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse40.ogg.
 
-`sounds/pulse45.ogg` is a standard synthesized waveform sound by cheapie. File originally from <https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse45.ogg>.
+`sounds/pulse45.ogg` is a standard synthesized waveform sound by cheapie. File originally from https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_pulse45.ogg.
 
-`sounds/saw.ogg` is a standard synthesized waveform sound by cheapie. File originally from <https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_saw.ogg>.
+`sounds/saw.ogg` is a standard synthesized waveform sound by cheapie. File originally from https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_saw.ogg.
 
-`sounds/sine.ogg` is a standard synthesized waveform sound by cheapie. File originally from <https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_sine.ogg>.
+`sounds/sine.ogg` is a standard synthesized waveform sound by cheapie. File originally from https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_sine.ogg.
 
-`sounds/square.ogg` is a standard synthesized waveform sound by cheapie. File originally from <https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_square.ogg>.
+`sounds/square.ogg` is a standard synthesized waveform sound by cheapie. File originally from https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712f591f236dd0a250/sounds/digistuff_square.ogg.
 
-`sounds/triangle.ogg` is a standard synthesized waveform sound by cheapie. File originally from <https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712d591f236dd0a250/sounds/digistuff_triangle.ogg>.
+`sounds/triangle.ogg` is a standard synthesized waveform sound by cheapie. File originally from https://github.com/mt-mods/digistuff/blob/99b290f357a20ed1e9daa6712d591f236dd0a250/sounds/digistuff_triangle.ogg.

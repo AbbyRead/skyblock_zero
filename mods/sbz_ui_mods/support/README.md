@@ -1,6 +1,6 @@
 # SBZ UI Support Mods
 
-This sub-modpack is for backend dependencies and utilities to allow for easier UI programming in `sbz_ui`.  I made it a modpack so that it's easier to grasp that when coming in blind to the situation.
+This sub-modpack is for backend dependencies and utilities to allow for easier UI programming in `sbz_ui`. I made it a modpack so that it's easier to grasp that when coming in blind to the situation.
 
 ## Mods
 

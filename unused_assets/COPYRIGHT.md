@@ -3,8 +3,8 @@
 ## Notes
 
 - If you make use of any of these assets, please move them and their copyright info out of this folder and into whatever destination makes sense with regards to their purpose.
-- Feel free to modify whatever you want (maintaining licenses and attribution).  This includes hue-shifting, renaming, leveling, colorizing, combining, and whatever else you can think of to do.  These are here right now because they have no exact purpose yet.  So whatever makes them fit your chosen purpose better is peachy keen.
-- Any texture with the _span suffix is meant to be used as a world-aligned texture.  That's where the texture spans across multiple nodes, aligned by the world grid.
+- Feel free to modify whatever you want (maintaining licenses and attribution). This includes hue-shifting, renaming, leveling, colorizing, combining, and whatever else you can think of to do. These are here right now because they have no exact purpose yet. So whatever makes them fit your chosen purpose better is peachy keen.
+- Any texture with the _span suffix is meant to be used as a world-aligned texture. That's where the texture spans across multiple nodes, aligned by the world grid.
 
 ## Assets
 
