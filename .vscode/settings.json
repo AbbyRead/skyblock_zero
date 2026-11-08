@@ -24,5 +24,7 @@
     },
     "C_Cpp.default.compileCommands": [
         "${workspaceFolder}/mods/libox/autohook/compile_commands.json"
-    ]
+    ],
+    "stylua.targetReleaseVersion": "latest",
+    "markdownlint.configFile": "${workspaceFolder}/.vscode/.markdownlint.json",
 }
