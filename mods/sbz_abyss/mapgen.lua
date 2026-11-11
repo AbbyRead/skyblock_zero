@@ -112,6 +112,12 @@ local function simplex2_raw(xin, yin, perm)
     return 70.0 * (n0 + n1 + n2)
 end
 
+---Fractal 2D simplex noise in [-1, 1]. Reseeds `math.random` when `seed` is given.
+---@param x number
+---@param y number
+---@param settings sbz_realms.NoiseSettings?
+---@param seed integer?
+---@return number
 function sbz_realms.simplex_noise(x, y, settings, seed)
     if not settings then settings = {} end
     --Get the settings
@@ -147,6 +153,9 @@ function sbz_realms.simplex_noise(x, y, settings, seed)
     return total
 end
 
+---Fill a box with air. Corners may be given in any order.
+---@param pos1 vector
+---@param pos2 vector
 function sbz_realms.set_area_to_air(pos1, pos2)
     local minp = vector.new(math.min(pos1.x, pos2.x), math.min(pos1.y, pos2.y), math.min(pos1.z, pos2.z))
     local maxp = vector.new(math.max(pos1.x, pos2.x), math.max(pos1.y, pos2.y), math.max(pos1.z, pos2.z))
@@ -189,6 +198,12 @@ local function fillarea(data, a, min, max, node)
     end
 end
 
+---Generate fill, noise terrain, carving and ore inside an area. Reseeds `math.random`.
+---@param minp vector
+---@param maxp vector
+---@param seed integer
+---@param settings sbz_realms.MapgenSettings? Does nothing when nil.
+---@param realm sbz_realms.Realm
 function sbz_realms.mapgen(minp, maxp, seed, settings, realm)
     math.randomseed(seed)
     for _ = 1, 3 do
@@ -211,8 +226,8 @@ function sbz_realms.mapgen(minp, maxp, seed, settings, realm)
             fillarea(data, a, pos1, pos2, nid(v.node))
         end
     end
-    if settings.noise_gen and type(settings.noise_gen) == "table" then
-        local ns = settings.noise_gen
+    local ns = settings.noise_gen
+    if ns and type(ns) == "table" then
         local ymin
         if ns.y_min then
             ymin = ns.y_min + minp.y
@@ -271,15 +286,15 @@ function sbz_realms.mapgen(minp, maxp, seed, settings, realm)
                     ymax = maxp.y
                 end
                 local wherein = {}
-                if type(v.wherein) == "string" then
-                    wherein[nid(v.wherein)] = true
-                elseif type(v.wherein) == "table" then
-                    for _, node in pairs(v.wherein) do
+                local wherein_def = v.wherein
+                if type(wherein_def) == "string" then
+                    wherein[nid(wherein_def)] = true
+                elseif type(wherein_def) == "table" then
+                    for _, node in pairs(wherein_def) do
                         wherein[nid(node)] = true
                     end
                 end
-                local cs = v.clust_scarcity
-                if not v.clust_scarcity then cs = 1 end
+                local cs = v.clust_scarcity or 1
                 for z = minp.z, maxp.z do
                     for y = ymin, ymax do
                         for x = minp.x, maxp.x do
@@ -319,6 +334,10 @@ function sbz_realms.mapgen(minp, maxp, seed, settings, realm)
     sbz_realms.update_map_features(minp, maxp, realm)
 end
 
+---Re-run `on_construct` of `update_when_generated` nodes in an area.
+---@param pos vector
+---@param maxpos vector
+---@param realm sbz_realms.Realm? Unused.
 function sbz_realms.update_map_features(pos, maxpos, realm)
     local local_nodes = core.find_nodes_in_area(pos, maxpos, "group:update_when_generated")
     for k, v in pairs(local_nodes) do

@@ -126,6 +126,7 @@ end)
 -- set_node and mapgen re-constructs them afterwards), which seems to compound
 -- the loot. At most one Super Jetpack part may end up in a container, so strip
 -- any extras after loot generation. This is a terrible hack, I hate it.
+---@param inv core.InvRef Inventory reference
 local function keep_at_most_one_part(inv)
     local found = false
     for i = 1, inv:get_size("main") do
@@ -162,7 +163,7 @@ core.register_node("sbz_abyss:loot_container", {
     paramtype = "light",
     sbz_realms_statename = "loot",
     conf = { { type = "number", id = "scale", name = S("Item scale"), default = 1 } },
-    on_construct = function(pos, realm)
+    on_construct = function(pos)
         if type(pos) ~= "table" then return end
         local meta = core.get_meta(pos)
         meta:set_string(
@@ -173,14 +174,16 @@ core.register_node("sbz_abyss:loot_container", {
         local inv = meta:get_inventory()
         inv:set_list("main", {})
         inv:set_size("main", 8 * 4)
-        local realm_type
-        if realm then realm_type = realm.realm_type end
-        local actions = sbz_realms.get_actions(pos, nil, realm_type)
+
+        local actions = sbz_realms.get_actions(pos)
+
         if not actions then
             sbz_realms.generate_loot(inv, { "main" }, 1)
         else
             local scale = 1
-            if actions.conf and type(actions.conf.scale) == "number" then scale = scale * actions.conf.scale end
+            if actions.conf and type(actions.conf.scale) == "number" then
+                scale = scale * actions.conf.scale
+            end
             sbz_realms.generate_loot(inv, { "main", actions.realm_type }, scale)
         end
         keep_at_most_one_part(inv)
@@ -222,10 +225,8 @@ core.register_abm({
     interval = 0,
     chance = 1,
     action = function(pos, node, active_object_count, active_object_count_wider)
-        sbz_realms.load_prefab(
-            vector.subtract(pos, vector.new(1, 1, 1)),
-            vector.add(pos, vector.new(31, 31, 31)),
-            sbz_realms.load_prefab_from_file(PF .. "rift_obelisk.prefab")
-        )
+        local prefab = sbz_realms.load_prefab_from_file(PF .. "rift_obelisk.prefab")
+        if not prefab then return end
+        sbz_realms.load_prefab(vector.subtract(pos, vector.new(1, 1, 1)), vector.add(pos, vector.new(31, 31, 31)), prefab)
     end,
 })

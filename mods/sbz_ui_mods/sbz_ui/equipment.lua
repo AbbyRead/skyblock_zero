@@ -238,7 +238,8 @@ local function read_packed(stack)
     local data = stack:get_meta():get_string(CONTENTS_KEY)
     if data == "" then return nil end
     local ok, items = pcall(function()
-        return core.deserialize(core.decompress(core.decode_base64(data), "deflate"))
+        local compressed = core.decode_base64(data)
+        return compressed and core.deserialize(core.decompress(compressed, "deflate"))
     end)
     if ok and type(items) == "table" then return items end
 end

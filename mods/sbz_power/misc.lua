@@ -71,7 +71,7 @@ core.register_chatcommand("clearitems", {
     description = S("Like clearobjects but only for items, and only quick"),
     privs = { ["server"] = true },
     func = function(name, param)
-        for k, obj in pairs(core.object_refs) do
+        for _, obj in pairs(core.objects_by_guid) do
             local entity = obj:get_luaentity() --[[@as core.ItemEntity?]]
             if entity and entity.name == "__builtin:item" then obj:remove() end
         end

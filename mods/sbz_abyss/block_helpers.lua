@@ -3,7 +3,6 @@ local E = core.formspec_escape
 
 local last_stand_on = {}
 local last_node_in = {}
-sbz_realms.area_of_effect = { effects = {} }
 local aoe_cache = {}
 local aoe_scan_timer = {}
 local aoe_last_scan_pos = {}
@@ -149,6 +148,9 @@ core.register_on_leaveplayer(function(player)
     aoe_last_scan_pos[name] = nil
 end)
 
+---Sort positions by distance to `origin`, nearest first. Sorts in place.
+---@param origin vector
+---@param vectors vector[]
 function sbz_realms.sort_vectors_by_distance(origin, vectors)
     local ox, oy, oz = origin.x, origin.y, origin.z
     table.sort(vectors, function(a, b)
@@ -161,6 +163,9 @@ function sbz_realms.sort_vectors_by_distance(origin, vectors)
 end
 
 -- The range of this is bound by AOE_RANGE.
+---Run `todo` for players near nodes of this type.
+---@param nodename string
+---@param todo sbz_realms.AoeCallback
 function sbz_realms.register_aoe(nodename, todo)
     sbz_realms.area_of_effect.effects[nodename] = todo
     aoe_names = {}
@@ -169,6 +174,11 @@ function sbz_realms.register_aoe(nodename, todo)
     end
 end
 
+---Collect the realm context of a position.
+---@param pos vector
+---@param player core.PlayerRef?
+---@param realm_type string? Overrides the realm type looked up from `pos`.
+---@return sbz_realms.Actions|false actions False when `pos` is not inside a realm.
 function sbz_realms.get_actions(pos, player, realm_type)
     local actions = { has_actions = true, pos = pos }
 
@@ -197,6 +207,10 @@ end
 
 local event = {}
 
+---@param nodename string
+---@param statename string
+---@param conf sbz_realms.ConfDefinition[]
+---@param todo table<sbz_realms.TriggerType, sbz_realms.TriggerCallback>
 local function register_action_node(nodename, statename, conf, todo)
     core.register_node(nodename, {
         description = S("Trigger Block") .. " (" .. nodename .. ")",
@@ -241,6 +255,8 @@ local function register_action_node(nodename, statename, conf, todo)
     })
 end
 
+---@param actions sbz_realms.Actions|false|nil
+---@param ttype sbz_realms.TriggerType?
 local function handle_trigger(actions, ttype)
     if not ttype then return end
     if actions == false or actions == nil then return end
@@ -259,6 +275,12 @@ local function handle_trigger(actions, ttype)
     if actions.statename then sbz_realms.set_state(actions.id, actions.statename, state) end
 end
 
+---Register `todo` to run when a player triggers the node. Registers the node (and its `_inv` variant) if needed.
+---@param nodename string
+---@param ttype "on_enter"|"on_enter_node"|"on_exit_node"
+---@param statename string Realm state key shared by nodes with the same name.
+---@param conf sbz_realms.ConfDefinition[] Used only when the node is registered by this call.
+---@param todo sbz_realms.TriggerCallback
 function sbz_realms.register_trigger(nodename, ttype, statename, conf, todo)
     local trigger
     if ttype == "on_enter" then
@@ -298,6 +320,11 @@ function sbz_realms.register_trigger(nodename, ttype, statename, conf, todo)
     end
 end
 
+---Register the handler run by `send_event` for the node.
+---@param nodename string
+---@param statename string
+---@param conf sbz_realms.ConfDefinition[] Used only when the node is registered by this call.
+---@param event sbz_realms.TriggerCallback
 function sbz_realms.register_event(nodename, statename, conf, event)
     local ndef = core.registered_nodes[nodename]
     local ndef2 = core.registered_nodes[nodename .. "_inv"]
@@ -309,6 +336,11 @@ function sbz_realms.register_event(nodename, statename, conf, event)
     end
 end
 
+---Run the `event` handler of every node of this type in the player's realm.
+---@param nodename string
+---@param actions sbz_realms.Actions
+---@param state sbz_realms.TriggerState Unused.
+---@param ps table<string, any> Unused.
 function sbz_realms.send_event(nodename, actions, state, ps)
     for k, v in ipairs(core.find_nodes_in_area(actions.apos.min, actions.apos.max, { nodename, nodename .. "_inv" })) do
         local actions = sbz_realms.get_actions(v, actions.player)
@@ -317,6 +349,12 @@ function sbz_realms.send_event(nodename, actions, state, ps)
     end
 end
 
+---Find the corner of a contiguous blob of `nodename` nodes, scanning down and then along x and z.
+---@param pos vector?
+---@param nodename string
+---@param ax integer X scan direction, 1 or -1.
+---@param az integer Z scan direction, 1 or -1.
+---@return vector? corner
 function sbz_realms.find_blob_org(pos, nodename, ax, az)
     if not pos then return end
     local spos = pos
@@ -348,6 +386,11 @@ function sbz_realms.find_blob_org(pos, nodename, ax, az)
     return vector.new(spos.x - x, spos.y - y, spos.z - z)
 end
 
+---Find nodes of the actions' node type in its room whose configuration has `conf[key] == value`.
+---@param actions sbz_realms.Actions
+---@param key string
+---@param value any
+---@return vector[]
 function sbz_realms.find_myself_withconf(actions, key, value)
     local nodes = core.find_nodes_in_area(actions.apos.min, actions.apos.max, { actions.node.name })
     local out = {}
@@ -371,28 +414,31 @@ function sbz_realms.rotate_vector(pos, org, yaw)
     return { x = org.x + (n.x * c - n.z * s), y = pos.y, z = org.z + (n.x * s + n.z * c) }
 end
 
+---Replace the room interior with a prefab from the realm's stack.
+---@param actions sbz_realms.Actions
+---@param prefab_name string
 function sbz_realms.swap_prefab(actions, prefab_name)
     if actions and actions.realm and actions.realm.prefab_stack then
-        local realm = actions.realm
-        if type(prefab_name) == "string" and realm.prefab_stack[prefab_name] then
-            sbz_realms.load_prefab(actions.apos.min, actions.apos.max, realm.prefab_stack[prefab_name])
+        local prefab = actions.realm.prefab_stack[prefab_name]
+        if type(prefab_name) == "string" and prefab then
+            sbz_realms.load_prefab(actions.apos.min, actions.apos.max, prefab)
         end
     end
 end
 
+---Replace the prefab-sized chunk of the room containing `pos`.
+---@param actions sbz_realms.Actions
+---@param prefab_name string
+---@param pos vector
 function sbz_realms.swap_prefab_chunk(actions, prefab_name, pos)
     if actions and actions.realm and actions.realm.prefab_stack then
-        local realm = actions.realm
-        if type(prefab_name) == "string" and realm.prefab_stack[prefab_name] then
-            local a = realm.prefab_stack[prefab_name].size
+        local prefab = actions.realm.prefab_stack[prefab_name]
+        if type(prefab_name) == "string" and prefab then
+            local a = prefab.size
             local b = vector.subtract(pos, actions.apos.min)
             local c = { x = math.floor(b.x / a.x), y = math.floor(b.y / a.y), z = math.floor(b.z / a.z) }
             local d = vector.add(actions.apos.min, vector.multiply(a, c))
-            sbz_realms.load_prefab(
-                d,
-                vector.add(d, vector.subtract(a, vector.new(1, 1, 1))),
-                realm.prefab_stack[prefab_name]
-            )
+            sbz_realms.load_prefab(d, vector.add(d, vector.subtract(a, vector.new(1, 1, 1))), prefab)
         end
     end
 end

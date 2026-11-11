@@ -3,8 +3,8 @@ local E = core.formspec_escape
 local WP = core.get_worldpath()
 local save_path = WP .. "/sbz_abyss_"
 
-sbz_realms.prefab_cache = {}
-
+---@param pos vector
+---@return sbz_realms.PrefabNode
 local function pickup_node(pos)
     local node = core.get_node(pos)
     local tmeta = core.get_meta(pos):to_table()
@@ -20,6 +20,8 @@ local function pickup_node(pos)
     return { node = node, meta = { fields = tmeta.fields, inventory = inventory } }
 end
 
+---@param pos vector
+---@param data sbz_realms.PrefabNode
 local function place_node(pos, data)
     core.set_node(pos, data.node)
     local meta = core.get_meta(pos)
@@ -33,11 +35,18 @@ local function place_node(pos, data)
     end
 end
 
+---Encode a prefab (or any buffer table) as compressed base64 text.
+---@param name string Unused.
+---@param data sbz_realms.PrefabBuffer
+---@return string
 function sbz_realms.serialize_prefab(name, data)
     local out = core.encode_base64(core.compress(core.serialize(data), "zstd", 20))
     return out
 end
 
+---Read a prefab file. Logs and returns nil if it cannot be opened or decoded.
+---@param path string
+---@return sbz_realms.Prefab?
 function sbz_realms.load_prefab_from_file(path)
     local data_file, errmsg = io.open(path)
     if not data_file then
@@ -63,6 +72,11 @@ function sbz_realms.load_prefab_from_file(path)
     end
 end
 
+---Decode text made by `serialize_prefab`.
+---@param name string Player to report errors to.
+---@param data string
+---@param nooutput boolean? Suppress the chat messages for bad compressed data and the loading notice.
+---@return sbz_realms.Prefab?
 function sbz_realms.deserialize_prefab(name, data, nooutput)
     local user_code = core.decode_base64(data)
     if type(user_code) == "string" then
@@ -89,6 +103,13 @@ function sbz_realms.deserialize_prefab(name, data, nooutput)
     core.chat_send_player(name, S("Invalid data"))
 end
 
+---Clear a room interior and place a prefab in it.
+---@param pos vector Minimum corner of the room, including the border.
+---@param maxpos vector Maximum corner of the room.
+---@param data sbz_realms.PrefabBuffer
+---@param realm sbz_realms.Realm? Unused.
+---@return false? ok False when the prefab does not fit or has an invalid size.
+---@return string? err Set with the "too big" failure.
 function sbz_realms.load_prefab(pos, maxpos, data, realm)
     core.load_area(pos, maxpos)
     local pos_min = vector.add(pos, vector.new(1, 1, 1))
@@ -115,6 +136,10 @@ function sbz_realms.load_prefab(pos, maxpos, data, realm)
     sbz_realms.update_map_features(pos, maxpos, realm)
 end
 
+---Capture the room interior, excluding the border.
+---@param pos vector Minimum corner of the room.
+---@param maxpos vector Maximum corner of the room.
+---@return sbz_realms.Prefab
 function sbz_realms.save_prefab(pos, maxpos)
     core.load_area(pos, maxpos)
     local save = {}
@@ -217,7 +242,9 @@ core.register_tool("sbz_abyss:prefab_wand", {
     on_place = function(itemstack, user, pointed_thing)
         if not user or user.is_fake_player then return itemstack end
         local name = user:get_player_name()
-        local actions = sbz_realms.get_actions(user:get_pos(), user)
+        local player = core.get_player_by_name(name)
+        if not player then return itemstack end
+        local actions = sbz_realms.get_actions(user:get_pos(), player)
         if not actions or not actions.id then
             core.chat_send_player(name, S("Error: tool must be used in a realm"))
             return

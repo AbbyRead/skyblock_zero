@@ -10,13 +10,13 @@ local function pipeworks_override(itemstring)
     groups.tubedevice_receiver = 1
     core.override_item(itemstring, {
         groups = groups,
-        after_place_node = function(pos, placer, itemstack)
-            if after_place_node then after_place_node(pos, placer, itemstack) end
-            pipeworks.after_place(pos, placer, itemstack)
+        after_place_node = function(pos, placer, itemstack, pointed_thing)
+            if after_place_node then after_place_node(pos, placer, itemstack, pointed_thing) end
+            pipeworks.after_place(pos)
         end,
         after_dig_node = function(pos, oldnode, oldmetadata, digger)
             if after_dig_node then after_dig_node(pos, oldnode, oldmetadata, digger) end
-            pipeworks.after_dig(pos, oldnode, oldmetadata, digger)
+            pipeworks.after_dig(pos)
         end,
         tube = {
             can_insert = function(pos, node, stack, direction)

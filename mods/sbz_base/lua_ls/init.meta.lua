@@ -1,7 +1,7 @@
 ---@meta _
 
 --[[
-Additional fields specific to SBZ: original_pos, owner, radius
+Additional fields specific to SBZ: original_pos, owner (player name, "" if none), radius
 ]]
 ---@class core.NodeDef
----@field on_blast fun(pos:ivec, intensity:number?, original_pos:ivec?, owner:core.ObjectRef?, radius:number?)?
+---@field on_blast fun(pos:ivec, intensity:number?, original_pos:ivec?, owner:string?, radius:number?)?

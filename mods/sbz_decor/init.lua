@@ -240,32 +240,44 @@ end
 local MP = core.get_modpath("sbz_decor")
 dofile(MP .. "/signs.lua")
 dofile(MP .. "/cnc.lua")
+-- Ladder placement/extension functionality inspired by Minetest Game's ladders.
 
--- now... Ladders
--- inspired by what i saw from mtg ladders
-local ladder_autoplace_limit = 16
+local LADDER_AUTOPLACE_LIMIT = 16
+local LADDER_UP = vector.new(0, 1, 0)
 
-local get_ladder_on_place = function(ladder_name)
-    return sbz_api.on_place_precedence(function(stack, placer, pointed, recursed)
-        if (recursed or 0) > ladder_autoplace_limit then return end
-        if pointed.type == "node" then
-            local target = pointed.under
-            local node = core.get_node(target)
-            if node.name == ladder_name then
-                local dir = core.facedir_to_dir(node.param2)
-                local up = vector.new(0, 1, 0)
-                pointed.under = vector.add(pointed.under, up)
-                pointed.above = vector.add(pointed.above, up)
-                if core.get_node(pointed.under).name == ladder_name then
-                    local result =
-                        core.registered_nodes[ladder_name].on_place(stack, placer, pointed, (recursed or 0) + 1)
-                    return result
-                end
-                return core.item_place_node(stack, placer, pointed, node.param2)
-            end
+---@param ladder_name string
+---@return LadderPlaceCallback
+local function get_ladder_on_place(ladder_name)
+    ---@type LadderPlaceCallback
+    local function on_place(stack, placer, pointed, recursed)
+        recursed = recursed or 0
+        if recursed > LADDER_AUTOPLACE_LIMIT then return end
+
+        if pointed.type ~= "node" then
+            return core.item_place_node(stack, placer, pointed)
         end
-        return core.item_place_node(stack, placer, pointed)
-    end)
+
+        local target = pointed.under
+        local node = core.get_node(target)
+
+        if node.name ~= ladder_name then
+            return core.item_place_node(stack, placer, pointed)
+        end
+
+        pointed.under = vector.add(target, LADDER_UP)
+        pointed.above = vector.add(pointed.above, LADDER_UP)
+
+        if core.get_node(pointed.under).name == ladder_name then
+            local next_on_place =
+                core.registered_nodes[ladder_name].on_place --[[@as LadderPlaceCallback]]
+
+            return next_on_place(stack, placer, pointed, recursed + 1)
+        end
+
+        return core.item_place_node(stack, placer, pointed, node.param2)
+    end
+
+    return sbz_api.on_place_precedence(on_place)
 end
 
 core.register_node(

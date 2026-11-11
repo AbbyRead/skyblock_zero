@@ -246,7 +246,7 @@ core.register_node("pipeworks:automatic_filter_injector", {
                             not f_metadata -- If there's a metadata filter,
                             or (
                                 type(f_metadata) == "string" --  it must be a string
-                                and stack:get_metadata() == f_metadata
+                                and stack:get_meta():get_string("") == f_metadata
                             )
                         ) --  and it must match.
                 end

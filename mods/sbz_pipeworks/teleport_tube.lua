@@ -9,8 +9,7 @@ local tube_db_version = 4
 local tube_db = {}
 local receiver_cache = {}
 local function hash_pos(pos)
-    vector.round(pos)
-    return string.format("%.0f", core.hash_node_position(pos))
+    return string.format("%.0f", core.hash_node_position(vector.round(pos)))
 end
 
 local function serialize_tube(tube)

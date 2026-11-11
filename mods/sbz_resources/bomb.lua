@@ -152,7 +152,7 @@ core.register_node("sbz_resources:bomb", {
         })
     end,
     on_blast = function(pos, power, original_pos, owner, r)
-        local name = owner and owner:get_player_name() or ""
+        local name = owner or ""
         if core.is_protected(pos, name) then return end
 
         core.remove_node(pos)
@@ -238,11 +238,11 @@ core.register_node("sbz_resources:fission_bomb", {
     end,
 
     on_blast = function(pos, power, original_pos, owner)
-        local name = owner and owner:get_player_name() or ""
+        local name = owner or ""
         if core.is_protected(pos, name) then return end
 
         core.remove_node(pos)
-        core.add_entity(pos, "sbz_resources:fission_bomb_entity", owner)
+        core.add_entity(pos, "sbz_resources:fission_bomb_entity", name)
     end,
 })
 

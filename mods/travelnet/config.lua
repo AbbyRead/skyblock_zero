@@ -64,16 +64,23 @@ travelnet.node_box = {
 -- function always return true;
 -- if the function returns false, players with the travelnet_attach priv
 -- can still add stations to that network
--- params: player_name, owner_name, network_name
-travelnet.allow_attach = function()
+---@param player_name string
+---@param owner_name string
+---@param network_name string
+---@return boolean
+travelnet.allow_attach = function(player_name, owner_name, network_name)
     return core.settings:get_bool("travelnet.allow_attach", false)
 end
 
 -- if this returns true, a player named player_name can remove a travelnet station
 -- from network_name (owned by owner_name) even though he is neither the owner nor
 -- has the travelnet_remove priv
--- params: player_name, owner_name, network_name, pos
-travelnet.allow_dig = function()
+---@param player_name string
+---@param owner_name string
+---@param network_name string
+---@param pos vector
+---@return boolean
+travelnet.allow_dig = function(player_name, owner_name, network_name, pos)
     return core.settings:get_bool("travelnet.allow_dig", false)
 end
 
@@ -83,8 +90,13 @@ end
 -- if this function returns true, the player will be transfered to the target station;
 -- you can use this code to i.e. charge the player money for the transfer or to limit
 -- usage of stations to players in the same fraction on PvP servers
--- params: player_name, owner_name, network_name, station_name_start, station_name_target
-travelnet.allow_travel = function(player_name, owner_name)
+---@param player_name string
+---@param owner_name string
+---@param network_name string
+---@param station_name_start string
+---@param station_name_target string
+---@return boolean
+travelnet.allow_travel = function(player_name, owner_name, network_name, station_name_start, station_name_target)
     local setting = core.settings:get_bool("travelnet.allow_travel", true)
     return setting or player_name == owner_name
 end

@@ -354,7 +354,11 @@ function travelnet.edit_elevator(pos, fields, meta, player_name)
     if not success then core.chat_send_player(player_name, result) end
 end
 
-travelnet.can_dig = function()
+---@param pos vector
+---@param player core.ObjectRef?
+---@param description string Node kind, for messages ("travelnet box", "elevator").
+---@return boolean
+travelnet.can_dig = function(pos, player, description)
     -- forbid digging of the travelnet
     return false
 end

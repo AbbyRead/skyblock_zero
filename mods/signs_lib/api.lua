@@ -1229,8 +1229,8 @@ core.register_lbm({
     name = "signs_lib:restore_sign_text",
     label = "Restore sign text",
     run_at_every_load = true,
-    action = function(pos, node)
-        signs_lib.update_sign(pos, nil, nil, node)
+    action = function(pos)
+        signs_lib.update_sign(pos)
     end,
 })
 
@@ -1388,6 +1388,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 
     local pos_string = player:get_meta():get_string("signslib:pos")
     local pos = core.string_to_pos(pos_string)
+    if not pos then return end -- Stale or forged fields: no sign is open for this player
     local playername = player:get_player_name()
 
     if fields.text and fields.ok then

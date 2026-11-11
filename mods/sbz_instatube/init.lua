@@ -1274,7 +1274,7 @@ end
 instatube.get_machine = function(pos, net_id)
     local net = instatube.networks[net_id]
     for k, v in pairs(net.machines) do
-        if vector.equals(v.pos, pos) then core.debug(dump(v)) end
+        if vector.equals(v.pos, pos) then core.log("action", dump(v)) end
     end
 end
 

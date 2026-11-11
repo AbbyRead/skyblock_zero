@@ -39,8 +39,7 @@ function definition:info(node, pos, player, itemstack)
     if not tp.allow_teleport_tube_info(player, channel) then
         core.chat_send_player(
             player:get_player_name(),
-            S("You are not allowed to list locations on stored channel @1."),
-            channel
+            S("You are not allowed to list locations on stored channel @1.", channel)
         )
         return
     end

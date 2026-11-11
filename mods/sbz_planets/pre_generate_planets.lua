@@ -43,7 +43,9 @@ if not (core.global_exists("mtt") and mtt.enabled) then
                 pos2 = center + vector.new(size, size, size)
                 areas_result = area:get_areas_in_area(pos1, pos2, true, false, false)
             until areas_result == nil or next(areas_result) == nil
-            area:insert_area(pos1, pos2, core.serialize({ planet_type, radius }))
+            if not area:insert_area(pos1, pos2, core.serialize({ planet_type, radius })) then
+                core.log("error", ("Failed to insert area for planet of type %s"):format(planet_type))
+            end
         end
     end
 end

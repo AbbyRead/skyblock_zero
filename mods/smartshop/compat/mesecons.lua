@@ -13,9 +13,10 @@ local function mesecons_override(itemstring)
     groups.mesecon = 2
     core.override_item(itemstring, {
         groups = groups,
-        on_timer = function(pos, elapsed)
-            if on_timer then on_timer(pos, elapsed) end
+        on_timer = function(pos, elapsed, node, timeout)
+            local restart = on_timer and on_timer(pos, elapsed, node, timeout)
             mesecon.receptor_off(pos)
+            return restart
         end,
     })
 end

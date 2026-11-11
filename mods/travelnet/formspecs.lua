@@ -35,7 +35,9 @@ function travelnet.formspecs.error_message(options)
     )
 end
 
-function travelnet.formspecs.edit_travelnet(options)
+---@param options table?
+---@param player_name string Unused; builders share the `(options, player_name)` call from `formspecs.current`.
+function travelnet.formspecs.edit_travelnet(options, player_name)
     if not options then options = {} end
 
     return ([[
@@ -69,7 +71,9 @@ function travelnet.formspecs.edit_travelnet(options)
     )
 end
 
-function travelnet.formspecs.edit_elevator(options)
+---@param options table?
+---@param player_name string Unused; builders share the `(options, player_name)` call from `formspecs.current`.
+function travelnet.formspecs.edit_elevator(options, player_name)
     if not options then options = {} end
     return ([[
 		size[10,6.0]

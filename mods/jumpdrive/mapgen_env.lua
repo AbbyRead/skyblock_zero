@@ -1,4 +1,5 @@
 -- Runs in the separate mapgen environment.
+local core = _G.core --[[@as sbz.MapgenCore]]
 
 local COUNTER_KEY = "jumpdrive:mapgen_event_count"
 local EVENT_PREFIX = "jumpdrive:mapgen_event:"
@@ -16,7 +17,6 @@ local function get_next_event_id()
 end
 
 -- Registered in the Mapgen Environment, not the main server environment.
----@diagnostic disable-next-line: deprecated
 core.register_on_generated(function(_, minp)
     local event_id = get_next_event_id()
 

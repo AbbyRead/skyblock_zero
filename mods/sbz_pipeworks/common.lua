@@ -363,10 +363,12 @@ end
 ---------
 
 function pipeworks.load_position(pos)
-    if pos.x < -30912 or pos.y < -30912 or pos.z < -30912 or pos.x > 30927 or pos.y > 30927 or pos.z > 30927 then
+    if pos.x < -30912 or pos.y < -30912 or pos.z < -30912
+        or pos.x > 30927 or pos.y > 30927 or pos.z > 30927 then
         return
     end
+
     if core.get_node_or_nil(pos) then return end
-    local vm = core.get_voxel_manip()
-    vm:read_from_map(pos, pos)
+
+    core.load_area(pos)
 end

@@ -6,7 +6,7 @@ local function handle_clicky_node(hit_pos, node, owner_name)
 	if def and def.on_rightclick and owner_name and owner_name ~= "" then
 		local user = core.get_player_by_name(owner_name)
 		if user then
-			def.on_rightclick(hit_pos, node, user)
+			def.on_rightclick(hit_pos, node, user, user:get_wielded_item())
 		end
 	end
 end

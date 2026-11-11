@@ -3,7 +3,7 @@
 ---Layout constants, in formspec units (1 = one item slot).
 ---@class sbz_ui.Metrics
 ---@field slot_gap number Default spacing between list[] slots
----@field slot_pitch number Slot size plus `slot_gap`
+---@field slot_size number Default size of list[] slots
 ---@field btn_gap number Spacing between small icon buttons
 ---@field gap number Spacing between stacked sections; Flow's default box spacing
 ---@field column_gap number Spacing between the page column and the browser column

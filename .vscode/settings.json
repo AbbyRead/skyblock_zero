@@ -9,4 +9,17 @@
     ],
     "stylua.targetReleaseVersion": "latest",
     "markdownlint.configFile": "${workspaceFolder}/.vscode/.markdownlint.json",
+    "cSpell.words": [
+        "bgcolor",
+        "bgimg",
+        "craftall",
+        "craftpreview",
+        "fakelib",
+        "formspec",
+        "hotbar",
+        "itemcount",
+        "listname",
+        "Listring",
+        "privs"
+    ],
 }

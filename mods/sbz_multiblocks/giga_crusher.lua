@@ -238,14 +238,7 @@ core.register_node(
                     for _, stack in pairs(list) do
                         local dir = -core.facedir_to_dir(node.param2)
                         local vel = { x = dir.x, y = dir.y, z = dir.z, speed = 1 }
-                        pipeworks.tube_inject_item(
-                            vector.add(item_output, dir),
-                            item_output,
-                            vel,
-                            stack,
-                            {},
-                            vector.add(item_output, dir)
-                        )
+                        pipeworks.tube_inject_item(vector.add(item_output, dir), item_output, vel, stack)
                     end
                     local empty = {}
                     for i = 1, 16 do empty[i] = ItemStack() end

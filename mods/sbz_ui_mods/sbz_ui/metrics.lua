@@ -4,7 +4,7 @@
 ---@type sbz_ui.Metrics
 local metrics = {
     slot_gap = 0.25, -- Default spacing between list[] slots
-    slot_pitch = 1.25, -- Slot size (1) plus slot_gap
+    slot_size = 1.25, -- Slot size (1) plus slot_gap
     btn_gap = 0.1, -- Between small icon buttons
     gap = 0.2, -- Between stacked sections; Flow's default box spacing
     column_gap = 0.4, -- Between the page column and the browser column
@@ -28,7 +28,7 @@ metrics.page_w = metrics.slots(metrics.inv_cols)
 sbz_ui.metrics = metrics
 
 -- Aliases for callers written before the metrics table existed
-sbz_ui.slot_pitch = metrics.slot_pitch
+sbz_ui.slot_pitch = metrics.slot_size
 sbz_ui.INV_COLS = metrics.inv_cols
 sbz_ui.INV_ROWS = metrics.inv_rows
 sbz_ui.BTN_SPACING = metrics.btn_gap

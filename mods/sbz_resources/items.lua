@@ -257,7 +257,7 @@ core.register_craftitem("sbz_resources:reinforcement_paste", {
 			return itemstack
 		end
 		local pos = pointed_thing.under
-		local node = minetest.get_node(pos)
+		local node = core.get_node(pos)
 
 		if node.name == "sbz_power:power_pipe" then
 			core.set_node(pos, {name = "sbz_power:reinf_power_pipe"})

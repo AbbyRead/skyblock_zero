@@ -88,7 +88,11 @@ local function get_data(stack)
     local meta = stack:get_meta()
     local raw = meta:get("data")
     if not raw then return nil end
-    if meta:get("wrench_compressed") == "true" then raw = core.decompress(core.decode_base64(raw), "deflate") end
+    if meta:get("wrench_compressed") == "true" then
+        local compressed = core.decode_base64(raw)
+        if not compressed then return nil end
+        raw = core.decompress(compressed, "deflate")
+    end
     local data = core.deserialize(raw) --[[@as sbz.WrenchData?]]
     if not data or not data.version or not data.name then return nil end
     return data

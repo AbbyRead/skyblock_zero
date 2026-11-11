@@ -1,11 +1,14 @@
 local S = core.get_translator("sbz_abyss")
 local E = core.formspec_escape
 
----@return table?
+---@param ndef core.NodeDef
+---@param meta core.MetaDataRef
+---@param pos vector
+---@return sbz_realms.ConfDefinition[]?
 local function get_conf_def(ndef, meta, pos)
     local conf_base
     if ndef.conf then return ndef.conf end
-    conf_base = core.deserialize(meta:get_string("conf_def"), true) --[[@as table?]]
+    conf_base = core.deserialize(meta:get_string("conf_def"), true) --[[@as sbz_realms.ConfDefinition[]?]]
     if conf_base then return conf_base end
     local id = sbz_realms.get_realm_id_by_pos(pos)
     if id then
@@ -18,11 +21,14 @@ local function get_conf_def(ndef, meta, pos)
     return nil
 end
 
+---Read a node's configuration, with defaults filled in for unset entries.
+---@param pos vector?
+---@return sbz_realms.Conf? conf Nil if the node is not configurable.
 function sbz_realms.get_conf(pos)
     if not pos then return end
     local meta = core.get_meta(pos)
     local ndef = core.registered_nodes[core.get_node(pos).name]
-    local conf_in = core.deserialize(meta:get_string("conf"), true) or {}
+    local conf_in = core.deserialize(meta:get_string("conf"), true) or {} --[[@as sbz_realms.Conf]]
     local conf_base
 
     conf_base = get_conf_def(ndef, meta, pos)
@@ -42,6 +48,10 @@ function sbz_realms.get_conf(pos)
 end
 
 --Internel function should not be used outside of conf
+---Convert a formspec string back to the entry's type; unconvertible values are returned unchanged.
+---@param type_wanted sbz_realms.ConfType
+---@param value any
+---@return any
 function sbz_realms._string_back(type_wanted, value)
     if type_wanted == type(value) then return value end
     if type_wanted == "number" and tonumber(value) then value = tonumber(value) end
@@ -66,6 +76,9 @@ local form_highth = 0.8
 local form_width = 8
 
 --Internel function should not be used outside of conf
+---@param confspec sbz_realms.ConfDefinition[]
+---@param conf_in sbz_realms.Conf? Stored values; converted in place.
+---@return string? formspec Nil when there is nothing to show.
 function sbz_realms._conf_gen_formspec(confspec, conf_in)
     local formspec = ""
     local count = 0
@@ -175,7 +188,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
     local pos = vector.new(tonumber(x) or 0, tonumber(y) or 0, tonumber(z) or 0)
     local meta = core.get_meta(pos)
     local ndef = core.registered_nodes[core.get_node(pos).name]
-    local conf = core.deserialize(meta:get_string("conf"), true) or {}
+    local conf = core.deserialize(meta:get_string("conf"), true) or {} --[[@as sbz_realms.Conf]]
     local button = false
 
     local conf_base = get_conf_def(ndef, meta, pos)
@@ -207,12 +220,15 @@ core.register_on_player_receive_fields(function(player, formname, fields)
     meta:set_string("conf", core.serialize(conf))
 end)
 
+---Show the configuration formspec of a node.
+---@param player core.PlayerRef
+---@param pos vector
 function sbz_realms.show_conf(player, pos)
     if not player or player.is_fake_player then return end
     local name = player:get_player_name()
     local meta = core.get_meta(pos)
     local ndef = core.registered_nodes[core.get_node(pos).name]
-    local conf_in = core.deserialize(meta:get_string("conf"), true) or {}
+    local conf_in = core.deserialize(meta:get_string("conf"), true) or {} --[[@as sbz_realms.Conf]]
     local conf_base
 
     conf_base = get_conf_def(ndef, meta, pos)

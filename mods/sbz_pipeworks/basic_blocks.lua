@@ -131,7 +131,7 @@ core.register_node("pipeworks:item_sorter", {
             end
             item_sorter_formspec(pos)
         end
-        return pipeworks.after_place(pos, placer, itemstack, pointed_thing)
+        return pipeworks.after_place(pos)
     end,
     on_punch = item_sorter_formspec,
     on_receive_fields = function(pos, formname, fields, sender)

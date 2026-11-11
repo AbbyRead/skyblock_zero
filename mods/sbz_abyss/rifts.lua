@@ -17,12 +17,16 @@ core.register_node("sbz_abyss:abyssal_rift", {
         end
         if meta:get_string("realm_type") == "" then
             -- pick random realm
-            meta:set_string("realm_type", sbz_realms.select_realm_from_pool("main"))
-            sbz_realms.generate_realm(pos, meta:get_string("realm_type"))
+            local picked = sbz_realms.select_realm_from_pool("main")
+            if picked then
+                meta:set_string("realm_type", picked)
+                sbz_realms.generate_realm(pos, picked)
+            end
         end
 
-        if meta:get_int("linked") == 1 then
-            sbz_realms.enter_realm(pos, clicker, meta:get_int("id"), meta:get_string("realm_type"))
+        local player = core.get_player_by_name(clicker:get_player_name())
+        if meta:get_int("linked") == 1 and player then
+            sbz_realms.enter_realm(pos, player, meta:get_int("id"), meta:get_string("realm_type"))
         end
     end,
     on_movenode = function(oldpos, pos)
@@ -86,9 +90,10 @@ core.register_node("sbz_abyss:creative_rift", {
             sbz_realms.generate_realm(pos, conf.realm_type)
             meta:set_string("realm_type", conf.realm_type)
         end
-        if meta:get_int("linked") == 1 then
+        local player = core.get_player_by_name(clicker:get_player_name())
+        if meta:get_int("linked") == 1 and player then
             meta:set_string("infotext", "Linked with room #" .. meta:get_int("id")) -- not useful
-            sbz_realms.enter_realm(pos, clicker, meta:get_int("id"), meta:get_string("realm_type"))
+            sbz_realms.enter_realm(pos, player, meta:get_int("id"), meta:get_string("realm_type"))
         end
     end,
     on_movenode = function(oldpos, pos)
@@ -138,9 +143,10 @@ core.register_node("sbz_abyss:factory", {
             sbz_realms.generate_realm(pos, conf.realm_type)
             meta:set_string("realm_type", conf.realm_type)
         end
-        if meta:get_int("linked") == 1 then
+        local player = core.get_player_by_name(clicker:get_player_name())
+        if meta:get_int("linked") == 1 and player then
             meta:set_string("infotext", "Linked with room #" .. meta:get_int("id"))
-            sbz_realms.enter_realm(pos, clicker, meta:get_int("id"), meta:get_string("realm_type"))
+            sbz_realms.enter_realm(pos, player, meta:get_int("id"), meta:get_string("realm_type"))
         end
     end,
     on_movenode = function(oldpos, pos)

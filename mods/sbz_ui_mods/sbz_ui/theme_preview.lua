@@ -236,7 +236,7 @@ local function slot_section(player, ctx)
                 inventory_location = demo,
                 list_name = DEMO_TRASH,
                 icon = "ui_trash_slot_icon.png",
-                icon_size = metrics.slot_pitch,
+                icon_size = metrics.slot_size,
             }))
         ),
         gui.Label{ label = S("Drag items from the list below onto the demo slots.") .. "\n" .. S("Accepted drops: @1", tostring(ctx.drops or 0)) },

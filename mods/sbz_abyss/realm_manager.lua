@@ -1,12 +1,21 @@
 local S = core.get_translator("sbz_abyss")
 
+---@class sbz_realms
 sbz_realms = {
     realm_type = {},
     realm = {},
     players = {},
     area_sizes = {},
+    loot_tables = {},
+    timers = {},
+    area_of_effect = { effects = {} },
+    prefab_cache = {},
 }
 
+---Register a realm type. Does nothing and returns false when a required key is missing.
+---@param realm_type string
+---@param data sbz_realms.RealmDefinition
+---@return false? failed
 function sbz_realms.register_realm(realm_type, data)
     local realm = { realm_type = realm_type }
     realm.on_enter = {}
@@ -284,8 +293,8 @@ function sbz_realms.register_realm(realm_type, data)
     end
 
     --Manage reset timers
-    if type(data.timer) == "table" then
-        local t = data.timer
+    local t = data.timer
+    if type(t) == "table" then
         if type(t.length) == "number" then
             sbz_realms.register_timer("sbz_abyss_timer", function(id, name, length, rid)
                 sbz_realms.reset_realm(rid)
@@ -322,6 +331,7 @@ function sbz_realms.register_realm(realm_type, data)
                 local ids = sbz_realms.get_timer_by_arg("sbz_abyss_timer", 1, id)
                 if #ids == 1 then
                     local timer = sbz_realms.get_timer_by_id(ids[1])
+                    if not timer then return end
                     local remaining = timer.length - core.get_gametime()
                     local name = player:get_player_name()
                     if realm._hud and realm._hud[name] and realm._hud[name]["sbz_abyss:timer"] then
@@ -372,6 +382,10 @@ end
 
 --Multiplexers because I need them a lot
 
+---Create the callback list `mux_name` and the dispatcher `mux_function` on a realm.
+---@param mux_function sbz_realms.MuxFunction
+---@param mux_name sbz_realms.MuxList
+---@param realm sbz_realms.Realm
 function sbz_realms._make_mux(mux_function, mux_name, realm)
     if not realm._mux_data then realm._mux_data = {} end
     realm[mux_name] = {}
@@ -387,10 +401,19 @@ function sbz_realms._make_mux(mux_function, mux_name, realm)
     end
 end
 
+---Append a callback to a realm's list; nil is ignored.
+---@param mux_name sbz_realms.MuxList
+---@param realm sbz_realms.Realm
+---@param data (sbz_realms.RealmCallback|sbz_realms.ResetCallback)?
 function sbz_realms._add_mux(mux_name, realm, data)
     if data then table.insert(realm[mux_name], data) end
 end
 
+---Run a realm's dispatcher. Does nothing if the realm type is not registered.
+---@param mux_function sbz_realms.MuxFunction
+---@param player core.PlayerRef|"" Empty string for realm resets.
+---@param id integer? Container id. Nil only when `realm_type` is nil, which makes the call a no-op.
+---@param realm_type string|false|nil
 function sbz_realms._run_mux(mux_function, player, id, realm_type)
     local realm = sbz_realms.realm[realm_type]
     if
@@ -421,6 +444,9 @@ end)
 
 --Enter exit functions
 
+---Teleport a player out of the realm room they are in, back to its container.
+---@param pos vector Player position.
+---@param player core.PlayerRef
 function sbz_realms.exit_realm(pos, player)
     -- Make it so we don't have to dupelicate code
     sbz_area_containers.exit_room(pos, player)
@@ -429,6 +455,11 @@ function sbz_realms.exit_realm(pos, player)
     sbz_realms.check_player(player)
 end
 
+---Teleport a player into a realm, generating the room when `id` does not name an existing one.
+---@param pos vector Container node position; the new room is linked to it.
+---@param player core.PlayerRef
+---@param id integer? Room id from the container's meta; 0 or nil if not generated yet.
+---@param realm_type string
 function sbz_realms.enter_realm(pos, player, id, realm_type)
     local realm = sbz_realms.realm[realm_type]
     if not realm then return end
@@ -443,6 +474,9 @@ end
 
 --Pool stuff
 
+---Pick a random realm type from a pool.
+---@param pool string
+---@return string? realm_type Nil if the pool is empty.
 function sbz_realms.select_realm_from_pool(pool)
     local count = 0
     for k, v in pairs(sbz_realms.realm) do
@@ -459,6 +493,9 @@ function sbz_realms.select_realm_from_pool(pool)
     end
 end
 
+---List registered realm types.
+---@param pool string? Only realms of this pool; all realms when nil or empty.
+---@return string[]
 function sbz_realms.get_realms(pool)
     local out = {}
     for k, v in pairs(sbz_realms.realm) do
@@ -471,8 +508,9 @@ end
 
 --Loot Manager
 
-sbz_realms.loot_tables = {}
-
+---@param table sbz_realms.LootAmount
+---@param scale number?
+---@return integer
 local function process_loot_entry(table, scale)
     local s = scale or 1
     local count = 0
@@ -510,6 +548,10 @@ local function add_item_random(inv, count, item)
     end
 end
 
+---Fill the "main" list of an inventory with random items from loot tables.
+---@param inv core.InvRef
+---@param groups string[] Loot table names, e.g. `{ "main", realm_type }`.
+---@param scale number? Multiplier for item counts. Default 1.
 function sbz_realms.generate_loot(inv, groups, scale)
     local s = scale or 1
     for _, group in pairs(groups) do
@@ -526,6 +568,10 @@ end
 
 --Relm managment
 
+---Create a room for a realm and link it to a container node.
+---@param pos vector Container node position.
+---@param realm_type string
+---@return integer? id Nil when no room could be created.
 function sbz_realms.generate_realm(pos, realm_type)
     local meta = core.get_meta(pos)
     local realm = sbz_realms.realm[realm_type]
@@ -546,6 +592,8 @@ function sbz_realms.generate_realm(pos, realm_type)
     end
 end
 
+---Eject players from a realm room and regenerate it.
+---@param id integer
 function sbz_realms.reset_realm(id)
     local players = core.get_connected_players()
     for _, v in pairs(players) do
@@ -556,15 +604,16 @@ function sbz_realms.reset_realm(id)
 
     sbz_realms._run_mux("on_reset_realm", "", id, sbz_realms.get_realm_type_by_id(id))
     table.remove(sbz_realms.realm_type, id)
+
     local apos = sbz_area_containers.get_room_pos_by_id(id)
-    local realm
     local realm_type = sbz_realms.get_realm_type_by_id(id)
-    if sbz_realms.realm and realm_type then realm = sbz_realms.realm[realm_type] end
+    local realm = (sbz_realms.realm and realm_type) and sbz_realms.realm[realm_type] or nil
+
     if apos and realm then
         core.load_area(apos.min, apos.max)
         sbz_realms.set_area_to_air(apos.min, apos.max)
         realm.generate_area(apos.min, apos.max, id, {
-            realm_type = realm_type,
+            realm_type = realm.realm_type,
             room_size = realm.room_size,
             room_spawn_pos = realm.room_spawn_pos,
             generate_area = realm.generate_area,
@@ -572,6 +621,7 @@ function sbz_realms.reset_realm(id)
     end
 end
 
+---@param id integer
 function sbz_realms.delete_realm(id)
     sbz_realms.reset_realm(id)
     table.remove(sbz_realms.realm_type, id)
@@ -580,6 +630,11 @@ end
 
 --realm state tools
 
+---Store a value in the room's persistent realm state (room meta `realm_data`).
+---@param id integer
+---@param key string
+---@param value any Must be serializable.
+---@return false? failed False if the room does not exist.
 function sbz_realms.set_state(id, key, value)
     local apos = sbz_area_containers.get_room_pos_by_id(id)
     if not apos then return false end
@@ -596,6 +651,9 @@ function sbz_realms.set_state(id, key, value)
     meta:set_string("realm_data", core.serialize(state))
 end
 
+---@param id integer
+---@param key string
+---@return any value False if the room does not exist, nil if unset.
 function sbz_realms.get_state(id, key)
     local apos = sbz_area_containers.get_room_pos_by_id(id)
     if not apos then return false end
@@ -610,12 +668,17 @@ end
 
 --Player state
 
+---@param pos vector
+---@return integer? id Container id of the room containing `pos`.
 function sbz_realms.get_realm_id_by_pos(pos)
     local ids = sbz_room_containers.room_areastore:get_areas_for_pos(pos, true, false)
     if not next(ids) then return end
     return next(ids) -- if there are multiple ids the code has a problem, i won't concern myself with such things hovewer
 end
 
+---Look up the realm type of a room, caching it in `sbz_realms.realm_type`.
+---@param id integer? Container id.
+---@return string|false|nil realm_type Nil or false when the room has no linked container.
 function sbz_realms.get_realm_type_by_id(id)
     -- It need the id of the continer
     if not id then return end
@@ -646,11 +709,17 @@ sbz_api.allow_players_in_abyss = {}
 local active_timers = core.deserialize(storage:get_string("active_timers"), true) --[[@as sbz_abyss.ActiveTimers?]]
 if active_timers == nil then active_timers = {} end
 
-sbz_realms.timers = {}
+---@param name string
+---@param todo sbz_realms.TimerCallback
 function sbz_realms.register_timer(name, todo)
     sbz_realms.timers[name] = { todo = todo }
 end
 
+---Schedule a persistent timer. The extra arguments are saved and passed to the callback.
+---@param name string Name given to `register_timer`.
+---@param length number Delay in seconds of game time.
+---@param ... any
+---@return integer? id Nil if no such timer is registered.
 function sbz_realms.start_timer(name, length, ...)
     if
         sbz_realms.timers[name]
@@ -675,6 +744,11 @@ function sbz_realms.start_timer(name, length, ...)
     end
 end
 
+---Find active timers by one of their saved arguments.
+---@param name string
+---@param n integer Argument index.
+---@param equals any
+---@return integer[] ids
 function sbz_realms.get_timer_by_arg(name, n, equals)
     local ids = {}
     for id, timer in pairs(active_timers) do
@@ -690,6 +764,8 @@ function sbz_realms.get_timer_by_arg(name, n, equals)
     return ids
 end
 
+---@param id integer
+---@return sbz_abyss.Timer?
 function sbz_realms.get_timer_by_id(id)
     if active_timers and active_timers[id] then return active_timers[id] end
 end
@@ -709,6 +785,8 @@ local function safe_call(fn, id, name, length, args)
     end)(id, name, length, table.unpack and table.unpack(a) or unpack(a))
 end
 
+---@param seconds number? Negative or nil is treated as 0.
+---@return string # `HH:MM:SS`
 function sbz_realms.fmt_hhmmss(seconds)
     seconds = math.max(0, math.floor(seconds or 0))
     local h = math.floor(seconds / 3600)
@@ -730,6 +808,10 @@ end
 
 --Player state managers
 
+---Update which realm a player is in and run the enter/exit/in dispatchers.
+---@param player core.PlayerRef
+---@param reset boolean? Run exit then enter even if the realm did not change.
+---@param disconnect boolean? Run exit for the current realm and forget the player.
 function sbz_realms.check_player(player, reset, disconnect)
     local pos = player:get_pos()
     local player_name = player:get_player_name()
@@ -748,11 +830,9 @@ function sbz_realms.check_player(player, reset, disconnect)
         return
     end
 
-    if id then
-        local realm_type = sbz_realms.get_realm_type_by_id(id)
-    else
+    if not id then
         if id ~= lastid and last_realm_type ~= nil and sbz_realms.realm[last_realm_type] ~= nil then
-            sbz_realms.players[player:get_player_name()] = { id = id, realm_type = realm_type }
+            sbz_realms.players[player_name] = {}
             sbz_realms._run_mux("on_player_exit_container", player, lastid, last_realm_type)
         end
         return

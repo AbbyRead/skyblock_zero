@@ -183,7 +183,7 @@ core.register_chatcommand("dev_craft", {
         if param == "item" or param == "" then param = player:get_wielded_item():get_name() end
 
         for k, v in pairs(core.registered_on_crafts) do
-            v(ItemStack(param), player)
+            v(ItemStack(param), player, {}, player:get_inventory())
         end
     end,
 })

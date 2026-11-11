@@ -2,11 +2,7 @@
 ---@field rgb2hsl fun(rgb: sbz.rgb|core.ColorSpec.tablefmt.full): sbz.hsl
 ---@field hsl2rgb fun(hsl: sbz.hsl): sbz.rgba
 ---@field rotate_hue_rgb fun(rgb: sbz.rgba|core.ColorSpec.tablefmt.full, degrees: number): sbz.rgba
----@field rotate_hue_colorstring fun(color: core.ColorSpec, degrees: number|nil): core.ColorString
-
----@type sbz.color
----@diagnostic disable-next-line: missing-fields
-sbz_api.color = {}
+---@field rotate_hue_colorstring fun(color: core.ColorSpec, degrees: number|nil): core.ColorString?
 
 ---@class sbz.rgb: core.ColorSpec.tablefmt # Unperformant
 ---@field r integer # 0-255
@@ -88,7 +84,7 @@ end
 ---@param degrees number # Degrees to rotate the hue by
 ---@return sbz.rgba result
 local function rotate_hue_rgb(rgb, degrees)
-    local hsl = sbz_api.color.rgb2hsl(rgb)
+    local hsl = rgb2hsl(rgb)
     hsl.h = (hsl.h + degrees) % 360
 
     ---@type sbz.rgba
@@ -100,21 +96,24 @@ end
 
 -- Rotate colorspec by hue in degrees
 ---@param color core.ColorSpec # can be a { a, r, g, b } table, a binary value, or a ColorString
----@param degrees number
----@return core.ColorString
+---@param degrees number?
+---@return core.ColorString? colorstring # nil if `color` is not a valid ColorSpec
 local function rotate_hue_colorstring(color, degrees)
-    color = core.colorspec_to_colorstring(color) -- Sanitize input to a ColorString
-    if not degrees then return color end
+    local colorstring = core.colorspec_to_colorstring(color) -- Sanitize input to a ColorString
+    if not colorstring then return nil end
+    if not degrees then return colorstring end
 
-    local rgb = core.colorspec_to_table(color) -- Prep for hue rotation
-    if not rgb then return color end
+    local rgb = core.colorspec_to_table(colorstring) -- Prep for hue rotation
+    if not rgb then return colorstring end
 
     local rotated = rotate_hue_rgb(rgb, degrees)
     return core.colorspec_to_colorstring(rotated) -- Sanitize back to a ColorString
 end
 
--- Exports
-sbz_api.color.rgb2hsl = rgb2hsl
-sbz_api.color.hsl2rgb = hsl2rgb
-sbz_api.color.rotate_hue_rgb = rotate_hue_rgb
-sbz_api.color.rotate_hue_colorstring = rotate_hue_colorstring
+---@type sbz.color
+sbz_api.color = {
+    rgb2hsl = rgb2hsl,
+    hsl2rgb = hsl2rgb,
+    rotate_hue_rgb = rotate_hue_rgb,
+    rotate_hue_colorstring = rotate_hue_colorstring,
+}

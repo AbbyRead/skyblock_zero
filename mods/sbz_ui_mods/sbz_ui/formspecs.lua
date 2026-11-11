@@ -78,16 +78,6 @@ function sbz_ui.icon_slot(player, def)
     return gui.Stack(stack)
 end
 
-function sbz_ui.trash_slot(player)
-    return sbz_ui.icon_slot(player, {
-        tooltip = S("Drop an item stack here to destroy it completely."),
-        inventory_location = "detached:trash",
-        icon = "ui_trash_slot_icon.png",
-        icon_size = metrics.slot_pitch,
-    })
-end
-
-
 --------------------------------------------------------------------------------
 -- Textures & Backdrops
 --------------------------------------------------------------------------------
