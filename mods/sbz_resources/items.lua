@@ -258,6 +258,11 @@ core.register_craftitem("sbz_resources:reinforcement_paste", {
 		end
 		local pos = pointed_thing.under
 		local node = core.get_node(pos)
+		local name = player:get_player_name()
+		if core.is_protected(pos, name) then
+			core.record_protection_violation(pos, name)
+			return itemstack
+		end
 
 		if node.name == "sbz_power:power_pipe" then
 			core.set_node(pos, {name = "sbz_power:reinf_power_pipe"})
