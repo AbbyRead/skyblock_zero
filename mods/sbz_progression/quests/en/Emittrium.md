@@ -135,3 +135,18 @@ Movable emitters can be duplicated with 8 phlogiston.
 ### Meta
 
 Requires: qid_planet_teleporter
+
+## Compressed Charge Generator
+### ID: qid_compressed_charge_generator
+
+### Text
+
+A handful of Simple Charge Generators will not keep up with the bigger machines, and Antimatter Generators are still a long way off.
+
+The Compressed Charge Generator fills that gap. It burns **Compressed Core Dust**, one every 20 seconds, and gives you `150 Cj`. That is five Simple Charge Generators in one block, and you get slightly more out of your dust than by burning it loose.
+
+It accepts tubes, so feed it from a compressor and forget about it.
+
+### Meta
+
+Requires: qid_generators, qid_compressed_core_dust, qid_emittrium_circuits

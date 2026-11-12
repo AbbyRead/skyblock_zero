@@ -33,6 +33,7 @@ local achievement_table = {
     ["sbz_power:advanced_matter_extractor"] = "qid_advanced_extractors",
     ["sbz_resources:simple_circuit"] = "qid_circuitry",
     ["sbz_power:simple_charge_generator_off"] = "qid_generators",
+    ["sbz_power:compressed_charge_generator_off"] = "qid_compressed_charge_generator",
     ["sbz_resources:matter_plate"] = "qid_matter_plates",
     ["sbz_resources:retaining_circuit"] = "qid_retaining_circuits",
     ["sbz_resources:storinator"] = "qid_storinators",

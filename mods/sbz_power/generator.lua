@@ -119,6 +119,71 @@ do -- Simple Charge Generator recipe scope
     })
 end
 
+-- Sits between the simple generator (30) and the antimatter generator (600).
+-- 150*20 => 3000 power per compressed core dust, a bit better than burning the 9 dust on their own (2700)
+local compressed_dust_power = 150
+local compressed_gen_tint = "^[colorize:#7a5cff:70"
+
+sbz_api.register_stateful_generator("sbz_power:compressed_charge_generator", {
+    description = S("Compressed Charge Generator"),
+    sounds = sbz_audio.machine(),
+    tiles = { "simple_charge_generator_off.png" .. compressed_gen_tint },
+
+    groups = { dig_immediate = 2, sbz_machine = 1, pipe_connects = 1 },
+    sunlight_propagates = true,
+    walkable = true,
+
+    on_construct = function(pos)
+        local meta = core.get_meta(pos)
+        meta:get_inventory():set_size("main", 1)
+        meta:set_string(
+            "formspec",
+            [[
+        formspec_version[7]
+        size[8.2,9]
+        style_type[list;spacing=.2;size=.8]
+        item_image[3.45,1.95;0.9,0.9;sbz_resources:compressed_core_dust]
+        list[context;main;3.5,2;1,1;]
+        list[current_player;main;0.2,5;8,4;]
+        listring[]
+             ]]
+        )
+    end,
+    action_interval = 20,
+    action = function(pos, node, meta)
+        local inv = meta:get_inventory()
+        local fuel = inv:remove_item("main", "sbz_resources:compressed_core_dust")
+        if fuel:is_empty() then
+            meta:set_string("infotext", "Stopped")
+            return 0, true
+        end
+        meta:set_string("infotext", "Running")
+        return compressed_dust_power, false
+    end,
+    input_inv = "main",
+    output_inv = "main",
+    info_generated = compressed_dust_power,
+    info_extra = { S("Consumes 1 compressed core dust every 20 seconds") },
+    autostate = true,
+}, {
+    light_source = 14,
+    tiles = { "simple_charge_generator.png" .. compressed_gen_tint },
+})
+
+do -- Compressed Charge Generator recipe scope
+    local SG = "sbz_power:simple_charge_generator"
+    local CD = "sbz_resources:compressed_core_dust"
+    local EC = "sbz_resources:emittrium_circuit"
+    core.register_craft({
+        output = "sbz_power:compressed_charge_generator",
+        recipe = {
+            { CD, SG, CD },
+            { SG, EC, SG },
+            { CD, SG, CD },
+        },
+    })
+end
+
 sbz_api.register_generator("sbz_power:simple_charged_field", {
     description = S("Simple Charged Field"),
     drawtype = "glasslike",
