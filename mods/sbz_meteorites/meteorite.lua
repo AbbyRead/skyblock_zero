@@ -20,13 +20,20 @@ function sbz_api.register_meteorite_type(name, def)
 	table.insert(meteorite_types, name)
 end
 
+-- Meteorites fly through liquids, so let the rock replace them too, otherwise nothing forms under water
+local function can_form_in(pos)
+    if is_air(pos) then return true end
+    local def = core.registered_nodes[core.get_node(pos).name]
+    return def ~= nil and def.liquidtype ~= "none"
+end
+
 local function meteorite_explode(pos, type)
     --breaking nodes
     sbz_api.explode(pos, 8, 0.9, false, ".meteorite")
     --placing nodes
     local node_types = meteorite_node_types
     local protected = core.is_protected(pos, ".meteorite")
-    if not protected and is_air(pos) then
+    if not protected and can_form_in(pos) then
         core.set_node(
             pos,
             { name = node_types[type].core or "sbz_meteorites:neutronium" }
@@ -37,7 +44,7 @@ local function meteorite_explode(pos, type)
     if not protected then
         for _ = 1, 16 do
             local new_pos = pos + vector.new(math.random(-1, 1), math.random(-1, 1), math.random(-1, 1))
-            if is_air(new_pos) then
+            if can_form_in(new_pos) then
                 core.set_node(new_pos, { name = node_types[type][math.random(1, #node_types[type])] })
             end
         end
