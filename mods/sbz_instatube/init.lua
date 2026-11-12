@@ -477,8 +477,12 @@ local instatube_insert_object = function(pos, _, stack, dir, owner, ordering)
             local mpos = { x = machine.pos.x, y = machine.pos.y, z = machine.pos.z } -- copy
 
             if not machine.is_tube then
-                if machine.tube.insert_object then
-                    stack = machine.tube.insert_object(mpos, mnode, stack, { x = 0, y = 0, z = 0, speed = 1 }, owner)
+                -- instatube_can_insert only says that *some* machine takes the stack, so ask this one too.
+                -- Give it the side the item arrives from, like a normal tube would (node breakers care)
+                local vel = { x = machine.dir.x, y = machine.dir.y, z = machine.dir.z, speed = 1 }
+                local tube = machine.tube
+                if tube.insert_object and (not tube.can_insert or tube.can_insert(mpos, mnode, stack, vel, owner)) then
+                    stack = tube.insert_object(mpos, mnode, stack, vel, owner)
                 end
             else -- its a tube, dump the stack in
                 local entity = pipeworks.tube_inject_item(
