@@ -3,24 +3,22 @@ local S = core.get_translator("sbz_meteorites")
 local y_min = -300
 local function spawn_meteorite(pos)
     if not pos then
-        for _, ref in pairs(core.get_connected_players()) do
-            local player_pos = ref:get_pos()
-            local relative_pos
-            local success = false
-            for _ = 0, 256 do
-                relative_pos = vector.new(math.random(-100, 100), math.random(-100, 100), math.random(-100, 100))
-                pos = player_pos + relative_pos
-                if
-                    vector.length(relative_pos) > 80
-                    and vector.length(relative_pos) < 100
-                    and core.get_node(pos).name == "air"
-                    and pos.y > y_min
-                then
-                    success = true
-                    break
-                end
+        local players = core.get_connected_players()
+        if #players == 0 then return end
+        -- one random player per meteorite, looping over everyone only ever used the last player's position
+        local player_pos = players[math.random(#players)]:get_pos()
+        for _ = 0, 256 do
+            local relative_pos = vector.new(math.random(-100, 100), math.random(-100, 100), math.random(-100, 100))
+            local try_pos = player_pos + relative_pos
+            if
+                vector.length(relative_pos) > 80
+                and vector.length(relative_pos) < 100
+                and core.get_node(try_pos).name == "air"
+                and try_pos.y > y_min
+            then
+                pos = try_pos
+                break
             end
-            if not success then return end
         end
     end
 
@@ -45,7 +43,7 @@ core.register_chatcommand("spawn_meteorite", {
             local x, y, z = tonumber(split[1]), tonumber(split[2]), tonumber(split[3])
             if x ~= nil and y ~= nil and z ~= nil then
                 pos = vector.new(x, y, z)
-                if tonumber(split[4]) ~= nil then num_of_meteorites = math.min(1, tonumber(split[4])) end
+                if tonumber(split[4]) ~= nil then num_of_meteorites = math.max(1, tonumber(split[4])) end
             end
         end
         local meteorite
