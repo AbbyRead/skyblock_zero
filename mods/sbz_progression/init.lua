@@ -25,7 +25,6 @@ end
 -- No titles as values; qid slugs are the permanent, not-to-be-localized keys, present as identifiers.
 local achievement_table = {
     ["sbz_resources:matter_blob"] = "qid_a_bigger_platform",
-    ["sbz_resources:matter_blob_stair"] = "qid_matter_stairs",
     ["sbz_resources:antimatter_dust"] = "qid_antimatter",
     ["sbz_resources:matter_annihilator"] = "qid_annihilator",
     ["sbz_power:simple_charged_field"] = "qid_charged_field",
@@ -61,7 +60,6 @@ local achievement_table = {
     ["sbz_power:starlight_collector"] = "qid_starlight_collectors",
     ["sbz_resources:reinforced_matter"] = "qid_reinforced_matter",
     ["sbz_power:switching_station"] = "qid_switching_station",
-    ["sbz_power:infinite_storinator"] = "qid_infinite_storinators",
     ["sbz_chem:crusher_off"] = "qid_crusher",
     ["sbz_chem:simple_alloy_furnace_off"] = "qid_simple_alloy_furnace",
     ["sbz_meteorites:meteorite_radar"] = "qid_meteorites",
@@ -172,7 +170,7 @@ local achievement_table = {
 
     ["sbz_power:sensor_linker"] = "qid_sensor_linker",
     ["sbz_power:lgate_buffer_off"] = "qid_logic_gates",
-    ["sbz_power:machine_controller_off"] = "qid_logic_gates",
+    ["sbz_power:machine_controller_off"] = "qid_machine_controller",
     ["sbz_power:delayer_off"] = "qid_delayer",
     ["sbz_power:light_sensor_off"] = "qid_light_sensor",
     ["sbz_power:node_sensor_off"] = "qid_node_sensor",
