@@ -147,7 +147,7 @@ local function on_receive_fields(pos, formname, fields, sender, horizontal_reach
     meta:set_string("formspec", get_formspec(owners, meta:get_string("is_open")))
 end
 
-local function on_place(itemstack, player, pointed, horizontal_reach, vertical_reach, sizeword)
+local function on_place(itemstack, player, pointed, horizontal_reach, vertical_reach, size_word)
     local pos = pointed.above
     if not sbz_api.is_air(pos) then return itemstack end
     local pos1 = vector.add(pos, vector.new(horizontal_reach, vertical_reach, horizontal_reach))
@@ -172,23 +172,23 @@ local function on_place(itemstack, player, pointed, horizontal_reach, vertical_r
 		return itemstack
 	end
 	]]
-    local userareas = 0
+    local user_areas = 0
     for k, v in pairs(areas.areas) do
         if v.owner == name and string.sub(v.name, 1, 28) == S("Protected by Protector Block") then
-            userareas = userareas + 1
+            user_areas = user_areas + 1
         end
     end
-    if userareas >= max_protectors and not core.check_player_privs(name, "areas") then
+    if user_areas >= max_protectors and not core.check_player_privs(name, "areas") then
         core.chat_send_player(
             name,
             PS("You are using too many protector blocks: this server allows you to use up to @1 protector block, and you already have @2.",
                 "You are using too many protector blocks: this server allows you to use up to @1 protector blocks, and you already have @2.",
                 max_protectors,
                 max_protectors,
-                userareas
+                user_areas
             )
         )
-        if sizeword == "small" then
+        if size_word == "small" then
             core.chat_send_player(
                 name,
                 S("If you need to protect more, please consider using the larger protector blocks, using the chat commands instead, or at the very least taking the time to rename some of your areas to something more descriptive first.")
@@ -210,7 +210,7 @@ local function on_place(itemstack, player, pointed, horizontal_reach, vertical_r
         cyan(id)
     )
     core.chat_send_player(name, msg)
-    core.set_node(pos, { name = "areasprotector:protector_" .. sizeword })
+    core.set_node(pos, { name = "areasprotector:protector_" .. size_word })
     local meta = core.get_meta(pos)
     local infotext = string.format(S("Protecting area %d owned by %s"), id, name)
     meta:set_string("formspec", get_formspec({}))
@@ -221,35 +221,35 @@ local function on_place(itemstack, player, pointed, horizontal_reach, vertical_r
     return itemstack
 end
 
-local function after_dig(pos, oldnode, oldmetadata, digger, sizeword)
-    if oldmetadata and oldmetadata.fields then
-        local owner = oldmetadata.fields.owner
-        local id = tonumber(oldmetadata.fields.area_id)
+local function after_dig(pos, oldnode, old_metadata, digger, size_word)
+    if old_metadata and old_metadata.fields then
+        local owner = old_metadata.fields.owner
+        local id = tonumber(old_metadata.fields.area_id)
         if areas.areas[id] and areas:isAreaOwner(id, owner) then areas:remove(id) end
-        for k, v in pairs(core.deserialize(oldmetadata.fields.owners_area_id) --[[@as integer[]?]] or {}) do
+        for k, v in pairs(core.deserialize(old_metadata.fields.owners_area_id) --[[@as integer[]?]] or {}) do
             if areas.areas[v] and areas:isAreaOwner(v, areas.areas[v].owner) then areas:remove(v) end
         end
         areas:save()
     end
 end
 
-local function on_punch(pos, node, puncher, sizeword)
+local function on_punch(pos, node, puncher, size_word)
     local objs = core.get_objects_inside_radius(pos, 0.5) -- a radius of .5 since the entity serialization seems to be not that precise
     for _, o in pairs(objs) do
         -- If area display entity is active: toggle display off
-        if (not o:is_player()) and o:get_luaentity().name == "areasprotector:display_" .. sizeword then
+        if (not o:is_player()) and o:get_luaentity().name == "areasprotector:display_" .. size_word then
             o:remove()
             core.sound_play({ name = "dialogue", gain = 0.3, pitch = 0.5 }, { to_player = puncher:get_player_name() })
             return
         end
     end
     -- Toggle display on
-    core.add_entity(pos, "areasprotector:display_" .. sizeword)
+    core.add_entity(pos, "areasprotector:display_" .. size_word)
     core.sound_play({ name = "dialogue", gain = 0.5 }, { to_player = puncher:get_player_name() })
 end
 
-local function on_step(self, dtime, sizeword)
-    if core.get_node(self.object:get_pos()).name ~= "areasprotector:protector_" .. sizeword then
+local function on_step(self, dtime, size_word)
+    if core.get_node(self.object:get_pos()).name ~= "areasprotector:protector_" .. size_word then
         self.object:remove()
         return
     end
@@ -314,8 +314,8 @@ core.register_node("areasprotector:protector_large", {
     on_place = function(itemstack, player, pointed_thing)
         return on_place(itemstack, player, pointed_thing, horizontal_reach_large, vertical_reach_large, "large")
     end,
-    after_dig_node = function(pos, oldnode, oldmetadata, digger)
-        after_dig(pos, oldnode, oldmetadata, digger, "large")
+    after_dig_node = function(pos, oldnode, old_metadata, digger)
+        after_dig(pos, oldnode, old_metadata, digger, "large")
     end,
     can_dig = can_dig,
     on_punch = function(pos, node, puncher)
@@ -339,8 +339,8 @@ core.register_node("areasprotector:protector_small", {
     on_place = function(itemstack, player, pointed_thing)
         return on_place(itemstack, player, pointed_thing, horizontal_reach_small, vertical_reach_small, "small")
     end,
-    after_dig_node = function(pos, oldnode, oldmetadata, digger)
-        after_dig(pos, oldnode, oldmetadata, digger, "small")
+    after_dig_node = function(pos, oldnode, old_metadata, digger)
+        after_dig(pos, oldnode, old_metadata, digger, "small")
     end,
     can_dig = can_dig,
     on_punch = function(pos, node, puncher)
@@ -357,16 +357,16 @@ mesecon.register_on_mvps_move(function(moved)
                 local meta = core.get_meta(moved_node.pos)
                 local id = meta:get_int("area_id")
                 local owners_area_id = core.deserialize(meta:get_string("owners_area_id") or "") --[[@as integer[]?]] or {}
-                local newpos1 = vector.add(vector.subtract(areas.areas[id].pos1, moved_node.oldpos), moved_node.pos)
-                local newpos2 = vector.add(vector.subtract(areas.areas[id].pos2, moved_node.oldpos), moved_node.pos)
-                if not core.is_area_protected(newpos1, newpos2, areas.areas[id].owner) then
-                    areas:move(id, areas.areas[id], newpos1, newpos2)
+                local new_pos1 = vector.add(vector.subtract(areas.areas[id].pos1, moved_node.oldpos), moved_node.pos)
+                local new_pos2 = vector.add(vector.subtract(areas.areas[id].pos2, moved_node.oldpos), moved_node.pos)
+                if not core.is_area_protected(new_pos1, new_pos2, areas.areas[id].owner) then
+                    areas:move(id, areas.areas[id], new_pos1, new_pos2)
                 end
                 for k, area_id in pairs(owners_area_id) do
-                    newpos1 = vector.add(vector.subtract(areas.areas[area_id].pos1, moved_node.oldpos), moved_node.pos)
-                    newpos2 = vector.add(vector.subtract(areas.areas[area_id].pos2, moved_node.oldpos), moved_node.pos)
-                    if not core.is_area_protected(newpos1, newpos2, areas.areas[id].owner) then
-                        areas:move(area_id, areas.areas[area_id], newpos1, newpos2)
+                    new_pos1 = vector.add(vector.subtract(areas.areas[area_id].pos1, moved_node.oldpos), moved_node.pos)
+                    new_pos2 = vector.add(vector.subtract(areas.areas[area_id].pos2, moved_node.oldpos), moved_node.pos)
+                    if not core.is_area_protected(new_pos1, new_pos2, areas.areas[id].owner) then
+                        areas:move(area_id, areas.areas[area_id], new_pos1, new_pos2)
                     end
                 end
 
@@ -390,6 +390,8 @@ core.register_entity("areasprotector:display_large", {
         visual_size = undone_wielditem_resize,
         textures = { "areasprotector:display_node_large" },
         backface_culling = false,
+        glow = 14, -- ignore ambient light
+        shaded = false, -- disable face-direction shading
     },
     on_step = function(self, dtime)
         on_step(self, dtime, "large")
@@ -404,6 +406,8 @@ core.register_entity("areasprotector:display_small", {
         visual_size = undone_wielditem_resize,
         textures = { "areasprotector:display_node_small" },
         backface_culling = false,
+        glow = 14, -- ignore ambient light
+        shaded = false, -- disable face-direction shading
     },
     on_step = function(self, dtime)
         on_step(self, dtime, "small")
