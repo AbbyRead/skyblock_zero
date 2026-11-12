@@ -1,0 +1,57 @@
+---@meta _
+
+-- luanti/doc/lua_api.md: Ores
+
+
+-- ------------------------ OreDef.scatter.__partial ------------------------ --
+
+---@class _.OreDef.scatter.__partial
+--[[
+Always `"scatter"`.
+]]
+---@field  ore_type "scatter"
+--[[
+Ore has a 1 out of clust_scarcity chance of spawning in a node.
+If the desired average distance between ores is 'd', set this to
+d * d * d.
+]]
+---@field clust_scarcity int?
+--[[
+Number of ores in a cluster
+]]
+---@field clust_num_ores int?
+--[[
+Size of the bounding box of the cluster.
+In this example, there is a 3 * 3 * 3 cluster where 8 out of the 27
+nodes are coal ore.
+]]
+---@field clust_size int?
+
+-- ----------------------------- OreDef.scatter ----------------------------- --
+
+
+--[[
+Scatter ore with a uniform distribution: randomly chooses a location and
+generates a cluster of ore. Omit `noise_params`.
+]]
+---@class core.OreDef.scatter.uniform : _.OreDef.scatter.__partial, _.OreDef.__base
+
+--[[
+Scatter ore with a non-uniform distribution: the ore is placed if the 3D
+value noise at that point is greater than `noise_threshold`.
+]]
+---@class core.OreDef.scatter.nonuniform : _.OreDef.scatter.__partial, _.OreDef.__base
+--[[
+If noise is above this threshold, ore is placed. Not needed for a
+uniform distribution.
+]]
+---@field noise_threshold number?
+--[[
+NoiseParams structure describing one of the noises used for
+ore distribution.
+Needed by "sheet", "puff", "blob" and "vein" ores.
+Omit from "scatter" ore for a uniform ore distribution.
+Omit from "stratum" ore for a simple horizontal strata from y_min to
+y_max.
+]]
+---@field noise_params core.NoiseParams.3d

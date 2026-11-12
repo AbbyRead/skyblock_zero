@@ -3,20 +3,15 @@
     "runtime.version": "LuaJIT",
     "completion.autoRequire": false,
     "diagnostics.disable": ["lowercase-global"],
-    "workspace.checkThirdParty": "Apply",
+    "workspace.checkThirdParty": "Disable",
     "workspace.ignoreDir": ["mods/sbz_ui_mods/support/flow/test.lua"],
     "workspace.library": [
-        "third_party/luanti_lsp_defs/library",
-        "mods/controls",
-        "mods/fakelib",
-        "mods/hotbar_switching",
-        "mods/minetest-fmod",
-        "mods/minetest-futil",
-        "mods/modlib",
-        "mods/player_api",
-        "mods/sethome",
-        "mods/slua",
-        "mods/stubes",
-        "mods/visible_wielditem"
+        "${workspaceFolder}/lua_ls/luanti"
+    ],
+    "runtime.special": {
+        "love.filesystem.load": "loadfile"
+    },
+    "diagnostics.globals": [
+        "lfs"
     ]
 }
