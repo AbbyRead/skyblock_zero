@@ -24,6 +24,21 @@ local function edit_stack_image(user, stack)
     end
 end
 
+-- The on/off image lives in the stack meta, so it goes stale whenever a running jetpack
+-- leaves its slot or the server stops without on_leaveplayer. Switch them all back off.
+local function reset_jetpack_images(player)
+    local inv = player:get_inventory()
+    for i, stack in ipairs(inv:get_list("main")) do
+        local meta = stack:get_meta()
+        if stack:get_name() == "sbz_resources:jetpack" and meta:get_string("inventory_image") == "jetpack_on.png" then
+            meta:set_string("inventory_image", "jetpack_off.png")
+            inv:set_stack("main", i, stack)
+        end
+    end
+end
+
+core.register_on_joinplayer(reset_jetpack_images)
+
 local function stop_jetpack_sound(player)
     if jetpack_sounds[player] then
         core.sound_fade(jetpack_sounds[player], -3.0, 0)
@@ -117,8 +132,11 @@ core.register_globalstep(function(dtime)
             local slot = jetpack_users[player]
             local jetpack_item = real_player:get_inventory():get_stack("main", slot)
             if jetpack_item:get_name() ~= "sbz_resources:jetpack" then
+                -- moved in the inventory or the hotbar got switched
                 jetpack_users[player] = nil
                 stop_jetpack_sound(player)
+                reset_jetpack_images(real_player)
+                jetpack_item = real_player:get_inventory():get_stack("main", slot)
             end
             if jetpack_item:get_wear() >= 65535 then
                 jetpack_users[player] = nil
