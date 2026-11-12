@@ -399,9 +399,20 @@ core.register_chatcommand("killme", {
     func = function(name)
         local player = core.get_player_by_name(name)
         if not player then return false, "???" end
-        player:set_hp(0, { type = "set_hp", from = "mod" })
+        player:set_hp(0, {
+            type = "set_hp",
+            custom_type = "__builtin:kill_command",
+        })
     end,
 })
+
+core.register_on_player_hpchange(function(player, hp_change, reason)
+    if hp_change >= 0 then return hp_change end
+    local player_name = player:get_player_name()
+    if not core.is_creative_enabled(player_name) then return hp_change end
+    if reason.custom_type == "__builtin:kill_command" then return hp_change end
+    return 0, true
+end, true)
 
 -- for the immersion
 core.register_on_chat_message(function(name, message)
