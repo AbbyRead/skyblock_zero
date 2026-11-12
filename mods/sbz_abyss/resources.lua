@@ -94,7 +94,7 @@ core.register_craftitem("sbz_abyss:abyssal_orb", {
         local pos = user:get_pos()
         local player = core.get_player_by_name(name)
         if player and sbz_realms.get_realm_id_by_pos(pos) then sbz_realms.exit_realm(pos, player) end
-        user:set_pos({ x = 0, y = 1, z = 0 })
+        sbz_api.send_to_core(user)
     end),
 })
 

@@ -207,15 +207,12 @@ core.register_globalstep(function(dtime)
         local player_state
         if type(pstate) == "table" and pstate[player:get_player_name()] then player_state = pstate[player:get_player_name()].state end
         if player_state ~= "" and player_state ~= nil then unlock_achievement(player:get_player_name(), "qid_new_beginnings") end
-        if player_state == "trapped" or pos.y < safetynet_low - 300 then
-            if pos.y < -29000 and player_state ~= "" and player_state then return end
+        -- someone already down in the abyss must not end the loop for everyone after them
+        local in_abyss = pos.y < -29000 and player_state ~= nil and player_state ~= ""
+        if (player_state == "trapped" or pos.y < safetynet_low - 300) and not in_abyss then
             if sbz_api.activate_safetynet(player:get_player_name(), pos) then
                 sbz_api.displayDialogLine(player:get_player_name(), S("You fell off the platform."))
-                if player_state == "trapped" then
-                    player:set_pos({ x = 0, y = -30911, z = 0 })
-                else
-                    player:set_pos({ x = 0, y = 1, z = 0 })
-                end
+                sbz_api.send_to_core(player)
 
                 -- Singularity Rune drop
                 if math.random(1, 50000) == 1 then -- 1/50k

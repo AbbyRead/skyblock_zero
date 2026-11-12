@@ -220,22 +220,38 @@ core.register_on_joinplayer(function(ref, last_login)
     ref:override_day_night_ratio(0)
 end)
 
+local function can_stand_in(pos)
+    local def = core.registered_nodes[core.get_node(pos).name]
+    return def and not def.walkable
+end
+
+-- Teleports the player on top of the core, or back into the abyss if they are trapped there.
+-- People build on the core, so take the first free spot above it instead of suffocating them in a machine.
+function sbz_api.send_to_core(player)
+    local pstate = sbz_api.allow_players_in_abyss
+    local name = player:get_player_name()
+    if type(pstate) == "table" and pstate[name] and pstate[name].state == "trapped" then
+        player:set_pos({ x = 0, y = -30911, z = 0 })
+        return
+    end
+    local pos = vector.new(0, 1, 0)
+    for y = 1, 64 do
+        local feet = vector.new(0, y, 0)
+        if can_stand_in(feet) and can_stand_in(vector.offset(feet, 0, 1, 0)) then
+            pos = feet
+            break
+        end
+    end
+    player:set_pos(pos)
+end
+
 core.register_chatcommand("core", {
     description = S("Go back to the core."),
     privs = {},
     func = function(name, param)
         local player = core.get_player_by_name(name)
         if not player then return end
-        local pstate = sbz_api.allow_players_in_abyss
-        local player_state
-        if type(pstate) == "table" and pstate[player:get_player_name()] then
-            player_state = pstate[player:get_player_name()].state
-        end
-        if player_state == "trapped" then
-            player:set_pos({ x = 0, y = -30911, z = 0 })
-        else
-            player:set_pos({ x = 0, y = 1, z = 0 })
-        end
+        sbz_api.send_to_core(player)
         sbz_api.displayDialogLine(name, S("Sent you back to the Core.")) -- "Sent" used in place of "Beamed" because not enough people watch Star Trek
     end,
 })
@@ -379,17 +395,8 @@ button_exit[0.2,16.2;19.6,1.5;exit;Continue to play]
 end)
 
 core.register_on_respawnplayer(function(ref)
-    local pstate = sbz_api.allow_players_in_abyss
-    local player_state
-    if type(pstate) == "table" and pstate[ref:get_player_name()] then
-        player_state = pstate[ref:get_player_name()].state
-    end
-    if player_state == "trapped" then
-        -- dying is not a way out of the abyss
-        ref:set_pos({ x = 0, y = -30911, z = 0 })
-    else
-        ref:set_pos({ x = 0, y = 2, z = 0 })
-    end
+    -- dying is not a way out of the abyss, send_to_core keeps trapped players there
+    sbz_api.send_to_core(ref)
     return true
 end)
 
