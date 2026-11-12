@@ -178,12 +178,11 @@ core.register_tool("sbz_resources:drill", {
     groups = { core_drop_multi = 4, disable_repair = 1, power_tool = 1 },
     tool_capabilities = tool_caps,
     after_use = function(stack, user, node, digparams)
-        if stack:get_wear() >= 65500 then
-            stack:get_meta():set_tool_capabilities({})
-            stack:set_wear(65500)
-        else
-            stack:add_wear_by_uses(drill_max_wear + digparams.wear)
-        end
+        -- add_wear_by_uses destroys the tool once it passes 65535, and one use is ~131 wear,
+        -- so checking for >= 65500 beforehand missed most of the time. Clamp instead, an empty drill is kept.
+        local wear = math.min(stack:get_wear() + math.ceil(65535 / drill_max_wear), 65500)
+        stack:set_wear(wear)
+        if wear >= 65500 then stack:get_meta():set_tool_capabilities({}) end
         return stack
     end,
     on_place = sbz_api.on_place_recharge(
