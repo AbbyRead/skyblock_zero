@@ -254,6 +254,24 @@ function sbz_api.assemble_network(start_pos, seen, parent_net_id, job)
     end
 end
 
+local function format_duration(seconds)
+    seconds = math.ceil(seconds)
+    if seconds < 60 then return seconds .. "s" end
+    if seconds < 3600 then return string.format("%dm %ds", seconds / 60, seconds % 60) end
+    return string.format("%dh %dm", seconds / 3600, seconds % 3600 / 60)
+end
+
+-- How long the batteries last (or take to fill) if supply and demand stay like in the last tick.
+local function battery_estimate(excess, stored, capacity)
+    if capacity <= 0 then return "" end
+    if excess < 0 and stored > 0 then
+        return "\nBatteries empty in: " .. format_duration(stored / -excess * sbz_api.power_tick)
+    elseif excess > 0 and stored < capacity then
+        return "\nBatteries full in: " .. format_duration((capacity - stored) / excess * sbz_api.power_tick)
+    end
+    return ""
+end
+
 ---Run one power tick of the network containing `start_pos`.
 ---@param start_pos vector Switching station position.
 function sbz_api.switching_station_tick(start_pos)
@@ -275,6 +293,7 @@ function sbz_api.switching_station_tick(start_pos)
     if network_before ~= nil then
         -- ah batteries
         local excess = (network_before.supply - network_before.battery_supply_only) - network_before.demand
+        local net_excess = excess -- excess itself gets used up below while charging the batteries
         local supply = network_before.supply
         local demand = network_before.demand
         local batteries = network_before.batteries
@@ -357,10 +376,11 @@ function sbz_api.switching_station_tick(start_pos)
         meta:set_string(
             "infotext",
             string.format(
-                "Supply: %s\nDemand: %s\nBattery capacity: %s\nLag: %sms\nNetwork Size: %s",
+                "Supply: %s\nDemand: %s\nBattery capacity: %s%s\nLag: %sms\nNetwork Size: %s",
                 sbz_api.format_power(network_before.supply - network_before.battery_supply_only),
                 sbz_api.format_power(network_before.demand),
                 sbz_api.format_power(network_before.battery_supply_only, network_before.battery_max),
+                battery_estimate(net_excess,network_before.battery_supply_only, network_before.battery_max),
                 math.floor(network_before.lag),
                 network_size
             )
