@@ -122,6 +122,10 @@ Modifications by F3mboyPhoenix, 2026. CC BY-SA 4.0.
 
 `textures/xray_top.png` dark square frame with yellow fill by TheEt1234.
 
+`textures/fluoride_salt_crystal.png` Copyright (C) 2026 ChefZander. CC BY-SA 4.0.
+
+`textures/small_pile_of_fluoride.png` Copyright (C) 2026 ChefZander. CC BY-SA 4.0.
+
 ## Sounds and SFX
 
 `sounds/050597_ice-crusher-38522.ogg` by TheEt1234. CC0. Derivative of "Ice Crusher" by karinalarasart. CC0. https://freesound.org/s/440759/.
