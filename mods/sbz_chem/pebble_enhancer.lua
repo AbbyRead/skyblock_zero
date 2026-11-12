@@ -83,7 +83,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
         local worked = false
 
         for _ = 1, efficiency do
-            local src = inv:get_list("input")
+            local src = inv:get_list("input") or {}
             local crafts, success = sbz_api.recipe.resolve_craft_raw_single(src, "pebble_enhancing", true)
             if not success then break end
 

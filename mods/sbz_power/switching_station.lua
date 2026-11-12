@@ -36,7 +36,9 @@ local wallmounted_to_dir = {
     [5] = vector.new(0, 0, -1),
 }
 
+---@type table<integer, integer> Node hash -> network id.
 sbz_api.pos2network = {}
+---@type table<integer, sbz_api.Network>
 sbz_api.networks = {}
 
 local pos2network = sbz_api.pos2network
@@ -48,9 +50,12 @@ local function get_next_network_id()
     return max_net_id
 end
 
+---@param pos vector
+---@return sbz_api.Network? network Nil when unmapped, dirty or stale.
 local function get_network(pos)
     local hpos = h(pos)
     if hpos and pos2network[hpos] then
+        ---@type sbz_api.Network?
         local net = networks[pos2network[hpos]]
         if net then
             if net.dirty or os.difftime(net.lagstamp, os.time()) > 12 then
@@ -249,6 +254,8 @@ function sbz_api.assemble_network(start_pos, seen, parent_net_id, job)
     end
 end
 
+---Run one power tick of the network containing `start_pos`.
+---@param start_pos vector Switching station position.
 function sbz_api.switching_station_tick(start_pos)
     local hpos = h(start_pos)
     if touched_nodes[hpos] and os.time() - touched_nodes[hpos] < 1 then
@@ -361,6 +368,7 @@ function sbz_api.switching_station_tick(start_pos)
     end
 
     local net_id = pos2network[hpos]
+    ---@type sbz_api.Network?
     local network = networks[net_id]
 
     if network and network.dirty then
@@ -550,7 +558,7 @@ function sbz_api.switching_station_tick(start_pos)
 
             local profiler_t0 = sbz_api.clock_ms()
             local action_result = node_defs[node].action(position, node, core.get_meta(position), supply, demand)
-            assert(action_result, "You need to return something in the action function... fauly node: " .. node)
+            assert(action_result, "You need to return something in the action function... faulty node: " .. node)
             supply = supply + action_result
 
             profiler[node] = profiler[node] or {}
@@ -570,7 +578,7 @@ function sbz_api.switching_station_tick(start_pos)
             local profiler_t0 = sbz_api.clock_ms()
 
             local action_result = node_defs[node].action(position, node, core.get_meta(position), supply, demand)
-            assert(action_result, "You need to return something in the action function... fauly node: " .. node)
+            assert(action_result, "You need to return something in the action function... faulty node: " .. node)
             if action_result >= 0 then
                 demand = demand + action_result
             else
@@ -600,6 +608,8 @@ function sbz_api.switching_station_tick(start_pos)
     return true
 end
 
+---Run the subticking machines of the network containing `start_pos`.
+---@param start_pos vector Switching station position.
 function sbz_api.switching_station_sub_tick(start_pos)
     local job = assemble_jobs[h(start_pos)]
     if job and coroutine.status(job.co) ~= "dead" then return end
@@ -699,8 +709,8 @@ core.register_abm({
     chance = 1,
     catch_up = false,
     action = function(pos)
-        local poshash = hash(pos)
-        if not all_switching_stations[poshash] then all_switching_stations[hash(pos)] = true end
+        local pos_hash = hash(pos)
+        if not all_switching_stations[pos_hash] then all_switching_stations[hash(pos)] = true end
     end,
 })
 
@@ -735,16 +745,17 @@ if has_monitoring then
         monitoring.gauge("sbz_switching_station_count", S("Number of active switching stations"), { autoflush = true })
 end
 
+---@param dtime number
 sbz_api.switching_station_globalstep = function(dtime)
     if not sbz_api.enable_switching_station_globalstep then return end
-    local getnode = not unload_switching_stations and sbz_api.get_or_load_node or core.get_node
-    -- local getnode = core.get_node
-    local swcount = 0
+    local get_node = not unload_switching_stations and sbz_api.get_or_load_node or core.get_node
+    -- local get_node = core.get_node
+    local sw_count = 0
 
     for k, _ in pairs(all_switching_stations) do
-        swcount = swcount + 1
+        sw_count = sw_count + 1
         local pos = unhash(k)
-        if getnode(pos).name ~= "sbz_power:switching_station" then
+        if get_node(pos).name ~= "sbz_power:switching_station" then
             all_switching_stations[k] = nil
         else
             local network = get_network(pos)
@@ -764,7 +775,7 @@ sbz_api.switching_station_globalstep = function(dtime)
             end
         end
     end
-    if switching_station_count then switching_station_count.set(swcount) end
+    if switching_station_count then switching_station_count.set(sw_count) end
 end
 
 core.register_globalstep(sbz_api.switching_station_globalstep)
@@ -817,12 +828,12 @@ end)
 mesecon.register_on_mvps_move(function(moved_nodes)
     for i = 1, #moved_nodes do
         local moved_node = moved_nodes[i]
-        local oldh = hash(moved_node.oldpos)
+        local old_hash = hash(moved_node.oldpos)
         local net = get_network(moved_node.pos)
         if net then
             net.dirty = true
         else
-            local old_net_id = pos2network[oldh]
+            local old_net_id = pos2network[old_hash]
             if old_net_id and networks[old_net_id] then networks[old_net_id].dirty = true end
         end
     end
@@ -845,17 +856,20 @@ core.register_chatcommand("toggle_power", {
 })
 
 -- MISC api related to sbz_api.assemble_network
----@param radius number|nil
+---Power stored in the network's batteries, excluding `limited_battery` ones.
+---@param start_pos vector Any node of the network.
+---@param radius number? Only batteries within this distance of the origin; unlimited by default.
+---@return number
 function sbz_api.get_power_from_batteries(start_pos, radius)
     radius = radius or math.huge
     local network = get_network(start_pos)
     if network and not network.dirty then
         if radius == math.huge then return network.battery_power + (network.special_battery_power or 0) end
-        local radius_vect = vector.new(radius, radius, radius)
+        local radius_vector = vector.new(radius, radius, radius)
         local bat_power = 0
         for k, v in ipairs(network.batteries) do
             local pos = v[1]
-            if vector.in_area(pos, -radius_vect, radius_vect) then
+            if vector.in_area(pos, -radius_vector, radius_vector) then
                 local name = v[2]
                 local battery_power = 0
                 if core.get_item_group(name, "limited_battery") == 0 then
@@ -878,17 +892,20 @@ function sbz_api.get_power_from_batteries(start_pos, radius)
     return 0
 end
 
----@param radius number|nil
+---Take up to `power` out of the network's batteries.
+---@param start_pos vector Any node of the network.
+---@param power number
+---@param radius number? Only batteries within this distance of the origin; unlimited by default.
 function sbz_api.drain_power_from_batteries(start_pos, power, radius)
     local network = get_network(start_pos)
     radius = radius or math.huge
-    local radius_vect = vector.new(radius, radius, radius)
+    local radius_vector = vector.new(radius, radius, radius)
     if network and not network.dirty then
         for k, v in ipairs(network.batteries) do
             local pos = v[1]
             local name = v[2]
             local def = node_defs[name]
-            if vector.in_area(pos, -radius_vect, radius_vect) then
+            if vector.in_area(pos, -radius_vector, radius_vector) then
                 if core.get_item_group(name, "limited_battery") == 0 then
                     local battery_power = 0
                     local meta = nil
@@ -926,6 +943,9 @@ function sbz_api.drain_power_from_batteries(start_pos, power, radius)
     end
 end
 
+---Update the network's cached power after a battery's stored power was changed elsewhere.
+---@param pos vector
+---@param new_power number
 function sbz_api.battery_power_changed(pos, new_power)
     local entry = battery_index[h(pos)]
     if entry and entry[5] ~= nil then
@@ -937,6 +957,8 @@ function sbz_api.battery_power_changed(pos, new_power)
     end
 end
 
+---@param pos vector
+---@param force boolean True when the battery was forced off.
 function sbz_api.battery_force_changed(pos, force)
     local entry = battery_index[h(pos)]
     if entry then
@@ -954,6 +976,9 @@ function sbz_api.battery_force_changed(pos, force)
     end
 end
 
+---Add a freshly placed node to the adjacent network without reassembling it.
+---@param pos vector
+---@return boolean? extended False when the node is not part of a network, true when something was added, nil when the network must be reassembled instead.
 function sbz_api.network_extend(pos)
     local node = sbz_api.get_or_load_node(pos)
     local nn = node.name
@@ -985,26 +1010,26 @@ function sbz_api.network_extend(pos)
     local extended = false
     while not queue:is_empty() do
         local p, dir = unpack(queue:dequeue())
-        local pnode = sbz_api.get_or_load_node(p)
-        local pname = pnode.name
+        local p_node = sbz_api.get_or_load_node(p)
+        local p_name = p_node.name
         if
-            pname == "sbz_power:switching_station"
-            or IG(pname, "sbz_connector") > 0
-            or IG(pname, "sbz_power_teleporter") > 0
+            p_name == "sbz_power:switching_station"
+            or IG(p_name, "sbz_connector") > 0
+            or IG(p_name, "sbz_power_teleporter") > 0
         then
             return nil
         end
-        local is_conducting = IG(pname, "pipe_conducts") > 0
+        local is_conducting = IG(p_name, "pipe_conducts") > 0
         if is_conducting then pos2network[h(p)] = net_id end
-        if IG(pname, "sbz_battery") > 0 then
-            local def = node_defs[pname]
-            local entry = { p, pname, dir }
+        if IG(p_name, "sbz_battery") > 0 then
+            local def = node_defs[p_name]
+            local entry = { p, p_name, dir }
             if
                 def.get_power
                 or def.get_battery_id
                 or def.get_battery_max
                 or def.always_action
-                or IG(pname, "limited_battery") > 0
+                or IG(p_name, "limited_battery") > 0
             then
                 entry[7] = true
             else
@@ -1014,29 +1039,29 @@ function sbz_api.network_extend(pos)
             end
             net.batteries[#net.batteries + 1] = entry
             if entry[7] then net.special_batteries[#net.special_batteries + 1] = entry end
-            net.battery_type_count[pname] = (net.battery_type_count[pname] or 0) + 1
+            net.battery_type_count[p_name] = (net.battery_type_count[p_name] or 0) + 1
             extended = true
-        elseif IG(pname, "sbz_generator") > 0 then
-            net.generators[#net.generators + 1] = { p, pname, dir }
+        elseif IG(p_name, "sbz_generator") > 0 then
+            net.generators[#net.generators + 1] = { p, p_name, dir }
             extended = true
-        elseif IG(pname, "sbz_machine") > 0 then
-            net.machines[#net.machines + 1] = { p, pname, dir }
+        elseif IG(p_name, "sbz_machine") > 0 then
+            net.machines[#net.machines + 1] = { p, p_name, dir }
             extended = true
         end
-        if IG(pname, "sbz_machine_subticking") > 0 then
-            net.subticking_machines[#net.subticking_machines + 1] = { p, pname }
+        if IG(p_name, "sbz_machine_subticking") > 0 then
+            net.subticking_machines[#net.subticking_machines + 1] = { p, p_name }
         end
         if is_conducting then
             for i = 0, 5 do
-                local ndir = wallmounted_to_dir[i]
-                local np = vector.offset(p, ndir.x, ndir.y, ndir.z)
+                local n_dir = wallmounted_to_dir[i]
+                local np = vector.offset(p, n_dir.x, n_dir.y, n_dir.z)
                 local nh = h(np)
                 if not seen[nh] then
                     local other = pos2network[nh]
                     if other and other ~= net_id then return nil end
                     if not other then
                         seen[nh] = true
-                        queue:enqueue({ np, ndir })
+                        queue:enqueue({ np, n_dir })
                     end
                 end
             end
@@ -1083,6 +1108,10 @@ sbz_api.get_switching_station_network = get_network
 
 -- debug
 
+---Mark the nodes of a network in an area with debug entities.
+---@param p1 vector
+---@param p2 vector
+---@param net integer Network id.
 sbz_api.make_network_visible = function(p1, p2, net)
     p1, p2 = vector.sort(p1, p2)
     local va = VoxelArea(p1, p2)

@@ -10,17 +10,20 @@ Do not use for purely unified inventory crafts
 This doesn't support any crafts with metadata or wear info
 ]]
 
-sbz_api.recipe = {}
-sbz_api.recipe.registered_craft_types = {}
-sbz_api.recipe.registered_crafts = {}
-sbz_api.recipe.registered_crafts_by_type_single = {}
-sbz_api.recipe.registered_crafts_by_type = {}
+---@class sbz_api.RecipeApi
+sbz_api.recipe = {
+    registered_craft_types = {},
+    registered_crafts = {},
+    registered_crafts_by_type_single = {},
+    registered_crafts_by_type = {},
+}
 
 local reg_crafts = sbz_api.recipe.registered_crafts -- Unordered
 local reg_crafts_by_type_single = sbz_api.recipe.registered_crafts_by_type_single
 local reg_crafts_by_type = sbz_api.recipe.registered_crafts_by_type
 local reg_craft_types = sbz_api.recipe.registered_craft_types
 
+---@param def sbz_api.CraftType
 function sbz_api.recipe.register_craft_type(def)
     assert(def.type, "It needs a name")
     reg_craft_types[def.type] = def
@@ -35,6 +38,8 @@ function sbz_api.recipe.register_craft_type(def)
     sbz_ui.register_craft_type(def.type, def)
 end
 
+---Register a craft. Takes effect on the next server step so crafts may precede their craft type.
+---@param def sbz_api.Craft
 function sbz_api.recipe.register_craft(def)
     -- Allow def.items to be passed as a single itemstring instead of a table of itemstrings
     if type(def.items) == "string" then
@@ -65,6 +70,7 @@ function sbz_api.recipe.register_craft(def)
 end
 
 -- Back-crafting called "recycle" here because it may need to be lossy, depending on the initial recipe
+---@param item_name string Item with `recycle_into` (and optionally `recycle_type`) set.
 function sbz_api.register_recycle_recipe(item_name)
     local item = ItemStack(item_name)
     local def = item:get_definition()
@@ -96,13 +102,19 @@ end
 --- Decremented is simply the input items if recipe is not of type single
 --- and decremented is only for one count, not multiple, if that makes sense
 --- Count is how many times it can do the recipe
----@return core.ItemStack?, integer?, integer|core.ItemStack[]?, integer?
+---@param item_or_list string|core.ItemStack|core.ItemStack[] Items to craft from.
+---@param type string Craft type name.
+---@param is_list boolean? True when `item_or_list` is a list of stacks.
+---@return core.ItemStack? output
+---@return integer? count
+---@return integer|table<integer, string>? decremented
+---@return integer? slot
 function sbz_api.recipe.resolve_craft(item_or_list, type, is_list)
     local craft_def = reg_craft_types[type]
     assert(craft_def, type .. " is not a valid craft type")
 
     if is_list and craft_def.single then
-        for slot, stack in pairs(item_or_list) do
+        for slot, stack in pairs(item_or_list --[=[@as core.ItemStack[]]=]) do
             local name, count, decremented = sbz_api.recipe.resolve_craft(stack, type, false)
             if name then return name, count, decremented, slot end
         end
@@ -122,12 +134,12 @@ function sbz_api.recipe.resolve_craft(item_or_list, type, is_list)
         return ItemStack(craft.output), math.floor(count / input_count), input_count
     end
 
-    local list = item_or_list
+    local list = item_or_list --[=[@as core.ItemStack[]]=]
     -- TODO: IF NEEDED: Optimize this
     local function inner_loop(craft)
         -- Need to compare list to craft.items
         -- Is this O(n^2): Yes, but ehh whatever i'm no leetcoder
-        -- jokes aside this geniuenly sounds like a leetcode problem
+        -- jokes aside this genuinely sounds like a leetcode problem
 
         local decremented = {}
         local max_count = 65535 -- that's a lot ya know
@@ -158,13 +170,18 @@ end
 --- Only "single" craft types supported for now
 --- Optionally gives a slot as 3nd parameter, and success as 2nd
 --- Useful for things like centrifuges
----@return table, boolean, integer?
+---@param item_or_list string|core.ItemStack|core.ItemStack[]
+---@param type string
+---@param is_list boolean?
+---@return sbz_api.Craft[] crafts
+---@return boolean success
+---@return integer? slot
 function sbz_api.recipe.resolve_craft_raw_single(item_or_list, type, is_list)
     local craft_def = reg_craft_types[type]
     assert(craft_def, type .. " is not a valid craft type")
 
     if is_list and craft_def.single then
-        for slot, stack in pairs(item_or_list) do
+        for slot, stack in pairs(item_or_list --[=[@as core.ItemStack[]]=]) do
             local crafts, success = sbz_api.recipe.resolve_craft_raw_single(stack, type, false)
             if success then return crafts, true, slot end
         end
@@ -179,6 +196,8 @@ function sbz_api.recipe.resolve_craft_raw_single(item_or_list, type, is_list)
     return crafts, true
 end
 
+---@param type string
+---@return sbz_api.Craft[]
 function sbz_api.recipe.get_all_crafts_of_type(type)
     return reg_crafts_by_type[type]
 end

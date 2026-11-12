@@ -112,8 +112,8 @@ listring[]
                 return 0
             end
 
-            local lqinv = core.deserialize(meta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
-            local slot = lqinv[1]
+            local liquid_inv = core.deserialize(meta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
+            local slot = liquid_inv[1]
             --reset type if empty so it can be used with multi fluids
             if slot.count <= 0 then 
 				slot.count = 0
@@ -128,7 +128,7 @@ listring[]
                 return 0
             end
 
-            if slot.count >= lqinv.max_count_in_each_stack then
+            if slot.count >= liquid_inv.max_count_in_each_stack then
                 meta:set_string("infotext", "Full")
                 return 0
             end
@@ -139,7 +139,7 @@ listring[]
 
             slot.count = slot.count + out:get_count()
             slot.name = out:get_name()
-            meta:set_string("liquid_inv", core.serialize(lqinv)) -- EWWW: TODO: re-work the entire liquid inventory system to not use this stupid serialize crap
+            meta:set_string("liquid_inv", core.serialize(liquid_inv)) -- Eww: TODO: re-work the entire liquid inventory system to not use this stupid serialize crap
             meta:set_string("infotext", S("Melting - Inside: @1 @2", slot.count, slot.name))
 
             core.sound_play({ name = "simple_alloy_furnace_running", gain = 0.6 }, { pos = pos })
@@ -227,9 +227,9 @@ listring[]
             meta:set_string("infotext", S("Not enough power"))
             return power_needed, false
         else
-            local lqinv = core.deserialize(meta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
+            local liquid_inv = core.deserialize(meta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
 
-            local slot = lqinv[1]
+            local slot = liquid_inv[1]
 
             if slot.name == "any" or slot.count <= 0 then
                 meta:set_string("infotext", S("There is nothing to cool"))
@@ -260,7 +260,7 @@ listring[]
 				slot.name = "any"
 			end
 
-            meta:set_string("liquid_inv", core.serialize(lqinv)) -- EWWW: TODO: re-work the entire liquid inventory system to not use this stupid serialize crap
+            meta:set_string("liquid_inv", core.serialize(liquid_inv)) -- EWww: TODO: re-work the entire liquid inventory system to not use this stupid serialize crap
             
 
             core.sound_play({ name = "simple_alloy_furnace_running", gain = 0.6 }, { pos = pos })

@@ -37,7 +37,7 @@ function getplanet(id, filter)
     if not deserialized_data then return core.log("warning", "getplanet: invalid data for area " .. id) end
     if filter then
         if filter(unpack(deserialized_data)) == false then
-            if id + 1 == sbz_api.num_planets then
+            if id + 1 == sbz_api.planets.num_planets then
                 return core.log("warning", "getplanet: no planet matches the filter")
             end
             return getplanet(id + 1, filter)

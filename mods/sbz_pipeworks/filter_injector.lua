@@ -163,7 +163,7 @@ core.register_node("pipeworks:automatic_filter_injector", {
 
         local filters = {}
 
-        for _, filter_stack in ipairs(inv:get_list("main")) do
+        for _, filter_stack in ipairs(inv:get_list("main") or {}) do
             local filter_name = filter_stack:get_name()
             local filter_count = filter_stack:get_count()
             if filter_name ~= "" then table.insert(filters, { name = filter_name, count = filter_count }) end

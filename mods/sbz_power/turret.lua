@@ -108,10 +108,10 @@ sbz_api.register_machine("sbz_power:turret", {
             local is_player = obj:is_player()
             if is_player then
                 if targets_players and sbz_api.line_of_sight(pos, obj:get_pos()) then
-                    local pname = obj:get_player_name() or ""
+                    local p_name = obj:get_player_name() or ""
                     if
-                        (pname ~= meta:get_string("owner"))
-                        and (core.is_protected(pos, pname) or not core.is_protected(pos, " "))
+                        (p_name ~= meta:get_string("owner"))
+                        and (core.is_protected(pos, p_name) or not core.is_protected(pos, " "))
                     then
                         target_list[#target_list + 1] = obj
                     end
@@ -146,6 +146,7 @@ sbz_api.register_machine("sbz_power:turret", {
                 if usable_power > 0 then -- recharge powertools
                     local inv = meta:get_inventory()
                     local list = inv:get_list("main")
+                    if not list then return power_use end
                     local index
                     for i, stack in ipairs(list) do
                         if not stack:is_empty() and core.get_item_group(stack:get_name(), "power_tool") == 1 then
@@ -156,10 +157,10 @@ sbz_api.register_machine("sbz_power:turret", {
                     if not index then return power_use end
 
                     local stack = list[index]
-                    local sdef = stack:get_definition()
+                    local stack_def = stack:get_definition()
                     local powertool_cost = 0
-                    if sdef.powertool_charge then
-                        list[index], powertool_cost = sdef.powertool_charge(stack, usable_power)
+                    if stack_def.powertool_charge then
+                        list[index], powertool_cost = stack_def.powertool_charge(stack, usable_power)
                     end
                     if powertool_cost ~= 0 then
                         meta:set_string(
@@ -191,6 +192,11 @@ sbz_api.register_machine("sbz_power:turret", {
     end,
 })
 
+---Fire the item in the turret's first slot with its `on_use`.
+---@param pos vector Turret position.
+---@param dir vector Firing direction.
+---@param owner string? Player name the shot is attributed to.
+---@return false? failed False when the item has no `on_use`.
 sbz_api.shoot_turret = function(pos, dir, owner)
     local meta = core.get_meta(pos)
     local inv = meta:get_inventory()
@@ -198,7 +204,7 @@ sbz_api.shoot_turret = function(pos, dir, owner)
     local item = inv:get_stack("main", 1)
     if item:get_definition().on_use then
         -- now...  call on_use
-        -- prepare fake player n crap yknow how it goes
+        -- Prepare fake player n crap. y' know how it goes
         local fakeplayer = fakelib.create_player({
             name = owner or "",
             position = pos,

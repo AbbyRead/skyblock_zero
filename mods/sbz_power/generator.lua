@@ -140,7 +140,7 @@ sbz_api.register_generator("sbz_power:simple_charged_field", {
             max_hear_distance = 32,
             pos = pos,
         })
-        core.node_dig(pos, node, digger)
+        return core.node_dig(pos, node, digger)
     end,
     info_extra = S("Decays after some time"),
 })

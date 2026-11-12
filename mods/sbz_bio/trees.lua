@@ -79,8 +79,8 @@ sbz_api.register_tree = function(sapling_name, sapling_def, schem_path, size)
                 sbz_api.spawn_tree(pos, dna, owner)
             end
         end,
-        preserve_metadata = function(pos, oldnode, oldmeta, drops)
-            drops[1]:get_meta():from_table(core.deserialize(oldmeta.item_meta or ""))
+        preserve_metadata = function(pos, old_node, old_meta, drops)
+            drops[1]:get_meta():from_table(core.deserialize(old_meta.item_meta or ""))
         end,
     }) do
         sapling_def[k] = v
@@ -330,6 +330,7 @@ sbz_api.register_tree("sbz_bio:colorium_sapling", {
     leaves = "sbz_bio:colorium_leaves",
     core = "sbz_bio:colorium_tree_core",
     dna = {
+        --cspell:disable-next-line
         axiom = "TTTTcccccccccc[B]",
         trunk = "sbz_bio:colorium_tree",
         leaves = "sbz_bio:colorium_leaves",
@@ -362,11 +363,13 @@ sbz_api.register_tree("sbz_bio:giant_colorium_sapling", {
     leaves = "sbz_bio:colorium_leaves",
     core = "sbz_bio:colorium_tree_core",
     dna = {
+        --cspell:disable-next-line
         axiom = "FFFFFFFAFFFFFFFFA",
         trunk = "sbz_bio:colorium_tree",
         leaves = "sbz_bio:colorium_leaves",
         thin_branches = true,
         random_level = 0,
+        --cspell:disable-next-line
         rules_a = "[&[+FFFFFFFFFFFFFA-/FFFFFFFFFFFA*]^b]", -- makes branches
         rules_b = "[A+A&A^A/A]A", -- branch bomb
         rules_c = "*F",
@@ -420,8 +423,10 @@ do -- Colorium Planks recipe scope
     sbz_api.register_recycle_recipe(Colorium_Planks)
 end
 
+--cspell:disable
 local vowels = "aeiyou" -- 6
 local everything_else = "bcdfghjklmnpqrstvwxz" -- 20
+--cspell:enable
 local function get_hash_name(string)
     -- string of any size => human readable word
     local sha = core.sha1(string, true)
@@ -550,6 +555,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
 
         local inv = meta:get_inventory()
         local input_list = inv:get_list("input")
+        if not input_list then return 0 end
         local dna
         local num_tree_cores = 0
         local num_saplings = 0

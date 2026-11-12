@@ -7,7 +7,10 @@ local laggy = 1
 local globalsteps_per_second = 5
 laggy = laggy / globalsteps_per_second
 
+---@type (fun())[]
 local tasks = {}
+---Run `f` in a later globalstep, spread over steps when the server is slow.
+---@param f fun()
 sbz_api.delay_if_laggy = function(f)
     tasks[#tasks + 1] = f
 end

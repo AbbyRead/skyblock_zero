@@ -70,10 +70,10 @@ listring[context;dst]
         else
             meta:set_string("infotext", S("Engraving... Using 3400Cj"))
 
-            local src = inv:get_list("src")
+            local src = inv:get_list("src") or {}
             local out, count, decremented, index = sbz_api.recipe.resolve_craft(src, "engraver", true)
 
-            if out == nil then
+            if out == nil or not index then
                 meta:set_string("infotext", "Invalid/no recipe")
                 return 0
             end

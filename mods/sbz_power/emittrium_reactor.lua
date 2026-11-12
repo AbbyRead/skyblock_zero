@@ -13,17 +13,17 @@ local function try_linking(pos, meta)
         { "sbz_power:reactor_core_off", "sbz_power:reactor_core_on" },
         true
     )
-    local firstpos
+    local first_pos
     if nodes["sbz_power:reactor_core_off"] ~= nil then
-        firstpos = nodes["sbz_power:reactor_core_off"][1]
+        first_pos = nodes["sbz_power:reactor_core_off"][1]
     elseif nodes["sbz_power:reactor_core_on"] ~= nil then
-        firstpos = nodes["sbz_power:reactor_core_on"][1]
+        first_pos = nodes["sbz_power:reactor_core_on"][1]
     else
         meta:set_string("infotext", S("No reactor core nearby"))
         meta:set_int("linked", 0)
         return false
     end
-    meta:set_string("linked_pos", vector.to_string(firstpos))
+    meta:set_string("linked_pos", vector.to_string(first_pos))
     meta:set_int("linked", 1)
     return true
 end
@@ -239,13 +239,13 @@ core.register_node("sbz_power:reactor_infoscreen", {
             end
         end
 
-        local linkedpos = vector.from_string(meta:get_string("linked_pos"))
-        if linkedpos == nil then
+        local linked_pos = vector.from_string(meta:get_string("linked_pos"))
+        if linked_pos == nil then
             meta:set_int("linked", 0)
             return
         end
-        local linkedname = sbz_api.get_node_force(linkedpos)
-        if linkedname == nil then
+        local linked_name = sbz_api.get_node_force(linked_pos)
+        if linked_name == nil then
             if not try_linking(pos, meta) then
                 meta:set_string("infotext", S("No reactor nearby"))
                 meta:set_int("linked", 0)
@@ -256,8 +256,8 @@ core.register_node("sbz_power:reactor_infoscreen", {
         end
 
         ---@diagnostic disable-next-line: cast-local-type
-        linkedname = linkedname.name
-        if linkedname ~= "sbz_power:reactor_core_on" and linkedname ~= "sbz_power:reactor_core_off" then
+        linked_name = linked_name.name
+        if linked_name ~= "sbz_power:reactor_core_on" and linked_name ~= "sbz_power:reactor_core_off" then
             if not try_linking(pos, meta) then
                 meta:set_string("infotext", S("No reactor nearby"))
                 meta:set_int("linked", 0)
@@ -266,7 +266,7 @@ core.register_node("sbz_power:reactor_infoscreen", {
             end
         end
 
-        if not sbz_api.is_on(linkedpos) then
+        if not sbz_api.is_on(linked_pos) then
             meta:set_string("infotext", S("Linked but off"))
             meta:set_string("formspec", make_infoscreen_off_formspec(meta))
         else
@@ -280,21 +280,22 @@ core.register_node("sbz_power:reactor_infoscreen", {
             meta:set_string("formspec", "")
             return
         end
-        local linkedpos = vector.from_string(meta:get_string("linked_pos"))
-        local linkedname = sbz_api.get_node_force(linkedpos).name
-        if linkedname ~= "sbz_power:reactor_core_on" and linkedname ~= "sbz_power:reactor_core_off" then
-            core.log("Not linked, name " .. linkedname)
+        local linked_pos = vector.from_string(meta:get_string("linked_pos"))
+        local linked_node = linked_pos and sbz_api.get_node_force(linked_pos)
+        local linked_name = linked_node and linked_node.name or ""
+        if not linked_pos or (linked_name ~= "sbz_power:reactor_core_on" and linked_name ~= "sbz_power:reactor_core_off") then
+            core.log("Not linked, name " .. linked_name)
             meta:set_string("formspec", "")
             return
         end
 
         if fields.turn_on then
-            sbz_api.turn_on(linkedpos)
+            sbz_api.turn_on(linked_pos)
             meta:set_string("infotext", S("Linked but off"))
             meta:set_string("formspec", make_infoscreen_on_formspec(meta))
         elseif fields.turn_off then
             meta:set_string("infotext", "Linked")
-            sbz_api.turn_off(linkedpos)
+            sbz_api.turn_off(linked_pos)
             meta:set_string("formspec", make_infoscreen_off_formspec(meta))
         elseif fields.relink then
             try_linking(pos, meta)
@@ -396,7 +397,7 @@ core.register_node("sbz_power:reactor_coolant_port", {
             })
         )
     end,
-    on_liquid_inv_update = function(pos, lqinv) end,
+    on_liquid_inv_update = function(pos, liquid_inv) end,
 })
 
 do -- Reactor Coolant Port recipe scope
@@ -515,43 +516,43 @@ local function core_tick(pos)
         sbz_api.turn_off(pos)
         return
     end
-    local emittrium_stack, emittriummeta
+    local emittrium_stack, emittrium_meta
     if nodes.emittrium then
-        emittriummeta = core.get_meta(nodes.emittrium)
-        emittrium_stack = emittriummeta:get_inventory():get_stack("main", 1)
+        emittrium_meta = core.get_meta(nodes.emittrium)
+        emittrium_stack = emittrium_meta:get_inventory():get_stack("main", 1)
 
         if tickcount == 0 then
-            local newcount = emittrium_stack:get_count() - 16
-            if newcount < 0 then
+            local new_count = emittrium_stack:get_count() - 16
+            if new_count < 0 then
                 err = S("Not enough emittrium")
                 meta:set_int("tickcount", CONSUME_EMITTRIUM_EVERY_X_SEC) -- resets
             else
                 emittrium_stack:set_count(emittrium_stack:get_count() - 16)
-                emittriummeta:get_inventory():set_stack("main", 1, emittrium_stack)
+                emittrium_meta:get_inventory():set_stack("main", 1, emittrium_stack)
             end
         end
     end
-    local infometa = core.get_meta(nodes.info)
-    infometa:set_string("err", err or "")
+    local info_meta = core.get_meta(nodes.info)
+    info_meta:set_string("err", err or "")
 
     if not err then
-        local powermeta = core.get_meta(nodes.power)
-        powermeta:set_string("linked_coords", vector.to_string(pos))
+        local power_meta = core.get_meta(nodes.power)
+        power_meta:set_string("linked_coords", vector.to_string(pos))
         local water = nodes.coolant
         if not water then return end -- err is set when missing
-        local watermeta = core.get_meta(water)
-        local waterinv = core.deserialize(watermeta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
-        if waterinv[1].count == 0 then
-			infometa:set_string("err", S("Not enough coolant"))
+        local water_meta = core.get_meta(water)
+        local water_inv = core.deserialize(water_meta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
+        if water_inv[1].count == 0 then
+			info_meta:set_string("err", S("Not enough coolant"))
             sbz_api.turn_off(pos)
             return
         end
 
-        waterinv[1].count = math.max(waterinv[1].count - 1, 0)
-        watermeta:set_string("liquid_inv", core.serialize(waterinv))
+        water_inv[1].count = math.max(water_inv[1].count - 1, 0)
+        water_meta:set_string("liquid_inv", core.serialize(water_inv))
 
-        infometa:set_int("water_level", waterinv[1].count)
-        infometa:set_int("emittrium_level", emittrium_stack:get_count())
+        info_meta:set_int("water_level", water_inv[1].count)
+        info_meta:set_int("emittrium_level", emittrium_stack:get_count())
         core.registered_nodes["sbz_power:reactor_infoscreen"].on_reactor_update(nodes.info)
         unlock_achievement(meta:get_string("owner"), "qid_building_the_emittrium_reactor_and_turning_it_on")
     else

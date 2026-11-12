@@ -68,7 +68,7 @@ listring[context;dst]
         else
             meta:set_string("infotext", "Smelting...")
 
-            local src = inv:get_list("src")
+            local src = inv:get_list("src") or {}
 
             local out, decremented_input, index
             for i = 1, 4 do

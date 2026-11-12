@@ -11,7 +11,7 @@ local ruleset_chars = {
     ["d"] = 6, -- 60%
 }
 
-local this_is_a_zip_bomb_treshold = 500 * 1024 -- 500kb of characters -- cuz THATS a bit crazy
+local this_is_a_zip_bomb_threshold = 500 * 1024 -- 500kb of characters -- cuz THATS a bit crazy
 -- not exactly up to spec but good enough
 local function lsystem(start_pos, dna, owner, starting_angle)
     local random = PcgRandom(dna.seed or (start_pos.x * 2 + start_pos.y * 4 + start_pos.z))
@@ -33,12 +33,12 @@ local function lsystem(start_pos, dna, owner, starting_angle)
 
     sbz_api.vm_begin()
 
-    local set_node = function(pos, node, leafnode)
+    local set_node = function(pos, node, leaf_node)
         pos = vector.round(pos)
         local node_at_pos = sbz_api.vm_get_node(pos)
         if node_at_pos then
             if
-                (core.registered_nodes[node_at_pos.name].buildable_to or node_at_pos.name == leafnode)
+                (core.registered_nodes[node_at_pos.name].buildable_to or node_at_pos.name == leaf_node)
                 -- Disallow leaves replacing water source blocks when growing a tree
                 and node_at_pos.name ~= "sbz_resources:water_source"
                 and (not core.is_protected(pos, owner or ""))
@@ -61,26 +61,26 @@ local function lsystem(start_pos, dna, owner, starting_angle)
             if not trunk_type or trunk_type == "single" then
                 set_node(pos, dna.trunk, dna.leaves.name)
             elseif trunk_type == "double" then
-                local tmppos = vector.copy(pos)
-                set_node(tmppos, dna.trunk, dna.leaves.name)
-                tmppos.z = tmppos.z + 1
-                set_node(tmppos, dna.trunk, dna.leaves.name)
-                tmppos.x = tmppos.x + 1
-                set_node(tmppos, dna.trunk, dna.leaves.name)
-                tmppos.z = tmppos.z - 1
-                set_node(tmppos, dna.trunk, dna.leaves.name)
+                local tmp_pos = vector.copy(pos)
+                set_node(tmp_pos, dna.trunk, dna.leaves.name)
+                tmp_pos.z = tmp_pos.z + 1
+                set_node(tmp_pos, dna.trunk, dna.leaves.name)
+                tmp_pos.x = tmp_pos.x + 1
+                set_node(tmp_pos, dna.trunk, dna.leaves.name)
+                tmp_pos.z = tmp_pos.z - 1
+                set_node(tmp_pos, dna.trunk, dna.leaves.name)
             elseif trunk_type == "crossed" then
-                local tmppos = vector.copy(pos)
-                set_node(tmppos, dna.trunk, dna.leaves.name)
-                tmppos.x = tmppos.x - 1
-                set_node(tmppos, dna.trunk, dna.leaves.name)
-                tmppos.x = tmppos.x + 2
-                set_node(tmppos, dna.trunk, dna.leaves.name)
-                tmppos.x = tmppos.x - 1
-                tmppos.z = tmppos.z - 1
-                set_node(tmppos, dna.trunk, dna.leaves.name)
-                tmppos.z = tmppos.z + 2
-                set_node(tmppos, dna.trunk, dna.leaves.name)
+                local tmp_pos = vector.copy(pos)
+                set_node(tmp_pos, dna.trunk, dna.leaves.name)
+                tmp_pos.x = tmp_pos.x - 1
+                set_node(tmp_pos, dna.trunk, dna.leaves.name)
+                tmp_pos.x = tmp_pos.x + 2
+                set_node(tmp_pos, dna.trunk, dna.leaves.name)
+                tmp_pos.x = tmp_pos.x - 1
+                tmp_pos.z = tmp_pos.z - 1
+                set_node(tmp_pos, dna.trunk, dna.leaves.name)
+                tmp_pos.z = tmp_pos.z + 2
+                set_node(tmp_pos, dna.trunk, dna.leaves.name)
             end
         end
 
@@ -117,7 +117,7 @@ local function lsystem(start_pos, dna, owner, starting_angle)
     for _ = 1, iterations_max do
         local temp = {}
         for i = 1, #axiom do
-            if string_size >= this_is_a_zip_bomb_treshold then
+            if string_size >= this_is_a_zip_bomb_threshold then
                 --[[
                 core.log("error",
                     "Tree at " ..
@@ -146,7 +146,7 @@ local function lsystem(start_pos, dna, owner, starting_angle)
     local rotation = starting_angle or { x = 0, y = 0, z = 0 }
     angle = angle
 
-    local function foward()
+    local function forward()
         pos = pos + vector.rotate(vector.new(0, 1, 0), rotation)
     end
     local i = 0
@@ -157,16 +157,16 @@ local function lsystem(start_pos, dna, owner, starting_angle)
         if char == nil or char == "" then break end
         if i > (dna.max_size or 5000) then break end
         if char == "G" then
-            foward()
+            forward()
         elseif char == "F" then
             spawn_trunk(pos, true)
-            foward()
+            forward()
         elseif char == "f" then
             spawn_leaves(pos)
-            foward()
+            forward()
         elseif char == "T" then
             spawn_trunk(pos)
-            foward()
+            forward()
         elseif char == "+" then -- yaw
             rotation.y = rotation.y + angle
         elseif char == "-" then
@@ -203,7 +203,7 @@ end
 
 local adding_probability = 10
 local removing_probability = 5
--- changing probability is when those 3 dont work out
+-- Changing probability is when those three don't work out.
 local max_size = 100
 
 local rule_chars = "abcd"
@@ -273,36 +273,57 @@ local other_props_mutation_chance = 8 -- angle, iteration, random_level, trunk_t
 local axiom_mutation_chance = 10
 local rules_mutation_chance = 50
 
+local ANGLE = 1
+local ITERATIONS = 2
+local RANDOM_LEVEL = 3
+local TRUNK_TYPE = 4
+
 ---@return nil
 local function mutate_dna(dna, random, rate)
-    -- alr.. so...
+    -- Create a random generator if one wasn't provided.
     if not random then random = PcgRandom(math.random(-2 ^ 30, 2 ^ 30)) end
+
     local function internal_mutate()
-        -- if this gets passed, a mutation MAY happen, the number of mutations (=mutation rate) may be influenced by outside factors
+        -- Property mutations have an outer probability gate.
         if random:next(0, 100) <= other_props_mutation_chance then
             local any_prop_mutation_chance = 100 / 4
-            if random:next(0, 100) <= any_prop_mutation_chance then
-                -- angle
+            local selected_property
+
+            -- Check each property in order, stopping at the first successful roll.
+            for property_id = ANGLE, TRUNK_TYPE do
+                if random:next(0, 100) <= any_prop_mutation_chance then
+                    selected_property = property_id
+                    break
+                end
+            end
+
+            if selected_property == ANGLE then
                 dna.angle = math.min(50, math.max(10, dna.angle + random:next(-10, 10)))
-            elseif random:next(0, 100) <= any_prop_mutation_chance then
-                -- iterations
-                dna.iterations = math.max(5, math.abs(dna.iterations + random:next(-1, 1))) -- enforced a min of 2 automatically
-            elseif random:next(0, 100) <= any_prop_mutation_chance then
-                -- random_level
+            elseif selected_property == ITERATIONS then
+                dna.iterations = math.max(5, math.abs(dna.iterations + random:next(-1, 1)))
+            elseif selected_property == RANDOM_LEVEL then
                 dna.random_level = math.max(5, math.abs(dna.random_level + random:next(-1, 1)))
-            elseif random:next(0, 100) <= any_prop_mutation_chance then
+            elseif selected_property == TRUNK_TYPE then
                 dna.trunk_type = ({ "single", "double", "crossed" })[random:next(1, 3)]
             end
         end
+
+        -- Axiom mutation.
         if random:next(0, 100) <= axiom_mutation_chance then
             dna.axiom = mutate_lsystem(dna.axiom, random) or dna.axiom
         end
+
+        -- Rule mutation.
         if random:next(0, 100) <= rules_mutation_chance then
             local rule_id = random:next(1, 4)
             local rule = string.sub(rule_chars, rule_id, rule_id)
-            dna["rule_" .. rule] = mutate_lsystem(dna["rule_" .. rule] or " ", random) or dna["rule_" .. rule]
+            local key = "rule_" .. rule
+
+            dna[key] = mutate_lsystem(dna[key] or " ", random) or dna[key]
         end
     end
+
+    -- Apply the mutation process the requested number of times.
     for _ = 1, rate do
         internal_mutate()
     end

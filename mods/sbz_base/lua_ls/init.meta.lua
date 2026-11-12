@@ -5,3 +5,62 @@ Additional fields specific to SBZ: original_pos, owner (player name, "" if none)
 ]]
 ---@class core.NodeDef
 ---@field on_blast fun(pos:ivec, intensity:number?, original_pos:ivec?, owner:string?, radius:number?)?
+
+---@alias sbz_api.OnPlace core.ItemDef.on_place
+
+---Timed key-value store cleared by the globalstep. Created by `sbz_api.make_cache`.
+---@class sbz_api.Cache
+---@field data table<any, any> Replaced with a new table when the cache expires.
+
+---@class sbz_api.CacheEntry
+---@field cache sbz_api.Cache
+---@field timer_max number Seconds between clears.
+---@field timer number Seconds since the last clear.
+---@field expire_on_jump_or_move boolean? Also cleared when a jumpdrive or frame moves nodes.
+
+---Per-player activity record used for AFK detection. Entries are created on first access.
+---@class sbz_api.AfkState
+---@field v_look number? Last vertical look angle.
+---@field h_look number? Last horizontal look angle.
+---@field control integer? Last control bits.
+---@field action integer? `os.time()` of the last activity; 0 forces AFK.
+
+---State of one explosion, shared by the effect and node-breaking steps.
+---@class sbz_api.ExplosionCtx
+---@field pos vector
+---@field r number Radius.
+---@field power number
+---@field owner string Player name checked for protection, "" for none.
+---@field extra_damage number
+---@field knockback_strength number
+---@field sound boolean? Play the explosion sound.
+---@field i integer Next ray index.
+---@field total number Number of rays.
+---@field ray_dirs vector[] Unit direction per ray.
+
+---@class sbz_api.CraftType
+---@field type string Unique name.
+---@field description string?
+---@field icon string? Texture of the machine.
+---@field width integer? Input grid width. Forced to 1 for `single` types.
+---@field height integer? Input grid height. Forced to 1 for `single` types.
+---@field uses_crafting_grid boolean? Forced to false for `single` types.
+---@field single boolean? One input stack per craft, looked up by item name.
+
+---@class sbz_api.Craft
+---@field type string Name of a registered `CraftType`.
+---@field output string|core.ItemStack
+---@field items (string|core.ItemStack)[] Inputs. A lone string is also accepted and wrapped in a list on registration.
+---@field chance number? Used by random-output machines.
+---@field input_count integer? Set on registration for `single` types.
+---@field input_name string? Set on registration for `single` types.
+---@field [string] any Further keys read by the unified inventory (e.g. `ui_category`).
+
+---@class sbz_api.RecipeApi
+---@field registered_craft_types table<string, sbz_api.CraftType>
+---@field registered_crafts sbz_api.Craft[]
+---@field registered_crafts_by_type_single table<string, table<string, sbz_api.Craft[]>> Type, then input item name.
+---@field registered_crafts_by_type table<string, sbz_api.Craft[]>
+
+---@class core.PointedThing.node
+---@field switched boolean? Set by the pipeworks wielder: `under` and `above` are intentionally swapped.

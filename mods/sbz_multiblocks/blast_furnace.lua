@@ -15,7 +15,7 @@ sbz_api.recipe.register_craft_type({
 
 local ud = unifieddyes.def -- Why not!
 
-local function get_furnce_controller_formspec(pos)
+local function get_furnace_controller_formspec(pos)
     local meta = core.get_meta(pos)
     local is_multiblock = vector.from_string(meta:get_string("power_port"))
     if not is_multiblock then
@@ -188,7 +188,7 @@ core.register_node(
         light_source = 3,
         on_construct = function(pos)
             local meta = core.get_meta(pos)
-            meta:set_string("formspec", get_furnce_controller_formspec(pos))
+            meta:set_string("formspec", get_furnace_controller_formspec(pos))
             local inv = meta:get_inventory()
             inv:set_size("src1", 1)
             inv:set_size("src2", 1)
@@ -251,7 +251,7 @@ core.register_node(
                     meta:set_string("furnace_mode", set_furnace_mode)
                 end
             end
-            meta:set_string("formspec", get_furnce_controller_formspec(pos))
+            meta:set_string("formspec", get_furnace_controller_formspec(pos))
         end,
         -- handle smelting and output port :D
         power_port_action = function(pos, meta)
@@ -300,24 +300,24 @@ core.register_node(
                         or (r[1] == inp3name and r[2] == inp2name and r[3] == inp1name)
                     then
                         out = ItemStack(recipe.output)
-                        cost = table.copy(recipe.items)
-                        for k, v in pairs(cost) do
+                        cost = {}
+                        for k, v in pairs(recipe.items) do
                             cost[k] = ItemStack(v)
                         end
                         local names = { inp1name, inp2name, inp3name }
-                        local newcost = {}
+                        local new_cost = {}
                         for i = 1, 3 do
                             for j = 1, 3 do
-                                if cost[i]:get_name() == names[j] then newcost[j] = cost[i] end
+                                if cost[i]:get_name() == names[j] then new_cost[j] = cost[i] end
                             end
                         end
-                        cost = newcost
+                        cost = new_cost
                         chance = recipe.chance
                     end
                 end
             end
             if not out or out:is_empty() or not cost then return false end
-            -- S M E L T, TODO: yeah i'm sure this can be easily optimized but ehh a for loop "woorks"
+            -- S M E L T, TODO: yeah i'm sure this can be easily optimized but ehh a for loop "works"
             for i = 1, efficiency do
                 if
                     inventory:contains_item("src1", cost[1])
@@ -352,7 +352,7 @@ core.register_node(
         end,
         -- virtual "src" inventory
         allow_metadata_inventory_put = function(pos, listname, index, stack, player)
-            if listname == "dst" then return 0 end -- dont allow inserting to dst
+            if listname == "dst" then return 0 end -- don't allow inserting to dst
             if listname == "src" then
                 local meta = core.get_meta(pos)
                 local inv = meta:get_inventory()
@@ -379,7 +379,7 @@ core.register_node(
         on_multiblock_break = function(pos, meta)
             meta:set_string("power_port", "") -- this makes it aware that it should be off
             meta:set_string("item_output", "")
-            meta:set_string("formspec", get_furnce_controller_formspec(pos))
+            meta:set_string("formspec", get_furnace_controller_formspec(pos))
         end,
         get_schematic = make_schem,
         after_dig_node = sbz_api.multiblocks.after_dig_controller("sbz_multiblocks:blast_furnace_controller"),

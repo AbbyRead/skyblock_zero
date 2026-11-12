@@ -4,7 +4,7 @@ function jumpdrive.move(source_pos1, source_pos2, target_pos1, target_pos2)
     for k, v in pairs(sbz_api.all_caches) do
         local expires = v.expire_on_jump_or_move
         if expires then
-            v.data = {}
+            v.cache.data = {}
             v.timer = 0
         end
     end

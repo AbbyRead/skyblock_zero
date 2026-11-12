@@ -67,7 +67,7 @@ listring[current_player;main]
 
         -- the good old solution:tm:
         ---@type any, any, any
-        local out, count, decremented, _ = sbz_api.recipe.resolve_craft(inv:get_list("input"), "alloying", true)
+        local out, count, decremented, _ = sbz_api.recipe.resolve_craft(inv:get_list("input") or {}, "alloying", true)
         if out == nil then
             meta:set_string("infotext", "Inactive")
             return 0

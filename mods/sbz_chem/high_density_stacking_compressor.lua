@@ -117,6 +117,7 @@ listring[current_player;main]
         local inv = meta:get_inventory()
         local src = inv:get_list("src")
         local dst = inv:get_list("dst")
+        if not src or not dst then return 0 end
 
         local cap = meta:get_int("max_compression")
         if cap <= 0 then cap = MAX_COMPRESSED_COUNT end
@@ -217,18 +218,18 @@ listring[current_player;main]
 })
 
 do -- High-Density Stacking Compressor recipe scope
-    local HDSC = "sbz_chem:high_density_stacking_compressor"
+    local High_Density_Stacking_Compressor = "sbz_chem:high_density_stacking_compressor"
     local II = "sbz_chem:invar_ingot"
-    local CCD = "sbz_resources:compressed_core_dust"
+    local CC = "sbz_resources:compressed_core_dust"
     local EC = "sbz_resources:emittrium_circuit"
     local RM = "sbz_resources:reinforced_matter"
     local MB = "sbz_resources:matter_blob"
-    local Compressor = "sbz_chem:compressor"
+    local Cp = "sbz_chem:compressor"
     core.register_craft({
-        output = HDSC,
+        output = High_Density_Stacking_Compressor,
         recipe = {
-            { II, CCD, II },
-            { EC, Compressor, EC },
+            { II, CC, II },
+            { EC, Cp, EC },
             { RM, MB, RM },
         },
     })

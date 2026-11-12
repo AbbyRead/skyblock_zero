@@ -1,6 +1,7 @@
 local S = core.get_translator("sbz_base")
 
-local inaction_treshold = 5 * 60
+local inaction_threshold = 5 * 60
+---@type table<string, sbz_api.AfkState>
 sbz_api.afk_players = setmetatable({}, {
     __index = function(t, k)
         if rawget(t, k) ~= nil then
@@ -12,27 +13,29 @@ sbz_api.afk_players = setmetatable({}, {
     end,
 })
 
-local afkp = sbz_api.afk_players
+local afk_players = sbz_api.afk_players
+---@param name string
+---@return boolean
 sbz_api.is_afk = function(name)
     if not core.get_player_by_name(name) then return false end
-    if not afkp[name].action then return false end
-    return os.difftime(os.time(), afkp[name].action) >= inaction_treshold
+    if not afk_players[name].action then return false end
+    return os.difftime(os.time(), afk_players[name].action) >= inaction_threshold
 end
 
 local function afk_globalstep(dtime)
     for _, obj in pairs(core.get_connected_players()) do
         local name = obj:get_player_name()
-        local vlook = obj:get_look_vertical()
-        local hlook = obj:get_look_horizontal()
-        if afkp[name].vlook ~= vlook then
-            afkp[name].vlook = vlook
-            afkp[name].hlook = hlook
-            afkp[name].action = os.time()
+        local v_look = obj:get_look_vertical()
+        local h_look = obj:get_look_horizontal()
+        if afk_players[name].v_look ~= v_look then
+            afk_players[name].v_look = v_look
+            afk_players[name].h_look = h_look
+            afk_players[name].action = os.time()
         end
         local control = obj:get_player_control_bits()
-        if afkp[name].control ~= control then
-            afkp[name].control = control
-            afkp[name].action = os.time()
+        if afk_players[name].control ~= control then
+            afk_players[name].control = control
+            afk_players[name].action = os.time()
         end
         if sbz_api.is_afk(name) then
             obj:set_nametag_attributes({
@@ -49,13 +52,13 @@ end
 core.register_globalstep(afk_globalstep)
 
 core.register_on_chat_message(function(name, message)
-    afkp[name].action = os.time()
+    afk_players[name].action = os.time()
 end)
 core.register_on_leaveplayer(function(ObjectRef, timed_out)
-    afkp[ObjectRef:get_player_name()] = nil
+    afk_players[ObjectRef:get_player_name()] = nil
 end)
 
-local modstorage = core.get_mod_storage()
+local mod_storage = core.get_mod_storage()
 local timer = 0
 
 local playtime_globalstep = function(dtime)
@@ -64,13 +67,13 @@ local playtime_globalstep = function(dtime)
         timer = timer - 1 -- precise hehe
         for _, obj in pairs(core.get_connected_players()) do
             if not sbz_api.is_afk(obj:get_player_name()) then
-                local playtime = modstorage:get_int(obj:get_player_name() .. "_playtime")
+                local playtime = mod_storage:get_int(obj:get_player_name() .. "_playtime")
                 playtime = playtime + 1
-                modstorage:set_int(obj:get_player_name() .. "_playtime", playtime)
+                mod_storage:set_int(obj:get_player_name() .. "_playtime", playtime)
             else
-                local afk_playtime = modstorage:get_int(obj:get_player_name() .. "_afk_playtime")
+                local afk_playtime = mod_storage:get_int(obj:get_player_name() .. "_afk_playtime")
                 afk_playtime = afk_playtime + 1
-                modstorage:set_int(obj:get_player_name() .. "_afk_playtime", afk_playtime)
+                mod_storage:set_int(obj:get_player_name() .. "_afk_playtime", afk_playtime)
             end
         end
     end
@@ -98,11 +101,11 @@ core.register_chatcommand("playtime", {
             string.format(
                 "%s's playtime: %s\n%s's afk time: %s\n%s's afk and playtime: %s",
                 player,
-                get_time(modstorage:get_int(player .. "_playtime")),
+                get_time(mod_storage:get_int(player .. "_playtime")),
                 player,
-                get_time(modstorage:get_int(player .. "_afk_playtime")),
+                get_time(mod_storage:get_int(player .. "_afk_playtime")),
                 player,
-                get_time(modstorage:get_int(player .. "_playtime") + modstorage:get_int(player .. "_afk_playtime"))
+                get_time(mod_storage:get_int(player .. "_playtime") + mod_storage:get_int(player .. "_afk_playtime"))
             )
         )
     end,
@@ -113,7 +116,7 @@ core.register_chatcommand("afk", {
     param = "",
     privs = {},
     func = function(name)
-        afkp[name].action = 0
+        afk_players[name].action = 0
         return true, S("You became afk.")
     end,
 })

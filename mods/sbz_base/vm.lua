@@ -93,6 +93,8 @@ end
 
 -- Gets the node at a given position during a VoxelManipulator-based
 -- transaction.
+---@param pos vector
+---@return core.Node.get? node Nil for `ignore`.
 function sbz_api.vm_get_node(pos)
     assert(vm_node_cache, "no VoxelManip transaction in progress")
     local hash = core.hash_node_position(pos)
@@ -109,9 +111,9 @@ end
 -- Existing param1, param2, and metadata are left alone.
 --
 -- The swap will necessitate a light update unless update_light equals false.
----@param pos table
+---@param pos vector
 ---@param name string
----@param update_light boolean
+---@param update_light boolean?
 function sbz_api.vm_swap_node(pos, name, update_light)
     -- If one node needs a light update, all VMs should use light updates to
     -- prevent newly calculated light from being overwritten by other VMs.
@@ -137,6 +139,8 @@ end
 -- the server's main map data cache and then accessed from there.
 --
 -- Inside a VM transaction, the transaction's VM cache is used.
+---@param pos vector
+---@return core.Node.get?
 function sbz_api.get_node_force(pos)
     if vm_cache then
         return sbz_api.vm_get_node(pos)
@@ -162,6 +166,9 @@ end
 -- or metadata.
 --
 -- The swap will necessitate a light update unless update_light equals false.
+---@param pos vector
+---@param name string
+---@param update_light boolean?
 function sbz_api.swap_node_force(pos, name, update_light)
     if vm_cache then
         return sbz_api.vm_swap_node(pos, name, update_light)

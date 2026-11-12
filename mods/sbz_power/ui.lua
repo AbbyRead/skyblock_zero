@@ -1,5 +1,8 @@
 local S = core.get_translator("sbz_power")
 
+---Round to two decimals.
+---@param n number
+---@return number
 function sbz_power.round_power(n)
     return math.round(n * 100) / 100
 end
@@ -36,6 +39,10 @@ local function get_prefix_and_divider(n)
     return prefix, divider
 end
 
+---Format power with an SI prefix, e.g. `1.5 kCj`; with `n2` gives `a / b`.
+---@param n number
+---@param n2 number?
+---@return string
 function sbz_api.format_power(n, n2)
     if n2 then return sbz_api.format_power(n) .. " / " .. sbz_api.format_power(n2) end
     local prefix, divider = get_prefix_and_divider(n)
@@ -55,12 +62,18 @@ function sbz_api.format_power(n, n2)
     --        (n2 and (" / " .. sbz_power.round_power(n2 / divider_to_use) .. " " .. prefix_to_use) or "")
 end
 
+---@param def core.NodeDef
+---@param name string Fallback label.
+---@return string
 function sbz_api.human_readable_liquid(def, name)
     -- trim extra return values
     local value = string.gsub(def.short_description or def.description or name, " Source", "")
     return value
 end
 
+---Escape a texture so it can be embedded in `[combine`.
+---@param modifier string
+---@return string
 function sbz_api.escape_texture_modifier(modifier)
     -- trim extra return values
     local value = string.gsub(modifier, ".", { ["\\"] = "\\\\", ["^"] = "\\^", [":"] = "\\:" })
@@ -71,14 +84,14 @@ end
 ---@param max {n:number, text:string }
 ---@return string
 local function bar(consumed, max, x, y, w, h, title, tooltip_text)
-    local offx, offy = 0.5, 0.5
+    local x_offset, y_offset = 0.5, 0.5
     local title_off, text_off = 0.5, 0.3
 
-    h = h - offy
+    h = h - y_offset
 
-    local small_x, small_y, small_w, small_h = offx, title_off + offy, 1, h - offy * 2
+    local small_x, small_y, small_w, small_h = x_offset, title_off + y_offset, 1, h - y_offset * 2
 
-    local offd = 0.2
+    local d_offset = 0.2
 
     local full_height = (consumed.n / max.n) * small_h
 
@@ -105,10 +118,10 @@ local function bar(consumed, max, x, y, w, h, title, tooltip_text)
         core.formspec_escape(tooltip_text),
         w,
         h + title_off, -- first box
-        small_x - offd,
-        small_y - offd,
-        small_w + offd * 2,
-        small_h + offd * 2, -- the deco to the second box
+        small_x - d_offset,
+        small_y - d_offset,
+        small_w + d_offset * 2,
+        small_h + d_offset * 2, -- the deco to the second box
         small_x,
         small_y,
         small_w,
@@ -127,14 +140,15 @@ local function bar(consumed, max, x, y, w, h, title, tooltip_text)
     )
 end
 
----@generic formspec: string
+---Vertical bar with a title and a text label.
 ---@param consumed number
 ---@param max number
 ---@param x number
 ---@param y number
----@param postfix string
+---@param postfix string Unit appended to the numbers.
 ---@param title string
----@return formspec
+---@param tooltip_text string?
+---@return string formspec
 function sbz_api.bar(consumed, max, x, y, postfix, title, tooltip_text)
     return bar(
         { n = consumed, text = consumed .. " " .. postfix },
@@ -148,6 +162,9 @@ function sbz_api.bar(consumed, max, x, y, postfix, title, tooltip_text)
     )
 end
 
+---@param consumed number
+---@param max number
+---@return string formspec
 function sbz_api.battery_fs(consumed, max)
     return "formspec_version[7]size[5,5]"
         .. bar(
@@ -162,6 +179,9 @@ function sbz_api.battery_fs(consumed, max)
         )
 end
 
+---@param has number
+---@param max number
+---@return string formspec
 function sbz_api.liquid_storage_fs(has, max)
     return "formspec_version[7]size[5,5]"
         .. bar(
@@ -176,6 +196,13 @@ function sbz_api.liquid_storage_fs(has, max)
         )
 end
 
+---@param player core.ObjectRef? Used for the theme when it is a player; otherwise the default is used.
+---@param liquid_list string[] Liquid source node names.
+---@param selected_liquid string
+---@param flow number
+---@param is_open boolean|integer 0 or false renders still fluid.
+---@param scroll_value number? Scrollbar position to keep.
+---@return string formspec
 function sbz_api.creative_pump_fs(player, liquid_list, selected_liquid, flow, is_open, scroll_value)
     local BUTTONS_PER_ROW = 7
 
@@ -215,13 +242,15 @@ function sbz_api.creative_pump_fs(player, liquid_list, selected_liquid, flow, is
 
     -- construct an image for the fluid visible through the pipe window
     local fluid_fs_part
-    local tile = liquid_def.tiles[1] or ""
-    if "table" == type(tile) then
-        if tile.animation then
-            tile = ("[combine:%dx%d:0,0=%s"):format(tile_px, tile_px, tile.name)
-        else
-            tile = tile.name
-        end
+    local tile_def = liquid_def.tiles[1] or ""
+    ---@type string
+    local tile
+    if type(tile_def) == "string" then
+        tile = tile_def
+    elseif tile_def.animation then
+        tile = ("[combine:%dx%d:0,0=%s"):format(tile_px, tile_px, tile_def.name)
+    else
+        tile = tile_def.name
     end
     tile = sbz_api.escape_texture_modifier(tile)
 
@@ -267,8 +296,9 @@ function sbz_api.creative_pump_fs(player, liquid_list, selected_liquid, flow, is
     -- find theme border styling; fallback to hardcoded if not found
     local border_colors = "#ffffffc0"
     local border_widths = -2
-    if player and sbz_ui.get_theme_box_border then
-        local box_border = sbz_ui.get_theme_box_border(player)
+    local theme_player = player and core.get_player_by_name(player:get_player_name())
+    if theme_player and sbz_ui.get_theme_box_border then
+        local box_border = sbz_ui.get_theme_box_border(theme_player)
         if box_border then
             border_colors = box_border.color
             border_widths = box_border.width

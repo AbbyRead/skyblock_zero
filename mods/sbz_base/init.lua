@@ -1,6 +1,7 @@
 local S = core.get_translator("sbz_base")
 
 ---@diagnostic disable-next-line: lowercase-global
+---@class sbz_api
 sbz_api = {
     version = 48,
     is_version_dev = true,
@@ -121,7 +122,7 @@ hypertext[0,0;14.8,4.8;_;
 <tag name=url color=cyan hovercolor=blue>
 If you have any bug reports or suggestions for Skyblock Zero, or want to talk about it with other people, you may reach out to these places:
 
-<b>Codeberg</b>: <action name=codeberg url=https://codeberg.org/skyblock_zero/skyblock_zero><url>https://codeberg.org/skyblock_zero/skyblock_zero</url></action> <- prefered place to make bug reports
+<b>Codeberg</b>: <action name=codeberg url=https://codeberg.org/skyblock_zero/skyblock_zero><url>https://codeberg.org/skyblock_zero/skyblock_zero</url></action> <- preferred place to make bug reports
 <b>Discord</b>: <action name=dc url=https://discord.gg/kHPbzrfcJ4><url>https://discord.gg/kHPbzrfcJ4</url></action>
 <b>ContentDB</b>: <action name=cdb url=https://content.luanti.org/packages/zanderdev/skyblock_zero/><url>https://content.luanti.org/packages/zanderdev/skyblock_zero/</url></action>
 ]
@@ -131,8 +132,12 @@ container_end[]
     end,
 })
 
----@param key_last boolean
----@diagnostic disable-next-line: duplicate-set-field
+---Call `f` for every entry of `t`; a truthy return value replaces the entry.
+---@generic T: table
+---@param t T
+---@param f fun(a: any, b: any): any? Receives `(key, value)`, or `(value, key)` when `key_last` is true.
+---@param key_last boolean?
+---@return T t The same table.
 sbz_api.for_each = function(t, f, key_last)
     for k, v in pairs(t) do
         local ret
@@ -163,13 +168,16 @@ function iterate_around_pos(pos, func, include_self)
     if include_self then func(pos, vector.zero()) end
 end
 
-local vzero = vector.zero()
+local v_zero = vector.zero()
+---@param pos vector
+---@param func fun(pos: vector, dir: vector) `dir` is shared between calls and must not be modified.
+---@param include_self boolean? Also call `func(pos, vector.zero())`.
 function sbz_api.iterate_around_pos_nocopy(pos, func, include_self) -- for small optimizations where you know that the vector wont get changed
     for i = 0, 5 do
         local dir = wallmounted_to_dir[i]
         func(pos + dir, dir)
     end
-    if include_self then func(pos, vzero) end
+    if include_self then func(pos, v_zero) end
 end
 
 function iterate_around_radius(pos, func, rad)
@@ -235,10 +243,10 @@ core.register_chatcommand("core", {
 -- sound play override for fakeplayer safety
 local old_sound_play = core.sound_play
 ---@param spec core.SimpleSoundSpec
----@param parameters? core.SoundParamter
+---@param parameters? core.SoundParameter
 ---@param ephemeral? false
 ---@return core.SoundID
----@overload fun(spec: core.SimpleSoundSpec, parameters: core.SoundParamter, ephemeral: true)
+---@overload fun(spec: core.SimpleSoundSpec, parameters: core.SoundParameter, ephemeral: true)
 local function sound_play(spec, parameters, ephemeral)
     if parameters and parameters.object and type(parameters.object) == "table" then
         if type(parameters.object.get_pos) == "function" then parameters.pos = parameters.object:get_pos() end
@@ -250,6 +258,7 @@ end
 core.sound_play = sound_play
 
 -- bgm stuffs
+---@type table<string, core.SoundID> Player name -> handle of the playing background track.
 local handles = {}
 
 sbz_api.bgm_handles = handles
@@ -273,6 +282,7 @@ core.register_chatcommand("bgm_volume", {
     end,
 })
 
+---@param player core.PlayerRef
 sbz_api.reset_skybox = function(player)
     -- disable the sun, moon, clouds, stars and sky
     player:set_sky({
@@ -340,8 +350,8 @@ core.register_on_joinplayer(function(player)
 
     player_monoids.step_up_mode:add_change(player, "floaty") -- non-jank block jump physics/logic
 
-    local pinfo = core.get_player_information(player:get_player_name())
-    if pinfo and pinfo.protocol_version < 44 then -- 44 = 5.9.0
+    local player_info = core.get_player_information(player:get_player_name())
+    if player_info and player_info.protocol_version < 44 then -- 44 = 5.9.0
         -- <b>bold</b> of me to be using hypertext haha
         core.show_formspec(
             player:get_player_name(),
@@ -434,6 +444,8 @@ sbz_api.is_air = is_air
 -- Feed dropped item entities overlapping the node cell at pos to insert_fn,
 -- which must return the leftover stack (or nil if it took everything).
 -- Leftovers are dropped back at a nearby air spot so nothing is lost.
+---@param pos vector
+---@param insert_fn fun(stack: core.ItemStack): core.ItemStack?
 function sbz_api.collect_dropped_items(pos, insert_fn)
     local padding = 0.05
     local min_pos = vector.subtract(pos, 0.5 + padding)
@@ -459,6 +471,8 @@ end
 -- Use this for on_place functions if you want the pointed node's on_rightclick to take precedence,
 -- like it is the case when placing a normal node that has no on_place definition.
 -- (Should be used if you don't do something with the under node, e.g. when only placing a node above.)
+---@param on_place sbz_api.OnPlace
+---@return sbz_api.OnPlace
 function sbz_api.on_place_precedence(on_place)
     return function(...)
         local itemstack, placer, pointed_thing = ...
@@ -478,10 +492,17 @@ function sbz_api.on_place_precedence(on_place)
     end
 end
 
+---@param x number
+---@param min number
+---@param max number
+---@return number
 function sbz_api.clamp(x, min, max)
     return math.max(math.min(x, max), min)
 end
 
+---@generic T: table
+---@param t T
+---@return T t The same table.
 function sbz_api.make_immutable(t)
     for k, v in pairs(t) do
         if type(v) == "table" then
@@ -505,6 +526,8 @@ end
     https://github.com/mt-mods/technic/blob/379bedc20d7ab11c758afa52d5916b23dced5354/technic/helpers.lua#L102 to line 107
 ]]
 
+---@param pos vector
+---@return core.Node.get
 function sbz_api.get_or_load_node(pos)
     local node = core.get_node_or_nil(pos)
     if node then return node end
@@ -558,6 +581,13 @@ function table.override(x, y)
     return x
 end
 
+---Collect the non-empty results of `filtering_function` for every node within a cube around `start_pos`, excluding it.
+---A single return value is stored as-is, several are stored as a list.
+---@param start_pos vector
+---@param radius integer
+---@param filtering_function fun(pos: vector): table? `pos` is reused between calls.
+---@param break_after_one_result boolean?
+---@return table[]
 sbz_api.filter_node_neighbors = function(start_pos, radius, filtering_function, break_after_one_result)
     local returning = {}
     local pos = vector.new()
@@ -584,6 +614,11 @@ sbz_api.filter_node_neighbors = function(start_pos, radius, filtering_function, 
 end
 
 -- for funny_air
+---Line of sight that sees through air and `transparent` nodes.
+---@param p1 vector
+---@param p2 vector
+---@param iters integer? Recursion depth, internal.
+---@return boolean
 function sbz_api.line_of_sight(p1, p2, iters)
     iters = iters or 0
     if iters > 128 then
@@ -597,15 +632,21 @@ function sbz_api.line_of_sight(p1, p2, iters)
     if ndef.air or (ndef.groups and ndef.groups.transparent and ndef.groups.transparent >= 1) then
         -- we need to somehow advance pos to like the next node..
         -- p1 -> pos -> p2
-        -- yeah i dont knoww, oh wait vector.direction is that isnt it?
+        -- Yeah I don't know, oh wait vector.direction is that isn't it?
         local dir = vector.direction(p1, p2)
-        local newpos = pos + dir
-        return sbz_api.line_of_sight(newpos, p2, iters + 1)
+        local new_pos = pos + dir
+        return sbz_api.line_of_sight(new_pos, p2, iters + 1)
     else
         return false
     end
 end
 
+---Punch an object; non-players and hitters without a player are damaged directly by armor group.
+---@param target core.ObjectRef
+---@param hitter core.ObjectRef?
+---@param time_from_last_punch number?
+---@param tool_caps core.ToolCapabilities
+---@param dir vector?
 function sbz_api.punch(target, hitter, time_from_last_punch, tool_caps, dir)
     if (target:is_player()) and hitter ~= nil and not hitter.is_fake_player then
         target:punch(hitter, time_from_last_punch, tool_caps, dir)
@@ -616,9 +657,9 @@ function sbz_api.punch(target, hitter, time_from_last_punch, tool_caps, dir)
         time_from_last_punch = time_from_last_punch or 0
         local damage = 0
         local armor_groups = target:get_armor_groups()
-        for group, gdamage in pairs(tool_caps.damage_groups or {}) do
+        for group, group_damage in pairs(tool_caps.damage_groups or {}) do
             damage = damage
-                + gdamage
+                + group_damage
                     * sbz_api.clamp(time_from_last_punch / (tool_caps.full_punch_interval or 0), 0, 1)
                     * ((armor_groups[group] or 0) / 100)
         end
@@ -647,6 +688,8 @@ local function fibonacci_sphere_points(samples)
     return points
 end
 
+---Damage and push objects and play the sound of an explosion.
+---@param ctx sbz_api.ExplosionCtx
 sbz_api._start_explosion = function(ctx)
     local MAX_ENTITIES = 9 -- finely tuned by means of divine revelation
     local entity_count = 0
@@ -735,9 +778,13 @@ end
 
 --- Async is todo, and it wont be true async, just the function would be delayed, useful for something like a detonator
 ---@param pos vector
----@param power number
----@param r number
----@param async boolean
+---@param r number Radius.
+---@param power number Damage budget along each ray; compared against the nodes' `explody` group.
+---@param async boolean? Delay the explosion with `delay_if_laggy`.
+---@param owner string? Player name checked for protection. Default "".
+---@param extra_damage number? Default `power`.
+---@param knockback_strength number? Default 2.5.
+---@param sound boolean? Play the explosion sound.
 sbz_api.explode = function(pos, r, power, async, owner, extra_damage, knockback_strength, sound)
     local total_rays = math.min(math.pi * r * r, 3000)
 
@@ -766,6 +813,10 @@ sbz_api.explode = function(pos, r, power, async, owner, extra_damage, knockback_
     end
 end
 
+---Make a tool recharge from the battery it is used on.
+---@param charge_per_1_wear number Power per wear point.
+---@param after fun(stack: core.ItemStack, user: core.ObjectRef?, pointed: core.PointedThing)? Called after recharging.
+---@return sbz_api.OnPlace
 sbz_api.on_place_recharge = function(charge_per_1_wear, after)
     return function(stack, user, pointed)
         if pointed.type ~= "node" then return end
@@ -781,7 +832,8 @@ sbz_api.on_place_recharge = function(charge_per_1_wear, after)
             return
         end
 
-        if user and user:is_player() and user:get_player_control().sneak then
+        local player = user and core.get_player_by_name(user:get_player_name())
+        if player and player:get_player_control().sneak then
             -- pointed node is a battery and user is sneaking
             -- => don't recharge, display UI
             local def = core.registered_nodes[target_node_name]
@@ -796,14 +848,14 @@ sbz_api.on_place_recharge = function(charge_per_1_wear, after)
 
         local wear = stack:get_wear()
         -- wear repaired = min(wear calculation (may return bigger than wear), the entire wear)
-        -- ok this is confusing i knoww, but just remember that wear_repaired is subtracted
+        -- ok this is confusing I know, but just remember that wear_repaired is subtracted
         local wear_repaired = math.min(math.floor(targets_power / charge_per_1_wear), wear)
         targets_power = targets_power - (wear_repaired * charge_per_1_wear)
         local target_def = core.registered_nodes[target_node_name]
 
         target_meta:set_int("power", targets_power)
         if sbz_api.battery_power_changed then sbz_api.battery_power_changed(target, targets_power) end
-        target_def.action(target, target_node_name, target_meta, 0, wear_repaired * charge_per_1_wear)
+        target_def.action(target, target_node, target_meta, 0, wear_repaired * charge_per_1_wear)
 
         stack:set_wear((wear - wear_repaired))
         if after then after(stack, user, pointed) end
@@ -811,6 +863,9 @@ sbz_api.on_place_recharge = function(charge_per_1_wear, after)
     end
 end
 
+---@param charge_per_1_wear number Power per wear point.
+---@param after fun(stack: core.ItemStack)? Called after recharging.
+---@return fun(stack: core.ItemStack, usable_power: number): core.ItemStack, number
 sbz_api.powertool_charge = function(charge_per_1_wear, after)
     ---@return core.ItemStack, number
     return function(stack, usable_power)
@@ -825,12 +880,16 @@ sbz_api.powertool_charge = function(charge_per_1_wear, after)
     end
 end
 
+---@param armor_groups core.Groups.armor
+---@return boolean
 function sbz_api.can_move_object(armor_groups)
     if armor_groups.no_move then return false end
     if armor_groups.immortal and not armor_groups.can_move then return false end
     return true
 end
 
+---@param placer core.ObjectRef
+---@return vector
 function sbz_api.get_pos_with_eye_height(placer)
     local p = placer:get_pos()
     if not placer.is_fake_player then p.y = p.y + (placer:get_properties().eye_height or 0) end
@@ -843,6 +902,8 @@ function sbz_api.clock_ms()
     return os.clock() * 1000
 end
 
+---@param name string
+---@param f fun()
 function sbz_api.benchmark(name, f)
     local t0 = os.clock()
     f()

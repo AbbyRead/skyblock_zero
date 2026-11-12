@@ -19,11 +19,11 @@ function sbz_api.register_fluid_cell(name, def, source_name, cell_color)
             itemstack:take_item()
             core.sound_play({ name = "mix_water_place", gain = 0.5 })
             if itemstack:is_empty() then return ItemStack(empty_cell) end
-            local inv = user:get_inventory()
-            if inv:room_for_item("main", empty_cell) then
+            local inv = user and user:get_inventory()
+            if inv and inv:room_for_item("main", empty_cell) then
                 inv:add_item("main", empty_cell)
             else
-                core.add_item(user:get_pos(), empty_cell)
+                core.add_item(user and user:get_pos() or pos, empty_cell)
             end
             return itemstack
         end

@@ -69,7 +69,7 @@ sbz_api.move_node = function(A, B)
     for _, v in pairs(sbz_api.all_caches) do
         local expires = v.expire_on_jump_or_move
         if expires then
-            v.data = {}
+            v.cache.data = {}
             v.timer = 0
         end
     end

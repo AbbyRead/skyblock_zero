@@ -1,5 +1,6 @@
 local S = core.get_translator("sbz_base")
-sbz_api.disabled_areas_hud = {} -- t[name] = status
+---@type table<string, boolean> Player name -> true when the HUD is disabled.
+sbz_api.disabled_areas_hud = {}
 
 core.register_chatcommand("toggle_areas_hud", {
     description = S(

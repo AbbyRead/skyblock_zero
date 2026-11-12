@@ -177,7 +177,7 @@ listring[current_player;main]listring[context;src]listring[current_player;main]l
         else
             meta:set_string("infotext", "Working...")
 
-            local src = inv:get_list("src")
+            local src = inv:get_list("src") or {}
             local crafts, success, slot = sbz_api.recipe.resolve_craft_raw_single(src, "centrifuging", true)
             if not success then
                 meta:set_string("infotext", "Invalid/no recipe")

@@ -201,13 +201,13 @@ core.register_lbm({
     run_at_every_load = true,
     action = function(pos, node, dtime_s)
         local _ = sbz_api.get_or_load_node(pos)
-        local ents = core.get_objects_inside_radius(pos, 0.5)
-        if #ents == 0 then
+        local entities = core.get_objects_inside_radius(pos, 0.5)
+        if #entities == 0 then
             core.add_entity(pos, "sbz_meteorites:gravitational_attractor_entity")
-        elseif #ents > 1 then
-            for _, v in ipairs(ents) do
-                local luaent = v:get_luaentity()
-                if luaent and luaent.name == "sbz_meteorites:gravitational_attractor_entity" then v:remove() end
+        elseif #entities > 1 then
+            for _, v in ipairs(entities) do
+                local luaentity = v:get_luaentity()
+                if luaentity and luaentity.name == "sbz_meteorites:gravitational_attractor_entity" then v:remove() end
             end
             core.add_entity(pos, "sbz_meteorites:gravitational_attractor_entity")
         end

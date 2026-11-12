@@ -1,5 +1,6 @@
 local modpath = core.get_modpath("sbz_power")
 
+---@class sbz_power
 sbz_power = {} -- todo: migrate the codebase over to sbz_power.*
 
 ---@param def core.NodeDef
@@ -44,9 +45,9 @@ function sbz_api.add_tube_support(def)
             local old_after_dig = def.after_dig_node or function() end
 
             function def.after_place_node(...)
-                local retval = { old_after_place(...) }
+                local ret_val = { old_after_place(...) }
                 pipeworks.after_place(...)
-                return retval[1]
+                return ret_val[1]
             end
 
             function def.after_dig_node(...)
@@ -58,6 +59,10 @@ function sbz_api.add_tube_support(def)
     return def --just in case
 end
 
+---Recursively merge `overwrites` into `original`.
+---@param original table
+---@param overwrites table
+---@return table original
 local function overwrite(original, overwrites)
     for k, v in pairs(overwrites) do
         if type(overwrites[k]) == "table" and type(original[k]) == "table" then
@@ -69,6 +74,9 @@ local function overwrite(original, overwrites)
     return original
 end
 
+---Register a node that consumes power.
+---@param name string
+---@param def core.NodeDef
 function sbz_api.register_machine(name, def)
     def.groups = def.groups or {}
 
@@ -79,16 +87,17 @@ function sbz_api.register_machine(name, def)
 
     sbz_api.add_tube_support(def)
     if not def.control_action_raw then
-        if def.power_needed then
-            local old_action = def.action
+        local power_needed = def.power_needed
+        if power_needed then
+            local old_action = def.action or function() end
             function def.action(pos, node, meta, supply, demand)
-                if (demand + def.power_needed) > supply then
-                    meta:set_string("infotext", "Not enough power, needs: " .. def.power_needed)
-                    return def.power_needed
+                if (demand + power_needed) > supply then
+                    meta:set_string("infotext", "Not enough power, needs: " .. power_needed)
+                    return power_needed
                 else
                     local power_consumed = old_action(pos, node, meta, supply, demand)
                         or def.idle_consume
-                        or def.power_needed
+                        or power_needed
                     meta:set_string("infotext", ("Running (%s)"):format(sbz_api.format_power(power_consumed)))
 
                     return power_consumed
@@ -97,11 +106,11 @@ function sbz_api.register_machine(name, def)
         end
 
         if def.action_interval then
-            local old_action = def.action
+            local old_action = def.action or function() end
             function def.action(pos, node, meta, supply, demand)
                 local count = meta:get_int("count") + 1
                 if count >= def.action_interval then
-                    meta:set_int("power_consumed", old_action(pos, node, meta, supply, demand))
+                    meta:set_int("power_consumed", old_action(pos, node, meta, supply, demand) or 0)
                     meta:set_int("count", 0)
                 else
                     meta:set_int("count", count + 1)
@@ -110,9 +119,10 @@ function sbz_api.register_machine(name, def)
             end
         end
         if def.autostate then
-            local old_action = def.action
+            local old_action = def.action or function() end
             function def.action(pos, node, meta, supply, demand)
                 local power_output, overwrite_decision = old_action(pos, node, meta, supply, demand)
+                power_output = power_output or 0
                 if overwrite_decision ~= nil then
                     if overwrite_decision == true then
                         sbz_api.turn_on(pos)
@@ -133,6 +143,9 @@ function sbz_api.register_machine(name, def)
     core.register_node(name, def)
 end
 
+---Register a node that generates power. `def.groups` is required.
+---@param name string
+---@param def core.NodeDef
 function sbz_api.register_generator(name, def)
     def.groups.sbz_machine = 1
     def.groups.sbz_generator = 1
@@ -147,10 +160,11 @@ function sbz_api.register_generator(name, def)
         end
         def.disallow_pipeworks = true
     else -- not just a static solar panel but also something that like.. yeah
-        local old_action = def.action
+        local old_action = def.action or function() end
         def.action = function(pos, node, meta, ...)
             if meta:get_int("count") <= 0 then
                 local power_generated, no_restart_count = old_action(pos, node, meta, ...)
+                power_generated = power_generated or 0
                 meta:set_int("power_generated", power_generated)
                 if not no_restart_count then meta:set_int("count", def.action_interval or 0) end
                 -- autostate :D
@@ -172,6 +186,11 @@ function sbz_api.register_generator(name, def)
     core.register_node(name, def)
 end
 
+---@param name string
+---@param def core.NodeDef
+---@param on_def core.NodeDef
+---@param off_def core.NodeDef?
+---@param func fun(name: string, def: core.NodeDef)
 local function register_stateful_internal(name, def, on_def, off_def, func)
     local name_off = name .. "_off"
     local name_on = name .. "_on"
@@ -187,14 +206,28 @@ local function register_stateful_internal(name, def, on_def, off_def, func)
     core.register_alias(name, name_off)
 end
 
+---Register `name_on` and `name_off` machines plus an alias `name` -> `name_off`.
+---@param name string
+---@param def core.NodeDef Shared by both states.
+---@param on_def core.NodeDef Overrides for the on state.
+---@param off_def core.NodeDef? Overrides for the off state.
 function sbz_api.register_stateful_machine(name, def, on_def, off_def)
     register_stateful_internal(name, def, on_def, off_def, sbz_api.register_machine)
 end
 
+---@param name string
+---@param def core.NodeDef
+---@param on_def core.NodeDef
+---@param off_def core.NodeDef?
 function sbz_api.register_stateful_generator(name, def, on_def, off_def)
     register_stateful_internal(name, def, on_def, off_def, sbz_api.register_generator)
 end
 
+---Like `register_stateful_machine` for plain nodes.
+---@param name string
+---@param def core.NodeDef
+---@param on_def core.NodeDef
+---@param off_def core.NodeDef?
 function sbz_api.register_stateful(name, def, on_def, off_def)
     register_stateful_internal(name, def, on_def, off_def, core.register_node)
 end
@@ -202,10 +235,14 @@ end
 local ndef = core.registered_nodes
 -- easier manipulating of stateful machines
 
+---@param nodename string
+---@return boolean
 local function is_stateful(nodename)
     return string.sub(nodename, -3) == "_on" or string.sub(nodename, -4) == "_off"
 end
 
+---Swap a stateful node to its `_off` variant and run `on_turn_off`.
+---@param pos vector
 function sbz_api.turn_off(pos)
     local node = core.get_node(pos)
     local nodename = node.name
@@ -218,6 +255,8 @@ function sbz_api.turn_off(pos)
     if ndef_nodename and ndef_nodename.on_turn_off then ndef_nodename.on_turn_off(pos) end
 end
 
+---Swap a stateful node to its `_on` variant and run `on_turn_on`.
+---@param pos vector
 function sbz_api.turn_on(pos)
     local node = core.get_node(pos)
     local nodename = node.name
@@ -230,12 +269,17 @@ function sbz_api.turn_on(pos)
     if ndef_nodename and ndef_nodename.on_turn_on then ndef_nodename.on_turn_on(pos) end
 end
 
+---Turn off and keep off (`force_off`) until `force_turn_on`.
+---@param pos vector
+---@param meta core.NodeMetaRef
 function sbz_api.force_turn_off(pos, meta)
     sbz_api.turn_off(pos)
     meta:set_int("force_off", 1)
     if sbz_api.battery_force_changed then sbz_api.battery_force_changed(pos, true) end
 end
 
+---@param pos vector
+---@param meta core.NodeMetaRef
 function sbz_api.force_turn_on(pos, meta)
     --    if string.find(sbz_api.get_or_load_node(pos).name, "connector") ~= nil then -- i know, bad fix, i should create a group and all that, but it works so shush
     sbz_api.turn_on(pos)
@@ -244,10 +288,15 @@ function sbz_api.force_turn_on(pos, meta)
     if sbz_api.battery_force_changed then sbz_api.battery_force_changed(pos, false) end
 end
 
+---@param pos vector
+---@return boolean
 function sbz_api.is_machine(pos)
     return core.get_item_group(core.get_node(pos).name, "sbz_machine") == 1
 end
 
+---False when forced off.
+---@param pos vector
+---@return boolean
 function sbz_api.is_on(pos)
     local nodename = sbz_api.get_or_load_node(pos).name
     local meta = core.get_meta(pos)
@@ -255,6 +304,9 @@ function sbz_api.is_on(pos)
     return string.sub(nodename, -3) == "_on"
 end
 
+---@param name string Node name.
+---@param meta core.NodeMetaRef
+---@return boolean
 function sbz_api.is_on_by_name_and_meta(name, meta)
     if meta:get_int("force_off") == 1 then return false end
     return string.sub(name, -3) == "_on"

@@ -45,12 +45,12 @@ do
         local string = file:read()
         io.close(file)
         if string ~= nil then
-            local savetable = core.deserialize(string) --[[@as playereffects.SaveData?]]
-            if savetable then
-                playereffects.inactive_effects = savetable.inactive_effects
+            local save_table = core.deserialize(string) --[[@as playereffects.SaveData?]]
+            if save_table then
+                playereffects.inactive_effects = save_table.inactive_effects
                 core.log("verbose", "[playereffects] playereffects.mt successfully read.")
                 core.log("verbose", "[playereffects] inactive_effects = " .. dump(playereffects.inactive_effects))
-                playereffects.last_effect_id = savetable.last_effect_id
+                playereffects.last_effect_id = save_table.last_effect_id
                 core.log("verbose", "[playereffects] last_effect_id = " .. dump(playereffects.last_effect_id))
             else
                 core.log("error", "[playereffects] could not parse playereffects.mt")
@@ -118,11 +118,11 @@ function playereffects.apply_effect_type(effect_type_id, duration, player, repea
         return false
     end
 
-    local playername = player:get_player_name()
+    local player_name = player:get_player_name()
     local groups = playereffects.effect_types[effect_type_id].groups
     for k, v in pairs(groups) do
         if string.sub(v, 1, #"cancel_") == "cancel_" then
-            playereffects.cancel_effect_group(string.sub(v, #"cancel_" + 1), playername)
+            playereffects.cancel_effect_group(string.sub(v, #"cancel_" + 1), player_name)
         end
     end
     playereffects.cancel_effect_type(effect_type_id, true, player:get_player_name())
@@ -136,7 +136,7 @@ function playereffects.apply_effect_type(effect_type_id, duration, player, repea
                 "[playereffects] Attempt to apply effect type "
                     .. effect_type_id
                     .. " to player "
-                    .. playername
+                    .. player_name
                     .. " failed!"
             )
             return false
@@ -149,8 +149,8 @@ function playereffects.apply_effect_type(effect_type_id, duration, player, repea
     local smallest_hudpos
     local biggest_hudpos = -1
     local free_hudpos
-    if playereffects.hudinfos[playername] == nil then playereffects.hudinfos[playername] = {} end
-    local hudinfos = playereffects.hudinfos[playername]
+    if playereffects.hudinfos[player_name] == nil then playereffects.hudinfos[player_name] = {} end
+    local hudinfos = playereffects.hudinfos[player_name]
     for effect_id, hudinfo in pairs(hudinfos) do
         local hudpos = hudinfo.pos
         if hudpos > biggest_hudpos then biggest_hudpos = hudpos end
@@ -183,13 +183,13 @@ function playereffects.apply_effect_type(effect_type_id, duration, player, repea
             icon_id = icon_id,
             pos = free_hudpos,
         }
-        playereffects.hudinfos[playername][effect_id] = hudinfo
+        playereffects.hudinfos[player_name][effect_id] = hudinfo
     else
         text_id, icon_id = nil, nil
     end
 
     local effect = {
-        playername = playername,
+        playername = player_name,
         effect_id = effect_id,
         effect_type_id = effect_type_id,
         start_time = start_time,
@@ -252,10 +252,10 @@ function playereffects.cancel_effect_group(groupname, playername)
     local effects = playereffects.get_player_effects(playername)
     for e = 1, #effects do
         local effect = effects[e]
-        local thesegroups = playereffects.effect_types[effect.effect_type_id].groups
+        local these_groups = playereffects.effect_types[effect.effect_type_id].groups
         local delete = false
-        for g = 1, #thesegroups do
-            if thesegroups[g] == groupname then
+        for g = 1, #these_groups do
+            if these_groups[g] == groupname then
                 playereffects.cancel_effect(effect.effect_id)
                 break
             end
@@ -311,13 +311,13 @@ end
 --[=[ Saving all data to file ]=]
 function playereffects.save_to_file()
     local save_time = os.time()
-    local savetable = {}
+    local save_table = {}
     local inactive_effects = {}
-    for id, effecttable in pairs(playereffects.inactive_effects) do
+    for id, effect_table in pairs(playereffects.inactive_effects) do
         local playername = id
         if inactive_effects[playername] == nil then inactive_effects[playername] = {} end
-        for i = 1, #effecttable do
-            table.insert(inactive_effects[playername], effecttable[i])
+        for i = 1, #effect_table do
+            table.insert(inactive_effects[playername], effect_table[i])
         end
     end
     for id, effect in pairs(playereffects.effects) do
@@ -343,15 +343,15 @@ function playereffects.save_to_file()
         table.insert(inactive_effects[effect.playername], new_effect)
     end
 
-    savetable.inactive_effects = inactive_effects
-    savetable.last_effect_id = playereffects.last_effect_id
+    save_table.inactive_effects = inactive_effects
+    save_table.last_effect_id = playereffects.last_effect_id
 
-    local savestring = core.serialize(savetable)
+    local save_string = core.serialize(save_table)
 
     local filepath = core.get_worldpath() .. "/playereffects.mt"
     local file = io.open(filepath, "w")
     if file then
-        file:write(savestring)
+        file:write(save_string)
         io.close(file)
         core.log("info", "[playereffects] Wrote playereffects data into " .. filepath .. ".")
     else

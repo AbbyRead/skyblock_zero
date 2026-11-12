@@ -112,7 +112,7 @@ sbz_api.recipe.register_craft_type({
     type = "phlogiston_fusing",
     description = S("Phlogiston Fusing"),
     icon = "phlogiston_fuser_off.png",
-    single = 1,
+    single = true,
 })
 
 core.register_craftitem("sbz_resources:phlogiston", {

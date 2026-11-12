@@ -18,9 +18,9 @@ jumpdrive.simulate_jump = function(pos, player, show_marker)
     local radius = jumpdrive.get_radius(pos)
     local distance = vector.distance(pos, targetPos)
 
-    local playername = meta:get_string("owner")
+    local player_name = meta:get_string("owner")
 
-    if player ~= nil then playername = player:get_player_name() end
+    if player ~= nil then player_name = player:get_player_name() end
 
     local radius_vector = { x = radius, y = radius, z = radius }
     local source_pos1 = vector.subtract(pos, radius_vector)
@@ -55,8 +55,8 @@ jumpdrive.simulate_jump = function(pos, player, show_marker)
     local success = true
 
     local blacklisted_pos_list = core.find_nodes_in_area(source_pos1, source_pos2, jumpdrive.blacklist)
-    local _, nodepos = next(blacklisted_pos_list)
-    if nodepos then return false, S("Error: Can't jump node @ ") .. core.pos_to_string(nodepos) end
+    local _, node_pos = next(blacklisted_pos_list)
+    if node_pos then return false, S("Error: Can't jump node @ ") .. core.pos_to_string(node_pos) end
 
     if core.find_node_near(targetPos, radius, "vacuum:vacuum", true) then
         msg = S("Warning: Jump-target is in vacuum!")
@@ -66,11 +66,11 @@ jumpdrive.simulate_jump = function(pos, player, show_marker)
         return false, S("Error: Jump-target is in uncharted area!")
     end
 
-    if jumpdrive.is_area_protected(source_pos1, source_pos2, playername) then
+    if jumpdrive.is_area_protected(source_pos1, source_pos2, player_name) then
         return false, S("Error: Jump-source is protected!")
     end
 
-    if jumpdrive.is_area_protected(target_pos1, target_pos2, playername) then
+    if jumpdrive.is_area_protected(target_pos1, target_pos2, player_name) then
         return false, S("Error: Jump-target is protected!")
     end
 
@@ -82,7 +82,7 @@ jumpdrive.simulate_jump = function(pos, player, show_marker)
     end
 
     -- check preflight conditions
-    local preflight_result = jumpdrive.preflight_check(pos, targetPos, radius, playername)
+    local preflight_result = jumpdrive.preflight_check(pos, targetPos, radius, player_name)
 
     if not preflight_result.success then
         -- check failed in customization
@@ -92,13 +92,13 @@ jumpdrive.simulate_jump = function(pos, player, show_marker)
     end
 
     local power_req = jumpdrive.calculate_power(radius, distance)
-    local powerstorage = meta:get_int("power")
+    local power_storage = meta:get_int("power")
     -- now... attempt to get power from network
-    local usable_power = powerstorage
+    local usable_power = power_storage
     local used_network = false
-    if powerstorage < power_req then
+    if power_storage < power_req then
         used_network = true
-        usable_power = math.min(power_req, powerstorage + (0.25 * sbz_api.get_power_from_batteries(pos)))
+        usable_power = math.min(power_req, power_storage + (0.25 * sbz_api.get_power_from_batteries(pos)))
     end
 
     if usable_power < power_req then
@@ -107,23 +107,23 @@ jumpdrive.simulate_jump = function(pos, player, show_marker)
             msg = S("Error: Not enough power: required: @1, power storage: @2,"
                 .. " power from batteries (25% efficiency, so actual power use is 4x of this): @3",
                 sbz_api.format_power(power_req),
-                sbz_api.format_power(powerstorage),
-                sbz_api.format_power(usable_power - powerstorage)
+                sbz_api.format_power(power_storage),
+                sbz_api.format_power(usable_power - power_storage)
             )
         else
             msg = S("Error: Not enough power: required: @1, power storage: @2",
                 sbz_api.format_power(power_req),
-                sbz_api.format_power(powerstorage)
+                sbz_api.format_power(power_storage)
             )
         end
         success = false
     elseif used_network and msg == nil then
         msg = S("Info: Has to use @1 from your batteries. (25% efficiency)",
-            sbz_api.format_power((usable_power - powerstorage) * 4)
+            sbz_api.format_power((usable_power - power_storage) * 4)
         )
     end
 
-    return success, msg, used_network, (usable_power - powerstorage) * 4
+    return success, msg, used_network, (usable_power - power_storage) * 4
 end
 
 -- execute jump
@@ -145,12 +145,12 @@ jumpdrive.execute_jump = function(pos, player)
     local success, msg, used_network, used_power = jumpdrive.simulate_jump(pos, player, false)
     if not success then return false, msg end
     if used_network then
-        local powerstorage = meta:get_int("power")
-        sbz_api.drain_power_from_batteries(pos, used_power)
-        meta:set_int("power", math.max(0, powerstorage - power_req - used_power))
+        local power_storage = meta:get_int("power")
+        sbz_api.drain_power_from_batteries(pos, used_power or 0)
+        meta:set_int("power", math.max(0, power_storage - power_req - used_power))
     else
-        local powerstorage = meta:get_int("power")
-        meta:set_int("power", math.max(0, powerstorage - power_req))
+        local power_storage = meta:get_int("power")
+        meta:set_int("power", math.max(0, power_storage - power_req))
     end
 
     local t0 = core.get_us_time()

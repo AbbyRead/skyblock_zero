@@ -36,16 +36,16 @@ core.register_entity("sbz_resources:warp_crystal_entity", {
         self.object:remove()
     end,
     ---@param self sbz.OwnedEntity
-    on_step = function(self, dtime, moveresult)
-        if moveresult.collides then
+    on_step = function(self, dtime, move_result)
+        if move_result.collides then
             local player = core.get_player_by_name(self.owner)
             if player and player:is_valid() then
-                for k, v in pairs(moveresult.collisions) do
+                for k, v in pairs(move_result.collisions) do
                     if v.type == "object" and sbz_api.can_move_object(v.object:get_armor_groups()) then
-                        local objpos = v.object:get_pos()
-                        local playerpos = player:get_pos()
-                        player:set_pos(objpos)
-                        v.object:set_pos(playerpos)
+                        local obj_pos = v.object:get_pos()
+                        local player_pos = player:get_pos()
+                        player:set_pos(obj_pos)
+                        v.object:set_pos(player_pos)
                         self.object:remove()
                         return
                     end
@@ -194,8 +194,8 @@ core.register_entity("sbz_resources:shock_crystal_entity", {
         zap(self.object, self.owner)
     end,
     ---@param self sbz.OwnedEntity
-    on_step = function(self, dtime, moveresult)
-        if moveresult.collides then
+    on_step = function(self, dtime, move_result)
+        if move_result.collides then
             zap(self.object, self.owner)
         end
     end,
