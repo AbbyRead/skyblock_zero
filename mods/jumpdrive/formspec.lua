@@ -1,43 +1,128 @@
-local inv_offset = 0
-local inv_width = 8
+local function calculateLayout(window_w, window_h, columns, rows, component_w, component_h, column_gap, row_gap, margin)
+    -- Calculate total layout dimensions
+    local total_w = columns * component_w + (columns - 1) * column_gap + 2 * margin
+    local total_h = rows * component_h + (rows - 1) * row_gap + 2 * margin
 
-local player_inv_fs = "list[current_player;main;0," .. 4.5 + inv_offset .. ";8,4;]"
+    -- Scale down only when necessary
+    local scale = math.min(1, window_w / total_w, window_h / total_h)
+
+    -- Center the layout
+    local offset_x = (window_w - total_w * scale) / 2
+    local offset_y = (window_h - total_h * scale) / 2
+
+    local elements = {}
+
+    for row = 0, rows - 1 do
+        for col = 0, columns - 1 do
+            local x = offset_x + (margin + col * (component_w + column_gap)) * scale
+            local y = offset_y + (margin + row * (component_h + row_gap)) * scale
+
+            table.insert(elements, {
+                x = x,
+                y = y,
+                width = component_w * scale,
+                height = component_h * scale,
+            })
+        end
+    end
+
+    return elements, total_w * scale
+end
 
 jumpdrive.update_formspec = function(meta)
-    local formspec = "size["
-        .. inv_width
-        .. ","
-        .. 2 + inv_offset
-        .. ";]"
-        .. "field[0.3,0.5;2,1;x;X;"
-        .. meta:get_int("x")
-        .. "]"
-        .. "field[2.3,0.5;2,1;y;Y;"
-        .. meta:get_int("y")
-        .. "]"
-        .. "field[4.3,0.5;2,1;z;Z;"
-        .. meta:get_int("z")
-        .. "]"
-        .. "field[6.3,0.5;2,1;radius;Radius;"
-        .. meta:get_int("radius")
-        .. "]"
-        .. "button_exit[0,1;2,1;jump;Jump]"
-        .. "button_exit[2,1;2,1;show;Show]"
-        .. "button_exit[4,1;2,1;save;Save]"
-        .. "button[6,1;2,1;reset;Reset]" -- ..
+    local formspec_w = 9
+    local formspec_h = 4.5
 
-    --		"button[0,2;4,1;write_book;Write to book]" ..
-    --		"button[4,2;4,1;read_book;Read from bookmark]" -- ..
+    local layout = calculateLayout(formspec_w, formspec_h, 4, 2, 1.5, 1, 0.5, 1, 0.5)
 
-    -- main inventory for fuel and books
-    --		"list[context;main;0,3.25;8,1;]" ..
+    local fields = {
+        {
+            name = "x",
+            label = "X",
+            default = meta:get_int("x"),
+        },
+        {
+            name = "y",
+            label = "Y",
+            default = meta:get_int("y"),
+        },
+        {
+            name = "z",
+            label = "Z",
+            default = meta:get_int("z"),
+        },
+        {
+            name = "radius",
+            label = "Radius",
+            default = meta:get_int("radius"),
+        },
+    }
 
-    -- player inventory
-    --		player_inv_fs ..
+    -- Define buttons
+    local buttons = {
+        {
+            type = "button_exit",
+            name = "jump",
+            label = "Jump",
+        },
+        {
+            type = "button_exit",
+            name = "show",
+            label = "Show",
+        },
+        {
+            type = "button_exit",
+            name = "save",
+            label = "Save",
+        },
+        {
+            type = "button",
+            name = "reset",
+            label = "Reset",
+        },
+    }
 
-    -- listring stuff
-    --		"listring[context;main]" ..
-    --		"listring[current_player;main]" ..
+    local elements = {
+        formspec_version = 11,
+        {
+            type = "size",
+            w = formspec_w,
+            h = formspec_h,
+        },
+    }
+
+    -- Add input fields
+    for i, field in ipairs(fields) do
+        local pos = layout[i]
+
+        table.insert(elements, {
+            type = "field",
+            name = field.name,
+            label = field.label,
+            default = field.default,
+            x = pos.x,
+            y = pos.y,
+            w = pos.width,
+            h = pos.height,
+        })
+    end
+
+    -- Add buttons
+    for i, button in ipairs(buttons) do
+        local pos = layout[#fields + i]
+
+        table.insert(elements, {
+            type = button.type,
+            name = button.name,
+            label = button.label,
+            x = pos.x,
+            y = pos.y,
+            w = pos.width,
+            h = pos.height,
+        })
+    end
+
+    local formspec = formspec_ast.ast_to_formspec(elements)
 
     meta:set_string("formspec", formspec)
 end

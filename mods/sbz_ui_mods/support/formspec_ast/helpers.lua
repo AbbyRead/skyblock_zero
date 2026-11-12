@@ -16,7 +16,7 @@ function formspec_ast.interpret(spec, custom_handlers)
     return formspec_ast.ast_to_formspec(ast --[[@as formspec_ast.Tree]])
 end
 
-local function walk_inner(tree, container_elems)
+local function walk_inner(tree, container_elements)
     -- Use two tables to store values so that a new table doesn't have to be
     -- created every time a container is entered
     local parent_trees = {}
@@ -26,7 +26,7 @@ local function walk_inner(tree, container_elems)
     local i = 0
     return function()
         -- If the previously yielded element has children
-        if i > 0 and container_elems[tree[i].type] then
+        if i > 0 and container_elements[tree[i].type] then
             -- Save the parent element and the next index
             parent_idx = parent_idx + 1
             parent_trees[parent_idx] = tree
@@ -63,10 +63,10 @@ end
 
 -- Returns an iterator over all nodes in a formspec AST, including ones in
 -- containers.
-local default_container_elems = {container = true, scroll_container = true}
+local default_container_elements = {container = true, scroll_container = true}
 ---@param provided_container_elms? table<string, true>
 function formspec_ast.walk(tree, provided_container_elms)
-    return walk_inner(tree, provided_container_elms or default_container_elems)
+    return walk_inner(tree, provided_container_elms or default_container_elements)
 end
 
 -- Similar to formspec_ast.walk(), however only returns nodes which have a type
@@ -104,9 +104,9 @@ function formspec_ast.get_elements_by_name(tree, name)
 end
 
 -- Offsets all elements in an element list.
-function formspec_ast.apply_offset(elems, x, y)
+function formspec_ast.apply_offset(elements, x, y)
     x, y = x or 0, y or 0
-    for _, elem in ipairs(elems) do
+    for _, elem in ipairs(elements) do
         if type(elem.x) == 'number' and type(elem.y) == 'number' then
             elem.x = elem.x + x
             elem.y = elem.y + y
