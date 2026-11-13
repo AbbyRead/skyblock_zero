@@ -41,6 +41,10 @@ Type of element, can be "compass", "hotbar" (46 *), "image",
 ]]
 ---@field  type "image"
 --[[
+Deprecated alias of `type` (since 5.9.0); older engines only know this name.
+]]
+---@field hud_elem_type? string
+--[[
 Not yet used, but should contain a description of what the HUD element
 represents.
 ]]

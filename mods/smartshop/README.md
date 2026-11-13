@@ -4,7 +4,7 @@ Currently synchronized with commit a3ae95b531bb90620cac1a05b4bf114bbae6e159 from
 
 See `COPYRIGHT.md` for up-to-date copyright information. README contents below is preserved from the original mod.
 
-smartshop redo mod for minetest.
+smartshop redo mod for Minetest Game
 
 based on the original smartshop mod by AiTechEye
 

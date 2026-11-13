@@ -18,18 +18,3 @@
 ---@field hypertext string|nil Lazily filled
 
 ---@class sbz_ui
----@field get_theme_name fun(player: PlayerRef): string Raw stored theme name; "" when unset (use `get_theme_id` for the theme actually in use)
----@field migrate_theme_names fun(player: PlayerRef) Moves a saved theme choice and its settings from renamed theme ids to the current ids (see `renamed_themes` in player_theme.lua); idempotent, runs on join
----@field get_theme_id fun(player: PlayerRef): string Registered id of the theme in use: the stored name, or `default_theme` when unset or no longer registered
----@field get_theme fun(player: PlayerRef): ThemeDef Chosen theme, or the default when unset or no longer registered
----@field get_theme_config fun(player: PlayerRef, raw_config?: boolean): ThemeConfig Saved config validated against the theme's settings (invalid, stale or unknown entries fall back to defaults); a private copy. `raw_config` skips resolving colors, protocol_version and setting fragments
----@field invalidate_theme_cache fun(player: PlayerRef) Drops the cached theme state of a player. Needed only after changing a theme table in place; stored theme name/config changes are detected on their own and leaving players are cleared automatically
----@field get_slot_icon_texture fun(player: PlayerRef, texture: string): string `texture` tinted with the theme's `slot_icon_color`; unchanged when the theme has none
----@field get_theme_colors fun(player: PlayerRef): table<string, ColorString> A private copy
----@field get_theme_color fun(player: PlayerRef, key: string): ColorString|nil One resolved theme color without copying the table
----@field get_theme_list_colors fun(player: PlayerRef): string[] A private copy of the theme's `list_colors` as plain color strings (hue applied); empty when the theme has none
----@field get_theme_box_border fun(player: PlayerRef): ThemeBoxBorder|nil
----@field prepend_from_theme fun(theme: ThemeDef, config: ThemeConfig): string Builds the full formspec_prepend[] string for a theme and config (`config` may be nil)
----@field update_theme fun(player: PlayerRef): string Rebuilds and applies the player's formspec_prepend[]; returns it
----@field get_theme_background fun(player: PlayerRef): string Background image path with `@@KEY` substituted. Themes without a background fall back to the default theme, then to the first theme that has one (with that theme's own config); "" if none has
----@field get_hypertext_prepend fun(player: PlayerRef, theme?: ThemeDef, config?: ThemeConfig): string Theme tags for standalone hypertext[] strings; with neither `theme` nor `config`, uses the player's own theme (cached)

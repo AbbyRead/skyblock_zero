@@ -17,7 +17,7 @@ function controls.register_on_release(callback)
 	table.insert(controls.registered_on_release, callback)
 end
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
 	local name = player:get_player_name()
 	controls.players[name] = {}
 	for key in pairs(player:get_player_control()) do
@@ -25,13 +25,13 @@ minetest.register_on_joinplayer(function(player)
 	end
 end)
 
-minetest.register_on_leaveplayer(function(player)
+core.register_on_leaveplayer(function(player)
 	local name = player:get_player_name()
 	controls.players[name] = nil
 end)
 
 local function update_player_controls(player, player_controls)
-	local time_now = minetest.get_us_time()
+	local time_now = core.get_us_time()
 	for key, pressed in pairs(player:get_player_control()) do
 		if player_controls[key] then
 			if pressed and not player_controls[key][1] then
@@ -53,8 +53,8 @@ local function update_player_controls(player, player_controls)
 	end
 end
 
-minetest.register_globalstep(function()
-	for _, player in pairs(minetest.get_connected_players()) do
+core.register_globalstep(function()
+	for _, player in pairs(core.get_connected_players()) do
 		local name = player:get_player_name()
 		if controls.players[name] then
 			update_player_controls(player, controls.players[name])
@@ -62,6 +62,6 @@ minetest.register_globalstep(function()
 	end
 end)
 
-if minetest.settings:get_bool("controls_enable_debug", false) then
-	dofile(minetest.get_modpath("controls") .. "/debug.lua")
+if core.settings:get_bool("controls_enable_debug", false) then
+	dofile(core.get_modpath("controls") .. "/debug.lua")
 end

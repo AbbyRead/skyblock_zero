@@ -5,6 +5,7 @@ local DEFAULT_GRID_SIZE = 3
 local MATCH_ALL_AMOUNT = -1
 
 -- Private state shared between the crafting_* files; not public API.
+---@type sbz_ui.CraftingInternal
 sbz_ui._crafting = { initialized = false }
 local internal = sbz_ui._crafting
 
@@ -18,7 +19,11 @@ sbz_ui.MATCH_ALL_AMOUNT = MATCH_ALL_AMOUNT -- `amount` meaning "as many as possi
 -- Per-item limits use ItemStack:get_stack_max() instead.
 sbz_ui.DEFAULT_STACK_MAX = tonumber(core.settings:get("default_stack_max")) or 256
 
+---Recipes producing/consuming each item name
+---@type { recipe: table<string, UiCraftRecipe[]>, usage: table<string, UiCraftRecipe[]> }
 sbz_ui.crafts_for = { usage = {}, recipe = {} }
+---Sorted list of all listable item names
+---@type string[]
 sbz_ui.items_list = {}
 
 -- Canonical recipes: the main way(s) to get an output. Matched by output plus ingredient multiset.
@@ -63,6 +68,7 @@ function sbz_ui.tag_canonical_craft(def)
     canonical_keys[craft_key(def.output, def.recipe or def.items)] = true
 end
 
+---@param options UiCraftRecipe | table
 function sbz_ui.register_craft(options)
     if not options.output then return end
 
@@ -125,15 +131,20 @@ function sbz_ui.register_craft(options)
     end
 end
 
+---@param output string
+---@return UiCraftRecipe[]|nil
 function sbz_ui.get_recipe_list(output)
     assert(type(output) == "string")
     return sbz_ui.crafts_for.recipe[output]
 end
 
+---@param output string
+---@return UiCraftRecipe[]|nil
 function sbz_ui.get_usage_list(output)
     return sbz_ui.crafts_for.usage[output]
 end
 
+---@return string[]
 function sbz_ui.get_registered_outputs()
     local outputs = {}
     for item_name, _ in pairs(sbz_ui.crafts_for.recipe) do

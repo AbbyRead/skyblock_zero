@@ -76,39 +76,39 @@ end
 local getters = {
 	-- TODO there's other setting types, but i don't use them and no-one else uses this mod
 	int = function(full_name, default, params)
-		return tonumber(minetest.settings:get(full_name)) or tonumber(default)
+		return tonumber(core.settings:get(full_name)) or tonumber(default)
 	end,
 	string = function(full_name, default, params)
-		return minetest.settings:get(full_name) or default
+		return core.settings:get(full_name) or default
 	end,
 	bool = function(full_name, default, params)
-		return minetest.settings:get_bool(full_name, minetest.is_yes(default))
+		return core.settings:get_bool(full_name, core.is_yes(default))
 	end,
 	float = function(full_name, default, params)
-		return tonumber(minetest.settings:get(full_name)) or tonumber(default)
+		return tonumber(core.settings:get(full_name)) or tonumber(default)
 	end,
 	enum = function(full_name, default, params)
-		return minetest.settings:get(full_name) or default
+		return core.settings:get(full_name) or default
 	end,
 	path = function(full_name, default, params)
-		return minetest.settings:get(full_name) or default or ""
+		return core.settings:get(full_name) or default or ""
 	end,
 	filepath = function(full_name, default, params)
-		return minetest.settings:get(full_name) or default or ""
+		return core.settings:get(full_name) or default or ""
 	end,
 	key = function(full_name, default, params)
-		return minetest.settings:get(full_name) or default
+		return core.settings:get(full_name) or default
 	end,
 	flags = function(full_name, default, params)
-		return (minetest.settings:get(full_name) or default):split()
+		return (core.settings:get(full_name) or default):split()
 	end,
 	v3f = function(full_name, default, params)
-		return minetest.string_to_pos(minetest.settings:get(full_name) or default)
+		return core.string_to_pos(core.settings:get(full_name) or default)
 	end,
 }
 
 return function(modname)
-	local modpath = minetest.get_modpath(modname)
+	local modpath = core.get_modpath(modname)
 	local settingtypes_lines = get_lines_from_file(modpath .. DIR_DELIM .. "settingtypes.txt")
 
 	if not settingtypes_lines then

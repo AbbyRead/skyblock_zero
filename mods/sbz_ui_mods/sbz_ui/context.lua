@@ -19,6 +19,9 @@ local function new_context(player_name)
     }
 end
 
+---Created lazily with defaults on first call; never nil. Only call for connected players
+---@param player PlayerRef
+---@return PlayerUIState
 function sbz_ui.get_context(player)
     local player_name = player:get_player_name()
     local ctx = contexts[player_name]
@@ -29,6 +32,8 @@ function sbz_ui.get_context(player)
     return ctx
 end
 
+---Redraws the player's inventory form
+---@param player PlayerRef
 function sbz_ui.refresh(player)
     sbz_ui.form:set_as_inventory_for(player, sbz_ui.get_context(player))
 end
@@ -60,6 +65,10 @@ function sbz_ui.show_error(player, text)
     end)
 end
 
+---The one page transition path: clears the notice, runs `on_leave` / `on_enter` when the page differs (an unknown page falls back to `sbz_ui.default`). Does not redraw: use inside `on_event` handlers that return true
+---@param player PlayerRef
+---@param ctx PlayerUIState
+---@param page string
 function sbz_ui.change_page(player, ctx, page)
     assert(type(page) == "string", "sbz_ui.change_page: page must be a string")
     if not sbz_ui.pages[page] then
@@ -77,6 +86,9 @@ function sbz_ui.change_page(player, ctx, page)
     if new_def and new_def.on_enter then new_def.on_enter(player, ctx, from) end
 end
 
+---`change_page` plus a redraw, for use outside `on_event` handlers
+---@param player PlayerRef
+---@param page string
 function sbz_ui.set_page(player, page)
     sbz_ui.change_page(player, sbz_ui.get_context(player), page)
     sbz_ui.refresh(player)

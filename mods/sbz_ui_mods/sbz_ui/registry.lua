@@ -4,7 +4,9 @@ local DEFAULT_CRAFT_DISPLAY_SIZE = 3
 
 -- Pages and tab buttons
 
+---@type table<string, PageDef>
 sbz_ui.pages = {}
+---@type ButtonDef[]
 sbz_ui.buttons = {}
 sbz_ui.default = "craft"
 
@@ -35,6 +37,9 @@ local function check_button(what, def, complete)
     assert(def.condition == nil or type(def.condition) == "function", what .. ": condition must be a function or nil")
 end
 
+---Registers an inventory page; asserts the name is unused and `def.build` is a function
+---@param name string
+---@param def PageDef
 function sbz_ui.register_page(name, def)
     local what = "Cannot register page"
     assert(type(name) == "string", what .. ": name must be a string")
@@ -44,6 +49,9 @@ function sbz_ui.register_page(name, def)
     sbz_ui.pages[name] = def
 end
 
+---Merges the supplied fields into an already registered page; asserts it exists and any fields are valid
+---@param name string
+---@param redef table
 function sbz_ui.override_page(name, redef)
     local what = "Cannot override page"
     assert(type(name) == "string", what .. ": name must be a string")
@@ -55,6 +63,9 @@ function sbz_ui.override_page(name, redef)
     for key, value in pairs(redef) do def[key] = value end
 end
 
+---Registers a tab button; without `def.action`, a click opens the page of the same name. Asserts the name is unused
+---@param name string
+---@param def ButtonDef
 function sbz_ui.register_button(name, def)
     local what = "Cannot register button"
     assert(type(name) == "string", what .. ": name must be a string")
@@ -66,6 +77,9 @@ function sbz_ui.register_button(name, def)
     table.insert(sbz_ui.buttons, def)
 end
 
+---Merges the supplied fields into an already registered button; asserts it exists and any fields are valid
+---@param name string
+---@param redef table
 function sbz_ui.override_button(name, redef)
     local what = "Cannot override button"
     assert(type(name) == "string", what .. ": name must be a string")
@@ -79,8 +93,13 @@ end
 
 -- Settings screens
 
+---Registered settings form tabs, in display order
+---@type SettingsScreenDef[]
 sbz_ui.settings_screens = {}
 
+---Registers a tab; appended when `pos` is omitted
+---@param def SettingsScreenDef
+---@param pos? integer
 function sbz_ui.register_player_settings_screen(def, pos)
     assert(type(def.name) == "string", "Cannot register settings screen: missing name or not string")
     assert(type(def.display_name) == "string", "Cannot register settings screen: missing display_name")
@@ -90,7 +109,10 @@ end
 
 -- Craft types and crafting tools
 
+---@type table<string, CraftTypeDef>
 sbz_ui.registered_craft_types = {}
+---Item name set of tools usable for each craft type
+---@type table<string, table<string, boolean>>
 sbz_ui.registered_crafting_tools = {}
 
 local craft_type_defaults = {
@@ -100,25 +122,34 @@ local craft_type_defaults = {
     uses_crafting_grid = false,
 }
 
+---Fills in defaults for an incomplete/unregistered craft type
+---@param name string
+---@param options sbz_ui.CraftTypeOptions
+---@return CraftTypeDef
 function sbz_ui.craft_type_defaults(name, options)
     if not options.description then options.description = name end
     setmetatable(options, { __index = craft_type_defaults })
-    return options
+    -- The metatable supplies the remaining required fields
+    return options --[[@as CraftTypeDef]]
 end
 
+---@param name string
+---@param options sbz_ui.CraftTypeOptions
 function sbz_ui.register_craft_type(name, options)
-    options = sbz_ui.craft_type_defaults(name, options)
-    assert(type(options.description) == "string")
-    assert(type(options.icon) == "string")
-    assert(type(options.width) == "number")
-    assert(type(options.height) == "number")
-    if options.dynamic_display_size then assert(type(options.dynamic_display_size) == "function") end
+    local def = sbz_ui.craft_type_defaults(name, options)
+    assert(type(def.description) == "string")
+    assert(type(def.icon) == "string")
+    assert(type(def.width) == "number")
+    assert(type(def.height) == "number")
+    if def.dynamic_display_size then assert(type(def.dynamic_display_size) == "function") end
 
-    sbz_ui.registered_craft_types[name] = options
+    sbz_ui.registered_craft_types[name] = def
 
     sbz_ui.registered_crafting_tools[name] = sbz_ui.registered_crafting_tools[name] or {}
 end
 
+---@param type_name string
+---@param item_name string
 function sbz_ui.register_crafting_tool(type_name, item_name)
     assert(type(type_name) == "string")
     assert(type(item_name) == "string")
@@ -134,14 +165,20 @@ end
 
 -- Crafting callbacks
 
+---Run once, after recipes/categories finish building
+---@type fun()[]
 sbz_ui.initialized_callbacks = {}
+---Run each time a craft is registered
+---@type fun(item_name: string, craft: UiCraftRecipe)[]
 sbz_ui.craft_registered_callbacks = {}
 
+---@param callback fun()
 function sbz_ui.register_on_initialized(callback)
     assert(type(callback) == "function")
     table.insert(sbz_ui.initialized_callbacks, callback)
 end
 
+---@param callback fun(item_name: string, craft: UiCraftRecipe)
 function sbz_ui.register_on_craft_registered(callback)
     assert(type(callback) == "function")
     table.insert(sbz_ui.craft_registered_callbacks, callback)

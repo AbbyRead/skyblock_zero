@@ -216,7 +216,7 @@ do -- Item Void recipe scope
     local amount = 1
     local MB = "sbz_resources:matter_blob"
     local BT = "pipeworks:tube_1" -- ("Basic Tube" in-game)
-    local MA = "sbz_resources:matter_annihilator"
+    local MA = "group:annihilator_ingredient"
     core.register_craft({
         output = Item_Void .. " " .. tostring(amount),
         recipe = {

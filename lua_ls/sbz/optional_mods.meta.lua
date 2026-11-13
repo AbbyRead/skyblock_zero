@@ -84,3 +84,8 @@ dbg = {}
 ---@class default
 ---@field node_sound_wood_defaults fun(): NodeDef.sounds
 default = {}
+
+---Optional `playersettings` mod; shape taken from how sbz_ui registers settings.
+---@class playersettings
+---@field register fun(name: string, def: { type: "boolean"|"number"|"string", shortdesc: string, longdesc?: string, default: boolean|number|string, afterchange?: fun(player_name: string, old: any, new: any), values?: string })
+playersettings = {}

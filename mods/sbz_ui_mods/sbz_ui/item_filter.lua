@@ -37,6 +37,8 @@ function sbz_ui.get_item_description(name)
 end
 
 -- Groups hidden by the `hide_groups_ifempty` setting, mapped to the one category that still shows them
+---Groups hidden by `hide_groups_ifempty`, each mapped to the one category that still shows it
+---@type table<string, string>
 sbz_ui.hidden_group_home = { sub_block = "sub_blocks" }
 
 ---@param player PlayerRef
@@ -56,7 +58,7 @@ local function build_filtered_items(player, ctx, filter)
         and not core.is_creative_enabled(player_name)
     then
         fprefilter = function(name)
-            return sbz_ui.get_recipe_list(name)
+            return sbz_ui.get_recipe_list(name) ~= nil
         end
     end
 
@@ -217,11 +219,18 @@ local function apply_filter(player, ctx, filter)
     ctx.filter = filter
 end
 
+---Re-runs the item filter/sort; call `refresh` afterwards to redraw
+---@param player PlayerRef|nil
+---@param filter string
 function sbz_ui.apply_filter(player, filter)
     if not player then return end
     apply_filter(player, sbz_ui.get_context(player), filter)
 end
 
+---Sets the search filter across all categories; call from `on_event` and return true
+---@param player PlayerRef
+---@param ctx PlayerUIState
+---@param text string
 function sbz_ui.set_filter(player, ctx, text)
     sbz_ui.play_click(player:get_player_name())
     ctx.category = "most"
@@ -229,6 +238,9 @@ function sbz_ui.set_filter(player, ctx, text)
     ctx.form.searchbox = text
 end
 
+---Whether an item definition should appear in the browser at all
+---@param def table
+---@return boolean
 function sbz_ui.is_itemdef_listable(def)
     return (not def.groups.not_in_creative_inventory or def.groups.not_in_creative_inventory == 0)
         and has_description(def)

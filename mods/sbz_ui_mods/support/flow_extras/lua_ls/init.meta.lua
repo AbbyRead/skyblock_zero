@@ -11,7 +11,7 @@
 ---Any flow element. flow's own definitions are authoritative.
 ---@alias FlowTree flow.Node
 
----@alias FlowAlign "auto"|"start"|"end"|"centre"|"fill"|"center"
+---@alias FlowAlign flow.Align
 
 ---@module '../../flow/init.lua'
 ---@module "../tools/search.lua"

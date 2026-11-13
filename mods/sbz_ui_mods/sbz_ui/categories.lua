@@ -1,6 +1,14 @@
+---Category definitions, keyed by name
+---@type table<string, RegisteredCategoryDef>
 sbz_ui.registered_categories = {}
+---Item name set belonging to each category
+---@type table<string, table<string, boolean>>
 sbz_ui.registered_category_items = {}
+---Categories in display/sort order
+---@type CategoryListEntry[]
 sbz_ui.category_list = {}
+---Sorted item name list per category
+---@type table<string, string[]>
 sbz_ui.category_items_sorted = {}
 
 -- Set by category_rules.lua once categorization has run
@@ -86,6 +94,7 @@ local function rebuild_category_sorted(category_name)
     sbz_ui.category_items_sorted[category_name] = list
 end
 
+---Rebuilds every entry in `category_items_sorted`
 function sbz_ui.build_category_sorted_lists()
     for category_name in pairs(sbz_ui.registered_category_items) do
         rebuild_category_sorted(category_name)
@@ -101,15 +110,25 @@ local function set_field(category_name, key, value)
     update_category_list()
 end
 
+---@param category_name string
+---@param symbol string
 function sbz_ui.set_category_symbol(category_name, symbol) set_field(category_name, "symbol", symbol) end
+---@param category_name string
+---@param label string
 function sbz_ui.set_category_label(category_name, label) set_field(category_name, "label", label) end
+---@param category_name string
+---@param description string
 function sbz_ui.set_category_description(category_name, description)
     set_field(category_name, "description", description)
 end
+---@param category_name string
+---@param index number
 function sbz_ui.set_category_index(category_name, index) set_field(category_name, "index", index) end
 
 local CONFIG_FIELDS = { "symbol", "label", "description", "index", "condition" }
 
+---@param category_name string
+---@param config CategoryDef|nil
 function sbz_ui.register_category(category_name, config)
     config = config or {}
     ensure_category_exists(category_name)
@@ -121,6 +140,7 @@ function sbz_ui.register_category(category_name, config)
     if config.items then sbz_ui.add_category_items(category_name, config.items) end
 end
 
+---@param category_name string
 function sbz_ui.remove_category(category_name)
     sbz_ui.registered_categories[category_name] = nil
     sbz_ui.registered_category_items[category_name] = nil
@@ -204,6 +224,8 @@ end
 -- directly on an item definition.
 
 ---Before categorization runs this is a tag; afterwards it adds to the category directly.
+---@param category_name string
+---@param items string[]
 function sbz_ui.add_category_items(category_name, items)
     ensure_category_exists(category_name)
     local direct = sbz_ui.categories_initialized
@@ -220,10 +242,14 @@ function sbz_ui.add_category_items(category_name, items)
     if direct then rebuild_category_sorted(category_name) end
 end
 
+---@param category_name string
+---@param item string
 function sbz_ui.add_category_item(category_name, item)
     sbz_ui.add_category_items(category_name, { item })
 end
 
+---@param category_name string
+---@param item string
 function sbz_ui.remove_category_item(category_name, item)
     local items = sbz_ui.registered_category_items[category_name]
     if not items then return end
@@ -231,6 +257,7 @@ function sbz_ui.remove_category_item(category_name, item)
     rebuild_category_sorted(category_name)
 end
 
+---Every category containing `item`
 ---@param item string
 ---@return string[] categories
 function sbz_ui.find_categories(item)
@@ -242,6 +269,8 @@ function sbz_ui.find_categories(item)
 end
 
 ---Returns an arbitrary one when the item is in several categories.
+---@param item string
+---@return string|nil
 function sbz_ui.find_category(item)
     return sbz_ui.find_categories(item)[1]
 end

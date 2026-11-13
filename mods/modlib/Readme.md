@@ -1,6 +1,8 @@
 # ![Logo](logo.svg) Modding Library (`modlib`)
 
-Multipurpose Minetest Modding Library
+Multipurpose Luanti Modding Library
+
+This is a hard fork for Skyblock Zero, based off of commit 1db601e9e1fe8f168e1d860fdfe14e2a2bb7f3e1. See official upstream source code here: https://github.com/appgurueu/modlib
 
 ## At a glance
 

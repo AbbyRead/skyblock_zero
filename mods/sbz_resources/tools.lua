@@ -6,7 +6,7 @@ core.register_craftitem("sbz_resources:matter_annihilator", {
     description = S("Matter Annihilator"),
     inventory_image = "matter_annihilator.png",
 
-    groups = { core_drop_multi = 1 },
+    groups = { core_drop_multi = 1, annihilator_ingredient = 1 },
     tool_capabilities = {
         full_punch_interval = 2.5,
         damage_groups = { matter = 2 },
@@ -30,6 +30,9 @@ core.register_craftitem("sbz_resources:matter_annihilator", {
         punch_use_air = { name = "mix_short_fwip", gain = 0.2, pitch = 1.5 },
     },
 })
+
+-- Craft guide icon for the group; without this it shows the alphabetically first member (the dwarf orb)
+sbz_ui.registered_group_items.annihilator_ingredient = "sbz_resources:matter_annihilator"
 
 do -- Matter Annihilator recipe scope
     local Matter_Annihilator = "sbz_resources:matter_annihilator"
@@ -120,7 +123,7 @@ core.register_craftitem("sbz_resources:robotic_arm", {
 
 do -- Robotic Arm recipe scope
     local Robotic_Arm = "sbz_resources:robotic_arm"
-    local MA = "sbz_resources:matter_annihilator"
+    local MA = "group:annihilator_ingredient"
     local II = "sbz_chem:iron_ingot"
     local RM = "sbz_resources:reinforced_matter"
     local EC = "sbz_resources:emittrium_circuit"

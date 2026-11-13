@@ -135,7 +135,7 @@ local function stack_button(size, item, replacement)
         item_name = displayitem,
         label = show_is_group and "G" or "",
         tooltip = tooltip ~= "" and tooltip or nil,
-        on_event = function(player, ctx) return sbz_ui.on_item_click(player, ctx, selectitem) end,
+        on_event = function(player, ctx) return sbz_ui.on_item_click(player, ctx --[[@as PlayerUIState]], selectitem) end,
     }
     if not replacement then return button end
 

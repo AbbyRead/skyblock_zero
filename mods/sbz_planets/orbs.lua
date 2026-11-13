@@ -10,6 +10,7 @@ core.register_craftitem("sbz_planets:dwarf_orb", {
     description = S("Dwarf Orb"),
     inventory_image = "dwarf_orb.png",
     info_extra = S("Used as a crafting replacement for matter annihilators, found naturally in dwarf planets"),
+    groups = { annihilator_ingredient = 1 },
 })
 
 do -- Dwarf Orb multiply recipe scope

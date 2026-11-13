@@ -11,7 +11,7 @@ local UNSELECTED_SCALE = 0.8 -- Size of a category button that is not the active
 
 ---Clicking a tab button either displays the corresponding page or invokes an effect or state.
 ---@param player PlayerRef
----@param ctx flow.Context
+---@param ctx PlayerUIState
 ---@param def ButtonDef
 ---@return boolean redraw
 local function on_tab_click(player, ctx, def)
@@ -64,7 +64,7 @@ local function tab_buttons(player, ctx, style)
                     h = style.btn_size,
                     texture_name = def.image,
                     tooltip = def.tooltip,
-                    on_event = function(p, c) return on_tab_click(p, c, def) end,
+                    on_event = function(p, c) return on_tab_click(p, c --[[@as PlayerUIState]], def) end,
                 }
             elseif not hide_disabled then
                 widgets[#widgets + 1] = gui.Image{
@@ -173,6 +173,10 @@ end
 ---When clicking an item from the Item Grid, it may only list a recipe in non-creative mode
 ---If in creative mode, it lists a recipe if the recipe pane is active;
 ---otherwise, it gives a full stack of items to the player's inventory (if not full).
+---@param player PlayerRef
+---@param ctx PlayerUIState
+---@param clicked_item string
+---@return boolean
 function sbz_ui.on_item_click(player, ctx, clicked_item)
     if clicked_item:sub(1, GROUP_PREFIX_LEN) == GROUP_PREFIX then
         sbz_ui.set_filter(player, ctx, clicked_item)
@@ -221,7 +225,7 @@ local function item_grid(ctx, style)
                 h = size,
                 item_name = name,
                 tooltip = tooltip,
-                on_event = function(p, c) return sbz_ui.on_item_click(p, c, name) end,
+                on_event = function(p, c) return sbz_ui.on_item_click(p, c --[[@as PlayerUIState]], name) end,
             }
         end
     end
@@ -369,6 +373,7 @@ local function search_controls(player, ctx, style)
     }
 end
 
+---Builders for the item browser column and the tab strip; item_browser.lua composes them.
 sbz_ui.browser = {
     tab_buttons = tab_buttons,
     categories = categories,

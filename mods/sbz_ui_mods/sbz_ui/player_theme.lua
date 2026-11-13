@@ -185,10 +185,16 @@ local FONT_TYPES = {
     "field", "pwdfield", "textarea", "tabheader", "textlist",
 }
 
+---Raw stored theme name; "" when unset (use `get_theme_id` for the theme actually in use)
+---@param player PlayerRef
+---@return string
 function sbz_ui.get_theme_name(player)
     return player:get_meta():get_string("theme_name")
 end
 
+---Registered id of the theme in use: the stored name, or `default_theme` when unset or no longer registered
+---@param player PlayerRef
+---@return string
 function sbz_ui.get_theme_id(player)
     local name = sbz_ui.get_theme_name(player)
 
@@ -197,6 +203,9 @@ function sbz_ui.get_theme_id(player)
     return sbz_ui.default_theme
 end
 
+---Chosen theme, or the default when unset or no longer registered
+---@param player PlayerRef
+---@return ThemeDef
 function sbz_ui.get_theme(player)
     return sbz_ui.theme_data[sbz_ui.get_theme_id(player)]
 end
@@ -209,7 +218,7 @@ end
 ---@param saved string
 ---@return ThemeConfig
 local function parse_config(theme, saved)
-    local stored = saved ~= "" and core.deserialize(saved, true) or nil
+    local stored = saved ~= "" and core.deserialize(saved, true) --[[@as ThemeConfig?]] or nil
     if type(stored) ~= "table" then stored = {} end
 
     local config = {}
@@ -314,6 +323,8 @@ local function snapshot(player)
     return snap
 end
 
+---Drops the cached theme state of a player. Needed only after changing a theme table in place; stored theme name/config changes are detected on their own and leaving players are cleared automatically
+---@param player PlayerRef
 function sbz_ui.invalidate_theme_cache(player)
     local player_name = player:get_player_name()
     snapshots[player_name] = nil
@@ -334,23 +345,39 @@ local function shallow_copy(t)
     return copy
 end
 
+---Saved config validated against the theme's settings (invalid, stale or unknown entries fall back to defaults); a private copy. `raw_config` skips resolving colors, protocol_version and setting fragments
+---@param player PlayerRef
+---@param raw_config? boolean
+---@return ThemeConfig
 function sbz_ui.get_theme_config(player, raw_config)
     local snap = snapshot(player)
     return table.copy(raw_config and snap.raw or snap.config)
 end
 
+---A private copy
+---@param player PlayerRef
+---@return table<string, ColorString>
 function sbz_ui.get_theme_colors(player)
     return shallow_copy(snapshot(player).colors)
 end
 
+---One resolved theme color without copying the table
+---@param player PlayerRef
+---@param key string
+---@return ColorString|nil
 function sbz_ui.get_theme_color(player, key)
     return snapshot(player).colors[key]
 end
 
+---A private copy of the theme's `list_colors` as plain color strings (hue applied); empty when the theme has none
+---@param player PlayerRef
+---@return string[]
 function sbz_ui.get_theme_list_colors(player)
     return shallow_copy(snapshot(player).list_colors)
 end
 
+---@param player PlayerRef
+---@return ThemeBoxBorder|nil
 function sbz_ui.get_theme_box_border(player)
     local border = snapshot(player).box_border
     return border and shallow_copy(border)
@@ -377,6 +404,10 @@ local function add_button_styles(prepend, types, shared, states, variables, them
     end
 end
 
+---Builds the full formspec_prepend[] string for a theme and config (`config` may be nil)
+---@param theme ThemeDef
+---@param config ThemeConfig
+---@return string
 function sbz_ui.prepend_from_theme(theme, config)
     config = config or {}
 
@@ -470,6 +501,9 @@ function sbz_ui.prepend_from_theme(theme, config)
     return table.concat(prepend)
 end
 
+---Rebuilds and applies the player's formspec_prepend[]; returns it
+---@param player PlayerRef
+---@return string
 function sbz_ui.update_theme(player)
     local snap = snapshot(player)
     local prepend = sbz_ui.prepend_from_theme(snap.theme, snap.config)
@@ -479,6 +513,9 @@ function sbz_ui.update_theme(player)
     return prepend
 end
 
+---Background image path with `@@KEY` substituted. Themes without a background fall back to the default theme, then to the first theme that has one (with that theme's own config); "" if none has
+---@param player PlayerRef
+---@return string
 function sbz_ui.get_theme_background(player)
     local snap = snapshot(player)
 
@@ -503,6 +540,10 @@ function sbz_ui.get_theme_background(player)
     return ""
 end
 
+---`texture` tinted with the theme's `slot_icon_color`; unchanged when the theme has none
+---@param player PlayerRef
+---@param texture string
+---@return string
 function sbz_ui.get_slot_icon_texture(player, texture)
     local color = snapshot(player).slot_icon_color
 
@@ -539,6 +580,11 @@ end
 -- hypertext[] does not inherit anything from formspec_prepend[], so this is
 -- the only place theme tags are applied. Without `theme` and `config`, uses the
 -- player's own (cached).
+---Theme tags for standalone hypertext[] strings; with neither `theme` nor `config`, uses the player's own theme (cached)
+---@param player PlayerRef
+---@param theme? ThemeDef
+---@param config? ThemeConfig
+---@return string
 function sbz_ui.get_hypertext_prepend(player, theme, config)
     if theme == nil and config == nil then
         local snap = snapshot(player)
@@ -555,6 +601,8 @@ end
 -- Theme ids that were renamed: old id -> current id
 local renamed_themes = { builtin = "utilitarian" }
 
+---Moves a saved theme choice and its settings from renamed theme ids to the current ids (see `renamed_themes` in player_theme.lua); idempotent, runs on join
+---@param player PlayerRef
 function sbz_ui.migrate_theme_names(player)
     local meta = player:get_meta()
 

@@ -38,7 +38,7 @@ Additional fields specific to SBZ: original_pos, owner (player name, "" if none)
 ---@field total number Number of rays.
 ---@field ray_dirs vector[] Unit direction per ray.
 
----@class sbz_api.CraftType
+---@class sbz_api.CraftType: sbz_ui.CraftTypeOptions
 ---@field type string Unique name.
 ---@field description string?
 ---@field icon string? Texture of the machine.

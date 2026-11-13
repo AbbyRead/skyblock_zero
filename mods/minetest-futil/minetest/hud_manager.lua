@@ -41,13 +41,13 @@ function ManagedHud:is_enabled(player)
 	if value == nil then
 		return self._enabled_by_default
 	else
-		return minetest.is_yes(value)
+		return core.is_yes(value)
 	end
 end
 
 function ManagedHud:set_enabled(player, value)
 	local meta = player:get_meta()
-	if minetest.is_yes(value) then
+	if core.is_yes(value) then
 		meta:set_string(self._hud_enabled_key, "y")
 	else
 		meta:set_string(self._hud_enabled_key, "n")
@@ -151,8 +151,8 @@ end
 -- TODO refactor to use futil.register_globalstep for each hud, to allow use of catchup mechanics
 -- ... why would HUD updates need catchup mechanics?
 local elapsed_by_hud_name = {}
-minetest.register_globalstep(function(dtime)
-	local players = minetest.get_connected_players()
+core.register_globalstep(function(dtime)
+	local players = core.get_connected_players()
 	if #players == 0 then
 		return
 	end

@@ -40,8 +40,12 @@ local settings = {
     },
 }
 
+---Effective value: the player's stored choice, else the server default.
+---@param player PlayerRef|string|nil Player or player name; nil gives the server default
+---@param key string
+---@return boolean|number|string|nil value nil only for an unknown key
 function sbz_ui.get_setting(player, key)
-    local player_name = core.is_player(player) and player:get_player_name() or player
+    local player_name = core.is_player(player) and (player --[[@as PlayerRef]]):get_player_name() or player
     assert(player_name == nil or type(player_name) == "string")
     assert(type(key) == "string")
 
@@ -85,11 +89,17 @@ end
 local function on_setting_changed(player_name, old, new)
     if old == new then return end
     local player = core.get_player_by_name(player_name)
+    if not player then return end
     local ctx = sbz_ui.get_context(player)
     sbz_ui.apply_filter(player, ctx.form.searchbox or "")
     sbz_ui.refresh(player)
 end
 
+---Stores a player's choice and redraws their inventory when the effective value changed.
+---@param player PlayerRef
+---@param key string
+---@param value boolean|number|string
+---@return boolean changed
 function sbz_ui.set_setting(player, key, value)
     assert(settings[key], "Unknown setting: " .. tostring(key))
     local player_name = player:get_player_name()
@@ -128,13 +138,9 @@ core.register_chatcommand("ui_lite", {
 })
 
 local function register_playersettings()
-    -- Optional mod; read via _G so a missing mod yields nil
-    ---@diagnostic disable-next-line: undefined-field
-    local playersettings = _G.playersettings
-
     for key, def in pairs(settings) do
         playersettings.register("sbz_ui:" .. key, {
-            type = type(def.conf_value),
+            type = type(def.conf_value) --[[@as "boolean"|"number"|"string"]],
             shortdesc = S("Unified Inventory: @1", def.title),
             longdesc = def.desc,
             default = def.conf_value,

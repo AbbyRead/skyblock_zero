@@ -66,7 +66,7 @@ do -- Simple Matter Extractor recipe scope
     local Simple_Matter_Extractor = "sbz_power:simple_matter_extractor"
     local CD = "sbz_resources:core_dust"
     local MB = "sbz_resources:matter_blob"
-    local MA = "sbz_resources:matter_annihilator"
+    local MA = "group:annihilator_ingredient"
     core.register_craft({
         output = Simple_Matter_Extractor,
         recipe = {
@@ -147,7 +147,7 @@ sbz_api.register_machine("sbz_power:advanced_matter_extractor", {
 
 do -- Advanced Matter Extractor recipe scope
     local Advanced_Matter_Extractor = "sbz_power:advanced_matter_extractor"
-    local MA = "sbz_resources:matter_annihilator"
+    local MA = "group:annihilator_ingredient"
     local MB = "sbz_resources:matter_blob"
     local SM = "sbz_power:simple_matter_extractor"
     core.register_craft({

@@ -345,7 +345,10 @@ local function crafting_zone(player, style)
     }
 end
 
-local function build_trash_slot(player)
+---Trash slot with its label, for pages that place it themselves.
+---@param player PlayerRef
+---@return table widget
+function sbz_ui.trash_slot(player)
     return gui.VBox {
         spacing = 0,
 
@@ -464,7 +467,7 @@ sbz_ui.register_page("craft", {
             or core.is_creative_enabled(player_name)
             or core.get_player_privs(player_name).give
 
-        local trash_slot = trash_slot_enabled and build_trash_slot(player) or nil
+        local trash_slot = trash_slot_enabled and sbz_ui.trash_slot(player) or nil
 
         local refill_slot_enabled = core.is_creative_enabled(player_name)
         local refill_slot = refill_slot_enabled and build_refill_slot(player) or nil

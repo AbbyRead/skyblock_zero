@@ -7,5 +7,3 @@
 ---@field build fun(player: PlayerRef, ctx: table): table Returns the Flow widget for the screen body
 
 ---@class sbz_ui
----@field settings_form table Flow form of the Player Settings screen
----@field show_settings_formspec fun(player: PlayerRef) Opens the settings form on the last viewed screen

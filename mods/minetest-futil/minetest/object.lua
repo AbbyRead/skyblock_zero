@@ -98,7 +98,7 @@ local function get_boxes(cb)
 end
 
 local function get_collision_boxes(node)
-	local node_def = minetest.registered_nodes[node.name]
+	local node_def = core.registered_nodes[node.name]
 
 	if not node_def then
 		-- unknown nodes are regular solid nodes
@@ -128,7 +128,7 @@ local function get_collision_boxes(node)
 end
 
 local function is_pos_on_ground(feet_pos, player_box)
-	local node = minetest.get_node(feet_pos)
+	local node = core.get_node(feet_pos)
 	local node_boxes = get_collision_boxes(node)
 
 	for _, node_box in ipairs(node_boxes) do
@@ -172,7 +172,7 @@ function futil.get_object_center(object)
 end
 
 function futil.is_player(obj)
-	return minetest.is_player(obj) and not obj.is_fake_player
+	return core.is_player(obj) and not obj.is_fake_player
 end
 
 function futil.is_valid_object(obj)

@@ -195,6 +195,8 @@ sbz_ui.register_player_settings_screen({ display_name = S("BGM volume"), name = 
 
 local last_selected = {}
 
+---Flow form of the Player Settings screen
+---@type flow.Form
 sbz_ui.settings_form = flow.make_gui(function(player, ctx)
     local min = sbz_ui.get_inventory_size(sbz_ui.get_style(player))
     local pal = sbz_ui.get_theme(player).palette or sbz_ui.default_palette
@@ -252,6 +254,8 @@ sbz_ui.settings_form = flow.make_gui(function(player, ctx)
     }
 end)
 
+---Opens the settings form on the last viewed screen
+---@param player PlayerRef
 function sbz_ui.show_settings_formspec(player)
     sbz_ui.settings_form:show(player, { selected = last_selected[player:get_player_name()] })
 end

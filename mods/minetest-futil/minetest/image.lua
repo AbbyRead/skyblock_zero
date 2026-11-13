@@ -51,37 +51,37 @@ end)
 
 local function get_image_cube(tiles)
 	if #tiles >= 6 then
-		return minetest.inventorycube(
+		return core.inventorycube(
 			get_image_from_tile(tiles[1] or "no_texture.png"),
 			get_image_from_tile(tiles[6] or "no_texture.png"),
 			get_image_from_tile(tiles[3] or "no_texture.png")
 		)
 	elseif #tiles == 5 then
-		return minetest.inventorycube(
+		return core.inventorycube(
 			get_image_from_tile(tiles[1] or "no_texture.png"),
 			get_image_from_tile(tiles[5] or "no_texture.png"),
 			get_image_from_tile(tiles[3] or "no_texture.png")
 		)
 	elseif #tiles == 4 then
-		return minetest.inventorycube(
+		return core.inventorycube(
 			get_image_from_tile(tiles[1] or "no_texture.png"),
 			get_image_from_tile(tiles[4] or "no_texture.png"),
 			get_image_from_tile(tiles[3] or "no_texture.png")
 		)
 	elseif #tiles == 3 then
-		return minetest.inventorycube(
+		return core.inventorycube(
 			get_image_from_tile(tiles[1] or "no_texture.png"),
 			get_image_from_tile(tiles[3] or "no_texture.png"),
 			get_image_from_tile(tiles[3] or "no_texture.png")
 		)
 	elseif #tiles == 2 then
-		return minetest.inventorycube(
+		return core.inventorycube(
 			get_image_from_tile(tiles[1] or "no_texture.png"),
 			get_image_from_tile(tiles[2] or "no_texture.png"),
 			get_image_from_tile(tiles[2] or "no_texture.png")
 		)
 	elseif #tiles == 1 then
-		return minetest.inventorycube(
+		return core.inventorycube(
 			get_image_from_tile(tiles[1] or "no_texture.png"),
 			get_image_from_tile(tiles[1] or "no_texture.png"),
 			get_image_from_tile(tiles[1] or "no_texture.png")

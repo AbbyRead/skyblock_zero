@@ -2,6 +2,8 @@
 
 local S = core.get_translator("sbz_ui")
 
+---Preferred representative item for common group names
+---@type table<string, string>
 sbz_ui.registered_group_items = {}
 
 local GROUP_PREFIX = sbz_ui.GROUP_PREFIX
@@ -12,6 +14,10 @@ local PREF_REGISTERED_REP = 3
 local PREF_EXACT_MATCH = 2
 local PREF_FALLBACK = 1
 
+---Human-readable joined group names, and how many
+---@param groupname string
+---@return string|nil
+---@return integer
 function sbz_ui.extract_groupnames(groupname)
     local specname = ItemStack(groupname):get_name()
     if specname:sub(1, GROUP_PREFIX_LEN) ~= GROUP_PREFIX then return nil, 0 end
@@ -63,6 +69,8 @@ end
 
 local group_item_cache = {}
 
+---@param group_name string
+---@return GroupItemResult
 function sbz_ui.get_group_item(group_name)
     if not group_item_cache[group_name] then group_item_cache[group_name] = compute_group_item(group_name) end
     return group_item_cache[group_name]
@@ -71,6 +79,7 @@ end
 local group_to_item_list = {}
 local group_LUT_initialized = false
 
+---Builds the group-to-item lookup behind `get_matching_items`; must run once after `sbz_ui.items_list` is populated
 function sbz_ui.init_matching_cache()
     for _, name in ipairs(sbz_ui.items_list) do
         for group, value in pairs(core.registered_items[name].groups) do
@@ -83,6 +92,9 @@ function sbz_ui.init_matching_cache()
     group_LUT_initialized = true
 end
 
+---Item name set matching an item name or `group:` spec
+---@param specname string
+---@return table<string, boolean>
 function sbz_ui.get_matching_items(specname)
     assert(group_LUT_initialized)
 

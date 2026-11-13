@@ -70,15 +70,20 @@ local function update_hud(player, waypoints, temp, i)
         slot.hud = nil
     end
     if waypoint.active then
-        ---@diagnostic disable-next-line: missing-fields -- "waypoint"-type HUD elements don't use position/z_index
-        slot.hud = player:hud_add({
-            ---@diagnostic disable-next-line: undefined-field -- newer engine feature flag, not yet in the stubs
-            [core.features.hud_def_type_field and "type" or "hud_elem_type"] = "waypoint",
+        ---@type HUDDef.waypoint
+        local hud_def = {
+            type = "waypoint",
             number = hud_colors[waypoint.color or 1][2],
             name = name,
             text = "m",
             world_pos = pos,
-        })
+        }
+        if not core.features.hud_def_type_field then
+            -- Older engines call the field `hud_elem_type`
+            hud_def.hud_elem_type = "waypoint"
+            hud_def.type = nil
+        end
+        slot.hud = player:hud_add(hud_def)
     end
 end
 

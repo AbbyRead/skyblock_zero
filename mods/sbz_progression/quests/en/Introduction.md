@@ -48,7 +48,7 @@ Requires:
 
 ### Text
 
-This game uses unified inventory. You may be familiar with it if you have played modded minetest.  
+This game uses unified inventory. You may be familiar with it if you have played modded Minetest Game  
 If you aren't familiar with it, here are some things to know:  
 - Top left: categories
 - Left side: A display of all the items

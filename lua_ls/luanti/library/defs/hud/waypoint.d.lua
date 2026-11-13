@@ -5,9 +5,9 @@
 
 --[[
 Displays distance to a selected world position. Fields `alignment`,
-`offset` and `world_pos` are inherited.
+`offset` and `world_pos` are inherited; it takes no `position`.
 ]]
----@class HUDDef.waypoint : _.HUDDef.__base, _.HUDDef.position, _.HUDDef.alignment, _.HUDDef.world_pos
+---@class HUDDef.waypoint : _.HUDDef.__base, _.HUDDef.alignment, _.HUDDef.world_pos
 --[[
 Type of the HUD element.
 ]]

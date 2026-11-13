@@ -7,17 +7,17 @@ function futil.resolve_item(item_or_string, allow_unregistered)
 
 	local seen = { [name] = true }
 
-	local alias = minetest.registered_aliases[name]
+	local alias = core.registered_aliases[name]
 	while alias do
 		name = alias
 		seen[name] = true
-		alias = minetest.registered_aliases[name]
+		alias = core.registered_aliases[name]
 		if seen[alias] then
 			error(f("alias cycle on %s", name))
 		end
 	end
 
-	if minetest.registered_items[name] or allow_unregistered then
+	if core.registered_items[name] or allow_unregistered then
 		item_stack:set_name(name)
 		return item_stack:to_string()
 	end

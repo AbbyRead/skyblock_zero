@@ -20,11 +20,11 @@ local in_bounds = futil.math.in_bounds
 local bound = futil.math.bound
 
 local mapblock_size = 16 -- can be redefined, but effectively hard-coded
-local chunksize = m_floor(tonumber(minetest.settings:get("chunksize")) or 5) -- # of mapblocks in a chunk (1 dim)
+local chunksize = m_floor(tonumber(core.settings:get("chunksize")) or 5) -- # of mapblocks in a chunk (1 dim)
 local chunksize_nodes = mapblock_size * chunksize -- # of nodes in a chunk (1 dim)
 local max_mapgen_limit = 31007 -- hard coded
 local mapgen_limit =
-	bound(0, m_floor(tonumber(minetest.settings:get("mapgen_limit")) or max_mapgen_limit), max_mapgen_limit)
+	bound(0, m_floor(tonumber(core.settings:get("mapgen_limit")) or max_mapgen_limit), max_mapgen_limit)
 local mapgen_limit_b = m_floor(mapgen_limit / mapblock_size) -- # of mapblocks
 
 -- *actual* minimum and maximum coordinates - one mapblock short of the theoretical min and max
@@ -288,7 +288,7 @@ function futil.vector.is_valid_position(pos)
 	end
 end
 
--- minetest.hash_node_position only works with integer coordinates
+-- core.hash_node_position only works with integer coordinates
 function futil.vector.hash(pos)
 	return string.format("%a:%a:%a", pos.x, pos.y, pos.z)
 end

@@ -121,12 +121,6 @@
 ---@alias ThemeData table<string, ThemeDef>
 
 ---@class sbz_ui
----@field default_palette Palette Gruvbox-derived fallback color palette
 ---@field default_theme string Name of the theme used when a player has none set or registered
 ---@field theme_data ThemeData Registered themes, keyed by internal theme name
----@field theme_order string[] Theme names in registration order
----@field validate_theme_config_input fun(setting_def: ThemeSettingDef, value: any): any, string|nil Coerces a raw field value to the setting's type; returns false (or nil) and an error message on failure. Rejects NaN, infinity, out of range numbers, over-long strings and control characters
 ---@field DEFAULT_STRING_MAX_LENGTH integer Byte limit of "string" settings without `max_length`
----@field validate_theme fun(theme: ThemeDef): string[] Schema problems of a theme (empty when well formed); also logged at load for registered themes
----@field find_missing_theme_textures fun(theme: ThemeDef): string[]|nil Sorted texture names the theme uses that no loaded mod provides; nil when the engine cannot list textures
----@field register_theme fun(id: string, def: ThemeDef): boolean Adds a theme: sets `def.id`, appends it to `theme_order` and logs schema and missing-texture problems (never fatal). Returns false when `id` is already registered; errors on a malformed `id` or `def`. Call during load

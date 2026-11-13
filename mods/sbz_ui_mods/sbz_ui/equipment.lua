@@ -11,6 +11,7 @@ local CONTENTS_KEY = "sbz_ui:bag_contents" -- stack meta: packed contents while 
 local MAX_ITEM_STRING = 65000 -- stack serialization limit, same as sbz_wrench
 local KINDS = { storage = true, utility = true }
 
+---@type table<string, EquipmentDef>
 sbz_ui.registered_equipment = {}
 local has_step_hooks = false
 
@@ -22,6 +23,9 @@ local dead = {}
 -- Registry
 -------------------------------------------------------------------------------
 
+---Declares an item as equipment. With `def.item` the item is registered as a tool as well; otherwise it must already be registered elsewhere. Storage items get the `bagslots` group so other code can read their capacity.
+---@param name string
+---@param def EquipmentDef
 function sbz_ui.register_equipment(name, def)
     assert(KINDS[def.kind], "sbz_ui.register_equipment: unknown kind " .. tostring(def.kind))
     assert(def.kind ~= "storage" or def.capacity, "sbz_ui.register_equipment: storage needs `capacity`")
@@ -239,7 +243,7 @@ local function read_packed(stack)
     if data == "" then return nil end
     local ok, items = pcall(function()
         local compressed = core.decode_base64(data)
-        return compressed and core.deserialize(core.decompress(compressed, "deflate"))
+        return compressed and core.deserialize(core.decompress(compressed, "deflate")) --[[@as string[]?]]
     end)
     if ok and type(items) == "table" then return items end
 end
@@ -361,7 +365,8 @@ end
 ---@param equipment_inv InvRef The player's "<name>_equipment" detached inventory
 local function load_equipment_metadata(player, equipment_inv)
     local raw = player:get_meta():get(META_KEY)
-    local items = raw and core.deserialize(raw) or {}
+    -- Saved by save_equipment_metadata: slot number -> item string, empty slots absent
+    local items = raw and core.deserialize(raw) --[[@as table<integer, string>?]] or {}
     each_slot(function(list, i)
         equipment_inv:set_size(list, 1)
         equipment_inv:set_stack(list, 1, items[i] or "")
@@ -375,6 +380,9 @@ local function load_equipment_metadata(player, equipment_inv)
     if dirty then save_equipment_metadata(player, equipment_inv) end
 end
 
+---Removes every worn item (running `on_unequip` with `removed`) and returns the stacks, each carrying its packed contents. For death handling and for other mods (bones, ...) that need the gear, which is invisible to code scanning the player's own inventory lists.
+---@param player PlayerRef
+---@return ItemStack[]
 function sbz_ui.collect_equipment(player)
     local inv = get_equipment_inv(player)
     local player_inv = player:get_inventory()

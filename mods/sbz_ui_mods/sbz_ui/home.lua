@@ -2,6 +2,8 @@ local S = core.get_translator("sbz_ui")
 
 local STRING_TRIM_LEADING_SPACE = 2
 
+---Player name to saved home position
+---@type table<string, vector>
 sbz_ui.home_pos = {}
 sbz_ui.home_filename = core.get_worldpath() .. "/sbz_ui_home.home"
 -- Loads all players' home positions from a plain-text file (custom format,
@@ -27,6 +29,9 @@ end
 
 load_home()
 
+---Persists a player's home position, rewriting the whole save file
+---@param player PlayerRef
+---@param pos vector
 function sbz_ui.set_home(player, pos)
     local player_name = player:get_player_name()
     sbz_ui.home_pos[player_name] = vector.round(pos)
@@ -42,6 +47,9 @@ function sbz_ui.set_home(player, pos)
     io.close(output)
 end
 
+---Teleports the player to their saved home; false if none is set
+---@param player PlayerRef
+---@return boolean
 function sbz_ui.go_home(player)
     local pos = sbz_ui.home_pos[player:get_player_name()]
     if pos then

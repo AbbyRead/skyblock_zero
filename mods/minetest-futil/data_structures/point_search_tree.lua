@@ -131,7 +131,7 @@ function PointSearchTree:dump()
 		if not node then
 			return {}
 		elseif node:is_a(Leaf) then
-			return { minetest.pos_to_string(node[POS], 1) }
+			return { core.pos_to_string(node[POS], 1) }
 		else
 			local lines = {}
 			for _, line in ipairs(getlines(node.left, (axis_i % #axes) + 1)) do

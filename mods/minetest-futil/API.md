@@ -456,7 +456,7 @@ local hud = futil.define_hud("my_hud", {
     enabled_by_default = false, -- whether the hud should be enabled by default.
 })
 
-local player = minetest.get_player_by_name("flux")
+local player = core.get_player_by_name("flux")
 if hud:toggle_enabled(player) then
     print("hud now enabled")
 else

@@ -11,5 +11,3 @@
 ---@field tab_rows integer Tab button rows shown before the strip scrolls
 
 ---@class sbz_ui
----@field form table Flow form of the whole inventory
----@field get_style fun(player: PlayerLike): PerPlayerStyle

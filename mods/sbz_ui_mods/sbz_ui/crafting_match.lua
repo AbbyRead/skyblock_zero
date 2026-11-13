@@ -1,6 +1,10 @@
 -- Inventory counting, matching and moving for the crafting pages.
 local MATCH_ALL_AMOUNT = sbz_ui.MATCH_ALL_AMOUNT
 
+---Counts items by name across the given inventory lists
+---@param inv InvRef
+---@param lists string[]
+---@return table<string, integer>
 function sbz_ui.count_items(inv, lists)
     local counts = {}
 
@@ -20,6 +24,9 @@ function sbz_ui.count_items(inv, lists)
     return counts
 end
 
+---Maps each input item/group spec to the 1-9 crafting-grid positions it occupies
+---@param craft UiCraftRecipe
+---@return table<string, table<integer, boolean>>
 function sbz_ui.count_craft_positions(craft)
     local positions = {}
     local craft_items = craft.items
@@ -51,6 +58,9 @@ function sbz_ui.count_craft_positions(craft)
     return positions
 end
 
+---@param inv_items table<string, integer>
+---@param craft_items table<string, any>
+---@return table<string, table<string, boolean>>
 function sbz_ui.find_usable_items(inv_items, craft_items)
     local result = {}
 
@@ -67,6 +77,10 @@ function sbz_ui.find_usable_items(inv_items, craft_items)
     return result
 end
 
+---@param inv_counts table<string, integer>
+---@param craft_positions table<string, table<integer, boolean>>
+---@return table<string, table<integer, boolean>>|nil
+---@return integer|nil
 function sbz_ui.match_items(inv_counts, craft_positions)
     local usable = sbz_ui.find_usable_items(inv_counts, craft_positions)
     local match_table = {}
@@ -115,6 +129,11 @@ function sbz_ui.match_items(inv_counts, craft_positions)
     return match_table, match_count
 end
 
+---Removed amount
+---@param inv InvRef
+---@param lists string[]
+---@param stack ItemStack
+---@return ItemStack
 function sbz_ui.remove_item(inv, lists, stack)
     local removed = ItemStack("")
     local leftover = ItemStack(stack)
@@ -130,6 +149,11 @@ function sbz_ui.remove_item(inv, lists, stack)
     return removed
 end
 
+---Leftover that didn't fit
+---@param inv InvRef
+---@param lists string[]
+---@param stack ItemStack
+---@return ItemStack
 function sbz_ui.add_item(inv, lists, stack)
     local leftover = ItemStack(stack)
 
@@ -142,6 +166,10 @@ function sbz_ui.add_item(inv, lists, stack)
     return leftover
 end
 
+---@param inv InvRef
+---@param src_list string
+---@param dst_list string
+---@param exclude table<integer, boolean>|nil
 function sbz_ui.swap_items(inv, src_list, dst_list, exclude)
     local size = inv:get_size(src_list)
     local empty = ItemStack(nil)
@@ -160,6 +188,11 @@ function sbz_ui.swap_items(inv, src_list, dst_list, exclude)
     end
 end
 
+---@param player PlayerLike
+---@param src_list string
+---@param dst_list string
+---@param match_table table<string, table<integer, boolean>>
+---@param amount integer
 function sbz_ui.move_match(player, src_list, dst_list, match_table, amount)
     local inv = player:get_inventory()
     local item_drop = core.item_drop
@@ -202,6 +235,12 @@ function sbz_ui.move_match(player, src_list, dst_list, match_table, amount)
     sbz_ui.swap_items(inv, dst_list, src_list, moved)
 end
 
+---`amount == -1` means craft as many as possible
+---@param player PlayerLike
+---@param src_list string
+---@param dst_list string
+---@param craft UiCraftRecipe
+---@param amount integer
 function sbz_ui.craftguide_match_craft(player, src_list, dst_list, craft, amount)
     local inv = player:get_inventory()
 

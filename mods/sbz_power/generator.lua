@@ -108,7 +108,7 @@ do -- Simple Charge Generator recipe scope
     local CF = "sbz_power:simple_charged_field"
     local AD = "sbz_resources:antimatter_dust"
     local MB = "sbz_resources:matter_blob"
-    local MA = "sbz_resources:matter_annihilator"
+    local MA = "group:annihilator_ingredient"
     core.register_craft({
         output = Simple_Charge_Generator,
         recipe = {

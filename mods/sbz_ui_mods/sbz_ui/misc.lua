@@ -60,10 +60,14 @@ sbz_ui.register_button("misc_set_night", {
     end,
 })
 
+---@param player PlayerRef
+---@return boolean
 function sbz_ui.can_clear_inventory(player)
     return (core.check_player_privs(player:get_player_name(), { creative = true }))
 end
 
+---Empties the main inventory
+---@param player PlayerRef
 function sbz_ui.clear_inventory(player)
     local player_name = player:get_player_name()
     player:get_inventory():set_list("main", {})
@@ -71,14 +75,18 @@ function sbz_ui.clear_inventory(player)
     core.sound_play("trash_all_remix", { to_player = player_name, gain = 0.5 })
 end
 
+---@param player_name string
 function sbz_ui.play_click(player_name)
     core.sound_play({ name = "foley_click_generic" }, { to_player = player_name, gain = 0.1 }, true)
 end
 
+---@param player_name string
 function sbz_ui.play_page_turn(player_name)
     core.sound_play({ name = "foley_page_turn", gain = 0.7, pitch = 0.8 }, { to_player = player_name })
 end
 
+---Low-pitched click for failures
+---@param player_name string
 function sbz_ui.play_error(player_name)
     core.sound_play({ name = "ui_click", pitch = 0.6 }, { to_player = player_name, gain = 0.25 }, true)
 end
@@ -93,14 +101,18 @@ function sbz_ui.clicking(handler)
     end
 end
 
+---@param player PlayerRef
+---@return boolean
 function sbz_ui.can_give(player)
     local name = player:get_player_name()
     return core.get_player_privs(name).give or core.is_creative_enabled(name)
 end
 
+---@param player PlayerRef
+---@return boolean
 function sbz_ui.can_use_trash(player)
     local name = player:get_player_name()
-    return sbz_ui.trash_enabled or core.is_creative_enabled(name) or core.get_player_privs(name).give
+    return sbz_ui.trash_enabled or core.is_creative_enabled(name) or core.get_player_privs(name).give == true
 end
 
 sbz_ui.register_button("settings", {

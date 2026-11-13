@@ -1,6 +1,6 @@
 local f = string.format
 
-local deserialize = minetest.deserialize
+local deserialize = core.deserialize
 
 local pairs_by_key = futil.table.pairs_by_key
 
@@ -29,7 +29,7 @@ function futil.serialize_invlist(inv, listname)
 	local list = inv:get_list(listname)
 
 	if not list then
-		error(f("couldn't find list %s of %s", listname, minetest.write_json(inv:get_location())))
+		error(f("couldn't find list %s of %s", listname, core.write_json(inv:get_location())))
 	end
 
 	for _, stack in ipairs(list) do
@@ -44,7 +44,7 @@ function futil.deserialize_invlist(serialized_list, inv, listname)
 		error(("trying to deserialize into a non-empty list %s (%s)"):format(listname, serialized_list))
 	end
 
-	local itemstrings = futil.deserialize(serialized_list) or minetest.parse_json(serialized_list)
+	local itemstrings = futil.deserialize(serialized_list) or core.parse_json(serialized_list)
 
 	inv:set_size(listname, #itemstrings)
 
@@ -70,7 +70,7 @@ function futil.deserialize_inv(serialized_lists, inv)
 end
 
 function futil.serialize_node_meta(pos)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local inv = meta:get_inventory()
 	return futil.serialize({
 		fields = meta:to_table().fields,
@@ -79,7 +79,7 @@ function futil.serialize_node_meta(pos)
 end
 
 function futil.deserialize_node_meta(serialized_node_meta, pos)
-	local meta = minetest.get_meta(pos)
+	local meta = core.get_meta(pos)
 	local x = futil.deserialize(serialized_node_meta)
 	meta:from_table({ fields = x.fields })
 	local inv = meta:get_inventory()

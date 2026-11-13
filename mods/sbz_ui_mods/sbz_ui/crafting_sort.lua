@@ -13,6 +13,7 @@ local function compute_item_sort_weight(def, context)
     return def.ui_sort_order or DEFAULT_SORT_WEIGHT
 end
 
+---@type { browser: table<string, number>, recipe: table<string, number> }
 sbz_ui.item_sort_weight = {
     browser = {},
     recipe = {},

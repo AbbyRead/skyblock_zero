@@ -24,9 +24,9 @@ the api which is created looks like this:
 
 ```lua
 local f = string.format
-local modname = minetest.get_current_modname()
-local S = minetest.get_translator(modname)
-local modpath = minetest.get_modpath(modname)
+local modname = core.get_current_modname()
+local S = core.get_translator(modname)
+local modpath = core.get_modpath(modname)
 local mod_conf = Settings(modpath .. DIR_DELIM .. "settingtypes.txt")
 
 modname = {
@@ -46,7 +46,7 @@ modname = {
                                            -- minetest.conf, or otherwise the defaults specified in settingtypes.txt
 
 		check_version = function(required)
-			assert(mod_conf:get("version") >= required, f("%s requires a newer version of %s; please update it", minetest.get_current_modname(), modname))
+			assert(mod_conf:get("version") >= required, f("%s requires a newer version of %s; please update it", core.get_current_modname(), modname))
 		end,
 
         check_minetest_version = function(major, minor, patch, other, reason)
@@ -56,15 +56,15 @@ modname = {
         end,
 
 		log = function(level, messagefmt, ...)
-			return minetest.log(level, f("[%s] %s", modname, f(messagefmt, ...)))
+			return core.log(level, f("[%s] %s", modname, f(messagefmt, ...)))
 		end,
 
         chat_send_player = function(player, messagefmt, ...)
-            minetest.chat_send_player(player, f("[%s] %s", modname, S(messagefmt, ...)))
+            core.chat_send_player(player, f("[%s] %s", modname, S(messagefmt, ...)))
         end,
 
         chat_send_all = function(message, ...)
-            minetest.chat_send_all(f("[%s] %s", modname, S(message, ...)))
+            core.chat_send_all(f("[%s] %s", modname, S(message, ...)))
         end,
 
 		dofile = function(...)
@@ -72,7 +72,7 @@ modname = {
 		end,
 
         async_dofile = function(...) -- load a file into the async environment
-			return minetest.register_async_dofile(table.concat({ modpath, ... }, DIR_DELIM) .. ".lua")
+			return core.register_async_dofile(table.concat({ modpath, ... }, DIR_DELIM) .. ".lua")
         end,
 }
 ```

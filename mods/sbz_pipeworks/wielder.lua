@@ -372,7 +372,7 @@ end
 
 do -- Nodebreaker recipe scope
     local Nodebreaker = "pipeworks:nodebreaker"
-    local MA = "sbz_resources:matter_annihilator"
+    local MA = "group:annihilator_ingredient"
     local BT = "pipeworks:tube_1" -- ("Basic Tube" in-game)
     local SC = "sbz_resources:simple_circuit"
     local AF = "pipeworks:automatic_filter_injector"

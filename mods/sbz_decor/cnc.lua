@@ -756,7 +756,7 @@ sbz_sub_blocks.register("sbz_decor:cnc")
 do -- CNC Machine recipe scope
     local CNC = "sbz_decor:cnc"
     local RM = "sbz_resources:reinforced_matter"
-    local MA = "sbz_resources:matter_annihilator"
+    local MA = "group:annihilator_ingredient"
     local EC = "sbz_resources:emittrium_circuit"
     core.register_craft({
         output = CNC,

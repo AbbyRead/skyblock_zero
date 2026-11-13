@@ -6,7 +6,7 @@ return function(mod_conf)
 	local has = {}
 	for _, mod in ipairs(optional_depends:split()) do
 		mod = mod:trim()
-		has[mod] = minetest.get_modpath(mod) and true or false
+		has[mod] = core.get_modpath(mod) and true or false
 	end
 	return has
 end

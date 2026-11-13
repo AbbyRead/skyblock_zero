@@ -22,6 +22,9 @@ local function slot_bg(bg, index)
     return bg or false
 end
 
+---`flow_extras.List` that draws the player's theme `list_bg` behind each slot, or nothing when the theme has none (an explicit `fields.bgimg` wins)
+---@param player PlayerRef
+---@param fields flow_extras.List_fields
 function sbz_ui.list(player, fields)
     local bg = sbz_ui.get_theme(player).list_bg
     assert(bg == nil or bg == false or type(bg) == "string" or type(bg) == "table", "sbz_ui.list: theme list_bg must be a string, table or nil")
@@ -33,6 +36,8 @@ function sbz_ui.list(player, fields)
     return widget
 end
 
+---Main inventory list; with a theme `list_bg_hotbar`, the first N slots (N = the hotbar size) get that texture
+---@param player PlayerRef
 function sbz_ui.main_inventory(player)
     local theme = sbz_ui.get_theme(player)
     local count = metrics.inv_cols * metrics.inv_rows
@@ -54,6 +59,9 @@ function sbz_ui.main_inventory(player)
     })
 end
 
+---Single list slot with an icon drawn above it (for slots that never keep an item). The icon is tinted by the theme's `slot_icon_color`
+---@param player PlayerRef
+---@param def IconSlotDef
 function sbz_ui.icon_slot(player, def)
     local stack = {}
     for key, value in pairs(def) do
@@ -83,6 +91,8 @@ end
 --------------------------------------------------------------------------------
 
 ---Flat one-color texture, ignoring any alpha.
+---@param color ColorString
+---@return string
 function sbz_ui.solid_texture(color)
     local text = tostring(color)
     if text:match("^#%x%x%x%x%x%x%x%x$") then text = text:sub(1, 7) end
@@ -106,10 +116,15 @@ end
 -- UI Elements & Widgets
 --------------------------------------------------------------------------------
 
+---@param label string
+---@param widget table
 function sbz_ui.labeled(label, widget)
     return gui.VBox{ spacing = 0, gui.Label{ label = label }, widget }
 end
 
+---Field (`def` is a gui.Field definition) with a themed box behind it when the theme defines one
+---@param player PlayerRef
+---@param def table
 function sbz_ui.themed_field(player, def)
     local box_color = sbz_ui.get_theme_color(player, "box")
     if not box_color then return gui.Field(def) end
@@ -139,6 +154,8 @@ end
 
 ---Container background and padding replace a hand-built backdrop. A container draws its
 ---`bgcolor` behind its padding, so the panel's margin is tinted too.
+---@param player PlayerRef
+---@param content table
 function sbz_ui.panel(player, content)
     return gui.Stack{
         bgcolor = sbz_ui.get_theme_color(player, "box"),
@@ -147,6 +164,10 @@ function sbz_ui.panel(player, content)
     }
 end
 
+---Error banner overlay (see `sbz_ui.show_error`)
+---@param player PlayerRef
+---@param notice string
+---@param max_w number
 function sbz_ui.notice_banner(player, notice, max_w)
     local plain = sbz_ui.plain_text(player, notice)
     local inner_max = max_w - 2 * (NOTICE.pad + NOTICE.margin)
@@ -167,6 +188,10 @@ function sbz_ui.notice_banner(player, notice, max_w)
     }
 end
 
+---Hypertext with the theme tags prepended
+---@param player PlayerRef
+---@param def table
+---@param wrap? string
 function sbz_ui.hypertext(player, def, wrap)
     local prepend = sbz_ui.get_hypertext_prepend(player)
     local text = def.text
@@ -174,6 +199,9 @@ function sbz_ui.hypertext(player, def, wrap)
     return gui.Hypertext(def)
 end
 
+---Heading; uses the theme's `big` tag when it defines one
+---@param player PlayerRef
+---@param def table
 function sbz_ui.big_hypertext(player, def)
     local tags = sbz_ui.get_theme(player).hypertext_tags
     return sbz_ui.hypertext(player, def, tags and tags.big and "<big>%s</big>" or "%s")

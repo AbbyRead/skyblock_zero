@@ -27,6 +27,8 @@ for _, style in pairs(STYLES) do
     style.items_per_page = style.pagecols * style.pagerows
 end
 
+---@param player PlayerLike
+---@return PerPlayerStyle
 function sbz_ui.get_style(player)
     return sbz_ui.get_setting(player, "lite") and STYLES.lite or STYLES.full
 end
@@ -142,6 +144,8 @@ end
 
 ---One Flow form for the whole inventory: the registered page's body on the
 ---left, the item browser on the right, and the tab buttons along the bottom.
+---Flow form of the whole inventory
+---@type flow.Form
 sbz_ui.form = flow.make_gui(function(player, flow_ctx)
     local state = flow_ctx --[[@as PlayerUIState]]
     local style = sbz_ui.get_style(player)

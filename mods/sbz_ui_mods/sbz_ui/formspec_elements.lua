@@ -4,7 +4,7 @@
 --
 -- API reference: https://api.luanti.org/formspec/
 
----@diagnostic disable-next-line: missing-fields
+---Raw formspec element builders
 sbz_ui.fs = {}
 local fs = sbz_ui.fs
 
@@ -18,6 +18,13 @@ local function join_list(value, sep)
     return value
 end
 
+---Takes the 2, 3 or 5 argument form
+---@param slot_bg_normal string
+---@param slot_bg_hover string
+---@param slot_border? string
+---@param tooltip_bgcolor? string
+---@param tooltip_fontcolor? string
+---@return string
 function fs.listcolors(slot_bg_normal, slot_bg_hover, slot_border, tooltip_bgcolor, tooltip_fontcolor)
     -- Only 2, 3, or 5 argument forms are valid
     if slot_border == nil then
@@ -31,12 +38,25 @@ function fs.listcolors(slot_bg_normal, slot_bg_hover, slot_border, tooltip_bgcol
     )
 end
 
+---@param bgcolor string
+---@param fullscreen? boolean|"both"|"neither"
+---@param fbgcolor? string
+---@return string
 function fs.bgcolor(bgcolor, fullscreen, fbgcolor)
     if fullscreen == nil then return ("bgcolor[%s]"):format(bgcolor) end
     if fbgcolor == nil then return ("bgcolor[%s;%s]"):format(bgcolor, tostring(fullscreen)) end
     return ("bgcolor[%s;%s;%s]"):format(bgcolor, tostring(fullscreen), fbgcolor)
 end
 
+---`auto_clip`: x/y are offsets and w/h are ignored (the texture covers the whole formspec). `middle`: a number (all sides) or a table {x,y} / {x,y,x2,y2}; negative x2/y2 are passed through for the client to resolve
+---@param x number
+---@param y number
+---@param w number
+---@param h number
+---@param texture_name string
+---@param auto_clip boolean
+---@param middle? integer|table
+---@return string
 function fs.background9(x, y, w, h, texture_name, auto_clip, middle)
     local middle_str
     if type(middle) == "table" then
@@ -51,14 +71,22 @@ function fs.background9(x, y, w, h, texture_name, auto_clip, middle)
     return ("background9[%s,%s;%s,%s;%s;%s;%s]"):format(x, y, w, h, texture_name, tostring(auto_clip), middle_str)
 end
 
+---@param opts FsList
+---@return string
 function fs.tableoptions(opts)
     return ("tableoptions[%s]"):format(join_list(opts, ";"))
 end
 
+---@param selectors FsList
+---@param props FsList
+---@return string
 function fs.style(selectors, props)
     return ("style[%s;%s]"):format(join_list(selectors, ","), join_list(props, ";"))
 end
 
+---@param selectors FsList
+---@param props FsList
+---@return string
 function fs.style_type(selectors, props)
     return ("style_type[%s;%s]"):format(join_list(selectors, ","), join_list(props, ";"))
 end

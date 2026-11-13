@@ -1,6 +1,8 @@
 ---@meta context
 
 ---Per-player UI state; one per player, created on first `get_context` and dropped on leave.
+---It is also the flow context of `sbz_ui.form`, so `on_event` handlers receive this table
+---typed as `flow.Context`; cast it where a handler passes it on.
 ---@class PlayerUIState
 ---@field player_name string
 ---@field page string
@@ -18,8 +20,3 @@
 ---@field form table Flow-managed field values (`searchbox`)
 
 ---@class sbz_ui
----@field get_context fun(player: PlayerRef): PlayerUIState Created lazily with defaults on first call; never nil. Only call for connected players
----@field refresh fun(player: PlayerRef) Redraws the player's inventory form
----@field show_error fun(player: PlayerRef, text: string) Banner + error sound; does not redraw (return true from on_event, or call refresh)
----@field change_page fun(player: PlayerRef, ctx: PlayerUIState, page: string) The one page transition path: clears the notice, runs `on_leave` / `on_enter` when the page differs (an unknown page falls back to `sbz_ui.default`). Does not redraw: use inside `on_event` handlers that return true
----@field set_page fun(player: PlayerRef, page: string) `change_page` plus a redraw, for use outside `on_event` handlers

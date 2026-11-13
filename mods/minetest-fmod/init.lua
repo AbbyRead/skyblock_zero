@@ -1,7 +1,7 @@
 local f = string.format
 
-local get_current_modname = minetest.get_current_modname
-local get_modpath = minetest.get_modpath
+local get_current_modname = core.get_current_modname
+local get_modpath = core.get_modpath
 
 local our_modname = get_current_modname()
 local our_modpath = get_modpath(our_modname)
@@ -13,8 +13,8 @@ local parse_version = dofile(our_modpath .. DIR_DELIM .. "parse_version.lua")
 local function create(fork, extra_private_state)
 	local modname = get_current_modname()
 	local modpath = get_modpath(modname)
-	local S = minetest.get_translator(modname)
-	local F = minetest.formspec_escape
+	local S = core.get_translator(modname)
+	local F = core.formspec_escape
 
 	local mod_conf = Settings(modpath .. DIR_DELIM .. "mod.conf")
 	assert(modname == mod_conf:get("name"), "mod name mismatch")
@@ -22,9 +22,9 @@ local function create(fork, extra_private_state)
 	local version = parse_version(mod_conf:get("version"))
 
 	local private_state = {
-		-- minetest.request_insecure_environment() can't be used here
-		-- minetest.request_http_api() can't be used here
-		mod_storage = INIT == "game" and minetest.get_mod_storage(),
+		-- core.request_insecure_environment() can't be used here
+		-- core.request_http_api() can't be used here
+		mod_storage = INIT == "game" and core.get_mod_storage(),
 	}
 
 	if extra_private_state then
@@ -58,7 +58,7 @@ local function create(fork, extra_private_state)
 			if type(required) == "table" then
 				required = os.time(required)
 			end
-			local calling_modname = minetest.get_current_modname() or "UNKNOWN"
+			local calling_modname = core.get_current_modname() or "UNKNOWN"
 			if reason then
 				assert(
 					version >= required,
@@ -90,7 +90,7 @@ local function create(fork, extra_private_state)
 		end,
 
 		check_minetest_version = function(major, minor, patch, other, reason)
-			local mt_version = minetest.get_version()
+			local mt_version = core.get_version()
 			-- TODO: figure out how to allow various "projects" (e.g. Minetest, Multicraft) properly
 			-- TODO: we perhaps want to allow depending on multiple projects, so this is complicated.
 			local mt_major, mt_minor, mt_patch = mt_version.string:match("^(%d+)%.(%d+)%.(%d+)")
@@ -130,7 +130,7 @@ local function create(fork, extra_private_state)
 		end,
 
 		log = function(level, messagefmt, ...)
-			return minetest.log(level, f("[%s] %s", modname, f(messagefmt, ...)))
+			return core.log(level, f("[%s] %s", modname, f(messagefmt, ...)))
 		end,
 
 		chat_send_player = INIT == "game" and function(player, messagefmt, ...)
@@ -138,11 +138,11 @@ local function create(fork, extra_private_state)
 				player = player:get_player_name()
 			end
 
-			minetest.chat_send_player(player, f("[%s] %s", modname, S(messagefmt, ...)))
+			core.chat_send_player(player, f("[%s] %s", modname, S(messagefmt, ...)))
 		end,
 
 		chat_send_all = INIT == "game" and function(message, ...)
-			minetest.chat_send_all(f("[%s] %s", modname, S(message, ...)))
+			core.chat_send_all(f("[%s] %s", modname, S(message, ...)))
 		end,
 
 		dofile = function(...)
@@ -155,7 +155,7 @@ local function create(fork, extra_private_state)
 		async_dofile = function(...)
 			assert(modname == get_current_modname(), "attempt to call async_dofile from external mod")
 			local filename = table.concat({ modpath, ... }, DIR_DELIM) .. ".lua"
-			return minetest.register_async_dofile(filename)
+			return core.register_async_dofile(filename)
 		end,
 	},
 		private_state

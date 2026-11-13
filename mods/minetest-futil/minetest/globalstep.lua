@@ -32,14 +32,14 @@ futil.register_globalstep({
 ]]
 local f = string.format
 
-local dedicated_server_step = tonumber(minetest.settings:get("dedicated_server_step")) or 0.09
+local dedicated_server_step = tonumber(core.settings:get("dedicated_server_step")) or 0.09
 
 function futil.register_globalstep(def)
 	if def.period then
 		local elapsed = 0
 		if def.catchup == "full" then
 			assert(def.period > 0, "full catchup will cause an infinite loop if period is 0")
-			minetest.register_globalstep(function(dtime)
+			core.register_globalstep(function(dtime)
 				elapsed = elapsed + dtime
 				if elapsed < def.period then
 					return
@@ -60,7 +60,7 @@ function futil.register_globalstep(def)
 					dedicated_server_step
 				)
 			)
-			minetest.register_globalstep(function(dtime)
+			core.register_globalstep(function(dtime)
 				elapsed = elapsed + dtime
 				if elapsed < def.period then
 					return
@@ -70,7 +70,7 @@ function futil.register_globalstep(def)
 			end)
 		else
 			-- no catchup, just reset
-			minetest.register_globalstep(function(dtime)
+			core.register_globalstep(function(dtime)
 				elapsed = elapsed + dtime
 				if elapsed < def.period then
 					return
@@ -81,7 +81,7 @@ function futil.register_globalstep(def)
 		end
 	else
 		-- we do nothing useful
-		minetest.register_globalstep(function(dtime)
+		core.register_globalstep(function(dtime)
 			def.func(dtime)
 		end)
 	end

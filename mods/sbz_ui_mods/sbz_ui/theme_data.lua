@@ -1,7 +1,6 @@
 local S = core.get_translator("sbz_ui")
 
 ---@type ThemeData
----@diagnostic disable-next-line: missing-fields
 local theme_data = {}
 local theme_order = {} -- Registration order, so the theme list UI is stable
 
@@ -205,6 +204,11 @@ local function is_finite(value)
     return value == value and value ~= math.huge and value ~= -math.huge
 end
 
+---Coerces a raw field value to the setting's type; returns false (or nil) and an error message on failure. Rejects NaN, infinity, out of range numbers, over-long strings and control characters
+---@param setting_def ThemeSettingDef
+---@param value any
+---@return any
+---@return string|nil
 function sbz_ui.validate_theme_config_input(setting_def, value)
     local t = setting_def.type
     if t == "int" or t == "float" then
@@ -276,6 +280,7 @@ local function theme_texts(theme)
     return texts
 end
 
+---Schema problems of a theme (empty when well formed); also logged at load for registered themes
 ---@param theme ThemeDef
 ---@return string[] problems Empty when the theme is well formed
 function sbz_ui.validate_theme(theme)
@@ -415,6 +420,7 @@ local function load_known_textures()
     return known
 end
 
+---Sorted texture names the theme uses that no loaded mod provides; nil when the engine cannot list textures
 ---@param theme ThemeDef
 ---@return string[]|nil missing Sorted names of textures no loaded mod provides; nil when unknown
 function sbz_ui.find_missing_theme_textures(theme)
@@ -452,6 +458,10 @@ local function warn_missing_textures(id)
 end
 
 -- Problems are logged, never fatal: a flawed theme should still load.
+---Adds a theme: sets `def.id`, appends it to `theme_order` and logs schema and missing-texture problems (never fatal). Returns false when `id` is already registered; errors on a malformed `id` or `def`. Call during load
+---@param id string
+---@param def ThemeDef
+---@return boolean
 function sbz_ui.register_theme(id, def)
     assert(type(id) == "string" and id:match("^[%w_]+$"), "sbz_ui.register_theme: id must match [%w_]+")
     assert(type(def) == "table", "sbz_ui.register_theme: def must be a table")
@@ -486,4 +496,6 @@ core.register_on_mods_loaded(function()
 end)
 
 sbz_ui.theme_data = theme_data
+---Theme names in registration order
+---@type string[]
 sbz_ui.theme_order = theme_order

@@ -17,6 +17,8 @@ function sbz_ui.plain_text(player, text)
 end
 
 
+---Gruvbox-derived fallback color palette
+---@type Palette
 sbz_ui.default_palette = {
     dark0 = "#1d1d1d",
     dark1 = "#3c3c3c",

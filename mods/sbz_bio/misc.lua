@@ -59,7 +59,7 @@ do -- Burner recipe scope
     local Burner = "sbz_bio:burner"
     local Py = "sbz_bio:pyrograss"
     local MB = "sbz_resources:matter_blob"
-    local MA = "sbz_resources:matter_annihilator"
+    local MA = "group:annihilator_ingredient"
     core.register_craft({
         output = Burner,
         recipe = {

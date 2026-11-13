@@ -1,6 +1,7 @@
 -- Path to this mod's own files, used by the dofile() calls below
 local MP = core.get_modpath("sbz_ui")
 
+---@class sbz_ui
 sbz_ui = {}
 unified_inventory = sbz_ui
 

@@ -1,12 +1,3 @@
 ---@meta crafting_match
 
 ---@class sbz_ui
----@field count_items fun(inv: InvRef, lists: string[]): table<string, integer> Counts items by name across the given inventory lists
----@field count_craft_positions fun(craft: UiCraftRecipe): table<string, table<integer, boolean>> Maps each input item/group spec to the 1-9 crafting-grid positions it occupies
----@field find_usable_items fun(inv_items: table<string, integer>, craft_items: table<string, any>): table<string, table<string, boolean>>
----@field match_items fun(inv_counts: table<string, integer>, craft_positions: table<string, table<integer, boolean>>): (table<string, table<integer, boolean>>|nil), integer|nil
----@field remove_item fun(inv: InvRef, lists: string[], stack: ItemStack): ItemStack Removed amount
----@field add_item fun(inv: InvRef, lists: string[], stack: ItemStack): ItemStack Leftover that didn't fit
----@field swap_items fun(inv: InvRef, src_list: string, dst_list: string, exclude: table<integer, boolean>|nil)
----@field move_match fun(player: PlayerLike, src_list: string, dst_list: string, match_table: table<string, table<integer, boolean>>, amount: integer)
----@field craftguide_match_craft fun(player: PlayerLike, src_list: string, dst_list: string, craft: UiCraftRecipe, amount: integer) `amount == -1` means craft as many as possible

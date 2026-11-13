@@ -306,6 +306,8 @@ local function categorize_all()
         if not NEVER_LISTED[name] then all[#all + 1] = name end
     end
     table.sort(all)
+---Every registered item name, hidden ones included
+---@type string[]
     sbz_ui.all_items_list = all
 
     local uncategorized, weird_candidates = {}, {}

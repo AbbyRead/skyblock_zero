@@ -25,7 +25,7 @@ function EphemeralHud:is_active()
 	if not self._hud_id then
 		return false
 	end
-	local player = minetest.get_player_by_name(self._player_name)
+	local player = core.get_player_by_name(self._player_name)
 	if not player then
 		self._hud_id = nil
 		return false
@@ -48,7 +48,7 @@ function EphemeralHud:change(new_hud_def)
 		futil.log("warning", "[ephemeral hud] cannot update an inactive hud")
 		return false
 	end
-	local player = minetest.get_player_by_name(self._player_name)
+	local player = core.get_player_by_name(self._player_name)
 	local old_hud_def = player:hud_get(self._hud_id)
 	for key, value in pairs(new_hud_def) do
 		if key == "hud_elem_type" then
@@ -81,7 +81,7 @@ function EphemeralHud:remove()
 		futil.log("warning", "[ephemeral hud] cannot remove an inactive hud")
 		return false
 	end
-	local player = minetest.get_player_by_name(self._player_name)
+	local player = core.get_player_by_name(self._player_name)
 	player:hud_remove(self._hud_id)
 	self._hud_id = nil
 end
@@ -91,7 +91,7 @@ futil.EphemeralHud = EphemeralHud
 -- note: sometimes HUDs can fail to get created. if so, the HUD object returned here will be "inactive".
 function futil.create_ephemeral_hud(player, timeout, hud_def)
 	local hud = EphemeralHud(player, hud_def)
-	minetest.after(timeout, function()
+	core.after(timeout, function()
 		if hud:is_active() then
 			hud:remove()
 		end
