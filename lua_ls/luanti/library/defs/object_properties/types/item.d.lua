@@ -6,8 +6,8 @@
 Object properties to set for the `item` visual
 (all fields optional; defaults are injected).
 ]]
----@alias core.ObjectProperties.item.set
---- | core.ObjectProperties.item.get
+---@alias ObjectProperties.item.set
+--- | ObjectProperties.item.get
 --- | _.ObjectProperties.item.set
 
 ---@class _.ObjectProperties.item.set : _.ObjectProperties.item.__partial, _.ObjectProperties.__base.set
@@ -16,7 +16,7 @@ Object properties to set for the `item` visual
 Object properties as returned by the engine for the `item`
 visual.
 ]]
----@class core.ObjectProperties.item.get : _.ObjectProperties.item.__partial, _.ObjectProperties.__base.get
+---@class ObjectProperties.item.get : _.ObjectProperties.item.__partial, _.ObjectProperties.__base.get
 
 ---@class _.ObjectProperties.item.__partial
 --[[

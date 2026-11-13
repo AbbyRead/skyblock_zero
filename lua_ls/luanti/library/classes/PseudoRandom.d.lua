@@ -10,7 +10,7 @@
 ]]
 ---@nodiscard
 ---@param seed int
----@return core.PseudoRandom
+---@return PseudoRandom
 function PseudoRandom(seed) end
 
 -- ------------------------------ PseudoRandom ------------------------------ --
@@ -30,7 +30,7 @@ Otherwise, use `PcgRandom`.
 * constructor `PseudoRandom(seed)`
   * `seed`: 32-bit signed number
 ]]
----@class core.PseudoRandom
+---@class PseudoRandom
 local PseudoRandom = {}
 
 --[[

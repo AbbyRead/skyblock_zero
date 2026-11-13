@@ -21,7 +21,7 @@ Name of an inventory list. Lists of a player inventory:
 Custom lists can be added and deleted with `InvRef:set_size(name, size)` like
 in any other inventory.
 ]]
----@alias core.InventoryList
+---@alias InventoryList
 --- | "main"
 --- | "craft"
 --- | "craftpreview"
@@ -36,16 +36,16 @@ Table form of a whole inventory (as used by `InvRef:get_lists` and
 `InvRef:set_lists`): maps list names to lists of items given in itemstring
 format.
 ]]
----@alias core.InventoryTable.stringfmt table<core.InventoryList, SparseList<core.Item.stringfmt>>
+---@alias InventoryTable.stringfmt table<InventoryList, SparseList<Item.stringfmt>>
 
 --[[
 Table form of a whole inventory (as used by `InvRef:get_lists` and
 `InvRef:set_lists`): maps list names to lists of `ItemStack`s.
 ]]
----@alias core.InventoryTable.ItemStack table<core.InventoryList, SparseList<core.ItemStack>>
+---@alias InventoryTable.ItemStack table<InventoryList, SparseList<ItemStack>>
 
 --[[
 Table form of a whole inventory (as used by `InvRef:get_lists` and
 `InvRef:set_lists`): maps list names to lists of items in any item format.
 ]]
----@alias core.InventoryTable table<core.InventoryList, SparseList<core.Item>>
+---@alias InventoryTable table<InventoryList, SparseList<Item>>

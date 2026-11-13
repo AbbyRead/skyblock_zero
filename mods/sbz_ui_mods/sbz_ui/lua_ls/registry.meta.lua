@@ -6,17 +6,17 @@
 
 ---One entry registered via `sbz_ui.register_page`.
 ---@class PageDef
----@field build fun(player: core.PlayerRef, ctx: PlayerUIState, style: PerPlayerStyle): table, PageOptions|nil Returns the Flow widget for the page body
----@field on_enter? fun(player: core.PlayerRef, ctx: PlayerUIState, from: string) Runs after `ctx.page` becomes this page; not run for the page a context starts on. Must not redraw
----@field on_leave? fun(player: core.PlayerRef, ctx: PlayerUIState, to: string) Runs before the page changes (`ctx.page` is still this page). Must not redraw
+---@field build fun(player: PlayerRef, ctx: PlayerUIState, style: PerPlayerStyle): table, PageOptions|nil Returns the Flow widget for the page body
+---@field on_enter? fun(player: PlayerRef, ctx: PlayerUIState, from: string) Runs after `ctx.page` becomes this page; not run for the page a context starts on. Must not redraw
+---@field on_leave? fun(player: PlayerRef, ctx: PlayerUIState, to: string) Runs before the page changes (`ctx.page` is still this page). Must not redraw
 
 ---@class ButtonDef
 ---@field name? string
 ---@field image string
 ---@field tooltip string
 ---@field hide_lite boolean|nil Hide this button when the lite UI variant is configured
----@field action? fun(player: core.PlayerRef) Runs instead of opening the page of the same name
----@field condition? fun(player: core.PlayerRef): boolean
+---@field action? fun(player: PlayerRef) Runs instead of opening the page of the same name
+---@field condition? fun(player: PlayerRef): boolean
 
 ---@class sbz_ui
 ---@field pages table<string, PageDef>

@@ -34,7 +34,7 @@ supports. Highly intertwined with `tiles`, `special_tiles` and `paramtype2`.
 - `mesh`: Static mesh provided by mods.
 - `plantlike_rooted`: Base `normal` node with a `plantlike` part above it.
 ]]
----@alias core.NodeDef.drawtype
+---@alias NodeDef.drawtype
 --- | "normal"
 --- | "airlike"
 --- | "liquid"
@@ -56,5 +56,5 @@ supports. Highly intertwined with `tiles`, `special_tiles` and `paramtype2`.
 
 -- ----------------------------- NodeDef fields ----------------------------- --
 
----@class core.NodeDef
----@field drawtype core.NodeDef.drawtype?
+---@class NodeDef
+---@field drawtype NodeDef.drawtype?

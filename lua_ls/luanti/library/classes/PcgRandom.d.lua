@@ -12,7 +12,7 @@
 ---@nodiscard
 ---@param seed int
 ---@param seq int[]?
----@return core.PcgRandom
+---@return PcgRandom
 function PcgRandom(seed, seq) end
 
 -- -------------------------------- PcgRandom ------------------------------- --
@@ -25,7 +25,7 @@ A 32-bit pseudorandom number generator.
 Uses PCG32, an algorithm of the permuted congruential generator family,
 offering very strong randomness.
 ]]
----@class core.PcgRandom
+---@class PcgRandom
 PcgRandom = {}
 
 --[[

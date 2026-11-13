@@ -94,7 +94,7 @@ end
 -- Gets the node at a given position during a VoxelManipulator-based
 -- transaction.
 ---@param pos vector
----@return core.Node.get? node Nil for `ignore`.
+---@return Node.get? node Nil for `ignore`.
 function sbz_api.vm_get_node(pos)
     assert(vm_node_cache, "no VoxelManip transaction in progress")
     local hash = core.hash_node_position(pos)
@@ -140,7 +140,7 @@ end
 --
 -- Inside a VM transaction, the transaction's VM cache is used.
 ---@param pos vector
----@return core.Node.get?
+---@return Node.get?
 function sbz_api.get_node_force(pos)
     if vm_cache then
         return sbz_api.vm_get_node(pos)

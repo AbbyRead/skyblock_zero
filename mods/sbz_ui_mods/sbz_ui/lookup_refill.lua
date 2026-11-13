@@ -14,7 +14,7 @@ local function is_safe_ui_item(itemname)
     return ui_items_set[itemname] == true
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param itemname string
 local function lookup_item(player, itemname)
     local ctx = sbz_ui.get_context(player)
@@ -24,7 +24,7 @@ local function lookup_item(player, itemname)
     sbz_ui.set_page(player, "craftguide")
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 local function create_lookup_inv(player)
     local player_name = player:get_player_name()
     local inv = core.create_detached_inventory(player_name .. "_lookup_slot", {
@@ -49,8 +49,8 @@ local function create_lookup_inv(player)
     inv:set_size("main", 1)
 end
 
----@param stack core.ItemStack
----@return core.ItemStack
+---@param stack ItemStack
+---@return ItemStack
 local function default_refill(stack)
     stack:set_count(stack:get_stack_max())
     local itemdef = core.registered_items[stack:get_name()]
@@ -60,7 +60,7 @@ local function default_refill(stack)
     return stack
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 local function create_refill_inv(player)
     local player_name = player:get_player_name()
     local inv = core.create_detached_inventory(player_name .. "_refill_slot", {

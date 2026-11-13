@@ -12,7 +12,7 @@ other methods should not be called on invalid objects (see `is_valid()`).
 Do not store references longer than needed: let go of them as soon as control
 is returned from Lua back to the engine.
 ]]
----@class core.PlayerRef : _.ObjectRef.__base
+---@class PlayerRef : _.ObjectRef.__base
 local PlayerRef = {}
 
 -- --------------------------- ObjectRef overrides -------------------------- --
@@ -54,27 +54,27 @@ function PlayerRef:move_to(pos, continuous) end
     * For players: HP are also limited by `hp_max` specified in object properties
 ]]
 ---@param hp int
----@param reason core.PlayerHPChangeReason?
+---@param reason PlayerHPChangeReason?
 function PlayerRef:set_hp(hp, reason) end
 
 --[[
 * `get_inventory()`: returns an `InvRef` for players, otherwise returns `nil`
 ]]
 ---@nodiscard
----@return core.InvRef
+---@return InvRef
 function PlayerRef:get_inventory() end
 
 --[[
 * `set_properties(object property table)`
 ]]
----@param objprops core.PlayerProperties.set
+---@param objprops PlayerProperties.set
 function PlayerRef:set_properties(objprops) end
 
 --[[
 * `get_properties()`: returns a table of all object properties
 ]]
 ---@nodiscard
----@return core.PlayerProperties.get objprops
+---@return PlayerProperties.get objprops
 function PlayerRef:get_properties() end
 
 --[[
@@ -272,7 +272,7 @@ function PlayerRef:get_attribute(attribute) end
 * `get_meta()`: Returns metadata associated with the player (a PlayerMetaRef).
 ]]
 ---@nodiscard
----@return core.PlayerMetaRef
+---@return PlayerMetaRef
 function PlayerRef:get_meta() end
 
 -- ----------------------------- player formspec ---------------------------- --
@@ -286,14 +286,14 @@ function PlayerRef:get_meta() end
       updated immediately.
     * See also: `core.register_on_player_receive_fields`
 ]]
----@param formspec core.Formspec
+---@param formspec Formspec
 function PlayerRef:set_inventory_formspec(formspec) end
 
 --[[
 * `get_inventory_formspec()`: returns a formspec string
 ]]
 ---@nodiscard
----@return core.Formspec? formspec
+---@return Formspec? formspec
 function PlayerRef:get_inventory_formspec() end
 
 --[[
@@ -304,14 +304,14 @@ function PlayerRef:get_inventory_formspec() end
       bgcolor[], any non-style elements (eg: label) may result in weird behavior.
     * Only affects formspecs shown after this is called.
 ]]
----@param formspec core.Formspec
+---@param formspec Formspec
 function PlayerRef:set_formspec_prepend(formspec) end
 
 --[[
 * `get_formspec_prepend()`: returns a formspec string.
 ]]
 ---@nodiscard
----@return core.Formspec? formspec
+---@return Formspec? formspec
 function PlayerRef:get_formspec_prepend() end
 
 -- ----------------------------- player control ----------------------------- --
@@ -328,14 +328,14 @@ function PlayerRef:get_formspec_prepend() end
 * `hud_add(hud definition)`: add a HUD element described by HUD def, returns ID
    number on success
 ]]
----@param hud_definition core.HUDDef
----@return core.HUDID? id
+---@param hud_definition HUDDef
+---@return HUDID? id
 function PlayerRef:hud_add(hud_definition) end
 
 --[[
 * `hud_remove(id)`: remove the HUD element of the specified id
 ]]
----@param id core.HUDID
+---@param id HUDID
 function PlayerRef:hud_remove(id) end
 
 --[[
@@ -344,17 +344,17 @@ function PlayerRef:hud_remove(id) end
     * `stat` supports the same keys as in the hud definition table except for
       `"type"` (or the deprecated `"hud_elem_type"`).
 ]]
----@param id core.HUDID
----@param stat core.HUDDef.keys
----@param value number|string|core.Texture|vec2|vec?
+---@param id HUDID
+---@param stat HUDDef.keys
+---@param value number|string|Texture|vec2|vec?
 function PlayerRef:hud_change(id, stat, value) end
 
 --[[
 * `hud_get(id)`: gets the HUD element definition structure of the specified ID
 ]]
 ---@nodiscard
----@param id core.HUDID
----@return core.HUDDef? hud_definition
+---@param id HUDID
+---@return HUDDef? hud_definition
 function PlayerRef:hud_get(id) end
 
 --[[
@@ -364,7 +364,7 @@ function PlayerRef:hud_get(id) end
     * It is discouraged to change foreign HUD elements.
 ]]
 ---@nodiscard
----@return table<core.HUDID, core.HUDDef>
+---@return table<HUDID, HUDDef>
 function PlayerRef:hud_get_all() end
 
 --[[ PlayerRef:hud_set_flags() .. PlayerRef:hud_get_flags() split off into ./player_hud_flags.lua ]]--
@@ -389,28 +389,28 @@ function PlayerRef:hud_get_hotbar_itemcount() end
 * `hud_set_hotbar_image(texturename)`
     * sets background image for hotbar
 ]]
----@param texturename core.Texture
+---@param texturename Texture
 function PlayerRef:hud_set_hotbar_image(texturename) end
 
 --[[
 * `hud_get_hotbar_image()`: returns texturename
 ]]
 ---@nodiscard
----@return core.Texture texturename
+---@return Texture texturename
 function PlayerRef:hud_get_hotbar_image() end
 
 --[[
 * `hud_set_hotbar_selected_image(texturename)`
     * sets image for selected item of hotbar
 ]]
----@param texturename core.Texture
+---@param texturename Texture
 function PlayerRef:hud_set_hotbar_selected_image(texturename) end
 
 --[[
 * `hud_get_hotbar_selected_image()`: returns texturename
 ]]
 ---@nodiscard
----@return core.Texture texturename
+---@return Texture texturename
 function PlayerRef:hud_get_hotbar_selected_image() end
 
 -- ----------------------------- player minimap ----------------------------- --
@@ -497,7 +497,7 @@ Camera mode:
 * `third`: third-person camera
 * `third_front`: third-person camera, looking opposite of movement direction
 ]]
----@alias core.PlayerCameraParams.mode
+---@alias PlayerCameraParams.mode
 --- | "any"
 --- | "first"
 --- | "third"
@@ -507,11 +507,11 @@ Camera mode:
 Camera parameters, as accepted by `PlayerRef:set_camera`.
 Supported by clients since 5.12.0.
 ]]
----@class core.PlayerCameraParams
+---@class PlayerCameraParams
 --[[
 Defines the camera mode used.
 ]]
----@field mode core.PlayerCameraParams.mode
+---@field mode PlayerCameraParams.mode
 
 --[[
 * `set_camera(params)`: Sets camera parameters.
@@ -524,14 +524,14 @@ Defines the camera mode used.
       - `third_front`: third-person camera, looking opposite of movement direction
     * Supported by clients since 5.12.0.
 ]]
----@param params core.PlayerCameraParams?
+---@param params PlayerCameraParams?
 function PlayerRef:set_camera(params) end
 
 --[[
 * `get_camera()`: Returns the camera parameters as a table as above.
 ]]
 ---@nodiscard
----@return core.PlayerCameraParams params
+---@return PlayerCameraParams params
 function PlayerRef:get_camera() end
 
 -- ---------------------- player mapblock and lighting ---------------------- --

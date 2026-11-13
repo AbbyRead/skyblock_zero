@@ -12,7 +12,7 @@ varying between the inclusive range `column_height_min` and
 `column_height_max`.
 `clust_scarcity` and `clust_num_ores` are ignored for this ore type.
 ]]
----@class core.OreDef.sheet : _.OreDef.__base
+---@class OreDef.sheet : _.OreDef.__base
 --[[
 Always `"sheet"`.
 ]]
@@ -38,7 +38,7 @@ y_max.
 Noise is evaluated in 2D: the Z component of `spread` is ignored, but should
 still be defined.
 ]]
----@field noise_params core.NoiseParams.3d
+---@field noise_params NoiseParams.3d
 --[[
 Minimum column height (inclusive). Default is `1`.
 ]]

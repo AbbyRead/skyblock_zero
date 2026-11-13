@@ -6,7 +6,7 @@
 Entry returned by `core.rollback_get_node_actions`, as an array
 `{actor, pos, time, oldnode, newnode}`.
 ]]
----@class core.RollbackNodeAction
+---@class RollbackNodeAction
 --[[
 `actor`: `"player:<name>"`, also `"liquid"`.
 ]]
@@ -22,11 +22,11 @@ Time of the action.
 --[[
 Node before the action.
 ]]
----@field [4] core.Node.get
+---@field [4] Node.get
 --[[
 Node after the action.
 ]]
----@field [5] core.Node.get
+---@field [5] Node.get
 
 --[[
 * `core.rollback_get_node_actions(pos, range, seconds, limit)`:
@@ -39,7 +39,7 @@ Node after the action.
 ---@param range int
 ---@param seconds number
 ---@param limit number
----@return core.RollbackNodeAction[]
+---@return RollbackNodeAction[]
 function core.rollback_get_node_actions(pos, range, seconds, limit) end
 
 --[[

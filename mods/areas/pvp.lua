@@ -68,10 +68,10 @@ core.register_on_punchplayer(punchplayer_func)
 
 -- i added
 local knockback = core.calculate_knockback
----@param player core.PlayerRef
----@param hitter core.ObjectRef
+---@param player PlayerRef
+---@param hitter ObjectRef
 ---@param tflp number
----@param tool_capabilities core.ToolCapabilities
+---@param tool_capabilities ToolCapabilities
 ---@param dir vector
 ---@param distance number
 ---@param damage integer

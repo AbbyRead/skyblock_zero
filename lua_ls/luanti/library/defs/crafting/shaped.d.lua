@@ -8,7 +8,7 @@ Input part of a shaped recipe (the default recipe type when no `type` is
 specified). In-crafting-grid items can be item names or groups
 (`"group:<name_1>,<name_2>,..."`, see "Groups in crafting recipes").
 ]]
----@class core.CraftingRecipeDef.shaped.input
+---@class CraftingRecipeDef.shaped.input
 --[[
 * `type = "shaped"`: (optional) specifies recipe type as shaped
 ]]
@@ -22,7 +22,7 @@ specified). In-crafting-grid items can be item names or groups
       Each inner table must contain a list of *w* items, specified from left to right
     * Empty slots *must* be filled with the empty string
 ]]
----@field recipe core.Item.namelike[][]
+---@field recipe Item.namelike[][]
 --[[
 * `replacements`: (optional) Allows you to replace input items with some other items
       when something is crafted
@@ -41,7 +41,7 @@ specified). In-crafting-grid items can be item names or groups
         * Player inventory, if input stack size was larger
         * Drops as item entity, if it fits neither in craft grid or inventory
 ]]
----@field replacements [core.Item.namelike, core.Item.name][]?
+---@field replacements [Item.namelike, Item.name][]?
 
 --[[
 ### Shaped
@@ -64,4 +64,4 @@ Empty slots outside of the recipe's extents are ignored, e.g. a 3x3
 recipe where only the bottom right 2x2 slots are filled is the same
 as the corresponding 2x2 recipe without the empty slots.\
 ]]
----@class core.CraftingRecipeDef.shaped : core.CraftingRecipeDef.shaped.input, core.CraftingRecipeDef.output
+---@class CraftingRecipeDef.shaped : CraftingRecipeDef.shaped.input, CraftingRecipeDef.output

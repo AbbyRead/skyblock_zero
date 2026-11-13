@@ -17,7 +17,7 @@ Can be obtained using `player:get_meta()`.
 All methods in `MetaDataRef` are available (see there for the semantics of
 `from_table`/`to_table` and the `${k}` deprecation note).
 ]]
----@class core.PlayerMetaRef: core.MetaDataRef
+---@class PlayerMetaRef: MetaDataRef
 local PlayerMetaRef = {}
 
 --[[
@@ -25,7 +25,7 @@ local PlayerMetaRef = {}
     * Returns `nil` when the MetaData is inexistent.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.player.keys
+---@param key MetadataTable.fields.player.keys
 ---@return boolean?
 function PlayerMetaRef:contains(key) end
 
@@ -34,7 +34,7 @@ function PlayerMetaRef:contains(key) end
     * Returns `nil` otherwise.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.player.keys
+---@param key MetadataTable.fields.player.keys
 ---@return string? value
 function PlayerMetaRef:get(key) end
 
@@ -42,7 +42,7 @@ function PlayerMetaRef:get(key) end
 * `set_string(key, value)`: Set the string `value` at `key`.
     * Value of `""` will delete the key.
 ]]
----@param key core.MetadataTable.fields.player.keys
+---@param key MetadataTable.fields.player.keys
 ---@param value string
 function PlayerMetaRef:set_string(key, value) end
 
@@ -51,7 +51,7 @@ function PlayerMetaRef:set_string(key, value) end
     * Value of `""` will delete the key.
 ]]
 ---@deprecated
----@param key core.MetadataTable.fields.player.keys.integer
+---@param key MetadataTable.fields.player.keys.integer
 ---@param value int
 function PlayerMetaRef:set_string(key, value) end
 
@@ -60,7 +60,7 @@ function PlayerMetaRef:set_string(key, value) end
     * Value of `""` will delete the key.
 ]]
 ---@deprecated
----@param key core.MetadataTable.fields.player.keys.number
+---@param key MetadataTable.fields.player.keys.number
 ---@param value number
 function PlayerMetaRef:set_string(key, value) end
 
@@ -68,7 +68,7 @@ function PlayerMetaRef:set_string(key, value) end
 * `get_string(key)`: Returns a string value at `key` or `""` if not present
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.player.keys
+---@param key MetadataTable.fields.player.keys
 ---@return string value
 function PlayerMetaRef:get_string(key) end
 
@@ -80,7 +80,7 @@ function PlayerMetaRef:get_string(key) end
       rely on this behavior to ensure portability of your code
     * The value will be converted into a string when stored.
 ]]
----@param key core.MetadataTable.fields.player.keys.integer
+---@param key MetadataTable.fields.player.keys.integer
 ---@param value int
 function PlayerMetaRef:set_int(key, value) end
 
@@ -90,7 +90,7 @@ function PlayerMetaRef:set_int(key, value) end
     * Returns `0` if key not present.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.player.keys.integer
+---@param key MetadataTable.fields.player.keys.integer
 ---@return int value
 function PlayerMetaRef:get_int(key) end
 
@@ -99,7 +99,7 @@ function PlayerMetaRef:get_int(key) end
     * Store a number (a 64-bit floating-point number) exactly.
     * The value will be converted into a string when stored.
 ]]
----@param key core.MetadataTable.fields.player.keys.number
+---@param key MetadataTable.fields.player.keys.number
 ---@param value number
 function PlayerMetaRef:set_float(key, value) end
 
@@ -109,7 +109,7 @@ function PlayerMetaRef:set_float(key, value) end
     * Returns `0` if key not present.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.player.keys.number
+---@param key MetadataTable.fields.player.keys.number
 ---@return number value
 function PlayerMetaRef:get_float(key) end
 
@@ -117,7 +117,7 @@ function PlayerMetaRef:get_float(key) end
 * `get_keys()`: returns a list of all keys in the metadata.
 ]]
 ---@nodiscard
----@return core.MetadataTable.fields.player.keys[] keys
+---@return MetadataTable.fields.player.keys[] keys
 function PlayerMetaRef:get_keys() end
 
 --[[
@@ -129,7 +129,7 @@ function PlayerMetaRef:get_keys() end
     * Item table values the `inventory` field may also be itemstrings
     * Returns `true` on success
 ]]
----@param data core.MetadataTable.player?
+---@param data MetadataTable.player?
 ---@return boolean?
 function PlayerMetaRef:from_table(data) end
 
@@ -138,5 +138,5 @@ function PlayerMetaRef:from_table(data) end
     * Returns a metadata table (see `MetaDataRef` docs) or `nil` on failure.
 ]]
 ---@nodiscard
----@return core.MetadataTable.player
+---@return MetadataTable.player
 function PlayerMetaRef:to_table() end

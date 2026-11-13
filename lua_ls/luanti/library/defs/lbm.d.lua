@@ -49,7 +49,7 @@ Identifier of the LBM, should follow the modname:<whatever> convention
 --[[
 List of node names to trigger the LBM on.
 ]]
----@field nodenames core.Node.namelike[]?
+---@field nodenames Node.namelike[]?
 --[[
 If `false`: The LBM only runs on mapblocks the first time they are
 activated after the LBM was introduced.
@@ -67,24 +67,24 @@ Function triggered for each qualifying node.
 `dtime_s` is the in-game time (in seconds) elapsed since the mapblock was last
 active (available since 5.7.0).
 ]]
----@alias core.LBMDef.action.fn fun(pos:ivec, node:core.Node.get, dtime_s:number)
+---@alias LBMDef.action.fn fun(pos:ivec, node:Node.get, dtime_s:number)
 
----@class core.LBMDef.action : _.LBMDef.__base
+---@class LBMDef.action : _.LBMDef.__base
 --[[
 Function triggered for each qualifying node.
 
 `dtime_s` is the in-game time (in seconds) elapsed since the mapblock
 was last active (available since 5.7.0).
 ]]
----@field action core.LBMDef.action.fn
+---@field action LBMDef.action.fn
 
 --[[
 Function triggered with a list of all applicable node positions at once.
 Available since `core.features.bulk_lbms` (5.10.0).
 ]]
----@alias core.LBMDef.bulk_action.fn fun(pos_list:ivec[], dtime_s:number)
+---@alias LBMDef.bulk_action.fn fun(pos_list:ivec[], dtime_s:number)
 
----@class core.LBMDef.bulk_action : _.LBMDef.__base
+---@class LBMDef.bulk_action : _.LBMDef.__base
 --[[
 Function triggered with a list of all applicable node positions at once.
 
@@ -92,8 +92,8 @@ This can be provided as an alternative to `action` (not both).
 Available since `core.features.bulk_lbms` (5.10.0)
 `dtime_s`: as above
 ]]
----@field bulk_action core.LBMDef.bulk_action.fn
+---@field bulk_action LBMDef.bulk_action.fn
 
----@alias core.LBMDef
---- | core.LBMDef.action
---- | core.LBMDef.bulk_action
+---@alias LBMDef
+--- | LBMDef.action
+--- | LBMDef.bulk_action

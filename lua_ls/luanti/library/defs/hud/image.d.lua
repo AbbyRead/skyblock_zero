@@ -6,7 +6,7 @@
 --[[
 Displays an image on the HUD. Fields `alignment` and `offset` are inherited.
 ]]
----@class core.HUDDef.image : _.HUDDef.__base, _.HUDDef.position, _.HUDDef.alignment
+---@class HUDDef.image : _.HUDDef.__base, _.HUDDef.position, _.HUDDef.alignment
 --[[
 Type of the HUD element.
 ]]

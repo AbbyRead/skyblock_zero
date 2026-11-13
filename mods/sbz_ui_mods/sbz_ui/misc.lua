@@ -84,8 +84,8 @@ function sbz_ui.play_error(player_name)
 end
 
 ---Wrap an on_event handler so it plays the click sound first.
----@param handler fun(player: core.PlayerRef, ctx: table, ...): boolean|nil
----@return fun(player: core.PlayerRef, ctx: table, ...): boolean|nil
+---@param handler fun(player: PlayerRef, ctx: table, ...): boolean|nil
+---@return fun(player: PlayerRef, ctx: table, ...): boolean|nil
 function sbz_ui.clicking(handler)
     return function(player, ctx, ...)
         sbz_ui.play_click(player:get_player_name())

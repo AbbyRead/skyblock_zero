@@ -7,10 +7,10 @@ Returns a texture string for making an image of a cube (useful as an item image)
 img1 is used for img2 and img3 if either is unspecified.
 ]]
 ---@nodiscard
----@param img1 core.Texture
----@param img2 core.Texture?
----@param img3 core.Texture?
----@return core.Texture
+---@param img1 Texture
+---@param img2 Texture?
+---@param img3 Texture?
+---@return Texture
 function core.inventorycube(img1, img2, img3) end
 
 --[[
@@ -21,7 +21,7 @@ function core.inventorycube(img1, img2, img3) end
       to a node, then it will return the `above` position of the `pointed_thing`.
 ]]
 ---@nodiscard
----@param pointed_thing core.PointedThing.nothing
+---@param pointed_thing PointedThing.nothing
 ---@param above boolean?
 ---@return nil
 function core.get_pointed_thing_position(pointed_thing, above) end
@@ -34,7 +34,7 @@ function core.get_pointed_thing_position(pointed_thing, above) end
       to a node, then it will return the `above` position of the `pointed_thing`.
 ]]
 ---@nodiscard
----@param pointed_thing core.PointedThing.node
+---@param pointed_thing PointedThing.node
 ---@param above boolean?
 ---@return ivec
 function core.get_pointed_thing_position(pointed_thing, above) end
@@ -47,7 +47,7 @@ function core.get_pointed_thing_position(pointed_thing, above) end
       to a node, then it will return the `above` position of the `pointed_thing`.
 ]]
 ---@nodiscard
----@param pointed_thing core.PointedThing.object
+---@param pointed_thing PointedThing.object
 ---@param above boolean?
 ---@return vec
 function core.get_pointed_thing_position(pointed_thing, above) end
@@ -60,14 +60,14 @@ Converts a vector to a facedir value, used in `param2` for `paramtype2 = "facedi
 ---@nodiscard
 ---@param dir vector
 ---@param is6d boolean?
----@return core.Param2.facedir
+---@return Param2.facedir
 function core.dir_to_facedir(dir, is6d) end
 
 --[[
 Converts a facedir back into a vector aimed directly out the "back" of a node.
 ]]
 ---@nodiscard
----@param facedir core.Param2.facedir
+---@param facedir Param2.facedir
 ---@return ivec
 function core.facedir_to_dir(facedir) end
 
@@ -76,14 +76,14 @@ Converts a vector to a 4dir value, used in `param2` for `paramtype2 = "4dir"`.
 ]]
 ---@nodiscard
 ---@param dir vector
----@return core.Param2.4dir
+---@return Param2.4dir
 function core.dir_to_fourdir(dir) end
 
 --[[
 Converts a 4dir back into a vector aimed directly out the "back" of a node.
 ]]
 ---@nodiscard
----@param fourdir core.Param2.4dir
+---@param fourdir Param2.4dir
 ---@return ivec
 function core.fourdir_to_dir(fourdir) end
 
@@ -92,14 +92,14 @@ Converts a vector to a wallmounted value, used for `paramtype2 = "wallmounted"`.
 ]]
 ---@nodiscard
 ---@param dir vector
----@return core.Param2.wallmounted
+---@return Param2.wallmounted
 function core.dir_to_wallmounted(dir) end
 
 --[[
 Converts a wallmounted value back into a vector aimed directly out the "back" of a node.
 ]]
 ---@nodiscard
----@param wallmounted core.Param2.wallmounted
+---@param wallmounted Param2.wallmounted
 ---@return ivec
 function core.wallmounted_to_dir(wallmounted) end
 
@@ -124,9 +124,9 @@ Removes everything but the color information from the given `param2` value.
 Returns `nil` if the given `paramtype2` does not contain color information.
 ]]
 ---@nodiscard
----@param param2 core.Param2
----@param paramtype2 core.NodeDef.paramtype2.color
----@return core.Param2
+---@param param2 Param2
+---@param paramtype2 NodeDef.paramtype2.color
+---@return Param2
 function core.strip_param2_color(param2, paramtype2) end
 
 --[[
@@ -134,7 +134,7 @@ Removes everything but the color information from the given `param2` value.
 Returns `nil` if the given `paramtype2` does not contain color information.
 ]]
 ---@nodiscard
----@param param2 core.Param2
+---@param param2 Param2
 ---@param paramtype2 string
 ---@return nil
 function core.strip_param2_color(param2, paramtype2) end
@@ -152,12 +152,12 @@ custom drops.
 * `pos`: position of the dug node (can be `nil`)
 ]]
 ---@nodiscard
----@param node core.Node.name|core.Node.set
----@param toolname core.Tool.name?
----@param tool core.ItemStack?
----@param digger core.ObjectRef?
+---@param node Node.name|Node.set
+---@param toolname Tool.name?
+---@param tool ItemStack?
+---@param digger ObjectRef?
 ---@param pos ivector?
----@return core.Item.stringfmt[]
+---@return Item.stringfmt[]
 function core.get_node_drops(node, toolname, tool, digger, pos) end
 
 --[[ core.get_craft_result() .. core.get_all_craft_recipes() split off into ./craft_result.lua ]]--
@@ -171,8 +171,8 @@ function core.get_node_drops(node, toolname, tool, digger, pos) end
       ground)
 ]]
 ---@param pos ivector
----@param drops core.Item.stringfmt[]
----@param digger core.ObjectRef
+---@param drops Item.stringfmt[]
+---@param digger ObjectRef
 function core.handle_node_drops(pos, drops, digger) end
 
 --[[
@@ -186,9 +186,9 @@ function core.handle_node_drops(pos, drops, digger) end
     * `palette_index`: this index is added to the item stack
 ]]
 ---@nodiscard
----@param item core.Item
+---@param item Item
 ---@param palette_index int
----@return core.Item.stringfmt
+---@return Item.stringfmt
 function core.itemstring_with_palette(item, palette_index) end
 
 --[[
@@ -201,7 +201,7 @@ function core.itemstring_with_palette(item, palette_index) end
       table and native form.
     * `colorstring`: the new color of the item stack
 ]]
----@param item core.Item
----@param colorstring core.ColorString
----@return core.Item.stringfmt
+---@param item Item
+---@param colorstring ColorString
+---@return Item.stringfmt
 function core.itemstring_with_color(item, colorstring) end

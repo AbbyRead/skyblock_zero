@@ -17,7 +17,7 @@ the element's `name`. The value depends on the element type:
 * `scrollbar`: see `core.explode_scrollbar_event`
 * `key_enter_field`: name of the focused text field when Enter was pressed
 ]]
----@class core.FormspecFields : {[string]:string}
+---@class FormspecFields : {[string]:string}
 --[[
 Sent as `"true"` when the user actively closed the form by mouse click, keypress or
 through a `button_exit[]` element.
@@ -42,7 +42,7 @@ remaining functions.
 `formname` is the name passed to `core.show_formspec`; the empty string refers to the
 player inventory (the formspec set by `set_inventory_formspec`).
 ]]
----@alias core.fn.on_player_receive_fields fun(player:core.PlayerRef, formname:string, fields:core.FormspecFields):boolean?
+---@alias fn.on_player_receive_fields fun(player:PlayerRef, formname:string, fields:FormspecFields):boolean?
 
 --[[
 Called when the server received input from `player`, on any of these events:
@@ -57,8 +57,8 @@ Called when the server received input from `player`, on any of these events:
 * a scrollbar was moved
 * the form was actively closed by the player
 
-See `core.FormspecFields` for the fields. Newest functions are called first. If a
+See `FormspecFields` for the fields. Newest functions are called first. If a
 function returns `true`, remaining functions are not called.
 ]]
----@param f core.fn.on_player_receive_fields
+---@param f fn.on_player_receive_fields
 function core.register_on_player_receive_fields(f) end

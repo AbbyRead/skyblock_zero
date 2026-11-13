@@ -30,7 +30,7 @@ core.nodedef_default = {}
 ---@field register_on_generated fun(f: mapgen.fn.on_generated)
 
 ---Reported by MultiCraft based clients.
----@class core.PlayerInfo
+---@class PlayerInfo
 ---@field platform? string
 
 ---Engine internal: the mod that registered each global callback.
@@ -43,14 +43,14 @@ function core.set_last_run_mod(mod_name) end
 
 -- `core.get_craft_recipe` returns `type` as well as the documented `method`.
 
----@class core.CraftRecipe.unknown
+---@class CraftRecipe.unknown
 ---@field type "unknown"
 
----@class core.CraftRecipe.normal.get
+---@class CraftRecipe.normal.get
 ---@field type "normal"
 
----@class core.CraftRecipe.cooking
+---@class CraftRecipe.cooking
 ---@field type "cooking"
 
----@class core.CraftRecipe.fuel
+---@class CraftRecipe.fuel
 ---@field type "fuel"

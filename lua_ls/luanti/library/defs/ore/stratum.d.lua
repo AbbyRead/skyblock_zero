@@ -24,7 +24,7 @@ possible (for performance) without clipping the stratum's Y variation.
 Each node in the stratum has a 1-in-`clust_scarcity` chance of being ore, so
 a solid-ore stratum needs a `clust_scarcity` of 1.
 ]]
----@class core.OreDef.stratum : _.OreDef.__base
+---@class OreDef.stratum : _.OreDef.__base
 --[[
 Ore type. Must be `"stratum"` for this definition.
 ]]
@@ -45,11 +45,11 @@ y_max.
 For `"stratum"` this is 2D noise defining the Y coordinate of the stratum
 midpoint.
 ]]
----@field noise_params core.NoiseParams.2d?
+---@field noise_params NoiseParams.2d?
 --[[
 2D noise defining the stratum's vertical thickness in nodes.
 ]]
----@field np_stratum_thickness core.NoiseParams.2d?
+---@field np_stratum_thickness NoiseParams.2d?
 --[[
 Constant stratum thickness, only used if no thickness noise is defined.
 Integer [u16]

@@ -11,5 +11,5 @@
 ]]
 ---@nodiscard
 ---@param channel_name string
----@return core.ModChannel
+---@return ModChannel
 function core.mod_channel_join(channel_name) end

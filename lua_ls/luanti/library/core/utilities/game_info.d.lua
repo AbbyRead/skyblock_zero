@@ -9,7 +9,7 @@ Information about the current game. Other meta information (e.g. version or
 release number) can be read manually from `game.conf` in the game's root
 directory.
 ]]
----@class core.GameInfo
+---@class GameInfo
 --[[
 Game id.
 ]]
@@ -25,7 +25,7 @@ Game author.
 --[[
 Root directory of the game.
 ]]
----@field path core.Path
+---@field path Path
 
 -- ---------------------------- core.* functions ---------------------------- --
 
@@ -34,5 +34,5 @@ Returns a table containing information about the current game.
 Unofficial: Path is the root directory of the game, useful if you are looking for it
 ]]
 ---@nodiscard
----@return core.GameInfo
+---@return GameInfo
 function core.get_game_info() end

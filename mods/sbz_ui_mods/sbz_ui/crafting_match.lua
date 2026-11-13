@@ -191,7 +191,7 @@ function sbz_ui.move_match(player, src_list, dst_list, match_table, amount)
                 inv:set_stack(dst_list, pos, leftover)
                 local oversize = sbz_ui.add_item(inv, src_dst_list, stack)
 
-                ---@cast player core.PlayerRef
+                ---@cast player PlayerRef
                 if not oversize:is_empty() then item_drop(oversize, player, player:get_pos()) end
             end
         end

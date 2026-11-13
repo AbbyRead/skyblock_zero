@@ -45,7 +45,7 @@
 * @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
 * @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
 ]]
----@class vec: core.VectorLib
+---@class vec: VectorLib
 ---@operator unm:vec
 ---@operator add(vector):vec
 ---@operator sub(vector):vec
@@ -61,7 +61,7 @@ Metatable used by the 3D vector class.
 * @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
 * @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
 ]]
----@field metatable core.VectorLib
+---@field metatable VectorLib
 --[[
 Not recommended as it is accessed and modified through `__index` and
 `__newindex` functions resulting in more work than using xyz.

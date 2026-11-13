@@ -44,7 +44,7 @@ stube = {
 --- Creating a utils file just for this is silly, so i am putting it here
 --- BTW: This is a trick from the mt-mods/technic luanti mod
 ---@param pos ivec
----@return core.Node.get
+---@return Node.get
 stube.get_or_load_node = function(pos)
     local get_or_load_node_node = core.get_node_or_nil(pos)
     if get_or_load_node_node then return get_or_load_node_node end

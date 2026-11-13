@@ -14,9 +14,9 @@
       use at load time.
 ]]
 ---@nodiscard
----@param noiseparams core.NoiseParams
+---@param noiseparams NoiseParams
 ---@param size ivector|ivec2
----@return core.ValueNoiseMap
+---@return ValueNoiseMap
 function ValueNoiseMap(noiseparams, size) end
 
 --[[
@@ -27,9 +27,9 @@ function ValueNoiseMap(noiseparams, size) end
       use at load time.
 ]]
 ---@nodiscard
----@param noiseparams core.NoiseParams
+---@param noiseparams NoiseParams
 ---@param size ivector|ivec2
----@return core.ValueNoiseMap
+---@return ValueNoiseMap
 function core.get_value_noise_map(noiseparams, size) end
 
 --[[
@@ -37,9 +37,9 @@ function core.get_value_noise_map(noiseparams, size) end
   `ValueNoiseMap(noiseparams, size)`, kept as an alias since 5.12.0.
 ]]
 ---@nodiscard
----@param noiseparams core.NoiseParams
+---@param noiseparams NoiseParams
 ---@param size ivector|ivec2
----@return core.ValueNoiseMap
+---@return ValueNoiseMap
 function PerlinNoiseMap(noiseparams, size) end
 
 --[[
@@ -47,9 +47,9 @@ function PerlinNoiseMap(noiseparams, size) end
   `core.get_value_noise_map(noiseparams, size)`, kept as an alias since 5.12.0.
 ]]
 ---@nodiscard
----@param noiseparams core.NoiseParams
+---@param noiseparams NoiseParams
 ---@param size ivector|ivec2
----@return core.ValueNoiseMap
+---@return ValueNoiseMap
 function core.get_perlin_map(noiseparams, size) end
 
 -- ------------------------------ ValueNoiseMap ----------------------------- --
@@ -80,7 +80,7 @@ table.
 **Important**: These require the mapgen environment to be initalized, do not
 use at load time.
 ]]
----@class core.ValueNoiseMap
+---@class ValueNoiseMap
 local ValueNoiseMap = {}
 
 --[[

@@ -6,7 +6,7 @@
 A reference to a job to be run in an async environment, as returned by
 `core.handle_async`.
 ]]
----@class core.AsyncJob
+---@class AsyncJob
 local AsyncJob = {}
 
 --[[

@@ -200,7 +200,7 @@ core.register_craftitem("sbz_power:sensor_linker", {
     inventory_image = "sensor_linker.png",
     range = 10,
     liquids_pointable = true,
-    ---@param placer core.PlayerRef
+    ---@param placer PlayerRef
     on_place = function(stack, placer, pointed)
         if pointed.type ~= "node" then return end
         if core.is_protected(pointed.under, placer:get_player_name()) then
@@ -226,7 +226,7 @@ core.register_craftitem("sbz_power:sensor_linker", {
         end
         return stack
     end,
-    ---@param placer core.PlayerRef
+    ---@param placer PlayerRef
     on_use = function(stack, placer, pointed)
         if pointed.type ~= "node" then return end
         if core.is_protected(pointed.under, placer:get_player_name()) then

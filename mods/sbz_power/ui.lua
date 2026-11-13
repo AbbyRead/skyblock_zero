@@ -62,7 +62,7 @@ function sbz_api.format_power(n, n2)
     --        (n2 and (" / " .. sbz_power.round_power(n2 / divider_to_use) .. " " .. prefix_to_use) or "")
 end
 
----@param def core.NodeDef
+---@param def NodeDef
 ---@param name string Fallback label.
 ---@return string
 function sbz_api.human_readable_liquid(def, name)
@@ -196,7 +196,7 @@ function sbz_api.liquid_storage_fs(has, max)
         )
 end
 
----@param player core.ObjectRef? Used for the theme when it is a player; otherwise the default is used.
+---@param player ObjectRef? Used for the theme when it is a player; otherwise the default is used.
 ---@param liquid_list string[] Liquid source node names.
 ---@param selected_liquid string
 ---@param flow number

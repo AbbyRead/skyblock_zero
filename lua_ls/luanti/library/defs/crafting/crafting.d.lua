@@ -8,11 +8,11 @@
 Output part shared by all recipe types that produce an item (all except
 fuel).
 ]]
----@class core.CraftingRecipeDef.output
+---@class CraftingRecipeDef.output
 --[[
 * `output`: Itemstring of output itemstack (item counts >= 1 are allowed)
 ]]
----@field output core.Item.stringfmt
+---@field output Item.stringfmt
 
 --[[
 Recipe table accepted by `core.clear_craft`. Erases existing crafts based
@@ -23,13 +23,13 @@ a quantity.
 **Warning:** the `type` field is ignored if the recipe contains output;
 erasing is then done independently from the crafting method.
 ]]
----@alias core.CraftingRecipeDef.clear
---- | core.CraftingRecipeDef.shaped.input
---- | core.CraftingRecipeDef.shapeless.input
---- | core.CraftingRecipeDef.toolrepair
---- | core.CraftingRecipeDef.cooking.input
---- | core.CraftingRecipeDef.fuel
---- | core.CraftingRecipeDef.output
+---@alias CraftingRecipeDef.clear
+--- | CraftingRecipeDef.shaped.input
+--- | CraftingRecipeDef.shapeless.input
+--- | CraftingRecipeDef.toolrepair
+--- | CraftingRecipeDef.cooking.input
+--- | CraftingRecipeDef.fuel
+--- | CraftingRecipeDef.output
 
 -- ---------------------------- CraftingRecipeDef --------------------------- --
 
@@ -57,9 +57,9 @@ following priority rules:
 * Otherwise, recipes without groups are preferred over recipes with groups.
 * Otherwise, earlier registered recipes are preferred.
 ]]
----@alias core.CraftingRecipeDef
---- | core.CraftingRecipeDef.shaped
---- | core.CraftingRecipeDef.shapeless
---- | core.CraftingRecipeDef.toolrepair
---- | core.CraftingRecipeDef.cooking
---- | core.CraftingRecipeDef.fuel
+---@alias CraftingRecipeDef
+--- | CraftingRecipeDef.shaped
+--- | CraftingRecipeDef.shapeless
+--- | CraftingRecipeDef.toolrepair
+--- | CraftingRecipeDef.cooking
+--- | CraftingRecipeDef.fuel

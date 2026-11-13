@@ -30,7 +30,7 @@ end
 -- Matches by entity name and the entity's `parent_pos`.
 ---@param pos vector Node position
 ---@param entity_name? string Default: node_visuals.DISPLAY_ENTITY
----@return core.ObjectRef[]
+---@return ObjectRef[]
 function node_visuals.find_visuals(pos, entity_name)
     entity_name = entity_name or node_visuals.DISPLAY_ENTITY
     local found = {}
@@ -48,7 +48,7 @@ end
 ---@param param2 integer Node param2
 ---@param item_name? string Item to display
 ---@param opts? node_visuals.Opts
----@return core.ObjectRef? obj Nil if the entity could not be added.
+---@return ObjectRef? obj Nil if the entity could not be added.
 function node_visuals.spawn_visual(pos, param2, item_name, opts)
     opts = opts or {}
     local offset = opts.offset or DEFAULT_OFFSET
@@ -101,7 +101,7 @@ end
 --
 -- Visuals are respawned, not moved: clients interpolate moved entities.
 ---@param respawn fun(pos: vector) Rebuilds the visuals for the node's new param2
----@return fun(pos: vector, node: core.Node.get, user: core.PlayerRef, mode: integer, new_param2: integer): boolean
+---@return fun(pos: vector, node: Node.get, user: PlayerRef, mode: integer, new_param2: integer): boolean
 function node_visuals.on_rotate(respawn)
     return function(pos, node, _, _, new_param2)
         node.param2 = new_param2

@@ -17,7 +17,7 @@ lacunarity = 2.0, flags = "eased"}` with `noise_threshold = 1.6`.
 **WARNING**: use very sparingly; ~200x more computationally expensive than
 any other ore type.
 ]]
----@class core.OreDef.vein : _.OreDef.__base
+---@class OreDef.vein : _.OreDef.__base
 --[[
 Ore type. Must be `"vein"` for this definition.
 ]]
@@ -35,7 +35,7 @@ Omit from "scatter" ore for a uniform ore distribution.
 Omit from "stratum" ore for a simple horizontal strata from y_min to
 y_max.
 ]]
----@field noise_params core.NoiseParams.3d?
+---@field noise_params NoiseParams.3d?
 --[[
 Influence of random chance on ore placement inside the vein. Defaults to `1`.
 Changing it may require adjusting `noise_threshold`.

@@ -23,7 +23,7 @@ local function get_temp(player_name)
     return waypoints_temp[player_name]
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param waypoints WaypointsData
 local function set_waypoint_data(player, waypoints)
     local meta = player:get_meta()
@@ -34,7 +34,7 @@ local function set_waypoint_data(player, waypoints)
     end
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@return WaypointsData
 local function get_waypoint_data(player)
     local raw = player:get_meta():get("ui_waypoints")
@@ -45,9 +45,9 @@ local function get_waypoint_data(player)
     return waypoints
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param waypoints WaypointsData
----@param temp table<integer, { edit: boolean|nil, hud: core.HUDID|nil }> Per-slot transient UI state, keyed by slot index
+---@param temp table<integer, { edit: boolean|nil, hud: HUDID|nil }> Per-slot transient UI state, keyed by slot index
 ---@param i integer Waypoint slot index
 local function update_hud(player, waypoints, temp, i)
     local waypoint = waypoints.data[i]
@@ -83,9 +83,9 @@ local function update_hud(player, waypoints, temp, i)
 end
 
 ---@param i integer Waypoint slot index
----@param change fun(waypoint: table, waypoints: WaypointsData, temp: table, ctx: PlayerUIState, player: core.PlayerRef) Mutates the slot
+---@param change fun(waypoint: table, waypoints: WaypointsData, temp: table, ctx: PlayerUIState, player: PlayerRef) Mutates the slot
 ---@param hud boolean|nil Update the HUD element afterwards
----@return fun(player: core.PlayerRef, ctx: PlayerUIState): boolean on_event handler that saves the change and redraws
+---@return fun(player: PlayerRef, ctx: PlayerUIState): boolean on_event handler that saves the change and redraws
 local function edit_slot(i, change, hud)
     return function(player, ctx)
         local waypoints = get_waypoint_data(player)
@@ -100,7 +100,7 @@ local function edit_slot(i, change, hud)
     end
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param style PerPlayerStyle
 ---@param sel integer
 ---@param waypoint table

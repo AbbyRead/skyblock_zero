@@ -94,12 +94,12 @@ function sbz_ui.register_craft(options)
         if type(outputs) == "string" then
             outputs = { outputs }
         elseif type(outputs) == "userdata" then
-            outputs = { outputs --[[@as core.ItemStack]] }
+            outputs = { outputs --[[@as ItemStack]] }
         end
         assert(type(outputs) == "table", "Invalid 'output' field: " .. type(options.output))
 
         options.output = {}
-        for _, itemstack in ipairs(outputs --[=[@as (string|core.ItemStack)[]]=]) do
+        for _, itemstack in ipairs(outputs --[=[@as (string|ItemStack)[]]=]) do
             local stack = ItemStack(itemstack)
             if not stack:is_empty() then table.insert(options.output, stack) end
         end

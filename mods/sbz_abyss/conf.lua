@@ -1,8 +1,8 @@
 local S = core.get_translator("sbz_abyss")
 local E = core.formspec_escape
 
----@param ndef core.NodeDef
----@param meta core.MetaDataRef
+---@param ndef NodeDef
+---@param meta MetaDataRef
 ---@param pos vector
 ---@return sbz_realms.ConfDefinition[]?
 local function get_conf_def(ndef, meta, pos)
@@ -221,7 +221,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 end)
 
 ---Show the configuration formspec of a node.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param pos vector
 function sbz_realms.show_conf(player, pos)
     if not player or player.is_fake_player then return end
@@ -255,7 +255,7 @@ core.register_tool("sbz_abyss:conf_wand", {
     inventory_image = "conf_wand.png",
     stack_max = 1,
     groups = { disable_repair = 1, creative = 1, hidden_from_encyclopedia = 1 },
-    ---@param user core.PlayerRef
+    ---@param user PlayerRef
     on_use = function(itemstack, user, pointed_thing)
         local keys = user:get_player_control()
         local node = pointed_thing.under
@@ -271,7 +271,7 @@ core.register_tool("sbz_abyss:conf_wand", {
             sbz_realms.show_conf(user, node)
         end
     end,
-    ---@param user core.PlayerRef
+    ---@param user PlayerRef
     on_place = function(itemstack, user, pointed_thing)
         if pointed_thing.type == "node" then
             local name = user:get_player_name()

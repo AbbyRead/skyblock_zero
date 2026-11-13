@@ -395,7 +395,7 @@
 --[[
 Values of `mg_name`: names of the available map generators.
 ]]
----@alias core.LuantiSettings.enums.mg_name
+---@alias LuantiSettings.enums.mg_name
 --- | "v7"
 --- | "valleys"
 --- | "carpathian"
@@ -421,7 +421,7 @@ Values of `mg_name`: names of the available map generators.
 [world_creation]
 (Mapgen name) v7 v7,valleys,carpathian,v5,flat,fractal,singlenode,v6
 ]]
----@field mg_name core.LuantiSettings.enums.mg_name?
+---@field mg_name LuantiSettings.enums.mg_name?
 --[[
 #    Water surface level of the world.
 [world_creation]
@@ -448,7 +448,7 @@ Flags of the `mg_flags` setting. Set a flag to enable it, or use its `no`-prefix
 counterpart to disable it.
 These are global map generation attributes.
 ]]
----@class core.LuantiSettings.flags.mg_flags
+---@class LuantiSettings.flags.mg_flags
 --[[
 Generate caves.
 ]]
@@ -506,7 +506,7 @@ Disable "ores". Inverse of `ores`.
 [world_creation]
 (Mapgen flags) caves,dungeons,light,decorations,biomes,ores caves,dungeons,light,decorations,biomes,ores
 ]]
----@field mg_flags core.LuantiSettings.flags?
+---@field mg_flags LuantiSettings.flags?
 
 -- -------------------------- [Mapgen] [*Biome API] ------------------------- --
 
@@ -516,25 +516,25 @@ Disable "ores". Inverse of `ores`.
 [world_creation]
 (Heat noise) 50, 50, (1000, 1000, 1000), 5349, 3, 0.5, 2.0, eased
 ]]
----@field mg_biome_np_heat core.NoiseParams.2d?
+---@field mg_biome_np_heat NoiseParams.2d?
 --[[
 #    Small-scale temperature variation for blending biomes on borders.
 [world_creation]
 (Heat blend noise) 0, 1.5, (8, 8, 8), 13, 2, 1.0, 2.0, eased
 ]]
----@field mg_biome_np_heat_blend core.NoiseParams.2d?
+---@field mg_biome_np_heat_blend NoiseParams.2d?
 --[[
 #    Humidity variation for biomes.
 [world_creation]
 (Humidity noise) 50, 50, (1000, 1000, 1000), 842, 3, 0.5, 2.0, eased
 ]]
----@field mg_biome_np_humidity core.NoiseParams.2d?
+---@field mg_biome_np_humidity NoiseParams.2d?
 --[[
 #    Small-scale humidity variation for blending biomes on borders.
 [world_creation]
 (Humidity blend noise) 0, 1.5, (8, 8, 8), 90003, 2, 1.0, 2.0, eased
 ]]
----@field mg_biome_np_humidity_blend core.NoiseParams.2d?
+---@field mg_biome_np_humidity_blend NoiseParams.2d?
 
 -- -------------------------- [Mapgen] [*Mapgen V5] ------------------------- --
 
@@ -542,7 +542,7 @@ Disable "ores". Inverse of `ores`.
 Flags of the `mgv5_spflags` setting. Set a flag to enable it, or use its `no`-prefixed
 counterpart to disable it.
 ]]
----@class core.LuantiSettings.flags.mgv5_spflags
+---@class LuantiSettings.flags.mgv5_spflags
 --[[
 Generate giant caves deep underground.
 ]]
@@ -558,7 +558,7 @@ Disable "caverns". Inverse of `caverns`.
 [world_creation]
 (Mapgen V5 specific flags) caverns caverns
 ]]
----@field mgv5_spflags core.LuantiSettings.flags?
+---@field mgv5_spflags LuantiSettings.flags?
 --[[
 #    Controls width of tunnels, a smaller value creates wider tunnels.
 #    Value >= 10.0 completely disables generation of tunnels and avoids the
@@ -642,50 +642,50 @@ Disable "caverns". Inverse of `caverns`.
 [world_creation]
 (Filler depth noise) 0, 1, (150, 150, 150), 261, 4, 0.7, 2.0, eased
 ]]
----@field mgv5_np_filler_depth core.NoiseParams.2d?
+---@field mgv5_np_filler_depth NoiseParams.2d?
 --[[
 #    Variation of terrain vertical scale.
 #    When noise is < -0.55 terrain is near-flat.
 [world_creation]
 (Factor noise) 0, 1, (250, 250, 250), 920381, 3, 0.45, 2.0, eased
 ]]
----@field mgv5_np_factor core.NoiseParams.2d?
+---@field mgv5_np_factor NoiseParams.2d?
 --[[
 #    Y-level of average terrain surface.
 [world_creation]
 (Height noise) 0, 10, (250, 250, 250), 84174, 4, 0.5, 2.0, eased
 ]]
----@field mgv5_np_height core.NoiseParams.2d?
+---@field mgv5_np_height NoiseParams.2d?
 --[[
 #    First of two 3D noises that together define tunnels.
 [world_creation]
 (Cave1 noise) 0, 12, (61, 61, 61), 52534, 3, 0.5, 2.0
 ]]
----@field mgv5_np_cave1 core.NoiseParams.3d?
+---@field mgv5_np_cave1 NoiseParams.3d?
 --[[
 #    Second of two 3D noises that together define tunnels.
 [world_creation]
 (Cave2 noise) 0, 12, (67, 67, 67), 10325, 3, 0.5, 2.0
 ]]
----@field mgv5_np_cave2 core.NoiseParams.3d?
+---@field mgv5_np_cave2 NoiseParams.3d?
 --[[
 #    3D noise defining giant caverns.
 [world_creation]
 (Cavern noise) 0, 1, (384, 128, 384), 723, 5, 0.63, 2.0
 ]]
----@field mgv5_np_cavern core.NoiseParams.3d?
+---@field mgv5_np_cavern NoiseParams.3d?
 --[[
 #    3D noise defining terrain.
 [world_creation]
 (Ground noise) 0, 40, (80, 80, 80), 983240, 4, 0.55, 2.0, eased
 ]]
----@field mgv5_np_ground core.NoiseParams.3d?
+---@field mgv5_np_ground NoiseParams.3d?
 --[[
 #    3D noise that determines number of dungeons per mapchunk.
 [world_creation]
 (Dungeon noise) 0.9, 0.5, (500, 500, 500), 0, 2, 0.8, 2.0
 ]]
----@field mgv5_np_dungeons core.NoiseParams.3d?
+---@field mgv5_np_dungeons NoiseParams.3d?
 
 -- -------------------------- [Mapgen] [*Mapgen V6] ------------------------- --
 
@@ -693,7 +693,7 @@ Disable "caverns". Inverse of `caverns`.
 Flags of the `mgv6_spflags` setting. Set a flag to enable it, or use its `no`-prefixed
 counterpart to disable it.
 ]]
----@class core.LuantiSettings.flags.mgv6_spflags
+---@class LuantiSettings.flags.mgv6_spflags
 --[[
 Generate jungles. Ignored if `snowbiomes` is enabled.
 ]]
@@ -761,7 +761,7 @@ Disable "temples". Inverse of `temples`.
 [world_creation]
 (Mapgen V6 specific flags) jungles,biomeblend,mudflow,snowbiomes,noflat,trees,temples jungles,biomeblend,mudflow,snowbiomes,flat,trees,temples
 ]]
----@field mgv6_spflags core.LuantiSettings.flags?
+---@field mgv6_spflags LuantiSettings.flags?
 --[[
 #    Deserts occur when np_biome exceeds this value.
 #    When the 'snowbiomes' flag is enabled, this is ignored.
@@ -796,67 +796,67 @@ Disable "temples". Inverse of `temples`.
 [world_creation]
 (Terrain base noise) -4, 20, (250, 250, 250), 82341, 5, 0.6, 2.0, eased
 ]]
----@field mgv6_np_terrain_base core.NoiseParams.2d?
+---@field mgv6_np_terrain_base NoiseParams.2d?
 --[[
 #    Y-level of higher terrain that creates cliffs.
 [world_creation]
 (Terrain higher noise) 20, 16, (500, 500, 500), 85039, 5, 0.6, 2.0, eased
 ]]
----@field mgv6_np_terrain_higher core.NoiseParams.2d?
+---@field mgv6_np_terrain_higher NoiseParams.2d?
 --[[
 #    Varies steepness of cliffs.
 [world_creation]
 (Steepness noise) 0.85, 0.5, (125, 125, 125), -932, 5, 0.7, 2.0, eased
 ]]
----@field mgv6_np_steepness core.NoiseParams.2d?
+---@field mgv6_np_steepness NoiseParams.2d?
 --[[
 #    Defines distribution of higher terrain.
 [world_creation]
 (Height select noise) 0.5, 1, (250, 250, 250), 4213, 5, 0.69, 2.0, eased
 ]]
----@field mgv6_np_height_select core.NoiseParams.2d?
+---@field mgv6_np_height_select NoiseParams.2d?
 --[[
 #    Varies depth of biome surface nodes.
 [world_creation]
 (Mud noise) 4, 2, (200, 200, 200), 91013, 3, 0.55, 2.0, eased
 ]]
----@field mgv6_np_mud core.NoiseParams.2d?
+---@field mgv6_np_mud NoiseParams.2d?
 --[[
 #    Defines areas with sandy beaches.
 [world_creation]
 (Beach noise) 0, 1, (250, 250, 250), 59420, 3, 0.50, 2.0, eased
 ]]
----@field mgv6_np_beach core.NoiseParams.2d?
+---@field mgv6_np_beach NoiseParams.2d?
 --[[
 #    Temperature variation for biomes.
 [world_creation]
 (Biome noise) 0, 1, (500, 500, 500), 9130, 3, 0.50, 2.0, eased
 ]]
----@field mgv6_np_biome core.NoiseParams.2d?
+---@field mgv6_np_biome NoiseParams.2d?
 --[[
 #    Variation of number of caves.
 [world_creation]
 (Cave noise) 6, 6, (250, 250, 250), 34329, 3, 0.50, 2.0, eased
 ]]
----@field mgv6_np_cave core.NoiseParams.2d?
+---@field mgv6_np_cave NoiseParams.2d?
 --[[
 #    Humidity variation for biomes.
 [world_creation]
 (Humidity noise) 0.5, 0.5, (500, 500, 500), 72384, 3, 0.50, 2.0, eased
 ]]
----@field mgv6_np_humidity core.NoiseParams.2d?
+---@field mgv6_np_humidity NoiseParams.2d?
 --[[
 #    Defines tree areas and tree density.
 [world_creation]
 (Trees noise) 0, 1, (125, 125, 125), 2, 4, 0.66, 2.0, eased
 ]]
----@field mgv6_np_trees core.NoiseParams.2d?
+---@field mgv6_np_trees NoiseParams.2d?
 --[[
 #    Defines areas where trees have apples.
 [world_creation]
 (Apple trees noise) 0, 1, (100, 100, 100), 342902, 3, 0.45, 2.0, eased
 ]]
----@field mgv6_np_apple_trees core.NoiseParams.2d?
+---@field mgv6_np_apple_trees NoiseParams.2d?
 
 -- -------------------------- [Mapgen] [*Mapgen V7] ------------------------- --
 
@@ -864,7 +864,7 @@ Disable "temples". Inverse of `temples`.
 Flags of the `mgv7_spflags` setting. Set a flag to enable it, or use its `no`-prefixed
 counterpart to disable it.
 ]]
----@class core.LuantiSettings.flags.mgv7_spflags
+---@class LuantiSettings.flags.mgv7_spflags
 --[[
 Generate mountains.
 ]]
@@ -907,7 +907,7 @@ Disable "caverns". Inverse of `caverns`.
 [world_creation]
 (Mapgen V7 specific flags) mountains,ridges,nofloatlands,caverns mountains,ridges,floatlands,caverns
 ]]
----@field mgv7_spflags core.LuantiSettings.flags?
+---@field mgv7_spflags LuantiSettings.flags?
 --[[
 #    Y of mountain density gradient zero level. Used to shift mountains vertically.
 [world_creation]
@@ -1054,57 +1054,57 @@ Disable "caverns". Inverse of `caverns`.
 [world_creation]
 (Terrain base noise) 4, 70, (600, 600, 600), 82341, 5, 0.6, 2.0, eased
 ]]
----@field mgv7_np_terrain_base core.NoiseParams.2d?
+---@field mgv7_np_terrain_base NoiseParams.2d?
 --[[
 #    Y-level of lower terrain and seabed.
 [world_creation]
 (Terrain alternative noise) 4, 25, (600, 600, 600), 5934, 5, 0.6, 2.0, eased
 ]]
----@field mgv7_np_terrain_alt core.NoiseParams.2d?
+---@field mgv7_np_terrain_alt NoiseParams.2d?
 --[[
 #    Varies roughness of terrain.
 #    Defines the 'persistence' value for terrain_base and terrain_alt noises.
 [world_creation]
 (Terrain persistence noise) 0.6, 0.1, (2000, 2000, 2000), 539, 3, 0.6, 2.0, eased
 ]]
----@field mgv7_np_terrain_persist core.NoiseParams.2d?
+---@field mgv7_np_terrain_persist NoiseParams.2d?
 --[[
 #    Defines distribution of higher terrain and steepness of cliffs.
 [world_creation]
 (Height select noise) -8, 16, (500, 500, 500), 4213, 6, 0.7, 2.0, eased
 ]]
----@field mgv7_np_height_select core.NoiseParams.2d?
+---@field mgv7_np_height_select NoiseParams.2d?
 --[[
 #    Variation of biome filler depth.
 [world_creation]
 (Filler depth noise) 0, 1.2, (150, 150, 150), 261, 3, 0.7, 2.0, eased
 ]]
----@field mgv7_np_filler_depth core.NoiseParams.2d?
+---@field mgv7_np_filler_depth NoiseParams.2d?
 --[[
 #    Variation of maximum mountain height (in nodes).
 [world_creation]
 (Mountain height noise) 256, 112, (1000, 1000, 1000), 72449, 3, 0.6, 2.0, eased
 ]]
----@field mgv7_np_mount_height core.NoiseParams.2d?
+---@field mgv7_np_mount_height NoiseParams.2d?
 --[[
 #    Defines large-scale river channel structure.
 [world_creation]
 (Ridge underwater noise) 0, 1, (1000, 1000, 1000), 85039, 5, 0.6, 2.0, eased
 ]]
----@field mgv7_np_ridge_uwater core.NoiseParams.2d?
+---@field mgv7_np_ridge_uwater NoiseParams.2d?
 --[[
 #    3D noise defining mountain structure and height.
 #    Also defines structure of floatland mountain terrain.
 [world_creation]
 (Mountain noise) -0.6, 1, (250, 350, 250), 5333, 5, 0.63, 2.0
 ]]
----@field mgv7_np_mountain core.NoiseParams.3d?
+---@field mgv7_np_mountain NoiseParams.3d?
 --[[
 #    3D noise defining structure of river canyon walls.
 [world_creation]
 (Ridge noise) 0, 1, (100, 100, 100), 6467, 4, 0.75, 2.0
 ]]
----@field mgv7_np_ridge core.NoiseParams.3d?
+---@field mgv7_np_ridge NoiseParams.3d?
 --[[
 #    3D noise defining structure of floatlands.
 #    If altered from the default, the noise 'scale' (0.7 by default) may need
@@ -1113,31 +1113,31 @@ Disable "caverns". Inverse of `caverns`.
 [world_creation]
 (Floatland noise) 0, 0.7, (384, 96, 384), 1009, 4, 0.75, 1.618
 ]]
----@field mgv7_np_floatland core.NoiseParams.3d?
+---@field mgv7_np_floatland NoiseParams.3d?
 --[[
 #    3D noise defining giant caverns.
 [world_creation]
 (Cavern noise) 0, 1, (384, 128, 384), 723, 5, 0.63, 2.0
 ]]
----@field mgv7_np_cavern core.NoiseParams.3d?
+---@field mgv7_np_cavern NoiseParams.3d?
 --[[
 #    First of two 3D noises that together define tunnels.
 [world_creation]
 (Cave1 noise) 0, 12, (61, 61, 61), 52534, 3, 0.5, 2.0
 ]]
----@field mgv7_np_cave1 core.NoiseParams.3d?
+---@field mgv7_np_cave1 NoiseParams.3d?
 --[[
 #    Second of two 3D noises that together define tunnels.
 [world_creation]
 (Cave2 noise) 0, 12, (67, 67, 67), 10325, 3, 0.5, 2.0
 ]]
----@field mgv7_np_cave2 core.NoiseParams.3d?
+---@field mgv7_np_cave2 NoiseParams.3d?
 --[[
 #    3D noise that determines number of dungeons per mapchunk.
 [world_creation]
 (Dungeon noise) 0.9, 0.5, (500, 500, 500), 0, 2, 0.8, 2.0
 ]]
----@field mgv7_np_dungeons core.NoiseParams.3d?
+---@field mgv7_np_dungeons NoiseParams.3d?
 
 -- ---------------------- [Mapgen] [*Mapgen Carpathian] --------------------- --
 
@@ -1145,7 +1145,7 @@ Disable "caverns". Inverse of `caverns`.
 Flags of the `mgcarpathian_spflags` setting. Set a flag to enable it, or use its `no`-prefixed
 counterpart to disable it.
 ]]
----@class core.LuantiSettings.flags.mgcarpathian_spflags
+---@class LuantiSettings.flags.mgcarpathian_spflags
 --[[
 Generate giant caves deep underground.
 ]]
@@ -1169,7 +1169,7 @@ Disable "rivers". Inverse of `rivers`.
 [world_creation]
 (Mapgen Carpathian specific flags) caverns,norivers caverns,rivers
 ]]
----@field mgcarpathian_spflags core.LuantiSettings.flags?
+---@field mgcarpathian_spflags LuantiSettings.flags?
 --[[
 #    Defines the base ground level.
 [world_creation]
@@ -1277,103 +1277,103 @@ Disable "rivers". Inverse of `rivers`.
 [world_creation]
 (Filler depth noise) 0, 1, (128, 128, 128), 261, 3, 0.7, 2.0, eased
 ]]
----@field mgcarpathian_np_filler_depth core.NoiseParams.2d?
+---@field mgcarpathian_np_filler_depth NoiseParams.2d?
 --[[
 #    First of 4 2D noises that together define hill/mountain range height.
 [world_creation]
 (Hilliness1 noise) 0, 5, (251, 251, 251), 9613, 5, 0.5, 2.0, eased
 ]]
----@field mgcarpathian_np_height1 core.NoiseParams.2d?
+---@field mgcarpathian_np_height1 NoiseParams.2d?
 --[[
 #    Second of 4 2D noises that together define hill/mountain range height.
 [world_creation]
 (Hilliness2 noise) 0, 5, (383, 383, 383), 1949, 5, 0.5, 2.0, eased
 ]]
----@field mgcarpathian_np_height2 core.NoiseParams.2d?
+---@field mgcarpathian_np_height2 NoiseParams.2d?
 --[[
 #    Third of 4 2D noises that together define hill/mountain range height.
 [world_creation]
 (Hilliness3 noise) 0, 5, (509, 509, 509), 3211, 5, 0.5, 2.0, eased
 ]]
----@field mgcarpathian_np_height3 core.NoiseParams.2d?
+---@field mgcarpathian_np_height3 NoiseParams.2d?
 --[[
 #    Fourth of 4 2D noises that together define hill/mountain range height.
 [world_creation]
 (Hilliness4 noise) 0, 5, (631, 631, 631), 1583, 5, 0.5, 2.0, eased
 ]]
----@field mgcarpathian_np_height4 core.NoiseParams.2d?
+---@field mgcarpathian_np_height4 NoiseParams.2d?
 --[[
 #    2D noise that controls the size/occurrence of rolling hills.
 [world_creation]
 (Rolling hills spread noise) 1, 1, (1301, 1301, 1301), 1692, 3, 0.5, 2.0, eased
 ]]
----@field mgcarpathian_np_hills_terrain core.NoiseParams.2d?
+---@field mgcarpathian_np_hills_terrain NoiseParams.2d?
 --[[
 #    2D noise that controls the size/occurrence of ridged mountain ranges.
 [world_creation]
 (Ridge mountain spread noise) 1, 1, (1889, 1889, 1889), 3568, 3, 0.5, 2.0, eased
 ]]
----@field mgcarpathian_np_ridge_terrain core.NoiseParams.2d?
+---@field mgcarpathian_np_ridge_terrain NoiseParams.2d?
 --[[
 #    2D noise that controls the size/occurrence of step mountain ranges.
 [world_creation]
 (Step mountain spread noise) 1, 1, (1889, 1889, 1889), 4157, 3, 0.5, 2.0, eased
 ]]
----@field mgcarpathian_np_step_terrain core.NoiseParams.2d?
+---@field mgcarpathian_np_step_terrain NoiseParams.2d?
 --[[
 #    2D noise that controls the shape/size of rolling hills.
 [world_creation]
 (Rolling hill size noise) 0, 3, (257, 257, 257), 6604, 6, 0.5, 2.0, eased
 ]]
----@field mgcarpathian_np_hills core.NoiseParams.2d?
+---@field mgcarpathian_np_hills NoiseParams.2d?
 --[[
 #    2D noise that controls the shape/size of ridged mountains.
 [world_creation]
 (Ridged mountain size noise) 0, 12, (743, 743, 743), 5520, 6, 0.7, 2.0, eased
 ]]
----@field mgcarpathian_np_ridge_mnt core.NoiseParams.2d?
+---@field mgcarpathian_np_ridge_mnt NoiseParams.2d?
 --[[
 #    2D noise that controls the shape/size of step mountains.
 [world_creation]
 (Step mountain size noise) 0, 8, (509, 509, 509), 2590, 6, 0.6, 2.0, eased
 ]]
----@field mgcarpathian_np_step_mnt core.NoiseParams.2d?
+---@field mgcarpathian_np_step_mnt NoiseParams.2d?
 --[[
 #    2D noise that locates the river valleys and channels.
 [world_creation]
 (River noise) 0, 1, (1000, 1000, 1000), 85039, 5, 0.6, 2.0, eased
 ]]
----@field mgcarpathian_np_rivers core.NoiseParams.2d?
+---@field mgcarpathian_np_rivers NoiseParams.2d?
 --[[
 #    3D noise for mountain overhangs, cliffs, etc. Usually small variations.
 [world_creation]
 (Mountain variation noise) 0, 1, (499, 499, 499), 2490, 5, 0.55, 2.0
 ]]
----@field mgcarpathian_np_mnt_var core.NoiseParams.3d?
+---@field mgcarpathian_np_mnt_var NoiseParams.3d?
 --[[
 #    First of two 3D noises that together define tunnels.
 [world_creation]
 (Cave1 noise) 0, 12, (61, 61, 61), 52534, 3, 0.5, 2.0
 ]]
----@field mgcarpathian_np_cave1 core.NoiseParams.3d?
+---@field mgcarpathian_np_cave1 NoiseParams.3d?
 --[[
 #    Second of two 3D noises that together define tunnels.
 [world_creation]
 (Cave2 noise) 0, 12, (67, 67, 67), 10325, 3, 0.5, 2.0
 ]]
----@field mgcarpathian_np_cave2 core.NoiseParams.3d?
+---@field mgcarpathian_np_cave2 NoiseParams.3d?
 --[[
 #    3D noise defining giant caverns.
 [world_creation]
 (Cavern noise) 0, 1, (384, 128, 384), 723, 5, 0.63, 2.0
 ]]
----@field mgcarpathian_np_cavern core.NoiseParams.3d?
+---@field mgcarpathian_np_cavern NoiseParams.3d?
 --[[
 #    3D noise that determines number of dungeons per mapchunk.
 [world_creation]
 (Dungeon noise) 0.9, 0.5, (500, 500, 500), 0, 2, 0.8, 2.0
 ]]
----@field mgcarpathian_np_dungeons core.NoiseParams.3d?
+---@field mgcarpathian_np_dungeons NoiseParams.3d?
 
 -- ------------------------- [Mapgen] [*Mapgen Flat] ------------------------ --
 
@@ -1381,7 +1381,7 @@ Disable "rivers". Inverse of `rivers`.
 Flags of the `mgflat_spflags` setting. Set a flag to enable it, or use its `no`-prefixed
 counterpart to disable it.
 ]]
----@class core.LuantiSettings.flags.mgflat_spflags
+---@class LuantiSettings.flags.mgflat_spflags
 --[[
 Add occasional lakes to the flat world.
 ]]
@@ -1414,7 +1414,7 @@ Disable "caverns". Inverse of `caverns`.
 [world_creation]
 (Mapgen Flat specific flags) nolakes,nohills,nocaverns lakes,hills,caverns
 ]]
----@field mgflat_spflags core.LuantiSettings.flags?
+---@field mgflat_spflags LuantiSettings.flags?
 --[[
 #    Y of flat ground.
 [world_creation]
@@ -1532,37 +1532,37 @@ Disable "caverns". Inverse of `caverns`.
 [world_creation]
 (Terrain noise) 0, 1, (600, 600, 600), 7244, 5, 0.6, 2.0, eased
 ]]
----@field mgflat_np_terrain core.NoiseParams.2d?
+---@field mgflat_np_terrain NoiseParams.2d?
 --[[
 #    Variation of biome filler depth.
 [world_creation]
 (Filler depth noise) 0, 1.2, (150, 150, 150), 261, 3, 0.7, 2.0, eased
 ]]
----@field mgflat_np_filler_depth core.NoiseParams.2d?
+---@field mgflat_np_filler_depth NoiseParams.2d?
 --[[
 #    First of two 3D noises that together define tunnels.
 [world_creation]
 (Cave1 noise) 0, 12, (61, 61, 61), 52534, 3, 0.5, 2.0
 ]]
----@field mgflat_np_cave1 core.NoiseParams.3d?
+---@field mgflat_np_cave1 NoiseParams.3d?
 --[[
 #    Second of two 3D noises that together define tunnels.
 [world_creation]
 (Cave2 noise) 0, 12, (67, 67, 67), 10325, 3, 0.5, 2.0
 ]]
----@field mgflat_np_cave2 core.NoiseParams.3d?
+---@field mgflat_np_cave2 NoiseParams.3d?
 --[[
 #    3D noise defining giant caverns.
 [world_creation]
 (Cavern noise) 0, 1, (384, 128, 384), 723, 5, 0.63, 2.0
 ]]
----@field mgflat_np_cavern core.NoiseParams.3d?
+---@field mgflat_np_cavern NoiseParams.3d?
 --[[
 #    3D noise that determines number of dungeons per mapchunk.
 [world_creation]
 (Dungeon noise) 0.9, 0.5, (500, 500, 500), 0, 2, 0.8, 2.0
 ]]
----@field mgflat_np_dungeons core.NoiseParams.3d?
+---@field mgflat_np_dungeons NoiseParams.3d?
 
 -- ----------------------- [Mapgen] [*Mapgen Fractal] ----------------------- --
 
@@ -1570,7 +1570,7 @@ Disable "caverns". Inverse of `caverns`.
 Flags of the `mgfractal_spflags` setting. Set a flag to enable it, or use its `no`-prefixed
 counterpart to disable it.
 ]]
----@class core.LuantiSettings.flags.mgfractal_spflags
+---@class LuantiSettings.flags.mgfractal_spflags
 --[[
 Generate non-fractal terrain: ocean, islands and underground.
 ]]
@@ -1588,7 +1588,7 @@ Disable "terrain". Inverse of `terrain`.
 [world_creation]
 (Mapgen Fractal specific flags) terrain terrain
 ]]
----@field mgfractal_spflags core.LuantiSettings.flags?
+---@field mgfractal_spflags LuantiSettings.flags?
 --[[
 #    Controls width of tunnels, a smaller value creates wider tunnels.
 #    Value >= 10.0 completely disables generation of tunnels and avoids the
@@ -1759,31 +1759,31 @@ Disable "terrain". Inverse of `terrain`.
 [world_creation]
 (Seabed noise) -14, 9, (600, 600, 600), 41900, 5, 0.6, 2.0, eased
 ]]
----@field mgfractal_np_seabed core.NoiseParams.2d?
+---@field mgfractal_np_seabed NoiseParams.2d?
 --[[
 #    Variation of biome filler depth.
 [world_creation]
 (Filler depth noise) 0, 1.2, (150, 150, 150), 261, 3, 0.7, 2.0, eased
 ]]
----@field mgfractal_np_filler_depth core.NoiseParams.2d?
+---@field mgfractal_np_filler_depth NoiseParams.2d?
 --[[
 #    First of two 3D noises that together define tunnels.
 [world_creation]
 (Cave1 noise) 0, 12, (61, 61, 61), 52534, 3, 0.5, 2.0
 ]]
----@field mgfractal_np_cave1 core.NoiseParams.3d?
+---@field mgfractal_np_cave1 NoiseParams.3d?
 --[[
 #    Second of two 3D noises that together define tunnels.
 [world_creation]
 (Cave2 noise) 0, 12, (67, 67, 67), 10325, 3, 0.5, 2.0
 ]]
----@field mgfractal_np_cave2 core.NoiseParams.3d?
+---@field mgfractal_np_cave2 NoiseParams.3d?
 --[[
 #    3D noise that determines number of dungeons per mapchunk.
 [world_creation]
 (Dungeon noise) 0.9, 0.5, (500, 500, 500), 0, 2, 0.8, 2.0
 ]]
----@field mgfractal_np_dungeons core.NoiseParams.3d?
+---@field mgfractal_np_dungeons NoiseParams.3d?
 
 -- ----------------------- [Mapgen] [*Mapgen Valleys] ----------------------- --
 
@@ -1791,7 +1791,7 @@ Disable "terrain". Inverse of `terrain`.
 Flags of the `mgvalleys_spflags` setting. Set a flag to enable it, or use its `no`-prefixed
 counterpart to disable it.
 ]]
----@class core.LuantiSettings.flags.mgvalleys_spflags
+---@class LuantiSettings.flags.mgvalleys_spflags
 --[[
 Reduce heat with altitude.
 ]]
@@ -1836,7 +1836,7 @@ Disable "altitude_dry". Inverse of `altitude_dry`.
 [world_creation]
 (Mapgen Valleys specific flags) altitude_chill,humid_rivers,vary_river_depth,altitude_dry altitude_chill,humid_rivers,vary_river_depth,altitude_dry
 ]]
----@field mgvalleys_spflags core.LuantiSettings.flags?
+---@field mgvalleys_spflags LuantiSettings.flags?
 --[[
 #    The vertical distance over which heat drops by 20 if 'altitude_chill' is
 #    enabled. Also, the vertical distance over which humidity drops by 10 if
@@ -1940,64 +1940,64 @@ Disable "altitude_dry". Inverse of `altitude_dry`.
 [world_creation]
 (Cave noise #1) 0, 12, (61, 61, 61), 52534, 3, 0.5, 2.0
 ]]
----@field mgvalleys_np_cave1 core.NoiseParams.3d?
+---@field mgvalleys_np_cave1 NoiseParams.3d?
 --[[
 #    Second of two 3D noises that together define tunnels.
 [world_creation]
 (Cave noise #2) 0, 12, (67, 67, 67), 10325, 3, 0.5, 2.0
 ]]
----@field mgvalleys_np_cave2 core.NoiseParams.3d?
+---@field mgvalleys_np_cave2 NoiseParams.3d?
 --[[
 #    Variation of biome filler depth.
 [world_creation]
 (Filler depth) 0, 1.2, (256, 256, 256), 1605, 3, 0.5, 2.0, eased
 ]]
----@field mgvalleys_np_filler_depth core.NoiseParams.2d?
+---@field mgvalleys_np_filler_depth NoiseParams.2d?
 --[[
 #    3D noise defining giant caverns.
 [world_creation]
 (Cavern noise) 0, 1, (768, 256, 768), 59033, 6, 0.63, 2.0
 ]]
----@field mgvalleys_np_cavern core.NoiseParams.3d?
+---@field mgvalleys_np_cavern NoiseParams.3d?
 --[[
 #    Defines large-scale river channel structure.
 [world_creation]
 (River noise) 0, 1, (256, 256, 256), -6050, 5, 0.6, 2.0, eased
 ]]
----@field mgvalleys_np_rivers core.NoiseParams.2d?
+---@field mgvalleys_np_rivers NoiseParams.2d?
 --[[
 #    Base terrain height.
 [world_creation]
 (Terrain height) -10, 50, (1024, 1024, 1024), 5202, 6, 0.4, 2.0, eased
 ]]
----@field mgvalleys_np_terrain_height core.NoiseParams.2d?
+---@field mgvalleys_np_terrain_height NoiseParams.2d?
 --[[
 #    Raises terrain to make valleys around the rivers.
 [world_creation]
 (Valley depth) 5, 4, (512, 512, 512), -1914, 1, 1.0, 2.0, eased
 ]]
----@field mgvalleys_np_valley_depth core.NoiseParams.2d?
+---@field mgvalleys_np_valley_depth NoiseParams.2d?
 --[[
 #    Slope and fill work together to modify the heights.
 [world_creation]
 (Valley fill) 0, 1, (256, 512, 256), 1993, 6, 0.8, 2.0
 ]]
----@field mgvalleys_np_inter_valley_fill core.NoiseParams.3d?
+---@field mgvalleys_np_inter_valley_fill NoiseParams.3d?
 --[[
 #    Amplifies the valleys.
 [world_creation]
 (Valley profile) 0.6, 0.5, (512, 512, 512), 777, 1, 1.0, 2.0, eased
 ]]
----@field mgvalleys_np_valley_profile core.NoiseParams.2d?
+---@field mgvalleys_np_valley_profile NoiseParams.2d?
 --[[
 #    Slope and fill work together to modify the heights.
 [world_creation]
 (Valley slope) 0.5, 0.5, (128, 128, 128), 746, 1, 1.0, 2.0, eased
 ]]
----@field mgvalleys_np_inter_valley_slope core.NoiseParams.2d?
+---@field mgvalleys_np_inter_valley_slope NoiseParams.2d?
 --[[
 #    3D noise that determines number of dungeons per mapchunk.
 [world_creation]
 (Dungeon noise) 0.9, 0.5, (500, 500, 500), 0, 2, 0.8, 2.0
 ]]
----@field mgvalleys_np_dungeons core.NoiseParams.3d?
+---@field mgvalleys_np_dungeons NoiseParams.3d?

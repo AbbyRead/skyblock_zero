@@ -16,7 +16,7 @@ function sbz_luacs.send_luacomm_message(pos, msg, from_pos)
     return true
 end
 
----@class core.NodeDef
+---@class NodeDef
 ---@field _luacomm_receive? fun(pos, msg, from_pos)
 
 -- Internal

@@ -57,7 +57,7 @@ field with the flag name prefixed with `"no"` is present (mapped to any
 boolean), the flag is unset. `liquid_surface` cannot be combined with
 `all_floors` / `all_ceilings`, hence the two variants.
 ]]
----@alias core.DecorationDef.flags.tablefmt
+---@alias DecorationDef.flags.tablefmt
 --- | _.DecorationDef.flags.tablefmt.liquid_surface
 --- | _.DecorationDef.flags.tablefmt.all
 
@@ -66,52 +66,52 @@ String form of the decoration flags: a comma-delimited set of flag names
 (whitespace and unrecognized flags are ignored). A flag prefixed with `"no"`
 explicitly clears it. Example: `"liquid_surface, force_placement"`.
 ]]
----@alias core.DecorationDef.flags.stringfmt string
+---@alias DecorationDef.flags.stringfmt string
 
 --[[
 Flags for all decoration types, in table or string form (see Flag Specifier
 Format). Supported flags: `liquid_surface`, `force_placement`, `all_floors`,
 `all_ceilings`.
 ]]
----@alias core.DecorationDef.flags
---- | core.DecorationDef.flags.tablefmt
---- | core.DecorationDef.flags.stringfmt
+---@alias DecorationDef.flags
+--- | DecorationDef.flags.tablefmt
+--- | DecorationDef.flags.stringfmt
 
--- ------------------- core.DecorationDef.schematic.flags ------------------- --
+-- ---------------------- DecorationDef.schematic.flags --------------------- --
 
 --[[
 Table form of schematic decoration flags (variant with `liquid_surface`).
 Additionally accepts the schematic flags `place_center_x`, `place_center_y`
 and `place_center_z`.
 ]]
----@class core.DecorationDef.schematic.flags.tablefmt.liquid_surface : _.DecorationDef.flags.tablefmt.liquid_surface, core.Schematic.flags.tablefmt
+---@class DecorationDef.schematic.flags.tablefmt.liquid_surface : _.DecorationDef.flags.tablefmt.liquid_surface, Schematic.flags.tablefmt
 
 --[[
 Table form of schematic decoration flags (variant with `all_floors` /
 `all_ceilings`). Additionally accepts the schematic flags `place_center_x`,
 `place_center_y` and `place_center_z`.
 ]]
----@class core.DecorationDef.schematic.flags.tablefmt.all : _.DecorationDef.flags.tablefmt.all, core.Schematic.flags.tablefmt
+---@class DecorationDef.schematic.flags.tablefmt.all : _.DecorationDef.flags.tablefmt.all, Schematic.flags.tablefmt
 
 --[[
 Table form of the flags of a schematic decoration: the decoration flags plus
 the schematic flags `place_center_x/y/z`.
 ]]
----@alias core.DecorationDef.schematic.flags.tablefmt
---- | core.DecorationDef.schematic.flags.tablefmt.liquid_surface
---- | core.DecorationDef.schematic.flags.tablefmt.all
+---@alias DecorationDef.schematic.flags.tablefmt
+--- | DecorationDef.schematic.flags.tablefmt.liquid_surface
+--- | DecorationDef.schematic.flags.tablefmt.all
 
 --[[
 String form of the flags of a schematic decoration: a comma-delimited set of
 decoration flags and schematic flags (`place_center_x`, `place_center_y`,
 `place_center_z`, `force_placement`). Example: `"place_center_x, all_floors"`.
 ]]
----@alias core.DecorationDef.schematic.flags.stringfmt string
+---@alias DecorationDef.schematic.flags.stringfmt string
 
 --[[
 Flags for schematic decorations, in table or string form. See Schematic
 attributes and Flag Specifier Format: by default no flag is set.
 ]]
----@alias core.DecorationDef.schematic.flags
---- | core.DecorationDef.schematic.flags.tablefmt
---- | core.DecorationDef.schematic.flags.stringfmt
+---@alias DecorationDef.schematic.flags
+--- | DecorationDef.schematic.flags.tablefmt
+--- | DecorationDef.schematic.flags.stringfmt

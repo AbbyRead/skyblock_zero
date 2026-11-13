@@ -15,7 +15,7 @@ Kind of cheat detected by the engine.
 * `dug_unbreakable`: dug a node that cannot be dug
 * `dug_too_fast`: dug faster than possible
 ]]
----@alias core.Cheat.type
+---@alias Cheat.type
 --- | "moved_too_fast"
 --- | "interacted_too_far"
 --- | "interacted_with_self"
@@ -27,11 +27,11 @@ Kind of cheat detected by the engine.
 --[[
 Cheat info passed to `core.register_on_cheat` callbacks.
 ]]
----@class core.Cheat
+---@class Cheat
 --[[
 Kind of cheat.
 ]]
----@field type core.Cheat.type
+---@field type Cheat.type
 
 -- ---------------------------- core.* functions ---------------------------- --
 
@@ -39,11 +39,11 @@ Kind of cheat.
 Callback for `core.register_on_cheat`; receives the cheating player and the
 cheat info.
 ]]
----@alias core.fn.on_cheat fun(ObjectRef:core.PlayerRef, cheat:core.Cheat)
+---@alias fn.on_cheat fun(ObjectRef:PlayerRef, cheat:Cheat)
 
 --[[
 Called when a player cheats. `cheat` is `{type=<cheat_type>}`; see
-`core.Cheat.type` for the possible values.
+`Cheat.type` for the possible values.
 ]]
----@param f core.fn.on_cheat
+---@param f fn.on_cheat
 function core.register_on_cheat(f) end

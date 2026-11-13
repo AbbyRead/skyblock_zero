@@ -5,7 +5,7 @@
 --[[
 `""` usually refers to the model's root bone, if defined
 ]]
----@alias core.Bone.name string
+---@alias Bone.name string
 
 -- -------------------------- BoneOverride.property ------------------------- --
 
@@ -17,14 +17,14 @@ If `nil` or `{}`, does not override the property.
 
 * @added 5.9.0
 * @default `nil`
-* @see [`core.BoneOverride.property.get`](lua://core.BoneOverride.property.get)
+* @see [`BoneOverride.property.get`](lua://BoneOverride.property.get)
 * @see [luanti/doc/lua_api.md > Class reference > ObjectRef > Methods](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#methods)
 * @see [luanti/doc/lua_api.md > Mods >> glTF](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#gltf)
 * @see [luanti/src/script/lua_api/l_object.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_object.cpp)
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
----@alias core.BoneOverride.property.set
---- | core.BoneOverride.property.get
+---@alias BoneOverride.property.set
+--- | BoneOverride.property.get
 --- | _.BoneOverride.property.set
 
 ---@class _.BoneOverride.property.set
@@ -73,13 +73,13 @@ Bone override transformation parameters used in translation, rotation and scalin
 Specifies interpolation and whether changes is absolute or relative.
 
 * @added 5.9.0
-* @see [`core.BoneOverride.property.set`](lua://core.BoneOverride.property.set)
+* @see [`BoneOverride.property.set`](lua://BoneOverride.property.set)
 * @see [luanti/doc/lua_api.md > Class reference > ObjectRef > Methods](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#methods)
 * @see [luanti/doc/lua_api.md > Mods >> glTF](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#gltf)
 * @see [luanti/src/script/lua_api/l_object.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_object.cpp)
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
----@class core.BoneOverride.property.get
+---@class BoneOverride.property.get
 --[[
 In the same coordinate system as the model. For rotations, it is in radians.
 
@@ -133,8 +133,8 @@ animated interpolation.
 * @see [luanti/src/script/lua_api/l_object.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_object.cpp)
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
----@alias core.BoneOverride.set
---- | core.BoneOverride.get
+---@alias BoneOverride.set
+--- | BoneOverride.get
 --- | _.BoneOverride.set
 
 ---@class _.BoneOverride.set
@@ -147,7 +147,7 @@ Translation, by moving the position of the bone.
 * @see [luanti/src/script/lua_api/l_object.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_object.cpp)
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
----@field position core.BoneOverride.property.set?
+---@field position BoneOverride.property.set?
 --[[
 Rotation of the bone.
 
@@ -157,7 +157,7 @@ Rotation of the bone.
 * @see [luanti/src/script/lua_api/l_object.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_object.cpp)
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
----@field rotation core.BoneOverride.property.set?
+---@field rotation BoneOverride.property.set?
 --[[
 Scaling of the bone.
 
@@ -167,7 +167,7 @@ Scaling of the bone.
 * @see [luanti/src/script/lua_api/l_object.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_object.cpp)
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
----@field scale core.BoneOverride.property.set?
+---@field scale BoneOverride.property.set?
 
 --[[
 Bone override transformations using translation, rotation, scaling. Supports
@@ -179,7 +179,7 @@ animated interpolation.
 * @see [luanti/src/script/lua_api/l_object.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_object.cpp)
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
----@class core.BoneOverride.get
+---@class BoneOverride.get
 --[[
 Translation, by moving the position of the bone.
 
@@ -189,7 +189,7 @@ Translation, by moving the position of the bone.
 * @see [luanti/src/script/lua_api/l_object.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_object.cpp)
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
----@field position core.BoneOverride.property.get
+---@field position BoneOverride.property.get
 --[[
 Rotation of the bone.
 
@@ -199,7 +199,7 @@ Rotation of the bone.
 * @see [luanti/src/script/lua_api/l_object.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_object.cpp)
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
----@field rotation core.BoneOverride.property.get
+---@field rotation BoneOverride.property.get
 --[[
 Scaling of the bone.
 
@@ -209,7 +209,7 @@ Scaling of the bone.
 * @see [luanti/src/script/lua_api/l_object.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_object.cpp)
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
----@field scale core.BoneOverride.property.get
+---@field scale BoneOverride.property.get
 
 
 -- ---------------------------- ObjectRef methods --------------------------- --
@@ -230,14 +230,14 @@ Undefined behaviour:
 - Bone is not defined in the model
 
 * @deprecated 5.9.0
-* @see [`core.ObjectRef:set_bone_override()`](lua://_.ObjectRef.__base.set_bone_override)
+* @see [`ObjectRef:set_bone_override()`](lua://_.ObjectRef.__base.set_bone_override)
 * @see [luanti/doc/lua_api.md > Class reference > ObjectRef > Methods](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#methods)
 * @see [luanti/doc/lua_api.md > Mods >> glTF](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#gltf)
 * @see [luanti/src/script/lua_api/l_object.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_object.cpp)
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
 ---@deprecated
----@param bone core.Bone.name? #@default(`""`) `""` usually refers to the model's root bone, if defined
+---@param bone Bone.name? #@default(`""`) `""` usually refers to the model's root bone, if defined
 ---@param position vector? #@default(`(0,0,0)`)
 ---@param rotation vector? #@default(`(0,0,0)`) degrees
 function ObjectRefBase:set_bone_position(bone, position, rotation) end
@@ -255,7 +255,7 @@ Undefined behaviour:
 - Bone override does not exist
 
 * @deprecated 5.9.0
-* @see [`core.ObjectRef:get_bone_override()`](lua://_.ObjectRef.__base.get_bone_override)
+* @see [`ObjectRef:get_bone_override()`](lua://_.ObjectRef.__base.get_bone_override)
 * @see [luanti/doc/lua_api.md > Class reference > ObjectRef > Methods](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#methods)
 * @see [luanti/doc/lua_api.md > Mods >> glTF](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#gltf)
 * @see [luanti/src/script/lua_api/l_object.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_object.cpp)
@@ -263,7 +263,7 @@ Undefined behaviour:
 ]]
 ---@deprecated
 ---@nodiscard
----@param bone core.Bone.name
+---@param bone Bone.name
 ---@return vec position
 ---@return vec rotation degrees
 function ObjectRefBase:get_bone_position(bone) end
@@ -280,8 +280,8 @@ Undefined behaviour:
 * @see [luanti/src/script/lua_api/l_object.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_object.cpp)
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
----@param bone core.Bone.name `""` usually refers to the model's root bone, if defined
----@param override core.BoneOverride.set?
+---@param bone Bone.name `""` usually refers to the model's root bone, if defined
+---@param override BoneOverride.set?
 function ObjectRefBase:set_bone_override(bone, override) end
 
 --[[
@@ -298,8 +298,8 @@ Undefined behaviour:
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
 ---@nodiscard
----@param bone core.Bone.name
----@return core.BoneOverride.get
+---@param bone Bone.name
+---@return BoneOverride.get
 function ObjectRefBase:get_bone_override(bone) end
 
 --[[
@@ -316,5 +316,5 @@ Undefined behaviour:
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
 ---@nodiscard
----@return table<string, core.BoneOverride.get>
+---@return table<string, BoneOverride.get>
 function ObjectRefBase:get_bone_overrides() end

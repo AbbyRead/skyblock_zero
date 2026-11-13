@@ -74,7 +74,7 @@ local function resolve_page(ctx)
 end
 
 ---Left column: the page body fills what the main inventory and the tab strip leave.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@param style PerPlayerStyle
 ---@param body table Page widget
@@ -102,7 +102,7 @@ end
 
 ---Right column: categories on top, then the item grid with its status row, and the search
 ---controls (plus the tab strip in lite mode) at the bottom.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@param style PerPlayerStyle
 ---@return table widget

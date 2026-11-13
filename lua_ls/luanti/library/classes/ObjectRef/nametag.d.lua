@@ -8,7 +8,7 @@
 Nametag attributes as returned by `get_nametag_attributes()`.
 A nametag is a HUD text rendered above the object.
 ]]
----@class core.NametagAttributes.get
+---@class NametagAttributes.get
 --[[
 Text of the nametag.
 ]]
@@ -16,18 +16,18 @@ Text of the nametag.
 --[[
 Text color.
 ]]
----@field color core.ColorSpec.tablefmt
+---@field color ColorSpec.tablefmt
 --[[
 Background color of the nametag.
 ]]
----@field bgcolor core.ColorSpec.tablefmt
+---@field bgcolor ColorSpec.tablefmt
 
 --[[
 Attributes accepted by `set_nametag_attributes()`. Omitted fields keep their
 current value.
 ]]
----@alias core.NametagAttributes.set
---- | core.NametagAttributes.get
+---@alias NametagAttributes.set
+--- | NametagAttributes.get
 --- | _.NametagAttributes.set
 
 ---@class _.NametagAttributes.set
@@ -38,12 +38,12 @@ Text of the nametag.
 --[[
 Text color.
 ]]
----@field color core.ColorSpec?
+---@field color ColorSpec?
 --[[
 Background color of the nametag. `false` will cause the background to be set
 automatically based on user settings. Default: `false`.
 ]]
----@field bgcolor core.ColorSpec|false?
+---@field bgcolor ColorSpec|false?
 
 
 -- ---------------------------- ObjectRef methods --------------------------- --
@@ -64,7 +64,7 @@ local ObjectRefBase
       ```
 ]]
 ---@nodiscard
----@return  core.NametagAttributes.get attributes
+---@return  NametagAttributes.get attributes
 function ObjectRefBase:get_nametag_attributes() end
 
 --[[
@@ -83,5 +83,5 @@ function ObjectRefBase:get_nametag_attributes() end
       }
       ```
 ]]
----@param attributes core.NametagAttributes.set
+---@param attributes NametagAttributes.set
 function ObjectRefBase:set_nametag_attributes(attributes) end

@@ -37,7 +37,7 @@ local craft_patterns = {
 -- Craft Actions
 -------------------------------------------------------------------------------
 
----@param player core.PlayerRef
+---@param player PlayerRef
 local function craft_craftall(player)
     local player_inv = player:get_inventory()
     local craft_list = player_inv:get_list("craft")
@@ -179,7 +179,7 @@ local function craft_organize(player, pattern_id)
 
     local base_size, remainder = math.floor(total / pattern_size), total % pattern_size
 
-    ---@type core.ItemStack[]
+    ---@type ItemStack[]
     local new_list = {}
     for index = 1, #craft_list do
         new_list[index] = ItemStack("")

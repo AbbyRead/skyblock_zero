@@ -7,7 +7,7 @@
 --[[
 Player flags, as returned by `PlayerRef:get_flags`.
 ]]
----@class core.PlayerFlags.get
+---@class PlayerFlags.get
 --[[
 Whether breathing (regaining air) is enabled. Default `true`.
 ]]
@@ -25,8 +25,8 @@ Whether the player takes damage from nodes. Default `true`.
 Player flags accepted by `PlayerRef:set_flags`. Same format as returned by
 `get_flags`; absent fields are left unchanged.
 ]]
----@alias core.PlayerFlags.set
---- | core.PlayerFlags.get
+---@alias PlayerFlags.set
+--- | PlayerFlags.get
 --- | _.PlayerFlags.set
 
 ---@class _.PlayerFlags.set
@@ -46,7 +46,7 @@ Whether the player takes damage from nodes.
 
 -- ---------------------------- PlayerRef methods --------------------------- --
 
----@class core.PlayerRef
+---@class PlayerRef
 local PlayerRef
 
 --[[
@@ -56,7 +56,7 @@ local PlayerRef
   * `node_damage`: Whether the player takes damage from nodes, default `true`.
 ]]
 ---@nodiscard
----@return core.PlayerFlags.get flags
+---@return PlayerFlags.get flags
 function PlayerRef:get_flags() end
 
 --[[
@@ -64,5 +64,5 @@ function PlayerRef:get_flags() end
   * takes a table in the same format as returned by `get_flags`
   * absent fields are left unchanged
 ]]
----@param flags core.PlayerFlags.set
+---@param flags PlayerFlags.set
 function PlayerRef:set_flags(flags) end

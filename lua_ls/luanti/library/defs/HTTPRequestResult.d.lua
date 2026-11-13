@@ -8,7 +8,7 @@
 Passed to the `HTTPApiTable.fetch` callback. Returned by
 `HTTPApiTable.fetch_async_get`.
 ]]
----@class core.HTTPRequestResultDef
+---@class HTTPRequestResultDef
 --[[
 If true, the request has finished (either succeeded, failed or timed
 out)

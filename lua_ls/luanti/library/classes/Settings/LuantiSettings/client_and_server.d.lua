@@ -276,7 +276,7 @@
 Flags of the `anticheat_flags` setting. Flags are positive: set a flag to enable
 its anticheat module, or use its `no`-prefixed counterpart to disable it.
 ]]
----@class core.LuantiSettings.flags.anticheat_flags
+---@class LuantiSettings.flags.anticheat_flags
 --[[
 Enable the digging anticheat module.
 ]]
@@ -334,7 +334,7 @@ Disable "movement". Inverse of `movement`.
 [server]
 (Anticheat flags) digging,interaction,movement digging,interaction,movement
 ]]
----@field anticheat_flags core.LuantiSettings.flags?
+---@field anticheat_flags LuantiSettings.flags?
 --[[
 #    Tolerance of movement cheat detector.
 #    Increase the value if players experience stuttery movement.

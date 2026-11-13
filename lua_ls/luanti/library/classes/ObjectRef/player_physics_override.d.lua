@@ -15,8 +15,8 @@ code, games should first modify the `movement_*` settings (e.g. via the game's
 Some fields don't exist in old API versions, see feature
 `physics_overrides_v2`.
 ]]
----@alias core.PlayerPhysicsOverride.set
---- | core.PlayerPhysicsOverride.get
+---@alias PlayerPhysicsOverride.set
+--- | PlayerPhysicsOverride.get
 --- | _.PlayerPhysicsOverride.set
 
 ---@class _.PlayerPhysicsOverride.set
@@ -106,7 +106,7 @@ specific old sneak behavior. Default `true`.
 Current physics overrides, as returned by `PlayerRef:get_physics_override`.
 Same fields as the table accepted by `set_physics_override`.
 ]]
----@class core.PlayerPhysicsOverride.get
+---@class PlayerPhysicsOverride.get
 --[[
 Multiplier to *all* movement speed (`speed_*`) and acceleration
 (`acceleration_*`) values.
@@ -178,20 +178,20 @@ Whether the new move/sneak code is used.
 
 -- ---------------------------- PlayerRef methods --------------------------- --
 
----@class core.PlayerRef
+---@class PlayerRef
 local PlayerRef
 
 --[[
 * `set_physics_override(override_table)`
     * Overrides the physics attributes of the player.
-    * `override_table` fields: see `core.PlayerPhysicsOverride.set`.
+    * `override_table` fields: see `PlayerPhysicsOverride.set`.
 ]]
----@param override_table core.PlayerPhysicsOverride.set
+---@param override_table PlayerPhysicsOverride.set
 function PlayerRef:set_physics_override(override_table) end
 
 --[[
 * `get_physics_override()`: returns the table given to `set_physics_override`
 ]]
 ---@nodiscard
----@return core.PlayerPhysicsOverride.get override_table
+---@return PlayerPhysicsOverride.get override_table
 function PlayerRef:get_physics_override() end

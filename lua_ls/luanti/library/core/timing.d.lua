@@ -5,7 +5,7 @@
 --[[
 Job table returned by `core.after`.
 ]]
----@class core.Job
+---@class Job
 --[[
 * `job:cancel()`
     * Cancels the job function from being called
@@ -26,5 +26,5 @@ Job table returned by `core.after`.
 ---@param time number
 ---@param f function
 ---@param ... any
----@return core.Job
+---@return Job
 function core.after(time, f, ...) end

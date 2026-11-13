@@ -8,7 +8,7 @@ local flow_extras = flow_extras
 
 ---@type table|nil
 local baby_c = nil
----@type core.PlayerRef|nil
+---@type PlayerRef|nil
 local baby_p = nil
 
 ---Compatibility layer so if flow.get_context is removed, your mod won't break.
@@ -17,7 +17,7 @@ local baby_p = nil
 ---@generic X:table
 ---@generic R
 ---@param context X
----@param player_or_callback core.PlayerRef|fun(): R? A player (three-argument form) or the callback
+---@param player_or_callback PlayerRef|fun(): R? A player (three-argument form) or the callback
 ---@param callback? fun(): R? Used with a player; while code is inside this function, the context is wrapped.
 ---@return R
 function flow_extras.set_wrapped_context(context, player_or_callback, callback)
@@ -25,7 +25,7 @@ function flow_extras.set_wrapped_context(context, player_or_callback, callback)
 	assert(type(context) == "table", "[flow_extras] set_wrapped_context the first argument must be a table")
 	local player = nil
 	if callback ~= nil then
-		player = player_or_callback --[[@as core.PlayerRef]]
+		player = player_or_callback --[[@as PlayerRef]]
 		-- we don't check if it's a userdata type because we only need to know it
 		-- must be a player object, and I don't see why disallowing virtual players
 		-- would be a bad thing.
@@ -62,7 +62,7 @@ end
 ---@see flow_extras.set_wrapped_context
 ---@generic X:table
 ---@return X|nil context
----@return core.PlayerRef|nil player
+---@return PlayerRef|nil player
 function flow_extras.get_context()
 	if flow.get_context then
 		local it_worked, ctx, player = pcall(flow.get_context)

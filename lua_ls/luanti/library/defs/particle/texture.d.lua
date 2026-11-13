@@ -18,7 +18,7 @@ Blend mode of a particle texture.
 * `"sub"`: inverse of `"add"`: subtract the source pixel from the one
   underneath. White turns the background black, black is "transparent".
 ]]
----@alias core.ParticleTexture.blend
+---@alias ParticleTexture.blend
 --- | "alpha"
 --- | "clip"
 --- | "add"
@@ -28,11 +28,11 @@ Blend mode of a particle texture.
 --[[
 Table format of a particle texture (v5.6.0+).
 ]]
----@class core.ParticleTexture.tablefmt
+---@class ParticleTexture.tablefmt
 --[[
 Texture specification string.
 ]]
----@field  name core.Texture
+---@field  name Texture
 --[[
 Visibility: `1.0` is fully visible, `0` is invisible.
 ]]
@@ -41,34 +41,34 @@ Visibility: `1.0` is fully visible, `0` is invisible.
 Animates `alpha` over the particle's lifetime, e.g. `{1, 0}` fades the
 particle out. Can be used instead of `alpha`.
 ]]
----@field  alpha_tween core.ParticleSpawner.tween.float?
+---@field  alpha_tween ParticleSpawner.tween.float?
 --[[
 Scales the texture onscreen. A number scales both axes.
 ]]
----@field  scale core.ParticleSpawner.vec2?
+---@field  scale ParticleSpawner.vec2?
 --[[
 Animates `scale` over the particle's lifetime, e.g. `{{x=1, y=1}, {x=0, y=1}}`
 shrinks the particle along one axis until it disappears.
 ]]
----@field  scale_tween core.ParticleSpawner.tween.vec2?
+---@field  scale_tween ParticleSpawner.tween.vec2?
 --[[
 Blend mode. Defaults to `"alpha"`.
 ]]
----@field  blend core.ParticleTexture.blend?
+---@field  blend ParticleTexture.blend?
 --[[
 Overrides the particle spawner's global `animation` for this texture only.
 ]]
----@field  animation core.TileAnimationDef?
+---@field  animation TileAnimationDef?
 
 --[[
 Plain texture specification string (the only format before v5.6.0).
 ]]
----@class core.ParticleTexture.stringfmt : string
+---@class ParticleTexture.stringfmt : string
 
 --[[
 Particle texture: a texture string or a table with extra options such as
 alpha, scale, blend mode and animation (v5.6.0+).
 ]]
----@alias core.ParticleTexture
---- | core.ParticleTexture.tablefmt
---- | core.ParticleTexture.stringfmt
+---@alias ParticleTexture
+--- | ParticleTexture.tablefmt
+--- | ParticleTexture.stringfmt

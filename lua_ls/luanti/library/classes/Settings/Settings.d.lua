@@ -27,8 +27,8 @@ NOTE: types in a .conf settings file
   `core.settings` is the instance for the main config file (`minetest.conf`).
 ]]
 ---@nodiscard
----@param filename core.Path
----@return core.Settings
+---@param filename Path
+---@return Settings
 function Settings(filename) end
 
 -- -------------------------------- Settings -------------------------------- --
@@ -55,7 +55,7 @@ The settings have the format `key = value`. Example:
     value
     """
 ]]
----@class core.Settings
+---@class Settings
 Settings = {}
 
 --[[
@@ -95,7 +95,7 @@ function Settings:get_bool(key, default) end
 ]]
 ---@nodiscard
 ---@param key string
----@return core.NoiseParams? value
+---@return NoiseParams? value
 function Settings:get_np_group(key) end
 
 --[[
@@ -157,7 +157,7 @@ function Settings:set_bool(key, value) end
     * Also, see documentation for `set()` above.
 ]]
 ---@param key string
----@param value core.NoiseParams
+---@param value NoiseParams
 function Settings:set_np_group(key, value) end
 
 --[[

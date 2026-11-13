@@ -47,7 +47,7 @@ local function NS(s) return s end
 
 ---Panel that takes whatever room its parent leaves, holding `text` wrapped to fit.
 ---A Textarea without a name is read-only and scrolls when the text is too tall.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param text string
 ---@return table widget
 local function description_panel(player, text)
@@ -93,8 +93,8 @@ local last_alt_text = {
 ---Item button for one craft ingredient/result. Group specs show a representative
 ---item, and a tooltip explains groups and replacements.
 ---@param size number
----@param item core.ItemStack
----@param replacement core.ItemStack|nil Item this input is replaced by after crafting (e.g. a bucket)
+---@param item ItemStack
+---@param replacement ItemStack|nil Item this input is replaced by after crafting (e.g. a bucket)
 ---@return table widget
 local function stack_button(size, item, replacement)
     local name = item:get_name()
@@ -147,7 +147,7 @@ end
 
 ---Row of buttons that run `on_press(amount)` for each amount.
 ---@param amounts integer[]
----@param on_press fun(player: core.PlayerRef, ctx: PlayerUIState, amount: integer): boolean|nil
+---@param on_press fun(player: PlayerRef, ctx: PlayerUIState, amount: integer): boolean|nil
 ---@return table row HBox, extendable with more buttons
 local function amount_buttons(amounts, on_press)
     local row = gui.HBox { spacing = 0.05 }
@@ -161,7 +161,7 @@ local function amount_buttons(amounts, on_press)
     return row
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@param amount integer
 local function craftguide_giveme(player, ctx, amount)
@@ -178,7 +178,7 @@ local function craftguide_giveme(player, ctx, amount)
     player:get_inventory():add_item("main", to_give)
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@param amount integer Number of crafts, or CRAFT_ALL
 ---@return boolean redraw
@@ -399,7 +399,7 @@ local function no_craft_row(dir, item_name)
     }
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@return table widget
 local function build_body(player, ctx)

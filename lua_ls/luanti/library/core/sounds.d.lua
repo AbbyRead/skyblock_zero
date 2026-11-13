@@ -6,7 +6,7 @@
 Handle returned by `core.sound_play` (not returned for ephemeral sounds).
 Used by `core.sound_stop` and `core.sound_fade`.
 ]]
----@alias core.SoundID int
+---@alias SoundID int
 
 --[[
 Unofficial note: i made ephemeral NOT be optional because it's a good idea to explicitly set it (most of the time you don't use that, so set it to true)
@@ -18,9 +18,9 @@ Unofficial note: i made ephemeral NOT be optional because it's a good idea to ex
       It is recommend to use this for short sounds that happen in response to
       player actions (e.g. door closing).
 ]]
----@param spec core.SimpleSoundSpec
----@param parameters core.SoundParameter
----@return core.SoundID
+---@param spec SimpleSoundSpec
+---@param parameters SoundParameter
+---@return SoundID
 function core.sound_play(spec, parameters) end
 
 --[[
@@ -33,8 +33,8 @@ Unofficial note: i made ephemeral NOT be optional because it's a good idea to ex
       It is recommend to use this for short sounds that happen in response to
       player actions (e.g. door closing).
 ]]
----@param spec core.SimpleSoundSpec
----@param parameters core.SoundParameter
+---@param spec SimpleSoundSpec
+---@param parameters SoundParameter
 ---@param ephemeral true
 ---@return nil
 function core.sound_play(spec, parameters, ephemeral) end
@@ -43,7 +43,7 @@ function core.sound_play(spec, parameters, ephemeral) end
 * `core.sound_stop(handle)`
     * `handle` is a handle returned by `core.sound_play`
 ]]
----@param handle core.SoundID
+---@param handle SoundID
 function core.sound_stop(handle) end
 
 --[[
@@ -57,7 +57,7 @@ function core.sound_stop(handle) end
     * `gain` the target gain for the fade.
       Fading to zero will delete the sound.
 ]]
----@param handle core.SoundID
+---@param handle SoundID
 ---@param step number
 ---@param gain number
 function core.sound_fade(handle, step, gain) end

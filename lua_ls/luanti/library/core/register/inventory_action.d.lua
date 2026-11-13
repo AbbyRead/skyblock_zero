@@ -11,7 +11,7 @@ Kind of player inventory action.
 * `put`: item was put into the player inventory from another inventory
 * `take`: item was taken from the player inventory and put into another inventory
 ]]
----@alias core.InventoryInfo.actions
+---@alias InventoryInfo.actions
 --- | "move"
 --- | "put"
 --- | "take"
@@ -19,15 +19,15 @@ Kind of player inventory action.
 --[[
 `inventory_info` for the `move` action.
 ]]
----@class core.InventoryInfo.move
+---@class InventoryInfo.move
 --[[
 Source list name.
 ]]
----@field from_list core.InventoryList
+---@field from_list InventoryList
 --[[
 Destination list name.
 ]]
----@field to_list core.InventoryList
+---@field to_list InventoryList
 --[[
 Index in the source list.
 ]]
@@ -44,11 +44,11 @@ Number of items moved.
 --[[
 `inventory_info` for the `put` and `take` actions.
 ]]
----@class core.InventoryInfo.put_or_take
+---@class InventoryInfo.put_or_take
 --[[
 Name of the list put into or taken from.
 ]]
----@field listname core.InventoryList
+---@field listname InventoryList
 --[[
 Index in the list.
 ]]
@@ -56,19 +56,19 @@ Index in the list.
 --[[
 The stack put or taken.
 ]]
----@field stack core.ItemStack
+---@field stack ItemStack
 
 --[[
 `inventory_info` table; contents depend on the action.
 ]]
----@alias core.InventoryInfo core.InventoryInfo.move | core.InventoryInfo.put_or_take
+---@alias InventoryInfo InventoryInfo.move | InventoryInfo.put_or_take
 
 -- ---------------------------- core.* functions ---------------------------- --
 
 --[[
 Returns how many items may be taken, put or moved; see `core.register_allow_player_inventory_action`.
 ]]
----@alias core.fn.allow_player_inventory_action fun(player:core.PlayerRef, action:core.InventoryInfo.actions, inventory:core.InvRef, inventory_info:core.InventoryInfo):int
+---@alias fn.allow_player_inventory_action fun(player:PlayerRef, action:InventoryInfo.actions, inventory:InvRef, inventory_info:InventoryInfo):int
 
 --[[
 Determines how much of a stack may be taken, put or moved to a player inventory.
@@ -78,18 +78,18 @@ The return value behaves like the respective `allow_metadata_inventory_*` item
 callback: a numeric value limits the amount of items to be taken, put or moved.
 A value of `-1` for `take` makes the source stack infinite.
 ]]
----@param f core.fn.allow_player_inventory_action
+---@param f fn.allow_player_inventory_action
 function core.register_allow_player_inventory_action(f) end
 
 --[[
 Callback for `core.register_on_player_inventory_action`. Return values are ignored.
 ]]
----@alias core.fn.on_player_inventory_action fun(player:core.PlayerRef, action:core.InventoryInfo.actions, inventory:core.InvRef, inventory_info:core.InventoryInfo)
+---@alias fn.on_player_inventory_action fun(player:PlayerRef, action:InventoryInfo.actions, inventory:InvRef, inventory_info:InventoryInfo)
 
 --[[
 Called after an item take, put or move event from/to/in a player inventory.
 `player` is the player who modified the inventory `inventory`. Does not accept or
 handle any return value.
 ]]
----@param f core.fn.on_player_inventory_action
+---@param f fn.on_player_inventory_action
 function core.register_on_player_inventory_action(f) end

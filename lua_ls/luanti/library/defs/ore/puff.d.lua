@@ -10,7 +10,7 @@
 Table form of the `puff` ore flags. A flag prefixed with `no` explicitly
 clears it (see "Flag Specifier Format").
 ]]
----@class core.OreDef.puff.flags.tablefmt
+---@class OreDef.puff.flags.tablefmt
 --[[
 If set, puff ore generation will not taper down large differences in
 displacement when approaching the edge of a puff.
@@ -34,15 +34,15 @@ Clears `puff_additive_composition`.
 String form of the `puff` ore flags: comma-delimited flag names, e.g.
 `"puff_cliffs,nopuff_additive_composition"`.
 ]]
----@alias core.OreDef.puff.flags.stringfmt string
+---@alias OreDef.puff.flags.stringfmt string
 
 --[[
 Attributes for puff ore generation, as a table or comma-delimited string
 (see "Flag Specifier Format"). Both flags have no effect on other ore types.
 ]]
----@alias core.OreDef.puff.flags
---- | core.OreDef.puff.flags.tablefmt
---- | core.OreDef.puff.flags.stringfmt
+---@alias OreDef.puff.flags
+--- | OreDef.puff.flags.tablefmt
+--- | OreDef.puff.flags.stringfmt
 
 -- ------------------------------- OreDef.puff ------------------------------ --
 
@@ -53,7 +53,7 @@ As with `sheet`, the size and shape of puffs are described by `noise_params`
 and `noise_threshold`, and puffs are placed at random vertical positions
 within the currently generated chunk.
 ]]
----@class core.OreDef.puff : _.OreDef.__base
+---@class OreDef.puff : _.OreDef.__base
 --[[
 Always `"puff"`.
 ]]
@@ -61,7 +61,7 @@ Always `"puff"`.
 --[[
 Ore attributes: `puff_cliffs`, `puff_additive_composition`.
 ]]
----@field flags core.OreDef.puff.flags?
+---@field flags OreDef.puff.flags?
 --[[
 Ore has a 1 out of clust_scarcity chance of spawning in a node.
 If the desired average distance between ores is 'd', set this to
@@ -93,12 +93,12 @@ y_max.
 Noise is evaluated in 2D: the Z component of `spread` is ignored, but should
 still be defined.
 ]]
----@field noise_params core.NoiseParams.3d
+---@field noise_params NoiseParams.3d
 --[[
 Noise parameters for the vertical top displacement of each puff.
 ]]
----@field np_puff_top core.NoiseParams.3d?
+---@field np_puff_top NoiseParams.3d?
 --[[
 Noise parameters for the vertical bottom displacement of each puff.
 ]]
----@field np_puff_bottom core.NoiseParams.3d?
+---@field np_puff_bottom NoiseParams.3d?

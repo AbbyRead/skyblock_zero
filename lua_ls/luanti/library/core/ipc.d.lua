@@ -10,7 +10,7 @@
 ]]
 ---@nodiscard
 ---@param key string
----@return core.Serializable?
+---@return Serializable?
 function core.ipc_get(key) end
 
 --[[
@@ -30,7 +30,7 @@ core.ipc_get("test:foo") -- returns an empty table
 
 ]]
 ---@param key string
----@param value core.Serializable
+---@param value Serializable
 function core.ipc_set(key, value) end
 
 --[[
@@ -45,8 +45,8 @@ function core.ipc_set(key, value) end
   * returns: true on success, false otherwise
 ]]
 ---@param key string
----@param old_value core.Serializable
----@param new_value core.Serializable
+---@param old_value Serializable
+---@param new_value Serializable
 ---@return boolean success
 function core.ipc_cas(key, old_value, new_value) end
 

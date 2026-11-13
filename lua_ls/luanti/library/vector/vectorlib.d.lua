@@ -5,7 +5,7 @@
 --[[
 3D vector class library
 ]]
----@class core.VectorLib
+---@class VectorLib
 vector = {}
 
 -- ------------------------------ constructors ------------------------------ --

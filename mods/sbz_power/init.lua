@@ -3,8 +3,8 @@ local modpath = core.get_modpath("sbz_power")
 ---@class sbz_power
 sbz_power = {} -- todo: migrate the codebase over to sbz_power.*
 
----@param def core.NodeDef
----@return core.NodeDef
+---@param def NodeDef
+---@return NodeDef
 function sbz_api.add_tube_support(def)
     --[[
     def.input_inv = def.input_inv or "input"
@@ -76,7 +76,7 @@ end
 
 ---Register a node that consumes power.
 ---@param name string
----@param def core.NodeDef
+---@param def NodeDef
 function sbz_api.register_machine(name, def)
     def.groups = def.groups or {}
 
@@ -145,7 +145,7 @@ end
 
 ---Register a node that generates power. `def.groups` is required.
 ---@param name string
----@param def core.NodeDef
+---@param def NodeDef
 function sbz_api.register_generator(name, def)
     def.groups.sbz_machine = 1
     def.groups.sbz_generator = 1
@@ -187,10 +187,10 @@ function sbz_api.register_generator(name, def)
 end
 
 ---@param name string
----@param def core.NodeDef
----@param on_def core.NodeDef
----@param off_def core.NodeDef?
----@param func fun(name: string, def: core.NodeDef)
+---@param def NodeDef
+---@param on_def NodeDef
+---@param off_def NodeDef?
+---@param func fun(name: string, def: NodeDef)
 local function register_stateful_internal(name, def, on_def, off_def, func)
     local name_off = name .. "_off"
     local name_on = name .. "_on"
@@ -208,26 +208,26 @@ end
 
 ---Register `name_on` and `name_off` machines plus an alias `name` -> `name_off`.
 ---@param name string
----@param def core.NodeDef Shared by both states.
----@param on_def core.NodeDef Overrides for the on state.
----@param off_def core.NodeDef? Overrides for the off state.
+---@param def NodeDef Shared by both states.
+---@param on_def NodeDef Overrides for the on state.
+---@param off_def NodeDef? Overrides for the off state.
 function sbz_api.register_stateful_machine(name, def, on_def, off_def)
     register_stateful_internal(name, def, on_def, off_def, sbz_api.register_machine)
 end
 
 ---@param name string
----@param def core.NodeDef
----@param on_def core.NodeDef
----@param off_def core.NodeDef?
+---@param def NodeDef
+---@param on_def NodeDef
+---@param off_def NodeDef?
 function sbz_api.register_stateful_generator(name, def, on_def, off_def)
     register_stateful_internal(name, def, on_def, off_def, sbz_api.register_generator)
 end
 
 ---Like `register_stateful_machine` for plain nodes.
 ---@param name string
----@param def core.NodeDef
----@param on_def core.NodeDef
----@param off_def core.NodeDef?
+---@param def NodeDef
+---@param on_def NodeDef
+---@param off_def NodeDef?
 function sbz_api.register_stateful(name, def, on_def, off_def)
     register_stateful_internal(name, def, on_def, off_def, core.register_node)
 end
@@ -271,7 +271,7 @@ end
 
 ---Turn off and keep off (`force_off`) until `force_turn_on`.
 ---@param pos vector
----@param meta core.NodeMetaRef
+---@param meta NodeMetaRef
 function sbz_api.force_turn_off(pos, meta)
     sbz_api.turn_off(pos)
     meta:set_int("force_off", 1)
@@ -279,7 +279,7 @@ function sbz_api.force_turn_off(pos, meta)
 end
 
 ---@param pos vector
----@param meta core.NodeMetaRef
+---@param meta NodeMetaRef
 function sbz_api.force_turn_on(pos, meta)
     --    if string.find(sbz_api.get_or_load_node(pos).name, "connector") ~= nil then -- i know, bad fix, i should create a group and all that, but it works so shush
     sbz_api.turn_on(pos)
@@ -305,7 +305,7 @@ function sbz_api.is_on(pos)
 end
 
 ---@param name string Node name.
----@param meta core.NodeMetaRef
+---@param meta NodeMetaRef
 ---@return boolean
 function sbz_api.is_on_by_name_and_meta(name, meta)
     if meta:get_int("force_off") == 1 then return false end

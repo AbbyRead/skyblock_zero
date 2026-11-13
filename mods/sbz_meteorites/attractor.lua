@@ -74,7 +74,7 @@ end
 
 sbz_api.attract_meteorites = attract_meteorites
 
----@class sbz.AttractorEntity: core.Entity
+---@class sbz.AttractorEntity: Entity
 ---@field type 1|-1 `1` attracts, `-1` repels.
 
 core.register_entity("sbz_meteorites:gravitational_attractor_entity", {

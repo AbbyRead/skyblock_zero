@@ -102,10 +102,10 @@ end
 --- Decremented is simply the input items if recipe is not of type single
 --- and decremented is only for one count, not multiple, if that makes sense
 --- Count is how many times it can do the recipe
----@param item_or_list string|core.ItemStack|core.ItemStack[] Items to craft from.
+---@param item_or_list string|ItemStack|ItemStack[] Items to craft from.
 ---@param type string Craft type name.
 ---@param is_list boolean? True when `item_or_list` is a list of stacks.
----@return core.ItemStack? output
+---@return ItemStack? output
 ---@return integer? count
 ---@return integer|table<integer, string>? decremented
 ---@return integer? slot
@@ -114,7 +114,7 @@ function sbz_api.recipe.resolve_craft(item_or_list, type, is_list)
     assert(craft_def, type .. " is not a valid craft type")
 
     if is_list and craft_def.single then
-        for slot, stack in pairs(item_or_list --[=[@as core.ItemStack[]]=]) do
+        for slot, stack in pairs(item_or_list --[=[@as ItemStack[]]=]) do
             local name, count, decremented = sbz_api.recipe.resolve_craft(stack, type, false)
             if name then return name, count, decremented, slot end
         end
@@ -134,7 +134,7 @@ function sbz_api.recipe.resolve_craft(item_or_list, type, is_list)
         return ItemStack(craft.output), math.floor(count / input_count), input_count
     end
 
-    local list = item_or_list --[=[@as core.ItemStack[]]=]
+    local list = item_or_list --[=[@as ItemStack[]]=]
     -- TODO: IF NEEDED: Optimize this
     local function inner_loop(craft)
         -- Need to compare list to craft.items
@@ -170,7 +170,7 @@ end
 --- Only "single" craft types supported for now
 --- Optionally gives a slot as 3nd parameter, and success as 2nd
 --- Useful for things like centrifuges
----@param item_or_list string|core.ItemStack|core.ItemStack[]
+---@param item_or_list string|ItemStack|ItemStack[]
 ---@param type string
 ---@param is_list boolean?
 ---@return sbz_api.Craft[] crafts
@@ -181,7 +181,7 @@ function sbz_api.recipe.resolve_craft_raw_single(item_or_list, type, is_list)
     assert(craft_def, type .. " is not a valid craft type")
 
     if is_list and craft_def.single then
-        for slot, stack in pairs(item_or_list --[=[@as core.ItemStack[]]=]) do
+        for slot, stack in pairs(item_or_list --[=[@as ItemStack[]]=]) do
             local crafts, success = sbz_api.recipe.resolve_craft_raw_single(stack, type, false)
             if success then return crafts, true, slot end
         end

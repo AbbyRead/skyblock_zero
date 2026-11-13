@@ -1,4 +1,4 @@
----@class core.NodeDef
+---@class NodeDef
 --[[
 Called by `sbz_api.move_node` immediately before moving this node.
 The move-stopper and destination buildability checks have already

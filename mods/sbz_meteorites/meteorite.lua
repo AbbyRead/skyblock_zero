@@ -95,7 +95,7 @@ end
 
 sbz_api.meteorite_explode = meteorite_explode
 
----@class sbz.Meteorite: core.Entity
+---@class sbz.Meteorite: Entity
 ---@field type string Meteorite type, also the texture prefix.
 ---@field sound? integer Sound handle of the engine loop.
 ---@field waypoint? integer Waypoint id.

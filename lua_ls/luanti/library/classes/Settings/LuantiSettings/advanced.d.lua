@@ -239,7 +239,7 @@ Level of logging to be written to debug.txt. Default `"action"`.
 * `"verbose"`
 * `"trace"`
 ]]
----@alias core.LuantiSettings.enums.debug_log_level
+---@alias LuantiSettings.enums.debug_log_level
 --- | ""
 --- | "none"
 --- | "error"
@@ -255,7 +255,7 @@ Handling for deprecated Lua API calls. Default `"log"`.
 * `"log"`: mimic and log backtrace of deprecated call
 * `"error"`: abort on usage of deprecated call (suggested for mod developers)
 ]]
----@alias core.LuantiSettings.enums.deprecated_lua_api_handling
+---@alias LuantiSettings.enums.deprecated_lua_api_handling
 --- | "none"
 --- | "log"
 --- | "error"
@@ -274,7 +274,7 @@ Handling for deprecated Lua API calls. Default `"log"`.
 [common]
 (Debug log level) action ,none,error,warning,action,info,verbose,trace
 ]]
----@field debug_log_level core.LuantiSettings.enums.debug_log_level?
+---@field debug_log_level LuantiSettings.enums.debug_log_level?
 --[[
 #    If the file size of debug.txt exceeds the number of megabytes specified in
 #    this setting when it is opened, the file is moved to debug.txt.1,
@@ -292,7 +292,7 @@ Handling for deprecated Lua API calls. Default `"log"`.
 [common]
 (Deprecated Lua API handling) log none,log,error
 ]]
----@field deprecated_lua_api_handling core.LuantiSettings.enums.deprecated_lua_api_handling?
+---@field deprecated_lua_api_handling LuantiSettings.enums.deprecated_lua_api_handling?
 
 --[[
 Minimal level of logging to be written to chat. Default `"error"`.
@@ -305,7 +305,7 @@ Minimal level of logging to be written to chat. Default `"error"`.
 * `"verbose"`
 * `"trace"`
 ]]
----@alias core.LuantiSettings.enums.chat_log_level
+---@alias LuantiSettings.enums.chat_log_level
 --- | ""
 --- | "none"
 --- | "error"
@@ -321,7 +321,7 @@ Minimal level of logging to be written to chat. Default `"error"`.
 [client]
 (Chat log level) error ,none,error,warning,action,info,verbose,trace
 ]]
----@field chat_log_level core.LuantiSettings.enums.chat_log_level?
+---@field chat_log_level LuantiSettings.enums.chat_log_level?
 --[[
 #    Enable random user input (only used for testing).
 [client]
@@ -350,7 +350,7 @@ Minimal level of logging to be written to chat. Default `"error"`.
 Format in which profiles are saved when calling `/profiler save [format]`
 without a format. Default `"txt"`.
 ]]
----@alias core.LuantiSettings.enums.profiler.default_report_format
+---@alias LuantiSettings.enums.profiler.default_report_format
 --- | "txt"
 --- | "csv"
 --- | "lua"
@@ -372,7 +372,7 @@ without a format. Default `"txt"`.
 [server]
 (Default report format)  txt txt,csv,lua,json,json_pretty
 ]]
----@field ["profiler.default_report_format"] core.LuantiSettings.enums.profiler.default_report_format?
+---@field ["profiler.default_report_format"] LuantiSettings.enums.profiler.default_report_format?
 --[[
 #    The file path relative to your world path in which profiles will be saved to.
 [server]
@@ -450,7 +450,7 @@ without a format. Default `"txt"`.
 The rendering back-end. A restart is required after changing it. An empty
 string selects the default: OpenGL on desktop, OGLES2 on Android.
 ]]
----@alias core.LuantiSettings.enums.video_driver
+---@alias LuantiSettings.enums.video_driver
 --- | ""
 --- | "opengl"
 --- | "opengl3"
@@ -468,7 +468,7 @@ string selects the default: OpenGL on desktop, OGLES2 on Android.
 [client]
 (Shader path)
 ]]
----@field shader_path core.LuantiSettings.path?
+---@field shader_path LuantiSettings.path?
 --[[
 #    The rendering back-end.
 #    Note: A restart is required after changing this!
@@ -476,7 +476,7 @@ string selects the default: OpenGL on desktop, OGLES2 on Android.
 [client]
 (Video driver)  ,opengl,opengl3,ogles2
 ]]
----@field video_driver core.LuantiSettings.enums.video_driver?
+---@field video_driver LuantiSettings.enums.video_driver?
 --[[
 #    Distance in nodes at which transparency depth sorting is enabled.
 #    Use this to limit the performance impact of transparency depth sorting.
@@ -536,7 +536,7 @@ World-aligned mode suits stairs and microblocks, node-aligned mode suits
 machines, furniture, etc. This option allows enforcing it for certain node
 types. EXPERIMENTAL and may not work properly. Default `"enable"`.
 ]]
----@alias core.LuantiSettings.enums.world_aligned_mode
+---@alias LuantiSettings.enums.world_aligned_mode
 --- | "disable"
 --- | "enable"
 --- | "force_solid"
@@ -553,14 +553,14 @@ types. EXPERIMENTAL and may not work properly. Default `"enable"`.
 [client]
 (World-aligned textures mode) enable disable,enable,force_solid,force_nodebox
 ]]
----@field world_aligned_mode core.LuantiSettings.enums.world_aligned_mode?
+---@field world_aligned_mode LuantiSettings.enums.world_aligned_mode?
 
 --[[
 Whether the client tries to determine the scale of world-aligned textures
 automatically from the texture size (see `texture_min_size`).
 EXPERIMENTAL. Default `"disable"`.
 ]]
----@alias core.LuantiSettings.enums.autoscale_mode
+---@alias LuantiSettings.enums.autoscale_mode
 --- | "disable"
 --- | "enable"
 --- | "force"
@@ -576,7 +576,7 @@ EXPERIMENTAL. Default `"disable"`.
 [client]
 (Autoscaling mode) disable disable,enable,force
 ]]
----@field autoscale_mode core.LuantiSettings.enums.autoscale_mode?
+---@field autoscale_mode LuantiSettings.enums.autoscale_mode?
 --[[
 #    When using bilinear/trilinear filtering, low-resolution textures
 #    can be blurred, so this option automatically upscales them to preserve
@@ -605,7 +605,7 @@ Color depth in bits of the texture used for the post-processing pipeline.
 Reducing this can improve performance, but some effects (e.g. debanding)
 require more than 8 bits. Default `"16"`.
 ]]
----@alias core.LuantiSettings.enums.post_processing_texture_bits
+---@alias LuantiSettings.enums.post_processing_texture_bits
 --- | "8"
 --- | "10"
 --- | "16"
@@ -620,7 +620,7 @@ require more than 8 bits. Default `"16"`.
 [client]
 (Color depth for post-processing texture) 16 8,10,16
 ]]
----@field post_processing_texture_bits core.LuantiSettings.enums.post_processing_texture_bits?
+---@field post_processing_texture_bits LuantiSettings.enums.post_processing_texture_bits?
 --[[
 #    Enable Poisson disk filtering.
 #    On true uses Poisson disk to make "soft shadows". Otherwise uses PCF filtering.
@@ -709,28 +709,28 @@ require more than 8 bits. Default `"16"`.
 [client]
 (Regular font path) fonts/Arimo-Regular.ttf
 ]]
----@field font_path core.LuantiSettings.path?
+---@field font_path LuantiSettings.path?
 --[[
 #    Path to the default bold font. Must be a TrueType font.
 #    The fallback font will be used if the font cannot be loaded.
 [client]
 (Bold font path) fonts/Arimo-Bold.ttf
 ]]
----@field font_path_bold core.LuantiSettings.path?
+---@field font_path_bold LuantiSettings.path?
 --[[
 #    Path to the default italic font. Must be a TrueType font.
 #    The fallback font will be used if the font cannot be loaded.
 [client]
 (Italic font path) fonts/Arimo-Italic.ttf
 ]]
----@field font_path_italic core.LuantiSettings.path?
+---@field font_path_italic LuantiSettings.path?
 --[[
 #    Path to the default bold italic font. Must be a TrueType font.
 #    The fallback font will be used if the font cannot be loaded.
 [client]
 (Bold and Italic font path) fonts/Arimo-BoldItalic.ttf
 ]]
----@field font_path_bold_italic core.LuantiSettings.path?
+---@field font_path_bold_italic LuantiSettings.path?
 --[[
 #    Font size of the monospace font where 1 unit = 1 pixel at 96 DPI
 [client]
@@ -752,35 +752,35 @@ require more than 8 bits. Default `"16"`.
 [client]
 (Monospace font path) fonts/Cousine-Regular.ttf
 ]]
----@field mono_font_path core.LuantiSettings.path?
+---@field mono_font_path LuantiSettings.path?
 --[[
 #    Path to the bold monospace font. Must be a TrueType font.
 #    This font is used for e.g. the console and profiler screen.
 [client]
 (Bold monospace font path) fonts/Cousine-Bold.ttf
 ]]
----@field mono_font_path_bold core.LuantiSettings.path?
+---@field mono_font_path_bold LuantiSettings.path?
 --[[
 #    Path to the italic monospace font. Must be a TrueType font.
 #    This font is used for e.g. the console and profiler screen.
 [client]
 (Italic monospace font path) fonts/Cousine-Italic.ttf
 ]]
----@field mono_font_path_italic core.LuantiSettings.path?
+---@field mono_font_path_italic LuantiSettings.path?
 --[[
 #    Path to the bold italic monospace font. Must be a TrueType font.
 #    This font is used for e.g. the console and profiler screen.
 [client]
 (Bold and italic monospace font path) fonts/Cousine-BoldItalic.ttf
 ]]
----@field mono_font_path_bold_italic core.LuantiSettings.path?
+---@field mono_font_path_bold_italic LuantiSettings.path?
 --[[
 #    Path of the fallback font. Must be a TrueType font.
 #    This font will be used for certain languages or if the default font is unavailable.
 [client]
 (Fallback font path) fonts/DroidSansFallbackFull.ttf
 ]]
----@field fallback_font_path core.LuantiSettings.path?
+---@field fallback_font_path LuantiSettings.path?
 
 -- ------------------- [Advanced] [*Advanced] [**Lighting] ------------------ --
 
@@ -1242,7 +1242,7 @@ require more than 8 bits. Default `"16"`.
 SQLite `synchronous` pragma, see https://www.sqlite.org/pragma.html#pragma_synchronous.
 Default `"2"`.
 ]]
----@alias core.LuantiSettings.enums.sqlite_synchronous
+---@alias LuantiSettings.enums.sqlite_synchronous
 --- | "0"
 --- | "1"
 --- | "2"
@@ -1269,13 +1269,13 @@ Default `"2"`.
 [server]
 (Map directory)
 ]]
----@field ["map-dir"] core.LuantiSettings.path?
+---@field ["map-dir"] LuantiSettings.path?
 --[[
 #    See https://www.sqlite.org/pragma.html#pragma_synchronous
 [server]
 (Synchronous SQLite) 2 0,1,2
 ]]
----@field sqlite_synchronous core.LuantiSettings.enums.sqlite_synchronous?
+---@field sqlite_synchronous LuantiSettings.enums.sqlite_synchronous?
 --[[
 #    Compression level to use when saving mapblocks to disk.
 #    -1 - use default compression level
@@ -1306,7 +1306,7 @@ Default `"2"`.
 --[[
 The type of joystick. Default `"auto"`.
 ]]
----@alias core.LuantiSettings.enums.joystick_type
+---@alias LuantiSettings.enums.joystick_type
 --- | "auto"
 --- | "generic"
 --- | "xbox"
@@ -1330,7 +1330,7 @@ The type of joystick. Default `"auto"`.
 [client]
 (Joystick type) auto auto,generic,xbox,dragonrise_gamecube
 ]]
----@field joystick_type core.LuantiSettings.enums.joystick_type?
+---@field joystick_type LuantiSettings.enums.joystick_type?
 --[[
 #    The time in seconds it takes between repeated events
 #    when holding down a joystick button combination.
@@ -1360,7 +1360,7 @@ The type of joystick. Default `"auto"`.
 [common]
 (Texture path)
 ]]
----@field texture_path core.LuantiSettings.path?
+---@field texture_path LuantiSettings.path?
 --[[
 #    Enables minimap.
 [common]

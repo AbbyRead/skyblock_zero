@@ -411,7 +411,7 @@ end
 
 ---Run a realm's dispatcher. Does nothing if the realm type is not registered.
 ---@param mux_function sbz_realms.MuxFunction
----@param player core.PlayerRef|"" Empty string for realm resets.
+---@param player PlayerRef|"" Empty string for realm resets.
 ---@param id integer? Container id. Nil only when `realm_type` is nil, which makes the call a no-op.
 ---@param realm_type string|false|nil
 function sbz_realms._run_mux(mux_function, player, id, realm_type)
@@ -446,7 +446,7 @@ end)
 
 ---Teleport a player out of the realm room they are in, back to its container.
 ---@param pos vector Player position.
----@param player core.PlayerRef
+---@param player PlayerRef
 function sbz_realms.exit_realm(pos, player)
     -- Make it so we don't have to dupelicate code
     sbz_area_containers.exit_room(pos, player)
@@ -457,7 +457,7 @@ end
 
 ---Teleport a player into a realm, generating the room when `id` does not name an existing one.
 ---@param pos vector Container node position; the new room is linked to it.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param id integer? Room id from the container's meta; 0 or nil if not generated yet.
 ---@param realm_type string
 function sbz_realms.enter_realm(pos, player, id, realm_type)
@@ -549,7 +549,7 @@ local function add_item_random(inv, count, item)
 end
 
 ---Fill the "main" list of an inventory with random items from loot tables.
----@param inv core.InvRef
+---@param inv InvRef
 ---@param groups string[] Loot table names, e.g. `{ "main", realm_type }`.
 ---@param scale number? Multiplier for item counts. Default 1.
 function sbz_realms.generate_loot(inv, groups, scale)
@@ -809,7 +809,7 @@ end
 --Player state managers
 
 ---Update which realm a player is in and run the enter/exit/in dispatchers.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param reset boolean? Run exit then enter even if the realm did not change.
 ---@param disconnect boolean? Run exit for the current realm and forget the player.
 function sbz_realms.check_player(player, reset, disconnect)

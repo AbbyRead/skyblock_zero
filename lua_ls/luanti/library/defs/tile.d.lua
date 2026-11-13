@@ -8,7 +8,7 @@
 --[[
 Tile animation `vertical_frames`: the texture is a vertical strip of frames.
 ]]
----@class core.TileAnimationDef.vertical_frames
+---@class TileAnimationDef.vertical_frames
 --[[
 Animation type.
 ]]
@@ -31,7 +31,7 @@ Full loop length (in seconds).
 --[[
 Tile animation `sheet_2d`: the texture is a sheet of frames in a grid.
 ]]
----@class core.TileAnimationDef.sheet_2d
+---@class TileAnimationDef.sheet_2d
 --[[
 Animation type.
 ]]
@@ -55,9 +55,9 @@ Length of a single frame (in seconds).
 Tile animation definition: `vertical_frames` or `sheet_2d`. Also used for item
 images (an item image definition is basically a tile definition for items).
 ]]
----@alias core.TileAnimationDef
---- | core.TileAnimationDef.vertical_frames
---- | core.TileAnimationDef.sheet_2d
+---@alias TileAnimationDef
+--- | TileAnimationDef.vertical_frames
+--- | TileAnimationDef.sheet_2d
 
 -- ----------------------------- TileDef.__base ----------------------------- --
 
@@ -65,7 +65,7 @@ images (an item image definition is basically a tile definition for items).
 --[[
 Texture name, e.g. `"image.png"`.
 ]]
----@field name core.Texture
+---@field name Texture
 --[[
 Deprecated, yet still supported field name for `name`.
 ]]
@@ -78,11 +78,11 @@ Deprecated, yet still supported field name for `name`.
 Tile with an animation: `{name="image.png", animation={Tile Animation
 definition}}`.
 ]]
----@class core.TileDef.animation : _.TileDef.__base
+---@class TileDef.animation : _.TileDef.__base
 --[[
 The animation of the tile.
 ]]
----@field animation core.TileAnimationDef
+---@field animation TileAnimationDef
 
 
 -- ----------------------------- TileDef.regular ---------------------------- --
@@ -93,7 +93,7 @@ node (`"node"`) or kept aligned with its surroundings (`"world"`). `"user"`
 means the client setting will be used, similar to `glasslike_framed_optional`.
 Supported by solid nodes and nodeboxes only.
 ]]
----@alias core.TileDef.align_style
+---@alias TileDef.align_style
 --- | "node"
 --- | "world"
 --- | "user"
@@ -102,15 +102,15 @@ Supported by solid nodes and nodeboxes only.
 Tile with rendering options:
 `{name="image.png", backface_culling=bool, align_style=..., scale=int}`.
 ]]
----@class core.TileDef.regular : _.TileDef.__base
+---@class TileDef.regular : _.TileDef.__base
 --[[
 Backface culling; enabled by default for most nodes.
 ]]
 ---@field backface_culling boolean?
 --[[
-See `core.TileDef.align_style`.
+See `TileDef.align_style`.
 ]]
----@field align_style core.TileDef.align_style?
+---@field align_style TileDef.align_style?
 --[[
 Used to make the texture span several (exactly `scale`) nodes, instead of
 just one, in each direction. Works for world-aligned textures only. As the
@@ -125,11 +125,11 @@ effect is applied on a per-mapblock basis, `16` should be equally divisible by
 Tile with a color: `{name="image.png", color=ColorSpec}`. The texture's color
 is multiplied with this color.
 ]]
----@class core.TileDef.color : _.TileDef.__base
+---@class TileDef.color : _.TileDef.__base
 --[[
 The tile's color overrides the owning node's color in all cases.
 ]]
----@field color core.ColorSpec
+---@field color ColorSpec
 
 -- --------------------------------- TileDef -------------------------------- --
 
@@ -137,8 +137,8 @@ The tile's color overrides the owning node's color in all cases.
 Tile definition: a texture name, or a table (with animation, rendering
 options or color).
 ]]
----@alias core.TileDef
---- | core.Texture
---- | core.TileDef.animation
---- | core.TileDef.regular
---- | core.TileDef.color
+---@alias TileDef
+--- | Texture
+--- | TileDef.animation
+--- | TileDef.regular
+--- | TileDef.color

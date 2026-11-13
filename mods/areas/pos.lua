@@ -203,7 +203,7 @@ function areas:sortPos(pos1, pos2)
     return pos1, pos2
 end
 
----@class areas.PosEntity: core.Entity
+---@class areas.PosEntity: Entity
 ---@field player string Name of the player that owns the marker.
 
 core.register_entity("areas:pos1", {

@@ -49,7 +49,7 @@
 ---| "no_teleport"
 
 ---Runs when a player enters, leaves or stays in a realm.
----@alias sbz_realms.RealmCallback fun(player: core.PlayerRef, id: integer, realm: sbz_realms.Realm)
+---@alias sbz_realms.RealmCallback fun(player: PlayerRef, id: integer, realm: sbz_realms.Realm)
 
 ---Runs when a realm resets. No player is involved; `player` is always the empty string.
 ---@alias sbz_realms.ResetCallback fun(player: "", id: integer, realm: sbz_realms.Realm)
@@ -95,7 +95,7 @@
 
 ---@class sbz_realms.HudEntry
 ---@field name string
----@field def core.HUDDef Passed to `player:hud_add()`
+---@field def HUDDef Passed to `player:hud_add()`
 
 ---@class sbz_realms.ConfDefinition
 ---@field type sbz_realms.ConfType
@@ -124,7 +124,7 @@
 ---@field no_protect boolean? Prevents players from protecting areas in this realm
 ---@field no_teleport_items boolean? Disables teleport items while inside
 ---@field no_fly boolean? Disables flying while inside
----@field skybox core.PlayerSkyParameters.set? Applied on enter
+---@field skybox PlayerSkyParameters.set? Applied on enter
 ---@field timer sbz_realms.RealmTimer? Automatic realm reset timer
 -- Generation settings
 ---@field set_wall string? Node name used for the room walls
@@ -158,11 +158,11 @@
 ---@field on_reset sbz_realms.ResetCallback[]
 -- Internal multiplexer data
 ---@field _mux_data table<sbz_realms.MuxFunction, sbz_realms.MuxList>? Dispatcher name to callback-list name
----@field _hud table<string, table<string, core.HUDID>>? HUD IDs indexed by player name and HUD name
+---@field _hud table<string, table<string, HUDID>>? HUD IDs indexed by player name and HUD name
 -- Internal dispatchers created by _make_mux(); `mux_name` is the callback list to run.
----@field on_player_enter_container fun(mux_name: sbz_realms.MuxList, player: core.PlayerRef, id: integer, realm: sbz_realms.Realm)
----@field on_player_exit_container fun(mux_name: sbz_realms.MuxList, player: core.PlayerRef, id: integer, realm: sbz_realms.Realm)
----@field on_player_in_container fun(mux_name: sbz_realms.MuxList, player: core.PlayerRef, id: integer, realm: sbz_realms.Realm)
+---@field on_player_enter_container fun(mux_name: sbz_realms.MuxList, player: PlayerRef, id: integer, realm: sbz_realms.Realm)
+---@field on_player_exit_container fun(mux_name: sbz_realms.MuxList, player: PlayerRef, id: integer, realm: sbz_realms.Realm)
+---@field on_player_in_container fun(mux_name: sbz_realms.MuxList, player: PlayerRef, id: integer, realm: sbz_realms.Realm)
 ---@field on_reset_realm fun(mux_name: sbz_realms.MuxList, player: "", id: integer, realm: sbz_realms.Realm)
 
 ---Table passed to `sbz_realms.register_realm`.
@@ -186,7 +186,7 @@
 ---@field generate_area sbz_realms.GeneratorCallback? Runs after the wall, prefab and other generators.
 ---@field protect boolean? Create an `areas` protection over the room.
 ---@field protect_open boolean? Mark that area open.
----@field skybox core.PlayerSkyParameters.set?
+---@field skybox PlayerSkyParameters.set?
 ---@field loot_table sbz_realms.LootEntry[]? Stored in `sbz_realms.loot_tables` under the realm type.
 ---@field gravity any?
 ---@field speed any?

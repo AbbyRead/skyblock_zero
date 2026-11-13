@@ -13,7 +13,7 @@
     * e.g. `core.set_node({x=0, y=10, z=0}, {name="default:wood"})`
 ]]
 ---@param pos ivector
----@param node core.Node.set
+---@param node Node.set
 function core.set_node(pos, node) end
 
 --[[
@@ -31,7 +31,7 @@ core.add_node = core.set_node
       than Lua Voxel Manipulators (LVM) for large amounts of nodes.
 ]]
 ---@param posarr ivector[]
----@param node core.Node.set
+---@param node Node.set
 function core.bulk_set_node(posarr, node) end
 
 --[[
@@ -40,7 +40,7 @@ function core.bulk_set_node(posarr, node) end
     * This keeps the metadata intact and will not run con-/destructor callbacks.
 ]]
 ---@param pos ivector
----@param node core.Node.set
+---@param node Node.set
 function core.swap_node(pos, node) end
 
 --[[
@@ -48,7 +48,7 @@ function core.swap_node(pos, node) end
     * Equivalent to `core.swap_node` but in bulk.
 ]]
 ---@param posarr ivector[]
----@param node core.Node.set
+---@param node Node.set
 function core.bulk_swap_node(posarr, node) end
 
 --[[
@@ -66,7 +66,7 @@ function core.remove_node(pos) end
 ]]
 ---@nodiscard
 ---@param pos ivector
----@return core.Node.get
+---@return Node.get
 function core.get_node(pos) end
 
 --[[
@@ -76,7 +76,7 @@ function core.get_node(pos) end
 ]]
 ---@nodiscard
 ---@param pos ivector
----@return core.Node.get?
+---@return Node.get?
 function core.get_node_or_nil(pos) end
 
 --[[
@@ -90,7 +90,7 @@ function core.get_node_or_nil(pos) end
 ---@param x int
 ---@param y int
 ---@param z int
----@return core.ContentID content_id, core.Param1 param1, core.Param2 param2, boolean pos_ok
+---@return ContentID content_id, Param1 param1, Param2 param2, boolean pos_ok
 function core.get_node_raw(x, y, z) end
 
 --[[
@@ -106,7 +106,7 @@ function core.get_node_raw(x, y, z) end
 ---@nodiscard
 ---@param pos ivector
 ---@param timeofday number?
----@return core.Light.part?
+---@return Light.part?
 function core.get_node_light(pos, timeofday) end
 
 --[[
@@ -121,7 +121,7 @@ function core.get_node_light(pos, timeofday) end
 ]]
 ---@param pos ivector
 ---@param timeofday number?
----@return core.Light.part?
+---@return Light.part?
 function core.get_natural_light(pos, timeofday) end
 
 --[[
@@ -134,8 +134,8 @@ function core.get_natural_light(pos, timeofday) end
       ensures compatibility.
 ]]
 ---@nodiscard
----@param param1 core.Param1
----@return core.Light.part
+---@param param1 Param1
+---@return Light.part
 function core.get_artificial_light(param1) end
 
 --[[
@@ -144,8 +144,8 @@ function core.get_artificial_light(param1) end
     * `placer`: The ObjectRef that places the node (optional)
 ]]
 ---@param pos ivector
----@param node core.Node.set
----@param placer core.PlayerRef?
+---@param node Node.set
+---@param placer PlayerRef?
 ---@return boolean
 function core.place_node(pos, node, placer) end
 
@@ -156,7 +156,7 @@ function core.place_node(pos, node, placer) end
     * Returns `true` if successful, `false` on failure (e.g. protected location)
 ]]
 ---@param pos ivector
----@param digger core.PlayerRef?
+---@param digger PlayerRef?
 ---@return boolean
 function core.dig_node(pos, digger) end
 
@@ -166,7 +166,7 @@ function core.dig_node(pos, digger) end
     * `puncher`: The ObjectRef that punches the node (optional)
 ]]
 ---@param pos ivector
----@param puncher core.PlayerRef?
+---@param puncher PlayerRef?
 ---@return boolean
 function core.punch_node(pos, puncher) end
 
@@ -196,7 +196,7 @@ function core.find_nodes_with_meta(pos1, pos2) end
 ]]
 ---@nodiscard
 ---@param pos ivector
----@return core.NodeMetaRef
+---@return NodeMetaRef
 function core.get_meta(pos) end
 
 --[[
@@ -205,7 +205,7 @@ function core.get_meta(pos) end
 ]]
 ---@nodiscard
 ---@param pos ivector
----@return core.NodeTimerRef
+---@return NodeTimerRef
 function core.get_node_timer(pos) end
 
 -- --------------------------------- entity --------------------------------- --
@@ -220,7 +220,7 @@ function core.get_node_timer(pos) end
 ---@param pos vector
 ---@param name string
 ---@param staticdata string?
----@return core.EntityRef?
+---@return EntityRef?
 function core.add_entity(pos, name, staticdata) end
 
 --[[
@@ -229,8 +229,8 @@ function core.add_entity(pos, name, staticdata) end
     * Items can be added also to unloaded and non-generated blocks.
 ]]
 ---@param pos vector
----@param item core.Item
----@return core.EntityRef?
+---@param item Item
+---@return EntityRef?
 function core.add_item(pos, item) end
 
 --[[
@@ -239,7 +239,7 @@ function core.add_item(pos, item) end
 ]]
 ---@nodiscard
 ---@param name string
----@return core.PlayerRef?
+---@return PlayerRef?
 function core.get_player_by_name(name) end
 
 --[[
@@ -255,7 +255,7 @@ function core.get_player_by_name(name) end
 ---@nodiscard
 ---@param center vector
 ---@param radius number
----@return core.ObjectRef[]
+---@return ObjectRef[]
 function core.get_objects_inside_radius(center, radius) end
 
 --[[
@@ -266,7 +266,7 @@ function core.get_objects_inside_radius(center, radius) end
 ---@nodiscard
 ---@param center vector
 ---@param radius number
----@return fun():core.ObjectRef?
+---@return fun():ObjectRef?
 function core.objects_inside_radius(center, radius) end
 
 --[[
@@ -279,7 +279,7 @@ function core.objects_inside_radius(center, radius) end
 ---@nodiscard
 ---@param minp vector
 ---@param maxp vector
----@return core.ObjectRef[]
+---@return ObjectRef[]
 function core.get_objects_in_area(minp, maxp) end
 
 --[[
@@ -289,7 +289,7 @@ function core.get_objects_in_area(minp, maxp) end
 ---@nodiscard
 ---@param minp vector
 ---@param maxp vector
----@return fun():core.ObjectRef?
+---@return fun():ObjectRef?
 function core.objects_in_area(minp, maxp) end
 
 -- ---------------------------------- time ---------------------------------- --
@@ -343,7 +343,7 @@ But you can notice that it doesn't have that pesky volume limit, so it's impleme
 ---@nodiscard
 ---@param pos ivector
 ---@param radius int
----@param nodenames OneOrMany<core.Node.namelike>
+---@param nodenames OneOrMany<Node.namelike>
 ---@param search_center boolean?
 ---@return ivec?
 function core.find_node_near(pos, radius, nodenames, search_center) end
@@ -363,9 +363,9 @@ function core.find_node_near(pos, radius, nodenames, search_center) end
 ---@nodiscard
 ---@param pos1 ivector
 ---@param pos2 ivector
----@param nodenames OneOrMany<core.Node.namelike>
+---@param nodenames OneOrMany<Node.namelike>
 ---@param grouped true
----@return table<core.Node.name, ivec[]>
+---@return table<Node.name, ivec[]>
 function core.find_nodes_in_area(pos1, pos2, nodenames, grouped) end
 
 --[[
@@ -383,9 +383,9 @@ function core.find_nodes_in_area(pos1, pos2, nodenames, grouped) end
 ---@nodiscard
 ---@param pos1 ivector
 ---@param pos2 ivector
----@param nodenames OneOrMany<core.Node.namelike>
+---@param nodenames OneOrMany<Node.namelike>
 ---@param grouped false?
----@return ivec[], table<core.Node.name, int>
+---@return ivec[], table<Node.name, int>
 function core.find_nodes_in_area(pos1, pos2, nodenames, grouped) end
 
 --[[
@@ -398,7 +398,7 @@ function core.find_nodes_in_area(pos1, pos2, nodenames, grouped) end
 ---@nodiscard
 ---@param pos1 ivector
 ---@param pos2 ivector
----@param nodenames OneOrMany<core.Node.namelike>
+---@param nodenames OneOrMany<Node.namelike>
 ---@return ivec[]
 function core.find_nodes_in_area_under_air(pos1, pos2, nodenames) end
 
@@ -419,8 +419,8 @@ function core.find_nodes_in_area_under_air(pos1, pos2, nodenames) end
       requested. By convention these should be the mod name with an optional
       colon and specifier added, e.g. `"default"` or `"default:dungeon_loot"`
 ]]
----@param flags core.GenNotify.flags
----@param deco_ids core.DecorationID[]?
+---@param flags GenNotify.flags
+---@param deco_ids DecorationID[]?
 ---@param custom_ids string[]?
 function core.set_gen_notify(flags, deco_ids, custom_ids) end
 
@@ -430,8 +430,8 @@ function core.set_gen_notify(flags, deco_ids, custom_ids) end
       user-defined IDs.
 ]]
 ---@nodiscard
----@return core.GenNotify.flags.stringfmt flags
----@return core.DecorationID[] deco_ids
+---@return GenNotify.flags.stringfmt flags
+---@return DecorationID[] deco_ids
 ---@return string[] custom_ids
 function core.get_gen_notify() end
 
@@ -442,7 +442,7 @@ function core.get_gen_notify() end
 ]]
 ---@nodiscard
 ---@param decoration_name string
----@return core.DecorationID?
+---@return DecorationID?
 function core.get_decoration_id(decoration_name) end
 
 --[[
@@ -455,7 +455,7 @@ function core.get_decoration_id(decoration_name) end
 ]]
 ---@nodiscard
 ---@param objectname "voxelmanip"
----@return core.VoxelManip, ivec emin, ivec emax
+---@return VoxelManip, ivec emin, ivec emax
 function core.get_mapgen_object(objectname) end
 
 --[[
@@ -477,7 +477,7 @@ function core.get_mapgen_object(objectname) end
 ]]
 ---@nodiscard
 ---@param objectname "biomemap"
----@return core.BiomeID[]
+---@return BiomeID[]
 function core.get_mapgen_object(objectname) end
 
 --[[
@@ -513,7 +513,7 @@ function core.get_mapgen_object(objectname) end
 ]]
 ---@nodiscard
 ---@param objectname "gennotify"
----@return core.GenNotify
+---@return GenNotify
 function core.get_mapgen_object(objectname) end
 
 --[[
@@ -545,7 +545,7 @@ function core.get_humidity(pos) end
 ]]
 ---@nodiscard
 ---@param biome_name string
----@return core.BiomeID
+---@return BiomeID
 function core.get_biome_id(biome_name) end
 
 --[[
@@ -555,7 +555,7 @@ function core.get_biome_id(biome_name) end
     * If no biomes have been registered, such as in mgv6, returns `default`.
 ]]
 ---@nodiscard
----@param biome_id core.BiomeID
+---@param biome_id BiomeID
 ---@return string?
 function core.get_biome_name(biome_id) end
 
@@ -595,8 +595,8 @@ function core.get_mapgen_chunksize() end
       whether the setting should be applied to the default config or current
       active config.
 ]]
----@param name core.LuantiSettings.keys.noise_params.3d
----@param noiseparams core.NoiseParams.3d
+---@param name LuantiSettings.keys.noise_params.3d
+---@param noiseparams NoiseParams.3d
 ---@param set_default boolean?
 function core.set_noiseparams(name, noiseparams, set_default) end
 
@@ -608,8 +608,8 @@ function core.set_noiseparams(name, noiseparams, set_default) end
       whether the setting should be applied to the default config or current
       active config.
 ]]
----@param name core.LuantiSettings.keys.noise_params.2d
----@param noiseparams core.NoiseParams.2d
+---@param name LuantiSettings.keys.noise_params.2d
+---@param noiseparams NoiseParams.2d
 ---@param set_default boolean?
 function core.set_noiseparams(name, noiseparams, set_default) end
 
@@ -618,8 +618,8 @@ function core.set_noiseparams(name, noiseparams, set_default) end
     * Returns a table of the noiseparams for name.
 ]]
 ---@nodiscard
----@param name core.LuantiSettings.keys.noise_params.3d
----@return core.NoiseParams.3d
+---@param name LuantiSettings.keys.noise_params.3d
+---@return NoiseParams.3d
 function core.get_noiseparams(name) end
 
 --[[
@@ -627,8 +627,8 @@ function core.get_noiseparams(name) end
     * Returns a table of the noiseparams for name.
 ]]
 ---@nodiscard
----@param name core.LuantiSettings.keys.noise_params.2d
----@return core.NoiseParams.2d
+---@param name LuantiSettings.keys.noise_params.2d
+---@return NoiseParams.2d
 function core.get_noiseparams(name) end
 
 --[[
@@ -637,7 +637,7 @@ function core.get_noiseparams(name) end
       from `pos1` to `pos2`.
     * `pos1` and `pos2` are optional and default to mapchunk minp and maxp.
 ]]
----@param vm core.VoxelManip
+---@param vm VoxelManip
 ---@param pos1 ivector?
 ---@param pos2 ivector?
 function core.generate_ores(vm, pos1, pos2) end
@@ -652,7 +652,7 @@ function core.generate_ores(vm, pos1, pos2) end
        `pos1` and `pos2` must match the positions of the current chunk, or an error will be raised.
        default: `false`
 ]=]
----@param vm core.VoxelManip
+---@param vm VoxelManip
 ---@param pos1 ivector?
 ---@param pos2 ivector?
 ---@param use_mapgen_biomes boolean?
@@ -661,7 +661,7 @@ function core.generate_decorations(vm, pos1, pos2, use_mapgen_biomes) end
 --[[
 Options table for `core.clear_objects`.
 ]]
----@class core.ClearObjectsOptions
+---@class ClearObjectsOptions
 --[[
 * `"full"`: Load and go through every mapblock, clearing objects (default).
 * `"quick"`: Clear objects immediately in loaded mapblocks, clear objects in
@@ -679,7 +679,7 @@ Options table for `core.clear_objects`.
                             clear objects in unloaded mapblocks only when the
                             mapblocks are next activated.
 ]]
----@param options core.ClearObjectsOptions?
+---@param options ClearObjectsOptions?
 function core.clear_objects(options) end
 
 --[[
@@ -717,7 +717,7 @@ Though i am sure you can make it work out
 ]]
 ---@param pos1 ivector
 ---@param pos2 ivector
----@return boolean, core.Node.get
+---@return boolean, Node.get
 function core.line_of_sight(pos1, pos2) end
 
 --[[ core.raycast() split off into classes/Raycast.lua ]]--
@@ -761,7 +761,7 @@ function core.find_path(pos1, pos2, searchdistance, max_jump, max_drop, algo) en
     * spawns L-system tree at given `pos` with definition in `treedef` table
 ]]
 ---@param pos ivector
----@param lsystem core.LSystemTreeDef
+---@param lsystem LSystemTreeDef
 function core.spawn_tree(pos, lsystem) end
 
 --[[
@@ -769,9 +769,9 @@ function core.spawn_tree(pos, lsystem) end
     * analogous to `core.spawn_tree`, but spawns a L-system tree onto the specified
       VoxelManip object `vmanip` instead of the map.
 ]]
----@param vmanip core.VoxelManip
+---@param vmanip VoxelManip
 ---@param pos ivector
----@param treedef core.LSystemTreeDef
+---@param treedef LSystemTreeDef
 function core.spawn_tree_on_vmanip(vmanip, pos, treedef) end
 
 -- --------------------------------- liquid --------------------------------- --
@@ -791,7 +791,7 @@ function core.transforming_liquid_add(pos) end
 ]]
 ---@nodiscard
 ---@param pos ivector
----@return core.Param2.leveled
+---@return Param2.leveled
 function core.get_node_max_level(pos) end
 
 --[[
@@ -800,7 +800,7 @@ function core.get_node_max_level(pos) end
 ]]
 ---@nodiscard
 ---@param pos ivector
----@return core.Param2.leveled
+---@return Param2.leveled
 function core.get_node_level(pos) end
 
 --[[
@@ -809,8 +809,8 @@ function core.get_node_level(pos) end
     * if `totallevel > maxlevel`, returns rest (`total-max`).
 ]]
 ---@param pos ivector
----@param level core.Param2.leveled
----@return core.Param2.leveled?
+---@param level Param2.leveled
+---@return Param2.leveled?
 function core.set_node_level(pos, level) end
 
 --[[
@@ -820,8 +820,8 @@ function core.set_node_level(pos, level) end
     * `level` must be between -127 and 127
 ]]
 ---@param pos ivector
----@param level core.Param2.leveled
----@return core.Param2.leveled?
+---@param level Param2.leveled
+---@return Param2.leveled?
 function core.add_node_level(pos, level) end
 
 -- ---------------------------------- misc ---------------------------------- --
@@ -841,8 +841,8 @@ function core.add_node_level(pos, level) end
 ]]
 ---@param box_type "node_box"|"collision_box"|"selection_box"
 ---@param pos ivector
----@param node core.Node.get?
----@return core.NodeBox.box[]
+---@param node Node.get?
+---@return NodeBox.box[]
 function core.get_node_boxes(box_type, pos, node) end
 
 --[[

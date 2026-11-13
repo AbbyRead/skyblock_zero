@@ -6,9 +6,9 @@
 
 --[[
 A box in the form `{x1, y1, z1, x2, y2, z2}`.
-Strict tuple form; see `core.NodeBox.box`.
+Strict tuple form; see `NodeBox.box`.
 ]]
----@class core.NodeBox.box.strict
+---@class NodeBox.box.strict
 --[[
 X coordinate of the first corner.
 ]]
@@ -41,23 +41,23 @@ To avoid collision issues, keep each value within [-1.45, 1.45]. This also
 applies to leveled nodeboxes, where the final height shall not exceed this
 soft limit.
 ]]
----@alias core.NodeBox.box
+---@alias NodeBox.box
 --- | number[]
---- | core.NodeBox.box.strict
+--- | NodeBox.box.strict
 
 --[[
 A single box or a list of boxes.
 ]]
----@alias core.NodeBox.boxes
---- | core.NodeBox.box
---- | core.NodeBox.box[]
+---@alias NodeBox.boxes
+--- | NodeBox.box
+--- | NodeBox.box[]
 
 -- ----------------------------- NodeBox.regular ---------------------------- --
 
 --[[
 A normal cube; the default in most things.
 ]]
----@class core.NodeBox.regular
+---@class NodeBox.regular
 --[[
 Always `"regular"`; may be omitted.
 ]]
@@ -73,7 +73,7 @@ position defined by the node field `leveled`, or by `param2` if
 `paramtype2 == "leveled"`. Other faces are defined by `fixed` as with
 `"fixed"`.
 ]]
----@class core.NodeBox.fixed
+---@class NodeBox.fixed
 --[[
 `"fixed"` or `"leveled"`.
 ]]
@@ -81,7 +81,7 @@ position defined by the node field `leveled`, or by `param2` if
 --[[
 Box or boxes making up the node.
 ]]
----@field fixed core.NodeBox.boxes
+---@field fixed NodeBox.boxes
 
 -- --------------------------- NodeBox.wallmounted -------------------------- --
 
@@ -89,7 +89,7 @@ Box or boxes making up the node.
 A box like the selection box for torches; the wallmounted `param2` is used,
 if applicable.
 ]]
----@class core.NodeBox.wallmounted
+---@class NodeBox.wallmounted
 --[[
 Always `"wallmounted"`.
 ]]
@@ -97,15 +97,15 @@ Always `"wallmounted"`.
 --[[
 Box used when mounted to the ceiling.
 ]]
----@field wall_top core.NodeBox.box
+---@field wall_top NodeBox.box
 --[[
 Box used when mounted to the floor.
 ]]
----@field wall_bottom core.NodeBox.box
+---@field wall_bottom NodeBox.box
 --[[
 Box used when mounted to a wall.
 ]]
----@field wall_side core.NodeBox.box
+---@field wall_side NodeBox.box
 
 
 -- ---------------------------- NodeBox.connected --------------------------- --
@@ -114,7 +114,7 @@ Box used when mounted to a wall.
 A node that has optional boxes depending on neighboring nodes' presence and
 type. See also `NodeDef.connects_to`.
 ]]
----@class core.NodeBox.connected
+---@class NodeBox.connected
 --[[
 Always `"connected"`.
 ]]
@@ -122,63 +122,63 @@ Always `"connected"`.
 --[[
 Box or boxes always present.
 ]]
----@field fixed core.NodeBox.boxes
+---@field fixed NodeBox.boxes
 --[[
 Box or boxes drawn when connected to a neighbor above.
 ]]
----@field connect_top core.NodeBox.boxes?
+---@field connect_top NodeBox.boxes?
 --[[
 Box or boxes drawn when connected to a neighbor below.
 ]]
----@field connect_bottom core.NodeBox.boxes?
+---@field connect_bottom NodeBox.boxes?
 --[[
 Box or boxes drawn when connected to a neighbor in front.
 ]]
----@field connect_front core.NodeBox.boxes?
+---@field connect_front NodeBox.boxes?
 --[[
 Box or boxes drawn when connected to a neighbor on the left.
 ]]
----@field connect_left core.NodeBox.boxes?
+---@field connect_left NodeBox.boxes?
 --[[
 Box or boxes drawn when connected to a neighbor behind.
 ]]
----@field connect_back core.NodeBox.boxes?
+---@field connect_back NodeBox.boxes?
 --[[
 Box or boxes drawn when connected to a neighbor on the right.
 ]]
----@field connect_right core.NodeBox.boxes?
+---@field connect_right NodeBox.boxes?
 --[[
 Box or boxes drawn when there is no suitable neighbor above.
 ]]
----@field disconnected_top core.NodeBox.boxes?
+---@field disconnected_top NodeBox.boxes?
 --[[
 Box or boxes drawn when there is no suitable neighbor below.
 ]]
----@field disconnected_bottom core.NodeBox.boxes?
+---@field disconnected_bottom NodeBox.boxes?
 --[[
 Box or boxes drawn when there is no suitable neighbor in front.
 ]]
----@field disconnected_front core.NodeBox.boxes?
+---@field disconnected_front NodeBox.boxes?
 --[[
 Box or boxes drawn when there is no suitable neighbor on the left.
 ]]
----@field disconnected_left core.NodeBox.boxes?
+---@field disconnected_left NodeBox.boxes?
 --[[
 Box or boxes drawn when there is no suitable neighbor behind.
 ]]
----@field disconnected_back core.NodeBox.boxes?
+---@field disconnected_back NodeBox.boxes?
 --[[
 Box or boxes drawn when there is no suitable neighbor on the right.
 ]]
----@field disconnected_right core.NodeBox.boxes?
+---@field disconnected_right NodeBox.boxes?
 --[[
 Box or boxes drawn when there is *no* neighbor at all.
 ]]
----@field disconnected core.NodeBox.boxes?
+---@field disconnected NodeBox.boxes?
 --[[
 Box or boxes drawn when there are *no* neighbors to the sides.
 ]]
----@field disconnected_sides core.NodeBox.boxes?
+---@field disconnected_sides NodeBox.boxes?
 
 
 -- --------------------------------- NodeBox -------------------------------- --
@@ -187,8 +187,8 @@ Box or boxes drawn when there are *no* neighbors to the sides.
 Node box, used for the `nodebox` drawtype, selection boxes and collision
 boxes. See the `type` field of each variant.
 ]]
----@alias core.NodeBox
---- | core.NodeBox.regular
---- | core.NodeBox.fixed
---- | core.NodeBox.wallmounted
---- | core.NodeBox.connected
+---@alias NodeBox
+--- | NodeBox.regular
+--- | NodeBox.fixed
+--- | NodeBox.wallmounted
+--- | NodeBox.connected

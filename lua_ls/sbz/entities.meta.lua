@@ -1,11 +1,11 @@
 ---@meta
 
 ---Fields set by fake-player mods.
----@class core.PlayerRef
+---@class PlayerRef
 ---@field is_fake_player? boolean
 
 ---Thrown or timed entity that remembers who created it.
----@class sbz.OwnedEntity: core.Entity
+---@class sbz.OwnedEntity: Entity
 ---@field owner string Name of the player that created it.
 ---@field direction vector Throw direction.
 ---@field time number Seconds left before it detonates.
@@ -19,5 +19,5 @@
 ---@field vel vector Thrower velocity, added to the launch speed.
 
 ---Engine entity for dropped items (`__builtin:item`).
----@class core.ItemEntity: core.Entity
+---@class ItemEntity: Entity
 ---@field itemstring string

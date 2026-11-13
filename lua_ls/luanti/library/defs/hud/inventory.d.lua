@@ -8,7 +8,7 @@ Displays an inventory list on the HUD. Fields `direction`, `offset` and
 `alignment` are inherited. `alignment` is the alignment of the inventory;
 aligned at the top left corner if not specified.
 ]]
----@class core.HUDDef.inventory : _.HUDDef.__base, _.HUDDef.position, _.HUDDef.direction, _.HUDDef.alignment
+---@class HUDDef.inventory : _.HUDDef.__base, _.HUDDef.position, _.HUDDef.direction, _.HUDDef.alignment
 --[[
 Type of the HUD element.
 ]]

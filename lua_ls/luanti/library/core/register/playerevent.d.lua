@@ -14,7 +14,7 @@ Kind of change to a player that triggers `core.register_playerevent` callbacks.
 * `health_changed`: HP changed
 * `breath_changed`: breath changed
 ]]
----@alias core.PlayerEvent
+---@alias PlayerEvent
 --- | "hud_changed"
 --- | "properties_changed"
 --- | "health_changed"
@@ -25,10 +25,10 @@ Kind of change to a player that triggers `core.register_playerevent` callbacks.
 --[[
 Callback for `core.register_playerevent`.
 ]]
----@alias core.fn.playerevent fun(player:core.PlayerRef, event:core.PlayerEvent)
+---@alias fn.playerevent fun(player:PlayerRef, event:PlayerEvent)
 
 --[[
-Registers a callback called when a player-related event occurs; see `core.PlayerEvent`.
+Registers a callback called when a player-related event occurs; see `PlayerEvent`.
 ]]
----@param f core.fn.playerevent
+---@param f fn.playerevent
 function core.register_playerevent(f) end

@@ -8,7 +8,7 @@ Lua entity only (no-op for other objects)
 Entity-only methods of `ObjectRef`; the shared methods are inherited from
 `ObjectRef`.
 ]]
----@class core.EntityRef : _.ObjectRef.__base
+---@class EntityRef : _.ObjectRef.__base
 local EntityRef = {}
 
 -- -------------------------------- is player ------------------------------- --
@@ -96,14 +96,14 @@ function EntityRef:get_yaw() end
     * When calling `set_texture_mod` again, the previous one is discarded.
     * `mod` the texture modifier. See [Texture modifiers].
 ]]
----@param mod core.Texture
+---@param mod Texture
 function EntityRef:set_texture_mod(mod) end
 
 --[[
 * `get_texture_mod()` returns current texture modifier
 ]]
 ---@nodiscard
----@return core.Texture? mod
+---@return Texture? mod
 function EntityRef:get_texture_mod() end
 
 --[[
@@ -138,7 +138,7 @@ function EntityRef:set_sprite(start_frame, num_frames, framelength, select_x_by_
     * Otherwise returns `nil` (e.g. for players)
 ]]
 ---@nodiscard
----@return core.Entity
+---@return Entity
 function EntityRef:get_luaentity() end
 
 --[[
@@ -148,5 +148,5 @@ function EntityRef:get_luaentity() end
 ]]
 ---@nodiscard
 ---@deprecated
----@return core.Entity.name
+---@return Entity.name
 function EntityRef:get_entity_name() end

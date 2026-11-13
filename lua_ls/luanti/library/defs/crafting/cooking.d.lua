@@ -8,7 +8,7 @@ Input part of a cooking recipe. `output` is the same as for shaped recipes.
 The engine does not implement anything specific to cooking recipes, they can
 be retrieved with `core.get_craft_result`.
 ]]
----@class core.CraftingRecipeDef.cooking.input
+---@class CraftingRecipeDef.cooking.input
 --[[
 * `type = "cooking"`: Mandatory
 ]]
@@ -16,7 +16,7 @@ be retrieved with `core.get_craft_result`.
 --[[
 * `recipe`: An itemname of the single input item
 ]]
----@field recipe core.Item.namelike
+---@field recipe Item.namelike
 --[[
 * `cooktime`: (optional) Time it takes to cook this item, in seconds.
               A floating-point number. (default: 3.0)
@@ -46,7 +46,7 @@ cases, e.g. for a super furnace that cooks items twice as fast.
 Mods that utilize cooking recipes (e.g. for adding a furnace node) need to implement
 replacements on their own
 ]]
----@field replacements  [core.Item.namelike, core.Item.name][]?
+---@field replacements  [Item.namelike, Item.name][]?
 
 --[[
 ### Cooking
@@ -60,4 +60,4 @@ The engine does not implement anything specific to cooking recipes, but
 the recipes can be retrieved later using `core.get_craft_result` to
 have a consistent interface across different games/mods.
 ]]
----@class core.CraftingRecipeDef.cooking : core.CraftingRecipeDef.cooking.input, core.CraftingRecipeDef.output
+---@class CraftingRecipeDef.cooking : CraftingRecipeDef.cooking.input, CraftingRecipeDef.output

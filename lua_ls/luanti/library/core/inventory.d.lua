@@ -7,7 +7,7 @@
 --[[
 Location of a node inventory, e.g. `{type="node", pos={x=, y=, z=}}`.
 ]]
----@class core.InventoryLocation.node
+---@class InventoryLocation.node
 --[[
 Location type.
 ]]
@@ -20,7 +20,7 @@ Position of the node.
 --[[
 Location of a player inventory, e.g. `{type="player", name="celeron55"}`.
 ]]
----@class core.InventoryLocation.player
+---@class InventoryLocation.player
 --[[
 Location type.
 ]]
@@ -33,7 +33,7 @@ Player name.
 --[[
 Location of a detached inventory, e.g. `{type="detached", name="creative"}`.
 ]]
----@class core.InventoryLocation.detached
+---@class InventoryLocation.detached
 --[[
 Location type.
 ]]
@@ -46,15 +46,15 @@ Name of the detached inventory.
 --[[
 Location of an inventory, as accepted by `core.get_inventory`.
 ]]
----@alias core.InventoryLocation
---- | core.InventoryLocation.node
---- | core.InventoryLocation.player
---- | core.InventoryLocation.detached
+---@alias InventoryLocation
+--- | InventoryLocation.node
+--- | InventoryLocation.player
+--- | InventoryLocation.detached
 
 --[[
 Location of an inventory whose location is not defined.
 ]]
----@class core.InventoryLocation.undefined
+---@class InventoryLocation.undefined
 --[[
 Location type.
 ]]
@@ -70,8 +70,8 @@ Location type.
     * `{type="node", pos={x=, y=, z=}}`
     * `{type="detached", name="creative"}`
 ]]
----@param location core.InventoryLocation
----@return core.InvRef
+---@param location InventoryLocation
+---@return InvRef
 function core.get_inventory(location) end
 
 --[[
@@ -87,9 +87,9 @@ function core.get_inventory(location) end
 ]]
 ---@nodiscard
 ---@param name string
----@param callbacks core.DetachedInventoryCallbacks
+---@param callbacks DetachedInventoryCallbacks
 ---@param player_name string?
----@return core.InvRef
+---@return InvRef
 function core.create_detached_inventory(name, callbacks, player_name) end
 
 --[[

@@ -2,12 +2,12 @@
 
 -- luanti/doc/lua_api.md: 'core' namespace reference > Utilities
 
--- ---------------------------- core.FeatureFlags --------------------------- --
+-- ------------------------------ FeatureFlags ------------------------------ --
 
 --[[
 Names of the server-side feature flags in `core.features`.
 ]]
----@alias core.FeatureFlags.keys
+---@alias FeatureFlags.keys
 --- | "glasslike_framed"
 --- | "nodebox_as_selectionbox"
 --- | "get_all_craft_recipes_works"
@@ -75,10 +75,10 @@ supported and absent otherwise. Check with `core.has_feature`.
 
 Version in parentheses is when the flag was added.
 ]]
----@class core.FeatureFlags
+---@class FeatureFlags
 core.features = {}
 
----@class core.FeatureFlags
+---@class FeatureFlags
 --[[
 Available since 0.4.7
 ]]
@@ -351,7 +351,7 @@ features exist, and a table of the missing ones in the format `{foo=true, bar=tr
 ]]
 ---Check a single feature by name.
 ---@nodiscard
----@param arg core.FeatureFlags.keys
+---@param arg FeatureFlags.keys
 ---@return boolean has_feature
 ---@return table<string, true> missing_features Empty if available, else `{ [arg] = true }`.
 function core.has_feature(arg) end
@@ -360,7 +360,7 @@ function core.has_feature(arg) end
 Check several features at once; the table is in the format `{ foo = true, bar = true }`.
 ]]
 ---@nodiscard
----@param arg core.FeatureFlags
+---@param arg FeatureFlags
 ---@return boolean has_all_features
 ---@return table<string, true> missing_features
 function core.has_feature(arg) end

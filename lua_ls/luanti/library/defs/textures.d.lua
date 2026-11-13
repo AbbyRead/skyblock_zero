@@ -48,4 +48,4 @@ backslash escapes, required for `^`, `:` and `\`.
 * `cobble.png^[lowpart:50:color.png\^[mask\:trans.png`
 * As a Lua string: `"cobble.png^[lowpart:50:color.png\\^[mask\\:trans.png"`
 ]]
----@alias core.Texture string
+---@alias Texture string

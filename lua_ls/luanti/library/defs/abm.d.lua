@@ -8,7 +8,7 @@ Function triggered for each qualifying node.
 `active_object_count_wider` is the number of active objects in the node's
 mapblock plus all 26 neighboring mapblocks (estimated for unloaded ones).
 ]]
----@alias core.ABMDef.action fun(pos:ivec, node:core.Node.get, active_object_count:int, active_object_count_wider:int)
+---@alias ABMDef.action fun(pos:ivec, node:Node.get, active_object_count:int, active_object_count_wider:int)
 
 --[[
 ABM (ActiveBlockModifier) definition
@@ -20,7 +20,7 @@ An active block modifier (ABM) is used to define a function that is continuously
 and randomly called for specific nodes (defined by `nodenames` and other conditions)
 in active mapblocks.
 ]]
----@class core.ABMDef
+---@class ABMDef
 --[[
 Descriptive label for profiling purposes (optional).
 Definitions with identical labels will be listed as one.
@@ -30,20 +30,20 @@ Definitions with identical labels will be listed as one.
 Apply `action` function to these nodes.
 `group:groupname` can also be used here.
 ]]
----@field  nodenames OneOrMany<core.Node.namelike>
+---@field  nodenames OneOrMany<Node.namelike>
 --[[
 Only apply `action` to nodes that have one of, or any
 combination of, these neighbors.
 If left out or empty, any neighbor will do.
 `group:groupname` can also be used here.
 ]]
----@field neighbors OneOrMany<core.Node.namelike>?
+---@field neighbors OneOrMany<Node.namelike>?
 --[[
 Only apply `action` to nodes that have no one of these neighbors.
 If left out or empty, it has no effect.
 `group:groupname` can also be used here.
 ]]
----@field without_neighbors OneOrMany<core.Node.namelike>?
+---@field without_neighbors OneOrMany<Node.namelike>?
 --[[
 Operation interval in seconds
 ]]
@@ -81,4 +81,4 @@ mapblock plus all 26 neighboring mapblocks. If any neighboring
 mapblocks are unloaded an estimate is calculated for them based on
 loaded mapblocks.
 ]]
----@field action core.ABMDef.action
+---@field action ABMDef.action

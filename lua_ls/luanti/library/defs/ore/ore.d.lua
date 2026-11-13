@@ -6,7 +6,7 @@
 --[[
 Numeric ID of a registered ore, as returned by `core.register_ore`.
 ]]
----@alias core.OreID int
+---@alias OreID int
 
 -- ------------------------------ OreDef.__base ----------------------------- --
 
@@ -18,15 +18,15 @@ If set, `core.registered_ores[name]` returns this definition.
 --[[
 Ore node to place
 ]]
----@field  ore core.Node.name
+---@field  ore Node.name
 --[[
 Param2 to set for ore (e.g. facedir rotation)
 ]]
----@field ore_param2 core.Param2?
+---@field ore_param2 Param2?
 --[[
 Node to place ore in. Multiple are possible by passing a list.
 ]]
----@field  wherein OneOrMany<core.Node.name>
+---@field  wherein OneOrMany<Node.name>
 --[[
 Lower limit for ore (inclusive). Integer [s16], default `-31000`.
 ]]
@@ -51,11 +51,11 @@ The `ore_type` field selects the variant: `"scatter"`, `"sheet"`, `"puff"`,
 `"blob"`, `"vein"` or `"stratum"`. See the "Ores" section for the
 behavior of each type and which common parameters it ignores.
 ]]
----@alias core.OreDef
---- | core.OreDef.scatter.uniform
---- | core.OreDef.scatter.nonuniform
---- | core.OreDef.sheet
---- | core.OreDef.puff
---- | core.OreDef.blob
---- | core.OreDef.vein
---- | core.OreDef.stratum
+---@alias OreDef
+--- | OreDef.scatter.uniform
+--- | OreDef.scatter.nonuniform
+--- | OreDef.sheet
+--- | OreDef.puff
+--- | OreDef.blob
+--- | OreDef.vein
+--- | OreDef.stratum

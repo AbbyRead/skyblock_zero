@@ -95,8 +95,8 @@ function core.get_us_time() end
 Returns the exact position on the surface of a pointed node.
 ]]
 ---@nodiscard
----@param placer core.ObjectRef
----@param pointed_thing core.PointedThing.node
+---@param placer ObjectRef
+---@param pointed_thing PointedThing.node
 ---@return vec
 function core.pointed_thing_to_face_pos(placer, pointed_thing) end
 
@@ -109,8 +109,8 @@ after `uses` times of uses.
 * `initial_wear`: the initial wear the tool starts with. Default: 0
 ]]
 ---@param uses int
----@param initial_wear core.Tool.wear?
----@return core.Tool.wear
+---@param initial_wear Tool.wear?
+---@return Tool.wear
 function core.get_tool_wear_after_use(uses, initial_wear) end
 
 --[[ core.get_dig_params() split off into ./dig_params.lua ]]--

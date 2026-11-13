@@ -7,10 +7,10 @@
 -- are too many states resulting in too many permutations.
 
 --[[
-Keys of a node definition, including those inherited from `core.ItemDef`.
+Keys of a node definition, including those inherited from `ItemDef`.
 ]]
----@alias core.NodeDef.keys
---- | core.ItemDef.keys
+---@alias NodeDef.keys
+--- | ItemDef.keys
 --- | "light_source"
 --- | "drawtype"
 --- | "visual_scale"
@@ -90,12 +90,12 @@ Node definition, as passed to `core.register_node` and found in
 Inherits all item definition fields. Fields for the drawtype, tiles,
 paramtypes, sounds and drop are documented in their own files.
 ]]
----@class core.NodeDef: core.ItemDef
+---@class NodeDef: ItemDef
 --[[
 Groups the node belongs to, see "Node and item groups" and "Node-only
 groups".
 ]]
----@field groups core.Groups.node?
+---@field groups Groups.node?
 --[[
 When used for nodes: Defines amount of light emitted by node.
 Otherwise: Defines texture glow when viewed as a dropped item
@@ -103,7 +103,7 @@ To set the maximum (14), use the value 'core.LIGHT_MAX'.
 A value outside the range 0 to core.LIGHT_MAX causes undefined
 behavior.
 ]]
----@field light_source core.Light.source?
+---@field light_source Light.source?
 --[[
 visual_scale = 1.0,
 Supported for drawtypes "plantlike", "signlike", "torchlike",
@@ -126,19 +126,19 @@ How the texture's alpha channel is used for rendering:
   above 50%)
 * `"blend"`: alpha specifies transparency; costs performance
 ]]
----@alias core.NodeDef.use_texture_alpha
+---@alias NodeDef.use_texture_alpha
 --- | "opaque"
 --- | "clip"
 --- | "blend"
 
----@class core.NodeDef
+---@class NodeDef
 --[[
 color = ColorSpec,
 The node's original color will be multiplied with this color.
 If the node has a palette, then this setting only has an effect in
 the inventory and on the wield item.
 ]]
----@field color core.ColorSpec?
+---@field color ColorSpec?
 --[[
 use_texture_alpha = ...,
 Specifies how the texture's alpha channel will be used for rendering.
@@ -161,7 +161,7 @@ or clip, false sets it to clip or opaque mode depending on the drawtype.
 
 * @deprecated 5.X `true` may blend or clip, `false` had special handling depending on drawtype
 ]]
----@field  use_texture_alpha core.NodeDef.use_texture_alpha?
+---@field  use_texture_alpha NodeDef.use_texture_alpha?
 --[[
 palette = "",
 The node's `param2` is used to select a pixel from the image.
@@ -170,13 +170,13 @@ The node's color will be multiplied with the selected pixel's color.
 Tiles can override this behavior.
 Only when `paramtype2` supports palettes.
 ]]
----@field  palette core.Texture?
+---@field  palette Texture?
 --[[
 post_effect_color = "#00000000",
 Screen tint if a player is inside this node, see `ColorSpec`.
 Color is alpha-blended over the screen.
 ]]
----@field post_effect_color core.ColorSpec?
+---@field post_effect_color ColorSpec?
 --[[
 post_effect_color_shaded = false,
 Determines whether `post_effect_color` is affected by lighting.
@@ -187,12 +187,12 @@ Determines whether `post_effect_color` is affected by lighting.
 
 --[[ NodeDef.paramtype .. NodeDef.paramtype2 split off into ./paramtype2.lua ]]--
 
----@class core.NodeDef
+---@class NodeDef
 --[[
 place_param2 = 0,
 Value for param2 that is set when player places node
 ]]
----@field place_param2 core.Param2?
+---@field place_param2 Param2?
 --[[
 wallmounted_rotate_vertical = false,
 If true, place_param2 is nil, and this is a wallmounted node,
@@ -210,7 +210,7 @@ Otherwise, the rotation is always the same on vertical placement.
 Slows down movement of players through the node (max. 7).
 `0` means no slowdown, `7` is the strongest.
 ]]
----@alias core.NodeDef.move_resistance
+---@alias NodeDef.move_resistance
 --- | 0
 --- | 1
 --- | 2
@@ -221,7 +221,7 @@ Slows down movement of players through the node (max. 7).
 --- | 7
 --- | integer
 
----@class core.NodeDef
+---@class NodeDef
 --[[
 is_ground_content = true,
 If false, the cave generator and dungeon generator will not carve
@@ -265,7 +265,7 @@ Note: If liquid movement physics apply to the node
 (see `liquid_move_physics`), the movement speed will also be
 affected by the `movement_liquid_*` settings.
 ]]
----@field move_resistance core.NodeDef.move_resistance?
+---@field move_resistance NodeDef.move_resistance?
 --[[
 buildable_to = false,  -- If true, placed nodes can replace this node
 ]]
@@ -287,7 +287,7 @@ Liquid flowing physics:
 * `"flowing"`: spawned from a source, spreads until `liquid_range` is reached
   and drains out without a source
 ]]
----@alias core.NodeDef.liquidtype
+---@alias NodeDef.liquidtype
 --- | "none"
 --- | "source"
 --- | "flowing"
@@ -296,7 +296,7 @@ Liquid flowing physics:
 Speed at which the liquid spreads/flows (max. 7).
 `0` is fastest, `7` is slowest.
 ]]
----@alias core.NodeDef.liquid_viscosity
+---@alias NodeDef.liquid_viscosity
 --- | 0
 --- | 1
 --- | 2
@@ -307,7 +307,7 @@ Speed at which the liquid spreads/flows (max. 7).
 --- | 7
 --- | integer
 
----@class core.NodeDef
+---@class NodeDef
 --[[
 liquidtype = "none",  -- specifies liquid flowing physics
 * "none":    no liquid flowing physics
@@ -320,7 +320,7 @@ liquidtype = "none",  -- specifies liquid flowing physics
 If it's "source" or "flowing", then the
 `liquid_alternative_*` fields _must_ be specified
 ]]
----@field liquidtype core.NodeDef.liquidtype?
+---@field liquidtype NodeDef.liquidtype?
 --[[
 `liquid_alternative_flowing` may contain the node name that represents
 the flowing version of a liquid.
@@ -366,7 +366,7 @@ Controls speed at which the liquid spreads/flows (max. 7).
 By default, this also slows down movement of players inside the node
 (can be overridden using `move_resistance`)
 ]]
----@field liquid_viscosity core.NodeDef.liquid_viscosity?
+---@field liquid_viscosity NodeDef.liquid_viscosity?
 --[[
 liquid_renewable = true,
 If true, a new liquid source can be created by placing two or more
@@ -396,7 +396,7 @@ Documented as deprecated since 5.8.0; do not rely on it.
 
 -- --------------------------------- leveled -------------------------------- --
 
----@class core.NodeDef
+---@class NodeDef
 --[[
 leveled = 0,
 Only valid for "nodebox" drawtype with 'type = "leveled"'.
@@ -404,14 +404,14 @@ Allows defining the nodebox height without using param2.
 The nodebox height is 'leveled' / 64 nodes.
 The maximum value of 'leveled' is `leveled_max`.
 ]]
----@field  leveled core.Param2.leveled?
+---@field  leveled Param2.leveled?
 --[[
 leveled_max = 127,
 Maximum value for `leveled` (0-127), enforced in
 `core.set_node_level` and `core.add_node_level`.
 Values above 124 might causes collision detection issues.
 ]]
----@field  leveled_max core.Param2.leveled?
+---@field  leveled_max Param2.leveled?
 
 -- -------------------------------------------------------------------------- --
 
@@ -419,7 +419,7 @@ Values above 124 might causes collision detection issues.
 Maximum distance flowing liquid nodes can spread around a source on flat
 land (max. 8). `0` disables liquid flow.
 ]]
----@alias core.NodeDef.liquid_range
+---@alias NodeDef.liquid_range
 --- | 0
 --- | 1
 --- | 2
@@ -430,14 +430,14 @@ land (max. 8). `0` disables liquid flow.
 --- | 7
 --- | 8
 
----@class core.NodeDef
+---@class NodeDef
 --[[
 liquid_range = 8,
 Maximum distance that flowing liquid nodes can spread around
 source on flat land;
 maximum = 8; set to 0 to disable liquid flow
 ]]
----@field liquid_range core.NodeDef.liquid_range?
+---@field liquid_range NodeDef.liquid_range?
 --[[
 drowning = 0,
 Player will take this amount of damage if no bubbles are left
@@ -454,7 +454,7 @@ If player is inside node, this damage is caused
 --[[
 A side of a node, used for `connect_sides`.
 ]]
----@alias core.NodeDef.connect_side
+---@alias NodeDef.connect_side
 --- | "top"
 --- | "bottom"
 --- | "front"
@@ -462,24 +462,24 @@ A side of a node, used for `connect_sides`.
 --- | "back"
 --- | "right"
 
----@class core.NodeDef
+---@class NodeDef
 --[[
 node_box = {type = "regular"},  -- See "Node boxes"
 ]]
----@field node_box core.NodeBox?
+---@field node_box NodeBox?
 --[[
 connects_to = {},
 Used for nodebox nodes with the type == "connected".
 Specifies to what neighboring nodes connections will be drawn.
 e.g. `{"group:fence", "default:wood"}` or `"default:stone"`
 ]]
----@field connects_to OneOrMany<core.Node.namelike>?
+---@field connects_to OneOrMany<Node.namelike>?
 --[[
 connect_sides = {},
 Tells connected nodebox nodes to connect only to these sides of this
 node. possible: "top", "bottom", "front", "left", "back", "right"
 ]]
----@field connect_sides core.NodeDef.connect_side[]?
+---@field connect_sides NodeDef.connect_side[]?
 --[[
 mesh = "",
 File name of mesh when using "mesh" drawtype
@@ -491,7 +491,7 @@ For legacy reasons, this uses a different scale depending on the mesh:
 Using static glTF or obj models is recommended.
 You can use the `visual_scale` multiplier to achieve the expected scale.
 ]]
----@field  mesh core.Path?
+---@field  mesh Path?
 --[[
 selection_box = {
 see [Node boxes] for possibilities
@@ -500,7 +500,7 @@ Custom selection box definition. Multiple boxes can be defined.
 If "nodebox" drawtype is used and selection_box is nil, then node_box
 definition is used for the selection box.
 ]]
----@field selection_box core.NodeBox?
+---@field selection_box NodeBox?
 --[[
 collision_box = {
 see [Node boxes] for possibilities
@@ -509,7 +509,7 @@ Custom collision box definition. Multiple boxes can be defined.
 If "nodebox" drawtype is used and collision_box is nil, then node_box
 definition is used for the collision box.
 ]]
----@field collision_box core.NodeBox?
+---@field collision_box NodeBox?
 
 -- -------------------------------------------------------------------------- --
 
@@ -520,13 +520,13 @@ Wave animation:
 * `2`: like leaves (whole node moves side-to-side)
 * `3`: like liquids (whole node moves up and down)
 ]]
----@alias core.NodeDef.waving
+---@alias NodeDef.waving
 --- | 0
 --- | 1
 --- | 2
 --- | 3
 
----@class core.NodeDef
+---@class NodeDef
 --[[
 Support maps made in and before January 2012
 ]]
@@ -547,13 +547,13 @@ plantlike drawtype can only wave like plants.
 allfaces_optional drawtype can only wave like leaves.
 liquid, flowingliquid drawtypes can only wave like liquids.
 ]]
----@field  waving core.NodeDef.waving?
+---@field  waving NodeDef.waving?
 
 --[[ NodeDefBase.sounds split off into ./sounds.lua ]]--
 
 --[[ NodeDef.drop split off into ./drop.lua ]]--
 
----@class core.NodeDef
+---@class NodeDef
 --[[
 mod_origin = "modname",
 stores which mod actually registered a node
@@ -570,25 +570,25 @@ nodename will show "othermodname", but mod_origin will say "modname"
 Node constructor; called after adding the node.
 `pos`: node position.
 ]]
----@alias core.NodeDef.on_construct fun(pos:ivec)
+---@alias NodeDef.on_construct fun(pos:ivec)
 
 --[[
 Node destructor; called before removing the node.
 `pos`: node position.
 ]]
----@alias core.NodeDef.on_destruct fun(pos:ivec?)
+---@alias NodeDef.on_destruct fun(pos:ivec?)
 
 --[[
 Node destructor; called after removing the node.
 `oldnode`: the node table of the removed node.
 ]]
----@alias core.NodeDef.after_destruct fun(pos:ivec, oldnode:core.Node.get)
+---@alias NodeDef.after_destruct fun(pos:ivec, oldnode:Node.get)
 
 --[[
 Called when a liquid (`newnode`) is about to flood `oldnode`.
 Returning `true` prevents the flooding.
 ]]
----@alias core.NodeDef.on_flood fun(pos:ivec, oldnode:core.Node.get, newnode:core.Node.get):boolean?
+---@alias NodeDef.on_flood fun(pos:ivec, oldnode:Node.get, newnode:Node.get):boolean?
 
 --[[
 Called when `oldnode` is about to be converted to an item, before the node is
@@ -596,29 +596,29 @@ deleted from the world or the drops are added.
 `drops` (4th argument, a table of `ItemStack`s) can carry preserved metadata;
 see `ItemStackMetaRef`.
 ]]
----@alias core.NodeDef.preserve_metadata fun(pos:ivec, oldnode:core.Node.get, oldmeta:core.MetadataTable.node.get, drops:core.ItemStack[])
+---@alias NodeDef.preserve_metadata fun(pos:ivec, oldnode:Node.get, oldmeta:MetadataTable.node.get, drops:ItemStack[])
 
 --[[
 Returning `true` prevents the placed item from being taken from the stack.
 ]]
----@alias core.NodeDef.after_place_node fun(pos:ivec, placer:core.ObjectRef?, itemstack:core.ItemStack, pointed_thing:core.PointedThing):boolean?
+---@alias NodeDef.after_place_node fun(pos:ivec, placer:ObjectRef?, itemstack:ItemStack, pointed_thing:PointedThing):boolean?
 
 --[[
 Called after destructing the node when it was dug using `core.node_dig` /
 `core.dig_node`.
 ]]
----@alias core.NodeDef.after_dig_node fun(pos:ivec, oldnode:core.Node.get, oldmetadata:core.MetadataTable.node.get, digger:core.ObjectRef?)
+---@alias NodeDef.after_dig_node fun(pos:ivec, oldnode:Node.get, oldmetadata:MetadataTable.node.get, digger:ObjectRef?)
 
 --[[
 Return `true` if the node can be dug, `false` if not.
 ]]
----@alias core.NodeDef.can_dig fun(pos:ivec, player:core.ObjectRef?):boolean
+---@alias NodeDef.can_dig fun(pos:ivec, player:ObjectRef?):boolean
 
 --[[
 Called when `puncher` punches the node at `pos`.
 By default calls `core.register_on_punchnode` callbacks.
 ]]
----@alias core.NodeDef.on_punch fun(pos:ivec, node:core.Node.get, puncher:core.ObjectRef?, pointed_thing:core.PointedThing)
+---@alias NodeDef.on_punch fun(pos:ivec, node:Node.get, puncher:ObjectRef?, pointed_thing:PointedThing)
 
 --[[
 Called when `clicker` used the 'place/build' key (not necessarily an actual
@@ -626,7 +626,7 @@ rightclick) while pointing at the node. `itemstack` holds the wielded item.
 Returns the leftover itemstack.
 `pointed_thing` can be `nil` if a mod calls this function.
 ]]
----@alias core.NodeDef.on_rightclick fun(pos:ivec, node:core.Node.get, clicker:core.ObjectRef?, itemstack:core.ItemStack, pointed_thing:core.PointedThing?):core.ItemStack?
+---@alias NodeDef.on_rightclick fun(pos:ivec, node:Node.get, clicker:ObjectRef?, itemstack:ItemStack, pointed_thing:PointedThing?):ItemStack?
 
 --[[
 Called to dig the node. Default is `core.node_dig`, which checks privileges,
@@ -635,7 +635,7 @@ Return `true` if the node was dug successfully, `false` otherwise.
 
 * @deprecated 5.X returning `nil` is the same are `true`
 ]]
----@alias core.NodeDef.on_dig fun(pos:ivec, node:core.Node.get, digger:core.ObjectRef?):boolean
+---@alias NodeDef.on_dig fun(pos:ivec, node:Node.get, digger:ObjectRef?):boolean
 
 --[[
 Called by NodeTimers, see `core.get_node_timer` and `NodeTimerRef`.
@@ -643,60 +643,60 @@ Called by NodeTimers, see `core.get_node_timer` and `NodeTimerRef`.
 `node` and `timeout` (timeout of the just ended timer) are passed since 5.14.
 Return `true` to run the timer for another cycle with the same timeout.
 ]]
----@alias core.NodeDef.on_timer fun(pos:ivec, elapsed:number, node:core.Node.get, timeout:number):boolean?
+---@alias NodeDef.on_timer fun(pos:ivec, elapsed:number, node:Node.get, timeout:number):boolean?
 
 --[[
 Called when a node metadata formspec is present and data is returned.
 `formname` should be the empty string; it **must not** be used.
 ]]
----@alias core.NodeDef.on_receive_fields fun(pos:ivec, formname:"", fields: core.FormspecFields, sender:core.ObjectRef)
+---@alias NodeDef.on_receive_fields fun(pos:ivec, formname:"", fields: FormspecFields, sender:ObjectRef)
 
 --[[
 Called when a player wants to move items inside the inventory.
 Returns the number of items allowed to move.
 ]]
----@alias core.NodeDef.allow_metadata_inventory_move fun(pos:ivec, from_list:core.InventoryList, from_index:int, to_list:core.InventoryList, to_index:int, count:int, player:core.ObjectRef):int
+---@alias NodeDef.allow_metadata_inventory_move fun(pos:ivec, from_list:InventoryList, from_index:int, to_list:InventoryList, to_index:int, count:int, player:ObjectRef):int
 
 --[[
 Called when a player wants to put something into the inventory.
 Returns the number of items allowed to put, or `-1` to allow and not modify
 the item count in the inventory.
 ]]
----@alias core.NodeDef.allow_metadata_inventory_put fun(pos:ivec, listname:core.InventoryList, index:int, stack:core.ItemStack, player:core.ObjectRef):int
+---@alias NodeDef.allow_metadata_inventory_put fun(pos:ivec, listname:InventoryList, index:int, stack:ItemStack, player:ObjectRef):int
 
 --[[
 Called when a player wants to take something out of the inventory.
 Returns the number of items allowed to take, or `-1` to allow and not modify
 the item count in the inventory.
 ]]
----@alias core.NodeDef.allow_metadata_inventory_take fun(pos:ivec, listname:core.InventoryList, index:int, stack:core.ItemStack, player:core.ObjectRef):int
+---@alias NodeDef.allow_metadata_inventory_take fun(pos:ivec, listname:InventoryList, index:int, stack:ItemStack, player:ObjectRef):int
 
 --[[
 Called after the move happened, according to what was allowed.
 No return value.
 ]]
----@alias core.NodeDef.on_metadata_inventory_move fun(pos:ivec, from_list:core.InventoryList, from_index:int, to_list:core.InventoryList, to_index:int, count:int, player:core.ObjectRef):nil
+---@alias NodeDef.on_metadata_inventory_move fun(pos:ivec, from_list:InventoryList, from_index:int, to_list:InventoryList, to_index:int, count:int, player:ObjectRef):nil
 
 --[[
 Called after the put happened, according to what was allowed.
 No return value.
 ]]
----@alias core.NodeDef.on_metadata_inventory_put fun(pos:ivec, listname:core.InventoryList, index:int, stack:core.ItemStack, player:core.ObjectRef):nil
+---@alias NodeDef.on_metadata_inventory_put fun(pos:ivec, listname:InventoryList, index:int, stack:ItemStack, player:ObjectRef):nil
 
 --[[
 Called after the take happened, according to what was allowed.
 No return value.
 ]]
----@alias core.NodeDef.on_metadata_inventory_take fun(pos:ivec, listname:core.InventoryList, index:int, stack:core.ItemStack, player:core.ObjectRef):nil
+---@alias NodeDef.on_metadata_inventory_take fun(pos:ivec, listname:InventoryList, index:int, stack:ItemStack, player:ObjectRef):nil
 
 --[[
 Called when an explosion touches the node, instead of removing it.
 `intensity`: 1.0 = mid range of regular TNT.
 A convention followed by explosion mods; the engine never calls it.
 ]]
----@alias core.NodeDef.on_blast fun(pos:ivec, intensity:number?)
+---@alias NodeDef.on_blast fun(pos:ivec, intensity:number?)
 
----@class core.NodeDef
+---@class NodeDef
 --[[
 on_construct = function(pos),
 Node constructor; called after adding node.
@@ -707,21 +707,21 @@ infinite loop if it invokes the same callback.
  Consider using core.swap_node instead.
 default: nil
 ]]
----@field on_construct core.NodeDef.on_construct?
+---@field on_construct NodeDef.on_construct?
 --[[
 on_destruct = function(pos),
 Node destructor; called before removing node.
 Not called for bulk node placement.
 default: nil
 ]]
----@field on_destruct core.NodeDef.on_destruct?
+---@field on_destruct NodeDef.on_destruct?
 --[[
 after_destruct = function(pos, oldnode),
 Node destructor; called after removing node.
 Not called for bulk node placement.
 default: nil
 ]]
----@field after_destruct core.NodeDef.after_destruct?
+---@field after_destruct NodeDef.after_destruct?
 --[[
 on_flood = function(pos, oldnode, newnode),
 Called when a liquid (newnode) is about to flood oldnode, if it has
@@ -732,7 +732,7 @@ over and over again every liquid update interval.
 Default: nil
 Warning: making a liquid node 'floodable' will cause problems.
 ]]
----@field on_flood core.NodeDef.on_flood?
+---@field on_flood NodeDef.on_flood?
 --[[
 preserve_metadata = function(pos, oldnode, oldmeta, drops),
 Called when `oldnode` is about be converted to an item, but before the
@@ -747,7 +747,7 @@ becoming detached.
   "ItemStackMetaRef".
 default: `nil`
 ]]
----@field preserve_metadata core.NodeDef.preserve_metadata?
+---@field preserve_metadata NodeDef.preserve_metadata?
 --[[
 after_place_node = function(pos, placer, itemstack, pointed_thing),
 Called after constructing node when node was placed using
@@ -756,7 +756,7 @@ If return true no item is taken from itemstack.
 `placer` may be any valid ObjectRef or nil.
 default: nil
 ]]
----@field after_place_node core.NodeDef.after_place_node?
+---@field after_place_node NodeDef.after_place_node?
 --[[
 after_dig_node = function(pos, oldnode, oldmetadata, digger),
 Called after destructing the node when node was dug using
@@ -768,20 +768,20 @@ Called after destructing the node when node was dug using
 * `digger`: ObjectRef of digger
 default: nil
 ]]
----@field after_dig_node core.NodeDef.after_dig_node?
+---@field after_dig_node NodeDef.after_dig_node?
 --[[
 can_dig = function(pos, [player]),
 Returns true if node can be dug, or false if not.
 default: nil
 ]]
----@field can_dig core.NodeDef.can_dig?
+---@field can_dig NodeDef.can_dig?
 --[[
 on_punch = function(pos, node, puncher, pointed_thing),
 default: core.node_punch
 Called when puncher (an ObjectRef) punches the node at pos.
 By default calls core.register_on_punchnode callbacks.
 ]]
----@field on_punch core.NodeDef.on_punch?
+---@field on_punch NodeDef.on_punch?
 --[[
 on_rightclick = function(pos, node, clicker, itemstack, pointed_thing),
 default: nil
@@ -794,7 +794,7 @@ Note: pointed_thing can be nil, if a mod calls this function.
 This function does not get triggered by clients <=0.4.16 if the
 "formspec" node metadata field is set.
 ]]
----@field on_rightclick core.NodeDef.on_rightclick?
+---@field on_rightclick NodeDef.on_rightclick?
 --[[
 on_dig = function(pos, node, digger),
 default: core.node_dig
@@ -802,7 +802,7 @@ By default checks privileges, wears out item (if tool) and removes node.
 return true if the node was dug successfully, false otherwise.
 Deprecated: returning nil is the same as returning true.
 ]]
----@field on_dig core.NodeDef.on_dig?
+---@field on_dig NodeDef.on_dig?
 --[[
 on_timer = function(pos, elapsed),
 default: nil
@@ -811,7 +811,7 @@ elapsed is the total time passed since the timer was started.
 return true to run the timer for another cycle with the same timeout
 value.
 ]]
----@field on_timer core.NodeDef.on_timer?
+---@field on_timer NodeDef.on_timer?
 --[[
 on_receive_fields = function(pos, formname, fields, sender),
 fields = {name1 = value1, name2 = value2, ...}
@@ -820,48 +820,48 @@ Called when an UI form (e.g. sign text input) returns data.
 See core.register_on_player_receive_fields for more info.
 default: nil
 ]]
----@field on_receive_fields core.NodeDef.on_receive_fields?
+---@field on_receive_fields NodeDef.on_receive_fields?
 --[[
 allow_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player),
 Called when a player wants to move items inside the inventory.
 Return value: number of items allowed to move.
 ]]
----@field allow_metadata_inventory_move core.NodeDef.allow_metadata_inventory_move?
+---@field allow_metadata_inventory_move NodeDef.allow_metadata_inventory_move?
 --[[
 allow_metadata_inventory_put = function(pos, listname, index, stack, player),
 Called when a player wants to put something into the inventory.
 Return value: number of items allowed to put.
 Return value -1: Allow and don't modify item count in inventory.
 ]]
----@field allow_metadata_inventory_put core.NodeDef.allow_metadata_inventory_put?
+---@field allow_metadata_inventory_put NodeDef.allow_metadata_inventory_put?
 --[[
 allow_metadata_inventory_take = function(pos, listname, index, stack, player),
 Called when a player wants to take something out of the inventory.
 Return value: number of items allowed to take.
 Return value -1: Allow and don't modify item count in inventory.
 ]]
----@field allow_metadata_inventory_take core.NodeDef.allow_metadata_inventory_take?
+---@field allow_metadata_inventory_take NodeDef.allow_metadata_inventory_take?
 --[[
 on_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player),
 Called after the actual action has happened, according to what was
 allowed.
 No return value.
 ]]
----@field on_metadata_inventory_move core.NodeDef.on_metadata_inventory_move?
+---@field on_metadata_inventory_move NodeDef.on_metadata_inventory_move?
 --[[
 on_metadata_inventory_put = function(pos, listname, index, stack, player),
 Called after the actual action has happened, according to what was
 allowed.
 No return value.
 ]]
----@field on_metadata_inventory_put core.NodeDef.on_metadata_inventory_put?
+---@field on_metadata_inventory_put NodeDef.on_metadata_inventory_put?
 --[[
 on_metadata_inventory_take = function(pos, listname, index, stack, player),
 Called after the actual action has happened, according to what was
 allowed.
 No return value.
 ]]
----@field on_metadata_inventory_take core.NodeDef.on_metadata_inventory_take?
+---@field on_metadata_inventory_take NodeDef.on_metadata_inventory_take?
 --[[
 on_blast = function(pos, intensity),
 intensity: 1.0 = mid range of regular TNT.
@@ -873,4 +873,4 @@ intensity formula. Mods causing explosions should try calling it before their
 own handling, so nodes that are immune to explosions are respected.
 The `tnt` mod also accepts an optional list of drops as return value.
 ]]
----@field on_blast core.NodeDef.on_blast?
+---@field on_blast NodeDef.on_blast?

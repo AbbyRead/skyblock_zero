@@ -77,24 +77,23 @@ Some types derived from primitive types have no differences whatsoever in the an
 
 To qualify as a *Nominal type*, it must have special restrictions, rules or contents that is not expressible through the annotation type system. This rule is to prevent flooding the Luadef with too many useless types. You can open an issue to justify why something *should* or *should not* be a nominal type. The following lists specifics about this rule:
 - Alias enums satisfies this rule. A different interpretation is that a nominal type is needed for alias enums.
-  - e.g. Item names violates some subrules below. However, it has special values `"air"`, `"ignore"` and others. So, it is granted a `string` nominal type `core.Item.name`.
+  - e.g. Item names violates some subrules below. However, it has special values `"air"`, `"ignore"` and others. So, it is granted a `string` nominal type `Item.name`.
 - Name syntax/specification does not satisfy this rule.
-  - e.g. LBM names (should) have a special syntax `<mod>:<name>`. But, it isn't granted a `string` nominal type `core.LBMDef.name`
+  - e.g. LBM names (should) have a special syntax `<mod>:<name>`. But, it isn't granted a `string` nominal type `LBMDef.name`
 - General integer/number range limitations does not satisfy this rule.
-  - e.g. world units in nodes are limited to within *[-31000,31000]*. But, it isn't granted a `number` or `integer` nominal type `core.WorldUnit`
-  - e.g. Node params has special meanings and conversion rules, not just a [0,255] range. So, it is granted an `integer` nominal type `core.Param2`
+  - e.g. world units in nodes are limited to within *[-31000,31000]*. But, it isn't granted a `number` or `integer` nominal type `WorldUnit`
+  - e.g. Node params has special meanings and conversion rules, not just a [0,255] range. So, it is granted an `integer` nominal type `Param2`
 - Simple units do not satisfy this rule.
-  - e.g. `ObjectRef` health does not use a unit, or could be interpreted as a very simple unit. So, it isn't granted an `integer` nominal type `core.ObjectRef.hp`
-  - e.g. Tool wear uses a unit unique to Luanti with some special rules in how to interpret it. So, it is granted an `integer` nominal type `core.Tool.wear`
+  - e.g. `ObjectRef` health does not use a unit, or could be interpreted as a very simple unit. So, it isn't granted an `integer` nominal type `ObjectRef.hp`
+  - e.g. Tool wear uses a unit unique to Luanti with some special rules in how to interpret it. So, it is granted an `integer` nominal type `Tool.wear`
 
 # Other practices
 Practices that don't need a section to explain it.
 
 - Implementation details can be intentionally opaque or hidden where useful.\
-  e.g. the `integer` handle returned by `core.sound_play(...)` is instead annotated as `core.SoundID`.
+  e.g. the `integer` handle returned by `core.sound_play(...)` is instead annotated as `SoundID`.
 
-- For the name in types immediately after its namespace, it must be in `PascalCase` while the rest are in `snake_case`\
-    e.g. `core.ParticleSpawner.tween.float_range`
+- Types should be in `PascalCase` with trailing members in `snake_case` (e.g. `ParticleSpawner.tween.float_range`).
 
 - Mark deprecated or discouraged practices with `@deprecated`.\
   e.g. using `minetest` namespace.
@@ -151,7 +150,7 @@ This is trivial:
 ```lua
 -- everything is defined within the mod by the developer
 
----@class core.ItemDef
+---@class ItemDef
 ---@field _rarity integer #adds this field to item definitions
 
 --- Sometimes, you'll have to work with internal classes
@@ -163,15 +162,15 @@ This is trivial:
 The game or mod developer can instruct the user to patch the relevant type with their extension:
 
 ```lua
--- `core.Node.name` extension defined within the mod by the developer
+-- `Node.name` extension defined within the mod by the developer
 ---@alias morewoods.Node.name
 --- | "morewoods:chengal_log"
 --- | "morewoods:meranti_log"
 --- | "morewoods:merbau_log"
 --- | ...
 
--- developer instruct users to patch `core.Node.name`
----@alias core.Node.name
+-- developer instruct users to patch `Node.name`
+---@alias Node.name
 --- | morewoods.Node.name #this is the line the user added
 --- | "unknown"
 --- | "air"
@@ -183,7 +182,7 @@ The game or mod developer can instruct the user to patch the relevant type with 
 There are two cases when it comes to functions: regular functions and `fun()` types. Regular functions can be extended very easily so it is trivial:
 
 ```lua
----@param name string|core.PlayerRef #additionally accepts PlayerRef
+---@param name string|PlayerRef #additionally accepts PlayerRef
 ---@param text string
 ---@param notify boolean? #whether to ping the player
 ---@return boolean? #Whether it goes into the player's inbox (offline) or not (online)
@@ -193,11 +192,11 @@ function core.chat_send_player(name, text, notify) end
 When it comes to `fun()` types however, a approach similar to `@alias` is required. A few fields and parameters may not get an alias. You can make an issue or PR about it, along with justification why it should get an alias type.
 
 ```lua
--- `core.fn.on_chatcommand` extension defined within the mod by the developer
+-- `fn.on_chatcommand` extension defined within the mod by the developer
 ---@alias modalcmds.fn.on_chatcommand fun(name:string, command:string, params:string, mode:modalcmds.Modes)
 
--- developer instruct users to patch `core.fn.on_chatcommand`
----@alias core.fn.on_chatcommand
+-- developer instruct users to patch `fn.on_chatcommand`
+---@alias fn.on_chatcommand
 --- | modalcmds.fn.on_chatcommand
 --- | fun(name:string, command:string, params:string)
 ```
@@ -215,10 +214,10 @@ There are a couple of techniques available, all with certain benefits and caveat
    --- to determine if the node should flood at `pos`
    ---@field liquid_renewable boolean|fun(pos:vec):boolean
 
-   -- instruct developers to redefine `core.NodeDef` in this library definition
+   -- instruct developers to redefine `NodeDef` in this library definition
    ---@class _.NodeDef.__original
-   -- ...the original definition of core.NodeDef as in this library definition...
+   -- ...the original definition of NodeDef as in this library definition...
 
    -- order is important here, the first parent overrides the later ones!
-   ---@class core.NodeDef : smart_liquids.NodeDef.__partial, _.NodeDef.__original
+   ---@class NodeDef : smart_liquids.NodeDef.__partial, _.NodeDef.__original
    ```

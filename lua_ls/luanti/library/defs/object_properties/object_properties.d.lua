@@ -121,7 +121,7 @@ Value < 0 disables light's effect on texture color.
 For faking self-lighting, UI style entities, or programmatic coloring
 in mods.
 ]]
----@field glow core.Light.source?
+---@field glow Light.source?
 
 ---@class _.ObjectProperties.__base.get
 --[[
@@ -178,7 +178,7 @@ Value < 0 disables light's effect on texture color.
 For faking self-lighting, UI style entities, or programmatic coloring
 in mods.
 ]]
----@field glow core.Light.source
+---@field glow Light.source
 
 -- --------------------------------- nametag -------------------------------- --
 
@@ -193,13 +193,13 @@ To hide a nametag, set its color alpha to zero. That will disable it entirely.
 --[[
 Sets text color of nametag
 ]]
----@field nametag_color core.ColorSpec?
+---@field nametag_color ColorSpec?
 --[[
 Sets background color of nametag
 `false` will cause the background to be set automatically based on user settings.
 Default: false
 ]]
----@field nametag_bgcolor core.ColorSpec?
+---@field nametag_bgcolor ColorSpec?
 --[[
 Sets the font size of the nametag in pixels.
 `false` will cause the size to be set automatically based on user settings.
@@ -224,13 +224,13 @@ To hide a nametag, set its color alpha to zero. That will disable it entirely.
 --[[
 Sets text color of nametag
 ]]
----@field nametag_color core.ColorSpec
+---@field nametag_color ColorSpec
 --[[
 Sets background color of nametag
 `false` will cause the background to be set automatically based on user settings.
 Default: false
 ]]
----@field nametag_bgcolor core.ColorSpec
+---@field nametag_bgcolor ColorSpec
 
 
 -- -------------------------------------------------------------------------- --
@@ -250,7 +250,7 @@ Defaults to 'true'.
 --[[
 Texture modifier to be applied for a short duration when object is hit
 ]]
----@field damage_texture_modifier core.Texture?
+---@field damage_texture_modifier Texture?
 --[[
 Defaults to true for players, false for other entities.
 If set to true the entity will show as a marker on the minimap.
@@ -272,7 +272,7 @@ Defaults to 'true'.
 --[[
 Texture modifier to be applied for a short duration when object is hit
 ]]
----@field damage_texture_modifier core.Texture
+---@field damage_texture_modifier Texture
 --[[
 Defaults to true for players, false for other entities.
 If set to true the entity will show as a marker on the minimap.
@@ -281,21 +281,21 @@ If set to true the entity will show as a marker on the minimap.
 
 -- ---------------------------- ObjectProperties ---------------------------- --
 
----@alias core.ObjectProperties.set
---- | core.ObjectProperties.get
---- | core.ObjectProperties.cube.set
---- | core.ObjectProperties.sprite.set
---- | core.ObjectProperties.upright_sprite.set
---- | core.ObjectProperties.mesh.set
---- | core.ObjectProperties.wielditem.set
---- | core.ObjectProperties.item.set
---- | core.ObjectProperties.node.set
+---@alias ObjectProperties.set
+--- | ObjectProperties.get
+--- | ObjectProperties.cube.set
+--- | ObjectProperties.sprite.set
+--- | ObjectProperties.upright_sprite.set
+--- | ObjectProperties.mesh.set
+--- | ObjectProperties.wielditem.set
+--- | ObjectProperties.item.set
+--- | ObjectProperties.node.set
 
----@alias core.ObjectProperties.get
---- | core.ObjectProperties.cube.get
---- | core.ObjectProperties.sprite.get
---- | core.ObjectProperties.upright_sprite.get
---- | core.ObjectProperties.mesh.get
---- | core.ObjectProperties.wielditem.get
---- | core.ObjectProperties.item.get
---- | core.ObjectProperties.node.get
+---@alias ObjectProperties.get
+--- | ObjectProperties.cube.get
+--- | ObjectProperties.sprite.get
+--- | ObjectProperties.upright_sprite.get
+--- | ObjectProperties.mesh.get
+--- | ObjectProperties.wielditem.get
+--- | ObjectProperties.item.get
+--- | ObjectProperties.node.get

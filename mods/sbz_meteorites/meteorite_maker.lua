@@ -52,7 +52,7 @@ local function get_perpendiculars(dir)
     return perp, vector.cross(dir, perp)
 end
 
----@param meta core.MetaDataRef
+---@param meta MetaDataRef
 ---@return sbz_meteorites.Counts
 local function get_counts(meta)
     return core.deserialize(meta:get_string("counts")) --[[@as sbz_meteorites.Counts?]] or {}
@@ -127,7 +127,7 @@ local power_consume_when_holding_meteorite = 80
 ---@field type string
 ---@field origin vector
 
----@class sbz.EmergingMeteorite: core.Entity
+---@class sbz.EmergingMeteorite: Entity
 ---@field type string Meteorite type, also the texture prefix.
 ---@field origin vector Where it was launched from.
 

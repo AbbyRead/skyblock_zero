@@ -7,37 +7,37 @@
 --[[
 Textures of a `cube` visual, one per face. Same layout as a node.
 ]]
----@class core.ObjectProperties.cube.textures.strict
+---@class ObjectProperties.cube.textures.strict
 --[[
 Texture of the +Y face.
 ]]
----@field [1] core.Texture
+---@field [1] Texture
 --[[
 Texture of the -Y face.
 ]]
----@field [2] core.Texture
+---@field [2] Texture
 --[[
 Texture of the +X face.
 ]]
----@field [3] core.Texture
+---@field [3] Texture
 --[[
 Texture of the -X face.
 ]]
----@field [4] core.Texture
+---@field [4] Texture
 --[[
 Texture of the +Z face.
 ]]
----@field [5] core.Texture
+---@field [5] Texture
 --[[
 Texture of the -Z face.
 ]]
----@field [6] core.Texture
+---@field [6] Texture
 
 --[[
 Textures of a `cube` visual. All 6 must be defined, just like a node.
 ]]
----@alias core.ObjectProperties.cube.textures
---- | core.ObjectProperties.cube.textures.strict
+---@alias ObjectProperties.cube.textures
+--- | ObjectProperties.cube.textures.strict
 --- | string[]
 
 -- -------------------------- ObjectProperties.cube ------------------------- --
@@ -46,8 +46,8 @@ Textures of a `cube` visual. All 6 must be defined, just like a node.
 Object properties to set for the `cube` visual
 (all fields optional; defaults are injected).
 ]]
----@alias core.ObjectProperties.cube.set
---- | core.ObjectProperties.cube.get
+---@alias ObjectProperties.cube.set
+--- | ObjectProperties.cube.get
 --- | _.ObjectProperties.cube.set
 
 ---@class _.ObjectProperties.cube.set : _.ObjectProperties.cube.set.__partial, _.ObjectProperties.__base.set
@@ -56,7 +56,7 @@ Object properties to set for the `cube` visual
 Object properties as returned by the engine for the `cube`
 visual.
 ]]
----@class core.ObjectProperties.cube.get : _.ObjectProperties.cube.get.__partial, _.ObjectProperties.__base.get
+---@class ObjectProperties.cube.get : _.ObjectProperties.cube.get.__partial, _.ObjectProperties.__base.get
 
 ---@class _.ObjectProperties.cube.set.__partial : _.ObjectProperties.backface_culling.set.__partial, _.ObjectProperties.shaded.set.__partial
 --[[
@@ -67,7 +67,7 @@ A node-sized cube.
 Textures of the cube. Uses 6 textures just like a node, but all 6 must be
 defined.
 ]]
----@field textures core.ObjectProperties.cube.textures?
+---@field textures ObjectProperties.cube.textures?
 
 ---@class _.ObjectProperties.cube.get.__partial : _.ObjectProperties.backface_culling.get.__partial, _.ObjectProperties.shaded.get.__partial
 --[[
@@ -78,4 +78,4 @@ A node-sized cube.
 Textures of the cube. Uses 6 textures just like a node, but all 6 must be
 defined.
 ]]
----@field textures core.ObjectProperties.cube.textures
+---@field textures ObjectProperties.cube.textures

@@ -9,7 +9,7 @@
 Numeric unique decoration ID, as returned by `core.get_decoration_id()`.
 Used in gennotify keys of the form `"decoration#id"` (e.g. `decoration#123`).
 ]]
----@alias core.DecorationID int
+---@alias DecorationID int
 
 -- ------------------------- DecorationDef partials ------------------------- --
 
@@ -31,7 +31,7 @@ A noise value is calculated for each square division and determines
 If the noise value >= 10.0 complete coverage is enabled and
 decoration placement uses a different and much faster method.
 ]]
----@field noise_params core.NoiseParams.3d?
+---@field noise_params NoiseParams.3d?
 
 -- -------------------------- DecorationDef.__base -------------------------- --
 
@@ -39,7 +39,7 @@ decoration placement uses a different and much faster method.
 Offset that `spawn_by` also checks: -1 (below), 0 (no additional checks) or
 1 (above).
 ]]
----@alias core.DecorationDef.check_offset
+---@alias DecorationDef.check_offset
 --- | -1
 --- | 0
 --- | 1
@@ -47,16 +47,16 @@ Offset that `spawn_by` also checks: -1 (below), 0 (no additional checks) or
 --[[
 Biome name, ID or definition.
 ]]
----@alias core.DecorationDef.biome
+---@alias DecorationDef.biome
 --- | string
---- | core.BiomeID
---- | core.BiomeDef
+--- | BiomeID
+--- | BiomeDef
 
 ---@class _.DecorationDef.__base
 --[[
 Node (or list of nodes) that the decoration can be placed on
 ]]
----@field place_on OneOrMany<core.Node.name>
+---@field place_on OneOrMany<Node.name>
 --[[
 Size of the square (X / Z) divisions of the mapchunk being generated.
 Determines the resolution of noise variation if used.
@@ -71,7 +71,7 @@ if this is omitted, and ignored if the Mapgen being used does not
 support biomes.
 Can be a list of (or a single) biome names, IDs, or definitions.
 ]]
----@field biomes OneOrMany<core.DecorationDef.biome>?
+---@field biomes OneOrMany<DecorationDef.biome>?
 --[[
 *@default* `-31000`
 
@@ -91,7 +91,7 @@ Node (or list of nodes) that the decoration only spawns next to.
 Checks the 8 neighboring nodes on the same height,
 and also the ones at the height plus the check_offset, excluding both center nodes.
 ]]
----@field spawn_by OneOrMany<core.Node.name>?
+---@field spawn_by OneOrMany<Node.name>?
 --[[
 *@default* `-1`
 
@@ -99,7 +99,7 @@ Specifies the offset that spawn_by should also check.
 The default value of -1 is useful to e.g check for water next to the base node.
 0 disables additional checks, valid values: {-1, 0, 1}
 ]]
----@field check_offset core.DecorationDef.check_offset?
+---@field check_offset DecorationDef.check_offset?
 --[[
 Number of spawn_by nodes that must be surrounding the decoration
 position to occur.
@@ -123,7 +123,7 @@ Flags for all decoration types.
    If a single decoration registration has both flags the floor and
    ceiling decorations will be aligned vertically.
 ]]
----@field flags core.DecorationDef.flags?
+---@field flags DecorationDef.flags?
 
 -- -------------------------- DecorationDef.simple -------------------------- --
 
@@ -136,7 +136,7 @@ random node from a list). Can specify a node it must spawn next to, such as
 water or lava, and a random height between a lower and upper bound. Intended
 for grass, flowers, cacti, papyri, waterlilies and so on.
 ]]
----@alias core.DecorationDef.simple
+---@alias DecorationDef.simple
 --- | _.DecorationDef.simple.fill_ratio
 --- | _.DecorationDef.simple.noise_params
 
@@ -150,7 +150,7 @@ The node name used as the decoration.
 If instead a list of strings, a randomly selected node from the list
 is placed as the decoration.
 ]]
----@field decoration OneOrMany<core.Node.name>
+---@field decoration OneOrMany<Node.name>
 --[[
 *@default* `1`
 
@@ -173,14 +173,14 @@ Param2 value of decoration nodes.
 If param2_max is not 0, this is the lower limit of a randomly
 selected param2.
 ]]
----@field param2 core.Param2?
+---@field param2 Param2?
 --[[
 *@default* `0`
 
 Upper limit of the randomly selected param2.
 If absent, the parameter 'param2' is used as a constant.
 ]]
----@field param2_max core.Param2?
+---@field param2_max Param2?
 --[[
 Y offset of the decoration base node relative to the standard base
 node position.
@@ -202,7 +202,7 @@ raw description). Can specify a probability of a node randomly appearing when
 placed. Intended for multi-node discrete structures such as trees, cave
 spikes and rocks.
 ]]
----@alias core.DecorationDef.schematic
+---@alias DecorationDef.schematic
 --- | _.DecorationDef.schematic.fill_ratio
 --- | _.DecorationDef.schematic.noise_params
 
@@ -218,15 +218,15 @@ Could also be the ID of a previously registered schematic, or a table
 specifying the schematic (`size` and `data` are mandatory, `yslice_prob` is
 optional; see Schematic specifier).
 ]]
----@field schematic core.Schematic
+---@field schematic Schematic
 --[[
 Map of node names to replace in the schematic after reading it.
 ]]
----@field replacements table<core.Node.name,core.Node.name>?
+---@field replacements table<Node.name,Node.name>?
 --[[
 Rotation can be "0", "90", "180", "270", or "random"
 ]]
----@field rotation core.Schematic.rotation?
+---@field rotation Schematic.rotation?
 --[[
 If the flag 'place_center_y' is set this parameter is ignored.
 Y offset of the schematic base node layer relative to the 'place_on'
@@ -241,7 +241,7 @@ to the 'place_on' node.
 Flags for schematic decorations (e.g. `place_center_x`). Replaces the
 base `flags` field for this decoration type. See Schematic attributes.
 ]]
----@field flags core.DecorationDef.schematic.flags?
+---@field flags DecorationDef.schematic.flags?
 
 -- -------------------------- DecorationDef.lsystem ------------------------- --
 
@@ -252,7 +252,7 @@ base `flags` field for this decoration type. See Schematic attributes.
 `lsystem` decoration: generates an L-system tree at the position where the
 decoration is placed.
 ]]
----@alias core.DecorationDef.lsystem
+---@alias DecorationDef.lsystem
 --- | _.DecorationDef.lsystem.fill_ratio
 --- | _.DecorationDef.lsystem.noise_params
 
@@ -265,11 +265,11 @@ Type. "simple", "schematic" or "lsystem" supported; this is an `lsystem` decorat
 Same as for `core.spawn_tree`.
 See section [L-system trees] for more details.
 ]]
----@field treedef core.LSystemTreeDef
+---@field treedef LSystemTreeDef
 
 -- ------------------------------ DecorationDef ----------------------------- --
 
----@alias core.DecorationDef
---- | core.DecorationDef.simple
---- | core.DecorationDef.schematic
---- | core.DecorationDef.lsystem
+---@alias DecorationDef
+--- | DecorationDef.simple
+--- | DecorationDef.schematic
+--- | DecorationDef.lsystem

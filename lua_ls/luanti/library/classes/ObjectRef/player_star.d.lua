@@ -8,8 +8,8 @@
 Star parameters accepted by `PlayerRef:set_stars`. All fields are optional.
 Also accepts the table returned by `PlayerRef:get_stars`.
 ]]
----@alias core.PlayerStarParameters.set
---- | core.PlayerStarParameters.get
+---@alias PlayerStarParameters.set
+--- | PlayerStarParameters.get
 --- | _.PlayerStarParameters.set
 
 ---@class _.PlayerStarParameters.set
@@ -30,7 +30,7 @@ Number of stars in the skybox, in the range [0, 16384]. Only applies to
 --[[
 Color of the stars; the alpha channel sets the overall star brightness. Default `#ebebff69`.
 ]]
----@field star_color core.ColorSpec?
+---@field star_color ColorSpec?
 --[[
 Overall size of the stars. Default `1`.
 ]]
@@ -45,7 +45,7 @@ a random integer. Default `0`.
 Current star parameters, as returned by `PlayerRef:get_stars`.
 Same fields as the table accepted by `set_stars`.
 ]]
----@class core.PlayerStarParameters.get
+---@class PlayerStarParameters.get
 --[[
 Whether the stars are visible.
 ]]
@@ -63,7 +63,7 @@ Number of stars in the skybox, in the range [0, 16384]. Only applies to
 --[[
 Color of the stars; the alpha channel sets the overall star brightness.
 ]]
----@field star_color core.ColorSpec
+---@field star_color ColorSpec
 --[[
 Overall size of the stars.
 ]]
@@ -76,7 +76,7 @@ a random integer.
 
 -- ---------------------------- PlayerRef methods --------------------------- --
 
----@class core.PlayerRef
+---@class PlayerRef
 local PlayerRef
 
 
@@ -99,7 +99,7 @@ local PlayerRef
         * `star_seed`: Integer [u32] which decides how to generate the sky stars.
            If set to zero, the client picks a random integer. (default: `0`)
 ]]
----@param star_parameters core.PlayerStarParameters.set?
+---@param star_parameters PlayerStarParameters.set?
 function PlayerRef:set_stars(star_parameters) end
 
 --[[
@@ -107,5 +107,5 @@ function PlayerRef:set_stars(star_parameters) end
     `set_stars`.
 ]]
 ---@nodiscard
----@return core.PlayerStarParameters.get star_parameters
+---@return PlayerStarParameters.get star_parameters
 function PlayerRef:get_stars() end

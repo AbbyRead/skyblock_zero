@@ -30,7 +30,7 @@ However, there is a real impact to consider for existing Luanti projects wishing
     ```jsonc
     {
       // Remove the comments in your config.
-      // Do not expand alias as e.g. `core.Formspec` would show up as `string` if false
+      // Do not expand alias as e.g. `Formspec` would show up as `string` if false
       "Lua.hover.expandAlias": false,
       // LuaLS *should* tell you if the table shape doesn't match the type
       "Lua.type.checkTableShape": true,

@@ -13,7 +13,7 @@ local function make_connection(connections, wallmounted_dir, remove_connection)
     connections[stube.wallmounted_to_connections_index[wallmounted_dir]] = set_to
 end
 
----@return ({[1]:ivec, [2]:core.Node.set})[]
+---@return ({[1]:ivec, [2]:Node.set})[]
 function stube.get_connect_tubes_to(pos, dir, pointed_thing, sneaking)
     pos = vector.copy(pos) -- guaranteed to be a vector
 
@@ -72,7 +72,7 @@ function stube.get_connect_tubes_to(pos, dir, pointed_thing, sneaking)
 end
 
 ---@see stube.place_tube
----@return core.Node.get
+---@return Node.get
 function stube.get_placed_tube_node(tube_name, pos, tube_dir, pointed_thing, sneaking, just_preview)
     if not just_preview then
         local set_nodes = stube.get_connect_tubes_to(pos, tube_dir, pointed_thing, sneaking)

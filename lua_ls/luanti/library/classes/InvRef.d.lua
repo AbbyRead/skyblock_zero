@@ -9,7 +9,7 @@ cannot contain spaces, and is assumed to be valid.
 * @see [luanti/doc/lua_api.md > Class reference > `InvRef`](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#invref)
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
----@class core.InvRef
+---@class InvRef
 local InvRef = {}
 
 --[[
@@ -22,7 +22,7 @@ Undefined behaviour:
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
 ---@nodiscard
----@param list core.InventoryList
+---@param list InventoryList
 ---@return boolean
 function InvRef:is_empty(list) end
 
@@ -35,7 +35,7 @@ Returns `false` for invalid `list` name.
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
 ---@nodiscard
----@param list core.InventoryList
+---@param list InventoryList
 ---@return int size
 function InvRef:get_size(list) end
 
@@ -48,7 +48,7 @@ Returns `false` for invalid `list` name or `size`. Otherwise, returns `true`.
 * @see [luanti/doc/lua_api.md > Class reference > `InvRef`](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#invref)
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
----@param list core.InventoryList
+---@param list InventoryList
 ---@param size int
 ---@return boolean success
 function InvRef:set_size(list, size) end
@@ -63,7 +63,7 @@ Undefined behaviour
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
 ---@nodiscard
----@param list core.InventoryList
+---@param list InventoryList
 ---@return int width
 function InvRef:get_width(list) end
 
@@ -75,7 +75,7 @@ Returns `false` for invalid `list` name or `width`. Otherwise, returns `true`.
 * @see [luanti/doc/lua_api.md > Class reference > `InvRef`](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#invref)
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
----@param list core.InventoryList
+---@param list InventoryList
 ---@param width int
 ---@return boolean success
 function InvRef:set_width(list, width) end
@@ -92,9 +92,9 @@ Undefined behaviour:
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
 ---@nodiscard
----@param list core.InventoryList
+---@param list InventoryList
 ---@param index int
----@return core.ItemStack item
+---@return ItemStack item
 function InvRef:get_stack(list, index) end
 
 --[[
@@ -105,13 +105,13 @@ Undefined behaviour:
 - Invalid `list` name
 - `index` is out of `list` size bounds.
 
-* @see [`InvRef:add_item()`](lua://core.InvRef.add_item)
+* @see [`InvRef:add_item()`](lua://InvRef.add_item)
 * @see [luanti/doc/lua_api.md > Class reference > `InvRef`](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#invref)
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
----@param list core.InventoryList
+---@param list InventoryList
 ---@param index int
----@param item core.Item
+---@param item Item
 ---@return boolean success
 function InvRef:set_stack(list, index, item) end
 
@@ -124,8 +124,8 @@ Returns `nil` for invalid `list` name or non-existent `list`.
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
 ---@nodiscard
----@param list core.InventoryList
----@return core.ItemStack[]? list
+---@param list InventoryList
+---@return ItemStack[]? list
 function InvRef:get_list(list) end
 
 --[[
@@ -140,8 +140,8 @@ Undefined behaviour:
 * @see [luanti/doc/lua_api.md > Class reference > `InvRef`](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#invref)
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
----@param list_name core.InventoryList
----@param list_contents SparseList<core.Item>
+---@param list_name InventoryList
+---@param list_contents SparseList<Item>
 function InvRef:set_list(list_name, list_contents) end
 
 --[[
@@ -151,7 +151,7 @@ Returns a table mapping list names to their contents.
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
 ---@nodiscard
----@return core.InventoryTable.ItemStack inventory_table
+---@return InventoryTable.ItemStack inventory_table
 function InvRef:get_lists() end
 
 --[[
@@ -163,7 +163,7 @@ Undefined behaviour:
 * @see [luanti/doc/lua_api.md > Class reference > `InvRef`](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#invref)
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
----@param lists core.InventoryTable
+---@param lists InventoryTable
 function InvRef:set_lists(lists) end
 
 --[[
@@ -174,14 +174,14 @@ copy of `item` with leftover or 0 count.
 Undefined behaviour:
 - Invalid `list` name.
 
-* @see [`InvRef:set_stack()`](lua://core.InvRef.set_stack)
-* @see [`InvRef:room_for_item()`](lua://core.InvRef.room_for_item)
+* @see [`InvRef:set_stack()`](lua://InvRef.set_stack)
+* @see [`InvRef:room_for_item()`](lua://InvRef.room_for_item)
 * @see [luanti/doc/lua_api.md > Class reference > `InvRef`](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#invref)
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
----@param list core.InventoryList
----@param item core.Item
----@return core.ItemStack leftover
+---@param list InventoryList
+---@param item Item
+---@return ItemStack leftover
 function InvRef:add_item(list, item) end
 
 --[[
@@ -192,13 +192,13 @@ in `list`.
 Undefined behaviour:
 - Invalid `list` name.
 
-* @see [`InvRef:add_item()`](lua://core.InvRef.add_item)
+* @see [`InvRef:add_item()`](lua://InvRef.add_item)
 * @see [luanti/doc/lua_api.md > Class reference > `InvRef`](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#invref)
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
 ---@nodiscard
----@param list core.InventoryList
----@param item core.Item
+---@param list InventoryList
+---@param item Item
 ---@return boolean
 function InvRef:room_for_item(list, item) end
 
@@ -213,13 +213,13 @@ Undefined behaviour:
 - Invalid `list` name.
 - `item` with larger count than its maximum stack size.
 
-* @see [`InvRef:remove_item`](lua://core.InvRef.remove_item)
+* @see [`InvRef:remove_item`](lua://InvRef.remove_item)
 * @see [luanti/doc/lua_api.md > Class reference > `InvRef`](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#invref)
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
 ---@nodiscard
----@param list core.InventoryList
----@param item core.Item
+---@param list InventoryList
+---@param item Item
 ---@param match_meta boolean? #@default(`false`)
 ---@return boolean
 function InvRef:contains_item(list, item, match_meta) end
@@ -235,24 +235,24 @@ Undefined behaviour:
 - Invalid `list` name.
 - `item` with larger count than its maximum stack size.
 
-* @added 5.12.0 [`remove_item_match_meta` feature](lua://core.FeatureFlags.remove_item_match_meta) `match_meta` parameter added.
-* @see [`InvRef:contains_item`](lua://core.InvRef.contains_item)
+* @added 5.12.0 [`remove_item_match_meta` feature](lua://FeatureFlags.remove_item_match_meta) `match_meta` parameter added.
+* @see [`InvRef:contains_item`](lua://InvRef.contains_item)
 * @see [luanti/doc/lua_api.md > Class reference > `InvRef`](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#invref)
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
----@param list core.InventoryList
----@param item core.Item
+---@param list InventoryList
+---@param item Item
 ---@param match_meta boolean? #@default(`false`)
----@return core.ItemStack taken
+---@return ItemStack taken
 function InvRef:remove_item(list, item, match_meta) end
 
 --[[
 Returns this inventory's location. If unknown, returns
-[`core.InventoryLocation.undefined`](lua://core.InventoryLocation.undefined)
+[`InventoryLocation.undefined`](lua://InventoryLocation.undefined)
 
 * @see [luanti/doc/lua_api.md > Class reference > `InvRef`](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#invref)
 * @see [luanti/src/script/lua_api/l_inventory.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_inventory.cpp)
 ]]
 ---@nodiscard
----@return core.InventoryLocation|core.InventoryLocation.undefined
+---@return InventoryLocation|InventoryLocation.undefined
 function InvRef:get_location() end

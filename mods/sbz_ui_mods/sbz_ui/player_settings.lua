@@ -23,7 +23,7 @@ local HOTBAR_ROW_SIZE = 22 -- Slots in one hotbar row
 local HUDBARS_INIT_DELAY = 0.5
 
 -- Notify the (optional) hudbars integration about the shown hotbar rows.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param rows integer
 local function update_positions(player, rows)
     if type(update_hudbar_positions) == "function" then
@@ -33,7 +33,7 @@ end
 
 -- HUD / inventory screen
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx table
 ---@return table widget
 local function hud_screen(player, ctx)
@@ -117,7 +117,7 @@ end
 
 -- BGM volume screen
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx table
 ---@return table widget
 local function bgm_screen(player, ctx)

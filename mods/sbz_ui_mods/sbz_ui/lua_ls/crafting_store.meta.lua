@@ -1,7 +1,7 @@
 ---@meta crafting_store
 
 ---Input item to replacement item pair, as in the engine's `replacements`.
----@alias CraftReplacement [core.Item.namelike, core.Item.name]
+---@alias CraftReplacement [Item.namelike, Item.name]
 
 ---A shaped/shapeless recipe as sbz_ui stores it internally, distinct from
 ---the engine's `CraftRecipe` union (`third_party/luanti_lsp_defs/library/defs/crafting/`),

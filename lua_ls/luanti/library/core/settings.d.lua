@@ -11,6 +11,6 @@
 ]]
 ---@nodiscard
 ---@deprecated
----@param name core.LuantiSettings.keys.vector
+---@param name LuantiSettings.keys.vector
 ---@return vec?
 function core.setting_get_pos(name) end

@@ -3,9 +3,9 @@
 local h, uh = core.hash_node_position, core.get_position_from_hash
 
 ---@class stube.TubedItem: table
----@field stack core.ItemStack
+---@field stack ItemStack
 ---@field owner? string
----@field entity? core.EntityRef
+---@field entity? EntityRef
 
 --- The state of any active tube
 --- The node underneeth a tube state can be anything, and it can change at any time

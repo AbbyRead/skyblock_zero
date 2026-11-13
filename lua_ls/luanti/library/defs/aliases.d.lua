@@ -10,7 +10,7 @@ Essential mapgen aliases for non-V6 mapgens. Set with `core.register_alias`.
 a river liquid node with a short `liquid_range` and `liquid_renewable = false`
 is needed to avoid flooding.
 ]]
----@alias core.MapgenAlias.essential
+---@alias MapgenAlias.essential
 --- | "mapgen_stone"
 --- | "mapgen_water_source"
 --- | "mapgen_river_water_source"
@@ -25,14 +25,14 @@ Optional mapgen aliases for non-V6 mapgens.
   biome definitions. Deprecated, define dungeon nodes in biome definitions
   instead.
 ]]
----@alias core.MapgenAlias.optional
+---@alias MapgenAlias.optional
 --- | "mapgen_lava_source"
 --- | "mapgen_cobble"
 
 --[[
 Essential mapgen aliases for Mapgen V6.
 ]]
----@alias core.MapgenAlias.v6.essential
+---@alias MapgenAlias.v6.essential
 --- | "mapgen_stone"
 --- | "mapgen_water_source"
 --- | "mapgen_lava_source"
@@ -57,7 +57,7 @@ Optional mapgen aliases for Mapgen V6. Fallbacks when missing:
 * `mapgen_stair_cobble`, `mapgen_mossycobble`: cobble
 * `mapgen_stair_desert_stone`: desert_stone
 ]]
----@alias core.MapgenAlias.v6.optional
+---@alias MapgenAlias.v6.optional
 --- | "mapgen_gravel"
 --- | "mapgen_desert_stone"
 --- | "mapgen_desert_sand"
@@ -82,11 +82,11 @@ mapgens which of the game's nodes to use, e.g.
 `mapgen_singlenode` (not listed here) sets the node used by Mapgen Singlenode;
 by default the world is filled with air.
 ]]
----@alias core.MapgenAlias
---- | core.MapgenAlias.essential
---- | core.MapgenAlias.optional
---- | core.MapgenAlias.v6.essential
---- | core.MapgenAlias.v6.optional
+---@alias MapgenAlias
+--- | MapgenAlias.essential
+--- | MapgenAlias.optional
+--- | MapgenAlias.v6.essential
+--- | MapgenAlias.v6.optional
 
 --[[
 Alias name for `core.register_alias` / `core.register_alias_force`: a mapgen
@@ -94,6 +94,6 @@ alias or any other string. An alias refers to the item called `original_name`;
 `core.register_alias` does nothing if an item named `alias` already exists,
 while `core.register_alias_force` unregisters it.
 ]]
----@alias core.Alias
---- | core.MapgenAlias
+---@alias Alias
+--- | MapgenAlias
 --- | string

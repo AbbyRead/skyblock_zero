@@ -5,7 +5,7 @@
 --[[
 Log level. Default for `core.log` is `"none"`.
 ]]
----@alias core.LoggingLevel
+---@alias LoggingLevel
 --- | "none"
 --- | "error"
 --- | "warning"
@@ -26,7 +26,7 @@ function core.debug(...) end
     * `level` is one of `"none"`, `"error"`, `"warning"`, `"action"`,
       `"info"`, or `"verbose"`.
 ]]
----@param loglevel core.LoggingLevel
+---@param loglevel LoggingLevel
 ---@param text string
 function core.log(loglevel, text) end
 

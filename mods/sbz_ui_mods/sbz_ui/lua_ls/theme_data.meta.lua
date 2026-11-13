@@ -1,38 +1,38 @@
 ---@meta theme_data
 
 ---@class Palette
----@field dark0 core.ColorString
----@field dark1 core.ColorString
----@field dark2 core.ColorString
----@field dark3 core.ColorString
----@field dark4 core.ColorString
----@field gray core.ColorString
----@field light0 core.ColorString
----@field light1 core.ColorString
----@field light2 core.ColorString
----@field light3 core.ColorString
----@field light4 core.ColorString
----@field bright_red core.ColorString
----@field bright_green core.ColorString
----@field bright_yellow core.ColorString
----@field bright_blue core.ColorString
----@field bright_purple core.ColorString
----@field bright_aqua core.ColorString
----@field bright_orange core.ColorString
----@field neutral_red core.ColorString
----@field neutral_green core.ColorString
----@field neutral_yellow core.ColorString
----@field neutral_blue core.ColorString
----@field neutral_purple core.ColorString
----@field neutral_aqua core.ColorString
----@field neutral_orange core.ColorString
----@field faded_red core.ColorString
----@field faded_green core.ColorString
----@field faded_yellow core.ColorString
----@field faded_blue core.ColorString
----@field faded_purple core.ColorString
----@field faded_aqua core.ColorString
----@field faded_orange core.ColorString
+---@field dark0 ColorString
+---@field dark1 ColorString
+---@field dark2 ColorString
+---@field dark3 ColorString
+---@field dark4 ColorString
+---@field gray ColorString
+---@field light0 ColorString
+---@field light1 ColorString
+---@field light2 ColorString
+---@field light3 ColorString
+---@field light4 ColorString
+---@field bright_red ColorString
+---@field bright_green ColorString
+---@field bright_yellow ColorString
+---@field bright_blue ColorString
+---@field bright_purple ColorString
+---@field bright_aqua ColorString
+---@field bright_orange ColorString
+---@field neutral_red ColorString
+---@field neutral_green ColorString
+---@field neutral_yellow ColorString
+---@field neutral_blue ColorString
+---@field neutral_purple ColorString
+---@field neutral_aqua ColorString
+---@field neutral_orange ColorString
+---@field faded_red ColorString
+---@field faded_green ColorString
+---@field faded_yellow ColorString
+---@field faded_blue ColorString
+---@field faded_purple ColorString
+---@field faded_aqua ColorString
+---@field faded_orange ColorString
 
 ---@alias ThemeSettingType
 ---|"bool"
@@ -77,11 +77,11 @@
 ---@field middle integer background9[] middle value
 
 ---@class ThemeBoxBorder
----@field color core.ColorString
+---@field color ColorString
 ---@field width number Negative value means pixels rather than formspec coordinate units
 
 ---A function receives the raw config (bool settings are booleans), whichever config the caller holds.
----@alias ThemeColorValue core.ColorString|fun(config: ThemeConfig): core.ColorString
+---@alias ThemeColorValue ColorString|fun(config: ThemeConfig): ColorString
 
 ---@class ThemeHypertextTags
 ---@field global string|nil Color key applied as the `<global color=...>` tag
@@ -101,7 +101,7 @@
 ---@field background_color ThemeColorValue|nil
 ---@field list_bg string|(string|false)[]|nil Slot background texture(s) drawn behind every list, in slot order (looping; `false` skips a slot). nil = no background. Needs a translucent `list_colors[1]` (a warning is logged once otherwise)
 ---@field list_bg_hotbar string|nil Texture for the main inventory slots that are on the hotbar (the first N, N = the player's hotbar size); other slots use `list_bg`
----@field list_colors (core.ColorString|fun(config: ThemeConfig): core.ColorString)[]|nil listcolors[] entries, in order
+---@field list_colors (ColorString|fun(config: ThemeConfig): ColorString)[]|nil listcolors[] entries, in order
 ---@field colors table<string, ThemeColorValue>|nil Keys used by sbz_ui: text, button_text, box, field_bg and field_border (optional; see themed_field), highlight_bg, highlight_fg, title, mono. Other keys are free for other mods (see `get_theme_colors`)
 ---@field slot_icon_color ThemeColorValue|nil Tint for icons drawn above empty slots (see `icon_slot`); nil keeps the texture as is
 ---@field box_border ThemeBoxBorder|nil
@@ -115,7 +115,7 @@
 ---@field FONT string|nil
 ---@field HUE number|nil
 ---@field protocol_version integer|nil Only present when raw_config is false; 0 when unknown
----@field colors table<string, core.ColorString>|nil Only present when raw_config is false
+---@field colors table<string, ColorString>|nil Only present when raw_config is false
 ---@field raw ThemeConfig|nil Only present when raw_config is false: a copy of the values before bool settings became fragments
 
 ---@alias ThemeData table<string, ThemeDef>

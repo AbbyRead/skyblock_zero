@@ -16,7 +16,7 @@ local is_disabled = eq.is_disabled
 local slot_bag_list = eq.slot_bag_list
 local toggle_slot = eq.toggle_slot
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@param i integer
 ---@return boolean redraw
@@ -29,7 +29,7 @@ end
 local SLOT_COLUMN_MIN_W = 1.9 -- So that Open, On, Off and Empty columns are about as wide
 
 ---One slot with its button underneath ("Open" for storage, "On"/"Off" for utility).
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param location string
 ---@param i integer
 ---@return table widget
@@ -73,7 +73,7 @@ sbz_ui.register_page("equipment", {
 })
 
 ---Buttons for switching between Portable Storinators, labelled with their fill level.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@return table widget
 local function storinator_switcher(player)
     local inv = player:get_inventory()
@@ -104,7 +104,7 @@ local function storinator_switcher(player)
 end
 
 ---The contents of a worn storage item: `full_rows` complete rows plus a partial last row of `last_row` slots.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param contents string Inventory list name
 ---@param full_rows integer
 ---@param last_row integer

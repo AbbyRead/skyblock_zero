@@ -10,7 +10,7 @@ local icons = sbz_ui.icons
 local UNSELECTED_SCALE = 0.8 -- Size of a category button that is not the active one
 
 ---Clicking a tab button either displays the corresponding page or invokes an effect or state.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx flow.Context
 ---@param def ButtonDef
 ---@return boolean redraw
@@ -32,7 +32,7 @@ local function on_tab_click(player, ctx, def)
 end
 
 ---Clear Inventory button for players allowed to use it, sized like a tab button.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param style PerPlayerStyle
 ---@return table|nil widget nil when the player cannot clear their inventory
 local function clear_inventory_button(player, style)
@@ -48,7 +48,7 @@ end
 
 ---Buttons such as Crafting Grid, Equipment, Recipe Viewer, etc., followed by Clear Inventory
 ---for players allowed to use it.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@param style PerPlayerStyle
 ---@return table widget
@@ -89,7 +89,7 @@ local function tab_buttons(player, ctx, style)
 end
 
 ---Categories refers to the craftguide's item category buttons section
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@param style PerPlayerStyle
 ---@return table widget
@@ -285,7 +285,7 @@ local function status_row(ctx, style)
 end
 
 ---Search Control buttons appear below the craftguide items list
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@param style PerPlayerStyle
 ---@return table widget

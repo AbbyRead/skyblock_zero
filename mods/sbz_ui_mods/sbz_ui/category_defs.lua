@@ -4,7 +4,7 @@ local S = core.get_translator("sbz_ui")
 -- and rules (category_rules.lua), except "most" and "all", which item_filter.lua builds.
 -- `condition` decides per player whether the category button is shown at all.
 
----@param player core.PlayerRef
+---@param player PlayerRef
 local function in_creative(player)
     return core.is_creative_enabled(player:get_player_name())
 end

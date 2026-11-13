@@ -8,7 +8,7 @@
 
 An interface to use mod channels on client and server.
 ]]
----@class core.ModChannel
+---@class ModChannel
 local ModChannel = {}
 
 --[[

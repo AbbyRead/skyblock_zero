@@ -43,7 +43,7 @@ end
 ---@return string
 local function slot_list(i) return "equipment" .. i end
 
----@param stack core.ItemStack
+---@param stack ItemStack
 ---@return string? id
 local function get_bag_id(stack)
     local id = stack:get_meta():get_string(BAG_KEY)
@@ -75,26 +75,26 @@ local function each_slot(fn)
     for i = 1, EQUIPMENT_SLOTS do fn(slot_list(i), i) end
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@return string
 local function inv_name(player) return player:get_player_name() .. "_equipment" end
 
----@param player core.PlayerRef
----@return core.InvRef?
+---@param player PlayerRef
+---@return InvRef?
 local function get_equipment_inv(player)
     return core.get_inventory({ type = "detached", name = inv_name(player) })
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param i integer Slot number
----@return core.ItemStack
+---@return ItemStack
 local function get_equipment_stack(player, i)
     return get_equipment_inv(player):get_stack(slot_list(i), 1)
 end
 
 ---Registered definition of an equipment item. Unregistered items in the
 ---`bagslots` group (defined by other mods) count as storage.
----@param stack core.ItemStack
+---@param stack ItemStack
 ---@return EquipmentDef?
 local function equipment_def(stack)
     if stack:is_empty() then return nil end
@@ -105,21 +105,21 @@ local function equipment_def(stack)
     if slots then return { kind = "storage", capacity = slots } end
 end
 
----@param stack core.ItemStack
+---@param stack ItemStack
 ---@return integer? slots Capacity, or nil if the stack is not a storage item
 local function get_storage_slots(stack)
     local def = equipment_def(stack)
     return def and def.kind == "storage" and def.capacity or nil
 end
 
----@param stack core.ItemStack
+---@param stack ItemStack
 ---@return boolean
 local function is_disabled(stack)
     return stack:get_meta():get_string(DISABLED_KEY) == "1"
 end
 
 ---Contents list name of the storage item worn in slot `i`.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param i integer
 ---@return string? listname Nil if the slot holds no storage item with an id
 local function slot_bag_list(player, i)
@@ -132,8 +132,8 @@ end
 ---slot callbacks (and desync the inventory).
 ---@param def EquipmentDef?
 ---@param hook string
----@param player core.PlayerRef
----@param stack core.ItemStack
+---@param player PlayerRef
+---@param stack ItemStack
 ---@param info EquipmentInfo|number
 local function call_hook(def, hook, player, stack, info)
     local fn = def and def[hook]
@@ -143,9 +143,9 @@ local function call_hook(def, hook, player, stack, info)
 end
 
 ---Whether a slot takes the item: it must be equipment and its `can_equip` must agree.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param listname string
----@param stack core.ItemStack
+---@param stack ItemStack
 ---@return boolean
 local function slot_accepts(player, listname, stack)
     local def = equipment_def(stack)
@@ -159,7 +159,7 @@ local function slot_accepts(player, listname, stack)
 end
 
 ---Calls an equip/unequip hook for every worn, switched-on item.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param hook "on_equip"|"on_unequip"
 ---@param flag string Name of the EquipmentInfo flag to set
 local function apply_all(player, hook, flag)
@@ -175,11 +175,11 @@ local function apply_all(player, hook, flag)
 end
 
 ---Give a stack to the player, dropping it at their feet if main is full.
----@param player core.PlayerRef
----@param stack core.ItemStack
+---@param player PlayerRef
+---@param stack ItemStack
 local function return_to_player(player, stack)
     if stack:is_empty() then return end
-    ---@cast player core.PlayerRef
+    ---@cast player PlayerRef
     local left = player:get_inventory():add_item("main", stack)
     if not left:is_empty() then core.item_drop(left, player, player:get_pos()) end
 end
@@ -188,8 +188,8 @@ end
 
 ---Gives the storage item in slot `i` an id that no other worn item uses
 ---(copied or cloned items get a fresh one). Returns true if the stack changed.
----@param equipment_inv core.InvRef
----@param player_inv core.InvRef
+---@param equipment_inv InvRef
+---@param player_inv InvRef
 ---@param i integer
 ---@return boolean changed
 local function ensure_bag_id(equipment_inv, player_inv, i)
@@ -212,8 +212,8 @@ end
 
 ---Persists the stack in each equipment slot as `{[i] = stack string}`
 ---(keeping wear and meta), or clears the key when all slots are empty.
----@param player core.PlayerRef
----@param equipment_inv core.InvRef The player's "<name>_equipment" detached inventory
+---@param player PlayerRef
+---@param equipment_inv InvRef The player's "<name>_equipment" detached inventory
 local function save_equipment_metadata(player, equipment_inv)
     local items = {}
     each_slot(function(list, i)
@@ -224,7 +224,7 @@ local function save_equipment_metadata(player, equipment_inv)
 end
 
 ---Removes packed contents (and the label that goes with them) from a stack.
----@param stack core.ItemStack
+---@param stack ItemStack
 local function clear_packed(stack)
     local meta = stack:get_meta()
     meta:set_string(CONTENTS_KEY, "")
@@ -232,7 +232,7 @@ local function clear_packed(stack)
 end
 
 ---Reads packed contents from a stack.
----@param stack core.ItemStack
+---@param stack ItemStack
 ---@return string[]? items Item strings by slot ("" = empty)
 local function read_packed(stack)
     local data = stack:get_meta():get_string(CONTENTS_KEY)
@@ -246,8 +246,8 @@ end
 
 ---Packs the contents of a worn storage item into its stack meta so they
 ---travel with the item. Leaves the contents list alone.
----@param player core.PlayerRef
----@param stack core.ItemStack Modified in place
+---@param player PlayerRef
+---@param stack ItemStack Modified in place
 ---@return boolean ok False if the packed stack would be too large
 local function pack_contents(player, stack)
     local id = get_bag_id(stack)
@@ -279,8 +279,8 @@ end
 ---  * item arrived with packed contents (and has no live list): unpack them
 ---  * contents list size differs from the item's capacity: resize, returning
 ---    any overflow
----@param player core.PlayerRef
----@param equipment_inv core.InvRef
+---@param player PlayerRef
+---@param equipment_inv InvRef
 ---@param i integer Slot number
 ---@return boolean changed True if the slot's stack was removed or modified
 local function reconcile_slot(player, equipment_inv, i)
@@ -336,8 +336,8 @@ end
 
 ---Returns the contents of every bag list no worn item refers to, and removes
 ---those lists (left behind by crashes or removed items).
----@param player core.PlayerRef
----@param equipment_inv core.InvRef
+---@param player PlayerRef
+---@param equipment_inv InvRef
 local function sweep_orphan_bags(player, equipment_inv)
     local player_inv = player:get_inventory()
     local used = {}
@@ -357,8 +357,8 @@ end
 ---Restores equipment items into `equipment_inv` from saved metadata, then
 ---repairs any slot whose contents list disagrees with its item and returns
 ---orphaned contents.
----@param player core.PlayerRef
----@param equipment_inv core.InvRef The player's "<name>_equipment" detached inventory
+---@param player PlayerRef
+---@param equipment_inv InvRef The player's "<name>_equipment" detached inventory
 local function load_equipment_metadata(player, equipment_inv)
     local raw = player:get_meta():get(META_KEY)
     local items = raw and core.deserialize(raw) or {}
@@ -411,14 +411,14 @@ end
 
 ---Redraw the Equipment page if the player is looking at it, so slot buttons
 ---match their slot contents.
----@param player core.PlayerRef
+---@param player PlayerRef
 local function refresh_equipment_page(player)
     local ctx = sbz_ui.get_context(player)
     if ctx.page == "equipment" then sbz_ui.refresh(player) end
 end
 
 ---Switches a utility item on or off (state is kept in the stack's meta).
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param list string
 ---@return boolean redraw
 local function toggle_slot(player, list)
@@ -557,7 +557,7 @@ core.register_on_dieplayer(function(player)
     if dead[player_name] or not get_equipment_inv(player) then return end
     if core.settings:get_bool("sbz_ui_drop_equipment_on_death", false) then
         local pos = player:get_pos()
-        ---@cast player core.PlayerRef
+        ---@cast player PlayerRef
         for _, stack in ipairs(sbz_ui.collect_equipment(player)) do core.item_drop(stack, player, pos) end
     else
         apply_all(player, "on_unequip", "died")
@@ -590,9 +590,9 @@ core.register_globalstep(function(dtime)
     end
 end)
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param action "move"|"put"|"take"
----@param inventory core.InvRef
+---@param inventory InvRef
 ---@param info PlayerInventoryActionInfo
 core.register_allow_player_inventory_action(function(player, action, inventory, info)
     if action == "move" then

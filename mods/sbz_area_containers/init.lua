@@ -488,7 +488,7 @@ core.register_node("sbz_area_containers:room_container", {
         end
     end,
     on_punch = function(pos, node, puncher, pointed_thing)
-        local player = puncher and puncher:is_player() and puncher --[[@as core.PlayerRef]]
+        local player = puncher and puncher:is_player() and puncher --[[@as PlayerRef]]
         if not (player and player:get_player_control()["aux1"]) then
             core.node_punch(pos, node, puncher, pointed_thing)
             return

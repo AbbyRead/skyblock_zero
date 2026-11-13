@@ -7,7 +7,7 @@ Table form of a `ColorSpec`: each element ranges from 0..255.
 If `a` is absent, it defaults to 255.
 Example: `{a=255, r=0, g=255, b=0}`
 ]]
----@class core.ColorSpec.tablefmt
+---@class ColorSpec.tablefmt
 --[[
 Alpha channel, 0..255. Defaults to 255 if absent.
 ]]
@@ -28,7 +28,7 @@ Blue channel, 0..255.
 --[[
 Result of `core.colorspec_to_table`: all channels are always present.
 ]]
----@class core.ColorSpec.tablefmt.full: core.ColorSpec.tablefmt
+---@class ColorSpec.tablefmt.full: ColorSpec.tablefmt
 ---@field r int
 ---@field g int
 ---@field b int
@@ -38,7 +38,7 @@ Result of `core.colorspec_to_table`: all channels are always present.
 Named colors, equivalent to
 [CSS Color Module Level 4](https://www.w3.org/TR/css-color-4/#named-color).
 ]]
----@alias core.ColorString.CSSColors
+---@alias ColorString.CSSColors
 --- | "aliceblue"
 --- | "antiquewhite"
 --- | "aqua"
@@ -202,22 +202,22 @@ Named colors are also supported and are equivalent to
 To specify the value of the alpha channel, append `#A` or `#AA` to the end of
 the color name (e.g. `"darkgreen#08"`).
 ]]
----@alias core.ColorString
+---@alias ColorString
 --- | string
---- | core.ColorString.CSSColors
+--- | ColorString.CSSColors
 
 --[[
 Numerical form of a `ColorSpec`: the raw integer value of an ARGB8 quad.
 Example: `0xFF00FF00`
 ]]
----@alias core.ColorSpec.numberfmt int
+---@alias ColorSpec.numberfmt int
 
 --[[
 A ColorSpec specifies a 32-bit color. It can be written in table form
 (`{a=255, r=0, g=255, b=0}`), numerical form (`0xFF00FF00`, raw ARGB8) or
 string form (a ColorString, e.g. `"green"`).
 ]]
----@alias core.ColorSpec
---- | core.ColorSpec.tablefmt
---- | core.ColorString
---- | core.ColorSpec.numberfmt
+---@alias ColorSpec
+--- | ColorSpec.tablefmt
+--- | ColorString
+--- | ColorSpec.numberfmt

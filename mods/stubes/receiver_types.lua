@@ -1,9 +1,9 @@
 --- Used for compatibility with different kinds of receivers
 --- see stube.register_receiver_type
 ---@class stube.ReceiverTypeDef
----@field is_receiver fun(node: core.Node.get): boolean
----@field can_connect_to_receiver fun(node: core.Node.get, tube_dir: integer, as_output: boolean): boolean as_output means if the receiver is an output
----@field receive_item fun(item: stube.TubedItem, from_pos: ivec, pos: ivec, node: core.Node.get, dir: integer):boolean Returns if it should delete the item from itself. Otherwise it can change item.stack. If it's nil or empty, it's the callers job to destroy that tubed item. from_pos may be the same as `pos`, from_pos is only used in things like pipeworks
+---@field is_receiver fun(node: Node.get): boolean
+---@field can_connect_to_receiver fun(node: Node.get, tube_dir: integer, as_output: boolean): boolean as_output means if the receiver is an output
+---@field receive_item fun(item: stube.TubedItem, from_pos: ivec, pos: ivec, node: Node.get, dir: integer):boolean Returns if it should delete the item from itself. Otherwise it can change item.stack. If it's nil or empty, it's the callers job to destroy that tubed item. from_pos may be the same as `pos`, from_pos is only used in things like pipeworks
 ---@field edit_node_def (fun(name: string, def: table):nil)? Example: Lets say you want to make STubes receive items from pipeworks, you would add relevant functions to the definition (so def.tube = {...}), `name` MAY NOT BE A VALID NODE NAME
 
 stube.registered_receiver_types = {} ---@type stube.ReceiverTypeDef[]
@@ -15,7 +15,7 @@ function stube.register_receiver_type(def)
 end
 
 --- Checks if something is a receiver AND if it can connect to it
----@param node core.Node.get
+---@param node Node.get
 ---@param dir integer
 ---@param as_output boolean **If receiver is being connected as output.** Some mods have different rules for connection if something is an input vs an output, if that makes sense.
 function stube.can_connect_to_receiver(node, dir, as_output)
@@ -26,7 +26,7 @@ function stube.can_connect_to_receiver(node, dir, as_output)
 end
 
 --- Checks if a given node is a receiver, does not check if it can actually insert from a direction (if that makes sense, if not make a GH issue)
----@param node core.Node.get
+---@param node Node.get
 function stube.is_receiver(node)
     for _, def in pairs(stube.registered_receiver_types) do
         if def.is_receiver(node) then return true end
@@ -42,7 +42,7 @@ end
 ---@param item stube.TubedItem
 ---@param from_pos vector
 ---@param pos vector
----@param node core.Node.get
+---@param node Node.get
 ---@param dir integer
 function stube.send_item(item, from_pos, pos, node, dir)
     for _, def in pairs(stube.registered_receiver_types) do

@@ -14,7 +14,7 @@
     * must be called during mod load time
 ]]
 ---@nodiscard
----@return core.StorageRef
+---@return StorageRef
 function core.get_mod_storage() end
 
 -- ------------------------------- StorageRef ------------------------------- --
@@ -34,7 +34,7 @@ to restrictions of JSON.
 * All methods in MetaDataRef
 
 ]]
----@class core.StorageRef : core.MetaDataRef
+---@class StorageRef : MetaDataRef
 local StorageRef = {}
 
 --[[
@@ -42,7 +42,7 @@ local StorageRef = {}
     * Returns `nil` when the MetaData is inexistent.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.storage.keys
+---@param key MetadataTable.fields.storage.keys
 ---@return boolean?
 function StorageRef:contains(key) end
 
@@ -51,7 +51,7 @@ function StorageRef:contains(key) end
     * Returns `nil` otherwise.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.storage.keys
+---@param key MetadataTable.fields.storage.keys
 ---@return string? value
 function StorageRef:get(key) end
 
@@ -59,7 +59,7 @@ function StorageRef:get(key) end
 * `set_string(key, value)`: Set the string `value` at `key`.
     * Value of `""` will delete the key.
 ]]
----@param key core.MetadataTable.fields.storage.keys
+---@param key MetadataTable.fields.storage.keys
 ---@param value string
 function StorageRef:set_string(key, value) end
 
@@ -68,7 +68,7 @@ function StorageRef:set_string(key, value) end
     * Value of `""` will delete the key.
 ]]
 ---@deprecated
----@param key core.MetadataTable.fields.storage.keys.integer
+---@param key MetadataTable.fields.storage.keys.integer
 ---@param value int
 function StorageRef:set_string(key, value) end
 
@@ -77,7 +77,7 @@ function StorageRef:set_string(key, value) end
     * Value of `""` will delete the key.
 ]]
 ---@deprecated
----@param key core.MetadataTable.fields.storage.keys.number
+---@param key MetadataTable.fields.storage.keys.number
 ---@param value number
 function StorageRef:set_string(key, value) end
 
@@ -85,7 +85,7 @@ function StorageRef:set_string(key, value) end
 * `get_string(key)`: Returns a string value at `key` or `""` if not present
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.storage.keys
+---@param key MetadataTable.fields.storage.keys
 ---@return string value
 function StorageRef:get_string(key) end
 
@@ -97,7 +97,7 @@ function StorageRef:get_string(key) end
       rely on this behavior to ensure portability of your code
     * The value will be converted into a string when stored.
 ]]
----@param key core.MetadataTable.fields.storage.keys.integer
+---@param key MetadataTable.fields.storage.keys.integer
 ---@param value int
 function StorageRef:set_int(key, value) end
 
@@ -107,7 +107,7 @@ function StorageRef:set_int(key, value) end
     * Returns `0` if key not present.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.storage.keys.integer
+---@param key MetadataTable.fields.storage.keys.integer
 ---@return int value
 function StorageRef:get_int(key) end
 
@@ -116,7 +116,7 @@ function StorageRef:get_int(key) end
     * Store a number (a 64-bit floating-point number) exactly.
     * The value will be converted into a string when stored.
 ]]
----@param key core.MetadataTable.fields.storage.keys.number
+---@param key MetadataTable.fields.storage.keys.number
 ---@param value number
 function StorageRef:set_float(key, value) end
 
@@ -126,14 +126,14 @@ function StorageRef:set_float(key, value) end
     * Returns `0` if key not present.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.storage.keys.number
+---@param key MetadataTable.fields.storage.keys.number
 ---@return number value
 function StorageRef:get_float(key) end
 
 --[[
 * `get_keys()`: returns a list of all keys in the metadata.
 ]]
----@return core.MetadataTable.fields.storage.keys[] keys
+---@return MetadataTable.fields.storage.keys[] keys
 function StorageRef:get_keys() end
 
 --[[
@@ -145,7 +145,7 @@ function StorageRef:get_keys() end
     * Item table values the `inventory` field may also be itemstrings
     * Returns `true` on success
 ]]
----@param data core.MetadataTable.storage?
+---@param data MetadataTable.storage?
 ---@return boolean?
 function StorageRef:from_table(data) end
 
@@ -154,5 +154,5 @@ function StorageRef:from_table(data) end
     * Returns a metadata table (see `MetaDataRef` docs) or `nil` on failure.
 ]]
 ---@nodiscard
----@return core.MetadataTable.storage
+---@return MetadataTable.storage
 function StorageRef:to_table() end

@@ -12,7 +12,7 @@ is. Keys are group names, values are integer ratings in range [-32767, 32767].
 Special groups marked with `(*)` in the docs have no engine functionality;
 their implementation is left up to games.
 ]]
----@class core.Groups.item : {[string]:int}
+---@class Groups.item : {[string]:int}
 --[[
 `(*)` Special group for inventory mods to indicate that the item should be hidden in item lists.
 ]]
@@ -31,7 +31,7 @@ Values for the `attached_node` group:
 * `3`: always attached to the node below.
 * `4`: always attached to the node above.
 ]]
----@alias core.Groups.special.attached_node
+---@alias Groups.special.attached_node
 --- | 0
 --- | 1
 --- | 2
@@ -45,7 +45,7 @@ Values for the `dig_immediate` group:
 * `2`: the node always gets the digging time 0.5 seconds (rail, sign)
 * `3`: the node always gets the digging time 0 seconds (torch)
 ]]
----@alias core.Groups.special.dig_immediate
+---@alias Groups.special.dig_immediate
 --- | 0
 --- | 1
 --- | 2
@@ -55,7 +55,7 @@ Values for the `dig_immediate` group:
 --[[
 Values for the `disable_jump` group: nonzero enables.
 ]]
----@alias core.Groups.special.disable_jump
+---@alias Groups.special.disable_jump
 --- | 0
 --- | 1
 --- | integer
@@ -63,7 +63,7 @@ Values for the `disable_jump` group: nonzero enables.
 --[[
 Values for the `disable_descend` group: nonzero enables.
 ]]
----@alias core.Groups.special.disable_descend
+---@alias Groups.special.disable_descend
 --- | 0
 --- | 1
 --- | integer
@@ -71,7 +71,7 @@ Values for the `disable_descend` group: nonzero enables.
 --[[
 Values for the `falling_node` group: nonzero enables.
 ]]
----@alias core.Groups.special.falling_node
+---@alias Groups.special.falling_node
 --- | 0
 --- | 1
 --- | integer
@@ -79,7 +79,7 @@ Values for the `falling_node` group: nonzero enables.
 --[[
 Values for the `float` group: nonzero enables.
 ]]
----@alias core.Groups.special.float
+---@alias Groups.special.float
 --- | 0
 --- | 1
 --- | integer
@@ -88,12 +88,12 @@ Values for the `float` group: nonzero enables.
 Group table of a node. Inherits the item groups.
 Fields marked with an asterisk in the docs have no engine functionality.
 ]]
----@class core.Groups.node : core.Groups.item
+---@class Groups.node : Groups.item
 --[[
 The node is 'attached' to a neighboring node. It checks whether the node it
 is attached to is walkable. If it isn't, the node will drop as an item.
 ]]
----@field attached_node core.Groups.special.attached_node?
+---@field attached_node Groups.special.attached_node?
 --[[
 Value is bounce speed in percent. If positive, jump/sneak on floor impact
 will increase/decrease bounce height. A negative value is the same
@@ -107,18 +107,18 @@ Makes nodes of raillike drawtype with the same group value connect to each other
 --[[
 Player can always pick up the node without reducing tool wear.
 ]]
----@field dig_immediate core.Groups.special.dig_immediate?
+---@field dig_immediate Groups.special.dig_immediate?
 --[[
 Player (and possibly other things) cannot jump from the node or if their
 feet are in the node. Not supported for `new_move = false`.
 ]]
----@field disable_jump core.Groups.special.disable_jump?
+---@field disable_jump Groups.special.disable_jump?
 --[[
 Player (and possibly other things) cannot *actively* descend in the node
 using Sneak or Aux1 key (for liquids and climbable nodes only). Not supported
 for `new_move = false`.
 ]]
----@field disable_descend core.Groups.special.disable_descend?
+---@field disable_descend Groups.special.disable_descend?
 --[[
 Modifies the fall damage suffered when hitting the top of this node. There
 is also an armor group with the same name. The final player damage is:
@@ -131,13 +131,13 @@ Negative damage values are discarded as no damage.
 --[[
 If there is no walkable block under the node it will fall.
 ]]
----@field falling_node core.Groups.special.falling_node?
+---@field falling_node Groups.special.falling_node?
 --[[
 The node will not fall through liquids (`liquidtype ~= "none"`).
 A liquid source with `groups = {falling_node = 1, float = 1}` will fall
 through flowing liquids.
 ]]
----@field float core.Groups.special.float?
+---@field float Groups.special.float?
 --[[
 Can be used to give an additional sense of progression in the game.
 A larger level will cause e.g. a weapon of a lower level to make much less
@@ -156,7 +156,7 @@ Players and items will slide on the node. Slipperiness rises steadily with the v
 --[[
 Values for the `disable_repair` group: nonzero enables.
 ]]
----@alias core.Groups.special.disable_repair
+---@alias Groups.special.disable_repair
 --- | 0
 --- | 1
 --- | integer
@@ -164,18 +164,18 @@ Values for the `disable_repair` group: nonzero enables.
 --[[
 Group table of a tool. Inherits the item groups.
 ]]
----@class core.Groups.tool : core.Groups.item
+---@class Groups.tool : Groups.item
 --[[
 If set to 1 for a tool, it cannot be repaired using the `"toolrepair"` crafting recipe.
 ]]
----@field disable_repair core.Groups.special.disable_repair?
+---@field disable_repair Groups.special.disable_repair?
 
 -- ------------------------------ Groups.armor ------------------------------ --
 
 --[[
 Values for the `immortal` group: nonzero enables.
 ]]
----@alias core.Groups.special.immortal
+---@alias Groups.special.immortal
 --- | 0
 --- | 1
 --- | integer
@@ -183,7 +183,7 @@ Values for the `immortal` group: nonzero enables.
 --[[
 Values for the `punch_operable` group: nonzero enables.
 ]]
----@alias core.Groups.special.punch_operable
+---@alias Groups.special.punch_operable
 --- | 0
 --- | 1
 --- | integer
@@ -192,17 +192,17 @@ Values for the `punch_operable` group: nonzero enables.
 `ObjectRef` armor groups. Keys are group names (usually damage groups such as
 `fleshy`), values are integer ratings.
 ]]
----@class core.Groups.armor : {[string]:int}
+---@class Groups.armor : {[string]:int}
 --[[
 Skips all damage and breath handling for an object. This group will also hide
 the integrated HUD status bars for players. It is automatically set to all
 players when damage is disabled on the server and cannot be reset (subject to
 change).
 ]]
----@field immortal core.Groups.special.immortal?
+---@field immortal Groups.special.immortal?
 --[[
 Modifies the fall damage suffered by players when they hit the ground.
-Analogous to the node group with the same name; see `core.Groups.node` for
+Analogous to the node group with the same name; see `Groups.node` for
 the exact calculation.
 ]]
 ---@field fall_damage_add_percent int?
@@ -211,4 +211,4 @@ For entities: disables the regular damage mechanism for players punching it
 by hand or a non-tool item, so that it can do something else than take
 damage.
 ]]
----@field punch_operable core.Groups.special.punch_operable?
+---@field punch_operable Groups.special.punch_operable?

@@ -27,7 +27,7 @@ end
 
 ---Applies the player's current theme. The inventory form bakes theme-dependent
 ---widgets in when built (icon tints, panels, slot textures), so it is rebuilt too.
----@param player core.PlayerRef
+---@param player PlayerRef
 local function apply_theme(player)
     sbz_ui.update_theme(player)
     sbz_ui.refresh(player)
@@ -35,7 +35,7 @@ end
 
 ---Validates the config values currently held by the form and stores the ones
 ---that changed. Nothing is written or rebuilt when nothing changed.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx table
 ---@return boolean redraw
 local function apply_config(player, ctx)
@@ -67,7 +67,7 @@ local function apply_config(player, ctx)
     return changed or failed
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx table
 ---@return boolean redraw
 local function reset_config(player, ctx)
@@ -174,7 +174,7 @@ end
 ---Themes screen: fixed-width theme list on the left; on the right the config panel,
 ---generated from the selected theme's `settings` schema, above a live preview that
 ---takes the remaining height.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx table
 ---@return table widget
 local function build_themes_screen(player, ctx)

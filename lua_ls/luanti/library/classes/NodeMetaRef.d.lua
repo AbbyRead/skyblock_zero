@@ -15,7 +15,7 @@ Can be obtained via `core.get_meta(pos)`.
 All methods in `MetaDataRef` are available (see there for the semantics of
 `from_table`/`to_table` and the `${k}` deprecation note).
 ]]
----@class core.NodeMetaRef : core.MetaDataRef
+---@class NodeMetaRef : MetaDataRef
 local NodeMetaRef = {}
 
 --[[
@@ -23,7 +23,7 @@ local NodeMetaRef = {}
     * Returns `nil` when the MetaData is inexistent.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.node.keys
+---@param key MetadataTable.fields.node.keys
 ---@return boolean?
 function NodeMetaRef:contains(key) end
 
@@ -32,7 +32,7 @@ function NodeMetaRef:contains(key) end
     * Returns `nil` otherwise.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.node.keys
+---@param key MetadataTable.fields.node.keys
 ---@return string? value
 function NodeMetaRef:get(key) end
 
@@ -40,7 +40,7 @@ function NodeMetaRef:get(key) end
 * `set_string(key, value)`: Set the string `value` at `key`.
     * Value of `""` will delete the key.
 ]]
----@param key core.MetadataTable.fields.node.keys
+---@param key MetadataTable.fields.node.keys
 ---@param value string
 function NodeMetaRef:set_string(key, value) end
 
@@ -49,7 +49,7 @@ function NodeMetaRef:set_string(key, value) end
     * Value of `""` will delete the key.
 ]]
 ---@deprecated
----@param key core.MetadataTable.fields.node.keys.integer
+---@param key MetadataTable.fields.node.keys.integer
 ---@param value int
 function NodeMetaRef:set_string(key, value) end
 
@@ -58,7 +58,7 @@ function NodeMetaRef:set_string(key, value) end
     * Value of `""` will delete the key.
 ]]
 ---@deprecated
----@param key core.MetadataTable.fields.node.keys.number
+---@param key MetadataTable.fields.node.keys.number
 ---@param value number
 function NodeMetaRef:set_string(key, value) end
 
@@ -66,7 +66,7 @@ function NodeMetaRef:set_string(key, value) end
 * `get_string(key)`: Returns a string value at `key` or `""` if not present
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.node.keys
+---@param key MetadataTable.fields.node.keys
 ---@return string value
 function NodeMetaRef:get_string(key) end
 
@@ -78,7 +78,7 @@ function NodeMetaRef:get_string(key) end
       rely on this behavior to ensure portability of your code
     * The value will be converted into a string when stored.
 ]]
----@param key core.MetadataTable.fields.node.keys.integer
+---@param key MetadataTable.fields.node.keys.integer
 ---@param value int
 function NodeMetaRef:set_int(key, value) end
 
@@ -88,7 +88,7 @@ function NodeMetaRef:set_int(key, value) end
     * Returns `0` if key not present.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.node.keys.integer
+---@param key MetadataTable.fields.node.keys.integer
 ---@return int value
 function NodeMetaRef:get_int(key) end
 
@@ -97,7 +97,7 @@ function NodeMetaRef:get_int(key) end
     * Store a number (a 64-bit floating-point number) exactly.
     * The value will be converted into a string when stored.
 ]]
----@param key core.MetadataTable.fields.node.keys.number
+---@param key MetadataTable.fields.node.keys.number
 ---@param value number
 function NodeMetaRef:set_float(key, value) end
 
@@ -107,7 +107,7 @@ function NodeMetaRef:set_float(key, value) end
     * Returns `0` if key not present.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.node.keys.number
+---@param key MetadataTable.fields.node.keys.number
 ---@return number value
 function NodeMetaRef:get_float(key) end
 
@@ -115,7 +115,7 @@ function NodeMetaRef:get_float(key) end
 * `get_keys()`: returns a list of all keys in the metadata.
 ]]
 ---@nodiscard
----@return core.MetadataTable.fields.node.keys[] keys
+---@return MetadataTable.fields.node.keys[] keys
 function NodeMetaRef:get_keys() end
 
 --[[
@@ -127,7 +127,7 @@ function NodeMetaRef:get_keys() end
     * Item table values the `inventory` field may also be itemstrings
     * Returns `true` on success
 ]]
----@param data core.MetadataTable.node.set?
+---@param data MetadataTable.node.set?
 ---@return boolean?
 function NodeMetaRef:from_table(data) end
 
@@ -136,7 +136,7 @@ function NodeMetaRef:from_table(data) end
     * Returns a metadata table (see `MetaDataRef` docs) or `nil` on failure.
 ]]
 ---@nodiscard
----@return core.MetadataTable.node.get
+---@return MetadataTable.node.get
 function NodeMetaRef:to_table() end
 
 
@@ -144,7 +144,7 @@ function NodeMetaRef:to_table() end
 * `get_inventory()`: returns `InvRef`
 ]]
 ---@nodiscard
----@return core.InvRef
+---@return InvRef
 function NodeMetaRef:get_inventory() end
 
 --[[
@@ -154,5 +154,5 @@ function NodeMetaRef:get_inventory() end
   meaning it's best to call this when initializing all other meta (e.g.
   `on_construct`).
 ]]
----@param fields OneOrMany<core.MetadataTable.fields.node.keys>
+---@param fields OneOrMany<MetadataTable.fields.node.keys>
 function NodeMetaRef:mark_as_private(fields) end

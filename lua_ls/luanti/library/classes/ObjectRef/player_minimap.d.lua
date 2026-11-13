@@ -12,7 +12,7 @@ Minimap mode type:
 * `texture`: Texture to be displayed instead of terrain map (centered around
   0,0 and can be scaled). Texture size is limited to 512 x 512 pixels.
 ]]
----@alias core.PlayerMinimapMode.type
+---@alias PlayerMinimapMode.type
 --- | "off"
 --- | "surface"
 --- | "radar"
@@ -21,11 +21,11 @@ Minimap mode type:
 --[[
 A single minimap mode, as passed to `PlayerRef:set_minimap_modes`.
 ]]
----@class core.PlayerMinimapMode
+---@class PlayerMinimapMode
 --[[
 Mode type.
 ]]
----@field type core.PlayerMinimapMode.type
+---@field type PlayerMinimapMode.type
 --[[
 Optional label to display on minimap mode toggle.
 The translation must be handled within the mod.
@@ -39,7 +39,7 @@ minimap.
 --[[
 Only for `"texture"` type: name of the texture to display.
 ]]
----@field texture core.Texture?
+---@field texture Texture?
 --[[
 Only for `"texture"` type: scale of the texture map in nodes per pixel (e.g. a
 `scale` of 2 means each pixel represents a 2x2 nodes square).
@@ -48,7 +48,7 @@ Only for `"texture"` type: scale of the texture map in nodes per pixel (e.g. a
 
 -- ---------------------------- PlayerRef methods --------------------------- --
 
----@class core.PlayerRef
+---@class PlayerRef
 local PlayerRef
 
 --[[
@@ -74,6 +74,6 @@ local PlayerRef
     * `selected_mode` is the mode index to be selected after modes have been changed
     (0 is the first mode).
 ]]
----@param modes core.PlayerMinimapMode[]
+---@param modes PlayerMinimapMode[]
 ---@param selected_mode int
 function PlayerRef:set_minimap_modes(modes, selected_mode) end

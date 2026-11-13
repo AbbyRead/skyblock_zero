@@ -110,7 +110,7 @@
 --[[
 Values of `3d_mode`: the 3D output method. `"none"` disables 3D output.
 ]]
----@alias core.LuantiSettings.enums.3d_mode
+---@alias LuantiSettings.enums.3d_mode
 --- | "none"
 --- | "anaglyph"
 --- | "interlaced"
@@ -131,7 +131,7 @@ Values of `3d_mode`: the 3D output method. `"none"` disables 3D output.
 [client]
 (3D mode) none none,anaglyph,interlaced,topbottom,sidebyside,crossview
 ]]
----@field ["3d_mode"] core.LuantiSettings.enums.3d_mode?
+---@field ["3d_mode"] LuantiSettings.enums.3d_mode?
 --[[
 #    Strength of 3D mode parallax.
 [client]
@@ -191,7 +191,7 @@ Values of `3d_mode`: the 3D output method. `"none"` disables 3D output.
 --[[
 Values of `screenshot_format`: the image format of screenshots.
 ]]
----@alias core.LuantiSettings.enums.screenshot_format
+---@alias LuantiSettings.enums.screenshot_format
 --- | "png"
 --- | "jpg"
 
@@ -204,7 +204,7 @@ Values of `screenshot_format`: the image format of screenshots.
 [client]
 (Screenshot folder) screenshots
 ]]
----@field screenshot_path core.LuantiSettings.path?
+---@field screenshot_path LuantiSettings.path?
 --[[
 #    Format of screenshots.
 #
@@ -212,7 +212,7 @@ Values of `screenshot_format`: the image format of screenshots.
 [client]
 (Screenshot format) png png,jpg
 ]]
----@field screenshot_format core.LuantiSettings.enums.screenshot_format?
+---@field screenshot_format LuantiSettings.enums.screenshot_format?
 --[[
 #    Screenshot quality. Only used for JPEG format.
 #    1 means worst quality; 100 means best quality.
@@ -230,7 +230,7 @@ Values of `screenshot_format`: the image format of screenshots.
 Values of `node_highlighting`: how the selected node or object is highlighted
 (`"box"` for a selection box, `"halo"` for a halo).
 ]]
----@alias core.LuantiSettings.enums.node_highlighting
+---@alias LuantiSettings.enums.node_highlighting
 --- | "box"
 --- | "halo"
 --- | "none"
@@ -241,7 +241,7 @@ Values of `node_highlighting`: how the selected node or object is highlighted
 [client]
 (Node highlighting) box box,halo,none
 ]]
----@field node_highlighting core.LuantiSettings.enums.node_highlighting?
+---@field node_highlighting LuantiSettings.enums.node_highlighting?
 --[[
 #    Show entity selection boxes
 #    A restart is required after changing this.
@@ -356,7 +356,7 @@ Values of `node_highlighting`: how the selected node or object is highlighted
 --[[
 Values of `antialiasing`: the antialiasing method (`"none"` disables it).
 ]]
----@alias core.LuantiSettings.enums.antialiasing
+---@alias LuantiSettings.enums.antialiasing
 --- | "none"
 --- | "fsaa"
 --- | "fxaa"
@@ -386,12 +386,12 @@ Values of `antialiasing`: the antialiasing method (`"none"` disables it).
 [client]
 (Antialiasing method) none none,fsaa,fxaa,ssaa
 ]]
----@field antialiasing core.LuantiSettings.enums.antialiasing?
+---@field antialiasing LuantiSettings.enums.antialiasing?
 
 --[[
 Values of `fsaa`: the size of the sampling grid, e.g. `"2"` takes 2x2 = 4 samples.
 ]]
----@alias core.LuantiSettings.enums.fsaa
+---@alias LuantiSettings.enums.fsaa
 --- | "2"
 --- | "4"
 --- | "8"
@@ -404,7 +404,7 @@ Values of `fsaa`: the size of the sampling grid, e.g. `"2"` takes 2x2 = 4 sample
 [client]
 (Anti-aliasing scale) 2 2,4,8,16
 ]]
----@field fsaa core.LuantiSettings.enums.fsaa?
+---@field fsaa LuantiSettings.enums.fsaa?
 
 -- --------- [Graphics and Audio] [*Graphics] [**Occlusion Culling] --------- --
 
@@ -412,7 +412,7 @@ Values of `fsaa`: the size of the sampling grid, e.g. `"2"` takes 2x2 = 4 sample
 Values of `occlusion_culler`: `"bfs"` is the newer breadth-first-search algorithm
 with side culling, `"loops"` is the legacy algorithm with nested loops.
 ]]
----@alias core.LuantiSettings.enums.occlusion_culler
+---@alias LuantiSettings.enums.occlusion_culler
 --- | "bfs"
 --- | "loops"
 
@@ -430,7 +430,7 @@ Occlusion culling settings.
 [client]
 (Occlusion Culler) bfs bfs,loops
 ]]
----@field occlusion_culler core.LuantiSettings.enums.occlusion_culler?
+---@field occlusion_culler LuantiSettings.enums.occlusion_culler?
 --[[
 #    Use raytraced occlusion culling in the new culler.
 #	 This flag enables use of raytraced occlusion culling test for
@@ -446,7 +446,7 @@ Occlusion culling settings.
 Values of `leaves_style`: `"fancy"` shows all faces, `"simple"` only outer faces,
 `"opaque"` disables transparency.
 ]]
----@alias core.LuantiSettings.enums.leaves_style
+---@alias LuantiSettings.enums.leaves_style
 --- | "fancy"
 --- | "simple"
 --- | "opaque"
@@ -469,7 +469,7 @@ General visual effect settings.
 [client]
 (Leaves style) fancy fancy,simple,opaque
 ]]
----@field leaves_style core.LuantiSettings.enums.leaves_style?
+---@field leaves_style LuantiSettings.enums.leaves_style?
 --[[
 #    Connects glass if supported by node.
 [client]
@@ -601,7 +601,7 @@ Dynamic shadow (shadow mapping) settings.
 --[[
 Values of `shadow_filters`: the shadow filtering quality (soft shadow method).
 ]]
----@alias core.LuantiSettings.enums.shadow_filters
+---@alias LuantiSettings.enums.shadow_filters
 --- | "0"
 --- | "1"
 --- | "2"
@@ -616,7 +616,7 @@ Values of `shadow_filters`: the shadow filtering quality (soft shadow method).
 [client]
 (Shadow filter quality) 1 0,1,2
 ]]
----@field shadow_filters core.LuantiSettings.enums.shadow_filters?
+---@field shadow_filters LuantiSettings.enums.shadow_filters?
 --[[
 #    Enable colored shadows for transculent nodes.
 #    This is expensive.
@@ -779,7 +779,7 @@ Audio settings.
 --[[
 Values of `language`: locale codes of supported translations.
 ]]
----@alias core.LuantiSettings.enums.language
+---@alias LuantiSettings.enums.language
 --- | "be"
 --- | "bg"
 --- | "ca"
@@ -836,7 +836,7 @@ General user interface settings.
 [client]
 (Language) ,be,bg,ca,cs,da,de,el,en,eo,es,et,eu,fi,fr,gd,gl,hu,id,it,ja,jbo,kk,ko,lt,lv,ms,nb,nl,nn,pl,pt,pt_BR,ro,ru,sk,sl,sr_Cyrl,sr_Latn,sv,sw,tr,uk,vi,zh_CN,zh_TW
 ]]
----@field language core.LuantiSettings.enums.language?
+---@field language LuantiSettings.enums.language?
 
 -- ------------- [Graphics and Audio] [*User Interface] [**GUI] ------------- --
 

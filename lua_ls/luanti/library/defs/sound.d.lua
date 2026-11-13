@@ -8,7 +8,7 @@ pitch and fade. `gain`, `pitch` and `fade` are optional and default to `1.0`,
 `1.0` and `0.0`. Only Ogg Vorbis files are supported; positional sounds need
 single-channel (mono) files.
 ]]
----@class core.SimpleSoundSpec.tablefmt
+---@class SimpleSoundSpec.tablefmt
 --[[
 Sound-group name. If `""`, no sound is played. A sound group is the set of
 all sound files named `<sound-group name>[.<single digit>].ogg`; one of them
@@ -38,22 +38,22 @@ If > `0.0`, the sound is faded in, with this value in gain per second, until `ga
 String form of a `SimpleSoundSpec`: just the sound name, or the empty string
 for no sound.
 ]]
----@alias core.SimpleSoundSpec.stringfmt string
+---@alias SimpleSoundSpec.stringfmt string
 
 --[[
 Specifies a sound name, gain (=volume), pitch and fade. Either a string (the
 sound name, `""` for no sound) or a table. An empty table `{}` also plays no
 sound.
 ]]
----@alias core.SimpleSoundSpec
---- | core.SimpleSoundSpec.tablefmt
---- | core.SimpleSoundSpec.stringfmt
+---@alias SimpleSoundSpec
+--- | SimpleSoundSpec.tablefmt
+--- | SimpleSoundSpec.stringfmt
 
 --[[
 Sound parameter table: specifies how a sound is played. Only one of `pos` /
 `object` and only one of `to_player` / `exclude_player` can be used.
 ]]
----@class core.SoundParameter
+---@class SoundParameter
 --[[
 Scales the gain specified in the `SimpleSoundSpec`.
 ]]
@@ -85,7 +85,7 @@ Play the sound at a position. Can't be used together with `object`.
 --[[
 Attach the sound to an object. Can't be used together with `pos`.
 ]]
----@field object core.ObjectRef?
+---@field object ObjectRef?
 --[[
 Only play for this player. Can't be used together with `exclude_player`.
 ]]

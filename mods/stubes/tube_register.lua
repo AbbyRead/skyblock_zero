@@ -2,8 +2,8 @@
 ---@class stube.TubeDef
 ---@field textures table
 ---@field speed number The amount of time between updates, lower is faster
----@field should_update fun(tube_hpos:integer, tube_state:stube.TubeState, node:core.Node.get):boolean
----@field get_next_pos_and_node fun(tube_hpos:integer, tube_state:stube.TubeState, dir:integer):vector, core.Node.get
+---@field should_update fun(tube_hpos:integer, tube_state:stube.TubeState, node:Node.get):boolean
+---@field get_next_pos_and_node fun(tube_hpos:integer, tube_state:stube.TubeState, dir:integer):vector, Node.get
 
 ---@type {[string]: stube.TubeDef }
 stube.registered_tubes = {}

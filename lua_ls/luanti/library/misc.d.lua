@@ -48,17 +48,17 @@ Passing floats are unspecified and may break.
 --[[
 Full absolute path to a file or directory.
 ]]
----@alias core.Path string
+---@alias Path string
 
 --[[
 Partial path or filename corresponding to a file within the current mod.
 ]]
----@alias core.ModAsset string
+---@alias ModAsset string
 
 --[[
 Serializable types
 ]]
----@alias core.Serializable nil|boolean|number|string|table
+---@alias Serializable nil|boolean|number|string|table
 
 --[[
 Helper type: `T` or a list of `T`

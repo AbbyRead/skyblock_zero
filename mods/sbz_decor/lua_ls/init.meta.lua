@@ -2,11 +2,11 @@
 
 ---`on_place` extension for ladders
 ---@alias LadderPlaceCallback fun(
----    itemstack: core.ItemStack,
----    placer: core.ObjectRef?,
----    pointed_thing: core.PointedThing,
+---    itemstack: ItemStack,
+---    placer: ObjectRef?,
+---    pointed_thing: PointedThing,
 ---    recursed?: integer) -- added
----    :core.ItemStack?
+---    :ItemStack?
 
----@class LadderDef: core.NodeDef
+---@class LadderDef: NodeDef
 ---@field on_place LadderPlaceCallback

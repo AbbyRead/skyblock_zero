@@ -14,7 +14,7 @@ Like with cooking recipes, the engine does not do anything specific with
 fuel recipes and it's up to games and mods to use them by retrieving
 them via `core.get_craft_result`.
 ]]
----@class core.CraftingRecipeDef.fuel
+---@class CraftingRecipeDef.fuel
 --[[
 * `type = "fuel"`: Mandatory
 ]]
@@ -22,7 +22,7 @@ them via `core.get_craft_result`.
 --[[
 * `recipe`: Itemname of the item to be used as fuel
 ]]
----@field recipe core.Item.namelike
+---@field recipe Item.namelike
 --[[
 * `burntime`: (optional) Burning time this item provides, in seconds.
               A floating-point number. (default: 1.0)
@@ -51,4 +51,4 @@ long.
 
 Mods that utilize fuels need to implement replacements on their own
 ]]
----@field replacements  [core.Item.namelike, core.Item.name][]?
+---@field replacements  [Item.namelike, Item.name][]?

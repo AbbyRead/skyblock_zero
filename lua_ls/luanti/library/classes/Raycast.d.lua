@@ -23,8 +23,8 @@
 ---@param pos2 vector
 ---@param objects false
 ---@param liquids boolean?
----@param pointabilities core.ItemDef.pointabilities?
----@return core.Raycast.nodes
+---@param pointabilities ItemDef.pointabilities?
+---@return Raycast.nodes
 function Raycast(pos1, pos2, objects, liquids, pointabilities) end
 
 --[[
@@ -44,8 +44,8 @@ function Raycast(pos1, pos2, objects, liquids, pointabilities) end
 ---@param pos2 vector
 ---@param objects true?
 ---@param liquids boolean?
----@param pointabilities core.ItemDef.pointabilities?
----@return core.Raycast.all
+---@param pointabilities ItemDef.pointabilities?
+---@return Raycast.all
 function Raycast(pos1, pos2, objects, liquids, pointabilities) end
 
 --[[
@@ -65,8 +65,8 @@ function Raycast(pos1, pos2, objects, liquids, pointabilities) end
 ---@param pos2 vector
 ---@param objects true?
 ---@param liquids true
----@param pointabilities core.ItemDef.pointabilities?
----@return core.Raycast.all
+---@param pointabilities ItemDef.pointabilities?
+---@return Raycast.all
 function Raycast(pos1, pos2, objects, liquids, pointabilities) end
 
 --[[
@@ -86,8 +86,8 @@ function Raycast(pos1, pos2, objects, liquids, pointabilities) end
 ---@param pos2 vector
 ---@param objects false
 ---@param liquids boolean?
----@param pointabilities core.ItemDef.pointabilities?
----@return core.Raycast.nodes
+---@param pointabilities ItemDef.pointabilities?
+---@return Raycast.nodes
 function core.raycast(pos1, pos2, objects, liquids, pointabilities) end
 
 --[[
@@ -107,8 +107,8 @@ function core.raycast(pos1, pos2, objects, liquids, pointabilities) end
 ---@param pos2 vector
 ---@param objects true?
 ---@param liquids boolean?
----@param pointabilities core.ItemDef.pointabilities?
----@return core.Raycast.all
+---@param pointabilities ItemDef.pointabilities?
+---@return Raycast.all
 function core.raycast(pos1, pos2, objects, liquids, pointabilities) end
 
 --[[
@@ -128,8 +128,8 @@ function core.raycast(pos1, pos2, objects, liquids, pointabilities) end
 ---@param pos2 vector
 ---@param objects true?
 ---@param liquids true
----@param pointabilities core.ItemDef.pointabilities?
----@return core.Raycast.all
+---@param pointabilities ItemDef.pointabilities?
+---@return Raycast.all
 function core.raycast(pos1, pos2, objects, liquids, pointabilities) end
 
 -- --------------------------------- Raycast -------------------------------- --
@@ -176,8 +176,8 @@ In multiplayer mode, the error may be arbitrarily large.
 
 Raycast over nodes only (`objects == false`).
 ]]
----@class core.Raycast.nodes
----@overload fun():core.PointedThing.raycast.node
+---@class Raycast.nodes
+---@overload fun():PointedThing.raycast.node
 local RaycastNodes = {}
 
 --[[
@@ -185,14 +185,14 @@ local RaycastNodes = {}
     * Returns the next thing pointed by the ray or nil.
 ]]
 ---@nodiscard
----@return core.PointedThing.raycast.node?
+---@return PointedThing.raycast.node?
 function RaycastNodes:next() end
 
 --[[
 Raycast over objects only.
 ]]
----@class core.Raycast.objects
----@overload fun():core.PointedThing.raycast.object
+---@class Raycast.objects
+---@overload fun():PointedThing.raycast.object
 local RaycastObjects = {}
 
 --[[
@@ -200,14 +200,14 @@ local RaycastObjects = {}
     * Returns the next thing pointed by the ray or nil.
 ]]
 ---@nodiscard
----@return core.PointedThing.raycast.object?
+---@return PointedThing.raycast.object?
 function RaycastObjects:next() end
 
 --[[
 Raycast over both nodes and objects.
 ]]
----@class core.Raycast.all
----@overload fun():core.PointedThing.raycast.all
+---@class Raycast.all
+---@overload fun():PointedThing.raycast.all
 local RaycastAll = {}
 
 --[[
@@ -215,5 +215,5 @@ local RaycastAll = {}
     * Returns the next thing pointed by the ray or nil.
 ]]
 ---@nodiscard
----@return core.PointedThing.raycast.all?
+---@return PointedThing.raycast.all?
 function RaycastAll:next() end

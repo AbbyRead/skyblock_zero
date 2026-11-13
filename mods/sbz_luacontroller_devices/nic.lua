@@ -1,6 +1,6 @@
 local S = core.get_translator("sbz_luacontroller_devices")
 
----@type core.HTTPApiTable
+---@type HTTPApiTable
 local http = ...
 
 -- i rewrote it so it no longer uses code from digistuff
@@ -46,7 +46,7 @@ core.register_node("sbz_luacontroller_devices:nic", {
     paramtype = "light",
     sunlight_propagates = true,
 
-    ---@param placer core.PlayerRef
+    ---@param placer PlayerRef
     after_place_node = function(pos, placer, stack, pointed)
         if is_priv_locked then -- not perfect priv locking but whatever im sure it wont matter
             if core.check_player_privs(placer, "nic_user") == false then

@@ -13,14 +13,14 @@ Function of `param1`.
 * `"none"`: `param1` is not used by the engine and can store an arbitrary
   value.
 ]]
----@alias core.NodeDef.paramtype
+---@alias NodeDef.paramtype
 --- | "light"
 --- | "none"
 
 --[[
 `paramtype2` values for which `param2` also selects a palette color.
 ]]
----@alias core.NodeDef.paramtype2.color
+---@alias NodeDef.paramtype2.color
 --- | "color"
 --- | "colorfacedir"
 --- | "color4dir"
@@ -43,7 +43,7 @@ value:
 * `"glasslikeliquidlevel"`: internal liquid level of framed glass
 * `"none"`: not used by the engine
 ]]
----@alias core.NodeDef.paramtype2
+---@alias NodeDef.paramtype2
 --- | "flowingliquid"
 --- | "wallmounted"
 --- | "facedir"
@@ -61,7 +61,7 @@ value:
 
 -- ----------------------------- NodeDef fields ----------------------------- --
 
----@class core.NodeDef
+---@class NodeDef
 --[[
 paramtype = "none",  -- See "Nodes"
 * `paramtype = "light"`
@@ -83,10 +83,10 @@ paramtype = "none",  -- See "Nodes"
     * `param1` will not be used by the engine and can be used to store
       an arbitrary value
 ]]
----@field  paramtype core.NodeDef.paramtype?
+---@field  paramtype NodeDef.paramtype?
 --[[
-Function of `param2`, see `core.NodeDef.paramtype2`.
+Function of `param2`, see `NodeDef.paramtype2`.
 `param2` is reserved for the engine when `paramtype2 ~= "none"`.
 Palette variants require `palette` to be set.
 ]]
----@field paramtype2 core.NodeDef.paramtype2?
+---@field paramtype2 NodeDef.paramtype2?

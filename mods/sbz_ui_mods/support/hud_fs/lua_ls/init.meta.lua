@@ -1,7 +1,7 @@
 ---@meta hud_fs
 
 ---Player object or player name.
----@alias hud_fs.Player core.PlayerRef|string
+---@alias hud_fs.Player PlayerRef|string
 
 ---A formspec string, a formspec_ast tree, or a list of HUD element
 ---definitions (the tables sent to `hud_add`). See API.md.

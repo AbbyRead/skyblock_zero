@@ -7,7 +7,7 @@
 --[[
 Callback of `HTTPApiTable.fetch`, called upon completion with the result.
 ]]
----@alias core.HTTPApiTable.fetch.fn fun(res:core.HTTPRequestResultDef)
+---@alias HTTPApiTable.fetch.fn fun(res:HTTPRequestResultDef)
 
 --[[
 * `HTTPApiTable.fetch(HTTPRequest req, callback)`
@@ -15,25 +15,25 @@ Callback of `HTTPApiTable.fetch`, called upon completion with the result.
     * callback: `function(HTTPRequestResult res)`
     * Use this HTTP function if you are unsure, the others are for advanced use
 ]]
----@alias core.HTTPApiTable.fetch fun(req:core.HTTPRequestDef, callback:core.HTTPApiTable.fetch.fn)
+---@alias HTTPApiTable.fetch fun(req:HTTPRequestDef, callback:HTTPApiTable.fetch.fn)
 
 --[[
 Handle returned by `HTTPApiTable.fetch_async`, for `HTTPApiTable.fetch_async_get`.
 ]]
----@alias core.HTTPFetchAsyncID int
+---@alias HTTPFetchAsyncID int
 
 --[[
 * `HTTPApiTable.fetch_async(HTTPRequest req)`: returns handle
     * Performs given request asynchronously and returns handle for
       `HTTPApiTable.fetch_async_get`
 ]]
----@alias core.HTTPApiTable.fetch_async fun(req:core.HTTPRequestDef):core.HTTPFetchAsyncID
+---@alias HTTPApiTable.fetch_async fun(req:HTTPRequestDef):HTTPFetchAsyncID
 
 --[[
 * `HTTPApiTable.fetch_async_get(handle)`: returns HTTPRequestResult
     * Return response data for given asynchronous HTTP request
 ]]
----@alias core.HTTPApiTable.fetch_async_get fun(handle:core.HTTPFetchAsyncID):core.HTTPRequestResultDef
+---@alias HTTPApiTable.fetch_async_get fun(handle:HTTPFetchAsyncID):HTTPRequestResultDef
 
 --[[
 Table returned by `core.request_http_api()`, containing the http functions
@@ -41,20 +41,20 @@ Table returned by `core.request_http_api()`, containing the http functions
 
 **DO NOT ALLOW ANY OTHER MODS TO ACCESS THIS TABLE, STORE IT IN A LOCAL VARIABLE!**
 ]]
----@class core.HTTPApiTable
+---@class HTTPApiTable
 --[[
 Performs given request asynchronously and calls callback upon completion.
 Use this HTTP function if you are unsure, the others are for advanced use.
 ]]
----@field fetch core.HTTPApiTable.fetch
+---@field fetch HTTPApiTable.fetch
 --[[
 Performs given request asynchronously and returns a handle for `fetch_async_get`.
 ]]
----@field fetch_async core.HTTPApiTable.fetch_async
+---@field fetch_async HTTPApiTable.fetch_async
 --[[
 Returns response data for given asynchronous HTTP request.
 ]]
----@field fetch_async_get core.HTTPApiTable.fetch_async_get
+---@field fetch_async_get HTTPApiTable.fetch_async_get
 
 -- ---------------------------- core.* functions ---------------------------- --
 
@@ -72,5 +72,5 @@ Returns response data for given asynchronous HTTP request.
       A LOCAL VARIABLE!**
 ]]
 ---@nodiscard
----@return core.HTTPApiTable?
+---@return HTTPApiTable?
 function core.request_http_api() end

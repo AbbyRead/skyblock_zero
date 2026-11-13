@@ -9,7 +9,7 @@ Table form of the gennotify flags passed to `core.set_gen_notify`: flag names
 mapped to booleans. A field prefixed with `"no"` mapped to any boolean unsets
 the flag.
 ]]
----@class core.GenNotify.flags.tablefmt : {[string]:boolean?}
+---@class GenNotify.flags.tablefmt : {[string]:boolean?}
 --[[
 Request `dungeon` notifications: bottom center position of dungeon rooms.
 ]]
@@ -80,14 +80,14 @@ String form of the gennotify flags: a comma-delimited set of flag names
 (whitespace and unrecognized flags are ignored), e.g.
 `"dungeon, decoration"`. A flag prefixed with `"no"` explicitly clears it.
 ]]
----@alias core.GenNotify.flags.stringfmt string
+---@alias GenNotify.flags.stringfmt string
 
 --[[
 Gennotify flags in table or string form, as accepted by `core.set_gen_notify`.
 ]]
----@alias core.GenNotify.flags
---- | core.GenNotify.flags.tablefmt
---- | core.GenNotify.flags.stringfmt
+---@alias GenNotify.flags
+--- | GenNotify.flags.tablefmt
+--- | GenNotify.flags.stringfmt
 
 -- -------------------------------- GenNotify ------------------------------- --
 
@@ -96,7 +96,7 @@ Key of a decoration notification: `"decoration#id"`, where `id` is the
 numeric unique decoration ID as returned by `core.get_decoration_id()`,
 e.g. `"decoration#123"`.
 ]]
----@alias core.GenNotify.key.decoration string
+---@alias GenNotify.key.decoration string
 
 --[[
 Returns a table. You need to announce your interest in a specific
@@ -129,7 +129,7 @@ The returned positions are the ground surface 'place_on' nodes,
 not the decorations themselves. A 'simple' type decoration is often 1
 node above the returned position and possibly displaced by 'place_offset_y'.
 ]]
----@class core.GenNotify
+---@class GenNotify
 --[[
 Positions of dungeon rooms (bottom center) when `dungeon` notifications
 were requested.
@@ -164,4 +164,4 @@ ID (string), value = arbitrary Lua value.
 Positions of the ground surface 'place_on' nodes for the decoration with the
 given ID (not the decorations themselves).
 ]]
----@field [core.GenNotify.key.decoration] ivec[]?
+---@field [GenNotify.key.decoration] ivec[]?

@@ -29,13 +29,13 @@
 
 [L-System Trees on docs.luanti.org](https://docs.luanti.org/for-creators/l-system-trees/)
 ]]
----@alias core.LsystemTreeDef.rules string
+---@alias LsystemTreeDef.rules string
 
 --[[
 Type of trunk: `"single"` (1 node), `"double"` (2x2 nodes) or `"crossed"`
 (3x3 in cross shape).
 ]]
----@alias core.LSystemTreeDef.trunk_type
+---@alias LSystemTreeDef.trunk_type
 --- | "single"
 --- | "double"
 --- | "crossed"
@@ -51,39 +51,39 @@ branching, leaves, and fruit to be created from relatively small definitions.
 
 [L-System Trees on docs.luanti.org](https://docs.luanti.org/for-creators/l-system-trees/)
 ]]
----@class core.LSystemTreeDef
+---@class LSystemTreeDef
 --[[
 Initial tree axiom
 ]]
----@field axiom core.LsystemTreeDef.rules
+---@field axiom LsystemTreeDef.rules
 --[[
 Rules set A
 ]]
----@field rules_a core.LsystemTreeDef.rules?
+---@field rules_a LsystemTreeDef.rules?
 --[[
 Rules set B
 ]]
----@field rules_b core.LsystemTreeDef.rules?
+---@field rules_b LsystemTreeDef.rules?
 --[[
 Rules set C
 ]]
----@field rules_c core.LsystemTreeDef.rules?
+---@field rules_c LsystemTreeDef.rules?
 --[[
 Rules set D
 ]]
----@field rules_d core.LsystemTreeDef.rules?
+---@field rules_d LsystemTreeDef.rules?
 --[[
 Trunk node name (default: `"ignore"`)
 ]]
----@field trunk core.Node.name?
+---@field trunk Node.name?
 --[[
 Leaves node name (default: `"ignore"`)
 ]]
----@field leaves core.Node.name?
+---@field leaves Node.name?
 --[[
 Secondary leaves node name (default: `"ignore"`)
 ]]
----@field leaves2 core.Node.name?
+---@field leaves2 Node.name?
 --[[
 Chance (0-100) to replace leaves with leaves2 (default: 0)
 ]]
@@ -110,7 +110,7 @@ Type of trunk:
 - `"double"`: 2x2 nodes
 - `"crossed"`: 3x3 in cross shape
 ]]
----@field trunk_type core.LSystemTreeDef.trunk_type?
+---@field trunk_type LSystemTreeDef.trunk_type?
 --[[
 Whether to use thin (1 node) branches (default: `false`)
 ]]
@@ -118,7 +118,7 @@ Whether to use thin (1 node) branches (default: `false`)
 --[[
 Fruit node name. (default: `"air"`)
 ]]
----@field fruit core.Node.name?
+---@field fruit Node.name?
 --[[
 Chance (0-100) to replace leaves with fruit node (default: 0)
 ]]

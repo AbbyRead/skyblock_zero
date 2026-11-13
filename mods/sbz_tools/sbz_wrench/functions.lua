@@ -82,7 +82,7 @@ end
 ---@field meta { fields: table<string, string>, inventory: table<string, string[]>, inventories?: table } `inventory` holds itemstrings
 ---@field timer? { timeout: number, elapsed: number }
 
----@param stack core.ItemStack
+---@param stack ItemStack
 ---@return sbz.WrenchData?
 local function get_data(stack)
     local meta = stack:get_meta()

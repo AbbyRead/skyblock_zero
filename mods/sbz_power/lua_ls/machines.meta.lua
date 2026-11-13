@@ -4,10 +4,10 @@
 ---Machines return the power they consume; generators the power they generate.
 ---The optional second value is the `autostate` decision for machines (true turns on, false turns off)
 ---and `no_restart_count` for generators (skip resetting the `action_interval` counter).
----@alias sbz_power.MachineAction fun(pos: vector, node: core.Node.get, meta: core.NodeMetaRef, supply: number, demand: number, dir: vector?): number?, boolean?
+---@alias sbz_power.MachineAction fun(pos: vector, node: Node.get, meta: NodeMetaRef, supply: number, demand: number, dir: vector?): number?, boolean?
 
 ---Fields read by `sbz_api.register_machine`, `register_generator`, the switching station and the battery code.
----@class core.NodeDef
+---@class NodeDef
 ---@field action sbz_power.MachineAction? Power step.
 ---@field power_needed number? Minimum supply needed to run; wraps `action` with a power check.
 ---@field idle_consume number? Consumption when `action` returns nothing.
@@ -22,8 +22,8 @@
 ---@field on_turn_on? fun(pos: vector) Called by `sbz_api.turn_on`.
 ---@field on_turn_off? fun(pos: vector) Called by `sbz_api.turn_off`.
 ---@field battery_max number? Capacity of a plain battery.
----@field get_power? fun(pos: vector, name: string, meta: core.NodeMetaRef, current: number, supplied: number, dir: vector): number? Power stored in a special battery.
----@field set_power? fun(pos: vector, name: string, meta: core.NodeMetaRef, current: number, supplied: number, dir: vector) Store power in a battery.
+---@field get_power? fun(pos: vector, name: string, meta: NodeMetaRef, current: number, supplied: number, dir: vector): number? Power stored in a special battery.
+---@field set_power? fun(pos: vector, name: string, meta: NodeMetaRef, current: number, supplied: number, dir: vector) Store power in a battery.
 
 ---One generator, machine or connector of a network: position, node name, direction it was reached from.
 ---@alias sbz_api.NetNode [vector, string, vector]

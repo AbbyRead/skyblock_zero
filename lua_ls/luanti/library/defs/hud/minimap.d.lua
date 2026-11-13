@@ -6,7 +6,7 @@
 --[[
 Displays a minimap on the HUD. Fields `alignment` and `offset` are inherited. Minimal client protocol version: 44.
 ]]
----@class core.HUDDef.minimap : _.HUDDef.__base, _.HUDDef.position, _.HUDDef.alignment
+---@class HUDDef.minimap : _.HUDDef.__base, _.HUDDef.position, _.HUDDef.alignment
 --[[
 Type of the HUD element.
 ]]

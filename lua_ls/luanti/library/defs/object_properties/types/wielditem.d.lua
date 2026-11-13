@@ -7,17 +7,17 @@
 --[[
 Textures of a `wielditem` visual (deprecated): `{itemname}`.
 ]]
----@class core.ObjectProperties.wielditem.textures.strict
+---@class ObjectProperties.wielditem.textures.strict
 --[[
 Item name. Deprecated; use `wield_item` instead.
 ]]
----@field [1] core.Item.name
+---@field [1] Item.name
 
 --[[
 Textures of a `wielditem` visual (deprecated): `{itemname}`.
 ]]
----@alias core.ObjectProperties.wielditem.textures
---- | core.ObjectProperties.wielditem.textures.strict
+---@alias ObjectProperties.wielditem.textures
+--- | ObjectProperties.wielditem.textures.strict
 --- | string[]
 
 -- ----------------------- ObjectProperties.wielditem ----------------------- --
@@ -26,8 +26,8 @@ Textures of a `wielditem` visual (deprecated): `{itemname}`.
 Object properties to set for the `wielditem` visual
 (all fields optional; defaults are injected).
 ]]
----@alias core.ObjectProperties.wielditem.set
---- | core.ObjectProperties.wielditem.get
+---@alias ObjectProperties.wielditem.set
+--- | ObjectProperties.wielditem.get
 --- | _.ObjectProperties.wielditem.set
 
 ---@class _.ObjectProperties.wielditem.set : _.ObjectProperties.wielditem.set.__partial, _.ObjectProperties.__base.set
@@ -35,7 +35,7 @@ Object properties to set for the `wielditem` visual
 --[[
 Object properties as returned by the engine for the `wielditem` visual.
 ]]
----@class core.ObjectProperties.wielditem.get : _.ObjectProperties.wielditem.get.__partial, _.ObjectProperties.__base.get
+---@class ObjectProperties.wielditem.get : _.ObjectProperties.wielditem.get.__partial, _.ObjectProperties.__base.get
 
 ---@class _.ObjectProperties.wielditem.set.__partial
 --[[
@@ -54,14 +54,14 @@ as large as a node.
 Item to show. If the name contains a ColorString or palette index (e.g. from
 `core.itemstring_with_palette()`), the entity inherits the color.
 ]]
----@field wield_item core.Item.name
+---@field wield_item Item.name
 --[[
 Deprecated usage: `textures = {itemname}` has the same effect as
 `wield_item = itemname`.
 
 * @deprecated
 ]]
----@field textures core.ObjectProperties.wielditem.textures?
+---@field textures ObjectProperties.wielditem.textures?
 
 ---@class _.ObjectProperties.wielditem.get.__partial
 --[[
@@ -80,11 +80,11 @@ as large as a node.
 Item to show. If the name contains a ColorString or palette index (e.g. from
 `core.itemstring_with_palette()`), the entity inherits the color.
 ]]
----@field wield_item core.Item.name
+---@field wield_item Item.name
 --[[
 Deprecated usage: `textures = {itemname}` has the same effect as
 `wield_item = itemname`.
 
 * @deprecated 5.X
 ]]
----@field textures core.ObjectProperties.wielditem.textures
+---@field textures ObjectProperties.wielditem.textures

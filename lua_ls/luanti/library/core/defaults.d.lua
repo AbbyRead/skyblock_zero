@@ -12,12 +12,12 @@
     * returns `itemstack, position`
       * `position`: the location the node was placed to. `nil` if nothing was placed.
 ]]
----@param itemstack core.ItemStack
----@param placer core.ObjectRef
----@param pointed_thing core.PointedThing
----@param param2 core.Param2?
+---@param itemstack ItemStack
+---@param placer ObjectRef
+---@param pointed_thing PointedThing
+---@param param2 Param2?
 ---@param prevent_after_place boolean?
----@return core.ItemStack, ivec?
+---@return ItemStack, ivec?
 function core.item_place_node(itemstack, placer, pointed_thing, param2, prevent_after_place) end
 
 --[[
@@ -27,10 +27,10 @@ function core.item_place_node(itemstack, placer, pointed_thing, param2, prevent_
     * **Note**: This function is deprecated and will never be called.
 ]]
 ---@deprecated
----@param itemstack core.ItemStack
----@param placer core.ObjectRef
----@param pointed_thing core.PointedThing
----@return core.ItemStack
+---@param itemstack ItemStack
+---@param placer ObjectRef
+---@param pointed_thing PointedThing
+---@return ItemStack
 function core.item_place_object(itemstack, placer, pointed_thing) end
 
 --[[
@@ -42,11 +42,11 @@ function core.item_place_object(itemstack, placer, pointed_thing) end
     * returns `itemstack, position`
       * `position`: the location the node was placed to. `nil` if nothing was placed.
 ]]
----@param itemstack core.ItemStack
----@param placer core.ObjectRef
----@param pointed_thing core.PointedThing
----@param param2 core.Param2?
----@return core.ItemStack, vec?
+---@param itemstack ItemStack
+---@param placer ObjectRef
+---@param pointed_thing PointedThing
+---@param param2 Param2?
+---@return ItemStack, vec?
 function core.item_place(itemstack, placer, pointed_thing, param2) end
 
 --[[
@@ -56,14 +56,14 @@ function core.item_place(itemstack, placer, pointed_thing, param2) end
     * Parameters and return value are the same as `on_pickup`.
     * **Note**: is not called when wielded item overrides `on_pickup`
 ]]
----@param itemstack core.ItemStack
----@param picker core.ObjectRef
----@param pointed_thing core.PointedThing
+---@param itemstack ItemStack
+---@param picker ObjectRef
+---@param pointed_thing PointedThing
 ---@param time_from_last_punch number
----@param tool_capabilities core.ToolCapabilities?
+---@param tool_capabilities ToolCapabilities?
 ---@param dir vector
 ---@param damage int?
----@return core.ItemStack
+---@return ItemStack
 function core.item_pickup(itemstack, picker, pointed_thing, time_from_last_punch, tool_capabilities, dir, damage) end
 
 --[[
@@ -72,9 +72,9 @@ function core.item_pickup(itemstack, picker, pointed_thing, time_from_last_punch
     * Parameters and return value are the same as `on_secondary_use`.
     * **Note**: is not called when wielded item overrides `on_secondary_use`
 ]]
----@param itemstack core.ItemStack
----@param user core.ObjectRef?
----@return core.ItemStack?
+---@param itemstack ItemStack
+---@param user ObjectRef?
+---@return ItemStack?
 function core.item_secondary_use(itemstack, user) end
 
 --[[
@@ -87,10 +87,10 @@ function core.item_secondary_use(itemstack, user) end
       1. leftover itemstack
       2. `ObjectRef` of the spawned object (provided since 5.12.0)
 ]]
----@param itemstack core.ItemStack
----@param dropper core.ObjectRef?
+---@param itemstack ItemStack
+---@param dropper ObjectRef?
 ---@param pos vector
----@return core.ItemStack, core.ObjectRef
+---@return ItemStack, ObjectRef
 function core.item_drop(itemstack, dropper, pos) end
 
 --[[
@@ -103,8 +103,8 @@ function core.item_drop(itemstack, dropper, pos) end
       1. leftover itemstack
       2. `ObjectRef` of the spawned object (provided since 5.12.0)
 ]]
----@param itemstack core.ItemStack
----@param dropper core.ObjectRef?
+---@param itemstack ItemStack
+---@param dropper ObjectRef?
 ---@param pos vector
 ---@return nil
 function core.item_drop(itemstack, dropper, pos) end
@@ -112,7 +112,7 @@ function core.item_drop(itemstack, dropper, pos) end
 --[[
 Function wrapper returned by `core.item_eat`; wraps `core.do_item_eat`.
 ]]
----@alias core.fn.item_eat fun(itemstack:core.ItemStack, user:core.ObjectRef, pointed_thing:core.PointedThing):core.ItemStack?
+---@alias fn.item_eat fun(itemstack:ItemStack, user:ObjectRef, pointed_thing:PointedThing):ItemStack?
 
 --[[
 * `core.item_eat(hp_change[, replace_with_item])`
@@ -123,8 +123,8 @@ Function wrapper returned by `core.item_eat`; wraps `core.do_item_eat`.
       the eaten stack, then the remaining go to a different spot, or are dropped.
 ]]
 ---@param hp_change int
----@param replace_with_item core.Item.stringfmt?
----@return core.fn.item_eat
+---@param replace_with_item Item.stringfmt?
+---@return fn.item_eat
 function core.item_eat(hp_change, replace_with_item) end
 
 --[[
@@ -132,9 +132,9 @@ function core.item_eat(hp_change, replace_with_item) end
     * Calls functions registered by `core.register_on_punchnode()`
 ]]
 ---@param pos ivector
----@param node core.Node.set
----@param puncher core.ObjectRef
----@param pointed_thing core.PointedThing
+---@param node Node.set
+---@param puncher ObjectRef
+---@param pointed_thing PointedThing
 function core.node_punch(pos, node, puncher, pointed_thing) end
 
 --[[
@@ -143,7 +143,7 @@ function core.node_punch(pos, node, puncher, pointed_thing) end
     * Calls functions registered by `core.register_on_dignodes()`
 ]]
 ---@param pos ivector
----@param node core.Node.set
----@param digger core.ObjectRef
+---@param node Node.set
+---@param digger ObjectRef
 ---@return boolean dug False if the node is not diggable or `can_dig` refused.
 function core.node_dig(pos, node, digger) end

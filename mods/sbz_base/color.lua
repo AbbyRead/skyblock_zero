@@ -1,10 +1,10 @@
 ---@class sbz.color
----@field rgb2hsl fun(rgb: sbz.rgb|core.ColorSpec.tablefmt.full): sbz.hsl
+---@field rgb2hsl fun(rgb: sbz.rgb|ColorSpec.tablefmt.full): sbz.hsl
 ---@field hsl2rgb fun(hsl: sbz.hsl): sbz.rgba
----@field rotate_hue_rgb fun(rgb: sbz.rgba|core.ColorSpec.tablefmt.full, degrees: number): sbz.rgba
----@field rotate_hue_colorstring fun(color: core.ColorSpec, degrees: number|nil): core.ColorString?
+---@field rotate_hue_rgb fun(rgb: sbz.rgba|ColorSpec.tablefmt.full, degrees: number): sbz.rgba
+---@field rotate_hue_colorstring fun(color: ColorSpec, degrees: number|nil): ColorString?
 
----@class sbz.rgb: core.ColorSpec.tablefmt # Unperformant
+---@class sbz.rgb: ColorSpec.tablefmt # Unperformant
 ---@field r integer # 0-255
 ---@field g integer # 0-255
 ---@field b integer # 0-255
@@ -19,7 +19,7 @@
 
 -- RGB/HSL conversions referenced from https://en.wikipedia.org/wiki/HSL_and_HSV
 
----@param rgb sbz.rgb|core.ColorSpec.tablefmt.full
+---@param rgb sbz.rgb|ColorSpec.tablefmt.full
 ---@return sbz.hsl hsl
 local function rgb2hsl(rgb)
     local r, g, b = rgb.r / 255, rgb.g / 255, rgb.b / 255
@@ -80,7 +80,7 @@ local function hsl2rgb(hsl)
     }
 end
 
----@param rgb sbz.rgba|core.ColorSpec.tablefmt.full
+---@param rgb sbz.rgba|ColorSpec.tablefmt.full
 ---@param degrees number # Degrees to rotate the hue by
 ---@return sbz.rgba result
 local function rotate_hue_rgb(rgb, degrees)
@@ -95,9 +95,9 @@ local function rotate_hue_rgb(rgb, degrees)
 end
 
 -- Rotate colorspec by hue in degrees
----@param color core.ColorSpec # can be a { a, r, g, b } table, a binary value, or a ColorString
+---@param color ColorSpec # can be a { a, r, g, b } table, a binary value, or a ColorString
 ---@param degrees number?
----@return core.ColorString? colorstring # nil if `color` is not a valid ColorSpec
+---@return ColorString? colorstring # nil if `color` is not a valid ColorSpec
 local function rotate_hue_colorstring(color, degrees)
     local colorstring = core.colorspec_to_colorstring(color) -- Sanitize input to a ColorString
     if not colorstring then return nil end

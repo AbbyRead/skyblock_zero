@@ -762,7 +762,7 @@ Key for selecting hotbar slot 32.
 Values of `touch_controls`. `"auto"` enables and disables the touchscreen controls
 automatically depending on the last used input method.
 ]]
----@alias core.LuantiSettings.enums.touch_controls
+---@alias LuantiSettings.enums.touch_controls
 --- | "auto"
 --- | "true"
 --- | "false"
@@ -779,7 +779,7 @@ Requires: touch_support
 [client]
 (Touchscreen controls) auto auto,true,false
 ]]
----@field touch_controls core.LuantiSettings.enums.touch_controls?
+---@field touch_controls LuantiSettings.enums.touch_controls?
 
 --[[
 
@@ -787,7 +787,7 @@ Values of `touch_interaction_style`: `"tap"` interacts at the finger position,
 `"tap_crosshair"` at the crosshair position, and `"buttons_crosshair"` uses dedicated
 dig/place buttons and interacts at the crosshair position.
 ]]
----@alias core.LuantiSettings.enums.touch_interaction_style
+---@alias LuantiSettings.enums.touch_interaction_style
 --- | "tap"
 --- | "tap_crosshair"
 --- | "buttons_crosshair"
@@ -814,7 +814,7 @@ Requires: touchscreen
 [client]
 (Interaction style) tap tap,tap_crosshair,buttons_crosshair
 ]]
----@field touch_interaction_style core.LuantiSettings.enums.touch_interaction_style?
+---@field touch_interaction_style LuantiSettings.enums.touch_interaction_style?
 
 --[[
 
@@ -822,7 +822,7 @@ Values of `touch_punch_gesture`: the gesture used to punch objects.
 Nodes and items with `touch_interaction = "user"` follow this setting for
 pointed objects (`"short_tap"` is the default).
 ]]
----@alias core.LuantiSettings.enums.touch_punch_gesture
+---@alias LuantiSettings.enums.touch_punch_gesture
 --- | "short_tap"
 --- | "long_tap"
 
@@ -844,7 +844,7 @@ Requires: touchscreen, touch_interaction_style_tap
 [client]
 (Punch gesture) short_tap short_tap,long_tap
 ]]
----@field touch_punch_gesture core.LuantiSettings.enums.touch_punch_gesture?
+---@field touch_punch_gesture LuantiSettings.enums.touch_punch_gesture?
 
 ---@class _.LuantiSettings.controls.touchscreen
 --[[

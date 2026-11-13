@@ -12,7 +12,7 @@
 node_visuals.DISPLAY_ENTITY = "node_visuals:display"
 
 -- Display-only entity. Not pointable, so punches and clicks reach the node.
----@class node_visuals.Display: core.Entity
+---@class node_visuals.Display: Entity
 ---@field parent_pos? vector Position of the owning node.
 ---@field item_name? string
 ---@field size? node_visuals.Size

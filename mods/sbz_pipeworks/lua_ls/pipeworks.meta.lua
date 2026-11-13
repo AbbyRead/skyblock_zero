@@ -7,7 +7,7 @@
 ---@field delete_item_on_clearobject? boolean
 
 ---Entity of the pipeworks luaentity system, attached to another one.
----@class pipeworks.AttachedEntity: core.Entity
+---@class pipeworks.AttachedEntity: Entity
 ---@field from_data fun(self: pipeworks.AttachedEntity, data: any)
 ---@field parent_id any Id of the owning luaentity.
 ---@field attached_id integer Index in the owner's attached list.
@@ -17,7 +17,7 @@
 ---@field name string
 ---@field data any Passed to the attached entity `from_data`.
 ---@field offset vector
----@field entity? core.ObjectRef Live engine object; nil while unloaded.
+---@field entity? ObjectRef Live engine object; nil while unloaded.
 
 ---Pipeworks tube entity. Not an engine entity: it is a plain table that the
 ---luaentity system persists to `<world>/luaentities`; methods come from the
@@ -48,14 +48,14 @@
 ---One stack split off by a multi-mode tube routing result.
 ---@class pipeworks.TubeSplit
 ---@field velocity vector
----@field itemstack core.ItemStack|string
+---@field itemstack ItemStack|string
 
 ---The `pipeworks:tubed_item` entity.
 ---@class pipeworks.TubedItem: pipeworks.LuaEntity
 ---@field itemstring string
 ---@field owner? string
 ---@field tags? table<string, boolean>
----@field set_item fun(self: pipeworks.TubedItem, item: core.ItemStack|string)
+---@field set_item fun(self: pipeworks.TubedItem, item: ItemStack|string)
 
 ---Data of a legacy `pipeworks:tubed_item` engine entity, as saved in its staticdata.
 ---@class pipeworks.LegacyTubedItemData

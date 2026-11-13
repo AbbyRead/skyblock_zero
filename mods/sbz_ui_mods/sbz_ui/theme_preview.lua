@@ -67,7 +67,7 @@ local function default_scrollbar_options()
 end
 
 ---@param name string
----@param color core.ColorString
+---@param color ColorString
 ---@return table widget
 local function swatch(name, color)
     return gui.HBox{
@@ -94,7 +94,7 @@ local function section(title, content)
     return box
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param theme ThemeDef
 ---@return table widget
 local function info_section(player, theme)
@@ -118,7 +118,7 @@ local function info_section(player, theme)
     })
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param theme ThemeDef
 ---@return table widget
 local function text_section(player, theme)
@@ -137,7 +137,7 @@ local function text_section(player, theme)
     })
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@return table widget
 local function input_section(player)
     return section(S("Inputs"), {
@@ -186,7 +186,7 @@ local function input_section(player)
     })
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx table
 ---@return table widget
 local function button_section(player, ctx)
@@ -215,7 +215,7 @@ local function button_section(player, ctx)
     })
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx table
 ---@return table widget
 local function slot_section(player, ctx)
@@ -261,7 +261,7 @@ local function list_section()
     })
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@return table widget
 local function box_section(player)
     local panel = sbz_ui.panel(player, gui.VBox{ min_h = 1.5, gui.Label{ label = S("Panel") } })
@@ -281,7 +281,7 @@ local function box_section(player)
     })
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@return table widget
 local function color_section(player)
     local swatches = {}
@@ -309,7 +309,7 @@ end
 ---Scrollable sample widgets, slots and colors in the player's theme. Meant to be
 ---embedded in a form that is redrawn whenever the theme or its config changes.
 ---The preview takes whatever room its parent gives it (mark the parent `expand = true`).
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx table Context of the embedding form (holds the click and drop counters)
 ---@return table widget
 function sbz_ui.theme_preview(player, ctx)

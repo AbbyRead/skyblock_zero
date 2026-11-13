@@ -61,7 +61,7 @@ metadata_table = {
 }
 ```
 ]]
----@class core.MetaDataRef
+---@class MetaDataRef
 local MetaDataRef = {}
 
 --[[
@@ -69,7 +69,7 @@ local MetaDataRef = {}
     * Returns `nil` when the MetaData is inexistent.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.keys
+---@param key MetadataTable.fields.keys
 ---@return boolean?
 function MetaDataRef:contains(key) end
 
@@ -78,7 +78,7 @@ function MetaDataRef:contains(key) end
     * Returns `nil` otherwise.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.keys
+---@param key MetadataTable.fields.keys
 ---@return string? value
 function MetaDataRef:get(key) end
 
@@ -86,7 +86,7 @@ function MetaDataRef:get(key) end
 * `set_string(key, value)`: Set the string `value` at `key`.
     * Value of `""` will delete the key.
 ]]
----@param key core.MetadataTable.fields.keys
+---@param key MetadataTable.fields.keys
 ---@param value string
 function MetaDataRef:set_string(key, value) end
 
@@ -95,7 +95,7 @@ function MetaDataRef:set_string(key, value) end
     * Value of `""` will delete the key.
 ]]
 ---@deprecated
----@param key core.MetadataTable.fields.keys.integer
+---@param key MetadataTable.fields.keys.integer
 ---@param value int
 function MetaDataRef:set_string(key, value) end
 
@@ -104,7 +104,7 @@ function MetaDataRef:set_string(key, value) end
     * Value of `""` will delete the key.
 ]]
 ---@deprecated
----@param key core.MetadataTable.fields.keys.number
+---@param key MetadataTable.fields.keys.number
 ---@param value number
 function MetaDataRef:set_string(key, value) end
 
@@ -112,7 +112,7 @@ function MetaDataRef:set_string(key, value) end
 * `get_string(key)`: Returns a string value at `key` or `""` if not present
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.keys
+---@param key MetadataTable.fields.keys
 ---@return string value
 function MetaDataRef:get_string(key) end
 
@@ -124,7 +124,7 @@ function MetaDataRef:get_string(key) end
       rely on this behavior to ensure portability of your code
     * The value will be converted into a string when stored.
 ]]
----@param key core.MetadataTable.fields.keys.integer
+---@param key MetadataTable.fields.keys.integer
 ---@param value int
 function MetaDataRef:set_int(key, value) end
 
@@ -134,7 +134,7 @@ function MetaDataRef:set_int(key, value) end
     * Returns `0` if key not present.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.keys.integer
+---@param key MetadataTable.fields.keys.integer
 ---@return int value
 function MetaDataRef:get_int(key) end
 
@@ -143,7 +143,7 @@ function MetaDataRef:get_int(key) end
     * Store a number (a 64-bit floating-point number) exactly.
     * The value will be converted into a string when stored.
 ]]
----@param key core.MetadataTable.fields.keys.number
+---@param key MetadataTable.fields.keys.number
 ---@param value number
 function MetaDataRef:set_float(key, value) end
 
@@ -153,7 +153,7 @@ function MetaDataRef:set_float(key, value) end
     * Returns `0` if key not present.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.keys.number
+---@param key MetadataTable.fields.keys.number
 ---@return number value
 function MetaDataRef:get_float(key) end
 
@@ -161,7 +161,7 @@ function MetaDataRef:get_float(key) end
 * `get_keys()`: returns a list of all keys in the metadata.
 ]]
 ---@nodiscard
----@return core.MetadataTable.fields.keys[] keys
+---@return MetadataTable.fields.keys[] keys
 function MetaDataRef:get_keys() end
 
 --[[
@@ -173,7 +173,7 @@ function MetaDataRef:get_keys() end
     * Item table values the `inventory` field may also be itemstrings
     * Returns `true` on success
 ]]
----@param data core.MetadataTable.set?
+---@param data MetadataTable.set?
 ---@return boolean?
 function MetaDataRef:from_table(data) end
 
@@ -182,7 +182,7 @@ function MetaDataRef:from_table(data) end
     * Returns a metadata table (see `MetaDataRef` docs) or `nil` on failure.
 ]]
 ---@nodiscard
----@return core.MetadataTable.get
+---@return MetadataTable.get
 function MetaDataRef:to_table() end
 
 --[[
@@ -190,6 +190,6 @@ function MetaDataRef:to_table() end
     * returns `true` if this metadata has the same key-value pairs as `other`
 ]]
 ---@nodiscard
----@param other core.MetaDataRef
+---@param other MetaDataRef
 ---@return boolean
 function MetaDataRef:equals(other) end

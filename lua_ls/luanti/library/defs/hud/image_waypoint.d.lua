@@ -11,7 +11,7 @@ Same as `image`, but does not accept a `position`; the position is instead
 determined by `world_pos`, the world position of the waypoint. Fields
 `alignment`, `offset` and `world_pos` are inherited.
 ]]
----@class core.HUDDef.image_waypoint : _.HUDDef.__base, _.HUDDef.alignment, _.HUDDef.world_pos
+---@class HUDDef.image_waypoint : _.HUDDef.__base, _.HUDDef.alignment, _.HUDDef.world_pos
 --[[
 Type of the HUD element.
 ]]

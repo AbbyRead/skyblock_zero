@@ -10,8 +10,8 @@ local timer_max = 0.25
 
 local look_max = 5 -- Ideally, this would be calculated based on the tool that the player is holding
 
----@param filter fun(node:core.Node.get, pointed:core.PointedThing):boolean
----@return ivec?, core.PointedThing?, core.Node.get?
+---@param filter fun(node:Node.get, pointed:PointedThing):boolean
+---@return ivec?, PointedThing?, Node.get?
 function stube.get_player_pointing(player, filter)
     local look_dir = player:get_look_dir()
     local eye_pos = player:get_pos()

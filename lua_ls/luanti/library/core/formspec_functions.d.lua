@@ -18,7 +18,7 @@
 ]]
 ---@param playername string
 ---@param formname string
----@param formspec core.Formspec
+---@param formspec Formspec
 function core.show_formspec(playername, formname, formspec) end
 
 --[[
@@ -52,7 +52,7 @@ function core.hypertext_escape(string) end
 --[[
 Result of `core.explode_table_event`, e.g. `{type="CHG", row=1, column=2}`.
 ]]
----@class core.ExplodeEvent.table
+---@class ExplodeEvent.table
 --[[
 * `"INV"`: no row selected
 * `"CHG"`: selected
@@ -78,13 +78,13 @@ Selected column.
 ]]
 ---@nodiscard
 ---@param string string
----@return core.ExplodeEvent.table
+---@return ExplodeEvent.table
 function core.explode_table_event(string) end
 
 --[[
 Result of `core.explode_textlist_event`, e.g. `{type="CHG", index=1}`.
 ]]
----@class core.ExplodeEvent.textlist
+---@class ExplodeEvent.textlist
 --[[
 * `"INV"`: no row selected
 * `"CHG"`: selected
@@ -106,13 +106,13 @@ Selected index.
 ]]
 ---@nodiscard
 ---@param string string
----@return core.ExplodeEvent.textlist
+---@return ExplodeEvent.textlist
 function core.explode_textlist_event(string) end
 
 --[[
 Result of `core.explode_scrollbar_event`, e.g. `{type="CHG", value=500}`.
 ]]
----@class core.ExplodeEvent.scrollbar
+---@class ExplodeEvent.scrollbar
 --[[
 * `"INV"`: something failed
 * `"CHG"`: has been changed
@@ -134,7 +134,7 @@ Scrollbar value.
 ]]
 ---@nodiscard
 ---@param string string
----@return core.ExplodeEvent.scrollbar
+---@return ExplodeEvent.scrollbar
 function core.explode_scrollbar_event(string) end
 
 --[[
@@ -146,6 +146,6 @@ function core.explode_scrollbar_event(string) end
     * You can override this to show a custom death screen.
     * For general death handling, use `core.register_on_dieplayer` instead.
 ]]
----@param player core.PlayerRef
----@param reason core.PlayerHPChangeReason?
+---@param player PlayerRef
+---@param reason PlayerHPChangeReason?
 function core.show_death_screen(player, reason) end

@@ -9,8 +9,8 @@ Cloud parameters accepted by `PlayerRef:set_clouds`. All fields are optional;
 omitted fields are left unchanged. Also accepts the table returned by
 `PlayerRef:get_clouds`.
 ]]
----@alias core.PlayerCloudParameters.set
---- | core.PlayerCloudParameters.get
+---@alias PlayerCloudParameters.set
+--- | PlayerCloudParameters.get
 --- | _.PlayerCloudParameters.set
 
 ---@class _.PlayerCloudParameters.set
@@ -21,12 +21,12 @@ Cloud density, from `0` (no clouds) to `1` (full clouds). Default `0.4`.
 --[[
 Basic cloud color with alpha channel. Default `#fff0f0e5`.
 ]]
----@field color core.ColorSpec?
+---@field color ColorSpec?
 --[[
 Cloud color lower bound, use for a "glow at night" effect.
 Alpha is ignored. Default `#000000`.
 ]]
----@field ambient core.ColorSpec?
+---@field ambient ColorSpec?
 --[[
 Cloud height, i.e. y of cloud base. Default per conf, usually `120`.
 ]]
@@ -43,13 +43,13 @@ If set to zero the clouds are rendered flat.
 --[[
 Shadow color, applied to the base of the cloud. Default `#cccccc`.
 ]]
----@field shadow core.ColorSpec?
+---@field shadow ColorSpec?
 
 --[[
 Current cloud parameters, as returned by `PlayerRef:get_clouds`.
 Same fields as the table accepted by `set_clouds`.
 ]]
----@class core.PlayerCloudParameters.get
+---@class PlayerCloudParameters.get
 --[[
 Cloud density, from `0` (no clouds) to `1` (full clouds).
 ]]
@@ -57,11 +57,11 @@ Cloud density, from `0` (no clouds) to `1` (full clouds).
 --[[
 Basic cloud color with alpha channel.
 ]]
----@field color core.ColorSpec
+---@field color ColorSpec
 --[[
 Cloud color lower bound ("glow at night" effect). Alpha is ignored.
 ]]
----@field ambient core.ColorSpec
+---@field ambient ColorSpec
 --[[
 Cloud height, i.e. y of cloud base.
 ]]
@@ -77,11 +77,11 @@ Cloud thickness in nodes. Zero means the clouds are rendered flat.
 --[[
 Shadow color, applied to the base of the cloud.
 ]]
----@field shadow core.ColorSpec
+---@field shadow ColorSpec
 
 -- ---------------------------- PlayerRef methods --------------------------- --
 
----@class core.PlayerRef
+---@class PlayerRef
 local PlayerRef
 
 
@@ -103,7 +103,7 @@ local PlayerRef
         * `shadow`: shadow color, applied to the base of the cloud
           (default `#cccccc`).
 ]]
----@param cloud_parameters core.PlayerCloudParameters.set?
+---@param cloud_parameters PlayerCloudParameters.set?
 function PlayerRef:set_clouds(cloud_parameters) end
 
 --[[
@@ -111,5 +111,5 @@ function PlayerRef:set_clouds(cloud_parameters) end
   `set_clouds`.
 ]]
 ---@nodiscard
----@return core.PlayerCloudParameters.get cloud_parameters
+---@return PlayerCloudParameters.get cloud_parameters
 function PlayerRef:get_clouds() end

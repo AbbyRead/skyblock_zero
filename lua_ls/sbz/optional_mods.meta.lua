@@ -49,17 +49,17 @@ i3 = {}
 libox = {}
 
 ---@class locator
----@field update_beacon fun(pos: vector, meta: core.NodeMetaRef)
+---@field update_beacon fun(pos: vector, meta: NodeMetaRef)
 ---@field remove_beacon fun(pos: vector)
 locator = {}
 
 ---@class technic
 ---@field plus boolean|nil
----@field refill_RE_charge fun(stack: core.ItemStack): core.ItemStack
+---@field refill_RE_charge fun(stack: ItemStack): ItemStack
 technic = {}
 
 ---@class stamina
----@field get_saturation fun(player: core.PlayerRef): number
+---@field get_saturation fun(player: PlayerRef): number
 stamina = {}
 
 ---@class node_entity_queue.Queue
@@ -82,5 +82,5 @@ dbg = {}
 
 ---Minetest Game `default` mod; only its node sounds are used.
 ---@class default
----@field node_sound_wood_defaults fun(): core.NodeDef.sounds
+---@field node_sound_wood_defaults fun(): NodeDef.sounds
 default = {}

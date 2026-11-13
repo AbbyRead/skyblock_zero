@@ -8,7 +8,7 @@ Displays a horizontal bar made up of half-images with an optional
 background. Field `direction` is inherited (direction the images extend to),
 as is `offset`.
 ]]
----@class core.HUDDef.statbar : _.HUDDef.__base, _.HUDDef.position, _.HUDDef.direction
+---@class HUDDef.statbar : _.HUDDef.__base, _.HUDDef.position, _.HUDDef.direction
 --[[
 Type of the HUD element.
 ]]

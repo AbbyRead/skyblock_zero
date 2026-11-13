@@ -9,7 +9,7 @@ Table form of the schematic flags (Flag Specifier Format): flag names mapped
 to booleans. A field prefixed with `"no"` mapped to any boolean unsets the
 flag.
 ]]
----@class core.Schematic.flags.tablefmt
+---@class Schematic.flags.tablefmt
 --[[
 Placement of the decoration is centered along the X axis.
 ]]
@@ -40,16 +40,16 @@ String form of the schematic flags: a comma-delimited set of flag names, e.g.
 `"place_center_x, place_center_z"`. A flag prefixed with `"no"` explicitly
 clears it.
 ]]
----@alias core.Schematic.flags.stringfmt string
+---@alias Schematic.flags.stringfmt string
 
 --[[
 Schematic flags in table or string form. Currently supported flags:
 `place_center_x`, `place_center_y`, `place_center_z` and `force_placement`
 (schematic nodes other than "ignore" replace existing nodes).
 ]]
----@alias core.Schematic.flags
---- | core.Schematic.flags.tablefmt
---- | core.Schematic.flags.stringfmt
+---@alias Schematic.flags
+--- | Schematic.flags.tablefmt
+--- | Schematic.flags.stringfmt
 
 -- ------------------------ SchematicDef.yslice_prob ------------------------ --
 
@@ -57,7 +57,7 @@ Schematic flags in table or string form. Currently supported flags:
 A `{ypos, prob}` slice table: sets the probability of a particular
 horizontal slice of the schematic being placed.
 ]]
----@class core.SchematicDef.yslice_prob
+---@class SchematicDef.yslice_prob
 --[[
 Slice position; 0 is the lowest horizontal slice of a schematic.
 ]]
@@ -80,7 +80,7 @@ Probability of the slice (integer in range [0, 255]). The default is 255.
 --[[
 A single node of a schematic (a "MapNode table").
 ]]
----@class core.SchematicDef.Node
+---@class SchematicDef.Node
 --[[
 The name of the map node to place (required).
 ]]
@@ -89,7 +89,7 @@ The name of the map node to place (required).
 The raw param2 value of the node being placed onto the map
 (integer in range [0, 255], default: 0).
 ]]
----@field param2 core.Param2?
+---@field param2 Param2?
 --[[
 Whether the node should forcibly overwrite any previous contents
 (default: false).
@@ -97,7 +97,7 @@ Whether the node should forcibly overwrite any previous contents
 ---@field force_place boolean?
 --[[
 The probability of this node being placed (integer in range [0, 255],
-default: 255). See the probability values on `core.SchematicDef.yslice_prob`.
+default: 255). See the probability values on `SchematicDef.yslice_prob`.
 ]]
 ---@field prob int?
 --[[
@@ -111,14 +111,14 @@ Alias of `prob`.
 --[[
 Numeric ID of a registered schematic, e.g. as returned by `core.register_schematic`.
 ]]
----@alias core.SchematicID int
+---@alias SchematicID int
 
 --[[
 A schematic specifier identifies a schematic by either a filename to a
 Luanti Schematic file (`.mts`) or through raw data supplied through Lua,
 in the form of a table.
 ]]
----@class core.SchematicDef
+---@class SchematicDef
 --[[
 * The `size` field is a 3D vector containing the dimensions of the provided
   schematic. (required field)
@@ -138,7 +138,7 @@ in the form of a table.
       `(p / 256 * 100)` percent chance that node will appear when the schematic is
       placed on the map.
 ]]
----@field  yslice_prob core.SchematicDef.yslice_prob[]?
+---@field  yslice_prob SchematicDef.yslice_prob[]?
 --[=[
 * The `data` field is a flat table of Node tables making up the schematic,
   in the order of `[z [y [x]]]`. (required field)
@@ -151,13 +151,13 @@ in the form of a table.
     * `force_place`: boolean representing if the node should forcibly overwrite
       any previous contents (default: false)
 ]=]
----@field  data core.SchematicDef.Node[]
+---@field  data SchematicDef.Node[]
 
 --[[
 Schematic specifier: a registered schematic ID, a path to a Luanti Schematic
-file (`.mts`), or a table with raw data (see `core.SchematicDef`).
+file (`.mts`), or a table with raw data (see `SchematicDef`).
 ]]
----@alias core.Schematic
---- | core.SchematicID
---- | core.Path
---- | core.SchematicDef
+---@alias Schematic
+--- | SchematicID
+--- | Path
+--- | SchematicDef

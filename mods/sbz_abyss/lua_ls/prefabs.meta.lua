@@ -2,7 +2,7 @@
 
 ---Saved contents of one node position.
 ---@class sbz_realms.PrefabNode
----@field node core.Node.get
+---@field node Node.get
 ---@field meta { fields: table<string, string>, inventory: table<string, string[]> } Inventory lists as itemstrings.
 
 ---A saved room interior. Serialized with `core.serialize`, compressed and base64 encoded.

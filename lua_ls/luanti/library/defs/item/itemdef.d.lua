@@ -7,7 +7,7 @@
 Names of the item definition fields that can be changed with
 `core.override_item`.
 ]]
----@alias core.ItemDef.keys
+---@alias ItemDef.keys
 ---| "description"
 ---| "short_description"
 ---| "groups"
@@ -42,12 +42,12 @@ Tool definition: an item definition with `tool_capabilities`. The only
 technically unique thing about tools is their wear; beyond that, no
 gameplay-relevant assumptions can be made about tools or non-tools.
 ]]
----@class core.ToolDef : core.ItemDef
+---@class ToolDef : ItemDef
 --[[
 Tool capabilities of the tool. Also used as the fallback for the wielded
 item's interaction (see Tool Capabilities).
 ]]
----@field tool_capabilities core.ToolCapabilities
+---@field tool_capabilities ToolCapabilities
 
 -- -------------------------------- callbacks ------------------------------- --
 
@@ -59,7 +59,7 @@ or nil to not modify the inventory.
 The placer may be any ObjectRef or nil.
 default: core.item_place
 ]]
----@alias core.ItemDef.on_place fun(itemstack:core.ItemStack, placer:core.ObjectRef?, pointed_thing:core.PointedThing): core.ItemStack?
+---@alias ItemDef.on_place fun(itemstack:ItemStack, placer:ObjectRef?, pointed_thing:PointedThing): ItemStack?
 
 --[[
 Same as on_place but called when not pointing at a node.
@@ -68,14 +68,14 @@ or an itemstack to replace the original itemstack.
 The user may be any ObjectRef or nil.
 default: nil
 ]]
----@alias core.ItemDef.on_secondary_use fun(itemstack:core.ItemStack, user:core.ObjectRef?, pointed_thing:core.PointedThing): core.ItemStack?
+---@alias ItemDef.on_secondary_use fun(itemstack:ItemStack, user:ObjectRef?, pointed_thing:PointedThing): ItemStack?
 
 --[[
 Shall drop item and return the leftover itemstack.
 The dropper may be any ObjectRef or nil.
 default: core.item_drop
 ]]
----@alias core.ItemDef.on_drop fun(itemstack:core.ItemStack, dropper:core.ObjectRef?, pos:vec): core.ItemStack?
+---@alias ItemDef.on_drop fun(itemstack:ItemStack, dropper:ObjectRef?, pos:vec): ItemStack?
 
 --[[
 Called when a dropped item is punched by a player.
@@ -90,7 +90,7 @@ Parameters:
   `luaentity:on_punch`.
 default: `core.item_pickup`
 ]]
----@alias core.ItemDef.on_pickup fun(itemstack: core.ItemStack, picker:core.ObjectRef?, pointed_thing:core.PointedThing?, time_from_last_punch:number?, tool_capabilities:core.ToolCapabilities?, dir:vec?, damage:int?): core.ItemStack?
+---@alias ItemDef.on_pickup fun(itemstack: ItemStack, picker:ObjectRef?, pointed_thing:PointedThing?, time_from_last_punch:number?, tool_capabilities:ToolCapabilities?, dir:vec?, damage:int?): ItemStack?
 
 --[[
 default: nil
@@ -102,7 +102,7 @@ Otherwise, the function is free to do what it wants.
 The user may be any ObjectRef or nil.
 The default functions handle regular use cases.
 ]]
----@alias core.ItemDef.on_use fun(itemstack:core.ItemStack, user:core.ObjectRef?, pointed_thing:core.PointedThing): core.ItemStack?
+---@alias ItemDef.on_use fun(itemstack:ItemStack, user:ObjectRef?, pointed_thing:PointedThing): ItemStack?
 
 --[[
 default: nil
@@ -115,63 +115,63 @@ If after_use doesn't exist, it is the same as:
   end
 The user may be any ObjectRef or nil.
 ]]
----@alias core.ItemDef.after_use fun(itemstack:core.ItemStack, user:core.ObjectRef?, node:core.Node.get, digparams:core.DigParams): core.ItemStack?
+---@alias ItemDef.after_use fun(itemstack:ItemStack, user:ObjectRef?, node:Node.get, digparams:DigParams): ItemStack?
 
----@alias core.ItemImageDefinition string|table -- Placeholder or texture/image definition type
+---@alias ItemImageDefinition string|table -- Placeholder or texture/image definition type
 
----@alias core.TouchInteractionMode
+---@alias TouchInteractionMode
 ---| '"long_dig_short_place"' # Long tap = dig, short tap = place
 ---| '"short_dig_long_place"' # Short tap = dig, long tap = place
 ---| '"user"' # Engine-dependent default behavior
 
----@class core.SimpleSoundSpec
+---@class SimpleSoundSpec
 ---@field name? string
 ---@field gain? number
 ---@field pitch? number
 ---@field max_hear_distance? number
 
----@class core.ToolCapabilities
+---@class ToolCapabilities
 ---@field full_punch_interval number
 ---@field max_drop_level integer
 ---@field groupcaps table<string, { times: number[], uses: integer, maxlevel: integer }>
 ---@field damage_groups table<string, integer>
 ---@field punch_attack_uses? integer
 
----@class core.WearColor
+---@class WearColor
 ---@field blend? "constant"|"linear"
 ---@field color_stops table<number, string>
 
----@class core.ItemSoundSpec
----@field breaks? core.SimpleSoundSpec
----@field eat? core.SimpleSoundSpec
----@field punch_use? core.SimpleSoundSpec
----@field punch_use_air? core.SimpleSoundSpec
+---@class ItemSoundSpec
+---@field breaks? SimpleSoundSpec
+---@field eat? SimpleSoundSpec
+---@field punch_use? SimpleSoundSpec
+---@field punch_use_air? SimpleSoundSpec
 
 -- -------------------------------------------------------------------------- --
 
----@class core.ItemDef
+---@class ItemDef
 ---@field description? string
 ---@field short_description? string
----@field groups? core.Groups.item
----@field inventory_image? core.ItemImageDefinition
----@field inventory_overlay? core.ItemImageDefinition
----@field wield_image? core.ItemImageDefinition
----@field wield_overlay? core.ItemImageDefinition
+---@field groups? Groups.item
+---@field inventory_image? ItemImageDefinition
+---@field inventory_overlay? ItemImageDefinition
+---@field wield_image? ItemImageDefinition
+---@field wield_overlay? ItemImageDefinition
 ---@field wield_scale? vector
----@field palette? core.Texture
----@field color? core.ColorSpec
+---@field palette? Texture
+---@field color? ColorSpec
 ---@field stack_max? integer
 ---@field range? number
 ---@field liquids_pointable? boolean
----@field light_source? core.Light.source
----@field tool_capabilities? core.ToolCapabilities
----@field wear_color? core.WearColor
----@field node_placement_prediction? core.Node.name
----@field node_dig_prediction? core.Node.name
----@field on_place? core.ItemDef.on_place
----@field on_secondary_use? core.ItemDef.on_secondary_use
----@field on_drop? core.ItemDef.on_drop
----@field on_pickup? core.ItemDef.on_pickup
----@field on_use? core.ItemDef.on_use
----@field after_use? core.ItemDef.after_use
+---@field light_source? Light.source
+---@field tool_capabilities? ToolCapabilities
+---@field wear_color? WearColor
+---@field node_placement_prediction? Node.name
+---@field node_dig_prediction? Node.name
+---@field on_place? ItemDef.on_place
+---@field on_secondary_use? ItemDef.on_secondary_use
+---@field on_drop? ItemDef.on_drop
+---@field on_pickup? ItemDef.on_pickup
+---@field on_use? ItemDef.on_use
+---@field after_use? ItemDef.after_use
 ---@field [string] any

@@ -8,14 +8,14 @@
 ---@field pos vector Position of the node (or the player's feet for player-driven triggers).
 ---@field id integer Container id of the realm room.
 ---@field realm_type string
----@field apos core.AreaStore.area.include_corners Room corners.
+---@field apos AreaStore.area.include_corners Room corners.
 ---@field room_size vector
 ---@field realm sbz_realms.Realm? Nil if the realm type is not registered.
----@field node core.Node.get
+---@field node Node.get
 ---@field statename string? `sbz_realms_statename` of the node.
 ---@field todo table<sbz_realms.TriggerType, sbz_realms.TriggerCallback>? `sbz_realms_todo` of the node.
 ---@field conf sbz_realms.Conf? Nil if the node has no configuration.
----@field player core.PlayerRef? Set when a player triggered the action.
+---@field player PlayerRef? Set when a player triggered the action.
 ---@field player_name string? Set together with `player`.
 
 ---Shared state of one `statename` in a realm, stored in room meta (`realm_data`).
@@ -27,12 +27,12 @@
 ---@alias sbz_realms.TriggerCallback fun(actions: sbz_realms.Actions, state: sbz_realms.TriggerState, ps: table<string, any>, ttype: sbz_realms.TriggerType)
 
 ---Effect handler. `nodes` holds the effect's nodes in range, nearest first, or is empty when the player left range.
----@alias sbz_realms.AoeCallback fun(player: core.PlayerRef, nodename: string, nodes: vector[])
+---@alias sbz_realms.AoeCallback fun(player: PlayerRef, nodename: string, nodes: vector[])
 
 ---Called from the globalstep with the node the player stands on or in. `last_name` is the previous node name.
----@alias sbz_realms.NodeStepCallback fun(player: core.PlayerRef, pos: vector, node: core.Node.get, last_name: string?)
+---@alias sbz_realms.NodeStepCallback fun(player: PlayerRef, pos: vector, node: Node.get, last_name: string?)
 
----@class core.NodeDef
+---@class NodeDef
 ---@field conf sbz_realms.ConfDefinition[]? Configuration entries of a trigger node.
 ---@field sbz_realms_statename string? Name of the realm state the node reads and writes.
 ---@field sbz_realms_todo table<sbz_realms.TriggerType, sbz_realms.TriggerCallback>? Handlers per trigger type.

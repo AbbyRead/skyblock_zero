@@ -8,8 +8,8 @@
 HUD flags accepted by `PlayerRef:hud_set_flags`. A flag equal to `nil` is not
 modified. Also accepts the table returned by `PlayerRef:hud_get_flags`.
 ]]
----@alias core.PlayerHudFlags.set
---- | core.PlayerHudFlags.get
+---@alias PlayerHudFlags.set
+--- | PlayerHudFlags.get
 --- | _.PlayerHudFlags.set
 
 ---@class _.PlayerHudFlags.set
@@ -56,9 +56,9 @@ The client may locally elect to not view chat. Does not affect the console.
 
 --[[
 Current HUD flags, as returned by `PlayerRef:hud_get_flags`.
-See `core.PlayerHudFlags.set` for the meaning of each flag.
+See `PlayerHudFlags.set` for the meaning of each flag.
 ]]
----@class core.PlayerHudFlags.get
+---@class PlayerHudFlags.get
 --[[
 Show the hotbar.
 ]]
@@ -100,7 +100,7 @@ Client's permission to view chat on the HUD. Does not affect the console.
 
 -- ---------------------------- PlayerRef methods --------------------------- --
 
----@class core.PlayerRef
+---@class PlayerRef
 local PlayerRef
 
 --[[
@@ -121,7 +121,7 @@ local PlayerRef
           The client may locally elect to not view chat. Does not affect the console.
     * If a flag equals `nil`, the flag is not modified
 ]]
----@param flags core.PlayerHudFlags.set
+---@param flags PlayerHudFlags.set
 function PlayerRef:hud_set_flags(flags) end
 
 --[[
@@ -129,5 +129,5 @@ function PlayerRef:hud_set_flags(flags) end
     * See `hud_set_flags` for a list of flags that can be toggled.
 ]]
 ---@nodiscard
----@return core.PlayerHudFlags.get flags
+---@return PlayerHudFlags.get flags
 function PlayerRef:hud_get_flags() end

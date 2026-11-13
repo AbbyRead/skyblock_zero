@@ -126,7 +126,7 @@ end)
 -- set_node and mapgen re-constructs them afterwards), which seems to compound
 -- the loot. At most one Super Jetpack part may end up in a container, so strip
 -- any extras after loot generation. This is a terrible hack, I hate it.
----@param inv core.InvRef Inventory reference
+---@param inv InvRef Inventory reference
 local function keep_at_most_one_part(inv)
     local found = false
     for i = 1, inv:get_size("main") do

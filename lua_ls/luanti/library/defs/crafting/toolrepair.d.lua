@@ -29,7 +29,7 @@ The formula used to calculate the resulting wear is:
 The result is rounded and can't be lower than 0. If the result is 65536 or higher,
 no crafting is possible.
 ]]
----@class core.CraftingRecipeDef.toolrepair
+---@class CraftingRecipeDef.toolrepair
 --[[
 * `type = "toolrepair"`: Mandatory
 ]]
@@ -49,4 +49,4 @@ if result >= 65536 then
 end
 ```
 ]]
----@field additional_wear core.Tool.wear
+---@field additional_wear Tool.wear

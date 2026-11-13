@@ -10,7 +10,7 @@
 ---@field category string
 ---@field category_scroll integer
 ---@field sort_az boolean|nil
----@field item core.ItemStack|nil
+---@field item ItemStack|nil
 ---@field alternate_index integer
 ---@field craft_direction "recipe"|"usage"
 ---@field notice string|nil Error banner text, if one is showing
@@ -18,8 +18,8 @@
 ---@field form table Flow-managed field values (`searchbox`)
 
 ---@class sbz_ui
----@field get_context fun(player: core.PlayerRef): PlayerUIState Created lazily with defaults on first call; never nil. Only call for connected players
----@field refresh fun(player: core.PlayerRef) Redraws the player's inventory form
----@field show_error fun(player: core.PlayerRef, text: string) Banner + error sound; does not redraw (return true from on_event, or call refresh)
----@field change_page fun(player: core.PlayerRef, ctx: PlayerUIState, page: string) The one page transition path: clears the notice, runs `on_leave` / `on_enter` when the page differs (an unknown page falls back to `sbz_ui.default`). Does not redraw: use inside `on_event` handlers that return true
----@field set_page fun(player: core.PlayerRef, page: string) `change_page` plus a redraw, for use outside `on_event` handlers
+---@field get_context fun(player: PlayerRef): PlayerUIState Created lazily with defaults on first call; never nil. Only call for connected players
+---@field refresh fun(player: PlayerRef) Redraws the player's inventory form
+---@field show_error fun(player: PlayerRef, text: string) Banner + error sound; does not redraw (return true from on_event, or call refresh)
+---@field change_page fun(player: PlayerRef, ctx: PlayerUIState, page: string) The one page transition path: clears the notice, runs `on_leave` / `on_enter` when the page differs (an unknown page falls back to `sbz_ui.default`). Does not redraw: use inside `on_event` handlers that return true
+---@field set_page fun(player: PlayerRef, page: string) `change_page` plus a redraw, for use outside `on_event` handlers

@@ -5,11 +5,11 @@
 --[[
 Result of `core.get_biome_data`.
 ]]
----@class core.BiomeData
+---@class BiomeData
 --[[
 The biome id of the biome at that position.
 ]]
----@field biome core.BiomeID
+---@field biome BiomeID
 --[[
 The heat at the position.
 ]]
@@ -29,5 +29,5 @@ The humidity at the position.
 ]]
 ---@nodiscard
 ---@param pos ivector
----@return core.BiomeData?
+---@return BiomeData?
 function core.get_biome_data(pos) end

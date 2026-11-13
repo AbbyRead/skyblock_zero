@@ -7,7 +7,7 @@ Entry of the `probability_list` passed to `core.create_schematic`.
 Several entries with the same `pos`: the last one is used. Entries with `pos`
 outside the box formed by `p1` and `p2` are ignored.
 ]]
----@class core.Schematic.probability_list
+---@class Schematic.probability_list
 --[[
 Absolute coordinates of the node being modified.
 ]]
@@ -46,16 +46,16 @@ Absolute coordinates of the node being modified.
 ]]
 ---@param p1 ivector
 ---@param p2 ivector
----@param probability_list core.Schematic.probability_list[]?
----@param filename core.Path
----@param slice_prob_list core.SchematicDef.yslice_prob?
+---@param probability_list Schematic.probability_list[]?
+---@param filename Path
+---@param slice_prob_list SchematicDef.yslice_prob?
 function core.create_schematic(p1, p2, probability_list, filename, slice_prob_list) end
 
 --[[
 Rotation of a placed schematic, as a string. If omitted, the schematic is not
 rotated.
 ]]
----@alias core.Schematic.rotation
+---@alias Schematic.rotation
 --- | "0"
 --- | "90"
 --- | "180"
@@ -65,7 +65,7 @@ rotated.
 --[[
 `{["old_name"] = "convert_to", ...}`
 ]]
----@alias core.Schematic.replacements table<core.Node.name, core.Node.name>
+---@alias Schematic.replacements table<Node.name, Node.name>
 
 --[[
 * `core.place_schematic(pos, schematic, rotation, replacements, force_placement, flags)`
@@ -88,11 +88,11 @@ rotated.
         * place_center_z
 ]]
 ---@param pos ivector
----@param schematic core.Schematic
----@param rotation core.Schematic.rotation?
----@param replacements core.Schematic.replacements?
+---@param schematic Schematic
+---@param rotation Schematic.rotation?
+---@param replacements Schematic.replacements?
 ---@param force_placement boolean?
----@param flags core.Schematic.flags?
+---@param flags Schematic.flags?
 ---@return boolean?
 function core.place_schematic(pos, schematic, rotation, replacements, force_placement, flags) end
 
@@ -112,20 +112,20 @@ function core.place_schematic(pos, schematic, rotation, replacements, force_plac
         * place_center_y
         * place_center_z
 ]]
----@param vmanip core.VoxelManip
+---@param vmanip VoxelManip
 ---@param pos ivector
----@param schematic core.Schematic
----@param rotation core.Schematic.rotation?
----@param replacements core.Schematic.replacements?
+---@param schematic Schematic
+---@param rotation Schematic.rotation?
+---@param replacements Schematic.replacements?
 ---@param force_placement boolean?
----@param flags core.Schematic.flags?
+---@param flags Schematic.flags?
 ---@return boolean?
 function core.place_schematic_on_vmanip(vmanip, pos, schematic, rotation, replacements, force_placement, flags) end
 
 --[[
 Options table for `core.serialize_schematic`.
 ]]
----@class core.SerializeSchematicOptions
+---@class SerializeSchematicOptions
 --[[
 If true and `format` is "lua", the generated Lua code has (X, Z) position
 comments for every X row of the schematic data.
@@ -155,16 +155,16 @@ many spaces as indentation instead of a tab character.
           instead of a tab character.
 ]]
 ---@nodiscard
----@param schematic core.Schematic
+---@param schematic Schematic
 ---@param format "mts"|"lua"
----@param options core.SerializeSchematicOptions?
+---@param options SerializeSchematicOptions?
 ---@return string
 function core.serialize_schematic(schematic, format, options) end
 
 --[[
 Options table for `core.read_schematic`.
 ]]
----@class core.ReadSchematicOptions
+---@class ReadSchematicOptions
 --[[
 * `none`: no `write_yslice_prob` table is inserted.
 * `low`: only probabilities that are not 254 or 255 are written in the
@@ -188,7 +188,7 @@ Options table for `core.read_schematic`.
             * Any invalid value will be interpreted as `all`.
 ]]
 ---@nodiscard
----@param schematic core.Schematic
----@param options core.ReadSchematicOptions?
----@return core.SchematicDef?
+---@param schematic Schematic
+---@param options ReadSchematicOptions?
+---@return SchematicDef?
 function core.read_schematic(schematic, options) end

@@ -6,7 +6,7 @@
 A network protocol version number, as used by `core.protocol_versions` and
 `core.get_player_information(name).protocol_version`.
 ]]
----@alias core.Protocol
+---@alias Protocol
 --- | 37
 --- | 38
 --- | 39
@@ -33,10 +33,10 @@ Example, check whether a client has at least the feature set of Luanti 5.8.0:
 
     core.get_player_information(name).protocol_version >= core.protocol_versions["5.8.0"]
 ]]
----@class core.ProtocolVersions
+---@class ProtocolVersions
 core.protocol_versions = {}
 
----@class core.ProtocolVersions : {[string]:core.Protocol}
+---@class ProtocolVersions : {[string]:Protocol}
 --[[
 Protocol version at the time of the 5.0.0 release.
 ]]

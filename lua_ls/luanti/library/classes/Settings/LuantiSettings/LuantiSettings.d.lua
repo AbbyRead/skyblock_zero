@@ -9,7 +9,7 @@ The main settings object, holding the values of `minetest.conf` (user, game and
 mod settings). It is a `Settings` object; see the class description for
 contents and methods.
 ]]
----@type core.LuantiSettings
+---@type LuantiSettings
 core.settings = nil
 
 --[[
@@ -32,19 +32,19 @@ NOTE: types in a .conf settings file
 A flag-set setting value: a comma-separated string of flags, where a flag
 prefixed with `"no"` is disabled. Use `get_flags()` to read it as a table.
 ]]
----@class core.LuantiSettings.flags : string
+---@class LuantiSettings.flags : string
 
 --[[
 A file or directory path stored as a string.
 ]]
----@alias core.LuantiSettings.path string
+---@alias LuantiSettings.path string
 
 -- --------------------------- LuantiSettings.keys -------------------------- --
 
 --[[
 Names of settings that hold an integer. Unknown names are accepted as `string`.
 ]]
----@alias core.LuantiSettings.keys.integer
+---@alias LuantiSettings.keys.integer
 --- | _.LuantiSettings.advanced.keys.integer
 --- | _.LuantiSettings.client_and_server.keys.integer
 --- | _.LuantiSettings.mapgen.keys.integer
@@ -53,7 +53,7 @@ Names of settings that hold an integer. Unknown names are accepted as `string`.
 --[[
 Names of settings that hold a number. Unknown names are accepted as `string`.
 ]]
----@alias core.LuantiSettings.keys.number
+---@alias LuantiSettings.keys.number
 --- | _.LuantiSettings.advanced.keys.number
 --- | _.LuantiSettings.client_and_server.keys.number
 --- | _.LuantiSettings.mapgen.keys.number
@@ -62,7 +62,7 @@ Names of settings that hold a number. Unknown names are accepted as `string`.
 --[[
 Names of settings that hold a boolean. Unknown names are accepted as `string`.
 ]]
----@alias core.LuantiSettings.keys.boolean
+---@alias LuantiSettings.keys.boolean
 --- | _.LuantiSettings.advanced.keys.boolean
 --- | _.LuantiSettings.client_and_server.keys.boolean
 --- | string
@@ -70,28 +70,28 @@ Names of settings that hold a boolean. Unknown names are accepted as `string`.
 --[[
 Names of settings that hold 2D `NoiseParams`. Unknown names are accepted as `string`.
 ]]
----@alias core.LuantiSettings.keys.noise_params.2d
+---@alias LuantiSettings.keys.noise_params.2d
 --- | _.LuantiSettings.mapgen.keys.noise_params.2d
 --- | string
 
 --[[
 Names of settings that hold 3D `NoiseParams`. Unknown names are accepted as `string`.
 ]]
----@alias core.LuantiSettings.keys.noise_params.3d
+---@alias LuantiSettings.keys.noise_params.3d
 --- | _.LuantiSettings.mapgen.keys.noise_params.3d
 --- | string
 
 --[[
 Names of settings that hold a vector. Unknown names are accepted as `string`.
 ]]
----@alias core.LuantiSettings.keys.vector
+---@alias LuantiSettings.keys.vector
 --- | _.LuantiSettings.mapgen.keys.vector
 --- | string
 
 --[[
 Names of all known settings. Unknown names are accepted as `string`.
 ]]
----@alias core.LuantiSettings.keys
+---@alias LuantiSettings.keys
 --- | _.LuantiSettings.advanced.keys
 --- | _.LuantiSettings.client_and_server.keys
 --- | _.LuantiSettings.mapgen.keys
@@ -103,7 +103,7 @@ Names of all known settings. Unknown names are accepted as `string`.
 Table returned by `Settings:to_table()`: maps each setting name to its value
 as a string. Known settings are listed as fields of the mixed-in classes.
 ]]
----@class core.LuantiSettings.tablefmt : _.LuantiSettings.advanced.tablefmt, _.LuantiSettings.client_and_server.tablefmt, _.LuantiSettings.mapgen.tablefmt
+---@class LuantiSettings.tablefmt : _.LuantiSettings.advanced.tablefmt, _.LuantiSettings.client_and_server.tablefmt, _.LuantiSettings.mapgen.tablefmt
 
 -- ----------------------------- LuantiSettings ----------------------------- --
 
@@ -118,7 +118,7 @@ The settings have the format `key = value`. Example:
     value
     """
 ]]
----@class core.LuantiSettings
+---@class LuantiSettings
 local LuantiSettings = {}
 
 --[[ LuantiSettings:get() split off into ./settings_enums.lua ]]--
@@ -128,7 +128,7 @@ local LuantiSettings = {}
     * Returns `nil` if `key` is not found.
 ]]
 ---@nodiscard
----@param key core.LuantiSettings.keys
+---@param key LuantiSettings.keys
 ---@return string? value
 function LuantiSettings:get(key) end
 
@@ -138,7 +138,7 @@ function LuantiSettings:get(key) end
     * Returns `nil` if `key` is not found and `default` not specified.
 ]]
 ---@nodiscard
----@param key core.LuantiSettings.keys.boolean
+---@param key LuantiSettings.keys.boolean
 ---@return boolean? value
 function LuantiSettings:get_bool(key) end
 
@@ -149,7 +149,7 @@ function LuantiSettings:get_bool(key) end
 ]]
 ---@nodiscard
 ---@generic T
----@param key core.LuantiSettings.keys.boolean
+---@param key LuantiSettings.keys.boolean
 ---@param default T
 ---@return boolean|T value
 function LuantiSettings:get_bool(key, default) end
@@ -159,8 +159,8 @@ function LuantiSettings:get_bool(key, default) end
     * Returns `nil` if `key` is not found.
 ]]
 ---@nodiscard
----@param key core.LuantiSettings.keys.noise_params.2d
----@return core.NoiseParams.2d? value
+---@param key LuantiSettings.keys.noise_params.2d
+---@return NoiseParams.2d? value
 function LuantiSettings:get_np_group(key) end
 
 --[[
@@ -168,8 +168,8 @@ function LuantiSettings:get_np_group(key) end
     * Returns `nil` if `key` is not found.
 ]]
 ---@nodiscard
----@param key core.LuantiSettings.keys.noise_params.3d
----@return core.NoiseParams.3d? value
+---@param key LuantiSettings.keys.noise_params.3d
+---@return NoiseParams.3d? value
 function LuantiSettings:get_np_group(key) end
 
 --[[ LuantiSettings:get_flags() split off into ./settings_flags.lua ]]--
@@ -192,7 +192,7 @@ function LuantiSettings:get_flags(key) end
     * Returns `nil` if no value is found or parsing failed.
 ]]
 ---@nodiscard
----@param key core.LuantiSettings.keys.vector
+---@param key LuantiSettings.keys.vector
 ---@return vec? value
 function LuantiSettings:get_pos(key) end
 
@@ -205,7 +205,7 @@ function LuantiSettings:get_pos(key) end
     * Setting names starting with "secure." can't be set on the main settings
       object (`core.settings`).
 ]]
----@param key core.LuantiSettings.keys.integer
+---@param key LuantiSettings.keys.integer
 ---@param value string
 function LuantiSettings:set(key, value) end
 
@@ -217,7 +217,7 @@ function LuantiSettings:set(key, value) end
       object (`core.settings`).
 ]]
 ---@deprecated
----@param key core.LuantiSettings.keys.integer
+---@param key LuantiSettings.keys.integer
 ---@param value int
 function LuantiSettings:set(key, value) end
 
@@ -229,7 +229,7 @@ function LuantiSettings:set(key, value) end
       object (`core.settings`).
 ]]
 ---@deprecated
----@param key core.LuantiSettings.keys.number
+---@param key LuantiSettings.keys.number
 ---@param value number
 function LuantiSettings:set(key, value) end
 
@@ -240,7 +240,7 @@ function LuantiSettings:set(key, value) end
     * Setting names starting with "secure." can't be set on the main settings
       object (`core.settings`).
 ]]
----@param key core.LuantiSettings.keys.number
+---@param key LuantiSettings.keys.number
 ---@param value string|number
 function LuantiSettings:set(key, value) end
 
@@ -251,7 +251,7 @@ function LuantiSettings:set(key, value) end
     * Setting names starting with "secure." can't be set on the main settings
       object (`core.settings`).
 ]]
----@param key core.LuantiSettings.keys
+---@param key LuantiSettings.keys
 ---@param value string
 function LuantiSettings:set(key, value) end
 
@@ -259,7 +259,7 @@ function LuantiSettings:set(key, value) end
 * `set_bool(key, value)`
     * See documentation for `set()` above.
 ]]
----@param key core.LuantiSettings.keys.boolean
+---@param key LuantiSettings.keys.boolean
 ---@param value boolean
 function LuantiSettings:set_bool(key, value) end
 
@@ -268,8 +268,8 @@ function LuantiSettings:set_bool(key, value) end
     * `value` is a NoiseParams table.
     * Also, see documentation for `set()` above.
 ]]
----@param key core.LuantiSettings.keys.noise_params.2d
----@param value core.NoiseParams.2d
+---@param key LuantiSettings.keys.noise_params.2d
+---@param value NoiseParams.2d
 function LuantiSettings:set_np_group(key, value) end
 
 --[[
@@ -277,8 +277,8 @@ function LuantiSettings:set_np_group(key, value) end
     * `value` is a NoiseParams table.
     * Also, see documentation for `set()` above.
 ]]
----@param key core.LuantiSettings.keys.noise_params.3d
----@param value core.NoiseParams.3d
+---@param key LuantiSettings.keys.noise_params.3d
+---@param value NoiseParams.3d
 function LuantiSettings:set_np_group(key, value) end
 
 --[[
@@ -286,14 +286,14 @@ function LuantiSettings:set_np_group(key, value) end
     * `value` is a `vector`.
     * Also, see documentation for `set()` above.
 ]]
----@param key core.LuantiSettings.keys.vector
+---@param key LuantiSettings.keys.vector
 ---@param value vector
 function LuantiSettings:set_pos(key, value) end
 
 --[[
 * `remove(key)`: returns a boolean (`true`) for success
 ]]
----@param key core.LuantiSettings.keys
+---@param key LuantiSettings.keys
 ---@return boolean
 function LuantiSettings:remove(key) end
 
@@ -301,7 +301,7 @@ function LuantiSettings:remove(key) end
 * `get_names()`: returns `{key1,...}`
 ]]
 ---@nodiscard
----@return core.LuantiSettings.keys[] keys
+---@return LuantiSettings.keys[] keys
 function LuantiSettings:get_names() end
 
 --[[
@@ -313,7 +313,7 @@ function LuantiSettings:get_names() end
       `get(key)` might return a value even if `has(key)` returns `false`.
 ]]
 ---@nodiscard
----@param key core.LuantiSettings.keys
+---@param key LuantiSettings.keys
 ---@return boolean
 function LuantiSettings:has(key) end
 
@@ -329,5 +329,5 @@ function LuantiSettings:write() end
 * `to_table()`: returns `{[key1]=value1,...}`
 ]]
 ---@nodiscard
----@return core.LuantiSettings.tablefmt
+---@return LuantiSettings.tablefmt
 function LuantiSettings:to_table() end

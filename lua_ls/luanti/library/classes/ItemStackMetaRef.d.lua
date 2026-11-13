@@ -15,7 +15,7 @@ Can be obtained via `item:get_meta()`.
 All methods in `MetaDataRef` are available (see there for the semantics of
 `from_table`/`to_table` and the `${k}` deprecation note).
 ]]
----@class core.ItemStackMetaRef: core.MetaDataRef
+---@class ItemStackMetaRef: MetaDataRef
 local ItemStackMetaRef = {}
 
 --[[
@@ -23,7 +23,7 @@ local ItemStackMetaRef = {}
     * Returns `nil` when the MetaData is inexistent.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.item.keys
+---@param key MetadataTable.fields.item.keys
 ---@return boolean?
 function ItemStackMetaRef:contains(key) end
 
@@ -32,7 +32,7 @@ function ItemStackMetaRef:contains(key) end
     * Returns `nil` otherwise.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.item.keys
+---@param key MetadataTable.fields.item.keys
 ---@return string? value
 function ItemStackMetaRef:get(key) end
 
@@ -40,7 +40,7 @@ function ItemStackMetaRef:get(key) end
 * `set_string(key, value)`: Set the string `value` at `key`.
     * Value of `""` will delete the key.
 ]]
----@param key core.MetadataTable.fields.item.keys
+---@param key MetadataTable.fields.item.keys
 ---@param value string
 function ItemStackMetaRef:set_string(key, value) end
 
@@ -49,7 +49,7 @@ function ItemStackMetaRef:set_string(key, value) end
     * Value of `""` will delete the key.
 ]]
 ---@deprecated
----@param key core.MetadataTable.fields.item.keys.integer
+---@param key MetadataTable.fields.item.keys.integer
 ---@param value int
 function ItemStackMetaRef:set_string(key, value) end
 
@@ -58,7 +58,7 @@ function ItemStackMetaRef:set_string(key, value) end
     * Value of `""` will delete the key.
 ]]
 ---@deprecated
----@param key core.MetadataTable.fields.item.keys.number
+---@param key MetadataTable.fields.item.keys.number
 ---@param value number
 function ItemStackMetaRef:set_string(key, value) end
 
@@ -66,7 +66,7 @@ function ItemStackMetaRef:set_string(key, value) end
 * `get_string(key)`: Returns a string value at `key` or `""` if not present
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.item.keys
+---@param key MetadataTable.fields.item.keys
 ---@return string value
 function ItemStackMetaRef:get_string(key) end
 
@@ -78,7 +78,7 @@ function ItemStackMetaRef:get_string(key) end
       rely on this behavior to ensure portability of your code
     * The value will be converted into a string when stored.
 ]]
----@param key core.MetadataTable.fields.item.keys.integer
+---@param key MetadataTable.fields.item.keys.integer
 ---@param value int
 function ItemStackMetaRef:set_int(key, value) end
 
@@ -88,7 +88,7 @@ function ItemStackMetaRef:set_int(key, value) end
     * Returns `0` if key not present.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.item.keys.integer
+---@param key MetadataTable.fields.item.keys.integer
 ---@return int value
 function ItemStackMetaRef:get_int(key) end
 
@@ -97,7 +97,7 @@ function ItemStackMetaRef:get_int(key) end
     * Store a number (a 64-bit floating-point number) exactly.
     * The value will be converted into a string when stored.
 ]]
----@param key core.MetadataTable.fields.item.keys.number
+---@param key MetadataTable.fields.item.keys.number
 ---@param value number
 function ItemStackMetaRef:set_float(key, value) end
 
@@ -107,7 +107,7 @@ function ItemStackMetaRef:set_float(key, value) end
     * Returns `0` if key not present.
 ]]
 ---@nodiscard
----@param key core.MetadataTable.fields.item.keys.number
+---@param key MetadataTable.fields.item.keys.number
 ---@return number value
 function ItemStackMetaRef:get_float(key) end
 
@@ -115,7 +115,7 @@ function ItemStackMetaRef:get_float(key) end
 * `get_keys()`: returns a list of all keys in the metadata.
 ]]
 ---@nodiscard
----@return core.MetadataTable.fields.item.keys[] keys
+---@return MetadataTable.fields.item.keys[] keys
 function ItemStackMetaRef:get_keys() end
 
 --[[
@@ -127,7 +127,7 @@ function ItemStackMetaRef:get_keys() end
     * Item table values the `inventory` field may also be itemstrings
     * Returns `true` on success
 ]]
----@param data core.MetadataTable.item?
+---@param data MetadataTable.item?
 ---@return boolean?
 function ItemStackMetaRef:from_table(data) end
 
@@ -136,7 +136,7 @@ function ItemStackMetaRef:from_table(data) end
     * Returns a metadata table (see `MetaDataRef` docs) or `nil` on failure.
 ]]
 ---@nodiscard
----@return core.MetadataTable.item
+---@return MetadataTable.item
 function ItemStackMetaRef:to_table() end
 
 
@@ -146,7 +146,7 @@ function ItemStackMetaRef:to_table() end
     * A nil value will clear the override data and restore the original
       behavior.
 ]]
----@param tool_capabilities core.ToolCapabilities?
+---@param tool_capabilities ToolCapabilities?
 function ItemStackMetaRef:set_tool_capabilities(tool_capabilities) end
 
 --[[
@@ -155,5 +155,5 @@ function ItemStackMetaRef:set_tool_capabilities(tool_capabilities) end
     * A nil value will clear the override data and restore the original
       behavior.
 ]]
----@param wear_bar_params core.WearBarColor?
+---@param wear_bar_params WearBarColor?
 function ItemStackMetaRef:set_wear_bar_params(wear_bar_params) end

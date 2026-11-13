@@ -14,7 +14,7 @@ version entirely. To check for the presence of engine features, test
 whether the functions exported by the wanted features exist. For example:
 `if core.check_for_falling then ... end`.
 ]]
----@class core.EngineVersion
+---@class EngineVersion
 --[[
 Name of the project, eg, "Luanti"
 ]]
@@ -26,11 +26,11 @@ Simple version, eg, "1.2.3-dev"
 --[[
 The minimum supported protocol version
 ]]
----@field proto_min  core.Protocol
+---@field proto_min  Protocol
 --[[
 The maximum supported protocol version
 ]]
----@field proto_max  core.Protocol
+---@field proto_max  Protocol
 --[[
 Full git version (only set if available), eg, "1.2.3-dev-01234567-dirty".
 ]]
@@ -44,8 +44,8 @@ Boolean value indicating whether it's a development build
 
 --[[
 Returns a table containing components of the engine version.
-For informational purposes only; see `core.EngineVersion`.
+For informational purposes only; see `EngineVersion`.
 ]]
 ---@nodiscard
----@return core.EngineVersion
+---@return EngineVersion
 function core.get_version() end

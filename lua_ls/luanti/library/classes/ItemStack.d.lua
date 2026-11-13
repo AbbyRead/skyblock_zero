@@ -13,8 +13,8 @@
             * The `name` field is mandatory.
 ]]
 ---@nodiscard
----@param any core.Item?
----@return core.ItemStack
+---@param any Item?
+---@return ItemStack
 function ItemStack(any) end
 
 -- -------------------------------- ItemStack ------------------------------- --
@@ -32,7 +32,7 @@ An `ItemStack` is a stack of items.
 * Note: if `stack2` is an itemstring or table representation of an ItemStack,
   this will always return false, even if it is "equivalent".
 ]]
----@class core.ItemStack
+---@class ItemStack
 local ItemStack = {}
 
 --[[
@@ -46,14 +46,14 @@ function ItemStack:is_empty() end
 * `get_name()`: returns item name (e.g. `"default:stone"`).
 ]]
 ---@nodiscard
----@return core.Item.name item_name
+---@return Item.name item_name
 function ItemStack:get_name() end
 
 --[[
 * `set_name(item_name)`: returns a boolean indicating whether the item was
   cleared.
 ]]
----@param item_name core.Item.name
+---@param item_name Item.name
 ---@return boolean
 function ItemStack:set_name(item_name) end
 
@@ -78,7 +78,7 @@ function ItemStack:set_count(count) end
   non-tools.
 ]]
 ---@nodiscard
----@return core.Tool.wear wear
+---@return Tool.wear wear
 function ItemStack:get_wear() end
 
 --[[
@@ -86,7 +86,7 @@ function ItemStack:get_wear() end
     * returns boolean indicating whether item was cleared
     * `wear`: integer [u16]
 ]]
----@param wear core.Tool.wear
+---@param wear Tool.wear
 ---@return boolean
 function ItemStack:set_wear(wear) end
 
@@ -94,7 +94,7 @@ function ItemStack:set_wear(wear) end
 * `get_meta()`: returns ItemStackMetaRef. See section for more details
 ]]
 ---@nodiscard
----@return core.ItemStackMetaRef
+---@return ItemStackMetaRef
 function ItemStack:get_meta() end
 
 --[[
@@ -151,21 +151,21 @@ function ItemStack:clear() end
 * `replace(item)`: replace the contents of this stack.
     * `item` can also be an itemstring or table.
 ]]
----@param item core.Item
+---@param item Item
 function ItemStack:replace(item) end
 
 --[[
 * `to_string()`: returns the stack in itemstring form.
 ]]
 ---@nodiscard
----@return core.Item.stringfmt
+---@return Item.stringfmt
 function ItemStack:to_string() end
 
 --[[
 * `to_table()`: returns the stack in Lua table form.
 ]]
 ---@nodiscard
----@return core.Item.tablefmt
+---@return Item.tablefmt
 function ItemStack:to_table() end
 
 --[[
@@ -194,7 +194,7 @@ function ItemStack:is_known() end
 * `get_definition()`: returns the item definition table.
 ]]
 ---@nodiscard
----@return core.ItemDef
+---@return ItemDef
 function ItemStack:get_definition() end
 
 --[[
@@ -202,7 +202,7 @@ function ItemStack:get_definition() end
   or those of the hand if none are defined for this item type
 ]]
 ---@nodiscard
----@return core.ToolCapabilities
+---@return ToolCapabilities
 function ItemStack:get_tool_capabilities() end
 
 --[[
@@ -210,7 +210,7 @@ function ItemStack:get_tool_capabilities() end
     * Increases wear by `amount` if the item is a tool, otherwise does nothing
     * `amount` is an integer [u16]
 ]]
----@param amount core.Tool.wear
+---@param amount Tool.wear
 function ItemStack:add_wear(amount) end
 
 --[[
@@ -220,7 +220,7 @@ function ItemStack:add_wear(amount) end
     * `max_uses` is an integer [u16]
     * Does nothing if item is not a tool or if `max_uses` is 0
 ]]
----@param max_uses core.Tool.wear
+---@param max_uses Tool.wear
 function ItemStack:add_wear_by_uses(max_uses) end
 
 --[[
@@ -228,15 +228,15 @@ function ItemStack:add_wear_by_uses(max_uses) end
   or nil if none are defined for this item type or in the stack's meta
 ]]
 ---@nodiscard
----@return core.WearBarColor?
+---@return WearBarColor?
 function ItemStack:get_wear_bar_params() end
 
 --[[
 * `add_item(item)`: returns leftover `ItemStack`
     * Put some item or stack onto this stack
 ]]
----@param item core.Item
----@return core.ItemStack leftover
+---@param item Item
+---@return ItemStack leftover
 function ItemStack:add_item(item) end
 
 --[[
@@ -244,7 +244,7 @@ function ItemStack:add_item(item) end
   this one.
 ]]
 ---@nodiscard
----@param item core.Item
+---@param item Item
 ---@return boolean
 function ItemStack:item_fits(item) end
 
@@ -254,7 +254,7 @@ function ItemStack:item_fits(item) end
     * `n`: integer [u16], default: `1`
 ]]
 ---@param n int?
----@return core.ItemStack
+---@return ItemStack
 function ItemStack:take_item(n) end
 
 --[[
@@ -264,7 +264,7 @@ function ItemStack:take_item(n) end
 ]]
 ---@nodiscard
 ---@param n int?
----@return core.ItemStack
+---@return ItemStack
 function ItemStack:peek_item(n) end
 
 --[[
@@ -277,6 +277,6 @@ function ItemStack:peek_item(n) end
       "equivalent".
 ]]
 ---@nodiscard
----@param other core.ItemStack
+---@param other ItemStack
 ---@return boolean
 function ItemStack:equals(other) end

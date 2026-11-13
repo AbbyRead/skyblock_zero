@@ -27,8 +27,8 @@ implemented noise was not Perlin noise. They were renamed in 5.12.0. The old
 names still exist as aliases.
 ]]
 ---@nodiscard
----@param noiseparams core.NoiseParams
----@return core.ValueNoise
+---@param noiseparams NoiseParams
+---@return ValueNoise
 function ValueNoise(noiseparams) end
 
 --[[
@@ -36,8 +36,8 @@ function ValueNoise(noiseparams) end
   an alias since 5.12.0.
 ]]
 ---@nodiscard
----@param noiseparams core.NoiseParams
----@return core.ValueNoise
+---@param noiseparams NoiseParams
+---@return ValueNoise
 function PerlinNoise(noiseparams) end
 
 --[[
@@ -47,8 +47,8 @@ function PerlinNoise(noiseparams) end
     * **Important**: Requires the mapgen environment to be initalized, do not use at load time.
 ]]
 ---@nodiscard
----@param noiseparams core.NoiseParams
----@return core.ValueNoise
+---@param noiseparams NoiseParams
+---@return ValueNoise
 function core.get_value_noise(noiseparams) end
 
 --[[
@@ -57,8 +57,8 @@ function core.get_value_noise(noiseparams) end
 ]]
 ---@deprecated
 ---@nodiscard
----@param noiseparams core.NoiseParams
----@return core.ValueNoise
+---@param noiseparams NoiseParams
+---@return ValueNoise
 function core.get_perlin(noiseparams) end
 
 -- ---------------------------- old constructors ---------------------------- --
@@ -89,7 +89,7 @@ names still exist as aliases.
 ---@param octaves int
 ---@param persistence number
 ---@param spread ivector
----@return core.ValueNoise
+---@return ValueNoise
 function ValueNoise(seeddiff, octaves, persistence, spread) end
 
 --[[
@@ -103,7 +103,7 @@ function ValueNoise(seeddiff, octaves, persistence, spread) end
 ---@param octaves int
 ---@param persistence number
 ---@param spread ivector
----@return core.ValueNoise
+---@return ValueNoise
 function PerlinNoise(seeddiff, octaves, persistence, spread) end
 
 --[[
@@ -116,7 +116,7 @@ function PerlinNoise(seeddiff, octaves, persistence, spread) end
 ---@param octaves int
 ---@param persistence number
 ---@param spread ivector
----@return core.ValueNoise
+---@return ValueNoise
 function core.get_value_noise(seeddiff, octaves, persistence, spread) end
 
 --[[
@@ -129,7 +129,7 @@ function core.get_value_noise(seeddiff, octaves, persistence, spread) end
 ---@param octaves int
 ---@param persistence number
 ---@param spread ivector
----@return core.ValueNoise
+---@return ValueNoise
 function core.get_perlin(seeddiff, octaves, persistence, spread) end
 
 -- ------------------------------- ValueNoise ------------------------------- --
@@ -154,7 +154,7 @@ These were previously called `PerlinNoise()` and `core.get_perlin()`, but the
 implemented noise was not Perlin noise. They were renamed in 5.12.0. The old
 names still exist as aliases.
 ]]
----@class core.ValueNoise
+---@class ValueNoise
 local ValueNoise = {}
 
 --[[

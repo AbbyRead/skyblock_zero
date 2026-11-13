@@ -258,11 +258,11 @@ core.register_chatcommand("core", {
 
 -- sound play override for fakeplayer safety
 local old_sound_play = core.sound_play
----@param spec core.SimpleSoundSpec
----@param parameters? core.SoundParameter
+---@param spec SimpleSoundSpec
+---@param parameters? SoundParameter
 ---@param ephemeral? false
----@return core.SoundID
----@overload fun(spec: core.SimpleSoundSpec, parameters: core.SoundParameter, ephemeral: true)
+---@return SoundID
+---@overload fun(spec: SimpleSoundSpec, parameters: SoundParameter, ephemeral: true)
 local function sound_play(spec, parameters, ephemeral)
     if parameters and parameters.object and type(parameters.object) == "table" then
         if type(parameters.object.get_pos) == "function" then parameters.pos = parameters.object:get_pos() end
@@ -274,7 +274,7 @@ end
 core.sound_play = sound_play
 
 -- bgm stuffs
----@type table<string, core.SoundID> Player name -> handle of the playing background track.
+---@type table<string, SoundID> Player name -> handle of the playing background track.
 local handles = {}
 
 sbz_api.bgm_handles = handles
@@ -298,7 +298,7 @@ core.register_chatcommand("bgm_volume", {
     end,
 })
 
----@param player core.PlayerRef
+---@param player PlayerRef
 sbz_api.reset_skybox = function(player)
     -- disable the sun, moon, clouds, stars and sky
     player:set_sky({
@@ -463,13 +463,13 @@ sbz_api.is_air = is_air
 -- which must return the leftover stack (or nil if it took everything).
 -- Leftovers are dropped back at a nearby air spot so nothing is lost.
 ---@param pos vector
----@param insert_fn fun(stack: core.ItemStack): core.ItemStack?
+---@param insert_fn fun(stack: ItemStack): ItemStack?
 function sbz_api.collect_dropped_items(pos, insert_fn)
     local padding = 0.05
     local min_pos = vector.subtract(pos, 0.5 + padding)
     local max_pos = vector.add(pos, 0.5 + padding)
     for _, obj in pairs(core.get_objects_in_area(min_pos, max_pos)) do
-        local entity = obj:get_luaentity() --[[@as core.ItemEntity?]]
+        local entity = obj:get_luaentity() --[[@as ItemEntity?]]
         if entity and entity.name == "__builtin:item" then
             local itemstring = entity.itemstring
             if itemstring ~= "" then
@@ -545,7 +545,7 @@ end
 ]]
 
 ---@param pos vector
----@return core.Node.get
+---@return Node.get
 function sbz_api.get_or_load_node(pos)
     local node = core.get_node_or_nil(pos)
     if node then return node end
@@ -660,10 +660,10 @@ function sbz_api.line_of_sight(p1, p2, iters)
 end
 
 ---Punch an object; non-players and hitters without a player are damaged directly by armor group.
----@param target core.ObjectRef
----@param hitter core.ObjectRef?
+---@param target ObjectRef
+---@param hitter ObjectRef?
 ---@param time_from_last_punch number?
----@param tool_caps core.ToolCapabilities
+---@param tool_caps ToolCapabilities
 ---@param dir vector?
 function sbz_api.punch(target, hitter, time_from_last_punch, tool_caps, dir)
     if (target:is_player()) and hitter ~= nil and not hitter.is_fake_player then
@@ -769,7 +769,7 @@ local function process_explosion_batch(ctx)
             if pointed.type == "node" then
                 local target_pos = pointed.under
                 local nodename = core.get_node(target_pos).name
-                local ndef = core.registered_nodes[nodename] --[[@as core.NodeDef]]
+                local ndef = core.registered_nodes[nodename] --[[@as NodeDef]]
                 if not ndef then break end
 
                 wear = wear + (1 / core.get_item_group(nodename, "explody"))
@@ -833,7 +833,7 @@ end
 
 ---Make a tool recharge from the battery it is used on.
 ---@param charge_per_1_wear number Power per wear point.
----@param after fun(stack: core.ItemStack, user: core.ObjectRef?, pointed: core.PointedThing)? Called after recharging.
+---@param after fun(stack: ItemStack, user: ObjectRef?, pointed: PointedThing)? Called after recharging.
 ---@return sbz_api.OnPlace
 sbz_api.on_place_recharge = function(charge_per_1_wear, after)
     return function(stack, user, pointed)
@@ -882,10 +882,10 @@ sbz_api.on_place_recharge = function(charge_per_1_wear, after)
 end
 
 ---@param charge_per_1_wear number Power per wear point.
----@param after fun(stack: core.ItemStack)? Called after recharging.
----@return fun(stack: core.ItemStack, usable_power: number): core.ItemStack, number
+---@param after fun(stack: ItemStack)? Called after recharging.
+---@return fun(stack: ItemStack, usable_power: number): ItemStack, number
 sbz_api.powertool_charge = function(charge_per_1_wear, after)
-    ---@return core.ItemStack, number
+    ---@return ItemStack, number
     return function(stack, usable_power)
         local used_power = 0
         local wear = stack:get_wear()
@@ -898,7 +898,7 @@ sbz_api.powertool_charge = function(charge_per_1_wear, after)
     end
 end
 
----@param armor_groups core.Groups.armor
+---@param armor_groups Groups.armor
 ---@return boolean
 function sbz_api.can_move_object(armor_groups)
     if armor_groups.no_move then return false end
@@ -906,7 +906,7 @@ function sbz_api.can_move_object(armor_groups)
     return true
 end
 
----@param placer core.ObjectRef
+---@param placer ObjectRef
 ---@return vector
 function sbz_api.get_pos_with_eye_height(placer)
     local p = placer:get_pos()

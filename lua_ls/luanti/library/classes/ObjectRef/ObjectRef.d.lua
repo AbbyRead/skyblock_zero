@@ -49,7 +49,7 @@ It is also possible to attach to a bone of the parent object. In that case the
 child will follow movement and rotation of that bone.
 
 Methods shared by players and entities are defined here. Entity-only methods
-are in `core.EntityRef`.
+are in `EntityRef`.
 ]]
 ---@class _.ObjectRef.__base
 local ObjectRefBase = {}
@@ -57,9 +57,9 @@ local ObjectRefBase = {}
 --[[
 Any object: a player or a Lua entity.
 ]]
----@alias core.ObjectRef
---- | core.PlayerRef
---- | core.EntityRef
+---@alias ObjectRef
+--- | PlayerRef
+--- | EntityRef
 
 -- -------------------------------- is valid -------------------------------- --
 
@@ -150,11 +150,11 @@ function ObjectRefBase:move_to(pos, continuous) end
     * Arguments `time_from_last_punch`, `tool_capabilities`, and `dir`
       will be replaced with a default value when the caller sets them to `nil`.
 ]]
----@param puncher core.ObjectRef?
+---@param puncher ObjectRef?
 ---@param time_from_last_punch number?
----@param tool_capabilities core.ToolCapabilities?
+---@param tool_capabilities ToolCapabilities?
 ---@param dir vector?
----@return core.Tool.wear wear
+---@return Tool.wear wear
 function ObjectRefBase:punch(puncher, time_from_last_punch, tool_capabilities, dir) end
 
 --[[
@@ -164,7 +164,7 @@ function ObjectRefBase:punch(puncher, time_from_last_punch, tool_capabilities, d
     * `clicker` is another `ObjectRef` which has clicked
     * note: this is called `right_click` for historical reasons only
 ]]
----@param clicker core.ObjectRef
+---@param clicker ObjectRef
 function ObjectRefBase:right_click(clicker) end
 
 -- --------------------------------- health --------------------------------- --
@@ -183,7 +183,7 @@ function ObjectRefBase:get_hp() end
     * For players: HP are also limited by `hp_max` specified in object properties
 ]]
 ---@param hp int
----@param reason core.PlayerHPChangeReason?
+---@param reason PlayerHPChangeReason?
 function ObjectRefBase:set_hp(hp, reason) end
 
 -- ------------------------- inventory and wielding ------------------------- --
@@ -200,7 +200,7 @@ function ObjectRefBase:get_inventory() end
    is in.
 ]]
 ---@nodiscard
----@return core.InventoryList
+---@return InventoryList
 function ObjectRefBase:get_wield_list() end
 
 --[[
@@ -214,7 +214,7 @@ function ObjectRefBase:get_wield_index() end
 * `get_wielded_item()`: returns a copy of the wielded item as an `ItemStack`
 ]]
 ---@nodiscard
----@return core.ItemStack item
+---@return ItemStack item
 function ObjectRefBase:get_wielded_item() end
 
 --[[
@@ -223,10 +223,10 @@ function ObjectRefBase:get_wielded_item() end
     * if `skip_anim` is `true`, the change animation is skipped. Default is
       `false`
 ]]
----@param item core.Item
+---@param item Item
 ---@param skip_anim boolean?
 ---@return boolean
-function ObjectRefBase:set_wielded_item(item) end
+function ObjectRefBase:set_wielded_item(item, skip_anim) end
 
 -- ---------------------------------- armor --------------------------------- --
 
@@ -238,7 +238,7 @@ function ObjectRefBase:set_wielded_item(item) end
     * see section '`ObjectRef` armor groups' for details
 ]]
 ---@nodiscard
----@return core.Groups.armor groups
+---@return Groups.armor groups
 function ObjectRefBase:get_armor_groups() end
 
 --[[
@@ -247,7 +247,7 @@ function ObjectRefBase:get_armor_groups() end
     * same table syntax as for `get_armor_groups`
     * note: all armor groups not in the table will be removed
 ]]
----@param groups core.Groups.armor
+---@param groups Groups.armor
 function ObjectRefBase:set_armor_groups(groups) end
 
 -- -------------------------------- animation ------------------------------- --
@@ -314,7 +314,7 @@ function ObjectRefBase:set_animation_frame_speed(frame_speed) end
     * This command may fail silently (do nothing) when it would result
       in circular attachments.
 ]]
----@param parent core.ObjectRef
+---@param parent ObjectRef
 ---@param bone string?
 ---@param position vector?
 ---@param rotation vector?
@@ -327,7 +327,7 @@ function ObjectRefBase:set_attach(parent, bone, position, rotation, forced_visib
     * If attached, returns `parent`, `bone`, `position`, `rotation`, `forced_visible`
 ]]
 ---@nodiscard
----@return core.ObjectRef? parent, string? bones, vector? positions, vector? rotation, boolean? forced_visible
+---@return ObjectRef? parent, string? bones, vector? positions, vector? rotation, boolean? forced_visible
 function ObjectRefBase:get_attach() end
 
 --[[
@@ -335,7 +335,7 @@ function ObjectRefBase:get_attach() end
     object.
 ]]
 ---@nodiscard
----@return core.ObjectRef[]
+---@return ObjectRef[]
 function ObjectRefBase:get_children() end
 
 --[[
@@ -351,14 +351,14 @@ function ObjectRefBase:set_detach() end
 --[[
 * `set_properties(object property table)`
 ]]
----@param objprops core.ObjectProperties.set
+---@param objprops ObjectProperties.set
 function ObjectRefBase:set_properties(objprops) end
 
 --[[
 * `get_properties()`: returns a table of all object properties
 ]]
 ---@nodiscard
----@return core.ObjectProperties.get
+---@return ObjectProperties.get
 function ObjectRefBase:get_properties() end
 
 -- -------------------------------- observer -------------------------------- --

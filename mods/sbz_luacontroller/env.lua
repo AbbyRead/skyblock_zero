@@ -72,7 +72,7 @@ local function validate_thing_to_be_shared(t)
     return sbz_luacs.object_size(t, nil, true) ~= false
 end
 
----@param sandbox { pos: vector, meta: core.NodeMetaRef, shared_table: nil|table } # Incomplete
+---@param sandbox { pos: vector, meta: NodeMetaRef, shared_table: nil|table } # Incomplete
 function sbz_luacs.get_env(sandbox)
     local env = {}
     slua.env.init_environment(env, sandbox_config)

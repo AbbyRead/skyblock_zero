@@ -10,7 +10,7 @@ High resolution persistent positional timer.
 * @see [luanit/src/nodetimer.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/nodetimer.cpp)
 * @see [luanit/src/script/lua_api/l_nodetimer.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/script/lua_api/l_nodetimer.cpp)
 ]]
----@class core.NodeTimerRef
+---@class NodeTimerRef
 local NodeTimerRef = {}
 
 --[[

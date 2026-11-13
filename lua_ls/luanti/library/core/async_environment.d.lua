@@ -30,7 +30,7 @@ This allows you easy interoperability for delegating work to jobs.
 ---@param f function
 ---@param callback function
 ---@param ... any
----@return core.AsyncJob
+---@return AsyncJob
 function core.handle_async(f, callback, ...) end
 
 --[[
@@ -39,7 +39,7 @@ function core.handle_async(f, callback, ...) end
       is initialized. You can use this to preload code which you can then call
       later using `core.handle_async()`.
 ]]
----@param path core.Path
+---@param path Path
 function core.register_async_dofile(path) end
 
 --[[

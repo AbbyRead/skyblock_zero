@@ -10,7 +10,7 @@
       system.
 ]]
 ---@nodiscard
----@return core.SecureRandom
+---@return SecureRandom
 function SecureRandom() end
 
 -- ------------------------------ SecureRandom ------------------------------ --
@@ -29,7 +29,7 @@ secure random device cannot be found on the system.
 * `next_bytes([count])`: return next `count` (default 1, capped at 2048) many
   random bytes, as a string.
 ]]
----@class core.SecureRandom
+---@class SecureRandom
 SecureRandom = {}
 
 --[[

@@ -9,7 +9,7 @@
 --[[
 ID of a particle spawner, as returned by `core.add_particlespawner`.
 ]]
----@alias core.ParticleSpawnerID int
+---@alias ParticleSpawnerID int
 
 -- ----------------------- ParticleSpawnerDef.regular ----------------------- --
 
@@ -26,7 +26,7 @@ vector, a `{min, max, bias?}` range, or animated with a `<name>_tween`
 table. If several forms are present, the highest-precedence one is used:
 legacy < number < vec3 < range < tween.
 ]]
----@class core.ParticleSpawnerDef.regular
+---@class ParticleSpawnerDef.regular
 --[[
 Number of particles spawned over the time period `time`.
 Range: [u16]
@@ -58,7 +58,7 @@ Requires collisiondetection = true to have any effect.
 If defined, particle positions, velocities and accelerations are
 relative to this object's position and yaw
 ]]
----@field attached core.ObjectRef?
+---@field attached ObjectRef?
 --[[
 If true face player using y axis only
 ]]
@@ -68,7 +68,7 @@ The texture of the particle
 v5.6.0 and later: also supports the table format described in the
 following section.
 ]]
----@field  texture core.ParticleTexture?
+---@field  texture ParticleTexture?
 -- TODO separate both fields
 --[[
 Optional, if specified spawns particles only for this player
@@ -87,122 +87,122 @@ v5.6.0 and later: set length to -1 to synchronize the length
 of the animation with the expiration time of individual particles.
 (-2 causes the animation to be played twice, and so on)
 ]]
----@field  animation core.TileAnimationDef?
+---@field  animation TileAnimationDef?
 --[[
 Optional, specify particle self-luminescence in darkness.
 Integer in range [0, 14].
 ]]
----@field  glow core.Light.source?
+---@field  glow Light.source?
 
 -- -------------------- modern ParticleSpawner properties ------------------- --
 
----@class core.ParticleSpawnerDef.regular
+---@class ParticleSpawnerDef.regular
 --[[
 Position at which particles can appear.
 ]]
----@field  pos core.ParticleSpawner.vec3_range?
+---@field  pos ParticleSpawner.vec3_range?
 --[[
 Animates `pos` over the spawner's lifespan.
 ]]
----@field  pos_tween core.ParticleSpawner.tween.vec3_range?
+---@field  pos_tween ParticleSpawner.tween.vec3_range?
 --[[
 Initial velocity of the particle.
 ]]
----@field  vel core.ParticleSpawner.vec3_range?
+---@field  vel ParticleSpawner.vec3_range?
 --[[
 Animates `vel` over the spawner's lifespan.
 ]]
----@field  vel_tween core.ParticleSpawner.tween.vec3_range?
+---@field  vel_tween ParticleSpawner.tween.vec3_range?
 --[[
 Direction and speed with which the particle accelerates.
 ]]
----@field  acc core.ParticleSpawner.vec3_range?
+---@field  acc ParticleSpawner.vec3_range?
 --[[
 Animates `acc` over the spawner's lifespan.
 ]]
----@field  acc_tween core.ParticleSpawner.tween.vec3_range?
+---@field  acc_tween ParticleSpawner.tween.vec3_range?
 --[[
 Scales the visual size of the particle texture.
 If `node` is set, this can be set to 0 to spawn randomly-sized particles
 (just like actual node dig particles).
 ]]
----@field  size core.ParticleSpawner.float_range?
+---@field  size ParticleSpawner.float_range?
 --[[
 Animates `size` over the spawner's lifespan.
 ]]
----@field  size_tween core.ParticleSpawner.tween.float_range?
+---@field  size_tween ParticleSpawner.tween.float_range?
 --[[
 Offsets the velocity of each particle by a random amount within the range
 every frame. Used to create Brownian motion.
 ]]
----@field  jitter core.ParticleSpawner.vec3_range?
+---@field  jitter ParticleSpawner.vec3_range?
 --[[
 Animates `jitter` over the spawner's lifespan.
 ]]
----@field  jitter_tween core.ParticleSpawner.tween.vec3_range?
+---@field  jitter_tween ParticleSpawner.tween.vec3_range?
 --[[
 Amount by which absolute particle velocity along each axis decreases per
 second. `1.0` slows a particle to a stop over a second; `-1.0` doubles its
 speed every second. Use a vector like `vector.new(1,0,1)` to avoid
 interfering with gravity provided by `acc`.
 ]]
----@field  drag core.ParticleSpawner.vec3_range?
+---@field  drag ParticleSpawner.vec3_range?
 --[[
 Animates `drag` over the spawner's lifespan.
 ]]
----@field  drag_tween core.ParticleSpawner.tween.vec3_range?
+---@field  drag_tween ParticleSpawner.tween.vec3_range?
 --[[
 Bounciness when `collisiondetection` is on. Values <= 0 disable bouncing;
 `1` bounces without losing velocity; `2` doubles velocity with every bounce.
 Unbounded, but values much larger than `1.0` are probably not useful.
 ]]
----@field  bounce core.ParticleSpawner.float_range?
+---@field  bounce ParticleSpawner.float_range?
 --[[
 Animates `bounce` over the spawner's lifespan.
 ]]
----@field  bounce_tween core.ParticleSpawner.tween.float_range?
+---@field  bounce_tween ParticleSpawner.tween.float_range?
 --[[
 Number of seconds after which the particle disappears.
 ]]
----@field  exptime core.ParticleSpawner.float_range?
+---@field  exptime ParticleSpawner.float_range?
 --[[
 Animates `exptime` over the spawner's lifespan.
 ]]
----@field  exptime_tween core.ParticleSpawner.tween.float_range?
+---@field  exptime_tween ParticleSpawner.tween.float_range?
 --[[
 Sets the birth orientation of particles relative to a shape in world space.
 ]]
----@field  attract core.ParticleSpawner.attract?
+---@field  attract ParticleSpawner.attract?
 --[[
 If set, arranges particles in a sphere around `pos`. A constant creates a
 spherical shell, a vector an ovoid shell, and a range a volume, e.g.
 `{min = 0.5, max = 1, bias = 1}` appears 0.5-1 nodes from `pos`, clustered
 towards the center. Usually `pos` should be a single point.
 ]]
----@field  radius core.ParticleSpawner.vec3_range?
+---@field  radius ParticleSpawner.vec3_range?
 --[[
 Animates `radius` over the spawner's lifespan.
 ]]
----@field  radius_tween core.ParticleSpawner.tween.vec3_range?
+---@field  radius_tween ParticleSpawner.tween.vec3_range?
 --[[
 List of possible particle textures. One is picked at random for each spawned
 particle. A `texture` may also be given; it is ignored by v5.6.0+ clients
 and only sent to older clients that do not support texpools.
 ]]
----@field texpool core.ParticleTexture[]?
+---@field texpool ParticleTexture[]?
 
 -- ------------------------- ParticleSpawnerDef.node ------------------------ --
 
 --[[
 Particle spawner whose particles look like node dig particles.
 ]]
----@class core.ParticleSpawnerDef.node
+---@class ParticleSpawnerDef.node
 --[[
 Optional, if specified the particles will have the same appearance as
 node dig particles for the given node.
 `texture` and `animation` will be ignored if this is set.
 ]]
----@field  node core.Node.set?
+---@field  node Node.set?
 --[[
 Optional, only valid in combination with `node`
 If set to a valid integer in range [1, 6], specifies the tile from which the
@@ -217,6 +217,6 @@ Otherwise, the default behavior is used. (currently: any random tile)
 Particle spawner definition used by `core.add_particlespawner`: either a
 regular spawner or one that looks like node dig particles (`node` set).
 ]]
----@alias core.ParticleSpawnerDef
---- | core.ParticleSpawnerDef.regular
---- | core.ParticleSpawnerDef.node
+---@alias ParticleSpawnerDef
+--- | ParticleSpawnerDef.regular
+--- | ParticleSpawnerDef.node

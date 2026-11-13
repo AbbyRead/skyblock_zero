@@ -8,7 +8,7 @@
 Capabilities for one node group of an item (applies to all items, not just
 tools).
 ]]
----@class core.ToolCapabilities.item.groupcap
+---@class ToolCapabilities.item.groupcap
 --[[
 Digging times for different ratings of the group, for nodes of the maximum
 level. For example `times={[2]=2.00, [3]=0.70}` can dig nodes with a rating
@@ -27,13 +27,13 @@ usually `0`, `1`, `2` or `3`.
 --[[
 Group capabilities by node group name, for non-tool items.
 ]]
----@alias core.ToolCapabilities.item.groupcaps table<core.Groups.node, core.ToolCapabilities.item.groupcap>
+---@alias ToolCapabilities.item.groupcaps table<Groups.node, ToolCapabilities.item.groupcap>
 
 --[[
 Capabilities for one node group of a tool. Like the item groupcap, with
 `uses`.
 ]]
----@class core.ToolCapabilities.tool.groupcap : core.ToolCapabilities.item.groupcap
+---@class ToolCapabilities.tool.groupcap : ToolCapabilities.item.groupcap
 --[[
 An integer [u16] that determines how many uses the tool has when used to dig
 a node of this group of the maximum level. The maximum is 65535; 0 means
@@ -47,7 +47,7 @@ effect for non-tools.
 --[[
 Group capabilities by node group name, for tools.
 ]]
----@alias core.ToolCapabilities.tool.groupcaps table<core.Groups.node, core.ToolCapabilities.tool.groupcap>
+---@alias ToolCapabilities.tool.groupcaps table<Groups.node, ToolCapabilities.tool.groupcap>
 
 -- --------------------- ToolCapabilities.damage_groups --------------------- --
 
@@ -55,7 +55,7 @@ Group capabilities by node group name, for tools.
 Damage for groups of entities, by armor group name. See "Entity damage
 mechanism".
 ]]
----@alias core.ToolCapabilities.damage_groups table<core.Groups.armor, int>
+---@alias ToolCapabilities.damage_groups table<Groups.armor, int>
 
 -- -------------------------- ToolCapabilities.item ------------------------- --
 
@@ -65,7 +65,7 @@ objects it can hurt by punching and by how much. Available for all items, but
 only tools can receive wear. Missing or incomplete tool capabilities default
 to the player's hand.
 ]]
----@class core.ToolCapabilities.item
+---@class ToolCapabilities.item
 --[[
 When used as a weapon, the item does full damage if this time (in seconds)
 is spent between punches. If e.g. half the time is spent, it does half
@@ -81,11 +81,11 @@ responsible for implementing it.
 --[[
 Capabilities per node group, for digging.
 ]]
----@field groupcaps core.ToolCapabilities.item.groupcaps?
+---@field groupcaps ToolCapabilities.item.groupcaps?
 --[[
 Damage groups, for punching objects.
 ]]
----@field damage_groups core.ToolCapabilities.damage_groups?
+---@field damage_groups ToolCapabilities.damage_groups?
 
 -- -------------------------- ToolCapabilities.tool ------------------------- --
 
@@ -93,11 +93,11 @@ Damage groups, for punching objects.
 Tool capabilities of a tool: an item with wear. Additionally supports
 `uses` in groupcaps and `punch_attack_uses`.
 ]]
----@class core.ToolCapabilities.tool : core.ToolCapabilities.item
+---@class ToolCapabilities.tool : ToolCapabilities.item
 --[[
 Capabilities per node group, for digging (with `uses`).
 ]]
----@field groupcaps core.ToolCapabilities.tool.groupcaps?
+---@field groupcaps ToolCapabilities.tool.groupcaps?
 --[[
 Amount of uses this tool has for attacking players and entities
 by punching them (0 = infinite uses).
@@ -113,6 +113,6 @@ fallback behavior.
 --[[
 Tool capabilities of an item or tool.
 ]]
----@alias core.ToolCapabilities
---- | core.ToolCapabilities.item
---- | core.ToolCapabilities.tool
+---@alias ToolCapabilities
+--- | ToolCapabilities.item
+--- | ToolCapabilities.tool

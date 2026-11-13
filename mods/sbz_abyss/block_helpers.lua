@@ -176,7 +176,7 @@ end
 
 ---Collect the realm context of a position.
 ---@param pos vector
----@param player core.PlayerRef?
+---@param player PlayerRef?
 ---@param realm_type string? Overrides the realm type looked up from `pos`.
 ---@return sbz_realms.Actions|false actions False when `pos` is not inside a realm.
 function sbz_realms.get_actions(pos, player, realm_type)

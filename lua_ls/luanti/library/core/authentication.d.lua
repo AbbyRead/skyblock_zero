@@ -11,7 +11,7 @@
 ---@nodiscard
 ---@param str string
 ---@param delim string?
----@return core.PrivilegeSet
+---@return PrivilegeSet
 function core.string_to_privs(str, delim) end
 
 --[[
@@ -20,7 +20,7 @@ function core.string_to_privs(str, delim) end
     * `delim`: String to delimit privs. Defaults to `","`.
 ]]
 ---@nodiscard
----@param privs core.PrivilegeSet
+---@param privs PrivilegeSet
 ---@param delim string?
 ---@return string
 function core.privs_to_string(privs, delim) end
@@ -34,7 +34,7 @@ handler.
 ]]
 ---@nodiscard
 ---@param name string
----@return core.PrivilegeSet
+---@return PrivilegeSet
 function core.get_player_privs(name) end
 
 --[[
@@ -46,9 +46,9 @@ function core.get_player_privs(name) end
       a table, e.g. `{ priva = true, privb = true }`.
 ]]
 ---@nodiscard
----@param player_or_name core.PlayerRef|string
----@param privs core.PrivilegeSet
----@return boolean, core.PrivilegeSet missing_privs
+---@param player_or_name PlayerRef|string
+---@param privs PrivilegeSet
+---@return boolean, PrivilegeSet missing_privs
 function core.check_player_privs(player_or_name, privs) end
 
 --[[
@@ -60,9 +60,9 @@ function core.check_player_privs(player_or_name, privs) end
       a table, e.g. `{ priva = true, privb = true }`.
 ]]
 ---@nodiscard
----@param player_or_name core.PlayerRef|string
----@param ... core.PrivilegeSet.keys
----@return boolean, core.PrivilegeSet missing_privs
+---@param player_or_name PlayerRef|string
+---@param ... PrivilegeSet.keys
+---@return boolean, PrivilegeSet missing_privs
 function core.check_player_privs(player_or_name, ...) end
 
 --[[
@@ -114,7 +114,7 @@ function core.get_player_ip(name) end
       `local auth_data = core.get_auth_handler().get_auth(playername)`
 ]]
 ---@nodiscard
----@return core.AuthenticationHandlerDef
+---@return AuthenticationHandlerDef
 function core.get_auth_handler() end
 
 --[[
@@ -150,7 +150,7 @@ function core.set_player_password(name, password_hash) end
 handler.
 --]]
 ---@param name string
----@param privs core.PrivilegeSet
+---@param privs PrivilegeSet
 function core.set_player_privs(name, privs) end
 
 --[[
@@ -169,7 +169,7 @@ For directly replacing all of a player's set of privileges with
 another set, see `core.set_player_privs(...)`
 ]]
 ---@param name string
----@param changes core.PrivilegeSet
+---@param changes PrivilegeSet
 function core.change_player_privs(name, changes) end
 
 --[[

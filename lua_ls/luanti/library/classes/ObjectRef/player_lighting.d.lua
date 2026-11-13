@@ -9,8 +9,8 @@ Ambient shadow parameters accepted by `PlayerRef:set_lighting`.
 Controls ambient shadows. No effect on clients who have the "Dynamic Shadows"
 effect disabled.
 ]]
----@alias core.PlayerLightDef.shadow.set
---- | core.PlayerLightDef.shadow.get
+---@alias PlayerLightDef.shadow.set
+--- | PlayerLightDef.shadow.get
 --- | _.PlayerLightDef.shadow.set
 
 ---@class _.PlayerLightDef.shadow.set
@@ -22,7 +22,7 @@ Intensity of the shadows from 0 (no shadows, default) to 1 (blackness).
 Tints the shadows with the provided color, with integer color values in
 range [0, 255]. Default `{r=0, g=0, b=0}`.
 ]]
----@field tint core.ColorSpec?
+---@field tint ColorSpec?
 --[[
 Direction vector that can override the direction of the light, disregarding
 the sun/moon position. Useful for custom skyboxes. The default is a zero
@@ -35,7 +35,7 @@ sun at midday shining straight down.
 --[[
 Current ambient shadow parameters, as returned by `PlayerRef:get_lighting`.
 ]]
----@class core.PlayerLightDef.shadow.get
+---@class PlayerLightDef.shadow.get
 --[[
 Intensity of the shadows from 0 (no shadows, default) to 1 (blackness).
 ]]
@@ -44,7 +44,7 @@ Intensity of the shadows from 0 (no shadows, default) to 1 (blackness).
 Tints the shadows with the provided color, with integer color values in
 range [0, 255]. Default `{r=0, g=0, b=0}`.
 ]]
----@field tint core.ColorSpec
+---@field tint ColorSpec
 --[[
 Direction vector that can override the direction of the light, disregarding
 the sun/moon position. Useful for custom skyboxes. The default is a zero
@@ -62,8 +62,8 @@ Controls automatic exposure. The basic exposure factor equation is
 `e = 2^exposure_correction / clamp(luminance, 2^luminance_min, 2^luminance_max)`.
 No effect on clients who have the "Automatic Exposure" effect disabled.
 ]]
----@alias core.PlayerLightDef.exposure.set
---- | core.PlayerLightDef.exposure.get
+---@alias PlayerLightDef.exposure.set
+--- | PlayerLightDef.exposure.get
 --- | _.PlayerLightDef.exposure.set
 
 ---@class _.PlayerLightDef.exposure.set
@@ -95,7 +95,7 @@ Power factor for center-weighted luminance measurement. Default `1.0`.
 --[[
 Current automatic exposure parameters, as returned by `PlayerRef:get_lighting`.
 ]]
----@class core.PlayerLightDef.exposure.get
+---@class PlayerLightDef.exposure.get
 --[[
 Lower luminance boundary used in the exposure calculation. Default `-3.0`.
 ]]
@@ -128,8 +128,8 @@ Bloom parameters accepted by `PlayerRef:set_lighting`.
 Controls bloom. No effect on clients with protocol version < 46 or clients
 who have the "Bloom" effect disabled.
 ]]
----@alias core.PlayerLightDef.bloom.set
---- | core.PlayerLightDef.bloom.get
+---@alias PlayerLightDef.bloom.set
+--- | PlayerLightDef.bloom.get
 --- | _.PlayerLightDef.bloom.set
 
 ---@class _.PlayerLightDef.bloom.set
@@ -153,7 +153,7 @@ unspecified.
 --[[
 Current bloom parameters, as returned by `PlayerRef:get_lighting`.
 ]]
----@class core.PlayerLightDef.bloom.get
+---@class PlayerLightDef.bloom.get
 --[[
 How much bloom is applied to the rendered image. Recommended range 0.0 to
 1.0, default `0.05` (to be changed to `0` in the future; set it explicitly to
@@ -178,8 +178,8 @@ Volumetric light parameters accepted by `PlayerRef:set_lighting`.
 Controls volumetric light (a.k.a. "godrays"). No effect on clients who have the
 "Volumetric Lighting" or "Bloom" effects disabled.
 ]]
----@alias core.PlayerLightDef.volumetric_light.set
---- | core.PlayerLightDef.volumetric_light.get
+---@alias PlayerLightDef.volumetric_light.set
+--- | PlayerLightDef.volumetric_light.get
 --- | _.PlayerLightDef.volumetric_light.set
 
 ---@class _.PlayerLightDef.volumetric_light.set
@@ -193,7 +193,7 @@ Strength of the volumetric light effect from 0 (off, default) to 1 (strongest).
 --[[
 Current volumetric light parameters, as returned by `PlayerRef:get_lighting`.
 ]]
----@class core.PlayerLightDef.volumetric_light.get
+---@class PlayerLightDef.volumetric_light.get
 --[[
 Strength of the volumetric light effect from 0 (off, default) to 1 (strongest).
 `0.2` is a reasonable standard value. Currently bloom `intensity` and
@@ -208,8 +208,8 @@ Strength of the volumetric light effect from 0 (off, default) to 1 (strongest).
 Lighting parameters accepted by `PlayerRef:set_lighting`. All fields are
 optional. Also accepts the table returned by `PlayerRef:get_lighting`.
 ]]
----@alias core.PlayerLightDef.set
---- | core.PlayerLightDef.get
+---@alias PlayerLightDef.set
+--- | PlayerLightDef.get
 --- | _.PlayerLightDef.set
 
 ---@class _.PlayerLightDef.set
@@ -226,29 +226,29 @@ No effect on clients with shaders or post-processing disabled.
 Controls ambient shadows. No effect on clients who have the "Dynamic Shadows"
 effect disabled.
 ]]
----@field shadows core.PlayerLightDef.shadow.set?
+---@field shadows PlayerLightDef.shadow.set?
 --[[
 Controls automatic exposure. The basic exposure factor equation is
 `e = 2^exposure_correction / clamp(luminance, 2^luminance_min, 2^luminance_max)`.
 No effect on clients who have the "Automatic Exposure" effect disabled.
 ]]
----@field exposure core.PlayerLightDef.exposure.set?
+---@field exposure PlayerLightDef.exposure.set?
 --[[
 Controls bloom. No effect on clients with protocol version < 46 or clients
 who have the "Bloom" effect disabled.
 ]]
----@field bloom core.PlayerLightDef.bloom.set?
+---@field bloom PlayerLightDef.bloom.set?
 --[[
 Controls volumetric light (a.k.a. "godrays"). No effect on clients who have the
 "Volumetric Lighting" or "Bloom" effects disabled.
 ]]
----@field volumetric_light core.PlayerLightDef.volumetric_light.set?
+---@field volumetric_light PlayerLightDef.volumetric_light.set?
 
 --[[
 Current lighting parameters, as returned by `PlayerRef:get_lighting`.
 Same fields as the table accepted by `set_lighting`.
 ]]
----@class core.PlayerLightDef.get
+---@class PlayerLightDef.get
 --[[
 Saturation (vividness). Default `1.0`. Applied as `result = b*(1-s) + c*s`
 with `c` the original color, `b` its greyscale version with the same luma and
@@ -262,36 +262,36 @@ No effect on clients with shaders or post-processing disabled.
 Controls ambient shadows. No effect on clients who have the "Dynamic Shadows"
 effect disabled.
 ]]
----@field shadows core.PlayerLightDef.shadow.get
+---@field shadows PlayerLightDef.shadow.get
 --[[
 Controls automatic exposure. The basic exposure factor equation is
 `e = 2^exposure_correction / clamp(luminance, 2^luminance_min, 2^luminance_max)`.
 No effect on clients who have the "Automatic Exposure" effect disabled.
 ]]
----@field exposure core.PlayerLightDef.exposure.get
+---@field exposure PlayerLightDef.exposure.get
 --[[
 Controls bloom. No effect on clients with protocol version < 46 or clients
 who have the "Bloom" effect disabled.
 ]]
----@field bloom core.PlayerLightDef.bloom.get
+---@field bloom PlayerLightDef.bloom.get
 --[[
 Controls volumetric light (a.k.a. "godrays"). No effect on clients who have the
 "Volumetric Lighting" or "Bloom" effects disabled.
 ]]
----@field volumetric_light core.PlayerLightDef.volumetric_light.get
+---@field volumetric_light PlayerLightDef.volumetric_light.get
 
 -- ---------------------------- PlayerRef methods --------------------------- --
 
----@class core.PlayerRef
+---@class PlayerRef
 local PlayerRef
 
 --[[
 * `set_lighting(light_def)`: Sets lighting for the player
     * `light_def` must be a table to update the parameters or `nil` to reset all
       light parameters to defaults.
-    * See `core.PlayerLightDef.set` for the table fields.
+    * See `PlayerLightDef.set` for the table fields.
 ]]
----@param light_definition core.PlayerLightDef.set?
+---@param light_definition PlayerLightDef.set?
 function PlayerRef:set_lighting(light_definition) end
 
 --[[
@@ -299,5 +299,5 @@ function PlayerRef:set_lighting(light_definition) end
     * Result is a table with the same fields as `light_definition` in `set_lighting`.
 ]]
 ---@nodiscard
----@return core.PlayerLightDef.get light_definition
+---@return PlayerLightDef.get light_definition
 function PlayerRef:get_lighting() end

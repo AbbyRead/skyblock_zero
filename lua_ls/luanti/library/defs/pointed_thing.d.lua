@@ -7,7 +7,7 @@
 --[[
 `{type="nothing"}`: the player is not pointing at anything.
 ]]
----@class core.PointedThing.nothing
+---@class PointedThing.nothing
 --[[
 Type of pointed thing.
 ]]
@@ -19,7 +19,7 @@ Type of pointed thing.
 `{type="node", under=pos, above=pos}`: indicates a pointed node selection
 box.
 ]]
----@class core.PointedThing.node
+---@class PointedThing.node
 --[[
 Type of pointed thing.
 ]]
@@ -38,7 +38,7 @@ Node position in front of the pointed face.
 --[[
 `{type="object", ref=ObjectRef}`: a pointed object.
 ]]
----@class core.PointedThing.object
+---@class PointedThing.object
 --[[
 Type of pointed thing.
 ]]
@@ -46,16 +46,16 @@ Type of pointed thing.
 --[[
 The pointed object.
 ]]
----@field ref core.ObjectRef
+---@field ref ObjectRef
 
 --[[
 A pointed thing, as passed to item callbacks: nothing, a node or an object.
 Exact pointing location fields exist only when it comes from a `Raycast`.
 ]]
----@alias core.PointedThing
---- | core.PointedThing.nothing
---- | core.PointedThing.node
---- | core.PointedThing.object
+---@alias PointedThing
+--- | PointedThing.nothing
+--- | PointedThing.node
+--- | PointedThing.object
 
 -- -------------------------- PointedThing.raycast -------------------------- --
 
@@ -86,16 +86,16 @@ Only raycast supports this
 --[[
 Pointed node from a `Raycast`, with exact pointing location.
 ]]
----@class core.PointedThing.raycast.node : core.PointedThing.node, _.PointedThing.raycast.__partial
+---@class PointedThing.raycast.node : PointedThing.node, _.PointedThing.raycast.__partial
 
 --[[
 Pointed object from a `Raycast`, with exact pointing location.
 ]]
----@class core.PointedThing.raycast.object : core.PointedThing.object, _.PointedThing.raycast.__partial
+---@class PointedThing.raycast.object : PointedThing.object, _.PointedThing.raycast.__partial
 
 --[[
 Pointed thing from a `Raycast`: a node or an object with exact pointing location.
 ]]
----@alias core.PointedThing.raycast.all
---- | core.PointedThing.raycast.node
---- | core.PointedThing.raycast.object
+---@alias PointedThing.raycast.all
+--- | PointedThing.raycast.node
+--- | PointedThing.raycast.object

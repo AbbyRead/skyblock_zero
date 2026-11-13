@@ -6,7 +6,7 @@
 Name of a chat command. Lists the builtin commands; any other string is
 allowed for commands registered by mods (see `core.registered_chatcommands`).
 ]]
----@alias core.ChatCommandDef.keys
+---@alias ChatCommandDef.keys
 --- | "pulverize"
 --- | "fixlight"
 --- | "dump"
@@ -57,7 +57,7 @@ Returns a boolean for success and a string value. The string is shown to the
 issuing player upon exit of `func` or, if `func` returns `false` and no string,
 the help message is shown.
 ]]
----@alias core.ChatCommandDef.func fun(name:string, param:string): boolean?, string?
+---@alias ChatCommandDef.func fun(name:string, param:string): boolean?, string?
 
 --[[
 Chat command definition
@@ -68,7 +68,7 @@ Specifies the function to be called and the privileges required when a player
 issues the command. A help message that is the concatenation of the params and
 description fields is shown when the "/help" chatcommand is issued.
 ]]
----@class core.ChatCommandDef
+---@class ChatCommandDef
 --[[
 Short parameter description.
 
@@ -93,19 +93,19 @@ General description of the command's purpose.
 Required privileges to run. See `core.check_player_privs()` for the format
 and see Privileges for an overview of privileges.
 ]]
----@field privs core.PrivilegeSet?
+---@field privs PrivilegeSet?
 --[[
 Called when the command is run.
 ]]
----@field func core.ChatCommandDef.func
+---@field func ChatCommandDef.func
 
 --[[
 Redefinition table for `core.override_chatcommand`. Overrides fields of a
 chatcommand registered with `core.register_chatcommand`; fields left out are
 kept.
 ]]
----@class core.ChatCommandDef.override
+---@class ChatCommandDef.override
 --[[
 Replacement function.
 ]]
----@field func core.ChatCommandDef.func?
+---@field func ChatCommandDef.func?

@@ -8,7 +8,7 @@
 Options for `core.dynamic_add_media`.
 
 Exactly one of `filepath` or `filedata` must be given.
-Variants: `core.DynamicMediaOptions.filepath`, `core.DynamicMediaOptions.filedata`.
+Variants: `DynamicMediaOptions.filepath`, `DynamicMediaOptions.filedata`.
 ]]
 ---@class _.DynamicMediaOptions.__base
 --[[
@@ -31,7 +31,7 @@ Default: `not ephemeral`. Added in 5.14.0.
 --[[
 Options when sending a file from the filesystem.
 ]]
----@class core.DynamicMediaOptions.filepath : _.DynamicMediaOptions.__base
+---@class DynamicMediaOptions.filepath : _.DynamicMediaOptions.__base
 --[[
 Name the media file will be usable as. Optional when `filepath` is present
 (`filename` and `filedata` support requires feature `dynamic_add_media_filepath`, 5.9.0).
@@ -40,12 +40,12 @@ Name the media file will be usable as. Optional when `filepath` is present
 --[[
 Path to the file on the filesystem.
 ]]
----@field filepath core.Path
+---@field filepath Path
 
 --[[
 Options when sending a file from data in memory.
 ]]
----@class core.DynamicMediaOptions.filedata : _.DynamicMediaOptions.__base
+---@class DynamicMediaOptions.filedata : _.DynamicMediaOptions.__base
 --[[
 Name the media file will be usable as.
 ]]
@@ -60,9 +60,9 @@ Options table for `core.dynamic_add_media`. Provide either `filepath` or
 `filedata`, not both.
 (table options require feature `dynamic_add_media_table`, 5.5.0)
 ]]
----@alias core.DynamicMediaOptions
---- | core.DynamicMediaOptions.filepath
---- | core.DynamicMediaOptions.filedata
+---@alias DynamicMediaOptions
+--- | DynamicMediaOptions.filepath
+--- | DynamicMediaOptions.filedata
 
 -- ---------------------------- core.* functions ---------------------------- --
 
@@ -70,7 +70,7 @@ Options table for `core.dynamic_add_media`. Provide either `filepath` or
 Called for every player as soon as the media is available on that client.
 `name` is the player name.
 ]]
----@alias core.fn.dynamic_add_media fun(name:string):boolean
+---@alias fn.dynamic_add_media fun(name:string):boolean
 
 --[[
 Pushes the specified media file to client(s). The file must be a supported
@@ -96,6 +96,6 @@ Notes:
 * Clients attempt to fetch files added this way via remote media, which can
   make transfer of bigger files painless (if set up).
 ]]
----@param options core.DynamicMediaOptions
----@param callback core.fn.dynamic_add_media
+---@param options DynamicMediaOptions
+---@param callback fn.dynamic_add_media
 function core.dynamic_add_media(options, callback) end

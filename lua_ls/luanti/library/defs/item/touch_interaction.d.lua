@@ -15,7 +15,7 @@ Meaning of short and long taps:
   * `pointed_node` and `pointed_nothing`: same as `"long_dig_short_place"`.
   * The behavior of `"user"` may change in the future.
 ]]
----@alias core.ItemDef.touch_interaction.mode
+---@alias ItemDef.touch_interaction.mode
 ---| "long_dig_short_place"
 ---| "short_dig_long_place"
 ---| "user"
@@ -24,28 +24,28 @@ Meaning of short and long taps:
 Per-target interaction modes. The field used is selected according to the
 current `pointed_thing`.
 ]]
----@class core.ItemDef.touch_interaction.pointed_thing
+---@class ItemDef.touch_interaction.pointed_thing
 --[[
 Mode used when pointing at nothing.
 ]]
----@field pointed_nothing core.ItemDef.touch_interaction.mode?
+---@field pointed_nothing ItemDef.touch_interaction.mode?
 --[[
 Mode used when pointing at a node.
 ]]
----@field pointed_node core.ItemDef.touch_interaction.mode?
+---@field pointed_node ItemDef.touch_interaction.mode?
 --[[
 Mode used when pointing at an object.
 ]]
----@field pointed_object core.ItemDef.touch_interaction.mode?
+---@field pointed_object ItemDef.touch_interaction.mode?
 
----@alias core.ItemDef.touch_interaction
----| core.ItemDef.touch_interaction.mode
----| core.ItemDef.touch_interaction.pointed_thing
+---@alias ItemDef.touch_interaction
+---| ItemDef.touch_interaction.mode
+---| ItemDef.touch_interaction.pointed_thing
 
 -- ----------------------------- ItemDef fields ----------------------------- --
 
----@class core.ItemDef
----@field touch_interaction? core.ItemDef.touch_interaction Only affects touchscreen clients.<br>
+---@class ItemDef
+---@field touch_interaction? ItemDef.touch_interaction Only affects touchscreen clients.<br>
 --- Defines the meaning of short and long taps with the item in hand.<br>
 --- If specified as a table, the field to be used is selected according to
 --- the current `pointed_thing`.<br>

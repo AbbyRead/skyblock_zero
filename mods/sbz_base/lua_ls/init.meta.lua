@@ -3,10 +3,10 @@
 --[[
 Additional fields specific to SBZ: original_pos, owner (player name, "" if none), radius
 ]]
----@class core.NodeDef
+---@class NodeDef
 ---@field on_blast fun(pos:ivec, intensity:number?, original_pos:ivec?, owner:string?, radius:number?)?
 
----@alias sbz_api.OnPlace core.ItemDef.on_place
+---@alias sbz_api.OnPlace ItemDef.on_place
 
 ---Timed key-value store cleared by the globalstep. Created by `sbz_api.make_cache`.
 ---@class sbz_api.Cache
@@ -49,8 +49,8 @@ Additional fields specific to SBZ: original_pos, owner (player name, "" if none)
 
 ---@class sbz_api.Craft
 ---@field type string Name of a registered `CraftType`.
----@field output string|core.ItemStack
----@field items (string|core.ItemStack)[] Inputs. A lone string is also accepted and wrapped in a list on registration.
+---@field output string|ItemStack
+---@field items (string|ItemStack)[] Inputs. A lone string is also accepted and wrapped in a list on registration.
 ---@field chance number? Used by random-output machines.
 ---@field input_count integer? Set on registration for `single` types.
 ---@field input_name string? Set on registration for `single` types.
@@ -62,5 +62,5 @@ Additional fields specific to SBZ: original_pos, owner (player name, "" if none)
 ---@field registered_crafts_by_type_single table<string, table<string, sbz_api.Craft[]>> Type, then input item name.
 ---@field registered_crafts_by_type table<string, sbz_api.Craft[]>
 
----@class core.PointedThing.node
+---@class PointedThing.node
 ---@field switched boolean? Set by the pipeworks wielder: `under` and `above` are intentionally swapped.

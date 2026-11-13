@@ -9,7 +9,7 @@ to 3D value noise described by `noise_params`.
 The maximum size of the blob is `clust_size`, and `clust_scarcity` has the same
 meaning as with the `scatter` type.
 ]]
----@class core.OreDef.blob : _.OreDef.__base
+---@class OreDef.blob : _.OreDef.__base
 --[[
 Always `"blob"`.
 ]]
@@ -43,4 +43,4 @@ Omit from "scatter" ore for a uniform ore distribution.
 Omit from "stratum" ore for a simple horizontal strata from y_min to
 y_max.
 ]]
----@field noise_params core.NoiseParams.3d
+---@field noise_params NoiseParams.3d

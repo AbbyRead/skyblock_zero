@@ -2,7 +2,7 @@
 
 -- luanti/doc/lua_api.md: 'core' namespace reference > Utilities
 
--- ----------------------------- core.PlayerInfo ---------------------------- --
+-- ------------------------------- PlayerInfo ------------------------------- --
 
 --[[
 Information about a player, from `core.get_player_information`.
@@ -11,7 +11,7 @@ The `*_rtt` and `*_jitter` fields can be missing if no stats have been collected
 Debug-build-only fields (serialization version, major/minor/patch, state) are not
 included; DO NOT USE IN MODS.
 ]]
----@class core.PlayerInfo
+---@class PlayerInfo
 --[[
 IP address of client
 ]]
@@ -27,7 +27,7 @@ seconds since client connected
 --[[
 protocol version used by client
 ]]
----@field protocol_version  core.Protocol
+---@field protocol_version  Protocol
 --[[
 supported formspec version
 ]]
@@ -35,7 +35,7 @@ supported formspec version
 --[[
 Language code used for translation
 ]]
----@field lang_code  core.LuantiSettings.enums.language
+---@field lang_code  LuantiSettings.enums.language
 --[[
 minimum round trip time
 ]]
@@ -84,7 +84,7 @@ real_gui_scaling and real_hud_scaling can be used instead of DPI.
 OSes don't necessarily give the physical DPI, as they may allow user configuration.
 real_*_scaling is just OS DPI / 96 but with another level of user configuration.
 ]]
----@class core.PlayerWindowInfo
+---@class PlayerWindowInfo
 --[[
 Current size of the in-game render target (pixels).
 
@@ -123,14 +123,14 @@ Returns a table containing information about a player.
 ]]
 ---@nodiscard
 ---@param player_name string
----@return core.PlayerInfo
+---@return PlayerInfo
 function core.get_player_information(player_name) end
 
 --[[
 Returns window information about a player's client, or nil if the client did not
-send it (requires client 5.7+). See `core.PlayerWindowInfo`.
+send it (requires client 5.7+). See `PlayerWindowInfo`.
 ]]
 ---@nodiscard
 ---@param player_name string
----@return core.PlayerWindowInfo? # Client must have version 5.7+
+---@return PlayerWindowInfo? # Client must have version 5.7+
 function core.get_player_window_information(player_name) end

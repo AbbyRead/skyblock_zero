@@ -1,13 +1,13 @@
 local S = core.get_translator("drawers")
 
----@class drawers.Visual: core.Entity Drawer visual entity
----@field object core.ObjectRef
----@field meta core.MetaDataRef Owning drawer node meta
----@field take_items fun(self: drawers.Visual, count: integer): core.ItemStack? Remove up to `count` items
----@field take_stack fun(self: drawers.Visual): core.ItemStack? Remove one stack
----@field can_insert_stack fun(self: drawers.Visual, stack: core.ItemStack): integer Free capacity for the stack
----@field try_insert_stack fun(self: drawers.Visual, itemstack: core.ItemStack, insert_all: boolean): core.ItemStack Returns the leftover
----@field dropStack fun(self: drawers.Visual, stack: core.ItemStack)
+---@class drawers.Visual: Entity Drawer visual entity
+---@field object ObjectRef
+---@field meta MetaDataRef Owning drawer node meta
+---@field take_items fun(self: drawers.Visual, count: integer): ItemStack? Remove up to `count` items
+---@field take_stack fun(self: drawers.Visual): ItemStack? Remove one stack
+---@field can_insert_stack fun(self: drawers.Visual, stack: ItemStack): integer Free capacity for the stack
+---@field try_insert_stack fun(self: drawers.Visual, itemstack: ItemStack, insert_all: boolean): ItemStack Returns the leftover
+---@field dropStack fun(self: drawers.Visual, stack: ItemStack)
 ---@field dropItemOverload fun(self: drawers.Visual)
 ---@field setStackMaxFactor fun(self: drawers.Visual, stack_max_factor: integer)
 ---@field updateInfotext fun(self: drawers.Visual)
@@ -183,7 +183,7 @@ core.register_entity(VISUAL_ENTITY, {
         self.object:set_armor_groups({ immortal = 1 })
     end,
     ---@param self drawers.Visual
-    ---@param clicker core.PlayerRef
+    ---@param clicker PlayerRef
     on_rightclick = function(self, clicker)
         if core.is_protected(self.parent_pos, clicker:get_player_name()) then
             core.record_protection_violation(self.parent_pos, clicker:get_player_name())
@@ -230,7 +230,7 @@ core.register_entity(VISUAL_ENTITY, {
     end,
 
     ---@param self drawers.Visual
-    ---@param puncher core.PlayerRef
+    ---@param puncher PlayerRef
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir)
         local node = core.get_node(self.object:get_pos())
 

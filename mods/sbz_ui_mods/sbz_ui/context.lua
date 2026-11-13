@@ -38,7 +38,7 @@ local NOTICE_SECONDS = 4
 ---Show an error banner at the top of the inventory form and play the error
 ---sound. Does not redraw: return `true` from the calling on_event handler, or
 ---call `sbz_ui.refresh` when outside one. The banner clears itself after a few seconds.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param text string Already translated (use `S`)
 function sbz_ui.show_error(player, text)
     local ctx = sbz_ui.get_context(player)

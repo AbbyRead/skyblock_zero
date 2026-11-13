@@ -6,14 +6,14 @@
 --[[
 Numeric ID of a HUD element, as returned by `ObjectRef:hud_add`.
 ]]
----@alias core.HUDID int
+---@alias HUDID int
 
 --[[
 Keys of a HUD element that can be changed with `ObjectRef:hud_change`.
 Since most values have multiple different functions, see the HUD section of
 the docs for the use of each field per element type.
 ]]
----@alias core.HUDDef.keys
+---@alias HUDDef.keys
 --- | "position"
 --- | "name"
 --- | "scale"
@@ -88,7 +88,7 @@ Top left corner position of element
 Direction in which something is drawn: `0` left to right, `1` right to left,
 `2` top to bottom, `3` bottom to top.
 ]]
----@alias core.HUDDef.direction
+---@alias HUDDef.direction
 --- | 0
 --- | 1
 --- | 2
@@ -98,7 +98,7 @@ Direction in which something is drawn: `0` left to right, `1` right to left,
 --[[
 Direction in which something is drawn: 0 left-right, 1 right-left, 2 top-bottom, 3 bottom-top.
 ]]
----@field direction core.HUDDef.direction?
+---@field direction HUDDef.direction?
 
 ---@class _.HUDDef.alignment
 --[[
@@ -122,13 +122,13 @@ Definition of a HUD element.
 Used by `ObjectRef:hud_add`. Returned by `ObjectRef:hud_get`. Fields not
 listed for an element type are ignored.
 ]]
----@alias core.HUDDef
---- | core.HUDDef.image
---- | core.HUDDef.text
---- | core.HUDDef.statbar
---- | core.HUDDef.inventory
---- | core.HUDDef.hotbar
---- | core.HUDDef.waypoint
---- | core.HUDDef.image_waypoint
---- | core.HUDDef.compass
---- | core.HUDDef.minimap
+---@alias HUDDef
+--- | HUDDef.image
+--- | HUDDef.text
+--- | HUDDef.statbar
+--- | HUDDef.inventory
+--- | HUDDef.hotbar
+--- | HUDDef.waypoint
+--- | HUDDef.image_waypoint
+--- | HUDDef.compass
+--- | HUDDef.minimap

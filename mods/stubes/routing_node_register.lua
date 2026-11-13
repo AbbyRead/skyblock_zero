@@ -22,7 +22,7 @@ stube.registered_routing_node = {}
 stube.routing_states = {}
 
 ---@param routing_def stube.RoutingNodeDef
----@param def core.NodeDef
+---@param def NodeDef
 function stube.register_routing_node(name, def, routing_def)
     stube.registered_routing_node[name] = routing_def
     stube.edit_node_def(name, def)

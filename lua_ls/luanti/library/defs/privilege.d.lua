@@ -8,7 +8,7 @@
 Name of a built-in privilege, or any custom privilege registered with
 `core.register_privilege`.
 ]]
----@alias core.PrivilegeSet.keys
+---@alias PrivilegeSet.keys
 --- | "shout"
 --- | "interact"
 --- | "fast"
@@ -38,7 +38,7 @@ are listed per field below. Basic privileges (`shout`, `interact`) are
 normally granted to all players. Mods should only register privileges that
 strictly increase the abilities of the user.
 ]]
----@class core.PrivilegeSet : {[string]:boolean?}
+---@class PrivilegeSet : {[string]:boolean?}
 --[[
 Basic privilege: can communicate using the in-game chat.
 ]]
@@ -123,20 +123,20 @@ Administrative privilege: can use the `/rollback_check` and `/rollback` commands
 Called when the privilege is given to player `name` by `granter_name`
 (`nil` if granted by a mod).
 ]]
----@alias core.PrivilegeDef.on_grant fun(name:string, granter_name:string?): boolean?
+---@alias PrivilegeDef.on_grant fun(name:string, granter_name:string?): boolean?
 
 --[[
 Called when the privilege is taken from player `name` by `revoker_name`
 (`nil` if revoked by a mod).
 ]]
----@alias core.PrivilegeDef.on_revoke fun(name:string, revoker_name:string?): boolean?
+---@alias PrivilegeDef.on_revoke fun(name:string, revoker_name:string?): boolean?
 
 --[[
 Privilege definition
 
 Used by `core.register_privilege`.
 ]]
----@class core.PrivilegeDef
+---@class PrivilegeDef
 --[[
 Privilege description.
 ]]
@@ -158,7 +158,7 @@ Note that `on_grant` and `on_revoke` will be called twice if a player is
 responsible, once with the player name, and then with a nil player name.
 Return true to stop register_on_priv_grant being called.
 ]]
----@field on_grant core.PrivilegeDef.on_grant?
+---@field on_grant PrivilegeDef.on_grant?
 --[[
 Called when taken from player `name` by `revoker_name`.
 `revoker_name` will be nil if the priv was revoked by a mod.
@@ -167,4 +167,4 @@ Note that `on_grant` and `on_revoke` will be called twice if a player is
 responsible, once with the player name, and then with a nil player name.
 Return true to stop register_on_priv_revoke being called.
 ]]
----@field on_revoke core.PrivilegeDef.on_revoke?
+---@field on_revoke PrivilegeDef.on_revoke?

@@ -6,7 +6,7 @@
 --[[
 Font style bitfield: 1 = bold, 2 = italic, 4 = monospace. Combine by adding the values.
 ]]
----@alias core.HUDDef.text.style
+---@alias HUDDef.text.style
 --- | 0
 --- | 1
 --- | 2
@@ -19,7 +19,7 @@ Font style bitfield: 1 = bold, 2 = italic, 4 = monospace. Combine by adding the 
 --[[
 Displays text on the HUD. Fields `alignment` and `offset` are inherited.
 ]]
----@class core.HUDDef.text : _.HUDDef.__base, _.HUDDef.position, _.HUDDef.alignment
+---@class HUDDef.text : _.HUDDef.__base, _.HUDDef.position, _.HUDDef.alignment
 --[[
 Type of the HUD element.
 ]]
@@ -51,4 +51,4 @@ clients receive a rounded down integer value.
 --[[
 Determines the font style (bitfield: 1 = bold, 2 = italic, 4 = monospace).
 ]]
----@field style core.HUDDef.text.style?
+---@field style HUDDef.text.style?

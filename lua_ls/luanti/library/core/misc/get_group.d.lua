@@ -7,7 +7,7 @@
     * Get rating of a group of an item. (`0` means: not in group)
 ]]
 ---@nodiscard
----@param name core.Item.name
+---@param name Item.name
 ---@param group string
 ---@return int
 function core.get_item_group(name, group) end
@@ -17,7 +17,7 @@ function core.get_item_group(name, group) end
     * Get rating of a group of an item. (`0` means: not in group)
 ]]
 ---@nodiscard
----@param name core.Item.name
+---@param name Item.name
 ---@param group "not_in_creative_inventory"
 ---@return int
 function core.get_item_group(name, group) end
@@ -27,9 +27,9 @@ function core.get_item_group(name, group) end
     * Get rating of a group of an item. (`0` means: not in group)
 ]]
 ---@nodiscard
----@param name core.Item.name
+---@param name Item.name
 ---@param group "attached_node"
----@return core.Groups.special.attached_node
+---@return Groups.special.attached_node
 function core.get_item_group(name, group) end
 
 --[[
@@ -37,7 +37,7 @@ function core.get_item_group(name, group) end
     * Get rating of a group of an item. (`0` means: not in group)
 ]]
 ---@nodiscard
----@param name core.Item.name
+---@param name Item.name
 ---@param group "bouncy"
 ---@return int
 function core.get_item_group(name, group) end
@@ -47,7 +47,7 @@ function core.get_item_group(name, group) end
     * Get rating of a group of an item. (`0` means: not in group)
 ]]
 ---@nodiscard
----@param name core.Item.name
+---@param name Item.name
 ---@param group "connect_to_raillike"
 ---@return int
 function core.get_item_group(name, group) end
@@ -57,9 +57,9 @@ function core.get_item_group(name, group) end
     * Get rating of a group of an item. (`0` means: not in group)
 ]]
 ---@nodiscard
----@param name core.Item.name
+---@param name Item.name
 ---@param group "dig_immediate"
----@return core.Groups.special.dig_immediate
+---@return Groups.special.dig_immediate
 function core.get_item_group(name, group) end
 
 --[[
@@ -67,9 +67,9 @@ function core.get_item_group(name, group) end
     * Get rating of a group of an item. (`0` means: not in group)
 ]]
 ---@nodiscard
----@param name core.Item.name
+---@param name Item.name
 ---@param group "disable_jump"
----@return core.Groups.special.disable_jump
+---@return Groups.special.disable_jump
 function core.get_item_group(name, group) end
 
 --[[
@@ -77,9 +77,9 @@ function core.get_item_group(name, group) end
     * Get rating of a group of an item. (`0` means: not in group)
 ]]
 ---@nodiscard
----@param name core.Item.name
+---@param name Item.name
 ---@param group "disable_descend"
----@return core.Groups.special.disable_descend
+---@return Groups.special.disable_descend
 function core.get_item_group(name, group) end
 
 --[[
@@ -87,7 +87,7 @@ function core.get_item_group(name, group) end
     * Get rating of a group of an item. (`0` means: not in group)
 ]]
 ---@nodiscard
----@param name core.Item.name
+---@param name Item.name
 ---@param group "fall_damage_add_percent"
 ---@return int
 function core.get_item_group(name, group) end
@@ -97,9 +97,9 @@ function core.get_item_group(name, group) end
     * Get rating of a group of an item. (`0` means: not in group)
 ]]
 ---@nodiscard
----@param name core.Item.name
+---@param name Item.name
 ---@param group "falling_node"
----@return core.Groups.special.falling_node
+---@return Groups.special.falling_node
 function core.get_item_group(name, group) end
 
 --[[
@@ -107,9 +107,9 @@ function core.get_item_group(name, group) end
     * Get rating of a group of an item. (`0` means: not in group)
 ]]
 ---@nodiscard
----@param name core.Item.name
+---@param name Item.name
 ---@param group "float"
----@return core.Groups.special.float
+---@return Groups.special.float
 function core.get_item_group(name, group) end
 
 --[[
@@ -117,7 +117,7 @@ function core.get_item_group(name, group) end
     * Get rating of a group of an item. (`0` means: not in group)
 ]]
 ---@nodiscard
----@param name core.Item.name
+---@param name Item.name
 ---@param group "slippery"
 ---@return int
 function core.get_item_group(name, group) end
@@ -127,7 +127,7 @@ function core.get_item_group(name, group) end
     * Get rating of a group of an item. (`0` means: not in group)
 ]]
 ---@nodiscard
----@param name core.Item.name
+---@param name Item.name
 ---@param group "level"
 ---@return int
 function core.get_item_group(name, group) end
@@ -139,7 +139,7 @@ function core.get_item_group(name, group) end
     * Deprecated: An alias for the former.
 ]]
 ---@deprecated
----@param name core.Item.name
+---@param name Item.name
 ---@param group string
 ---@return int
 function core.get_node_group(name, group) end

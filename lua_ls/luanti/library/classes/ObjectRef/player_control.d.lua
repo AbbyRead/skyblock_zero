@@ -9,7 +9,7 @@ Player input, as returned by `PlayerRef:get_player_control`.
 Boolean fields represent the pressed keys. The table is empty (`{}`) if the
 object is not a player.
 ]]
----@class core.PlayerControl
+---@class PlayerControl
 --[[
 Forward key pressed.
 ]]
@@ -73,7 +73,7 @@ Takes both keyboard and joystick input into account. Prefer this over
 
 -- ---------------------------- PlayerRef methods --------------------------- --
 
----@class core.PlayerRef
+---@class PlayerRef
 local PlayerRef
 
 --[[
@@ -92,7 +92,7 @@ local PlayerRef
     * Returns an empty table `{}` if the object is not a player.
 ]]
 ---@nodiscard
----@return core.PlayerControl
+---@return PlayerControl
 function PlayerRef:get_player_control() end
 
 --[[

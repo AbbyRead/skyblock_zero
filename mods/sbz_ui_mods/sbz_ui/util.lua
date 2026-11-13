@@ -4,7 +4,7 @@ sbz_ui.strip_escapes = core.strip_escapes
 ---Plain text of a possibly translated string, with translation and color escapes
 ---resolved. Wrapping or sizing must not split those escapes: the client logs an
 ---error for each one.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param text string
 ---@return string
 function sbz_ui.plain_text(player, text)

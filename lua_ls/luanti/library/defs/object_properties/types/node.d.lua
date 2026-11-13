@@ -6,8 +6,8 @@
 Object properties to set for the `node` visual
 (all fields optional; defaults are injected).
 ]]
----@alias core.ObjectProperties.node.set
---- | core.ObjectProperties.node.get
+---@alias ObjectProperties.node.set
+--- | ObjectProperties.node.get
 --- | _.ObjectProperties.node.set
 
 ---@class _.ObjectProperties.node.set : _.ObjectProperties.node.set.__partial, _.ObjectProperties.__base.set
@@ -16,7 +16,7 @@ Object properties to set for the `node` visual
 Object properties as returned by the engine for the `node`
 visual.
 ]]
----@class core.ObjectProperties.node.get : _.ObjectProperties.node.get.__partial, _.ObjectProperties.__base.get
+---@class ObjectProperties.node.get : _.ObjectProperties.node.get.__partial, _.ObjectProperties.__base.get
 
 ---@class _.ObjectProperties.node.set.__partial
 --[[
@@ -27,7 +27,7 @@ Visual effects like waving or liquid reflections do not work.
 --[[
 Node to show when using the "node" visual
 ]]
----@field node core.Node.set?
+---@field node Node.set?
 
 ---@class _.ObjectProperties.node.get.__partial
 --[[
@@ -38,4 +38,4 @@ Visual effects like waving or liquid reflections do not work.
 --[[
 Node to show when using the "node" visual
 ]]
----@field node core.Node.get
+---@field node Node.get

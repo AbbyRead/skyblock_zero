@@ -5,13 +5,13 @@
 --[[
 `S(str, ...)`, equivalent to `core.translate(textdomain, str, ...)`.
 ]]
----@alias core.fn.translate_singular fun(str:string, ...:string|number):string
+---@alias fn.translate_singular fun(str:string, ...:string|number):string
 
 --[[
 `PS(str, str_plural, n, ...)`, equivalent to
 `core.translate_n(textdomain, str, str_plural, n, ...)`.
 ]]
----@alias core.fn.translate_plural fun(str:string, str_plural:string, n:int, ...:string|number):string
+---@alias fn.translate_plural fun(str:string, str_plural:string, n:int, ...:string|number):string
 
 --[[
 `core.get_translator(textdomain)` is a simple wrapper around
@@ -31,8 +31,8 @@ As an extra commodity, if `textdomain` is nil, it is assumed to be "" instead.
 ]]
 ---@nodiscard
 ---@param textdomain string?
----@return core.fn.translate_singular S
----@return core.fn.translate_plural PS
+---@return fn.translate_singular S
+---@return fn.translate_plural PS
 function core.get_translator(textdomain) end
 
 --[[
@@ -89,7 +89,7 @@ IMPORTANT: This functionality should only be used for sorting, filtering or simi
 You do not need to use this to get translated strings to show up on the client.
 ]]
 ---@nodiscard
----@param lang_code core.LuantiSettings.enums.language
+---@param lang_code LuantiSettings.enums.language
 ---@param str string
 ---@return string
 function core.get_translated_string(lang_code, str) end

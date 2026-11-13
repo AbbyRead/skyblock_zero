@@ -28,4 +28,4 @@ Example (chest):
 "list[current_player;main;0,5;8,4;]"
 ```
 ]]
----@alias core.Formspec string
+---@alias Formspec string

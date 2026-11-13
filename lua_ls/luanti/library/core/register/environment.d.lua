@@ -6,21 +6,21 @@
 Registers a node. Note: pass a clean table that has not been used for another registration, as it will be modified.
 ]]
 ---@param name string
----@param node_def core.NodeDef
+---@param node_def NodeDef
 function core.register_node(name, node_def) end
 
 --[[
 Registers a craftitem. Note: pass a clean table that has not been used for another registration, as it will be modified.
 ]]
 ---@param name string
----@param itemdef core.ItemDef
+---@param itemdef ItemDef
 function core.register_craftitem(name, itemdef) end
 
 --[[
 Registers a tool. Note: pass a clean table that has not been used for another registration, as it will be modified.
 ]]
 ---@param name string
----@param itemdef core.ItemDef
+---@param itemdef ItemDef
 function core.register_tool(name, itemdef) end
 
 --[[
@@ -36,8 +36,8 @@ Example: `core.override_item("default:mese", {light_source=core.LIGHT_MAX}, {"so
 overwrites `light_source` and removes the sounds from the mese block.
 ]]
 ---@param name string
----@param redefinition core.ItemDef|core.NodeDef?
----@param del_fields core.ItemDef.keys|core.NodeDef.keys?
+---@param redefinition ItemDef|NodeDef?
+---@param del_fields ItemDef.keys|NodeDef.keys?
 function core.override_item(name, redefinition, del_fields) end
 
 --[[
@@ -49,22 +49,22 @@ nature (e.g. `core.registered_nodes`).
 function core.unregister_item(name) end
 
 --[[
-Registers an entity type. See `core.EntityDef`.
+Registers an entity type. See `EntityDef`.
 ]]
 ---@param name string
----@param entity_def core.EntityDef
+---@param entity_def EntityDef
 function core.register_entity(name, entity_def) end
 
 --[[
-Registers an Active Block Modifier. See `core.ABMDef`.
+Registers an Active Block Modifier. See `ABMDef`.
 ]]
----@param abmdef core.ABMDef
+---@param abmdef ABMDef
 function core.register_abm(abmdef) end
 
 --[[
-Registers a Loading Block Modifier. See `core.LBMDef`.
+Registers a Loading Block Modifier. See `LBMDef`.
 ]]
----@param lbmdef core.LBMDef
+---@param lbmdef LBMDef
 function core.register_lbm(lbmdef) end
 
 --[[
@@ -73,32 +73,32 @@ it. Does nothing if an item named `alias` already exists.
 
 Also use this to set the 'mapgen aliases' needed in a game for the core mapgens.
 ]]
----@param alias core.Alias
----@param original_name core.Item.name
+---@param alias Alias
+---@param original_name Item.name
 function core.register_alias(alias, original_name) end
 
 --[[
 Like `core.register_alias`, but if an item named `alias` already exists, it is
 unregistered (`core.register_alias` does nothing in that case).
 ]]
----@param alias core.Alias
----@param original_name core.Item.name
+---@param alias Alias
+---@param original_name Item.name
 function core.register_alias_force(alias, original_name) end
 
 --[[
 Registers an ore. Returns an integer handle uniquely identifying the registered ore on
 success. The order of ore registrations determines the order of ore generation.
 ]]
----@param def core.OreDef
----@return core.OreID?
+---@param def OreDef
+---@return OreID?
 function core.register_ore(def) end
 
 --[[
 Registers a biome. Returns an integer handle uniquely identifying the registered
 biome on success. To get the biome ID, use `core.get_biome_id`.
 ]]
----@param biome_def core.BiomeDef
----@return core.BiomeID?
+---@param biome_def BiomeDef
+---@return BiomeID?
 function core.register_biome(biome_def) end
 
 --[[
@@ -117,8 +117,8 @@ Registers a decoration. Returns an integer handle uniquely identifying the regis
 decoration on success. To get the decoration ID, use `core.get_decoration_id`.
 The order of decoration registrations determines the order of decoration generation.
 ]]
----@param decoration_def core.DecorationDef
----@return core.DecorationID?
+---@param decoration_def DecorationDef
+---@return DecorationID?
 function core.register_decoration(decoration_def) end
 
 --[[
@@ -129,8 +129,8 @@ If the schematic is loaded from a file, the `name` field is set to the filename.
 If called while loading a mod and `name` is a relative path, the current mod path is
 prepended to the schematic filename.
 ]]
----@param schem_def core.SchematicDef
----@return core.SchematicID
+---@param schem_def SchematicDef
+---@return SchematicID
 function core.register_schematic(schem_def) end
 
 --[[

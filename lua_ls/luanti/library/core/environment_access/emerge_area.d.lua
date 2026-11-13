@@ -7,36 +7,36 @@
 --[[
 Action reported to an `core.emerge_area` callback for each emerged block.
 ]]
----@alias core.EmergeAction int
+---@alias EmergeAction int
 
 --[[
 The emerge of the block was cancelled.
 ]]
----@type core.EmergeAction
+---@type EmergeAction
 core.EMERGE_CANCELLED = nil
 
 --[[
 The emerge of the block errored.
 ]]
----@type core.EmergeAction
+---@type EmergeAction
 core.EMERGE_ERRORED = nil
 
 --[[
 The block was already in memory.
 ]]
----@type core.EmergeAction
+---@type EmergeAction
 core.EMERGE_FROM_MEMORY = nil
 
 --[[
 The block was loaded from disk.
 ]]
----@type core.EmergeAction
+---@type EmergeAction
 core.EMERGE_FROM_DISK = nil
 
 --[[
 The block did not exist and was generated.
 ]]
----@type core.EmergeAction
+---@type EmergeAction
 core.EMERGE_GENERATED = nil
 
 -- ---------------------------- core.* functions ---------------------------- --
@@ -50,7 +50,7 @@ Callback of `core.emerge_area`, called for each block emerged.
 * `param` is the user-defined parameter passed to `emerge_area` (or nil if
   the parameter was absent).
 ]]
----@alias core.fn.emerge_area fun(blockpos:ivec, action:core.EmergeAction , calls_remaining:int, param:any?)
+---@alias fn.emerge_area fun(blockpos:ivec, action:EmergeAction , calls_remaining:int, param:any?)
 
 --[[
 * `core.emerge_area(pos1, pos2, [callback], [param])`
@@ -76,6 +76,6 @@ Callback of `core.emerge_area`, called for each block emerged.
 ]]
 ---@param pos1 ivector
 ---@param pos2 ivector
----@param callback core.fn.emerge_area?
+---@param callback fn.emerge_area?
 ---@param param any?
 function core.emerge_area(pos1, pos2, callback, param) end

@@ -8,11 +8,11 @@
 Table used by the deprecated `core.get_mapgen_params` / `core.set_mapgen_params`.
 Fields left unset in `set_mapgen_params` leave that parameter unchanged.
 ]]
----@class core.MapgenSettings.mapgen_param
+---@class MapgenSettings.mapgen_param
 --[[
 Name of the mapgen (`mg_name` in `core.get_mapgen_setting`).
 ]]
----@field mgname core.LuantiSettings.enums.mg_name
+---@field mgname LuantiSettings.enums.mg_name
 --[[
 Integer [-2^64, 2^64].
 
@@ -36,13 +36,13 @@ Comma-delimited string of flags (`mg_flags` in `core.get_mapgen_setting`).
 When setting, a `"no"` prefix on a flag clears it instead. Same format and
 options as `mg_flags` in `minetest.conf`.
 ]]
----@field flags core.LuantiSettings.flags
+---@field flags LuantiSettings.flags
 
 --[[
 Mapgen setting names whose value is an integer. Note: use `"seed"`, not
 `"fixed_map_seed"`.
 ]]
----@alias core.MapgenSetting.keys.integer
+---@alias MapgenSetting.keys.integer
 --- | _.LuantiSettings.mapgen.keys.integer
 --- | "seed"
 --- | "chunksize"
@@ -50,25 +50,25 @@ Mapgen setting names whose value is an integer. Note: use `"seed"`, not
 --[[
 Mapgen setting names whose value is a number.
 ]]
----@alias core.MapgenSetting.keys.number
+---@alias MapgenSetting.keys.number
 --- | _.LuantiSettings.mapgen.keys.number
 
 --[[
 Mapgen setting names whose value is a 3D NoiseParams table.
 ]]
----@alias core.MapgenSetting.keys.noise_params.3d
+---@alias MapgenSetting.keys.noise_params.3d
 --- | _.LuantiSettings.mapgen.keys.noise_params.3d
 
 --[[
 Mapgen setting names whose value is a 2D NoiseParams table.
 ]]
----@alias core.MapgenSetting.keys.noise_params.2d
+---@alias MapgenSetting.keys.noise_params.2d
 --- | _.LuantiSettings.mapgen.keys.noise_params.2d
 
 --[[
 Any mapgen setting name.
 ]]
----@alias core.MapgenSetting.keys
+---@alias MapgenSetting.keys
 --- | _.LuantiSettings.mapgen.keys
 
 -- ---------------------------- core.* functions ---------------------------- --
@@ -85,7 +85,7 @@ Any mapgen setting name.
 ]]
 ---@deprecated
 ---@nodiscard
----@return core.MapgenSettings.mapgen_param
+---@return MapgenSettings.mapgen_param
 function core.get_mapgen_params() end
 
 --[[
@@ -107,7 +107,7 @@ function core.get_mapgen_params() end
       `minetest.conf`.
 ]]
 ---@deprecated
----@param MapgenParams core.MapgenSettings.mapgen_param
+---@param MapgenParams MapgenSettings.mapgen_param
 function core.set_mapgen_params(MapgenParams) end
 
 --[[
@@ -126,7 +126,7 @@ function core.set_mapgen_params(MapgenParams) end
       safe integer range
 ]]
 ---@nodiscard
----@param name core.MapgenSetting.keys.integer
+---@param name MapgenSetting.keys.integer
 ---@return string
 function core.get_mapgen_setting(name) end
 
@@ -146,7 +146,7 @@ function core.get_mapgen_setting(name) end
       safe integer range
 ]]
 ---@nodiscard
----@param name core.MapgenSetting.keys.number
+---@param name MapgenSetting.keys.number
 ---@return string|number
 function core.get_mapgen_setting(name) end
 
@@ -166,7 +166,7 @@ function core.get_mapgen_setting(name) end
       safe integer range
 ]]
 ---@nodiscard
----@param name core.MapgenSetting.keys
+---@param name MapgenSetting.keys
 ---@return string
 function core.get_mapgen_setting(name) end
 
@@ -176,8 +176,8 @@ function core.get_mapgen_setting(name) end
       setting `name` exists and is a valid NoiseParams.
 ]]
 ---@nodiscard
----@param name core.MapgenSetting.keys.noise_params.3d
----@return core.NoiseParams.3d?
+---@param name MapgenSetting.keys.noise_params.3d
+---@return NoiseParams.3d?
 function core.get_mapgen_setting_noiseparams(name) end
 
 --[[
@@ -186,8 +186,8 @@ function core.get_mapgen_setting_noiseparams(name) end
       setting `name` exists and is a valid NoiseParams.
 ]]
 ---@nodiscard
----@param name core.MapgenSetting.keys.noise_params.2d
----@return core.NoiseParams.2d?
+---@param name MapgenSetting.keys.noise_params.2d
+---@return NoiseParams.2d?
 function core.get_mapgen_setting_noiseparams(name) end
 
 --[[
@@ -202,7 +202,7 @@ function core.get_mapgen_setting_noiseparams(name) end
       an integer in the [u64] range
 ]]
 ---@deprecated
----@param name core.MapgenSetting.keys.integer
+---@param name MapgenSetting.keys.integer
 ---@param value int
 ---@param override_meta boolean?
 function core.set_mapgen_setting(name, value, override_meta) end
@@ -219,7 +219,7 @@ function core.set_mapgen_setting(name, value, override_meta) end
       an integer in the [u64] range
 ]]
 ---@deprecated
----@param name core.MapgenSetting.keys.number
+---@param name MapgenSetting.keys.number
 ---@param value number
 ---@param override_meta boolean?
 function core.set_mapgen_setting(name, value, override_meta) end
@@ -235,7 +235,7 @@ function core.set_mapgen_setting(name, value, override_meta) end
       the seed value *must* be provided as a string that *represents*
       an integer in the [u64] range
 ]]
----@param name core.MapgenSetting.keys
+---@param name MapgenSetting.keys
 ---@param value string
 ---@param override_meta boolean?
 function core.set_mapgen_setting(name, value, override_meta) end
@@ -244,8 +244,8 @@ function core.set_mapgen_setting(name, value, override_meta) end
 * `core.set_mapgen_setting_noiseparams(name, value, [override_meta])`
     * Same as above, except value is a NoiseParams table.
 ]]
----@param name core.MapgenSetting.keys.noise_params.3d
----@param value core.NoiseParams.3d
+---@param name MapgenSetting.keys.noise_params.3d
+---@param value NoiseParams.3d
 ---@param override_meta boolean?
 function core.set_mapgen_setting_noiseparams(name, value, override_meta) end
 
@@ -253,7 +253,7 @@ function core.set_mapgen_setting_noiseparams(name, value, override_meta) end
 * `core.set_mapgen_setting_noiseparams(name, value, [override_meta])`
     * Same as above, except value is a NoiseParams table.
 ]]
----@param name core.MapgenSetting.keys.noise_params.2d
----@param value core.NoiseParams.2d
+---@param name MapgenSetting.keys.noise_params.2d
+---@param value NoiseParams.2d
 ---@param override_meta boolean?
 function core.set_mapgen_setting_noiseparams(name, value, override_meta) end

@@ -132,8 +132,8 @@ end
 -- Visibility
 ---------------------------------------------------------------------------
 
----@param entry { condition: (fun(player: core.PlayerRef): boolean)|nil }
----@param player core.PlayerRef
+---@param entry { condition: (fun(player: PlayerRef): boolean)|nil }
+---@param player PlayerRef
 ---@return boolean
 local function is_entry_visible(entry, player)
     if not entry.condition then return true end
@@ -142,7 +142,7 @@ local function is_entry_visible(entry, player)
 end
 
 ---Categories the player's category bar shows, in order.
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@return table[] category_list
 function sbz_ui.get_visible_categories(player)
     local visible = {}
@@ -153,7 +153,7 @@ function sbz_ui.get_visible_categories(player)
 end
 
 ---@param category_name string
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@return boolean
 function sbz_ui.is_category_visible(category_name, player)
     local def = sbz_ui.registered_categories[category_name]

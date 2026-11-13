@@ -34,13 +34,13 @@ nodes are coal ore.
 Scatter ore with a uniform distribution: randomly chooses a location and
 generates a cluster of ore. Omit `noise_params`.
 ]]
----@class core.OreDef.scatter.uniform : _.OreDef.scatter.__partial, _.OreDef.__base
+---@class OreDef.scatter.uniform : _.OreDef.scatter.__partial, _.OreDef.__base
 
 --[[
 Scatter ore with a non-uniform distribution: the ore is placed if the 3D
 value noise at that point is greater than `noise_threshold`.
 ]]
----@class core.OreDef.scatter.nonuniform : _.OreDef.scatter.__partial, _.OreDef.__base
+---@class OreDef.scatter.nonuniform : _.OreDef.scatter.__partial, _.OreDef.__base
 --[[
 If noise is above this threshold, ore is placed. Not needed for a
 uniform distribution.
@@ -54,4 +54,4 @@ Omit from "scatter" ore for a uniform ore distribution.
 Omit from "stratum" ore for a simple horizontal strata from y_min to
 y_max.
 ]]
----@field noise_params core.NoiseParams.3d
+---@field noise_params NoiseParams.3d

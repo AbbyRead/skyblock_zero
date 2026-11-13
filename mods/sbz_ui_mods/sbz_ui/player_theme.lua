@@ -18,7 +18,7 @@ local LEGACY_FONT_SETTING = "FONT"
 -- raw config (bools stay booleans), whichever config the caller holds.
 ---@param value ThemeColorValue
 ---@param config ThemeConfig
----@return core.ColorString
+---@return ColorString
 local function resolve_color_value(value, config)
     if type(value) == "function" then return value(config.raw or config) end
     return value
@@ -54,7 +54,7 @@ end
 -- Resolves a theme's colors table to plain color strings, applying hue rotation.
 ---@param theme ThemeDef
 ---@param config ThemeConfig
----@return table<string, core.ColorString>
+---@return table<string, ColorString>
 local function resolve_colors(theme, config)
     if not theme.colors then return {} end
 
@@ -263,7 +263,7 @@ end
 ---@type table<string, integer>
 local protocol_versions = {}
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@return integer
 local function protocol_version(player)
     local player_name = player:get_player_name()
@@ -281,7 +281,7 @@ end
 ---@type table<string, ThemeSnapshot>
 local snapshots = {}
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@return ThemeSnapshot
 local function snapshot(player)
     local meta = player:get_meta()

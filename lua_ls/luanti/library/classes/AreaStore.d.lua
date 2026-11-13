@@ -6,14 +6,14 @@
 Unique ID of an area within an `AreaStore`. Unsigned integer in the range
 [0, 2^32-2].
 ]]
----@alias core.AreaStoreID int
+---@alias AreaStoreID int
 
 -- ----------------------------- AreaStore.area ----------------------------- --
 
 --[[
 Area information returned when `include_corners` is `true`.
 ]]
----@class core.AreaStore.area.include_corners
+---@class AreaStore.area.include_corners
 --[[
 Minimum corner of the area (inclusive).
 ]]
@@ -27,7 +27,7 @@ Maximum corner of the area (inclusive).
 --[[
 Area information returned when `include_data` is `true`.
 ]]
----@class core.AreaStore.area.include_data
+---@class AreaStore.area.include_data
 --[[
 String stored with the area (see `AreaStore:insert_area`).
 ]]
@@ -37,14 +37,14 @@ String stored with the area (see `AreaStore:insert_area`).
 Area information returned when both `include_corners` and `include_data` are
 `true`.
 ]]
----@class core.AreaStore.area.include_all : core.AreaStore.area.include_corners, core.AreaStore.area.include_data
+---@class AreaStore.area.include_all : AreaStore.area.include_corners, AreaStore.area.include_data
 
 -- ------------------------- AreaStore.cache_params ------------------------- --
 
 --[[
 Parameters for `AreaStore:set_cache_params`.
 ]]
----@class core.AreaStore.cache_params
+---@class AreaStore.cache_params
 --[[
 Whether to enable the prefiltering cache. Default: `true`.
 ]]
@@ -71,7 +71,7 @@ Cache size. Minimum 20, default 1000.
 ]]
 ---@nodiscard
 ---@param type "LibSpatial"|string?
----@return core.AreaStore
+---@return AreaStore
 function AreaStore(type) end
 
 -- -------------------------------- AreaStore ------------------------------- --
@@ -88,7 +88,7 @@ Despite its name, mods must take care of persisting AreaStore data. They may
 use the provided load and write functions for this.
 
 ]]
----@class core.AreaStore
+---@class AreaStore
 AreaStore = {}
 
 --[[
@@ -99,7 +99,7 @@ AreaStore = {}
       `include_corners`) and `data` (if `include_data`).
 ]]
 ---@nodiscard
----@param id core.AreaStoreID
+---@param id AreaStoreID
 ---@param include_corners false?
 ---@param include_data false?
 ---@return true?
@@ -109,30 +109,30 @@ function AreaStore:get_area(id, include_corners, include_data) end
 Variant of `get_area` that includes the area corners.
 ]]
 ---@nodiscard
----@param id core.AreaStoreID
+---@param id AreaStoreID
 ---@param include_corners true
 ---@param include_data false?
----@return core.AreaStore.area.include_corners?
+---@return AreaStore.area.include_corners?
 function AreaStore:get_area(id, include_corners, include_data) end
 
 --[[
 Variant of `get_area` that includes the area data.
 ]]
 ---@nodiscard
----@param id core.AreaStoreID
+---@param id AreaStoreID
 ---@param include_corners false?
 ---@param include_data true
----@return core.AreaStore.area.include_data?
+---@return AreaStore.area.include_data?
 function AreaStore:get_area(id, include_corners, include_data) end
 
 --[[
 Variant of `get_area` that includes the area corners and data.
 ]]
 ---@nodiscard
----@param id core.AreaStoreID
+---@param id AreaStoreID
 ---@param include_corners true
 ---@param include_data true
----@return core.AreaStore.area.include_all?
+---@return AreaStore.area.include_all?
 function AreaStore:get_area(id, include_corners, include_data) end
 
 --[[
@@ -144,7 +144,7 @@ function AreaStore:get_area(id, include_corners, include_data) end
 ---@param pos vector
 ---@param include_corners false?
 ---@param include_data false?
----@return table<core.AreaStoreID, true?>
+---@return table<AreaStoreID, true?>
 function AreaStore:get_areas_for_pos(pos, include_corners, include_data) end
 
 --[[
@@ -154,7 +154,7 @@ Variant of `get_areas_for_pos` that includes the area corners.
 ---@param pos vector
 ---@param include_corners true
 ---@param include_data false?
----@return table<core.AreaStoreID, core.AreaStore.area.include_corners?>
+---@return table<AreaStoreID, AreaStore.area.include_corners?>
 function AreaStore:get_areas_for_pos(pos, include_corners, include_data) end
 
 --[[
@@ -164,7 +164,7 @@ Variant of `get_areas_for_pos` that includes the area data.
 ---@param pos vector
 ---@param include_corners false?
 ---@param include_data true
----@return table<core.AreaStoreID, core.AreaStore.area.include_data?>
+---@return table<AreaStoreID, AreaStore.area.include_data?>
 function AreaStore:get_areas_for_pos(pos, include_corners, include_data) end
 
 --[[
@@ -174,7 +174,7 @@ Variant of `get_areas_for_pos` that includes the area corners and data.
 ---@param pos vector
 ---@param include_corners true
 ---@param include_data true
----@return table<core.AreaStoreID, core.AreaStore.area.include_all?>
+---@return table<AreaStoreID, AreaStore.area.include_all?>
 function AreaStore:get_areas_for_pos(pos, include_corners, include_data) end
 
 --[[
@@ -191,7 +191,7 @@ function AreaStore:get_areas_for_pos(pos, include_corners, include_data) end
 ---@param accept_overlap boolean
 ---@param include_corners false?
 ---@param include_data false?
----@return table<core.AreaStoreID, true?>
+---@return table<AreaStoreID, true?>
 function AreaStore:get_areas_in_area(pos1, pos2, accept_overlap, include_corners, include_data) end
 
 --[[
@@ -203,7 +203,7 @@ Variant of `get_areas_in_area` that includes the area corners.
 ---@param accept_overlap boolean
 ---@param include_corners true
 ---@param include_data false?
----@return table<core.AreaStoreID, core.AreaStore.area.include_corners?>
+---@return table<AreaStoreID, AreaStore.area.include_corners?>
 function AreaStore:get_areas_in_area(pos1, pos2, accept_overlap, include_corners, include_data) end
 
 --[[
@@ -215,7 +215,7 @@ Variant of `get_areas_in_area` that includes the area data.
 ---@param accept_overlap boolean
 ---@param include_corners false?
 ---@param include_data true
----@return table<core.AreaStoreID, core.AreaStore.area.include_data?>
+---@return table<AreaStoreID, AreaStore.area.include_data?>
 function AreaStore:get_areas_in_area(pos1, pos2, accept_overlap, include_corners, include_data) end
 
 --[[
@@ -227,7 +227,7 @@ Variant of `get_areas_in_area` that includes the area corners and data.
 ---@param accept_overlap boolean
 ---@param include_corners true
 ---@param include_data true
----@return table<core.AreaStoreID, core.AreaStore.area.include_all?>
+---@return table<AreaStoreID, AreaStore.area.include_all?>
 function AreaStore:get_areas_in_area(pos1, pos2, accept_overlap, include_corners, include_data) end
 
 --[[
@@ -242,8 +242,8 @@ function AreaStore:get_areas_in_area(pos1, pos2, accept_overlap, include_corners
 ---@param corner1 ivector
 ---@param corner2 ivector
 ---@param data string
----@param id core.AreaStoreID?
----@return core.AreaStoreID?
+---@param id AreaStoreID?
+---@return AreaStoreID?
 function AreaStore:insert_area(corner1, corner2, data, id) end
 
 --[[
@@ -260,7 +260,7 @@ function AreaStore:reserve(count) end
 * `remove_area(id)`: removes the area with the given id from the store, returns
   success.
 ]]
----@param id core.AreaStoreID
+---@param id AreaStoreID
 ---@return boolean
 function AreaStore:remove_area(id) end
 
@@ -269,7 +269,7 @@ function AreaStore:remove_area(id) end
   Calling invalidates the cache, so that its elements have to be newly
   generated.
 ]]
----@param params core.AreaStore.cache_params
+---@param params AreaStore.cache_params
 function AreaStore:set_cache_params(params) end
 
 --[[
@@ -284,7 +284,7 @@ function AreaStore:to_string() end
 * `to_file(filename)`: Experimental. Like `to_string()`, but writes the data to
   a file.
 ]]
----@param filename core.Path
+---@param filename Path
 function AreaStore:to_file(filename) end
 
 --[[
@@ -302,7 +302,7 @@ function AreaStore:from_string(str) end
   from a file.
   Returns success and, optionally, an error message.
 ]]
----@param filename core.Path
+---@param filename Path
 ---@return boolean success
 ---@return string? error_message
 function AreaStore:from_file(filename) end

@@ -129,7 +129,7 @@ end
 ---@param item_name string
 ---@param size node_visuals.Size Sprite size
 ---@param node_size? node_visuals.Size Size of 3D node visuals (default: size)
----@return table properties For core.PlayerRef:set_properties
+---@return table properties For PlayerRef:set_properties
 function node_visuals.get_visual_properties(item_name, size, node_size)
     if node_visuals.is_3d_node(item_name) then
         node_size = node_size or size

@@ -6,7 +6,7 @@
     "workspace.checkThirdParty": "Disable",
     "workspace.ignoreDir": ["mods/sbz_ui_mods/support/flow/test.lua"],
     "workspace.library": [
-        "${workspaceFolder}/lua_ls/luanti"
+        "${workspaceFolder}/lua_ls"
     ],
     "runtime.special": {
         "love.filesystem.load": "loadfile"

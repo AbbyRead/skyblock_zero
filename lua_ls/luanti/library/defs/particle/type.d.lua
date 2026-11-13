@@ -8,7 +8,7 @@
 2D vector used by particle spawner properties (v5.6.0+).
 A single number sets both components to that value.
 ]]
----@alias core.ParticleSpawner.vec2
+---@alias ParticleSpawner.vec2
 --- | vec2
 --- | number
 
@@ -18,7 +18,7 @@ A single number sets both components to that value.
 3D vector used by particle spawner properties (v5.6.0+).
 A single number sets all components to that value.
 ]]
----@alias core.ParticleSpawner.vec3
+---@alias ParticleSpawner.vec3
 --- | vector
 --- | number
 
@@ -38,7 +38,7 @@ Maximum value this property can be set to in spawned particles.
 A float range: a table `{min = A, max = B}`, or a plain number for a fixed
 value. Each spawned particle gets a random value within the range.
 ]]
----@alias core.ParticleSpawner.float_range
+---@alias ParticleSpawner.float_range
 --- | _.ParticleSpawner.float_range
 --- | number
 
@@ -64,9 +64,9 @@ favor the maximum end. The curve is exponential and unbounded.
 A vec2 range: a `{min, max, bias?}` table, a single vec2, or a number that
 sets all components.
 ]]
----@alias core.ParticleSpawner.vec2_range
+---@alias ParticleSpawner.vec2_range
 --- | _.ParticleSpawner.vec2_range
---- | core.ParticleSpawner.vec2
+--- | ParticleSpawner.vec2
 
 -- ----------------------- ParticleSpawner.vec3_range ----------------------- --
 
@@ -91,9 +91,9 @@ A vec3 range: a `{min, max, bias?}` table (values picked at random within the
 cubic range), a single vec3 (fixed value), or a number that sets all
 components.
 ]]
----@alias core.ParticleSpawner.vec3_range
+---@alias ParticleSpawner.vec3_range
 --- | _.ParticleSpawner.vec3_range
---- | core.ParticleSpawner.vec3
+--- | ParticleSpawner.vec3
 
 -- -------------------------- ParticleSpawner.tween ------------------------- --
 
@@ -105,7 +105,7 @@ Tween interpolation style.
 * `"pulse"`: linear, first to last, then back to first
 * `"flicker"`: like `"pulse"`, with slight randomization for stutter
 ]]
----@alias core.ParticleSpawner.tween.style
+---@alias ParticleSpawner.tween.style
 --- | "fwd"
 --- | "rev"
 --- | "pulse"
@@ -115,7 +115,7 @@ Tween interpolation style.
 --[[
 Interpolation style. Defaults to `"fwd"`.
 ]]
----@field  style core.ParticleSpawner.tween.style?
+---@field  style ParticleSpawner.tween.style?
 --[[
 Number of times the animation plays over the lifespan.
 Range: [1, 65535].
@@ -136,29 +136,29 @@ tweens (`alpha_tween`, `scale_tween`) use the particle's lifetime.
 Currently only the first and last frames are used; extra frames are accepted
 for forward compatibility.
 ]]
----@class core.ParticleSpawner.tween.float : {[int]:number}, _.ParticleSpawner.tween.__base
+---@class ParticleSpawner.tween.float : {[int]:number}, _.ParticleSpawner.tween.__base
 
 --[[
-Tween of vec2s. See `core.ParticleSpawner.tween.float` for the shared fields
+Tween of vec2s. See `ParticleSpawner.tween.float` for the shared fields
 and frame handling.
 ]]
----@class core.ParticleSpawner.tween.vec2 : {[int]:core.ParticleSpawner.vec2}, _.ParticleSpawner.tween.__base
+---@class ParticleSpawner.tween.vec2 : {[int]:ParticleSpawner.vec2}, _.ParticleSpawner.tween.__base
 
 --[[
-Tween of vec3s. See `core.ParticleSpawner.tween.float` for the shared fields
+Tween of vec3s. See `ParticleSpawner.tween.float` for the shared fields
 and frame handling.
 ]]
----@class core.ParticleSpawner.tween.vec3 : {[int]:core.ParticleSpawner.vec3}, _.ParticleSpawner.tween.__base
+---@class ParticleSpawner.tween.vec3 : {[int]:ParticleSpawner.vec3}, _.ParticleSpawner.tween.__base
 
 --[[
-Tween of float ranges. See `core.ParticleSpawner.tween.float` for the shared
+Tween of float ranges. See `ParticleSpawner.tween.float` for the shared
 fields and frame handling.
 ]]
----@class core.ParticleSpawner.tween.float_range : {[int]:core.ParticleSpawner.float_range},  _.ParticleSpawner.tween.__base
+---@class ParticleSpawner.tween.float_range : {[int]:ParticleSpawner.float_range},  _.ParticleSpawner.tween.__base
 
 --[[
 Tween of vec3 ranges. Frames may be mixed, e.g. a number followed by a range.
-See `core.ParticleSpawner.tween.float` for the shared fields and frame
+See `ParticleSpawner.tween.float` for the shared fields and frame
 handling.
 ]]
----@class core.ParticleSpawner.tween.vec3_range : {[int]:core.ParticleSpawner.vec3_range}, _.ParticleSpawner.tween.__base
+---@class ParticleSpawner.tween.vec3_range : {[int]:ParticleSpawner.vec3_range}, _.ParticleSpawner.tween.__base

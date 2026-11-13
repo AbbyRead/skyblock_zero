@@ -56,7 +56,7 @@ Read [Other practices in
   - Requirements below are loose, but consider using `@see` to defer information to the primary sources.
   - It may be up to 32 lines long and at most 80 characters long, not including the brackets.
   - Do not include examples in annotations if it is too long (>8 lines). Use `@see`\
-    e.g. `core.LSystemTreeDef` has a 15 line example, thusly it is excluded.
+    e.g. `LSystemTreeDef` has a 15 line example, thusly it is excluded.
   - You can decide to either copy paste from the primary sources or derives a more concise wording. This library definition is intended to be helpful for experienced developers.
     - Don't be overtly spoonfeeding or hand-holding.
     - You should write things that would be important to consider.
@@ -88,7 +88,7 @@ Another way of checking whether your annotation is correct is to try it out with
 ## Looking up the implementation and use of a symbol
 Sometimes, the primary sources does not really document the API very well leading to confusion, or that you felt that the primary sources missed something. You will need to search through Luanti's source code for mentions of that symbol. You may use `find`, `grep`, `fzf`, your built-in editor project-wide search, LSP symbols search, etc to ease the work. You'll become more familiar with the codebase as you do this more often, so don't get discouraged!
 
-**EXAMPLE** Let's say you vaguely remember seeing shaped craft recipes passed to `core.register_craft(recipe)` accepting `core.ItemStack`s. Here are some searches you could try to check its implementation:
+**EXAMPLE** Let's say you vaguely remember seeing shaped craft recipes passed to `core.register_craft(recipe)` accepting `ItemStack`s. Here are some searches you could try to check its implementation:
 - `^//.*register_craft` regex in C++ source code files
 - `"registered_craft"` regex in C++ source code files
 - `function.*register_craft` regex in Lua files under `builtin/*`

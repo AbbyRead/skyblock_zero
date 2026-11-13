@@ -1,10 +1,10 @@
 ---@meta input
 
 ---Called when an element is used. Return `true` to redraw the form.
----@alias flow.EventCallback fun(player: core.PlayerRef, ctx: flow.Context): boolean?
+---@alias flow.EventCallback fun(player: PlayerRef, ctx: flow.Context): boolean?
 
 ---Called when the client closes the form. Must not return anything.
----@alias flow.QuitCallback fun(player: core.PlayerRef, ctx: flow.Context)
+---@alias flow.QuitCallback fun(player: PlayerRef, ctx: flow.Context)
 
 ---@class flow.NodeBase
 ---@field on_event? flow.EventCallback Called when the element is clicked or submitted.

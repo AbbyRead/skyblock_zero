@@ -13,7 +13,7 @@ registered scripts (not all mods!) are run during initialization of the mapgen
 environment. After that only callbacks happen. The mapgen env does not have a
 global step or timer.
 ]]
----@param path core.Path
+---@param path Path
 function core.register_mapgen_script(path) end
 
 --[[
@@ -92,7 +92,7 @@ chunk but before it is written to the map.
   the block position (using integer coordinates in the range [-2048, 2047])
   and the world seed ([u64]) in a mapgen-specific way.
 ]]
----@alias mapgen.fn.on_generated fun(vmanip:core.VoxelManip, minp:ivec, maxp:ivec, blockseed:int)
+---@alias mapgen.fn.on_generated fun(vmanip:VoxelManip, minp:ivec, maxp:ivec, blockseed:int)
 
 --[[
 * `core.register_on_generated(function(vmanip, minp, maxp, blockseed))`
@@ -116,6 +116,6 @@ function mapgen.register_on_generated(f) end
       was called with the same user-defined ID before.
 ]]
 ---@param id string
----@param data core.Serializable
+---@param data Serializable
 ---@return true?
 function mapgen.save_gen_notify(id, data) end

@@ -8,7 +8,7 @@
 * `core.get_connected_players()`: returns list of `ObjectRefs`
 ]]
 ---@nodiscard
----@return core.PlayerRef[]
+---@return PlayerRef[]
 function core.get_connected_players() end
 
 --[[
@@ -44,7 +44,7 @@ function core.is_valid_player_name(name) end
     * `hud_definition`: definition to replace builtin definition
 ]]
 ---@param name "breath"|"health"|"minimap"|"hotbar"
----@param hud_definition core.HUDDef
+---@param hud_definition HUDDef
 function core.hud_replace_builtin(name, hud_definition) end
 
 -- -------------------------------------------------------------------------- --
@@ -92,7 +92,7 @@ function core.send_leave_message(player_name, timed_out) end
 Numeric encoding of a node position (16+16+16 = 48 bit), see
 `core.hash_node_position`. Also used for mapblock position hashes.
 ]]
----@alias core.PosHash int
+---@alias PosHash int
 
 --[[
 * `core.hash_node_position(pos)`: returns a 48-bit integer
@@ -102,7 +102,7 @@ Numeric encoding of a node position (16+16+16 = 48 bit), see
 ]]
 ---@nodiscard
 ---@param pos ivector
----@return core.PosHash
+---@return PosHash
 function core.hash_node_position(pos) end
 
 --[[
@@ -110,7 +110,7 @@ function core.hash_node_position(pos) end
     * Inverse transform of `core.hash_node_position`
 ]]
 ---@nodiscard
----@param hash core.PosHash
+---@param hash PosHash
 ---@return ivec
 function core.get_position_from_hash(hash) end
 
@@ -125,7 +125,7 @@ function core.get_position_from_hash(hash) end
       id is created, with that name.
 ]]
 ---@nodiscard
----@param name core.Node.name
+---@param name Node.name
 ---@return int
 function core.raillike_group(name) end
 
@@ -136,8 +136,8 @@ function core.raillike_group(name) end
     * Gets the internal content ID of `name`
 ]]
 ---@nodiscard
----@param name core.Node.name
----@return core.ContentID
+---@param name Node.name
+---@return ContentID
 function core.get_content_id(name) end
 
 --[[
@@ -145,8 +145,8 @@ function core.get_content_id(name) end
     * Gets the name of the content with that content ID
 ]]
 ---@nodiscard
----@param content_id core.ContentID
----@return core.Node.name
+---@param content_id ContentID
+---@return Node.name
 function core.get_name_from_content_id(content_id) end
 
 -- ------------------------------ serialization ----------------------------- --
@@ -165,7 +165,7 @@ function core.get_name_from_content_id(content_id) end
 ---@param string string
 ---@param nullvalue any?
 ---@param return_error false?
----@return core.Serializable?
+---@return Serializable?
 function core.parse_json(string, nullvalue, return_error) end
 
 --[[
@@ -182,7 +182,7 @@ function core.parse_json(string, nullvalue, return_error) end
 ---@param string string
 ---@param nullvalue any?
 ---@param return_error true
----@return core.Serializable?, string?
+---@return Serializable?, string?
 function core.parse_json(string, nullvalue, return_error) end
 
 --[[
@@ -202,7 +202,7 @@ function core.parse_json(string, nullvalue, return_error) end
       returns `'[10, {"a": false}]'`
 ]]
 ---@nodiscard
----@param data core.Serializable
+---@param data Serializable
 ---@param styled boolean?
 ---@return string
 function core.write_json(data, styled) end
@@ -216,7 +216,7 @@ function core.write_json(data, styled) end
     * Example: `serialize({foo="bar"})`, returns `'return { ["foo"] = "bar" }'`
 ]]
 ---@nodiscard
----@param table core.Serializable
+---@param table Serializable
 ---@return string
 function core.serialize(table) end
 
@@ -244,7 +244,7 @@ function core.serialize(table) end
 ---@nodiscard
 ---@param string string
 ---@param safe boolean?
----@return core.Serializable
+---@return Serializable
 function core.deserialize(string, safe) end
 
 -- ------------------------------- compression ------------------------------ --
@@ -317,7 +317,7 @@ function core.decompress(compressed_data, method) end
 ---@param green int
 ---@param blue int
 ---@param alpha int?
----@return core.ColorString
+---@return ColorString
 function core.rgba(red, green, blue, alpha) end
 
 -- -------------------------------- encoding -------------------------------- --
@@ -421,7 +421,7 @@ Extra tweaks to the placement code of `core.rotate_and_place`.
 The first four options are mutually exclusive; the last in the list takes
 precedence over the first.
 ]]
----@class core.RotateAndPlace.orient_flags
+---@class RotateAndPlace.orient_flags
 --[[
 If true, place wall-orientation on the ground and ground-orientation on the wall.
 ]]
@@ -464,13 +464,13 @@ If true, forcefully reset the facedir to north when placing on the floor or ceil
     * `prevent_after_place` is directly passed to `core.item_place_node`
     * Returns the new itemstack after placement
 ]]
----@param itemstack core.ItemStack
----@param placer core.ObjectRef?
----@param pointed_thing core.PointedThing
+---@param itemstack ItemStack
+---@param placer ObjectRef?
+---@param pointed_thing PointedThing
 ---@param infinitestacks boolean?
----@param orient_flags core.RotateAndPlace.orient_flags?
+---@param orient_flags RotateAndPlace.orient_flags?
 ---@param prevent_after_place boolean?
----@return core.ItemStack
+---@return ItemStack
 function core.rotate_and_place(itemstack, placer, pointed_thing, infinitestacks, orient_flags, prevent_after_place) end
 
 --[[
@@ -479,9 +479,9 @@ function core.rotate_and_place(itemstack, placer, pointed_thing, infinitestacks,
       of the creative mode setting, checks for "sneak" to set the `invert_wall`
       parameter and `prevent_after_place` set to `true`
 ]]
----@param itemstack core.ItemStack
----@param placer core.ObjectRef
----@param pointed_thing core.PointedThing
+---@param itemstack ItemStack
+---@param placer ObjectRef
+---@param pointed_thing PointedThing
 function core.rotate_node(itemstack, placer, pointed_thing) end
 
 --[[
@@ -495,10 +495,10 @@ function core.rotate_node(itemstack, placer, pointed_thing) end
       change knockback behavior.
 ]]
 ---@nodiscard
----@param player core.PlayerRef
----@param hitter core.ObjectRef
+---@param player PlayerRef
+---@param hitter ObjectRef
 ---@param time_from_last_punch number
----@param tool_capabilities core.ToolCapabilities
+---@param tool_capabilities ToolCapabilities
 ---@param dir vector
 ---@param distance number
 ---@param damage int

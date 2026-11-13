@@ -21,24 +21,24 @@ After registration of a node, its Content ID will remain the same throughout
 execution of the mod.
 Note that the node being queried needs to have already been been registered.
 ]]
----@alias core.ContentID int
+---@alias ContentID int
 
 --[[
 Content ID of "unknown" nodes.
 ]]
----@type core.ContentID
+---@type ContentID
 core.CONTENT_UNKNOWN = 125
 
 --[[
 Content ID of "air" nodes.
 ]]
----@type core.ContentID
+---@type ContentID
 core.CONTENT_AIR = 126
 
 --[[
 Content ID of "ignore" nodes.
 ]]
----@type core.ContentID
+---@type ContentID
 core.CONTENT_IGNORE = 127
 
 -- ---------------------------- VoxelManip.light ---------------------------- --
@@ -46,19 +46,19 @@ core.CONTENT_IGNORE = 127
 --[[
 Uniform lighting value for `VoxelManip:set_lighting`: `{day=<0...15>, night=<0...15>}`.
 ]]
----@class core.VoxelManip.light
+---@class VoxelManip.light
 local VoxelManipLight = {}
 
 --[[
 Day light value, `0` to `15`.
 ]]
----@type core.Light.part
+---@type Light.part
 VoxelManipLight.day = nil
 
 --[[
 Night light value, `0` to `15`.
 ]]
----@type core.Light.part
+---@type Light.part
 VoxelManipLight.night = nil
 
 -- ------------------------------- constructor ------------------------------ --
@@ -74,7 +74,7 @@ VoxelManipLight.night = nil
 ---@nodiscard
 ---@param p1 ivector?
 ---@param p2 ivector?
----@return core.VoxelManip
+---@return VoxelManip
 function VoxelManip(p1, p2) end
 
 --[[
@@ -85,7 +85,7 @@ function VoxelManip(p1, p2) end
 ---@nodiscard
 ---@param p1 ivector?
 ---@param p2 ivector?
----@return core.VoxelManip
+---@return VoxelManip
 function core.get_voxel_manip(p1, p2) end
 
 -- ------------------------------- VoxelManip ------------------------------- --
@@ -176,7 +176,7 @@ retrieved with `core.get_mapgen_object("voxelmanip")`.
   table as the `buffer` parameter of `get_data()` to avoid allocating a new
   table each call.
 ]]
----@class core.VoxelManip
+---@class VoxelManip
 local VoxelManip = {}
 
 --[[
@@ -206,7 +206,7 @@ function VoxelManip:read_from_map(p1, p2) end
 ---@nodiscard
 ---@param p1 ivector
 ---@param p2 ivector
----@param node core.Node.set?
+---@param node Node.set?
 ---@return ivec pmin
 ---@return ivec pmax
 function VoxelManip:initialize(p1, p2, node) end
@@ -231,7 +231,7 @@ function VoxelManip:write_to_map(light) end
 ]]
 ---@nodiscard
 ---@param pos ivector
----@return core.Node.get
+---@return Node.get
 function VoxelManip:get_node_at(pos) end
 
 --[[
@@ -239,7 +239,7 @@ function VoxelManip:get_node_at(pos) end
   that position.
 ]]
 ---@param pos ivector
----@param node core.Node.set
+---@param node Node.set
 function VoxelManip:set_node_at(pos, node) end
 
 --[[
@@ -249,7 +249,7 @@ function VoxelManip:set_node_at(pos, node) end
     * if the param `buffer` is present, this table will be used to store the
       result instead.
 ]]
----@param data core.ContentID[]
+---@param data ContentID[]
 ---@return nil
 function VoxelManip:get_data(data) end
 
@@ -259,13 +259,13 @@ function VoxelManip:get_data(data) end
     * Passing a `buffer` avoids allocating a new table.
 ]]
 ---@nodiscard
----@return core.ContentID[] data
+---@return ContentID[] data
 function VoxelManip:get_data() end
 
 --[[
 * `set_data(data)`: Sets the data contents of the `VoxelManip` object
 ]]
----@param data core.ContentID[]
+---@param data ContentID[]
 ---@return nil
 function VoxelManip:set_data(data) end
 
@@ -284,7 +284,7 @@ function VoxelManip:update_map() end
     * (`p1`, `p2`) is the area in which lighting is set, defaults to the whole
       area if left out.
 ]]
----@param light core.VoxelManip.light
+---@param light VoxelManip.light
 ---@param p1 ivector?
 ---@param p2 ivector?
 function VoxelManip:set_lighting(light, p1, p2) end
@@ -300,7 +300,7 @@ function VoxelManip:set_lighting(light, p1, p2) end
     * If the param `buffer` is present, this table will be used to store the
       result instead.
 ]]
----@param buffer core.Light[]
+---@param buffer Light[]
 ---@return nil
 function VoxelManip:get_light_data(buffer) end
 
@@ -316,7 +316,7 @@ function VoxelManip:get_light_data(buffer) end
       result instead.
 ]]
 ---@nodiscard
----@return core.Light[] light_data
+---@return Light[] light_data
 function VoxelManip:get_light_data() end
 
 --[[
@@ -324,7 +324,7 @@ function VoxelManip:get_light_data() end
   in the `VoxelManip`.
     * expects lighting data in the same format that `get_light_data()` returns
 ]]
----@param light_data core.Light[]
+---@param light_data Light[]
 function VoxelManip:set_light_data(light_data) end
 
 --[[
@@ -335,7 +335,7 @@ function VoxelManip:set_light_data(light_data) end
     * If the param `buffer` is present, this table will be used to store the
       result instead.
 ]]
----@param buffer core.Param2[]
+---@param buffer Param2[]
 ---@return nil
 function VoxelManip:get_param2_data(buffer) end
 
@@ -346,14 +346,14 @@ function VoxelManip:get_param2_data(buffer) end
       `255`.
 ]]
 ---@nodiscard
----@return core.Param2[] param2_data
+---@return Param2[] param2_data
 function VoxelManip:get_param2_data() end
 
 --[[
 * `set_param2_data(param2_data)`: Sets the `param2` contents of each node in
   the `VoxelManip`.
 ]]
----@param param2_data core.Param2[]
+---@param param2_data Param2[]
 function VoxelManip:set_param2_data(param2_data) end
 
 --[[

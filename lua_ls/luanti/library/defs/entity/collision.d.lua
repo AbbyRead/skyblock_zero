@@ -30,7 +30,7 @@ Collision with a node. `collisions` does not contain data of unloaded
 mapblock collisions or collisions where the velocity changes are negligibly
 small.
 ]]
----@class core.Entity.collision.node : _.Entity.collision.__base
+---@class Entity.collision.node : _.Entity.collision.__base
 --[[
 Collision type.
 ]]
@@ -47,7 +47,7 @@ Collision with an object. `collisions` does not contain data of unloaded
 mapblock collisions or collisions where the velocity changes are negligibly
 small.
 ]]
----@class core.Entity.collision.object : _.Entity.collision.__base
+---@class Entity.collision.object : _.Entity.collision.__base
 --[[
 Collision type.
 ]]
@@ -55,13 +55,13 @@ Collision type.
 --[[
 Object that was collided with.
 ]]
----@field  object core.ObjectRef
+---@field  object ObjectRef
 
 -- ---------------------------- Entity.collision ---------------------------- --
 
 --[[
 Collision info entry of `moveresult.collisions`: with a node or an object.
 ]]
----@alias core.Entity.collision
---- | core.Entity.collision.node
---- | core.Entity.collision.object
+---@alias Entity.collision
+--- | Entity.collision.node
+--- | Entity.collision.object

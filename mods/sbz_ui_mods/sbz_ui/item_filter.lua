@@ -39,7 +39,7 @@ end
 -- Groups hidden by the `hide_groups_ifempty` setting, mapped to the one category that still shows them
 sbz_ui.hidden_group_home = { sub_block = "sub_blocks" }
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@param filter string
 ---@return string[] filtered_items
@@ -208,7 +208,7 @@ local function build_filtered_items(player, ctx, filter)
     return filtered_items
 end
 
----@param player core.PlayerRef
+---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@param filter string
 local function apply_filter(player, ctx, filter)

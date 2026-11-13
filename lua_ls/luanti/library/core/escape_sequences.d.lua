@@ -8,7 +8,7 @@ The escape sequence sets the text color to color
 (Unofficial note: this is mostly for formspec UI elements)
 ]]
 ---@nodiscard
----@param color core.ColorString
+---@param color ColorString
 ---@return string
 function core.get_color_escape_sequence(color) end
 
@@ -17,7 +17,7 @@ Equivalent to: core.get_color_escape_sequence(color) .. message .. core.get_colo
 (Unofficial note: this is mostly for formspec UI elements)
 ]]
 ---@nodiscard
----@param color core.ColorString
+---@param color ColorString
 ---@param message string
 ---@return string
 function core.colorize(color, message) end
@@ -26,7 +26,7 @@ function core.colorize(color, message) end
 The escape sequence sets the background of the whole text element to color. Only defined for item descriptions and tooltips.
 ]]
 ---@nodiscard
----@param color core.ColorString
+---@param color ColorString
 ---@return string
 function core.get_background_escape_sequence(color) end
 

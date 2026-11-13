@@ -260,7 +260,7 @@ local TEXT_W, TEXT_H = 3.5, 5
 
 -- todo: bars for what is protected against, and
 sbz_ui.register_page("sbz_armor", {
-    ---@param player core.PlayerRef
+    ---@param player PlayerRef
     build = function(player)
         local protections = {}
         local player_armor = player:get_armor_groups()

@@ -10,8 +10,8 @@ Also accepts the table returned by `PlayerRef:get_moon`.
 Note: for legacy reasons, the sun is bigger than the moon by a factor of about
 `1.57` for equal `scale` values.
 ]]
----@alias core.PlayerMoonParameters.set
---- | core.PlayerMoonParameters.get
+---@alias PlayerMoonParameters.set
+--- | PlayerMoonParameters.get
 --- | _.PlayerMoonParameters.set
 
 ---@class _.PlayerMoonParameters.set
@@ -27,12 +27,12 @@ The texture appears non-rotated at sunrise / moonset and rotated 180 degrees
 hence rotated by 180 degrees; use the `^[transformR180` texture modifier to
 achieve the same orientation.
 ]]
----@field texture core.Texture?
+---@field texture Texture?
 --[[
 A 512x1 texture containing the tonemap for the moon.
 Default `"moon_tonemap.png"`.
 ]]
----@field tonemap core.Texture?
+---@field tonemap Texture?
 --[[
 Overall size of the moon. Default `1`.
 ]]
@@ -42,7 +42,7 @@ Overall size of the moon. Default `1`.
 Current moon parameters, as returned by `PlayerRef:get_moon`.
 Same fields as the table accepted by `set_moon`.
 ]]
----@class core.PlayerMoonParameters.get
+---@class PlayerMoonParameters.get
 --[[
 Whether the moon is visible.
 ]]
@@ -50,11 +50,11 @@ Whether the moon is visible.
 --[[
 Moon texture. `""` means the mesh moon is used.
 ]]
----@field texture core.Texture
+---@field texture Texture
 --[[
 A 512x1 texture containing the tonemap for the moon.
 ]]
----@field tonemap core.Texture
+---@field tonemap Texture
 --[[
 Overall size of the moon.
 ]]
@@ -62,16 +62,16 @@ Overall size of the moon.
 
 -- ---------------------------- PlayerRef methods --------------------------- --
 
----@class core.PlayerRef
+---@class PlayerRef
 local PlayerRef
 
 --[[
 * `set_moon(moon_parameters)`:
     * Passing no arguments resets the moon to its default values.
     * `moon_parameters` is a table with the following optional fields:
-      see `core.PlayerMoonParameters.set`.
+      see `PlayerMoonParameters.set`.
 ]]
----@param moon_parameters core.PlayerMoonParameters.set?
+---@param moon_parameters PlayerMoonParameters.set?
 function PlayerRef:set_moon(moon_parameters) end
 
 --[[
@@ -79,5 +79,5 @@ function PlayerRef:set_moon(moon_parameters) end
     `set_moon`.
 ]]
 ---@nodiscard
----@return core.PlayerMoonParameters.get moon_parameters
+---@return PlayerMoonParameters.get moon_parameters
 function PlayerRef:get_moon() end

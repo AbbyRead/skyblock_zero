@@ -19,7 +19,7 @@ checking whether a mod is enabled.
 ]]
 ---@nodiscard
 ---@param modname string
----@return core.Path?
+---@return Path?
 function core.get_modpath(modname) end
 
 --[[
@@ -39,7 +39,7 @@ Returns the world directory, e.g. `"/home/user/.minetest/world"`.
 Useful for storing custom data.
 ]]
 ---@nodiscard
----@return core.Path
+---@return Path
 function core.get_worldpath() end
 
 --[[
@@ -63,7 +63,7 @@ function core.is_singleplayer() end
 Creates the directory `path`, creating parent directories if they do not exist.
 Returns true on success.
 ]]
----@param path core.Path
+---@param path Path
 ---@return boolean success
 function core.mkdir(path) end
 
@@ -71,7 +71,7 @@ function core.mkdir(path) end
 Removes the directory `path`. If `recursive` is true, removes it recursively;
 otherwise only removes it if empty. Returns true on success.
 ]]
----@param path core.Path
+---@param path Path
 ---@param recursive boolean?
 ---@return boolean success
 function core.rmdir(path, recursive) end
@@ -80,8 +80,8 @@ function core.rmdir(path, recursive) end
 Copies the directory `source` to `destination`. Existing files in
 `destination` are overwritten. Returns true on success.
 ]]
----@param source core.Path
----@param destination core.Path
+---@param source Path
+---@param destination Path
 ---@return boolean success
 function core.cpdir(source, destination) end
 
@@ -89,8 +89,8 @@ function core.cpdir(source, destination) end
 Moves the directory `source` to `destination`. Fails if `destination` is a
 non-empty directory. Returns true on success.
 ]]
----@param source core.Path
----@param destination core.Path
+---@param source Path
+---@param destination Path
 ---@return boolean success
 function core.mvdir(source, destination) end
 
@@ -104,7 +104,7 @@ function core.mvdir(source, destination) end
 ---@nodiscard
 ---@param path string
 ---@param is_dir nil|true|false
----@return core.Path[]
+---@return Path[]
 function core.get_dir_list(path, is_dir) end
 
 --[[
@@ -113,7 +113,7 @@ function core.get_dir_list(path, is_dir) end
       way. Use this instead of below code when writing e.g. database files:
       `local f = io.open(path, "wb"); f:write(content); f:close()`
 ]]
----@param path core.Path
+---@param path Path
 ---@param content string
 ---@return boolean success
 function core.safe_file_write(path, content) end
@@ -149,15 +149,15 @@ Converts a ColorSpec to a ColorString (basically hex). Returns nil if the ColorS
 invalid.
 ]]
 ---@nodiscard
----@param colorspec core.ColorSpec
----@return core.ColorString?
+---@param colorspec ColorSpec
+---@return ColorString?
 function core.colorspec_to_colorstring(colorspec) end
 
 --[[
 Converts a ColorSpec to a raw string of four bytes in RGBA layout.
 ]]
 ---@nodiscard
----@param colorspec core.ColorSpec
+---@param colorspec ColorSpec
 ---@return string? bytes Four bytes (RGBA); nil if the colorspec is invalid.
 function core.colorspec_to_bytes(colorspec) end
 
@@ -166,8 +166,8 @@ Converts a ColorSpec into RGBA table form. Returns nil if invalid. Can be used t
 ColorStrings.
 ]]
 ---@nodiscard
----@param colorspec core.ColorSpec
----@return core.ColorSpec.tablefmt.full? rgba nil if the ColorSpec is invalid
+---@param colorspec ColorSpec
+---@return ColorSpec.tablefmt.full? rgba nil if the ColorSpec is invalid
 function core.colorspec_to_table(colorspec) end
 
 -- ---------------------------------- misc ---------------------------------- --
@@ -202,7 +202,7 @@ Unofficial note: you can do "[png:"..core.encode_base64(core.encode_png(...)) to
 ---@nodiscard
 ---@param width int
 ---@param height int
----@param data string|core.ColorSpec[]
+---@param data string|ColorSpec[]
 ---@param compression int?
 ---@return string
 function core.encode_png(width, height, data, compression) end

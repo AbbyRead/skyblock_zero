@@ -7,7 +7,7 @@
 Input part of a shapeless recipe: a list of at least 1 input item. Items can
 be item names or groups (see "Groups in crafting recipes").
 ]]
----@class core.CraftingRecipeDef.shapeless.input
+---@class CraftingRecipeDef.shapeless.input
 --[[
 * `type = "shapeless"`: Mandatory
 ]]
@@ -15,7 +15,7 @@ be item names or groups (see "Groups in crafting recipes").
 --[[
 * `recipe`: List of item names
 ]]
----@field recipe core.Item.namelike[]
+---@field recipe Item.namelike[]
 --[[
 * `replacements`: (optional) Allows you to replace input items with some other items
       when something is crafted
@@ -34,7 +34,7 @@ be item names or groups (see "Groups in crafting recipes").
         * Player inventory, if input stack size was larger
         * Drops as item entity, if it fits neither in craft grid or inventory
 ]]
----@field replacements [core.Item.namelike, core.Item.name][]?
+---@field replacements [Item.namelike, Item.name][]?
 
 --[[
 ### Shapeless
@@ -45,4 +45,4 @@ of input items does not matter.
 In order to craft the recipe, the players' crafting grid must have matching or
 larger *count* of slots. The grid dimensions do not matter.
 ]]
----@class core.CraftingRecipeDef.shapeless : core.CraftingRecipeDef.shapeless.input, core.CraftingRecipeDef.output
+---@class CraftingRecipeDef.shapeless : CraftingRecipeDef.shapeless.input, CraftingRecipeDef.output

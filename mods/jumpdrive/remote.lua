@@ -43,7 +43,7 @@ local function parse_pos(serialized)
     end
 end
 
----@param item_meta core.ItemStackMetaRef
+---@param item_meta ItemStackMetaRef
 ---@param player_name string
 ---@return vector? linked Position of the linked jumpdrive or fleet controller
 local function get_linked_pos(item_meta, player_name)
@@ -286,7 +286,7 @@ core.register_tool("jumpdrive:remote", {
     inventory_image = "jumpdrive_remote.png",
     stack_max = 1,
 
-    ---@param user core.PlayerRef
+    ---@param user PlayerRef
     on_use = function(itemstack, user, pointed_thing)
         local control = user:get_player_control()
 

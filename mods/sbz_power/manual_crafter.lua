@@ -53,7 +53,7 @@ end
 -- aux1+punch -- craft 10
 -- punch - craft 1
 -- Do not use to implement some sort of autocrafter this may perform badly at scale
----@param user core.PlayerRef
+---@param user PlayerRef
 local function craft(user, meta)
     local control = user:get_player_control()
     local craft_amount = 1

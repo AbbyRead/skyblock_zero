@@ -1,7 +1,7 @@
 ---@meta
 
 ---Display entity attached to a shop node.
----@class smartshop.Entity: core.Entity
+---@class smartshop.Entity: Entity
 ---@field pos? vector Shop node position. Set before calling `api.get_entity`.
 ---@field index? integer Slot index.
 ---@field item? string Displayed item name.

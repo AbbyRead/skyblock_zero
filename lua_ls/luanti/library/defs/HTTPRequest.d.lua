@@ -5,7 +5,7 @@
 --[[
 HTTP method for a request. Defaults to `"GET"`.
 ]]
----@alias core.HTTPRequestDef.method
+---@alias HTTPRequestDef.method
 --- | "GET"
 --- | "HEAD"
 --- | "POST"
@@ -18,7 +18,7 @@ HTTP method for a request. Defaults to `"GET"`.
 
 Used by `HTTPApiTable.fetch` and `HTTPApiTable.fetch_async`.
 ]]
----@class core.HTTPRequestDef
+---@class HTTPRequestDef
 --[[
 URL to request, e.g. `"https://example.org"`.
 ]]
@@ -30,7 +30,7 @@ Timeout for request to be completed in seconds. Default depends on engine settin
 --[[
 The http method to use. Defaults to "GET".
 ]]
----@field  method core.HTTPRequestDef.method?
+---@field  method HTTPRequestDef.method?
 --[[
 Data for the POST, PUT, PATCH or DELETE request.
 Accepts both a string and a table. If a table is specified, encodes

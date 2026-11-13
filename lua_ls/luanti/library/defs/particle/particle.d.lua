@@ -8,7 +8,7 @@
 --[[
 Particle definition used by `core.add_particle`.
 ]]
----@class core.ParticleDef.regular
+---@class ParticleDef.regular
 --[[
 Spawn position.
 ]]
@@ -59,7 +59,7 @@ following section, but due to a bug this did not take effect
 v5.9.0 and later: fixes the bug.
 Note: "texture.animation" is ignored here. Use "animation" below instead.
 ]]
----@field  texture core.ParticleTexture?
+---@field  texture ParticleTexture?
 --[[
 Optional, if specified spawns particle only on the player's client.
 `exclude_player` is not supported here; use a single-use particlespawner
@@ -69,7 +69,7 @@ if needed.
 --[[
 Optional, specifies how to animate the particle texture
 ]]
----@field  animation core.TileAnimationDef?
+---@field  animation TileAnimationDef?
 --[[
 Optional, specify particle self-luminescence in darkness.
 Integer in range [0, 14].
@@ -84,25 +84,25 @@ number are not supported.
 --[[
 v5.6.0 and later: Optional jitter range, consult the following section
 ]]
----@field  jitter core.ParticleSpawner.vec3_range?
+---@field  jitter ParticleSpawner.vec3_range?
 --[[
 v5.6.0 and later: Optional bounce range, consult the following section
 ]]
----@field  bounce core.ParticleSpawner.vec3_range?
+---@field  bounce ParticleSpawner.vec3_range?
 
 -- ---------------------------- ParticleDef.node ---------------------------- --
 
 --[[
 Particle with the appearance of node dig particles. Inherits all fields of
-`core.ParticleDef.regular`.
+`ParticleDef.regular`.
 ]]
----@class core.ParticleDef.node : core.ParticleDef.regular
+---@class ParticleDef.node : ParticleDef.regular
 --[[
 Optional, if specified the particle will have the same appearance as
 node dig particles for the given node.
 `texture` and `animation` will be ignored if this is set.
 ]]
----@field  node core.Node.set?
+---@field  node Node.set?
 --[[
 Optional, only valid in combination with `node`
 If set to a valid integer in range [1, 6], specifies the tile from which the
@@ -117,6 +117,6 @@ Otherwise, the default behavior is used. (currently: any random tile)
 Particle definition used by `core.add_particle`: either a regular particle or
 one that looks like node dig particles (`node` set).
 ]]
----@alias core.ParticleDef
---- | core.ParticleDef.regular
---- | core.ParticleDef.node
+---@alias ParticleDef
+--- | ParticleDef.regular
+--- | ParticleDef.node

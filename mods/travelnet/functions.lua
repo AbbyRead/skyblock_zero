@@ -355,7 +355,7 @@ function travelnet.edit_elevator(pos, fields, meta, player_name)
 end
 
 ---@param pos vector
----@param player core.ObjectRef?
+---@param player ObjectRef?
 ---@param description string Node kind, for messages ("travelnet box", "elevator").
 ---@return boolean
 travelnet.can_dig = function(pos, player, description)

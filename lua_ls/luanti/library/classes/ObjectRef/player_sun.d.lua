@@ -10,8 +10,8 @@ Also accepts the table returned by `PlayerRef:get_sun`.
 Note: for legacy reasons, the sun is bigger than the moon by a factor of about
 `1.57` for equal `scale` values.
 ]]
----@alias core.PlayerSunParameters.set
---- | core.PlayerSunParameters.get
+---@alias PlayerSunParameters.set
+--- | PlayerSunParameters.get
 --- | _.PlayerSunParameters.set
 
 ---@class _.PlayerSunParameters.set
@@ -25,16 +25,16 @@ Default `"sun.png"`, if it exists.
 The texture appears non-rotated at sunrise and rotated 180 degrees (upside
 down) at sunset.
 ]]
----@field texture core.Texture?
+---@field texture Texture?
 --[[
 A 512x1 texture containing the tonemap for the sun.
 Default `"sun_tonemap.png"`.
 ]]
----@field tonemap core.Texture?
+---@field tonemap Texture?
 --[[
 A regular texture for the sunrise texture. Default `"sunrisebg.png"`.
 ]]
----@field sunrise core.Texture?
+---@field sunrise Texture?
 --[[
 Whether the sunrise texture is visible. Default `true`.
 ]]
@@ -48,7 +48,7 @@ Overall size of the sun. Default `1`.
 Current sun parameters, as returned by `PlayerRef:get_sun`.
 Same fields as the table accepted by `set_sun`.
 ]]
----@class core.PlayerSunParameters.get
+---@class PlayerSunParameters.get
 --[[
 Whether the sun is visible.
 ]]
@@ -56,15 +56,15 @@ Whether the sun is visible.
 --[[
 Sun texture. `""` means the mesh sun is used.
 ]]
----@field texture core.Texture
+---@field texture Texture
 --[[
 A 512x1 texture containing the tonemap for the sun.
 ]]
----@field tonemap core.Texture
+---@field tonemap Texture
 --[[
 Sunrise texture.
 ]]
----@field sunrise core.Texture
+---@field sunrise Texture
 --[[
 Whether the sunrise texture is visible.
 ]]
@@ -76,16 +76,16 @@ Overall size of the sun.
 
 -- ---------------------------- PlayerRef methods --------------------------- --
 
----@class core.PlayerRef
+---@class PlayerRef
 local PlayerRef
 
 --[[
 * `set_sun(sun_parameters)`:
     * Passing no arguments resets the sun to its default values.
     * `sun_parameters` is a table with the following optional fields:
-      see `core.PlayerSunParameters.set`.
+      see `PlayerSunParameters.set`.
 ]]
----@param sun_parameters core.PlayerSunParameters.set?
+---@param sun_parameters PlayerSunParameters.set?
 function PlayerRef:set_sun(sun_parameters) end
 
 --[[
@@ -93,5 +93,5 @@ function PlayerRef:set_sun(sun_parameters) end
     `set_sun`.
 ]]
 ---@nodiscard
----@return core.PlayerSunParameters.get sun_parameters
+---@return PlayerSunParameters.get sun_parameters
 function PlayerRef:get_sun() end

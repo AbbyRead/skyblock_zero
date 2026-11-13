@@ -10,7 +10,7 @@ Override value for the `pointable` property of a node or object:
 * `false`: not pointable
 * `"blocking"`: not pointable, but blocks the pointing ray
 ]]
----@alias core.ItemDef.pointabilities.value
+---@alias ItemDef.pointabilities.value
 --- | boolean
 --- | "blocking"
 
@@ -31,24 +31,24 @@ If multiple fields fit, the following priority order is applied:
 Also accepted by `core.raycast` and `Raycast` (`pointabilities` argument).
 Available since 5.9.0 (see `core.features.item_specific_pointabilities`).
 ]]
----@class core.ItemDef.pointabilities
+---@class ItemDef.pointabilities
 --[[
 Overrides for nodes, indexed by node name or `"group:<name>"`.
 E.g. `["default:stone"] = "blocking"`, `["group:leaves"] = false`.
 ]]
----@field nodes table<core.Node.namelike, core.ItemDef.pointabilities.value>?
+---@field nodes table<Node.namelike, ItemDef.pointabilities.value>?
 --[[
 Overrides for objects, indexed by entity name or `"group:<armor group>"`.
 E.g. `["modname:entityname"] = true`, `["group:ghosty"] = true`.
 ]]
----@field objects table<core.Entity.namelike, core.ItemDef.pointabilities.value>?
+---@field objects table<Entity.namelike, ItemDef.pointabilities.value>?
 
 
 -- ----------------------------- ItemDef fields ----------------------------- --
 
----@class core.ItemDef
+---@class ItemDef
 --[[
 Contains lists to override the `pointable` property of nodes and objects.
-See `core.ItemDef.pointabilities` for the index format and priority order.
+See `ItemDef.pointabilities` for the index format and priority order.
 ]]
----@field pointabilities? core.ItemDef.pointabilities
+---@field pointabilities? ItemDef.pointabilities

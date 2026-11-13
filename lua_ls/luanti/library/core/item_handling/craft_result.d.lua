@@ -6,7 +6,7 @@
 Result of a recipe lookup where no recipe was found (`core.get_craft_recipe`):
 `{ items = nil, width = 0 }`
 ]]
----@class core.CraftRecipe.unknown
+---@class CraftRecipe.unknown
 --[[
 Recipe method.
 ]]
@@ -23,8 +23,8 @@ Always `0` when no recipe was found.
 --[[
 Input table for `core.get_craft_result` with method `"normal"`.
 ]]
----@alias core.CraftRecipe.normal.set
---- | core.CraftRecipe.normal.get
+---@alias CraftRecipe.normal.set
+--- | CraftRecipe.normal.get
 --- | _.CraftRecipe.normal.set
 
 ---@class _.CraftRecipe.normal.set
@@ -39,12 +39,12 @@ Width of the craft grid, for example `3`. If omitted, the grid width is derived 
 --[[
 Items in the craft grid, for example `{stack1, stack2, ..., stack9}`.
 ]]
----@field items SparseList<core.Item>
+---@field items SparseList<Item>
 
 --[[
 Normal (crafting grid) recipe as returned by the engine.
 ]]
----@class core.CraftRecipe.normal.get
+---@class CraftRecipe.normal.get
 --[[
 Craft method.
 ]]
@@ -58,14 +58,14 @@ Width of the craft grid or recipe, in range [0, N] (2 or 3 is used often).
 Recipe item names or grid stacks. Empty ingredients (itemstring `""`) are
 represented as `nil`, hence a sparse list.
 ]]
----@field items SparseList<core.Item>
+---@field items SparseList<Item>
 
 --[[
 Cooking recipe: a single input item, a single output item stack and a cooking
 time. The engine implements nothing specific to cooking; it is retrieved through
 `core.get_craft_result` for a consistent interface across games/mods.
 ]]
----@class core.CraftRecipe.cooking
+---@class CraftRecipe.cooking
 --[[
 Craft method.
 ]]
@@ -73,12 +73,12 @@ Craft method.
 --[[
 The single input item.
 ]]
----@field items SparseList<core.Item>
+---@field items SparseList<Item>
 
 --[[
 Fuel recipe: one input item and a burn time. Fuels have no output item.
 ]]
----@class core.CraftRecipe.fuel
+---@class CraftRecipe.fuel
 --[[
 Craft method.
 ]]
@@ -86,25 +86,25 @@ Craft method.
 --[[
 The single fuel item.
 ]]
----@field items SparseList<core.Item>
+---@field items SparseList<Item>
 
 --[[
 Any recipe form accepted as input by `core.get_craft_result`.
 ]]
----@alias core.CraftRecipe.set
---- | core.CraftRecipe.get
---- | core.CraftRecipe.normal.set
---- | core.CraftRecipe.cooking
---- | core.CraftRecipe.fuel
+---@alias CraftRecipe.set
+--- | CraftRecipe.get
+--- | CraftRecipe.normal.set
+--- | CraftRecipe.cooking
+--- | CraftRecipe.fuel
 
 --[[
 Any recipe form returned by `core.get_craft_recipe` for a found recipe, or by
 `core.get_craft_result` as `decremented_input`.
 ]]
----@alias core.CraftRecipe.get
---- | core.CraftRecipe.normal.get
---- | core.CraftRecipe.cooking
---- | core.CraftRecipe.fuel
+---@alias CraftRecipe.get
+--- | CraftRecipe.normal.get
+--- | CraftRecipe.cooking
+--- | CraftRecipe.fuel
 
 -- ----------------------- CraftingRecipe.with_output ----------------------- --
 
@@ -112,67 +112,67 @@ Any recipe form returned by `core.get_craft_recipe` for a found recipe, or by
 --[[
 String with item name and quantity, e.g. `"default:gold_ingot 9"`.
 ]]
----@field output core.Item.stringfmt
+---@field output Item.stringfmt
 
 --[[
 Recipe with no result (`core.get_all_craft_recipes` entries).
 ]]
----@class core.CraftRecipe.with_output.unknown : core.CraftRecipe.unknown, _.CraftRecipe.with_output
+---@class CraftRecipe.with_output.unknown : CraftRecipe.unknown, _.CraftRecipe.with_output
 
 --[[
 Normal recipe with its output.
 ]]
----@class core.CraftRecipe.with_output.normal : core.CraftRecipe.normal.get, _.CraftRecipe.with_output
+---@class CraftRecipe.with_output.normal : CraftRecipe.normal.get, _.CraftRecipe.with_output
 
 --[[
 Cooking recipe with its output.
 ]]
----@class core.CraftRecipe.with_output.cooking : core.CraftRecipe.cooking, _.CraftRecipe.with_output
+---@class CraftRecipe.with_output.cooking : CraftRecipe.cooking, _.CraftRecipe.with_output
 
 --[[
 Fuel recipe with its output (empty item name).
 ]]
----@class core.CraftRecipe.with_output.fuel : core.CraftRecipe.fuel, _.CraftRecipe.with_output
+---@class CraftRecipe.with_output.fuel : CraftRecipe.fuel, _.CraftRecipe.with_output
 
 --[[
 Any recipe entry returned by `core.get_all_craft_recipes`.
 ]]
----@alias core.CraftRecipe.with_output
---- | core.CraftRecipe.with_output.unknown
---- | core.CraftRecipe.with_output.normal
---- | core.CraftRecipe.with_output.cooking
---- | core.CraftRecipe.with_output.fuel
+---@alias CraftRecipe.with_output
+--- | CraftRecipe.with_output.unknown
+--- | CraftRecipe.with_output.normal
+--- | CraftRecipe.with_output.cooking
+--- | CraftRecipe.with_output.fuel
 
 -- ------------------------------- CraftOutput ------------------------------ --
 
 --[[
 `output` of `core.get_craft_result` for `method = "normal"`.
 ]]
----@class core.CraftOutput.normal
+---@class CraftOutput.normal
 --[[
 `ItemStack`; if unsuccessful: empty `ItemStack`.
 ]]
----@field item core.ItemStack
+---@field item ItemStack
 --[[
 List of replacement `ItemStack`s that couldn't be placed in
 `decremented_input.items`. Replacements can be placed in `decremented_input`
 if the stack of the replaced item has a count of 1.
 ]]
----@field replacements SparseList<core.ItemStack>
+---@field replacements SparseList<ItemStack>
 
 --[[
 `output` of `core.get_craft_result` for `method = "cooking"`.
 ]]
----@class core.CraftOutput.cooking
+---@class CraftOutput.cooking
 --[[
 `ItemStack`; if unsuccessful: empty `ItemStack`.
 ]]
----@field item core.ItemStack
+---@field item ItemStack
 --[[
 List of replacement `ItemStack`s that couldn't be placed in
 `decremented_input.items`.
 ]]
----@field replacements SparseList<core.ItemStack>
+---@field replacements SparseList<ItemStack>
 --[[
 Cooking time (`cooktime`). If unsuccessful: `0`.
 ]]
@@ -182,12 +182,12 @@ Cooking time (`cooktime`). If unsuccessful: `0`.
 `output` of `core.get_craft_result` for `method = "fuel"`. There is no output
 item.
 ]]
----@class core.CraftOutput.fuel
+---@class CraftOutput.fuel
 --[[
 List of replacement `ItemStack`s that couldn't be placed in
 `decremented_input.items`.
 ]]
----@field replacements SparseList<core.ItemStack>
+---@field replacements SparseList<ItemStack>
 --[[
 Burn time (`burntime`). If unsuccessful: `0`.
 ]]
@@ -196,10 +196,10 @@ Burn time (`burntime`). If unsuccessful: `0`.
 --[[
 `output` of `core.get_craft_result`, depending on `input.method`.
 ]]
----@alias core.CraftOutput
---- | core.CraftOutput.normal
---- | core.CraftOutput.cooking
---- | core.CraftOutput.fuel
+---@alias CraftOutput
+--- | CraftOutput.normal
+--- | CraftOutput.cooking
+--- | CraftOutput.fuel
 
 -- ---------------------------- core.* functions ---------------------------- --
 
@@ -217,8 +217,8 @@ Burn time (`burntime`). If unsuccessful: `0`.
     * `decremented_input` = like `input`
 ]]
 ---@nodiscard
----@param input core.CraftRecipe.normal.set
----@return core.CraftOutput.normal, core.CraftRecipe.normal.get
+---@param input CraftRecipe.normal.set
+---@return CraftOutput.normal, CraftRecipe.normal.get
 function core.get_craft_result(input) end
 
 --[[
@@ -235,8 +235,8 @@ function core.get_craft_result(input) end
     * `decremented_input` = like `input`
 ]]
 ---@nodiscard
----@param input core.CraftRecipe.cooking
----@return core.CraftOutput.cooking, core.CraftRecipe.cooking
+---@param input CraftRecipe.cooking
+---@return CraftOutput.cooking, CraftRecipe.cooking
 function core.get_craft_result(input) end
 
 --[[
@@ -253,8 +253,8 @@ function core.get_craft_result(input) end
     * `decremented_input` = like `input`
 ]]
 ---@nodiscard
----@param input core.CraftRecipe.fuel
----@return core.CraftOutput.fuel, core.CraftRecipe.fuel
+---@param input CraftRecipe.fuel
+---@return CraftOutput.fuel, CraftRecipe.fuel
 function core.get_craft_result(input) end
 
 --[[
@@ -265,8 +265,8 @@ function core.get_craft_result(input) end
         * Recipe found: see `core.get_all_craft_recipes` table values.
 ]]
 ---@nodiscard
----@param output core.Item.name
----@return core.CraftRecipe.get|core.CraftRecipe.unknown
+---@param output Item.name
+---@return CraftRecipe.get|CraftRecipe.unknown
 function core.get_craft_recipe(output) end
 
 --[[
@@ -298,6 +298,6 @@ function core.get_craft_recipe(output) end
       ```
 ]]
 ---@nodiscard
----@param query_item core.Item.name
----@return core.CraftRecipe.with_output[]
+---@param query_item Item.name
+---@return CraftRecipe.with_output[]
 function core.get_all_craft_recipes(query_item) end
