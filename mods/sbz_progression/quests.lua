@@ -99,6 +99,10 @@ sbz_api.register_quest({
         .. "- ilikecats\n"
         .. "- tomsterBG\n"
         .. "- Bast\n"
+        .. "- Bojidar Marinov\n"
+        .. "- seir\n"
+        .. "- ApolloX939\n"
+        .. "- lazy-orb-weaver\n"
         .. "\n"
         .. S("Submodule Contributors")
         .. "\n"
@@ -116,6 +120,7 @@ sbz_api.register_quest({
         .. S("Menu & In-Game Music")
         .. "\n"
         .. "- 'Tragic ambient main menu' by Brandon Morris (Menu Music)\n"
+        .. "- '25 for 25' by Kjartan Abel (Menu Music)\n"
         .. "- 'Cave Theme' by Brandon Morris\n"
         .. "- 'Background space track' by yd\n"
         .. "- 'Bleeding Out' by Brandon Morris\n"

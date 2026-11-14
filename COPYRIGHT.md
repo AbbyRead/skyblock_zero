@@ -40,6 +40,7 @@ The following licenses are used within this work.
 ## Music
 
 [`menu/theme.ogg`](menu/theme.ogg) main menu music is "[Tragic ambient main menu](https://opengameart.org/content/tragic-ambient-main-menu)" by Brandon Morris. CC0.
+[`menu/theme.2.ogg`](menu/theme.2.ogg) main menu music is "[25 for 25](https://freesound.org/people/kjartan_abel/sounds/768490/)" by Kjartan Abel. CC BY-SA 4.0.
 
 ## Third Party Mods used
 
