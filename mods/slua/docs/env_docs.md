@@ -1,5 +1,5 @@
 # Environment documentation
-This is *not* the documentation for creating your own environment, see guide.md for that.  
+This is *not* the documentation for creating your own environment, see [guide.md](guide.md) for that.  
 These are docs for the functions in the default environments (so when you do `slua.env.basic_env` or `slua.env.add_luanti_utils`).
 
 This documentation is marked under [CC0](https://creativecommons.org/publicdomain/zero/1.0). You should copy paste parts of it to make ***in-game documentation*** for your own mods!

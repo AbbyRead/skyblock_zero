@@ -1,9 +1,7 @@
 ---@class slua.env
 slua.env = {}
 
----@class slua.env_config
----@field max_string_len integer
----@field limit_function fun():nil
+-- Config fields: see slua.env_config in lua_ls/env.meta.lua
 
 local function immutable(table)
 	return setmetatable({}, {
@@ -171,28 +169,7 @@ function slua.env.basic_env(env, config)
 
 		pcall = wrap_with_limiting_function(retain_string_sandbox(pcall), config.limit_function),
 		xpcall = wrap_with_limiting_function(function(...)
-			-- (this is the same with pcall, see retain_string_sandbox function)
-			-- The string metatable needs to get set to the sandboxed_string (often env.string)
-			-- because a function that escapes the string sandbox could error in the middle of it being escaped
-			-- and x/pcall could catch that error and not restore the string sandbox
-			-- so we restore it
-			--
-			-- example of code that could be buggy:
-			--
-			-- local function func_that_is_in_environment()
-			--     local sandboxed_string = getmetatable("").__index
-			--     error("SOMETHING WENT WRONG!!! OH NO!!!!")
-			--     getmetatable("").__index = sandboxed_string
-			--     return 5
-			-- end
-			--
-			--
-			-- the sandbox could do:
-			--
-			-- insecure_implementation_of_pcall(func_that_is_in_environment)
-			-- print(("a"):rep(9999999999999)) -- gets unsandboxed string.rep in the metatable
-			--
-			-- does this make sense?
+			-- Restore the string sandbox on error, as in pcall; see docs/string_metatable_restore.md
 			local sandboxed_string = getmetatable("").__index
 
 			local args = { ... }

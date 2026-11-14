@@ -1,28 +1,4 @@
--- What's the best way to save a lot of items (potentially up to 10 000, so guessing like 70kb of information)
--- idk haha
--- how does pipeworks solve this unique problem i wonder
--- it makes a file in the world named "luaentities" that uses core.serialize... oh...
--- oh.... that looks inefficient
---
--- and it only writes entities on shutdown
--- which i think would cause a dupe bug if you managed to make luanti segfault, but then maybe you have bigger issues
---
--- maybe i dont need my saving to be "the best way" or to be "perfect"
---
--- ============================================================================================= --
---
--- Anyway, what needs to be saved:
--- 1) stube.all_stubes (with all tubestate updated_at set to 0, stube.current_update_time could probably easily overflow into unsafe floats easily)
--- 2) stube.routing_states
---
--- And tube states also need to be verified (if there is even a tube of that type at that pos )
---
--- Okay
--- i will use core.serialize/deserialize, i am not writing my own serializer
--- when string buffers become a thing, i will use them (if this project doesn't stop being maintained, which realistically, it WILL STOP)
---
--- Also pretty sure, that due to the limits of LuaJit, i cannot be 100% sure that i can support more than 32 767 (2**16/2-1) item stacks
--- If there are more than that, and it cant read it, then i guess it should just discard it. whatever. you might have bigger problems anyway.
+-- Design notes (why a world file, what is saved, limits): see docs/saving_items.md
 
 -- These are keys of stube.*
 -- Their format is { [type: string] = {[pos: poshash] = tube_state}}

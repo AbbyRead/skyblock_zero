@@ -1,7 +1,4 @@
----@class slua.sandbox_options
----@field env table
----@field code string
----@field chunkname string?
+-- Option fields: see slua.sandbox_options in lua_ls/sandbox.meta.lua
 
 ---@param options slua.sandbox_options
 ---@return thread?, (slua.syntax_error[]|string)?

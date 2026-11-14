@@ -1,81 +1,22 @@
 # fmod
 
-flux's mod boilerplate
+flux's mod boilerplate: a small shared API that reads a mod's metadata from `mod.conf` and its settings from `settingtypes.txt`, and makes them available as plain fields.
 
-## what?
+This is a hard fork of [fluxionary/luanti-fmod](https://github.com/fluxionary/luanti-fmod), forked at commit `b414049bbb6356bc8d21740899225b3dfb328efe`. See [COPYRIGHT.md](COPYRIGHT.md) for copyright and license info.
 
-i use this to create a common basic API that all of my mods share. it grabs a lot of mod metadata from e.g. mod.conf
-and settingtypes.txt and automatically makes those values available.
+## Dependencies
 
-this mod is primarily for my own use, but i'd be elated if other people find it useful. suggestions are welcome, but
-note that my own patterns come first in any suggested changes. the more mods i create which depend on this (there's
-over 70 and counting, though only 50 or 60 are released), the harder it will be to change fundamental features. but
-if i've made major mistake somehow, please let me know sooner rather than later!
+None.
 
-## public API
-
-* `modname = fmod.create(fork)`
-
-  creates the boilerplate.
-
-  `fork` is an optional parameter for other people to use if they fork a mod.
-
-the api which is created looks like this:
+## Usage
 
 ```lua
-local f = string.format
-local modname = core.get_current_modname()
-local S = core.get_translator(modname)
-local modpath = core.get_modpath(modname)
-local mod_conf = Settings(modpath .. DIR_DELIM .. "settingtypes.txt")
+local mymod = fmod.create()
 
-modname = {
-		modname = modname,
-		modpath = modpath,
-		title = mod_conf:get("title") or modname,
-		description = mod_conf:get("description"),
-		author = mod_conf:get("author"),
-		license = mod_conf:get("license"),
-		version = mod_conf:get("version"),
-		fork = fork or "flux",  -- fork is the argument to `fmod.create(fork)`
+fmod.check_version({ year = 2024, month = 4, day = 2 }, "it needs the settings parser")
 
-		S = S,
-
-		has = build_has(mod_conf),  -- this reads mod.conf and creates a set from optional_depends
-		settings = get_settings(modname),  -- this reads and parses settingtypes.txt, and populates w/ values from
-                                           -- minetest.conf, or otherwise the defaults specified in settingtypes.txt
-
-		check_version = function(required)
-			assert(mod_conf:get("version") >= required, f("%s requires a newer version of %s; please update it", core.get_current_modname(), modname))
-		end,
-
-        check_minetest_version = function(major, minor, patch, other, reason)
-            assert(..., "check that the required version of the game engine is present. \"other\" is reserved for " ..
-                "future use, once i figure out how to deal w/ engine forks."
-            )
-        end,
-
-		log = function(level, messagefmt, ...)
-			return core.log(level, f("[%s] %s", modname, f(messagefmt, ...)))
-		end,
-
-        chat_send_player = function(player, messagefmt, ...)
-            core.chat_send_player(player, f("[%s] %s", modname, S(messagefmt, ...)))
-        end,
-
-        chat_send_all = function(message, ...)
-            core.chat_send_all(f("[%s] %s", modname, S(message, ...)))
-        end,
-
-		dofile = function(...)
-			return dofile(table.concat({modpath, ...}, DIR_DELIM) .. ".lua")
-		end,
-
-        async_dofile = function(...) -- load a file into the async environment
-			return core.register_async_dofile(table.concat({ modpath, ... }, DIR_DELIM) .. ".lua")
-        end,
-}
+mymod.log("action", "loaded %s", mymod.title)
+mymod.dofile("api") -- runs <modpath>/api.lua
 ```
 
-note that fmod itself is created w/ this same boilerplate; therefore, i can indicate that certain mods require an
-up-to-date version of fmod to operate.
+The full API is documented in [lua_ls/init.meta.lua](lua_ls/init.meta.lua). More notes are in [docs/](docs), including text from the upstream README in [docs/upstream_notes.md](docs/upstream_notes.md).

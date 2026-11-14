@@ -2,19 +2,7 @@
 
 local h, uh = core.hash_node_position, core.get_position_from_hash
 
----@class stube.TubedItem: table
----@field stack ItemStack
----@field owner? string
----@field entity? EntityRef
-
---- The state of any active tube
---- The node underneeth a tube state can be anything, and it can change at any time
---- Therefore it is wise not to store things like direction
----@class stube.TubeState
----@field connections table<integer, stube.TubedItem?> items[wallmounted_dir]=item, items[6] = item at the center
----@field updated_at integer
----@field to_remove? boolean
-
+-- Item and state fields: see stube.TubedItem and stube.TubeState in lua_ls/tube_transport.meta.lua
 ---@type table<string, table<number, stube.TubeState>>
 local stubes = {} -- A table of all the tubed items, t[tube_name][h(tube_pos)] = TubeState
 stube.all_stubes = stubes

@@ -1,30 +1,15 @@
 ---@diagnostic disable: undefined-global, lowercase-global, unused-local
--- any of these functions are designed to be overriden by mods/games
-
 _G.hotbar_switching = {
 	default_controls = true,
 	silent = false,
 }
 
---- If your mod implements a situation where hotbar switching is not acceptable, you can modify this function
---- do something like:
---- ```lua
----		local old_player_can_switch = hotbar_switching.can_player_switch
----		function hotbar_switching.can_player_switch(player)
----			<your code, may return false>
----			return hotbar_switching.can_player_switch(player)
----		end
---- ```
----@param player userdata|table
----@return boolean
+-- Allow every player to switch by default.
 function hotbar_switching.can_player_switch(player)
 	return true
 end
 
---- You can override to specify what should happen after switching
---- You can use this to make a fancy UI i guess, but that is an excercise for the viewer
----@param player userdata|table
----@param row integer
+-- Shift the wield list so another row becomes the hotbar.
 function hotbar_switching.switch(player, row)
 	local listname = player:get_wield_list()
 	local inv = player:get_inventory()
@@ -32,8 +17,7 @@ function hotbar_switching.switch(player, row)
 	local list = inv:get_list(listname)
 	local list_size = #list
 
-	-- suppose hotbar size is 17 items (why) and inv size was 32
-	-- this mod can't really handle that, so just silently fail
+	-- Skip lists smaller than two hotbar rows.
 	if hotbar_size * 2 > list_size then return end
 	if row < 0 then row = (list_size / hotbar_size) + row end
 

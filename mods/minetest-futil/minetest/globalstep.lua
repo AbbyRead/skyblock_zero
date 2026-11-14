@@ -1,35 +1,4 @@
---[[
-execute the globalstep after the specified period. the actual amount of time elapsed is passed to the function,
-and will always be greater than or equal to the length of the period.
-futil.register_globalstep({
-	period = 1,
-	func = function(elapsed) end,
-})
-
-execute the globalstep after the specified period. if more time has elapsed than the period specified, the remainder
-will be counted against the next cycle, allowing the execution to "catch up". the expected time between executions
-will tend towards the specified period. IMPORTANT: do not specify a period which is less than the length of the
-dedicated server step.
-futil.register_globalstep({
-	period = 1,
-	catchup = "single"
-	func = function(period) end,
-})
-
-execute the globalstep after the specified period. if more time has elapsed than the period specified, the callback
-will be executed repeatedly until the elapsed time is less than the period, and the remainder will still be counted
-against the next cycle.
-futil.register_globalstep({
-	period = 1,
-	catchup = "full"
-	func = function(period) end,
-})
-
-this is just a light wrapper over a normal minetest globalstep callback, and is only provided for completeness.
-futil.register_globalstep({
-	func = function(dtime) end,
-})
-]]
+-- register a globalstep callback that runs every `period` seconds, optionally catching up. see docs/globalstep.md
 local f = string.format
 
 local dedicated_server_step = tonumber(core.settings:get("dedicated_server_step")) or 0.09

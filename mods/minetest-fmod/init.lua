@@ -91,8 +91,7 @@ local function create(fork, extra_private_state)
 
 		check_minetest_version = function(major, minor, patch, other, reason)
 			local mt_version = core.get_version()
-			-- TODO: figure out how to allow various "projects" (e.g. Minetest, Multicraft) properly
-			-- TODO: we perhaps want to allow depending on multiple projects, so this is complicated.
+			-- Only Luanti version strings are understood (see docs/TODO.md).
 			local mt_major, mt_minor, mt_patch = mt_version.string:match("^(%d+)%.(%d+)%.(%d+)")
 			if not (mt_major and mt_minor and mt_patch) then
 				error(

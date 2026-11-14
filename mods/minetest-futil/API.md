@@ -1,14 +1,11 @@
 # WARNING
 
-this is *VERY OUT OF DATE*. this is a mod for my (flux's) personal use, and maintaining documentation outside the code
-isn't worth the time. if other people start using this, i'll reconsider that position.
+this is *VERY OUT OF DATE*. this is a mod for my (flux's) personal use, and maintaining documentation outside the code isn't worth the time. if other people start using this, i'll reconsider that position.
 
 ## classes
 
-* `futil.class1(super)`
-  a simple class w/ optional inheritance
-* `futil.class(...)`
-  a less simple class w/ multiple inheritance and `is_a` support
+* `futil.class1(super)` a simple class w/ optional inheritance
+* `futil.class(...)` a less simple class w/ multiple inheritance and `is_a` support
 
 ## data structures
 
@@ -87,8 +84,7 @@ isn't worth the time. if other people start using this, i'll reconsider that pos
 
 * `futil.equals(a, b)`
 
-  returns true if the tables (or other values) are equivalent. do not use w/ recursive structures.
-  currently does not inspect metatables.
+  returns true if the tables (or other values) are equivalent. do not use w/ recursive structures. currently does not inspect metatables.
 
 * `futil.table.count_elements(t)`
 
@@ -228,8 +224,7 @@ isn't worth the time. if other people start using this, i'll reconsider that pos
 
 * `futil.functional.reduce(func, t, initial)`
 
-  applies binary function `func` to successive elements in t and a "total". supply `initial` if possibly `#t == 0`.
-  e.g. `local sum = function(values) return reduce(function(a, b) return a + b end, values, 0) end`.
+  applies binary function `func` to successive elements in t and a "total". supply `initial` if possibly `#t == 0`. e.g. `local sum = function(values) return reduce(function(a, b) return a + b end, values, 0) end`.
 
 * `futil.functional.partial(func, ...)`
 
@@ -324,8 +319,7 @@ isn't worth the time. if other people start using this, i'll reconsider that pos
 
 * `futil.math.sum(t, initial)`
 
-  given a table, get the sum of the values in the table. initial is the value from which to start counting.
-  if initial is nil and the table is empty, will return nil.
+  given a table, get the sum of the values in the table. initial is the value from which to start counting. if initial is nil and the table is empty, will return nil.
 
 * `futil.math.isum(i, initial)`
 
@@ -351,8 +345,7 @@ isn't worth the time. if other people start using this, i'll reconsider that pos
 
 * `futil.resolve_item(item)`
 
-  given an itemstring or `ItemStack`, follows aliases until it finds the real item.
-  returns an itemstring.
+  given an itemstring or `ItemStack`, follows aliases until it finds the real item. returns an itemstring.
 
 * `futil.items_equals(item1, item2)`
 
@@ -376,7 +369,7 @@ isn't worth the time. if other people start using this, i'll reconsider that pos
 
 * `futil.iterate_volume(pos, radius)`
 
-  like the above, given a position and radius (L∞ metric)
+  like the above, given a position and radius (L-infinity metric)
 
 * `futil.serialize(x)`
 
@@ -404,16 +397,10 @@ isn't worth the time. if other people start using this, i'll reconsider that pos
 
 * `futil.is_on_ground(player)`
 
-  returns true if a player is standing on the ground.
-  NOTE: this is currently unfinished, and doesn't report correctly if a player is standing on things with complex
-        collision boxes which are rotated via `paramtype2="facedir"` or similar.
+  returns true if a player is standing on the ground. NOTE: this is currently unfinished, and doesn't report correctly if a player is standing on things with complex collision boxes which are rotated via `paramtype2="facedir"` or similar.
 
 ### fake inventory
-this is useful for testing multiple actions on an inventory without having to worry about changing the inventory or
-reverting it. this is a better solution than a detached inventory, as actions on a detached inventory are still sent
-to clients. fake inventories support all the regular methods of a
-[minetest inventory object](https://github.com/minetest/minetest/blob/master/doc/lua_api.md#invref),
-with some additions.
+this is useful for testing multiple actions on an inventory without having to worry about changing the inventory or reverting it. this is a better solution than a detached inventory, as actions on a detached inventory are still sent to clients. fake inventories support all the regular methods of a [minetest inventory object](https://github.com/minetest/minetest/blob/master/doc/lua_api.md#invref), with some additions.
 
 * `futil.FakeInventory()`
 
@@ -431,6 +418,8 @@ with some additions.
 
 implements common boilerplate for globalsteps which are intended to execute every so often.
 
+see [docs/globalstep.md](docs/globalstep.md) for an example of each catchup mode.
+
 ```lua
 futil.register_globalstep({
     period = 1,  -- the globalstep should be run every <period> seconds
@@ -445,6 +434,8 @@ futil.register_globalstep({
 ### hud manager
 
 code to manage HUDs
+
+see [docs/hud_manager.md](docs/hud_manager.md) for a longer example.
 
 ```lua
 local hud = futil.define_hud("my_hud", {

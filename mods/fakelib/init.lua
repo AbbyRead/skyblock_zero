@@ -35,22 +35,24 @@ dofile(path.."/misc.lua")
 -- Override `core.is_player()` so only real players and fakelib's fake players will pass.
 core.is_player = fakelib.is_player
 
--- Tests are not included in releases, so check for them before registering the command.
+local DEBUG = false
 
-local tests = loadfile(path.."/tests.lua")
+if DEBUG then
+	local tests = loadfile(path .. "/debug/tests.lua")
 
-if tests and core.is_singleplayer() then
-	core.register_chatcommand("fakelib_test", {
-		description = "Test fakelib's API.",
-		params = "[<run error tests>]",
-		func = function(_, param)
-			local start_time = core.get_us_time()
-			local success = tests(param == "true")
-			local end_time = core.get_us_time()
-			if success then
-				return true, string.format("Testing completed in %i us", end_time - start_time)
-			end
-			return true, "Testing failed. See console for errors."
-		end,
-	})
+	if tests and core.is_singleplayer() then
+		core.register_chatcommand("fakelib_test", {
+			description = "Test fakelib's API.",
+			params = "[<run error tests>]",
+			func = function(_, param)
+				local start_time = core.get_us_time()
+				local success = tests(param == "true")
+				local end_time = core.get_us_time()
+				if success then
+					return true, string.format("Testing completed in %i us", end_time - start_time)
+				end
+				return true, "Testing failed. See console for errors."
+			end,
+		})
+	end
 end

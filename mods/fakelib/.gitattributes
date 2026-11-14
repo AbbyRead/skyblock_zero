@@ -3,4 +3,4 @@
 
 # Exclusions for release export.
 .* export-ignore
-tests.lua export-ignore
+debug export-ignore

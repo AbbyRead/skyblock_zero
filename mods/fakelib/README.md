@@ -1,26 +1,25 @@
-# Minetest fake userdata library [fakelib]
+# fakelib
 
-[![luacheck](https://github.com/OgelGames/fakelib/workflows/luacheck/badge.svg)](https://github.com/OgelGames/fakelib/actions)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.md)
-[![Minetest](https://img.shields.io/badge/Minetest-5.0+-blue.svg)](https://www.minetest.net)
-[![ContentDB](https://content.minetest.net/packages/OgelGames/fakelib/shields/downloads/)](https://content.minetest.net/packages/OgelGames/fakelib/)
+A code library for creating fake userdata (players, inventories and metadata), replicating their functionality as closely as possible.
 
-## Overview
+This is a hard fork of [fakelib](https://github.com/OgelGames/fakelib) by OgelGames, included in Skyblock: Zero. See [COPYRIGHT.md](COPYRIGHT.md) for fork and license details.
 
-This mod is a code library for creating fake userdata (players, inventories and metadata), replicating their functionality as closely as possible.
+## Dependencies
+
+None.
 
 ## Usage
 
-Simply add `fakelib` to your mod's dependencies, and call any of the API functions from your code.
+Add `fakelib` to your mod's dependencies, then call the API functions:
 
-See [API.md](API.md) for detailed documentation.
+```lua
+local player = fakelib.create_player({name = "fake_player"})
+local inv = fakelib.create_inventory({main = 32})
+```
 
-## Installation
+See [API.md](API.md) for the full API.
 
-Download the [master branch](https://github.com/OgelGames/fakelib/archive/master.zip) or the [latest release](https://github.com/OgelGames/fakelib/releases), and follow [the usual installation steps](https://wiki.minetest.net/Installing_Mods).
+## Further reading
 
-Alternatively, you can download and install the mod from [ContentDB](https://content.minetest.net/packages/OgelGames/fakelib) or the online content tab in Minetest.
-
-## License
-
-All code is licensed under the [MIT License](LICENSE).
+- [API.md](API.md): API reference.
+- [COPYRIGHT.md](COPYRIGHT.md): fork notice, copyright, and licensing.

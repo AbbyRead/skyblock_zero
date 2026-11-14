@@ -1,30 +1,23 @@
-# Minetest Game mod: player_api
+# Player API
 
-See `license.txt` for license information.
+Provides an API to allow multiple mods to set player models and textures. Also sets the default model, texture, and player flags. This mod is only for content related to the Player API and the player object.
 
-Provides an API to allow multiple mods to set player models and textures.
-Also sets the default model, texture, and player flags.
-This mod is only for content related to the Player API and the player object.
+This is a hard fork of the `player_api` mod from [Minetest Game](https://github.com/luanti-org/minetest_game/tree/master/mods/player_api), forked at commit `ae78e652aa51abffea0a179ba03dd1c13b973f6b`. See [COPYRIGHT.md](COPYRIGHT.md) for copyright and license info.
 
-## Authors of source code
+## Dependencies
 
-- Originally by celeron55, Perttu Ahola <celeron55@gmail.com> (LGPLv2.1+)
-- Various Minetest Game developers and contributors (LGPLv2.1+)
+None.
 
-## Authors of media (textures, models and sounds)
+## Usage
 
-Original model by MirceaKitsune (CC BY-SA 3.0).
-Various alterations and fixes by kilbith, sofar, xunto, Rogier-5, TeTpaAka, Desour,
-stujones11, An0n3m0us (CC BY-SA 3.0):
+Register a model, then apply it to a player:
 
-- `character.b3d`
-- `character.blend`
+```lua
+player_api.register_model("my_model.b3d", {
+	textures = {"my_model.png"},
+	animations = {stand = {x = 0, y = 79}},
+})
+player_api.set_model(player, "my_model.b3d")
+```
 
-Jordach (CC BY-SA 3.0):
-
-- `character.png`
-
-celeron55, Perttu Ahola <celeron55@gmail.com> (CC BY-SA 3.0):
-
-- `player.png`
-- `player_back.png`
+The function bodies are in [api.lua](api.lua), and the default model is registered in [init.lua](init.lua).

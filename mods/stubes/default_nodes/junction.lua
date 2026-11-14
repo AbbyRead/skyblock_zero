@@ -5,9 +5,7 @@
 
 local speed = stube.default_routing_node_speed
 
----@class stube.JunctionState: stube.RoutingState
----@field items table<integer, table<integer, stube.TubedItem?>?> # items[dir][target_dir]
-
+-- State fields: see stube.JunctionState in lua_ls/junction.meta.lua
 local function junction_move_to_center(state, dir, target_dir, item, pos)
     if state.items[6] == nil then state.items[6] = {} end
     if state.items[6][target_dir] then return end -- occupied

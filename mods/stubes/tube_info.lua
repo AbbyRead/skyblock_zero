@@ -1,17 +1,5 @@
 --- THE TUBE INFO
--- This file is mostly about tube names
--- A tube name is (in lua syntax) `modname .. ':' .. tube_prefix .. '_' .. dir .. xc .. yc .. zc .. nxc .. nyc .. nzc`
--- xc means "is the side +X connected?", yc means "is the side +Y connected?" and so on
--- nxc means "is the side -X connected?" (n means negative, so negative xc => nxc)
---
--- xc, yc, zc, nxc, nyc, nzc are all 1 or 0
---
--- the `dir` specifies the direction of the tube in wallmounted
---
--- To save node count, not all possible configurations of those are valid tubes
--- If the `dir` is pointing to a connection that does not exist, that tube won't exist
---
--- **There is a better approach that could be done**
+-- This file is mostly about tube names; the name format is described in docs/tube_nodes.md
 
 --    name = name .. '_' .. dir .. xc .. yc .. zc .. nxc .. nyc .. nzc
 --    so last 7 characters

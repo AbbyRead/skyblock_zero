@@ -118,11 +118,7 @@ local function get_collision_boxes(node)
 		boxes = { { -0.5, -0.5, -0.5, 0.5, 0.5, 0.5 } }
 	end
 
-	--[[
-	if node_def.paramtype2 == "facedir" then
-		-- TODO: re-orient boxes
-	end
-	]]
+	-- TODO: re-orient boxes for paramtype2 = "facedir" (see docs/TODO.md)
 
 	return boxes
 end

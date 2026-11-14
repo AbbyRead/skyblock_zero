@@ -2,11 +2,11 @@
 
 Multipurpose Luanti Modding Library
 
-This is a hard fork for Skyblock Zero, based off of commit 1db601e9e1fe8f168e1d860fdfe14e2a2bb7f3e1. See official upstream source code here: https://github.com/appgurueu/modlib
+This is a hard fork of [modlib](https://github.com/appgurueu/modlib) for Skyblock Zero, forked at commit `1db601e9e1fe8f168e1d860fdfe14e2a2bb7f3e1`. See [`COPYRIGHT.md`](COPYRIGHT.md) for authorship and license information.
 
 ## At a glance
 
-No dependencies. Licensed under the MIT License. Written by Lars Mueller aka LMD or appguru(eu). Requires Lua 5.1 / LuaJIT.
+No required dependencies (optional: `dbg`, `strictest`). Written by Lars Mueller aka LMD or appguru(eu). Requires Lua 5.1 / LuaJIT.
 
 ### Acknowledgement
 
@@ -29,10 +29,16 @@ The tests are located in a different repo, [`modlib_test`](https://github.com/ap
 
 ## API
 
-(Incomplete) documentation resides in the `doc` folder; you'll have to dive into the code for everything else.
+(Incomplete) documentation resides in the [`docs`](docs) folder; you'll have to dive into the code for everything else.
 
 The mod namespace is `modlib`, containing all modules which in turn contain variables & functions.
 
 Modules are lazily loaded by indexing the `modlib` table. Do `_ = modlib.<module>` to avoid file load spikes at run time.
 
 Localizing modules (`local <module> = modlib.<module>`) is recommended.
+
+Minimal example:
+
+```lua
+local text = modlib.json:write_string({a = 1}) -- loads json.lua on first access
+```

@@ -62,6 +62,7 @@ core.register_globalstep(function()
 	end
 end)
 
-if core.settings:get_bool("controls_enable_debug", false) then
-	dofile(core.get_modpath("controls") .. "/debug.lua")
+local DEBUG = core.settings:get_bool("controls_enable_debug", false)
+if DEBUG then
+	dofile(core.get_modpath("controls") .. "/debug/tests.lua")
 end

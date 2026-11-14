@@ -74,7 +74,6 @@ local function parse_line(modname, line)
 end
 
 local getters = {
-	-- TODO there's other setting types, but i don't use them and no-one else uses this mod
 	int = function(full_name, default, params)
 		return tonumber(core.settings:get(full_name)) or tonumber(default)
 	end,

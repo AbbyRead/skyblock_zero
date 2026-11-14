@@ -1,10 +1,4 @@
---- Tube capacity is always <the number of connections>+1
----@class stube.TubeDef
----@field textures table
----@field speed number The amount of time between updates, lower is faster
----@field should_update fun(tube_hpos:integer, tube_state:stube.TubeState, node:Node.get):boolean
----@field get_next_pos_and_node fun(tube_hpos:integer, tube_state:stube.TubeState, dir:integer):vector, Node.get
-
+-- Entry fields: see stube.TubeDef in lua_ls/tube_register.meta.lua
 ---@type {[string]: stube.TubeDef }
 stube.registered_tubes = {}
 
@@ -188,24 +182,8 @@ function stube.register_tube(name, def, tubedef)
     core.register_alias(name, name .. '_0000000')
     def.drop = name
 
-    -- i saw what pipeworks was doing, so i think i am going with whatever this "old aproach" is https://github.com/mt-mods/pipeworks/blob/6e11868d1b32d316d60061c78460d260ac92ed6a/tubes/registration.lua#L176
-    -- because it mentioned something about "the textures must be rotated" with the "new aproach", and uh i think that will complicate things, and i don't want to deal with rotating them.
-    --
-    -- also tubes are *directional*... so it won't just be 64 tubes
-    -- so, 384 tubes at maximum, of which some are invalid
-    -- I calculated there to be about 160 tubes which are invalid, so i will have to register about 224 nodes
-
-    -- naming scheme:
-    -- <coordinate>c - if that direction is connected
-    -- n<coordinate>c - if that "negative" direction is connected (e.g. Z+ is north, Z- is south, so nzc would be if its connected from the south)
-    -- example:
-    -- 1. assume tube in the shape of "|", and that the direction that "^" is pointing in, is the y axis
-    --  	then yc=1, nyc=1, all else is zero
-    -- 2. assume tube in the shape of "+", and the direction that ">" is pointing in, is the x axis
-    --  	then yc=1, nyc=1, xc=1, nxc = 1, all else is zero
-    -- Does this make sense?
-    -- And also `direction` is just a wallmounted param2
-    --
+    -- One node per valid connection layout and direction; see docs/tube_nodes.md
+    -- for the naming scheme and the node count
     for direction = 0, 5 do
         for xc = 0, 1 do
             for yc = 0, 1 do

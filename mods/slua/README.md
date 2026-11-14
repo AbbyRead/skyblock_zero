@@ -1,7 +1,7 @@
 # slua
 
 A library to help in sandboxing lua, by transpiling the source code (no this is not a joke) (yes, this is likely neccessary).  
-See [docs/guide.md] to get started if you want to
+See [docs/guide.md](docs/guide.md) to get started.
 
 Improvements to documentation and code are welcome!
 
@@ -25,38 +25,38 @@ Bad things:
 - slua isn't widely used ("nobody other than the author of the library uses or understands this"), so it isn't tested by players
 - slua doesn't have much code testing
 
-## How does it solve those problems
+## Dependencies
 
-It modifies the lua code that is about to get sandboxed. I don't think there is a better solution to this problem than doing that.  
-You can try :D i would love if you did!
+None. The teal (`tl`) compiler is bundled in `tl/`.
 
-Slua will:
-- replace concatination expressions like `x .. y` with `__slua.concat(x, y)`
-- add a function before loop points
-    ```lua
-    while true do
-        
-    end
-    ```
-    Would turn into
-    ```lua
-    while true do
+## Usage
 
-    __slua.limiting_function() end
-    ```
-- not allow you to shadow a name (to not allow `__slua.limiting_function()` to be something else, yes this is needed)
-    ```lua
-        local __slua = {} -- This table should also be immutable when made as a global, so _G["__slu".."a"] = {} would throw an error at runtime
-        local function f(__slua) end
-    ```
-    Would turn into
-    ```lua
-        local _not_allowed = {} -- It cannot make a syntax error in the code generation stage, so it just does this instead... yeah i know... not optimal... but it's okay!
-        local function f(_not_allowed) end
-    ```
+```lua
+local env_config = {
+    max_string_len = 64000,
+    limit_function = slua.get_default_limit_function(8, "timeout"),
+}
+local env = slua.env.init_environment({}, env_config)
+slua.env.basic_env(env, env_config)
 
-Slua does this by using a slightly modified version of the `tl` (compiler for the `teal` language).
-When you are writing code to be sandboxed to slua, you are technically writing [teal code](https://teal-language.org), but almsost all valid lua code should be valid teal code, so you don't have to think about it.
+local co, err = slua.create_sandbox { env = env, code = "return 1 + 1" }
+if co then
+    print(slua.run_sandbox(co, env))
+end
+```
 
-If you think modifying syntax is not an ideal solution, then you would be correct.  
-The original plan with this was to run lua inside lua but i realised i didn't have to.
+See [docs/guide.md](docs/guide.md) for what `env_config` means.
+
+## Documentation
+
+- [docs/guide.md](docs/guide.md) - how to set up a sandbox and environment
+- [API.md](API.md) - API reference
+- [docs/how_it_works.md](docs/how_it_works.md) - how the source transformation works
+- [docs/env_docs.md](docs/env_docs.md) - functions in the default environments
+- [docs/security.md](docs/security.md) - reporting vulnerabilities, sandbox risks
+- [docs/string_metatable_restore.md](docs/string_metatable_restore.md) - why xpcall restores the string metatable
+- [docs/modifications_to_tl.md](docs/modifications_to_tl.md) - changes made to `tl`
+- [tests/README.md](tests/README.md) - running the tests
+- [COPYRIGHT.md](COPYRIGHT.md) - fork and license details
+
+This is a hard fork of [slua](https://codeberg.org/skyblock_zero/slua), used in Skyblock Zero.
