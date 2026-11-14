@@ -138,7 +138,7 @@ def main():
         return
 
     for p in audio_paths:
-        if p.exists() and all(not p.match(keep) for keep in KEEP):
+        if p.is_file() and all(not p.match(keep) for keep in KEEP):
             process_audio(p)
 
 if __name__ == "__main__":
