@@ -123,6 +123,7 @@ sbz_api = {
         ["sbz_screwdriver"] = "Skyblock: Zero Screwdriver",
         ["sbz_ui"] = "Skyblock: Zero User Interface",
         ["*builtin*"] = "Built In",
+        ["sbz_matsci"] = "Skyblock: Zero Material Science"
     }
 }
 
