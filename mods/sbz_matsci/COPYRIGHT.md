@@ -21,3 +21,15 @@ You should have received a copy of the GNU General Public License along with thi
 `textures/quartz_sand.png` derivative of `sbz_resources:sand` CC BY-SA 4.0. made by 2026 ChefZander CC BY-SA 4.0.
 
 `textures/silicon_dioxide_dust.png` 2026 ChefZander CC BY-SA 4.0.
+
+`textures/compressed_dust.png`
+`textures/double_compressed_dust.png`
+`textures/triple_compressed_dust.png` by ChefZander CC BY-SA 4.0. Derivative of sbz_resources:dust
+
+`textures/superheated_neutronium.png` by ChefZander CC BY-SA 4.0. Derivative of sbz_meteorites:neutronium
+
+`textures/rough_glimmerstone.png`
+`textures/glimmerstone_bricks.png` https://luke100000.itch.io/textures CC0.
+
+`textures/iron_rod.png`
+`textures/chisel.png` by ChefZander (c) 2026 - CC BY-SA 4.0.
