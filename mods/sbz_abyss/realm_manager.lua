@@ -23,13 +23,13 @@ function sbz_realms.register_realm(realm_type, data)
     realm.on_in = {}
     realm.generator = {}
 
-    --This table will exit if not all entrys are init
-    local reqired = { "room_size", "room_spawn_pos", "entry_point" }
-    for _, key in ipairs(reqired) do
+    --This table will exit if not all entries are init
+    local required = { "room_size", "room_spawn_pos", "entry_point" }
+    for _, key in ipairs(required) do
         if not data[key] then return false end
     end
 
-    --This set set what elemetns get copyed
+    --This set set what elements get copied
     local copy = {
         "room_size",
         "room_spawn_pos",
@@ -51,7 +51,7 @@ function sbz_realms.register_realm(realm_type, data)
 
     if type(data.loot_table) == "table" then sbz_realms.loot_tables[realm_type] = data.loot_table end
 
-    --initalize multiplexers
+    --initialize multiplexers
     sbz_realms._make_mux("on_player_enter_container", "on_enter", realm)
     sbz_realms._make_mux("on_player_exit_container", "on_exit", realm)
     sbz_realms._make_mux("on_player_in_container", "on_in", realm)
@@ -106,7 +106,7 @@ function sbz_realms.register_realm(realm_type, data)
         end
     end
 
-    --Prefab mangement
+    --Prefab management
     if type(data.prefabs) == "table" then
         realm.prefab_stack = {}
         for k, v in pairs(data.prefabs) do
@@ -261,7 +261,7 @@ function sbz_realms.register_realm(realm_type, data)
         "sneak_glitch",
         "no_teleport",
     }
-    local monoid_muli = { gravity = 1 / sbz_api.gravity, light = 1 / 14 }
+    local monoid_multi = { gravity = 1 / sbz_api.gravity, light = 1 / 14 }
 
     for _, key in ipairs(monoids) do
         if data[key] ~= nil then
@@ -271,14 +271,14 @@ function sbz_realms.register_realm(realm_type, data)
     end
 
     if realm.monoids then
-        if monoid_muli then realm.monoid_muli = monoid_muli end
+        if monoid_multi then realm.monoid_multi = monoid_multi end
 
         realm.on_enter[#realm.on_enter + 1] = function(player, id, realm)
             for _, key in ipairs(realm.monoids) do
                 local value = realm[key]
                 if value ~= nil then
-                    if type(value) == "number" and realm.monoid_muli[key] then
-                        value = value * realm.monoid_muli[key]
+                    if type(value) == "number" and realm.monoid_multi[key] then
+                        value = value * realm.monoid_multi[key]
                     end
                     player_monoids[key]:add_change(player, value, "sbz_realms:" .. key)
                 end
@@ -448,10 +448,10 @@ end)
 ---@param pos vector Player position.
 ---@param player PlayerRef
 function sbz_realms.exit_realm(pos, player)
-    -- Make it so we don't have to dupelicate code
+    -- Make it so we don't have to duplicate code
     sbz_area_containers.exit_room(pos, player)
 
-    -- Recheck the container propitty
+    -- Recheck the container property
     sbz_realms.check_player(player)
 end
 
@@ -468,7 +468,7 @@ function sbz_realms.enter_realm(pos, player, id, realm_type)
     if apos then core.load_area(apos.min, apos.max) end
     sbz_area_containers.teleport_to_room(player, id, realm.room_size, realm.room_spawn_pos, realm.entry_point)
 
-    -- Recheck the container propitty
+    -- Recheck the container property
     sbz_realms.check_player(player)
 end
 
@@ -566,7 +566,7 @@ function sbz_realms.generate_loot(inv, groups, scale)
     end
 end
 
---Relm managment
+--Realm management
 
 ---Create a room for a realm and link it to a container node.
 ---@param pos vector Container node position.
@@ -673,14 +673,14 @@ end
 function sbz_realms.get_realm_id_by_pos(pos)
     local ids = sbz_room_containers.room_areastore:get_areas_for_pos(pos, true, false)
     if not next(ids) then return end
-    return next(ids) -- if there are multiple ids the code has a problem, i won't concern myself with such things hovewer
+    return next(ids) -- if there are multiple ids the code has a problem, i won't concern myself with such things however
 end
 
 ---Look up the realm type of a room, caching it in `sbz_realms.realm_type`.
 ---@param id integer? Container id.
 ---@return string|false|nil realm_type Nil or false when the room has no linked container.
 function sbz_realms.get_realm_type_by_id(id)
-    -- It need the id of the continer
+    -- It need the id of the container
     if not id then return end
     if not sbz_room_containers.room_container_links[id] then return end
     local pos = core.get_position_from_hash(sbz_room_containers.room_container_links[id])

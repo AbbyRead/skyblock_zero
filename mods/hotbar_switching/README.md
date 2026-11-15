@@ -27,4 +27,4 @@ function hotbar_switching.can_player_switch(player)
 end
 ```
 
-The full API is documented in [lua_ls/init.meta.lua](lua_ls/init.meta.lua). More notes are in [docs/](docs).
+The full API is documented in [lua_ls/init.d.lua](lua_ls/init.d.lua). More notes are in [docs/](docs).

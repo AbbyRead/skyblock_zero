@@ -1,4 +1,4 @@
--- Option fields: see slua.sandbox_options in lua_ls/sandbox.meta.lua
+-- Option fields: see slua.sandbox_options in lua_ls/sandbox.d.lua
 
 ---@param options slua.sandbox_options
 ---@return thread?, (slua.syntax_error[]|string)?

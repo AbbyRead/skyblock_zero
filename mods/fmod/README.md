@@ -19,4 +19,4 @@ mymod.log("action", "loaded %s", mymod.title)
 mymod.dofile("api") -- runs <modpath>/api.lua
 ```
 
-The full API is documented in [lua_ls/init.meta.lua](lua_ls/init.meta.lua). More notes are in [docs/](docs), including text from the upstream README in [docs/upstream_notes.md](docs/upstream_notes.md).
+The full API is documented in [lua_ls/init.d.lua](lua_ls/init.d.lua). More notes are in [docs/](docs), including text from the upstream README in [docs/upstream_notes.md](docs/upstream_notes.md).

@@ -6,7 +6,7 @@ local flow_extras = flow_extras
 
 local gui = flow.widgets
 
--- Types: lua_ls/grid.meta.lua
+-- Types: lua_ls/grid.d.lua
 
 ---Lay out elements in a grid.
 ---@param fields flow_extras.Grid_fields

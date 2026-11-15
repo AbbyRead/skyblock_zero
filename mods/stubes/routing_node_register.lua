@@ -2,7 +2,7 @@
 -- Transport is handled in tube_transport.lua
 -- Routing blocks also keep their entities, they can be transparent
 
--- Entry fields: see stube.RoutingNodeDef in lua_ls/routing_node_register.meta.lua
+-- Entry fields: see stube.RoutingNodeDef in lua_ls/routing_node_register.d.lua
 ---@type { [string]: stube.RoutingNodeDef }
 stube.registered_routing_node = {}
 

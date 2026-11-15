@@ -13,6 +13,7 @@ futil.dofile("minetest", "texture")
 futil.dofile("minetest", "time")
 futil.dofile("minetest", "vector")
 
+---@diagnostic disable-next-line: undefined-global
 if INIT == "game" then
 	futil.dofile("minetest", "globalstep")
 	futil.dofile("minetest", "hud_ephemeral")

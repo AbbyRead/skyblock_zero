@@ -1,6 +1,6 @@
 # formspec_ast API
 
-Function signatures and descriptions live in the LuaLS stubs in `lua_ls/` (start with `lua_ls/core.meta.lua` and `lua_ls/helpers.meta.lua`). This file only covers behavior that the stubs do not: the AST format and worked examples.
+Function signatures and descriptions live in the LuaLS stubs in `lua_ls/` (start with `lua_ls/core.d.lua` and `lua_ls/helpers.d.lua`). This file only covers behavior that the stubs do not: the AST format and worked examples.
 
 Special Note: Specifically for readability, the parse and unparse functions have been renamed to `formspec_to_ast` and `ast_to_formspec`, respectively.  This was done so that it didn't look like a stutter to read the namespace and function together, and renamed from parse/unparse because those were too vague and not immediately clear as to which does what.  The old names still work, but they will not be referenced further in the documentation, or in the code (apart from aliasing them).
 

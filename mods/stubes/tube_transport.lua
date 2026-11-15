@@ -2,7 +2,7 @@
 
 local h, uh = core.hash_node_position, core.get_position_from_hash
 
--- Item and state fields: see stube.TubedItem and stube.TubeState in lua_ls/tube_transport.meta.lua
+-- Item and state fields: see stube.TubedItem and stube.TubeState in lua_ls/tube_transport.d.lua
 ---@type table<string, table<number, stube.TubeState>>
 local stubes = {} -- A table of all the tubed items, t[tube_name][h(tube_pos)] = TubeState
 stube.all_stubes = stubes
@@ -59,7 +59,7 @@ local function inter_tube_transport(tube_state, tube_dir, tube_vpos, is_short, a
         if is_short then return end
 
         move_connection(tube_state, 6, tube_dir, tube_vpos)
-        inter_tube_transport(tube_state, tube_dir, tube_vpos, is_short, true) -- May look worrysome to some, but makes sense if you think about it
+        inter_tube_transport(tube_state, tube_dir, tube_vpos, is_short, true) -- May look worrisome to some, but makes sense if you think about it
     end
 end
 

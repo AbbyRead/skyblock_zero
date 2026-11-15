@@ -1,4 +1,4 @@
--- Option and error types: see lua_ls/init.meta.lua
+-- Option and error types: see lua_ls/init.d.lua
 
 ---@diagnostic disable-next-line: lowercase-global
 ---@class slua

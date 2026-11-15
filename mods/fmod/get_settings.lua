@@ -108,7 +108,7 @@ local getters = {
 
 return function(modname)
 	local modpath = core.get_modpath(modname)
-	local settingtypes_lines = get_lines_from_file(modpath .. DIR_DELIM .. "settingtypes.txt")
+	local settingtypes_lines = get_lines_from_file(modpath .. "/settingtypes.txt")
 
 	if not settingtypes_lines then
 		return
@@ -119,7 +119,7 @@ return function(modname)
 		local full_name, short_name, datatype, default, params = parse_line(modname, line)
 		if full_name then
 			local getter = getters[datatype]
-			if getter then
+			if getter and short_name then
 				settings[short_name] = getter(full_name, default, params)
 			else
 				error("TODO: implement parsing settings of type " .. datatype)

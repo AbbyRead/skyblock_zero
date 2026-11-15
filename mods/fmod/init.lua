@@ -6,17 +6,17 @@ local get_modpath = core.get_modpath
 local our_modname = get_current_modname()
 local our_modpath = get_modpath(our_modname)
 
-local build_has = dofile(our_modpath .. DIR_DELIM .. "build_has.lua")
-local get_settings = dofile(our_modpath .. DIR_DELIM .. "get_settings.lua")
-local parse_version = dofile(our_modpath .. DIR_DELIM .. "parse_version.lua")
-
+local build_has = dofile(our_modpath .. "/build_has.lua")
+local get_settings = dofile(our_modpath .. "/get_settings.lua")
+local parse_version = dofile(our_modpath .. "/parse_version.lua")
+local INIT = INIT ---@diagnostic disable-line: undefined-global
 local function create(fork, extra_private_state)
 	local modname = get_current_modname()
 	local modpath = get_modpath(modname)
 	local S = core.get_translator(modname)
 	local F = core.formspec_escape
 
-	local mod_conf = Settings(modpath .. DIR_DELIM .. "mod.conf")
+	local mod_conf = Settings(modpath .. "/mod.conf")
 	assert(modname == mod_conf:get("name"), "mod name mismatch")
 
 	local version = parse_version(mod_conf:get("version"))
@@ -128,16 +128,16 @@ local function create(fork, extra_private_state)
 			end
 		end,
 
-		log = function(level, messagefmt, ...)
-			return core.log(level, f("[%s] %s", modname, f(messagefmt, ...)))
+		log = function(level, message_fmt, ...)
+			return core.log(level, f("[%s] %s", modname, f(message_fmt, ...)))
 		end,
 
-		chat_send_player = INIT == "game" and function(player, messagefmt, ...)
+		chat_send_player = INIT == "game" and function(player, message_fmt, ...)
 			if player.get_player_name then
 				player = player:get_player_name()
 			end
 
-			core.chat_send_player(player, f("[%s] %s", modname, S(messagefmt, ...)))
+			core.chat_send_player(player, f("[%s] %s", modname, S(message_fmt, ...)))
 		end,
 
 		chat_send_all = INIT == "game" and function(message, ...)
@@ -146,14 +146,14 @@ local function create(fork, extra_private_state)
 
 		dofile = function(...)
 			assert(modname == get_current_modname(), "attempt to call dofile from external mod")
-			local filename = table.concat({ modpath, ... }, DIR_DELIM) .. ".lua"
+			local filename = table.concat({ modpath, ... }, "/") .. ".lua"
 			local loader = assert(loadfile(filename))
 			return loader(private_state)
 		end,
 
 		async_dofile = function(...)
 			assert(modname == get_current_modname(), "attempt to call async_dofile from external mod")
-			local filename = table.concat({ modpath, ... }, DIR_DELIM) .. ".lua"
+			local filename = table.concat({ modpath, ... }, "/") .. ".lua"
 			return core.register_async_dofile(filename)
 		end,
 	},

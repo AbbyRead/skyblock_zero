@@ -4,7 +4,7 @@ local flow_extras = _G.flow_extras
 ---@module '../../formspec_ast/init.lua'
 local formspec_ast = _G.formspec_ast --[[@as formspec_ast]]
 
--- Types: lua_ls/search.meta.lua
+-- Types: lua_ls/search.d.lua
 
 --- Truth table of flow element types (in their lowercase format) that are considered to be walkable.
 ---@see flow_extras.walk

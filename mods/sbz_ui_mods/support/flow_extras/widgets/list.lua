@@ -10,7 +10,7 @@ local flow_extras = flow_extras
 -- box must use the same value or tiles drift off the slots.
 local DEFAULT_LIST_SPACING = 0.25
 
--- Types: lua_ls/list.meta.lua
+-- Types: lua_ls/list.d.lua
 
 ---Create a list with background images behind the tiles.
 ---

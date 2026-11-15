@@ -150,7 +150,7 @@
 ---@field sneak_glitch any?
 ---@field no_teleport any?
 ---@field monoids sbz_realms.MonoidName[]?
----@field monoid_muli table<string, number>? Multipliers applied to numeric monoid values
+---@field monoid_multi table<string, number>? Multipliers applied to numeric monoid values
 -- Multiplexer callbacks
 ---@field on_enter sbz_realms.RealmCallback[]
 ---@field on_exit sbz_realms.RealmCallback[]

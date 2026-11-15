@@ -1,4 +1,4 @@
--- Entry fields: see stube.ReceiverTypeDef in lua_ls/receiver_types.meta.lua
+-- Entry fields: see stube.ReceiverTypeDef in lua_ls/receiver_types.d.lua
 stube.registered_receiver_types = {} ---@type stube.ReceiverTypeDef[]
 
 --- Registers a receiver type to stube.registered_receiver_types
@@ -124,7 +124,7 @@ local function process_pipeworks_connect_sides(connect_sides, node, tube_dir)
     local facedir_vector = core.facedir_to_dir(facedir)
     if facedir > 23 then facedir = 0 end
     local rotate_by = -vector.dir_to_rotation(facedir_vector)
-    if math.floor(facedir / 4) ~= 0 and rotate_by.y < -1 then rotate_by.x = -(math.pi / 2) end -- HACK, that i am not going to fix, this was derived from brute force, it allows placing tubes to tubedevices from above work, specifically filter injectors
+    if math.floor(facedir / 4) ~= 0 and rotate_by.y < -1 then rotate_by.x = -(math.pi / 2) end -- HACK, that i am not going to fix, this was derived from brute force, it allows placing tubes to tube devices from above work, specifically filter injectors
     local correct_dir = vector.rotate(tube_dir, rotate_by)
     local wallmounted_dir = core.dir_to_wallmounted(correct_dir)
 
@@ -141,7 +141,7 @@ local function is_tubedevice(nodename)
     local reg = core.registered_nodes[nodename]
     if not reg then return false end
     if core.get_item_group(nodename, 'stube') == 1 then return false end
-    if reg.tubelike == 1 then return false end -- If it's a pipeworks tube, that's tootally different
+    if reg.tubelike == 1 then return false end -- If it's a pipeworks tube, that's totally different
     if reg.tube then return true end
     return false
 end
@@ -210,7 +210,7 @@ stube.register_receiver_type {
     end,
 }
 
-if core.global_exists 'pipeworks' then -- hijack pipeworks for our benefit nyehehe
+if core.global_exists 'pipeworks' then -- hijack pipeworks for our benefit nye hehe
     local old_scan_for_tube_objects = pipeworks.scan_for_tube_objects -- this runs when ANY PIPEWORKS TUBE OR TUBEDEVICE GETS PLACED, really convenient for me :)
 
     ---@diagnostic disable-next-line: duplicate-set-field

@@ -19,18 +19,18 @@ function futil.remove_item_with_meta(inv, listname, itemstack)
 		return ItemStack()
 	end
 	local removed = ItemStack()
-	for i = 1, inv:get_size(listname) do
-		local invstack = inv:get_stack(listname, i)
+	for slot = 1, inv:get_size(listname) do
+		local inv_stack = inv:get_stack(listname, slot)
 		if
-			invstack:get_name() == itemstack:get_name()
-			and invstack:get_wear() == itemstack:get_wear()
-			and invstack:get_meta() == itemstack:get_meta()
+			inv_stack:get_name() == itemstack:get_name()
+			and inv_stack:get_wear() == itemstack:get_wear()
+			and inv_stack:get_meta() == itemstack:get_meta()
 		then
 			local still_to_remove = itemstack:get_count() - removed:get_count()
-			local leftover = removed:add_item(invstack:take_item(still_to_remove))
+			local leftover = removed:add_item(inv_stack:take_item(still_to_remove))
 			-- if we've requested to remove more than the stack size, ignore the limit
 			removed:set_count(removed:get_count() + leftover:get_count())
-			inv:set_stack(listname, i, invstack)
+			inv:set_stack(listname, slot, inv_stack)
 			if removed:get_count() == itemstack:get_count() then
 				break
 			end

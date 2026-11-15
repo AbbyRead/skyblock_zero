@@ -1,6 +1,6 @@
 # hud_fs API
 
-Function signatures and behavior are documented in [`lua_ls/init.meta.lua`](lua_ls/init.meta.lua). `hud_fs.show_hud` and `hud_fs.close_hud` are all you need to manage HUDs: incremental updates and HUD IDs are tracked internally. This file covers what the annotations cannot.
+Function signatures and behavior are documented in [`lua_ls/init.d.lua`](lua_ls/init.d.lua). `hud_fs.show_hud` and `hud_fs.close_hud` are all you need to manage HUDs: incremental updates and HUD IDs are tracked internally. This file covers what the annotations cannot.
 
 ## Supported formspec features
 

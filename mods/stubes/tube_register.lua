@@ -1,4 +1,4 @@
--- Entry fields: see stube.TubeDef in lua_ls/tube_register.meta.lua
+-- Entry fields: see stube.TubeDef in lua_ls/tube_register.d.lua
 ---@type {[string]: stube.TubeDef }
 stube.registered_tubes = {}
 

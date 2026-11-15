@@ -66,7 +66,7 @@ If you want features that can't be implemented using formspecs, you can use a li
 ## Documentation
 
 - [API.md](API.md): supported formspec features and HUD element definitions.
-- [lua_ls/init.meta.lua](lua_ls/init.meta.lua): function reference.
+- [lua_ls/init.d.lua](lua_ls/init.d.lua): function reference.
 - [docs/FAQ.md](docs/FAQ.md)
 - [docs/performance.md](docs/performance.md)
 - [COPYRIGHT.md](COPYRIGHT.md): fork notice, copyright and licenses.

@@ -10,7 +10,7 @@ this mod is primarily for my own use, but i'd be elated if other people find it 
 
 ## Upstream API sketch
 
-This sketch is from the upstream README and is outdated. For example, it reads settingtypes.txt through `Settings` and shows `version` as a string. The authoritative description is `lua_ls/init.meta.lua`.
+This sketch is from the upstream README and is outdated. For example, it reads settingtypes.txt through `Settings` and shows `version` as a string. The authoritative description is `lua_ls/init.d.lua`.
 
 * `modname = fmod.create(fork)`
 

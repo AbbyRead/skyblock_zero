@@ -14,6 +14,6 @@ controls.register_on_press(function(player, key)
 end)
 ```
 
-`register_on_hold` and `register_on_release` work the same way and also receive the hold time in seconds. The full API is documented in [lua_ls/init.meta.lua](lua_ls/init.meta.lua).
+`register_on_hold` and `register_on_release` work the same way and also receive the hold time in seconds. The full API is documented in [lua_ls/init.d.lua](lua_ls/init.d.lua).
 
 Setting `controls_enable_debug` runs [debug/tests.lua](debug/tests.lua), which reports control events in chat.

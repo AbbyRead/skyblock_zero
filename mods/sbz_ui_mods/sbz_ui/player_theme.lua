@@ -286,7 +286,7 @@ local function protocol_version(player)
     return protocol_versions[player_name]
 end
 
--- Per-player cache of resolved theme state (see ThemeSnapshot in lua_ls/player_theme.meta.lua)
+-- Per-player cache of resolved theme state (see ThemeSnapshot in lua_ls/player_theme.d.lua)
 ---@type table<string, ThemeSnapshot>
 local snapshots = {}
 
@@ -566,7 +566,7 @@ local function build_hypertext_prepend(theme, config)
 
     if tags.global then
         local font = font_fragment(theme, config) and "font=mono " or ""
-
+        --cspell:disable-next-line
         result = result .. ("<global %scolor=%s>"):format(font, colors[tags.global] or "")
     end
 

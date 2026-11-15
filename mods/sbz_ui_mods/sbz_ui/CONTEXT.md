@@ -94,7 +94,7 @@ name: `browser_panel`, `categories`, `context`, `crafting`, `equipment`,
 `formspec_elements`, `formspecs`, `home`, `icons`, `item_browser`,
 `item_filter`, `lookup_refill`, `metrics`, `misc`, `player_settings`,
 `player_theme`, `registry`, `settings`, `theme_data` (largest; theme
-definitions), `theme_preview`, `util`, `waypoints`. Each `*.meta.lua` file is
+definitions), `theme_preview`, `util`, `waypoints`. Each `*.d.lua` file is
 the signature reference for its matching `*.lua` file.
 
 ## Assets

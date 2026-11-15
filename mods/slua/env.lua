@@ -1,7 +1,7 @@
 ---@class slua.env
 slua.env = {}
 
--- Config fields: see slua.env_config in lua_ls/env.meta.lua
+-- Config fields: see slua.env_config in lua_ls/env.d.lua
 
 local function immutable(table)
 	return setmetatable({}, {
@@ -19,7 +19,7 @@ local function make_slua_table(env_config)
 	-- the "__slua" name is also standardized, because it doesn't matter what the name is as long as the user can't accidentally stumble onto it
 	return immutable {
 		concat = function(str1, str2)
-			str1, str2 = tostring(str1), tostring(str2) -- does this perfectly simulate the type stuff? no. but its a-ok, afterall nobody will notice that `"a" .. true works`
+			str1, str2 = tostring(str1), tostring(str2) -- does this perfectly simulate the type stuff? no. but its a-ok, after all nobody will notice that `"a" .. true works`
 			assert(
 				(#str1 + #str2) <= env_config.max_string_len,
 
@@ -57,9 +57,9 @@ end
 local function wrap_with_limiting_function(f, limit_f)
 	return function(...)
 		limit_f()
-		local retvals = { f(...) }
+		local ret_vals = { f(...) }
 		limit_f()
-		return unpack(retvals)
+		return unpack(ret_vals)
 	end
 end
 
@@ -145,10 +145,10 @@ end
 local function retain_string_sandbox(f)
 	return function(...)
 		local sandboxed_string = getmetatable("").__index
-		local retvals = { f(...) }
+		local ret_vals = { f(...) }
 		getmetatable("").__index = sandboxed_string
 
-		return unpack(retvals)
+		return unpack(ret_vals)
 	end
 end
 
