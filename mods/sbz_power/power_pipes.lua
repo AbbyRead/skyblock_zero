@@ -215,7 +215,7 @@ do -- Power Tube recipe scope
 end
 
 --mekinism like pipe
-local battery_capacity = 5000
+local battery_capacity = 500
 pipeworks.register_tube("sbz_power:power_battery_tube", {
     description = "Power Battery Tube",
     plain = { { name = "power_tube_plain.png", backface_culling = pipeworks.tube_backface_culling, color = "green" } },

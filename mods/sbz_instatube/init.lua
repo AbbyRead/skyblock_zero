@@ -1157,7 +1157,7 @@ core.register_node(
     })
 )
 
-local battery_capacity = 5000
+local battery_capacity = 500
 
 core.register_node(
     "sbz_instatube:power_battery_instant_tube",
