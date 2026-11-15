@@ -35,7 +35,7 @@ sbz_power.register_battery("sbz_power:battery", {
     sounds = sbz_audio.matter(),
     tiles = { "battery.png" },
     groups = { matter = 1 },
-    battery_max = 5000,
+    battery_max = 1000,
 })
 
 do -- Battery recipe scope
@@ -58,7 +58,7 @@ sbz_power.register_battery("sbz_power:advanced_battery", {
     sounds = sbz_audio.matter(),
     tiles = { "advanced_battery.png" },
     groups = { matter = 1 },
-    battery_max = 20000,
+    battery_max = 5000,
 })
 
 do -- Advanced Battery recipe scope
@@ -80,7 +80,7 @@ sbz_power.register_battery("sbz_power:very_advanced_battery", {
     sounds = sbz_audio.matter(),
     tiles = { "very_advanced_battery.png" },
     groups = { matter = 1, level = 2 },
-    battery_max = 200000,
+    battery_max = 20000,
 })
 
 do -- Very Advanced Battery recipe scope
