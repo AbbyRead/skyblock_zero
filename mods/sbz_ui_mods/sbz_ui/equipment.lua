@@ -45,7 +45,9 @@ end
 
 ---@param i integer
 ---@return string
-local function slot_list(i) return "equipment" .. i end
+local function slot_list(i)
+    return "equipment" .. i
+end
 
 ---@param stack ItemStack
 ---@return string? id
@@ -56,15 +58,21 @@ end
 
 ---@param id string
 ---@return string
-local function bag_list(id) return BAG_PREFIX .. id end
+local function bag_list(id)
+    return BAG_PREFIX .. id
+end
 
 ---@param listname string
 ---@return boolean
-local function is_bag_list(listname) return listname:sub(1, #BAG_PREFIX) == BAG_PREFIX end
+local function is_bag_list(listname)
+    return listname:sub(1, #BAG_PREFIX) == BAG_PREFIX
+end
 
 ---@param i integer
 ---@return string
-local function storinator_page(i) return "storinator" .. i end
+local function storinator_page(i)
+    return "storinator" .. i
+end
 
 ---@param listname string
 ---@return integer? i Slot number, if `listname` is an equipment slot list
@@ -76,12 +84,16 @@ end
 ---Calls `fn(list, i)` for every equipment slot.
 ---@param fn fun(list: string, i: integer)
 local function each_slot(fn)
-    for i = 1, EQUIPMENT_SLOTS do fn(slot_list(i), i) end
+    for i = 1, EQUIPMENT_SLOTS do
+        fn(slot_list(i), i)
+    end
 end
 
 ---@param player PlayerRef
 ---@return string
-local function inv_name(player) return player:get_player_name() .. "_equipment" end
+local function inv_name(player)
+    return player:get_player_name() .. "_equipment"
+end
 
 ---@param player PlayerRef
 ---@return InvRef?
@@ -327,8 +339,18 @@ local function reconcile_slot(player, equipment_inv, i)
     local size = player_inv:get_size(contents)
     if size ~= slots then
         if size ~= 0 then
-            core.log("warning", "[sbz_ui] repairing equipment slot " .. i .. " of " .. player:get_player_name()
-                .. " (list size " .. size .. ", capacity " .. slots .. ")")
+            core.log(
+                "warning",
+                "[sbz_ui] repairing equipment slot "
+                    .. i
+                    .. " of "
+                    .. player:get_player_name()
+                    .. " (list size "
+                    .. size
+                    .. ", capacity "
+                    .. slots
+                    .. ")"
+            )
         end
         for si = slots + 1, size do
             return_to_player(player, player_inv:get_stack(contents, si))
@@ -352,7 +374,9 @@ local function sweep_orphan_bags(player, equipment_inv)
     for name, items in pairs(player_inv:get_lists()) do
         if is_bag_list(name) and not used[name] then
             core.log("warning", "[sbz_ui] returning orphaned storage " .. name .. " of " .. player:get_player_name())
-            for _, item in ipairs(items) do return_to_player(player, item) end
+            for _, item in ipairs(items) do
+                return_to_player(player, item)
+            end
             player_inv:set_size(name, 0)
         end
     end
@@ -411,9 +435,7 @@ function sbz_ui.collect_equipment(player)
     end
     save_equipment_metadata(player, inv)
     local ctx = sbz_ui.get_context(player)
-    if ctx.page == "equipment" or ctx.page:find("^storinator%d$") then
-        sbz_ui.set_page(player, "equipment")
-    end
+    if ctx.page == "equipment" or ctx.page:find("^storinator%d$") then sbz_ui.set_page(player, "equipment") end
     return out
 end
 
@@ -470,7 +492,6 @@ sbz_ui.equipment = {
     toggle_slot = toggle_slot,
 }
 
-
 -------------------------------------------------------------------------------
 -- Engine callbacks
 -------------------------------------------------------------------------------
@@ -495,7 +516,13 @@ core.register_on_joinplayer(function(player)
             reconcile_slot(user, inv, i)
             save_equipment_metadata(user, inv)
             if def then
-                call_hook(def, "on_equip", user, inv:get_stack(listname, 1), { list = listname, index = i, kind = def.kind })
+                call_hook(
+                    def,
+                    "on_equip",
+                    user,
+                    inv:get_stack(listname, 1),
+                    { list = listname, index = i, kind = def.kind }
+                )
             end
             refresh_equipment_page(user)
         end,
@@ -566,7 +593,9 @@ core.register_on_dieplayer(function(player)
     if core.settings:get_bool("sbz_ui_drop_equipment_on_death", false) then
         local pos = player:get_pos()
         ---@cast player PlayerRef
-        for _, stack in ipairs(sbz_ui.collect_equipment(player)) do core.item_drop(stack, player, pos) end
+        for _, stack in ipairs(sbz_ui.collect_equipment(player)) do
+            core.item_drop(stack, player, pos)
+        end
     else
         apply_all(player, "on_unequip", "died")
     end
@@ -605,23 +634,25 @@ end)
 core.register_allow_player_inventory_action(function(player, action, inventory, info)
     if action == "move" then
         -- block moving a storinator into any storinator contents list
-        if info.to_list and info.from_list and info.from_index
+        if
+            info.to_list
+            and info.from_list
+            and info.from_index
             and is_bag_list(info.to_list)
-            and get_storage_slots(inventory:get_stack(info.from_list, info.from_index)) then
+            and get_storage_slots(inventory:get_stack(info.from_list, info.from_index))
+        then
             return 0
         end
         return info.count
     end
     local listname, stack = info.listname, info.stack
     if not listname or not stack then return 0 end
-    if action == "put" and is_bag_list(listname) and get_storage_slots(stack) then
-        return 0
-    end
+    if action == "put" and is_bag_list(listname) and get_storage_slots(stack) then return 0 end
     return stack:get_count()
 end)
 
 -------------------------------------------------------------------------------
--- Portable Storinators 
+-- Portable Storinators
 -------------------------------------------------------------------------------
 
 sbz_ui.register_equipment("sbz_ui:portable_storinator_1row", {

@@ -312,7 +312,12 @@ sbz_api.register_element(
 
 sbz_api.register_element("bronze", "#87461d", ES("Bronze") .. " %s (CuSn)", { part_of_crusher_drops = false })
 sbz_api.register_element("invar", "#808080", ES("Invar") .. " %s (FeNi)", { part_of_crusher_drops = false })
-sbz_api.register_element("titanium_alloy", "#B0C4DE", ES("Titanium Alloy") .. " %s (TiAl)", { part_of_crusher_drops = false })
+sbz_api.register_element(
+    "titanium_alloy",
+    "#B0C4DE",
+    ES("Titanium Alloy") .. " %s (TiAl)",
+    { part_of_crusher_drops = false }
+)
 
 -- RADIOACTIVE TECH
 
@@ -356,7 +361,12 @@ sbz_api.register_element(
     ES("White Gold") .. " %s (AuNi)",
     { disabled = true, part_of_crusher_drops = false }
 )
-sbz_api.register_element("brass", "#B5A642", ES("Brass") .. " %s (CuZn)", { disabled = true, part_of_crusher_drops = false })
+sbz_api.register_element(
+    "brass",
+    "#B5A642",
+    ES("Brass") .. " %s (CuZn)",
+    { disabled = true, part_of_crusher_drops = false }
+)
 
 core.register_abm({
     label = "Freeze liquid metals (group:cold>=1 contacting them)",

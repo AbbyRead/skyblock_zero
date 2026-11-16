@@ -15,5 +15,3 @@ Setting this to 'false' disables diffuse lighting of entity
 Note: ignored for "item", "wielditem" and "node" visual
 ]]
 ---@field shaded boolean
-
-

@@ -5,7 +5,9 @@ local S = core.get_translator("sbz_ui")
 -- `condition` decides per player whether the category button is shown at all.
 
 ---@param player PlayerRef
-local function in_creative(player) return core.is_creative_enabled(player:get_player_name()) end
+local function in_creative(player)
+    return core.is_creative_enabled(player:get_player_name())
+end
 
 local defs = {
     {
@@ -137,7 +139,9 @@ local defs = {
         label = S("Uncategorized"),
         description = S("Not in Any Category Yet. Anything Listed Here Needs a Tag or a Rule."),
         -- Only worth a button while something is in it
-        condition = function() return next(sbz_ui.registered_category_items.uncategorized) ~= nil end,
+        condition = function()
+            return next(sbz_ui.registered_category_items.uncategorized) ~= nil
+        end,
     },
 }
 

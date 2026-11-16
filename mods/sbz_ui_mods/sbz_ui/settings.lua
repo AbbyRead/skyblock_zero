@@ -7,9 +7,9 @@ local settings = {
     lite = {
         conf_value = core.settings:get_bool("sbz_ui_lite", false),
         title = S("Lite mode"),
-        desc = S("Reduced formspec layout, optimized for smaller displays.")
-            .. " "
-            .. S("Note: This may also disable some features to free up visual space."),
+        desc = S("Reduced formspec layout, optimized for smaller displays.") .. " " .. S(
+            "Note: This may also disable some features to free up visual space."
+        ),
     },
     hide_disabled_buttons = {
         conf_value = core.settings:get_bool("sbz_ui_hide_disabled_buttons", false),

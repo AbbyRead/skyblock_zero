@@ -1,7 +1,9 @@
 local util = require("spec.util")
 
 describe("enum declaration", function()
-   it("declares a enum with local type", util.check([[
+    it(
+        "declares a enum with local type",
+        util.check([[
       local type t = enum
          "left"
          "right"
@@ -14,9 +16,12 @@ describe("enum declaration", function()
             return "right"
          end
       end
-   ]]))
+   ]])
+    )
 
-   it("declares a enum with local enum", util.check([[
+    it(
+        "declares a enum with local enum",
+        util.check([[
       local enum t
          "left"
          "right"
@@ -29,9 +34,12 @@ describe("enum declaration", function()
             return "right"
          end
       end
-   ]]))
+   ]])
+    )
 
-   it("declares a enum with global type", util.check([[
+    it(
+        "declares a enum with global type",
+        util.check([[
       global type t = enum
          "left"
          "right"
@@ -44,9 +52,12 @@ describe("enum declaration", function()
             return "right"
          end
       end
-   ]]))
+   ]])
+    )
 
-   it("declares a enum with global enum", util.check([[
+    it(
+        "declares a enum with global enum",
+        util.check([[
       global enum t
          "left"
          "right"
@@ -59,9 +70,13 @@ describe("enum declaration", function()
             return "right"
          end
       end
-   ]]))
+   ]])
+    )
 
-   it("produces a nice error when local declared with the old syntax", util.check_syntax_error([[
+    it(
+        "produces a nice error when local declared with the old syntax",
+        util.check_syntax_error(
+            [[
       local t = enum
          "left"
          "right"
@@ -74,11 +89,17 @@ describe("enum declaration", function()
             return "right"
          end
       end
-   ]], {
-      { y = 1, msg = "syntax error: this syntax is no longer valid; use 'local enum t'" },
-   }))
+   ]],
+            {
+                { y = 1, msg = "syntax error: this syntax is no longer valid; use 'local enum t'" },
+            }
+        )
+    )
 
-   it("produces a nice error when global declared with the old syntax", util.check_syntax_error([[
+    it(
+        "produces a nice error when global declared with the old syntax",
+        util.check_syntax_error(
+            [[
       global t = enum
          "left"
          "right"
@@ -91,24 +112,36 @@ describe("enum declaration", function()
             return "right"
          end
       end
-   ]], {
-      { y = 1, msg = "syntax error: this syntax is no longer valid; use 'global enum t'" },
-   }))
+   ]],
+            {
+                { y = 1, msg = "syntax error: this syntax is no longer valid; use 'global enum t'" },
+            }
+        )
+    )
 
-   it("produces a nice error when attempting to nest in a table", util.check_syntax_error([[
+    it(
+        "produces a nice error when attempting to nest in a table",
+        util.check_syntax_error(
+            [[
       local t = {
          Point = enum
             "hi"
          end
       }
-   ]], {
-      { y = 2, msg = "syntax error: this syntax is no longer valid; declare nested enum inside a record" },
-   }))
+   ]],
+            {
+                { y = 2, msg = "syntax error: this syntax is no longer valid; declare nested enum inside a record" },
+            }
+        )
+    )
 
-   it("accepts enum as soft keyword", util.check([[
+    it(
+        "accepts enum as soft keyword",
+        util.check([[
       local enum = 2
       local t = {
          enum = enum,
       }
-   ]]))
+   ]])
+    )
 end)

@@ -32,7 +32,8 @@ Returns a list of the mods' names that are loaded or yet to be loaded during sta
 ---@nodiscard
 function core.get_modnames() end
 
---[[ core.get_game_info() split off into ./game_info.lua ]]--
+--[[ core.get_game_info() split off into ./game_info.lua ]]
+--
 
 --[[
 Returns the world directory, e.g. `"/home/user/.minetest/world"`.
@@ -49,13 +50,17 @@ Returns true when running in singleplayer mode.
 ---@return boolean
 function core.is_singleplayer() end
 
---[[ core.features .. core.has_features() split off into ./features.lua  ]]--
+--[[ core.features .. core.has_features() split off into ./features.lua  ]]
+--
 
---[[ core.get_player_information() split off into ./player_information.lua ]]--
+--[[ core.get_player_information() split off into ./player_information.lua ]]
+--
 
---[[ core.protocol_versions.lua() split off into ./protocol_versions.lua ]]--
+--[[ core.protocol_versions.lua() split off into ./protocol_versions.lua ]]
+--
 
---[[ core.get_player_window_information() split off into ./player_information.lua ]]--
+--[[ core.get_player_window_information() split off into ./player_information.lua ]]
+--
 
 -- ------------------------------- filesystem ------------------------------- --
 
@@ -120,7 +125,8 @@ function core.safe_file_write(path, content) end
 
 -- ----------------------------- engine version ----------------------------- --
 
---[[ core.get_version() split off into ./engine_version.lua ]]--
+--[[ core.get_version() split off into ./engine_version.lua ]]
+--
 
 -- --------------------------------- hashing -------------------------------- --
 

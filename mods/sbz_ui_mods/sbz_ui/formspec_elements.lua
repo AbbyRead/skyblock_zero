@@ -27,14 +27,16 @@ end
 ---@return string
 function fs.listcolors(slot_bg_normal, slot_bg_hover, slot_border, tooltip_bgcolor, tooltip_fontcolor)
     -- Only 2, 3, or 5 argument forms are valid
-    if slot_border == nil then
-        return ("listcolors[%s;%s]"):format(slot_bg_normal, slot_bg_hover)
-    end
+    if slot_border == nil then return ("listcolors[%s;%s]"):format(slot_bg_normal, slot_bg_hover) end
     if tooltip_bgcolor == nil then
         return ("listcolors[%s;%s;%s]"):format(slot_bg_normal, slot_bg_hover, slot_border)
     end
     return ("listcolors[%s;%s;%s;%s;%s]"):format(
-        slot_bg_normal, slot_bg_hover, slot_border, tooltip_bgcolor, tooltip_fontcolor
+        slot_bg_normal,
+        slot_bg_hover,
+        slot_border,
+        tooltip_bgcolor,
+        tooltip_fontcolor
     )
 end
 

@@ -35,7 +35,7 @@ function stube.get_prefix_tube_name(name)
 end
 
 function stube.get_tube_dir(name)
-    return assert(tonumber(name:sub(-7, -7)), '!? report this as a bug')
+    return assert(tonumber(name:sub(-7, -7)), "!? report this as a bug")
 end
 
 function stube.split_tube_name(name)
@@ -49,7 +49,7 @@ function stube.split_tube_name(name)
 end
 
 function stube.join_tube_name(split)
-    return split.prefix .. '_' .. split.dir .. table.concat(split.connections, '')
+    return split.prefix .. "_" .. split.dir .. table.concat(split.connections, "")
 end
 
 -- the order in which i chose the connections was kinda stupid, because it isn't the wallmounted direction

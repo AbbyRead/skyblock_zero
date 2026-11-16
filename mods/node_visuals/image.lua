@@ -63,19 +63,13 @@ function node_visuals.get_inventory_image(item_name)
     if wield_image and #wield_image > 0 then return wield_image end
 
     local tiles = def.tiles
-    if not tiles or #tiles == 0 then
-        return fallback
-    end
+    if not tiles or #tiles == 0 then return fallback end
 
     local drawtype = def.drawtype
 
-    if flat_sprite_drawtypes[drawtype] then
-        return tile_to_image(tiles[1], fallback)
-    end
+    if flat_sprite_drawtypes[drawtype] then return tile_to_image(tiles[1], fallback) end
 
-    if all_same_face_drawtypes[drawtype] then
-        return cube(tile_to_image(tiles[1], fallback))
-    end
+    if all_same_face_drawtypes[drawtype] then return cube(tile_to_image(tiles[1], fallback)) end
 
     -- Composite the overlay (tiles[2]) over the base (tiles[1]).
     if drawtype == "connected" then
@@ -109,16 +103,12 @@ function node_visuals.is_3d_node(item_name)
     local wield_image = resolve_tile(def.wield_image)
     local has_2d = (inventory_image and #inventory_image > 0) or (wield_image and #wield_image > 0)
 
-    if def.drawtype == "nodebox" or def.drawtype == "mesh" then
-        return not has_2d
-    end
+    if def.drawtype == "nodebox" or def.drawtype == "mesh" then return not has_2d end
 
     -- Animated tiles: let the engine animate the node.
     if def.tiles then
         for _, tile in ipairs(def.tiles) do
-            if type(tile) == "table" and tile.animation then
-                return not has_2d
-            end
+            if type(tile) == "table" and tile.animation then return not has_2d end
         end
     end
 

@@ -241,7 +241,9 @@ core.register_node(
                         pipeworks.tube_inject_item(vector.add(item_output, dir), item_output, vel, stack)
                     end
                     local empty = {}
-                    for i = 1, 16 do empty[i] = ItemStack() end
+                    for i = 1, 16 do
+                        empty[i] = ItemStack()
+                    end
                     inventory:set_list("output", empty)
                 end
             end
@@ -349,7 +351,12 @@ sbz_api.register_machine(
                     meta:set_int("active", 1)
                     meta:set_string(
                         "infotext",
-                        S("Powering @1 motors, consuming @2Cj, @3Cj per motor", motors, motor_consume, crusher_power_consume)
+                        S(
+                            "Powering @1 motors, consuming @2Cj, @3Cj per motor",
+                            motors,
+                            motor_consume,
+                            crusher_power_consume
+                        )
                     )
                     if
                         core.registered_nodes[controller_node.name].power_port_action(

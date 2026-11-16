@@ -126,7 +126,6 @@ tinting (tonemaps are used).
 ]]
 ---@field fog_tint_type "custom"|"default"
 
-
 -- ------------------------- PlayerSkyParameters.fog ------------------------ --
 
 --[[
@@ -180,8 +179,6 @@ Overrides the color of the fog. Unlike `base_color` this applies regardless
 of the skybox type.
 ]]
 ---@field fog_color ColorSpec
-
-
 
 -- ----------------------- PlayerSkyParameters.__base ----------------------- --
 
@@ -410,7 +407,6 @@ Sky type. `"plain"` uses 0 textures and `base_color` is used as both fog
 and sky.
 ]]
 ---@field type "plain"
-
 
 -- --------------------------- PlayerSkyParameters -------------------------- --
 

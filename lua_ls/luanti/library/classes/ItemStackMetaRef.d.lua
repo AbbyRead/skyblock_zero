@@ -139,7 +139,6 @@ function ItemStackMetaRef:from_table(data) end
 ---@return MetadataTable.item
 function ItemStackMetaRef:to_table() end
 
-
 --[[
 * `set_tool_capabilities([tool_capabilities])`
     * Overrides the item's tool capabilities

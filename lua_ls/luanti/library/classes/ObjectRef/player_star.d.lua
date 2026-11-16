@@ -79,7 +79,6 @@ a random integer.
 ---@class PlayerRef
 local PlayerRef
 
-
 --[[
 * `set_stars(star_parameters)`:
     * Passing no arguments resets stars to their default values.

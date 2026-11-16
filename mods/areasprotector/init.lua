@@ -26,7 +26,13 @@ areas:registerProtectionCondition(function(pos1, pos2, name)
     local core_no_protects_pos2 =
         vector.add(pos1, vector.new(-core_no_protects_radius, -core_no_protects_radius, -core_no_protects_radius))
 
-    if #core.find_nodes_in_area(core_no_protects_pos1, core_no_protects_pos2, { "sbz_resources:the_core", "sbz_abyss:the_abyssal_core" }) > 0 then
+    if
+        #core.find_nodes_in_area(
+            core_no_protects_pos1,
+            core_no_protects_pos2,
+            { "sbz_resources:the_core", "sbz_abyss:the_abyssal_core" }
+        ) > 0
+    then
         return false, S("Too close to core.")
     end
 end)
@@ -181,7 +187,8 @@ local function on_place(itemstack, player, pointed, horizontal_reach, vertical_r
     if user_areas >= max_protectors and not core.check_player_privs(name, "areas") then
         core.chat_send_player(
             name,
-            PS("You are using too many protector blocks: this server allows you to use up to @1 protector block, and you already have @2.",
+            PS(
+                "You are using too many protector blocks: this server allows you to use up to @1 protector block, and you already have @2.",
                 "You are using too many protector blocks: this server allows you to use up to @1 protector blocks, and you already have @2.",
                 max_protectors,
                 max_protectors,
@@ -191,12 +198,16 @@ local function on_place(itemstack, player, pointed, horizontal_reach, vertical_r
         if size_word == "small" then
             core.chat_send_player(
                 name,
-                S("If you need to protect more, please consider using the larger protector blocks, using the chat commands instead, or at the very least taking the time to rename some of your areas to something more descriptive first.")
+                S(
+                    "If you need to protect more, please consider using the larger protector blocks, using the chat commands instead, or at the very least taking the time to rename some of your areas to something more descriptive first."
+                )
             )
         else
             core.chat_send_player(
                 name,
-                S("If you need to protect more, please consider using the chat commands instead, or at the very least take the time to rename some of your areas to something more descriptive first.")
+                S(
+                    "If you need to protect more, please consider using the chat commands instead, or at the very least take the time to rename some of your areas to something more descriptive first."
+                )
             )
         end
         return itemstack
@@ -226,7 +237,9 @@ local function after_dig(pos, oldnode, old_metadata, digger, size_word)
         local owner = old_metadata.fields.owner
         local id = tonumber(old_metadata.fields.area_id)
         if areas.areas[id] and areas:isAreaOwner(id, owner) then areas:remove(id) end
-        for k, v in pairs(core.deserialize(old_metadata.fields.owners_area_id) --[[@as integer[]?]] or {}) do
+        for k, v in
+            pairs(core.deserialize(old_metadata.fields.owners_area_id) --[[@as integer[]?]] or {})
+        do
             if areas.areas[v] and areas:isAreaOwner(v, areas.areas[v].owner) then areas:remove(v) end
         end
         areas:save()
@@ -280,9 +293,7 @@ end
 
 local function can_dig(pos, player)
     -- Require the owner of the protector to be able to break the protector (not a member)
-    if player == nil then
-        return true
-    end
+    if player == nil then return true end
     -- If they can bypass protection and/or have 'server' priv (i.e. server admin or staff)
     if core.check_player_privs(player, "protection_bypass") or core.check_player_privs(player, "server") then
         return true
@@ -356,7 +367,8 @@ mesecon.register_on_mvps_move(function(moved)
             if core.get_item_group(moved_node.node.name, "protector") > 0 then
                 local meta = core.get_meta(moved_node.pos)
                 local id = meta:get_int("area_id")
-                local owners_area_id = core.deserialize(meta:get_string("owners_area_id") or "") --[[@as integer[]?]] or {}
+                local owners_area_id = core.deserialize(meta:get_string("owners_area_id") or "") --[[@as integer[]?]]
+                    or {}
                 local new_pos1 = vector.add(vector.subtract(areas.areas[id].pos1, moved_node.oldpos), moved_node.pos)
                 local new_pos2 = vector.add(vector.subtract(areas.areas[id].pos2, moved_node.oldpos), moved_node.pos)
                 if not core.is_area_protected(new_pos1, new_pos2, areas.areas[id].owner) then

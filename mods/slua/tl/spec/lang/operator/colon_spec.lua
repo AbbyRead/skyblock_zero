@@ -1,8 +1,10 @@
 local util = require("spec.util")
 
 describe(":", function()
-   describe("on self", function()
-      it("can resolve methods (regression test for #812)", util.check([[
+    describe("on self", function()
+        it(
+            "can resolve methods (regression test for #812)",
+            util.check([[
          local interface A
             get_type: function(A): string
          end
@@ -17,6 +19,7 @@ describe(":", function()
          if b is B then
             print("woaw")
          end
-      ]]))
-   end)
+      ]])
+        )
+    end)
 end)

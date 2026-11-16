@@ -33,12 +33,11 @@ local function get_label_number(label, style)
     local number, text = label:match("^\027%(c@([^%)]+)%)(.*)$")
 
     -- Remove trailing escape sequence added by core.colorize().
-    if text then
-        text = text:gsub("\027%(c@[^%)]+%)$", "")
-    end
+    if text then text = text:gsub("\027%(c@[^%)]+%)$", "") end
 
-    return text or label, number and colorstring_to_number(number) or
-        (style.textcolor and colorstring_to_number(style.textcolor) or 0xFFFFFF)
+    return text or label,
+        number and colorstring_to_number(number)
+            or (style.textcolor and colorstring_to_number(style.textcolor) or 0xFFFFFF)
 end
 
 -- Disable the race condition workaround in 5.4.1 singleplayer
@@ -48,9 +47,7 @@ end
 local enable_race_condition_workaround = true
 if core.is_singleplayer() then
     local version = core.get_version()
-    if version.project == "Minetest" and version.string == "5.4.1" then
-        enable_race_condition_workaround = false
-    end
+    if version.project == "Minetest" and version.string == "5.4.1" then enable_race_condition_workaround = false end
 end
 
 local PLUS, TIMES = ("+*"):byte(1, 2)
@@ -65,29 +62,23 @@ local function get_font_size(style)
         -- Approximate a multiple size based on the font size
         if first_char == PLUS then
             size = tonumber(size:sub(2))
-            if size then
-                size = size + 16
-            end
+            if size then size = size + 16 end
         else
             size = tonumber(size)
         end
 
-        if size then
-            size = size / 16
-        end
+        if size then size = size / 16 end
     end
 
-    return size and {x = size, y = 0}
+    return size and { x = size, y = 0 }
 end
 
 local empty_table = {}
 local function get_style(node, styles_by_name, styles_by_type)
     local style = styles_by_name[node.name]
-    if not style then
-        return styles_by_type[node.type] or empty_table
-    end
+    if not style then return styles_by_type[node.type] or empty_table end
 
-    return setmetatable(style, {__index = styles_by_type[node.type]})
+    return setmetatable(style, { __index = styles_by_type[node.type] })
 end
 
 local function style_is_yes(value, default)
@@ -100,15 +91,13 @@ local function style_is_yes(value, default)
     end
 end
 
-local font_style_flags = {"bold", "italic", "mono"}
+local font_style_flags = { "bold", "italic", "mono" }
 local function get_style_flags(style)
     local flags = 0
     if style.font then
         local options = style.font:split(",")
         for i, flag in ipairs(font_style_flags) do
-            if table.indexof(options, flag) > 0 then
-                flags = flags + 2 ^ (i - 1)
-            end
+            if table.indexof(options, flag) > 0 then flags = flags + 2 ^ (i - 1) end
         end
     end
     return flags
@@ -121,7 +110,7 @@ function nodes.label(node, scale, _, _, _, _, styles_by_type)
     local elem = {
         type = "text",
         text = text,
-        alignment = {x = 1, y = 0},
+        alignment = { x = 1, y = 0 },
         number = number,
         size = get_font_size(style),
         style = get_style_flags(style),
@@ -129,7 +118,7 @@ function nodes.label(node, scale, _, _, _, _, styles_by_type)
 
     -- Hack for newlines. This will unfortunately break if the font size is
     -- changed from the default.
-    if elem.text:find('[\r\n]') then
+    if elem.text:find("[\r\n]") then
         elem.alignment.y = 1
         node.y = node.y - 10 / scale
     end
@@ -159,7 +148,8 @@ function nodes.image(node, scale, _, possibly_using_gles, client_hud_scale)
         local true_h = 2 ^ math.ceil(math.log(h) / log2_div)
         if true_w ~= w or true_h ~= h then
             texture = ("[combine:%sx%s:0,0=%s"):format(
-                true_w, true_h,
+                true_w,
+                true_h,
                 texture:gsub("\\", "\\\\"):gsub("%^", "\\^"):gsub(":", "\\:")
             )
         end
@@ -168,8 +158,8 @@ function nodes.image(node, scale, _, possibly_using_gles, client_hud_scale)
     return {
         type = "image",
         text = texture,
-        alignment = {x = 1, y = 1},
-        scale = {x = 1 / client_hud_scale, y = 1 / client_hud_scale},
+        alignment = { x = 1, y = 1 },
+        scale = { x = 1 / client_hud_scale, y = 1 / client_hud_scale },
     }
 end
 
@@ -188,20 +178,19 @@ function nodes.box(node, scale)
     -- Since hud_fs_box.png is guaranteed to be 1x1, scale can be used directly
     return {
         type = "image",
-        text = 'hud_fs_box.png^[colorize:' .. col,
-        alignment = {x = 1, y = 1},
-        scale = {x = node.w * scale, y = node.h * scale},
+        text = "hud_fs_box.png^[colorize:" .. col,
+        alignment = { x = 1, y = 1 },
+        scale = { x = node.w * scale, y = node.h * scale },
     }
 end
 
-function nodes.textarea(node, scale, add_node, _, _, styles_by_name,
-        styles_by_type)
+function nodes.textarea(node, scale, add_node, _, _, styles_by_name, styles_by_type)
     -- Add in separate nodes for the label and background
     if node.label and node.label ~= "" then
         add_node("label", {
             x = node.x,
             y = node.y - 10 / scale,
-            label = node.label
+            label = node.label,
         })
     end
 
@@ -212,7 +201,7 @@ function nodes.textarea(node, scale, add_node, _, _, styles_by_name,
             y = node.y,
             w = node.w,
             h = node.h,
-            color = "#757575FF"
+            color = "#757575FF",
         })
     end
     node.x = node.x + 5 / scale
@@ -225,9 +214,9 @@ function nodes.textarea(node, scale, add_node, _, _, styles_by_name,
     return {
         type = "text",
         text = table.concat(lines, "\n"),
-        alignment = {x = 1, y = 1},
+        alignment = { x = 1, y = 1 },
         number = 0xFFFFFF,
-        scale = {x = node.w * scale, y = node.h * scale},
+        scale = { x = node.w * scale, y = node.h * scale },
         size = get_font_size(style),
         style = get_style_flags(style),
     }
@@ -253,11 +242,8 @@ function nodes.item_image(node, ...)
     elseif def.wield_image and def.wield_image ~= "" then
         node.texture_name = def.wield_image
     elseif def.tiles then
-        node.texture_name = core.inventorycube(
-            get_tile_image(def.tiles, 1),
-            get_tile_image(def.tiles, 6),
-            get_tile_image(def.tiles, 3)
-        )
+        node.texture_name =
+            core.inventorycube(get_tile_image(def.tiles, 1), get_tile_image(def.tiles, 6), get_tile_image(def.tiles, 3))
     else
         node.texture_name = "unknown_node.png"
     end
@@ -268,14 +254,13 @@ function nodes.button(node, _, add_node, _, _, styles_by_name, styles_by_type)
     local style = get_style(node, styles_by_name, styles_by_type)
 
     -- This function is used by image_button and item_image_button as well
-    if node.drawborder or (node.drawborder == nil and
-            style_is_yes(style.border, true)) then
+    if node.drawborder or (node.drawborder == nil and style_is_yes(style.border, true)) then
         add_node("box", {
             x = node.x,
             y = node.y,
             w = node.w,
             h = node.h,
-            color = "#515151FF"
+            color = "#515151FF",
         })
     end
 
@@ -300,7 +285,7 @@ function nodes.button(node, _, add_node, _, _, styles_by_name, styles_by_type)
     return {
         type = "text",
         text = text,
-        alignment = {x = 0, y = 0},
+        alignment = { x = 0, y = 0 },
         number = number,
         size = get_font_size(style),
         style = get_style_flags(style),
@@ -314,8 +299,13 @@ nodes.item_image_button = nodes.button
 -- Used to decide which element types to pass through as-is
 -- "image" is a special case and is not included here
 local hud_elem_types = {
-    text = true, statbar = true, inventory = true, waypoint = true,
-    image_waypoint = true, compass = true, minimap = true,
+    text = true,
+    statbar = true,
+    inventory = true,
+    waypoint = true,
+    image_waypoint = true,
+    compass = true,
+    minimap = true,
 }
 
 local function render_error(err)
@@ -327,16 +317,14 @@ local function render(tree, possibly_using_gles, scale, z_index, window)
     if type(tree) == "string" then
         local err
         tree, err = formspec_ast.formspec_to_ast(tree)
-        if not tree then
-            return render_error(err)
-        end
+        if not tree then return render_error(err) end
     end
 
     tree = formspec_ast.flatten(tree)
 
     local hud_elems = {}
     local size_w, size_h = 0, 0
-    local pos = {x = 0.5, y = 0.5}
+    local pos = { x = 0.5, y = 0.5 }
     local offset_x, offset_y = 0, 0
     scale = scale or DEFAULT_SCALE
     z_index = z_index or DEFAULT_Z_INDEX
@@ -345,14 +333,20 @@ local function render(tree, possibly_using_gles, scale, z_index, window)
     local styles_by_type = {}
     local client_hud_scale = window and window.real_hud_scaling or 1
     local function add_node(node_type, node)
-        local elem = nodes[node_type](node, scale, add_node,
-            possibly_using_gles, client_hud_scale, styles_by_name,
-            styles_by_type)
+        local elem = nodes[node_type](
+            node,
+            scale,
+            add_node,
+            possibly_using_gles,
+            client_hud_scale,
+            styles_by_name,
+            styles_by_type
+        )
         elem.position = pos
         elem.z_index = z_index
         elem.offset = {
             x = (node.x + offset_x) * scale,
-            y = (node.y + offset_y) * scale
+            y = (node.y + offset_y) * scale,
         }
 
         -- Convert to legacy type field
@@ -371,11 +365,9 @@ local function render(tree, possibly_using_gles, scale, z_index, window)
             size_w, size_h = node.w, node.h
             offset_x, offset_y = -size_w / 2, -size_h / 2
         elseif node_type == "position" then
-            pos = {x = node.x, y = node.y}
+            pos = { x = node.x, y = node.y }
         elseif node_type == "anchor" then
-            if size_w == 0 or size_h == 0 then
-                return render_error("anchor[] without size[]")
-            end
+            if size_w == 0 or size_h == 0 then return render_error("anchor[] without size[]") end
             offset_x = -node.x * size_w
             offset_y = -node.y * size_h
         elseif node_type == "padding" and window then
@@ -397,9 +389,8 @@ local function render(tree, possibly_using_gles, scale, z_index, window)
                 window.size.y * (1 - node.y * 2) / size_h
             ) / client_hud_scale
         elseif node_type == "style" or node_type == "style_type" then
-            local styles = node_type == "style" and styles_by_name or
-                styles_by_type
-            for _, name in ipairs(node.selectors or {node.name}) do
+            local styles = node_type == "style" and styles_by_name or styles_by_type
+            for _, name in ipairs(node.selectors or { node.name }) do
                 local props = styles[name]
                 if not props then
                     props = {}
@@ -413,8 +404,10 @@ local function render(tree, possibly_using_gles, scale, z_index, window)
                     end
                 end
             end
-        elseif hud_elem_types[node_type] or (node_type == "image" and
-                node.texture_name == nil and node.text ~= nil) then
+        elseif
+            hud_elem_types[node_type]
+            or (node_type == "image" and node.texture_name == nil and node.text ~= nil)
+        then
             -- Pass through new HUD elements with type = "hud_type"
             hud_elems[#hud_elems + 1] = node
 
@@ -426,7 +419,9 @@ local function render(tree, possibly_using_gles, scale, z_index, window)
             end
         elseif nodes[node_type] then
             add_node(node_type, node)
-        elseif node_type == nil and (node --[[@as table<string, any>]]).hud_elem_type then
+        elseif
+            node_type == nil and (node --[[@as table<string, any>]]).hud_elem_type
+        then
             -- Pass through legacy HUD elements
             hud_elems[#hud_elems + 1] = node
 
@@ -462,32 +457,24 @@ local function compare_elems(old_elem, new_elem)
         if type(v) == "table" and type(v2) == "table" then
             -- Tables are guaranteed to be vectors at the moment, don't bother
             -- checking anything else to improve performance.
-            if v.x ~= v2.x or v.y ~= v2.y or v.z ~= v2.z then
-                differences[#differences + 1] = k
-            end
+            if v.x ~= v2.x or v.y ~= v2.y or v.z ~= v2.z then differences[#differences + 1] = k end
         elseif v ~= v2 then
             -- Sometimes the HUD element will need to be deleted/re-added.
-            if k == "type" or k == "hud_elem_type" or v2 == nil then
-                return true, nil
-            end
+            if k == "type" or k == "hud_elem_type" or v2 == nil then return true, nil end
             differences[#differences + 1] = k
         end
     end
 
     -- Check for missing keys in old_elem
     for k in pairs(new_elem) do
-        if old_elem[k] == nil then
-            differences[#differences + 1] = k
-        end
+        if old_elem[k] == nil then differences[#differences + 1] = k end
     end
 
     return false, differences
 end
 
 local function reshow_hud(name, formname, data)
-    if not hud_elems[name] or hud_elems[name][formname] ~= data then
-        return
-    end
+    if not hud_elems[name] or hud_elems[name][formname] ~= data then return end
 
     data[3] = nil
     local fs = data[4]
@@ -507,9 +494,7 @@ function hud_fs.show_hud(player, formname, formspec)
     end
 
     local name = player:get_player_name()
-    if not hud_elems[name] then
-        hud_elems[name] = {}
-    end
+    if not hud_elems[name] then hud_elems[name] = {} end
 
     -- Work around Minetest bug (should be fixed in 5.4)
     local info = core.get_player_information(name)
@@ -517,7 +502,7 @@ function hud_fs.show_hud(player, formname, formspec)
 
     local data = hud_elems[name][formname]
     if not data then
-        data = {{}, {}}
+        data = { {}, {} }
         hud_elems[name][formname] = data
     end
     local proto_ver = info.protocol_version
@@ -529,14 +514,11 @@ function hud_fs.show_hud(player, formname, formspec)
     end
 
     -- MultiCraft-specific detection of clients which may be using OpenGL ES 1
-    local possibly_using_gles = (info.platform == "Android" or
-        info.platform == "iOS")
+    local possibly_using_gles = (info.platform == "Android" or info.platform == "iOS")
 
     local ids, elems = data[1], data[2]
-    local window = core.get_player_window_information and
-        core.get_player_window_information(name)
-    local new_elems = render(formspec, possibly_using_gles, scales[formname],
-        z_indexes[formname], window)
+    local window = core.get_player_window_information and core.get_player_window_information(name)
+    local new_elems = render(formspec, possibly_using_gles, scales[formname], z_indexes[formname], window)
 
     -- Z-index was added to MT 5.2.0 (protocol version 39) and is ignored by
     -- older clients. Because of the way HUDs work, sometimes it's safest to
@@ -586,9 +568,13 @@ function hud_fs.show_hud(player, formname, formspec)
             end
 
             if DEBUG then
-                core.chat_send_player(name, "[DEBUG] Sent " ..
-                    update_packets .. " packet(s) using hud_change() and " ..
-                    "hud_remove() to update HUD")
+                core.chat_send_player(
+                    name,
+                    "[DEBUG] Sent "
+                        .. update_packets
+                        .. " packet(s) using hud_change() and "
+                        .. "hud_remove() to update HUD"
+                )
             end
         else
             -- Or resend every single HUD element
@@ -609,8 +595,7 @@ function hud_fs.show_hud(player, formname, formspec)
             end
 
             if DEBUG then
-                core.chat_send_player(name, "[DEBUG] Sent " ..
-                    resend_packets .. " packet(s) resending entire HUD")
+                core.chat_send_player(name, "[DEBUG] Sent " .. resend_packets .. " packet(s) resending entire HUD")
             end
         end
         return
@@ -662,11 +647,22 @@ function hud_fs.show_hud(player, formname, formspec)
 
     if DEBUG then
         local packets = modify_packets + replaced * 2 + added + removed
-        core.chat_send_player(name, "[DEBUG] Sent " .. packets ..
-            " network packet(s): Modified " .. modified ..
-            " elements in-place (for " .. modify_packets ..
-            " packet(s)), replaced " .. replaced .. ", added " .. added ..
-            " and removed " .. removed .. " element(s).")
+        core.chat_send_player(
+            name,
+            "[DEBUG] Sent "
+                .. packets
+                .. " network packet(s): Modified "
+                .. modified
+                .. " elements in-place (for "
+                .. modify_packets
+                .. " packet(s)), replaced "
+                .. replaced
+                .. ", added "
+                .. added
+                .. " and removed "
+                .. removed
+                .. " element(s)."
+        )
     end
 end
 
@@ -690,6 +686,4 @@ function hud_fs.set_scale(formname, scale)
     scales[formname] = scale
 end
 
-if DEBUG then
-    dofile(modpath .. "/debug/tests.lua")
-end
+if DEBUG then dofile(modpath .. "/debug/tests.lua") end

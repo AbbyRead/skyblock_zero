@@ -3,7 +3,9 @@ local mp = core.get_modpath("sbz_luacontroller_devices")
 local S = core.get_translator("sbz_luacontroller_devices")
 
 core.register_privilege("nic_user", {
-    description = S('If the server has priv locked the HTTP interface controller, this priv makes you able to place it. Called "nic_user" for legay reasons'),
+    description = S(
+        'If the server has priv locked the HTTP interface controller, this priv makes you able to place it. Called "nic_user" for legay reasons'
+    ),
     give_to_admin = true,
     give_to_singleplayer = true,
 })

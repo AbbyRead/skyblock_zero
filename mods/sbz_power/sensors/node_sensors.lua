@@ -77,7 +77,9 @@ sbz_api.register_stateful_machine(
                 if light_level < 0 then
                     return sbz_api.displayDialogLine(name, S("Light level needs to be above zero."))
                 end
-                if light_level > 14 then return sbz_api.displayDialogLine(name, S("Light level needs to be below 14.")) end
+                if light_level > 14 then
+                    return sbz_api.displayDialogLine(name, S("Light level needs to be below 14."))
+                end
                 light_level = math.floor(light_level)
                 meta:set_int("light_level", light_level)
             end

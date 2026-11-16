@@ -1,26 +1,34 @@
 local util = require("spec.util")
 
 describe("function call", function()
-   describe("results", function()
-      it("should be adjusted down to 1 result in an expression list", util.check([[
+    describe("results", function()
+        it(
+            "should be adjusted down to 1 result in an expression list",
+            util.check([[
          local function f(): string, number
          end
          local a, b = f(), "hi"
          a = "hey"
-      ]]))
+      ]])
+        )
 
-      it("can resolve type arguments based on expected type at use site (#512)", util.check([[
+        it(
+            "can resolve type arguments based on expected type at use site (#512)",
+            util.check([[
          local function get_foos<T>():{T}
             return {}
          end
 
          local foos:{integer} = get_foos()
          print(foos)
-      ]]))
-   end)
+      ]])
+        )
+    end)
 
-   describe("arguments", function()
-      it("type variables from returns resolve for arguments (regression test for #838)", util.check([[
+    describe("arguments", function()
+        it(
+            "type variables from returns resolve for arguments (regression test for #838)",
+            util.check([[
          local fcts: {integer:function(val: any, opt?: string): any}
 
          local function bar (val: number): number
@@ -65,6 +73,7 @@ describe("function call", function()
          })
 
          print(fcts)
-      ]]))
-   end)
+      ]])
+        )
+    end)
 end)

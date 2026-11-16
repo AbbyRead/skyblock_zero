@@ -57,18 +57,18 @@ end
 --====================
 
 -- stubes's tubes (not used by tubes, instead by anything else)
-stube.register_receiver_type {
+stube.register_receiver_type({
     is_receiver = function(node)
-        return core.get_item_group(node.name, 'stube') == 1
+        return core.get_item_group(node.name, "stube") == 1
     end,
     can_connect_to_receiver = function(node, dir, as_output)
         if not as_output then
             return (
-                (core.get_item_group(node.name, 'stube') == 1)
+                (core.get_item_group(node.name, "stube") == 1)
                 and (stube.opposite_wallmounted(stube.get_tube_dir(node.name)) ~= dir)
             ) -- tube must not be pointing away
         end
-        return core.get_item_group(node.name, 'stube') == 1
+        return core.get_item_group(node.name, "stube") == 1
     end,
 
     -- Called by anything that **isn't** an stube, as that has special updating behavior
@@ -91,15 +91,15 @@ stube.register_receiver_type {
         end
         return false
     end,
-}
+})
 
 -- routing nodes
-stube.register_receiver_type {
+stube.register_receiver_type({
     is_receiver = function(node)
-        return core.get_item_group(node.name, 'stube_routing_node') == 1
+        return core.get_item_group(node.name, "stube_routing_node") == 1
     end,
     can_connect_to_receiver = function(node, _)
-        return core.get_item_group(node.name, 'stube_routing_node') == 1
+        return core.get_item_group(node.name, "stube_routing_node") == 1
     end,
     receive_item = function(item, from_pos, pos, node, dir)
         local def = stube.registered_routing_node[node.name]
@@ -113,7 +113,7 @@ stube.register_receiver_type {
 
         return def.accept(state, item, pos, dir)
     end,
-}
+})
 
 --- PIPEWORKS
 
@@ -128,19 +128,19 @@ local function process_pipeworks_connect_sides(connect_sides, node, tube_dir)
     local correct_dir = vector.rotate(tube_dir, rotate_by)
     local wallmounted_dir = core.dir_to_wallmounted(correct_dir)
 
-    local index = (wallmounted_dir == 0 and 'top')
-        or (wallmounted_dir == 1 and 'bottom')
-        or (wallmounted_dir == 2 and 'right')
-        or (wallmounted_dir == 3 and 'left')
-        or (wallmounted_dir == 4 and 'front')
-        or (wallmounted_dir == 5 and 'back')
+    local index = (wallmounted_dir == 0 and "top")
+        or (wallmounted_dir == 1 and "bottom")
+        or (wallmounted_dir == 2 and "right")
+        or (wallmounted_dir == 3 and "left")
+        or (wallmounted_dir == 4 and "front")
+        or (wallmounted_dir == 5 and "back")
     return connect_sides[index] == 1 or connect_sides[index] == true
 end
 
 local function is_tubedevice(nodename)
     local reg = core.registered_nodes[nodename]
     if not reg then return false end
-    if core.get_item_group(nodename, 'stube') == 1 then return false end
+    if core.get_item_group(nodename, "stube") == 1 then return false end
     if reg.tubelike == 1 then return false end -- If it's a pipeworks tube, that's totally different
     if reg.tube then return true end
     return false
@@ -159,7 +159,7 @@ local function pipeworks_insert_object(pos, node, stack, vel, owner)
 end
 
 --- Register pipeworks compatibility
-stube.register_receiver_type {
+stube.register_receiver_type({
     is_receiver = function(node)
         return is_tubedevice(node.name)
     end,
@@ -208,9 +208,9 @@ stube.register_receiver_type {
             connect_sides = { front = 1, back = 1, left = 1, right = 1, top = 1, bottom = 1 },
         }
     end,
-}
+})
 
-if core.global_exists 'pipeworks' then -- hijack pipeworks for our benefit nye hehe
+if core.global_exists("pipeworks") then -- hijack pipeworks for our benefit nye hehe
     local old_scan_for_tube_objects = pipeworks.scan_for_tube_objects -- this runs when ANY PIPEWORKS TUBE OR TUBEDEVICE GETS PLACED, really convenient for me :)
 
     ---@diagnostic disable-next-line: duplicate-set-field
@@ -231,15 +231,15 @@ local function is_pipeworks_tube(name)
     local def = core.registered_nodes[name] --[[@as table]]
     if not def then return false end
 
-    if core.get_item_group(name, 'tube') ~= 1 then return false end
-    if core.get_item_group(name, 'tubedevice') ~= 1 then return false end
+    if core.get_item_group(name, "tube") ~= 1 then return false end
+    if core.get_item_group(name, "tubedevice") ~= 1 then return false end
     if not def.tubelike == 1 then return false end
     if not def.tube then return false end
     return true
 end
 
 --- Pipeworks tubes
-stube.register_receiver_type {
+stube.register_receiver_type({
     is_receiver = function(node)
         return is_pipeworks_tube(node.name)
     end,
@@ -264,8 +264,8 @@ stube.register_receiver_type {
             if not def.tube.can_go(pos, node, vel, item.stack, {}) then return false end
         end
 
-        pipeworks.tube_inject_item(pos, from_pos, vel, item.stack, item.owner or '')
+        pipeworks.tube_inject_item(pos, from_pos, vel, item.stack, item.owner or "")
         stube.delete_item_visual(item)
         return true
     end,
-}
+})

@@ -129,21 +129,23 @@ local warned_placeholders = {}
 ---@param theme ThemeDef
 ---@return string
 local function substitute(text, variables, theme)
-    return (text:gsub("@@([%w_]+)", function(key)
-        local value = variables[key]
-        local kind = type(value)
+    return (
+        text:gsub("@@([%w_]+)", function(key)
+            local value = variables[key]
+            local kind = type(value)
 
-        if kind == "string" or kind == "number" then return value end
-        -- Bool settings without when_true/when_false stay plain booleans
-        if kind == "boolean" then return tostring(value) end
+            if kind == "string" or kind == "number" then return value end
+            -- Bool settings without when_true/when_false stay plain booleans
+            if kind == "boolean" then return tostring(value) end
 
-        local label = theme_label(theme)
-        local warned_key = label .. "@@" .. key
-        if not warned_placeholders[warned_key] then
-            warned_placeholders[warned_key] = true
-            core.log("warning", ("[sbz_ui] Theme '%s' uses @@%s but has no such setting"):format(label, key))
-        end
-    end))
+            local label = theme_label(theme)
+            local warned_key = label .. "@@" .. key
+            if not warned_placeholders[warned_key] then
+                warned_placeholders[warned_key] = true
+                core.log("warning", ("[sbz_ui] Theme '%s' uses @@%s but has no such setting"):format(label, key))
+            end
+        end)
+    )
 end
 
 -- Themes already warned about by warn_if_list_bg_hidden
@@ -164,8 +166,13 @@ local function warn_if_list_bg_hidden(theme, resolved)
 
     if not rgba or (rgba.a or 255) == 255 then
         warned_list_bg[id] = true
-        core.log("warning", ("[sbz_ui] Theme '%s' sets list_bg but list_colors[1] is %s; slot textures will be hidden"):format(
-            id, color and "opaque" or "missing"))
+        core.log(
+            "warning",
+            ("[sbz_ui] Theme '%s' sets list_bg but list_colors[1] is %s; slot textures will be hidden"):format(
+                id,
+                color and "opaque" or "missing"
+            )
+        )
     end
 end
 
@@ -181,8 +188,17 @@ local TEXT_BUTTON_TYPES = { "button", "button_exit" }
 local IMAGE_BUTTON_TYPES = { "image_button", "item_image_button" }
 local BUTTONLIKE_TYPES = { "button", "image_button", "item_image_button", "button_exit" }
 local FONT_TYPES = {
-    "label", "vertlabel", "button", "button_exit", "image_button", "item_image_button",
-    "field", "pwdfield", "textarea", "tabheader", "textlist",
+    "label",
+    "vertlabel",
+    "button",
+    "button_exit",
+    "image_button",
+    "item_image_button",
+    "field",
+    "pwdfield",
+    "textarea",
+    "tabheader",
+    "textlist",
 }
 
 ---Raw stored theme name; "" when unset (use `get_theme_id` for the theme actually in use)
@@ -226,7 +242,11 @@ local function parse_config(theme, saved)
         local value = stored[name]
         if value ~= nil then
             local checked, err = sbz_ui.validate_theme_config_input(setting, value)
-            if err == nil then value = checked else value = nil end
+            if err == nil then
+                value = checked
+            else
+                value = nil
+            end
         end
         if value == nil then value = setting.default end
         config[name] = value
@@ -301,7 +321,13 @@ local function snapshot(player)
 
     local player_name = player:get_player_name()
     local snap = snapshots[player_name]
-    if snap and snap.theme == theme and snap.id == id and snap.name_raw == name_raw and snap.config_raw == config_raw then
+    if
+        snap
+        and snap.theme == theme
+        and snap.id == id
+        and snap.name_raw == name_raw
+        and snap.config_raw == config_raw
+    then
         return snap
     end
 
@@ -490,9 +516,7 @@ function sbz_ui.prepend_from_theme(theme, config)
             prepend[#prepend + 1] = fs.tableoptions({ "highlight_text=" .. colors.highlight_fg })
         end
 
-        if colors.highlight_bg then
-            prepend[#prepend + 1] = fs.tableoptions({ "highlight=" .. colors.highlight_bg })
-        end
+        if colors.highlight_bg then prepend[#prepend + 1] = fs.tableoptions({ "highlight=" .. colors.highlight_bg }) end
     end
 
     -- Last, so it can override anything above
@@ -570,8 +594,12 @@ local function build_hypertext_prepend(theme, config)
         result = result .. ("<global %scolor=%s>"):format(font, colors[tags.global] or "")
     end
 
-    if tags.big then result = result .. ("<tag name=big color=%s size=%d>"):format(colors[tags.big] or "", FONT_SIZE_BIG) end
-    if tags.bigger then result = result .. ("<tag name=bigger color=%s size=%d>"):format(colors[tags.bigger] or "", FONT_SIZE_BIGGER) end
+    if tags.big then
+        result = result .. ("<tag name=big color=%s size=%d>"):format(colors[tags.big] or "", FONT_SIZE_BIG)
+    end
+    if tags.bigger then
+        result = result .. ("<tag name=bigger color=%s size=%d>"):format(colors[tags.bigger] or "", FONT_SIZE_BIGGER)
+    end
     if tags.mono then result = result .. ("<tag name=mono color=%s font=mono>"):format(colors[tags.mono] or "") end
 
     return result

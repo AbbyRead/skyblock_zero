@@ -63,7 +63,6 @@ Always `"regular"`; may be omitted.
 ]]
 ---@field type "regular"?
 
-
 -- ------------------------------ NodeBox.fixed ----------------------------- --
 
 --[[
@@ -106,7 +105,6 @@ Box used when mounted to the floor.
 Box used when mounted to a wall.
 ]]
 ---@field wall_side NodeBox.box
-
 
 -- ---------------------------- NodeBox.connected --------------------------- --
 
@@ -179,7 +177,6 @@ Box or boxes drawn when there is *no* neighbor at all.
 Box or boxes drawn when there are *no* neighbors to the sides.
 ]]
 ---@field disconnected_sides NodeBox.boxes?
-
 
 -- --------------------------------- NodeBox -------------------------------- --
 

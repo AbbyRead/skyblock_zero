@@ -1,7 +1,9 @@
 local util = require("spec.util")
 
 describe("binary metamethod __le using <=", function()
-   it("can be set on a record", util.check([[
+    it(
+        "can be set on a record",
+        util.check([[
       local type Rec = record
          x: number
          metamethod __call: function(Rec, string, number): string
@@ -24,9 +26,12 @@ describe("binary metamethod __le using <=", function()
       if r <= s then
          print("yes")
       end
-   ]]))
+   ]])
+    )
 
-   it("can be used on a record prototype", util.check([[
+    it(
+        "can be used on a record prototype",
+        util.check([[
       local record A
          value: number
          metamethod __call: function(A, number): A
@@ -46,9 +51,12 @@ describe("binary metamethod __le using <=", function()
       if A <= A then
          print("wat!?")
       end
-   ]]))
+   ]])
+    )
 
-   it("can be used via the second argument", util.check([[
+    it(
+        "can be used via the second argument",
+        util.check([[
       local type Rec = record
          x: number
          metamethod __le: function(number, Rec): boolean
@@ -66,9 +74,13 @@ describe("binary metamethod __le using <=", function()
       if 10 <= s then
          print("yes")
       end
-   ]]))
+   ]])
+    )
 
-   it("preserves nominal type checking when resolving metamethods for operators", util.check_type_error([[
+    it(
+        "preserves nominal type checking when resolving metamethods for operators",
+        util.check_type_error(
+            [[
       local type Temperature = record
          n: number
          metamethod __le: function(t1: Temperature, t2: Temperature): boolean
@@ -97,13 +109,18 @@ describe("binary metamethod __le using <=", function()
       if temp2 <= birthday2 then
          print("wat")
       end
-   ]], {
-      { y = 26, msg = "Date is not a Temperature" },
-   }))
+   ]],
+            {
+                { y = 26, msg = "Date is not a Temperature" },
+            }
+        )
+    )
 end)
 
 describe("binary metamethod __le using >=", function()
-   it("can be set on a record", util.check([[
+    it(
+        "can be set on a record",
+        util.check([[
       local type Rec = record
          x: number
          metamethod __call: function(Rec, string, number): string
@@ -126,9 +143,12 @@ describe("binary metamethod __le using >=", function()
       if s >= r then
          print("yes")
       end
-   ]]))
+   ]])
+    )
 
-   it("can be used on a record prototype", util.check([[
+    it(
+        "can be used on a record prototype",
+        util.check([[
       local record A
          value: number
          metamethod __call: function(A, number): A
@@ -148,9 +168,12 @@ describe("binary metamethod __le using >=", function()
       if A >= A then
          print("wat!?")
       end
-   ]]))
+   ]])
+    )
 
-   it("can be used via the second argument", util.check([[
+    it(
+        "can be used via the second argument",
+        util.check([[
       local type Rec = record
          x: number
          metamethod __le: function(number, Rec): boolean
@@ -168,9 +191,13 @@ describe("binary metamethod __le using >=", function()
       if s >= 10 then
          print("yes")
       end
-   ]]))
+   ]])
+    )
 
-   it("preserves nominal type checking when resolving metamethods for operators", util.check_type_error([[
+    it(
+        "preserves nominal type checking when resolving metamethods for operators",
+        util.check_type_error(
+            [[
       local type Temperature = record
          n: number
          metamethod __le: function(t1: Temperature, t2: Temperature): boolean
@@ -199,7 +226,10 @@ describe("binary metamethod __le using >=", function()
       if birthday2 >= temp2 then
          print("wat")
       end
-   ]], {
-      { y = 26, msg = "Date is not a Temperature" },
-   }))
+   ]],
+            {
+                { y = 26, msg = "Date is not a Temperature" },
+            }
+        )
+    )
 end)

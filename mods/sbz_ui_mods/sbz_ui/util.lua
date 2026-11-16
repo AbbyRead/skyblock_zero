@@ -10,12 +10,9 @@ sbz_ui.strip_escapes = core.strip_escapes
 function sbz_ui.plain_text(player, text)
     local info = core.get_player_information(player:get_player_name())
     local lang = info and info.lang_code
-    if lang and lang ~= "" and core.get_translated_string then
-        text = core.get_translated_string(lang, text)
-    end
+    if lang and lang ~= "" and core.get_translated_string then text = core.get_translated_string(lang, text) end
     return sbz_ui.strip_escapes(text)
 end
-
 
 ---Gruvbox-derived fallback color palette
 ---@type Palette

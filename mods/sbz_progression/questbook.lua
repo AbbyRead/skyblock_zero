@@ -133,9 +133,7 @@ end
 local function search_field(player, x, y, w, h, name, default)
     local backdrop = ""
     local box_color = sbz_ui.get_theme_colors(player).box
-    if box_color then
-        backdrop = ("box[%s,%s;%s,%s;%s]style[%s;border=false]"):format(x, y, w, h, box_color, name)
-    end
+    if box_color then backdrop = ("box[%s,%s;%s,%s;%s]style[%s;border=false]"):format(x, y, w, h, box_color, name) end
     return backdrop .. ("field[%s,%s;%s,%s;%s;;%s]"):format(x, y, w, h, name, core.formspec_escape(default))
 end
 

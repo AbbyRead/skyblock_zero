@@ -45,7 +45,9 @@ local action = function(pos, _, puncher)
         unlock_achievement(puncher:get_player_name(), "qid_colorium_emitters")
 
         if rune_count > 0 then
-            core.chat_send_all("⌠ " .. S("Crazy Rare Drop: @1 just dropped a Halo Rune!", puncher:get_player_name()) .. " ⌡")
+            core.chat_send_all(
+                "⌠ " .. S("Crazy Rare Drop: @1 just dropped a Halo Rune!", puncher:get_player_name()) .. " ⌡"
+            )
         end
     end
 end

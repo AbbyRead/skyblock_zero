@@ -27,7 +27,7 @@ core.register_node("sbz_meteorites:meteoric_matter", {
                 core.add_item(digger:get_pos(), drop)
             end
 
-            core.chat_send_all("⌠ " .. S("Crazy Rare Drop: @1 just dropped a Meteoric Rune!", player_name) .." ⌡")
+            core.chat_send_all("⌠ " .. S("Crazy Rare Drop: @1 just dropped a Meteoric Rune!", player_name) .. " ⌡")
         end
     end,
 })

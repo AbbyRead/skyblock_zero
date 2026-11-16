@@ -17,13 +17,9 @@ core.register_node("sbz_luacontroller_devices:message_bus", {
         "message_bus.png",
     },
     _luacomm_receive = function(pos, msg, from_pos)
-        if type(msg) ~= "table" then
-            return
-        end
+        if type(msg) ~= "table" then return end
 
-        if type(msg.channel) ~= "string" then
-            return
-        end
+        if type(msg.channel) ~= "string" then return end
 
         local channel = msg.channel
         local permissions = nil
@@ -40,10 +36,11 @@ core.register_node("sbz_luacontroller_devices:message_bus", {
                 username = username:match("^%s*(.-)%s*$")
 
                 if username ~= "" then
-                    permissions[username] = permissions[username] or {
-                        read = false,
-                        write = false,
-                    }
+                    permissions[username] = permissions[username]
+                        or {
+                            read = false,
+                            write = false,
+                        }
 
                     if permission == "@" then
                         permissions[username].read = true
@@ -67,29 +64,18 @@ core.register_node("sbz_luacontroller_devices:message_bus", {
         if permissions then
             local user_permissions = permissions[sender]
 
-            if not user_permissions then
-                return
-            end
+            if not user_permissions then return end
 
             can_read = user_permissions.read
             can_write = user_permissions.write
         end
 
         if msg.type == "read" then
-            if not can_read then
-                return
-            end
+            if not can_read then return end
 
-            sbz_luacs.send_luacomm_message(
-                from_pos,
-                sbz_api._luacomm_message_bus_store[channel],
-                pos
-            )
-
+            sbz_luacs.send_luacomm_message(from_pos, sbz_api._luacomm_message_bus_store[channel], pos)
         elseif msg.type == "write" then
-            if not can_write then
-                return
-            end
+            if not can_write then return end
 
             sbz_api._luacomm_message_bus_store[channel] = {
                 from_pos = from_pos,
@@ -97,7 +83,7 @@ core.register_node("sbz_luacontroller_devices:message_bus", {
                 data = msg.data,
             }
         end
-    end
+    end,
 })
 
 do -- MB recipe scope

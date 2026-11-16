@@ -17,8 +17,17 @@
 ---@param collisiondetection boolean
 ---@param texture Texture
 ---@param playername string
-function core.add_particle(pos, velocity, acceleration,
-      expirationtime, size, collisiondetection, texture, playername) end
+function core.add_particle(
+    pos,
+    velocity,
+    acceleration,
+    expirationtime,
+    size,
+    collisiondetection,
+    texture,
+    playername
+)
+end
 
 --[[
 Unofficial note: Prefer not doing 100 000 particles in a single globalstep
@@ -58,7 +67,24 @@ function core.add_particle(particle_def) end
 ---@param texture Texture
 ---@param playername string
 ---@return ParticleSpawnerID
-function core.add_particlespawner(amount, time, minpos, maxpos, minvel, maxvel, minacc, maxacc, minexptime, maxexptime, minsize, maxsize, collisiondetection, texture, playername) end
+function core.add_particlespawner(
+    amount,
+    time,
+    minpos,
+    maxpos,
+    minvel,
+    maxvel,
+    minacc,
+    maxacc,
+    minexptime,
+    maxexptime,
+    minsize,
+    maxsize,
+    collisiondetection,
+    texture,
+    playername
+)
+end
 --[[
 * Add a `ParticleSpawner`, an object that spawns an amount of particles
   over `time` seconds.

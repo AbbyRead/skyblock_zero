@@ -1,7 +1,9 @@
 local util = require("spec.util")
 
 describe("metamethod __call", function()
-   it("can be set on a record", util.check([[
+    it(
+        "can be set on a record",
+        util.check([[
       local type Rec = record
          x: number
          metamethod __call: function(Rec, string, number): string
@@ -17,9 +19,12 @@ describe("metamethod __call", function()
 
       r.x = 12
       print(r("!!!", 34))
-   ]]))
+   ]])
+    )
 
-   it("can be used on a record prototype", util.check([[
+    it(
+        "can be used on a record prototype",
+        util.check([[
       local record A
          value: number
          metamethod __call: function(A, number): A
@@ -33,9 +38,13 @@ describe("metamethod __call", function()
 
       local inst = A(2)
       print(inst.value)
-   ]]))
+   ]])
+    )
 
-   it("can type check arguments and argument count skips self", util.check_type_error([[
+    it(
+        "can type check arguments and argument count skips self",
+        util.check_type_error(
+            [[
       local type Rec = record
          x: number
          metamethod __call: function(Rec, string, number): string
@@ -51,11 +60,16 @@ describe("metamethod __call", function()
 
       r.x = 12
       print(r("!!!", r))
-   ]], {
-      { msg = "argument 2: got Rec, expected number" },
-   }))
+   ]],
+            {
+                { msg = "argument 2: got Rec, expected number" },
+            }
+        )
+    )
 
-   it("works with generic function (#904)", util.check([[
+    it(
+        "works with generic function (#904)",
+        util.check([[
       local record Rec
          record Nest<T>
             field: T
@@ -78,9 +92,13 @@ describe("metamethod __call", function()
       })
 
       print("value = " .. tostring(value))
-   ]]))
+   ]])
+    )
 
-   it("cannot be typechecked if the metamethod is not defined in the record", util.check_type_error([[
+    it(
+        "cannot be typechecked if the metamethod is not defined in the record",
+        util.check_type_error(
+            [[
       local type Rec = record
          x: number
       end
@@ -97,11 +115,16 @@ describe("metamethod __call", function()
 
       r.x = 12
       print(r("!!!"))
-   ]], {
-      { msg = "not a function" }
-   }))
+   ]],
+            {
+                { msg = "not a function" },
+            }
+        )
+    )
 
-   it("can use the record prototype in setmetatable and types flow through correctly", util.check([[
+    it(
+        "can use the record prototype in setmetatable and types flow through correctly",
+        util.check([[
       local record mymod
         metamethod __call: function(mymod, string): string
       end
@@ -115,9 +138,12 @@ describe("metamethod __call", function()
           return mymod.myfunc(s)
         end
       })
-   ]]))
+   ]])
+    )
 
-   it("can use nested record prototypes in setmetatable and types flow through correctly", util.check([[
+    it(
+        "can use nested record prototypes in setmetatable and types flow through correctly",
+        util.check([[
       local record Rec
          record Type
             x: number
@@ -149,12 +175,16 @@ describe("metamethod __call", function()
       end
 
       f(Rec)
-   ]]))
+   ]])
+    )
 
-   -- this is failing because the definition and implementations are not being cross-checked
-   -- this causes the test to output an error on line 15, because the call doesn't match the
-   -- metamethod definition inside Rec.
-   pending("record definition and implementations must match their types", util.check_type_error([[
+    -- this is failing because the definition and implementations are not being cross-checked
+    -- this causes the test to output an error on line 15, because the call doesn't match the
+    -- metamethod definition inside Rec.
+    pending(
+        "record definition and implementations must match their types",
+        util.check_type_error(
+            [[
       local type Rec = record
          x: number
          metamethod __call: function(Rec, number, number): string
@@ -170,11 +200,16 @@ describe("metamethod __call", function()
 
       r.x = 12
       print(r("!!!"))
-   ]], {
-      { y = 7, msg = "in assignment: argument 2: got string, expected number" }
-   }))
+   ]],
+            {
+                { y = 7, msg = "in assignment: argument 2: got string, expected number" },
+            }
+        )
+    )
 
-   it("can resolve a __call type that uses a type alias (regression test for #605)", util.check([[
+    it(
+        "can resolve a __call type that uses a type alias (regression test for #605)",
+        util.check([[
       local record Callable
          type Call_Type = function(self: Callable): boolean
          metamethod __call: Call_Type
@@ -186,18 +221,24 @@ describe("metamethod __call", function()
       end
 
       f()
-   ]]))
+   ]])
+    )
 
-   describe("regression tests for #901", function()
-      it("case 1", util.check([[
+    describe("regression tests for #901", function()
+        it(
+            "case 1",
+            util.check([[
          local record Foo<S>
             value: S
             metamethod __call: function(self: Foo<S>, value: S): Foo<S>
          end
          Foo(1)
-      ]]))
+      ]])
+        )
 
-      it("case 2", util.check([[
+        it(
+            "case 2",
+            util.check([[
          local record someModule
             record Foo<S>
                value: S
@@ -206,18 +247,24 @@ describe("metamethod __call", function()
          end
 
          someModule.Foo(1)
-      ]]))
+      ]])
+        )
 
-      it("case 3", util.check([[
+        it(
+            "case 3",
+            util.check([[
          local record Foo<S>
             value: S
             metamethod __call: function(self: Foo<S>, value: S): Foo<S>
          end
 
          Foo(1)
-      ]]))
+      ]])
+        )
 
-      it("case 4", util.check([[
+        it(
+            "case 4",
+            util.check([[
          local record Foo<S>
              value: S
              metamethod __call: function(self: Foo<S>, value: S): Foo<S>
@@ -231,6 +278,7 @@ describe("metamethod __call", function()
          setmetatable(Foo, mt)
 
          Foo(1)
-      ]]))
-   end)
+      ]])
+        )
+    end)
 end)

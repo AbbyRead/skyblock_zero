@@ -87,7 +87,9 @@ local function craft(user, meta)
     end
 
     local craft_result = (crafter_inv:get_list("configure_craft_output"))[1]
-    if craft_result:get_count() == 0 then return notify(user:get_player_name(), S("Manual crafter isn't configured!")) end
+    if craft_result:get_count() == 0 then
+        return notify(user:get_player_name(), S("Manual crafter isn't configured!"))
+    end
     local craft_result_max = craft_result:get_stack_max()
 
     -- how much can we craft?
@@ -194,7 +196,7 @@ local manual_crafter_def = {
         "manual_crafter.png",
         "manual_crafter.png",
         "manual_crafter.png",
-     },
+    },
     paramtype2 = "facedir",
     on_construct = function(pos)
         local meta = core.get_meta(pos)

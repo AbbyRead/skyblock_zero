@@ -120,7 +120,6 @@ animated property:
 ]]
 ---@field absolute boolean
 
-
 -- ------------------------------ BoneOverride ------------------------------ --
 
 --[[
@@ -210,7 +209,6 @@ Scaling of the bone.
 * @see [luanti/src/server/unit_cao.cpp](https://github.com/luanti-org/luanti/blob/5.14.0/src/server/unit_cao.cpp)
 ]]
 ---@field scale BoneOverride.property.get
-
 
 -- ---------------------------- ObjectRef methods --------------------------- --
 

@@ -21,12 +21,12 @@ function definition:copy(node, pos, player)
     -- Key order matches tile indices: 1=top(+Y), 2=bottom(-Y), 3=east(+X), 4=west(-X), 5=south(-Z), 6=north(+Z)
     local enabled = {
         -- keys are "l#s" as in "Line # State"
-        meta:get_int("l1s"),  -- top    (+Y, green)
-        meta:get_int("l2s"),  -- bottom (-Y, yellow)
-        meta:get_int("l3s"),  -- east   (+X, blue)
-        meta:get_int("l4s"),  -- west   (-X, red)
-        meta:get_int("l5s"),  -- south  (-Z, white)
-        meta:get_int("l6s"),  -- north  (+Z, black)
+        meta:get_int("l1s"), -- top    (+Y, green)
+        meta:get_int("l2s"), -- bottom (-Y, yellow)
+        meta:get_int("l3s"), -- east   (+X, blue)
+        meta:get_int("l4s"), -- west   (-X, red)
+        meta:get_int("l5s"), -- south  (-Z, white)
+        meta:get_int("l6s"), -- north  (+Z, black)
     }
 
     -- Read every item filter slot across all 6 lines.

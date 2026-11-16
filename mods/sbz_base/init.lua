@@ -58,12 +58,9 @@ sbz_api = {
         })
 
         if not sbz_api.bgm_on then return end
-        core.after(
-            sound_length + math.random(10, 100),
-            function() -- i introduce random silence here, just because
-                sbz_api.play_random_bgm(player)
-            end
-        )
+        core.after(sound_length + math.random(10, 100), function() -- i introduce random silence here, just because
+            sbz_api.play_random_bgm(player)
+        end)
     end,
     modname = {
         ["areas"] = "Areas",
@@ -123,8 +120,8 @@ sbz_api = {
         ["sbz_screwdriver"] = "Skyblock: Zero Screwdriver",
         ["sbz_ui"] = "Skyblock: Zero User Interface",
         ["*builtin*"] = "Built In",
-        ["sbz_matsci"] = "Skyblock: Zero Material Science"
-    }
+        ["sbz_matsci"] = "Skyblock: Zero Material Science",
+    },
 }
 
 if sbz_api.server_optimizations == "auto" then
@@ -536,8 +533,7 @@ function sbz_api.collect_dropped_items(pos, insert_fn)
                 local leftover = insert_fn(ItemStack(itemstring))
                 entity.itemstring = ""
                 if leftover and not leftover:is_empty() then
-                    local drop_pos = core.find_node_near(pos, 1, { "air" }, false)
-                        or vector.offset(pos, 0, 1, 0)
+                    local drop_pos = core.find_node_near(pos, 1, { "air" }, false) or vector.offset(pos, 0, 1, 0)
                     core.item_drop(leftover, nil, drop_pos)
                 end
             end

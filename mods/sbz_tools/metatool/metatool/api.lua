@@ -287,7 +287,8 @@ function metatool:load_node_definition(def)
         return
     end
     if not def or type(def) ~= "table" then
-        core.log("warning",
+        core.log(
+            "warning",
             string.format(
                 "metatool:%s error in %s:load_node_definition invalid definition type: %s",
                 self.name,
@@ -307,7 +308,8 @@ function metatool:load_node_definition(def)
         nodedef_name = def.nodes
         metatool:register_node(self.name, def.nodes, def)
     else
-        core.log("warning",
+        core.log(
+            "warning",
             string.format(
                 "metatool:%s error in %s:load_node_definition invalid `nodes` type: %s",
                 self.name,
@@ -325,7 +327,10 @@ function metatool:register_tool(name, definition)
     local itemname_clean = itemname:gsub("^:", "")
     if not self.tools[itemname_clean] then
         if type(definition) ~= "table" then
-            core.log("warning", string.format("metatool:register_tool invalid definition, must be table but was %s", type(definition)))
+            core.log(
+                "warning",
+                string.format("metatool:register_tool invalid definition, must be table but was %s", type(definition))
+            )
             return
         end
         definition.itemname = itemname_clean
@@ -355,7 +360,10 @@ function metatool:register_tool(name, definition)
         core.log("verbose", string.format('metatool:register_tool registered tool "%s".', itemname_clean))
         return self.tools[itemname_clean]
     else
-        core.log("warning", string.format("metatool:register_tool not registering tool %s because it is already registered.", name))
+        core.log(
+            "warning",
+            string.format("metatool:register_tool not registering tool %s because it is already registered.", name)
+        )
     end
 end
 
@@ -363,24 +371,45 @@ function metatool:register_node(toolname, name, definition, override)
     local tooldef = self.tools[toolname]
     if override or not tooldef.nodes[name] then
         if type(definition) ~= "table" then
-            core.log("warning", string.format("metatool:register_node invalid definition, must be table but was %s", type(definition)))
+            core.log(
+                "warning",
+                string.format("metatool:register_node invalid definition, must be table but was %s", type(definition))
+            )
         elseif not definition.group then
             core.log("warning", "metatool:register_node invalid definition, group must be defined.")
         elseif name ~= "*" and not core.registered_nodes[name] then
-            core.log("warning", string.format("metatool:register_node node %s not registered for core, skipping registration.", name))
+            core.log(
+                "warning",
+                string.format("metatool:register_node node %s not registered for core, skipping registration.", name)
+            )
         elseif type(definition.copy) == "function" or type(definition.paste) == "function" then
             if type(definition.before_info) ~= "function" then definition.before_info = metatool.before_info end
             if type(definition.before_read) ~= "function" then definition.before_read = metatool.before_read end
             if type(definition.before_write) ~= "function" then definition.before_write = metatool.before_write end
             tooldef.nodes[name] = definition
-            core.log("verbose",
-                string.format("metatool:register_node registered %s for tool %s with group %s.", name, toolname, definition.group)
+            core.log(
+                "verbose",
+                string.format(
+                    "metatool:register_node registered %s for tool %s with group %s.",
+                    name,
+                    toolname,
+                    definition.group
+                )
             )
         else
-            core.log("verbose", string.format("metatool:register_node invalid definition for %s: copy or paste function not defined.", name))
+            core.log(
+                "verbose",
+                string.format(
+                    "metatool:register_node invalid definition for %s: copy or paste function not defined.",
+                    name
+                )
+            )
         end
     else
-        core.log("warning", string.format("metatool:register_node not registering node %s because it is already registered.", name))
+        core.log(
+            "warning",
+            string.format("metatool:register_node not registering node %s because it is already registered.", name)
+        )
     end
 end
 

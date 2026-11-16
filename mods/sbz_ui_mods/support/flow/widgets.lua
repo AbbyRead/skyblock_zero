@@ -6,8 +6,7 @@ local DEFAULT_SPACING, get_and_fill_in_sizes = ...
 local gui_mt = {
     __index = function(gui, k)
         local elem_type = k
-        if elem_type ~= "ScrollbarOptions" and elem_type ~= "TableOptions" and
-                elem_type ~= "TableColumns" then
+        if elem_type ~= "ScrollbarOptions" and elem_type ~= "TableOptions" and elem_type ~= "TableColumns" then
             elem_type = elem_type:gsub("([a-z])([A-Z])", function(a, b)
                 return a .. "_" .. b
             end)
@@ -24,9 +23,7 @@ local gui_mt = {
 local gui = setmetatable({
     embed = function(fs, w, h)
         core.log("warning", "[flow] gui.embed() is deprecated")
-        if type(fs) ~= "table" then
-            fs = formspec_ast.formspec_to_ast(fs)
-        end
+        if type(fs) ~= "table" then fs = formspec_ast.formspec_to_ast(fs) end
         fs.type = "container"
         fs.w = w
         fs.h = h
@@ -52,7 +49,7 @@ function gui.PaginatedVBox(def)
 
     -- Build a list of pages
     local page = {}
-    local pages = {page}
+    local pages = { page }
     local max_y = h
     for _, node in ipairs(def) do
         if node.y and node.y + (node.h or 0) > max_y then
@@ -77,43 +74,39 @@ function gui.PaginatedVBox(def)
     page = pages[current_page] or {}
     page.h = h
 
-    return gui.VBox {
+    return gui.VBox({
         min_w = w or inner_w,
         gui.VBox(page),
-        gui.HBox {
-            gui.Button {
+        gui.HBox({
+            gui.Button({
                 label = "<",
                 on_event = function(_, ctx)
                     ctx.form[paginator_name] = max(current_page - 1, 1)
                     return true
                 end,
-            },
-            gui.Label {
+            }),
+            gui.Label({
                 label = S("Page @1 of @2", current_page, #pages),
                 align_h = "center",
                 expand = true,
-            },
-            gui.Button {
+            }),
+            gui.Button({
                 label = ">",
                 on_event = function(_, ctx)
                     ctx.form[paginator_name] = current_page + 1
                     return true
                 end,
-            },
-        }
-    }
+            }),
+        }),
+    })
 end
 
 function gui.ScrollableVBox(def)
     -- On older clients fall back to a paginated vbox
-    if gui.formspec_version < 4 then
-        return gui.PaginatedVBox(def)
-    end
+    if gui.formspec_version < 4 then return gui.PaginatedVBox(def) end
 
     local w, h = def.w, def.h
-    local scrollbar_name = "_scrollbar-" .. assert(
-        def.name, "Please provide a name for all ScrollableVBox elements!"
-    )
+    local scrollbar_name = "_scrollbar-" .. assert(def.name, "Please provide a name for all ScrollableVBox elements!")
     local align_h, align_v, expand_box = def.align_h, def.align_v, def.expand
 
     def.type = "vbox"
@@ -125,7 +118,9 @@ function gui.ScrollableVBox(def)
     h = h or min(inner_h, 5)
 
     local scrollbar = {
-        w = 0.5, h = 0.5, orientation = "vertical",
+        w = 0.5,
+        h = 0.5,
+        orientation = "vertical",
         name = scrollbar_name,
     }
 
@@ -137,12 +132,12 @@ function gui.ScrollableVBox(def)
     end
 
     local opts = {}
-    return gui.HBox{
+    return gui.HBox({
         align_h = align_h,
         align_v = align_v,
         expand = expand_box,
 
-        gui.ScrollContainer{
+        gui.ScrollContainer({
             expand = true,
             w = w or inner_w,
             h = h,
@@ -156,10 +151,10 @@ function gui.ScrollableVBox(def)
                 opts.max = max(inner_h - self.h + 0.05, 0) * 10
                 opts.thumbsize = (self.h / inner_h) * (inner_h - self.h) * 10
             end,
-        },
-        gui.ScrollbarOptions{opts = opts},
-        gui.Scrollbar(scrollbar)
-    }
+        }),
+        gui.ScrollbarOptions({ opts = opts }),
+        gui.Scrollbar(scrollbar),
+    })
 end
 
 function gui.Flow(def)
@@ -173,13 +168,13 @@ function gui.Flow(def)
     local width = assert(def.w)
 
     local spacing = def.spacing or DEFAULT_SPACING
-    local line = {spacing = spacing}
+    local line = { spacing = spacing }
     for _, node in ipairs(def) do
         local w = get_and_fill_in_sizes(node)
         if w > width then
             width = def.w
             vbox[#vbox + 1] = gui.HBox(line)
-            line = {spacing = spacing}
+            line = { spacing = spacing }
         end
         line[#line + 1] = node
         width = width - w - spacing
@@ -193,9 +188,7 @@ function gui.Spacer(def)
     assert(#def == 0)
 
     -- Spacers default to expanding
-    if def.expand == nil then
-        def.expand = true
-    end
+    if def.expand == nil then def.expand = true end
 
     -- Prevent an empty container from being added to the resulting form
     def.visible = false

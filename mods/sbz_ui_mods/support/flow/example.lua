@@ -1,8 +1,8 @@
 local gui = flow.widgets
 local S = core.get_translator("flow")
 
-local elements = {"box", "label", "image", "field", "checkbox", "list"}
-local alignments = {"auto", "start", "end", "center", "fill"}
+local elements = { "box", "label", "image", "field", "checkbox", "list" }
+local alignments = { "auto", "start", "end", "center", "fill" }
 
 local my_gui = flow.make_gui(function(player, ctx)
     local hbox = {
@@ -13,8 +13,7 @@ local my_gui = flow.make_gui(function(player, ctx)
 
     -- Setting a width/height on labels, fields, or checkboxes can break things
     local w, h
-    if elem_type ~= "label" and elem_type ~= "field" and
-            elem_type ~= "checkbox" then
+    if elem_type ~= "label" and elem_type ~= "field" and elem_type ~= "checkbox" then
         w, h = 1, 1
     end
 
@@ -36,12 +35,12 @@ local my_gui = flow.make_gui(function(player, ctx)
     }
 
     if ctx.form.box2 then
-        hbox[#hbox + 1] = gui.Box{
+        hbox[#hbox + 1] = gui.Box({
             w = 1,
             h = 1,
             color = "#888",
             expand = ctx.form.expand_box2,
-        }
+        })
     end
 
     local try_it_yourself_box
@@ -51,26 +50,26 @@ local my_gui = flow.make_gui(function(player, ctx)
         try_it_yourself_box = gui.HBox(hbox)
     end
 
-    return gui.VBox{
+    return gui.VBox({
         -- Optionally specify a minimum size for the form
         min_w = 8,
         min_h = 9,
 
-        gui.HBox{
-            gui.Image{w = 1, h = 1, texture_name = "air.png"},
-            gui.Label{label = S"Hello world!"},
-        },
-        gui.Label{label=S"This is an example form."},
-        gui.Checkbox{
+        gui.HBox({
+            gui.Image({ w = 1, h = 1, texture_name = "air.png" }),
+            gui.Label({ label = S("Hello world!") }),
+        }),
+        gui.Label({ label = S("This is an example form.") }),
+        gui.Checkbox({
             name = "checkbox",
 
             -- flow will detect that you have accessed ctx.form.checkbox and
             -- will automatically redraw the formspec if the value is changed.
-            label = ctx.form.checkbox and S"Uncheck me!" or S"Check me!",
-        },
-        gui.Button{
+            label = ctx.form.checkbox and S("Uncheck me!") or S("Check me!"),
+        }),
+        gui.Button({
             -- Names are optional
-            label = S"Toggle checkbox",
+            label = S("Toggle checkbox"),
 
             -- Important: Do not use the `player` and `ctx` variables from the
             -- above formspec.
@@ -79,140 +78,152 @@ local my_gui = flow.make_gui(function(player, ctx)
                 ctx.form.checkbox = not ctx.form.checkbox
 
                 -- Send a chat message
-                core.chat_send_player(player:get_player_name(), S"Toggled!")
+                core.chat_send_player(player:get_player_name(), S("Toggled!"))
 
                 -- Return true to tell flow to redraw the formspec
                 return true
             end,
-        },
+        }),
 
-        gui.Label{label=S"A demonstration of expansion:"},
+        gui.Label({ label = S("A demonstration of expansion:") }),
 
         -- The finer details of scroll containers are handled automatically.
         -- Clients that don't support scroll_container[] will see a paginator
         -- instead.
-        gui.ScrollableVBox{
+        gui.ScrollableVBox({
             -- A name must be provided for ScrollableVBox elements. You don't
             -- have to use this name anywhere else, it just makes sure flow
             -- doesn't mix up scrollbar states if one gets removed or if the
             -- order changes.
             name = "vbox1",
 
-            gui.Label{label=S("By default, objects do not expand\nin the " ..
-                              "same direction as the hbox/vbox:")},
-            gui.HBox{
-                gui.Box{
+            gui.Label({
+                label = S("By default, objects do not expand\nin the " .. "same direction as the hbox/vbox:"),
+            }),
+            gui.HBox({
+                gui.Box({
                     w = 1,
                     h = 1,
                     color = "#fff",
-                },
-            },
+                }),
+            }),
 
-            gui.Label{
-                label=S("Items are expanded in the opposite\ndirection,"
-                     .. " however:")
-            },
-            gui.HBox{
+            gui.Label({
+                label = S("Items are expanded in the opposite\ndirection," .. " however:"),
+            }),
+            gui.HBox({
                 min_h = 2,
-                gui.Box{
+                gui.Box({
                     w = 1,
                     h = 1,
                     color = "#fff",
-                },
-            },
+                }),
+            }),
 
-            gui.Label{label=S("To automatically expand an object, add\n" ..
-                              "`expand = true` to its definition.")},
-            gui.HBox{
-                gui.Box{
+            gui.Label({
+                label = S("To automatically expand an object, add\n" .. "`expand = true` to its definition."),
+            }),
+            gui.HBox({
+                gui.Box({
                     w = 1,
                     h = 1,
                     color = "#fff",
                     expand = true,
-                },
-            },
+                }),
+            }),
 
-            gui.Label{label=S("Multiple expanded items will share the\n" ..
-                              "remaining space evenly.")},
+            gui.Label({
+                label = S("Multiple expanded items will share the\n" .. "remaining space evenly."),
+            }),
 
-            gui.HBox{
-                gui.Box{
+            gui.HBox({
+                gui.Box({
                     w = 1,
                     h = 1,
                     color = "#fff",
-                    expand = true
-                },
-                gui.Box{
+                    expand = true,
+                }),
+                gui.Box({
                     w = 1,
                     h = 1,
                     color = "#fff",
-                    expand = true
-                },
-            },
+                    expand = true,
+                }),
+            }),
 
-            gui.HBox{
-                gui.Box{
+            gui.HBox({
+                gui.Box({
                     w = 1,
                     h = 1,
                     color = "#fff",
-                    expand = true
-                },
-                gui.Box{
+                    expand = true,
+                }),
+                gui.Box({
                     w = 3,
                     h = 1,
                     color = "#fff",
-                    expand = true
-                },
-            },
-        },
+                    expand = true,
+                }),
+            }),
+        }),
 
-        gui.Label{label=S"Try it yourself!"},
-        gui.HBox{
-            gui.VBox{
-                gui.Label{label=S"Element:"},
-                gui.Dropdown{
+        gui.Label({ label = S("Try it yourself!") }),
+        gui.HBox({
+            gui.VBox({
+                gui.Label({ label = S("Element:") }),
+                gui.Dropdown({
                     name = "element",
                     items = elements,
                     index_event = true,
-                }
-            },
-            gui.VBox{
-                gui.Label{label="align_h:"},
-                gui.Dropdown{
+                }),
+            }),
+            gui.VBox({
+                gui.Label({ label = "align_h:" }),
+                gui.Dropdown({
                     name = "align_h",
-                    items = {"auto (default)", "start / top / left",
-                             "end / bottom / right", "center / center", "fill"},
+                    items = {
+                        "auto (default)",
+                        "start / top / left",
+                        "end / bottom / right",
+                        "center / center",
+                        "fill",
+                    },
                     index_event = true,
-                }
-            },
-            gui.VBox{
-                gui.Label{label="align_v:"},
-                gui.Dropdown{
+                }),
+            }),
+            gui.VBox({
+                gui.Label({ label = "align_v:" }),
+                gui.Dropdown({
                     name = "align_v",
-                    items = {"auto (default)", "start / top / left",
-                             "end / bottom / right", "center / center", "fill"},
+                    items = {
+                        "auto (default)",
+                        "start / top / left",
+                        "end / bottom / right",
+                        "center / center",
+                        "fill",
+                    },
                     index_event = true,
-                }
-            },
-        },
-        gui.HBox{
-            gui.VBox{
-                gui.Checkbox{name = "expand", label = S"Expand"},
-                gui.Checkbox{name = "box2", label = S"Second box"},
-            },
-            gui.VBox{
-                gui.Checkbox{
+                }),
+            }),
+        }),
+        gui.HBox({
+            gui.VBox({
+                gui.Checkbox({ name = "expand", label = S("Expand") }),
+                gui.Checkbox({ name = "box2", label = S("Second box") }),
+            }),
+            gui.VBox({
+                gui.Checkbox({
                     name = "vbox",
-                    label = S"Use vbox instead of hbox"
-                },
-                gui.Checkbox{
+                    label = S("Use vbox instead of hbox"),
+                }),
+                gui.Checkbox({
                     name = "expand_box2",
-                    label = S"Expand second box"
-                },
-            },
-        },
+                    label = S("Expand second box"),
+                }),
+            }),
+        }),
         try_it_yourself_box,
-    }
+    })
 end)
 
 return my_gui

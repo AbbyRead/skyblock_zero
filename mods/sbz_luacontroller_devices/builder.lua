@@ -213,9 +213,7 @@ sbz_api.register_machine("sbz_luacontroller_devices:builder", {
             if cmd.type == "place" then
                 place(cmd.pos, player, inv, inv_index, cmd.dir)
 
-                if cmd.rotation ~= nil then
-                    set_node_rotation(cmd.pos, cmd.rotation)
-                end
+                if cmd.rotation ~= nil then set_node_rotation(cmd.pos, cmd.rotation) end
             elseif cmd.type == "dig" then
                 dig(cmd.pos, node, player, cmd.dir)
             elseif cmd.type == "punch" then
@@ -227,9 +225,14 @@ sbz_api.register_machine("sbz_luacontroller_devices:builder", {
 
         -- Notify player that the builder is failing to place, dig, etc.
         if protected_count > 0 and owner ~= "" then
-            core.sound_play({ name = "gen_error_fart", gain = 0.5, pitch = 1.0 }, {to_player = owner, pos = pos, max_hear_distance = 32})
-            core.chat_send_player(owner, S("Lua Builder at @1 blocked by protection (@2 action(s)).",
-                core.pos_to_string(pos), protected_count))
+            core.sound_play(
+                { name = "gen_error_fart", gain = 0.5, pitch = 1.0 },
+                { to_player = owner, pos = pos, max_hear_distance = 32 }
+            )
+            core.chat_send_player(
+                owner,
+                S("Lua Builder at @1 blocked by protection (@2 action(s)).", core.pos_to_string(pos), protected_count)
+            )
         end
 
         meta:set_string(

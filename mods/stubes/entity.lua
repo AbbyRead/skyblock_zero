@@ -1,24 +1,24 @@
-core.register_entity('stubes:item_visual', {
+core.register_entity("stubes:item_visual", {
     initial_properties = {
         physical = false,
-        textures = { '' },
+        textures = { "" },
         static_save = false,
 
         pointable = false,
-        visual = 'item',
+        visual = "item",
         visual_size = { x = stube.tube_size - 0.001, y = stube.tube_size - 0.001 }, -- prevent z-fighting
         glow = 1,
     },
     on_activate = function(self, staticdata)
         local stack = ItemStack(staticdata)
-        self.object:set_properties {
+        self.object:set_properties({
             textures = { stack:get_name() },
-        }
+        })
     end,
 })
 
 local function create_visual(pos, stack)
-    return core.add_entity(pos, 'stubes:item_visual', stack:to_string())
+    return core.add_entity(pos, "stubes:item_visual", stack:to_string())
 end
 
 --- Updates the position visual of an item, if present

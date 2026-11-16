@@ -4,12 +4,12 @@
 -- Their format is { [type: string] = {[pos: poshash] = tube_state}}
 -- Also the order of this table matters, don't change it
 local to_manage = {
-    'all_stubes',
-    'routing_states',
+    "all_stubes",
+    "routing_states",
 }
 
 local save_file_location = stube.save_file_location
-local move_file_if_unreadable = save_file_location .. '.unreadable.old'
+local move_file_if_unreadable = save_file_location .. ".unreadable.old"
 
 ---@param f fun(t:table,k:any,v:any):nil
 local function foreach_key(t, f, seen)
@@ -17,7 +17,7 @@ local function foreach_key(t, f, seen)
     if seen[t] then return end
     seen[t] = true
     for k, v in pairs(t) do
-        if type(v) == 'table' then
+        if type(v) == "table" then
             foreach_key(v, f, seen)
         else
             f(t, k, v)
@@ -27,7 +27,7 @@ end
 
 --- these functions are meant to be ran in foreach_key
 local function serialize_userdata(t, k, v)
-    if type(v) == 'userdata' then
+    if type(v) == "userdata" then
         if v.to_string then
             t[k] = v:to_string()
         else
@@ -37,7 +37,7 @@ local function serialize_userdata(t, k, v)
 end
 
 local function deserialize_userdata(t, k, v)
-    if type(v) == 'string' and k == 'stack' then -- HACK:
+    if type(v) == "string" and k == "stack" then -- HACK:
         local stack = ItemStack(v)
         if stack then t[k] = stack end
     end
@@ -45,9 +45,9 @@ end
 
 function stube.save_items()
     if not stube.should_save_items then return end
-    local file, errmsg = io.open(save_file_location, 'w+b')
+    local file, errmsg = io.open(save_file_location, "w+b")
     if not file then
-        core.log('error', ('Could not save stube items: %s'):format(errmsg))
+        core.log("error", ("Could not save stube items: %s"):format(errmsg))
         return
     end
 
@@ -74,8 +74,8 @@ end
 
 -- call only at before mod-load time please
 function stube.load_items()
-    local file, errmsg = io.open(save_file_location, 'rb')
-    local contents = file and file:read '*a'
+    local file, errmsg = io.open(save_file_location, "rb")
+    local contents = file and file:read("*a")
     if file then file:close() end
     if not stube.should_save_items and contents then
         os.remove(save_file_location) -- Remove so it doesn't get accidentally restored, causing an item duplication glitch
@@ -83,20 +83,20 @@ function stube.load_items()
     elseif not stube.should_save_items then
         return
     elseif not contents then
-        local file = io.open(save_file_location, 'w+')
+        local file = io.open(save_file_location, "w+")
         if file then
-            file:write ''
+            file:write("")
             file:close()
         end
         return
     end
 
-    if contents == '' then return end
+    if contents == "" then return end
 
     local loaded, errmsg = core.deserialize(contents, true)
 
     if errmsg then
-        core.log('error', 'Could not load stube item data: ' .. errmsg)
+        core.log("error", "Could not load stube item data: " .. errmsg)
         os.rename(save_file_location, move_file_if_unreadable)
         return
     end
@@ -111,7 +111,7 @@ function stube.load_items()
                     local pos = core.get_position_from_hash(hpos)
                     if not stube.get_or_load_node(pos).name:find(type, 1, true) then
                         positions[hpos] = nil
-                        error('CHECK FAILED:' .. dump(stube.get_or_load_node(pos)))
+                        error("CHECK FAILED:" .. dump(stube.get_or_load_node(pos)))
                     else
                         tube_state.updated_at = 0
                     end

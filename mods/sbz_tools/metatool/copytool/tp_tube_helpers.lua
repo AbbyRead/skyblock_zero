@@ -15,7 +15,7 @@ local S = core.get_translator("metatool")
 local function explode_teleport_tube_channel(channel)
     local owner, mode, bare = channel:match("^([^:;]+)([:;])(.*)$")
     owner = (owner ~= "" and owner) or nil
-    mode  = (mode  ~= "" and mode)  or nil
+    mode = (mode ~= "" and mode) or nil
     if mode then return owner, mode, bare end
     return nil, nil, channel
 end
@@ -29,13 +29,15 @@ local function get_teleport_tubes(channel, pos)
         if data.channel == channel then
             local tube_pos = core.get_position_from_hash(hash)
             table.insert(tubes, {
-                pos         = tube_pos,
-                distance    = vector.distance(pos, tube_pos),
+                pos = tube_pos,
+                distance = vector.distance(pos, tube_pos),
                 can_receive = data.cr == 1,
             })
         end
     end
-    table.sort(tubes, function(a, b) return a.distance < b.distance end)
+    table.sort(tubes, function(a, b)
+        return a.distance < b.distance
+    end)
     return tubes
 end
 
@@ -70,7 +72,7 @@ end
 
 return {
     explode_teleport_tube_channel = explode_teleport_tube_channel,
-    get_teleport_tubes            = get_teleport_tubes,
-    check_pipeworks_tptube_api    = check_pipeworks_tptube_api,
-    allow_teleport_tube_info      = allow_teleport_tube_info,
+    get_teleport_tubes = get_teleport_tubes,
+    check_pipeworks_tptube_api = check_pipeworks_tptube_api,
+    allow_teleport_tube_info = allow_teleport_tube_info,
 }

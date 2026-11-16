@@ -34,9 +34,9 @@ local OLD_SHAPE_NAMES = {
 
 -- per-axis vertices
 local CHAR_MAP = {
-    ['+'] = 0.5,
-    ['-'] = -0.5,
-    ['0'] = 0.0
+    ["+"] = 0.5,
+    ["-"] = -0.5,
+    ["0"] = 0.0,
 }
 
 -- Takes a string of symbols and returns a table of coordinate boxes

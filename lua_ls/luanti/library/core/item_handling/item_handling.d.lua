@@ -160,7 +160,8 @@ custom drops.
 ---@return Item.stringfmt[]
 function core.get_node_drops(node, toolname, tool, digger, pos) end
 
---[[ core.get_craft_result() .. core.get_all_craft_recipes() split off into ./craft_result.lua ]]--
+--[[ core.get_craft_result() .. core.get_all_craft_recipes() split off into ./craft_result.lua ]]
+--
 
 --[[
 * `core.handle_node_drops(pos, drops, digger)`

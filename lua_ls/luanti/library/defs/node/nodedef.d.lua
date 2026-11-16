@@ -82,7 +82,8 @@ Keys of a node definition, including those inherited from `ItemDef`.
 
 -- -------------------------------------------------------------------------- --
 
---[[ NodeDef.drawtype split off into ./drawtype.lua ]]--
+--[[ NodeDef.drawtype split off into ./drawtype.lua ]]
+--
 
 --[[
 Node definition, as passed to `core.register_node` and found in
@@ -115,7 +116,8 @@ on the node.
 ]]
 ---@field visual_scale number?
 
---[[ NodeDef.tiles .. NodeDef.special_tiles split off into ./tiles.lua ]]--
+--[[ NodeDef.tiles .. NodeDef.special_tiles split off into ./tiles.lua ]]
+--
 
 -- ------------------------- color and transparency ------------------------- --
 
@@ -185,7 +187,8 @@ Determines whether `post_effect_color` is affected by lighting.
 
 -- ---------------------------------- param --------------------------------- --
 
---[[ NodeDef.paramtype .. NodeDef.paramtype2 split off into ./paramtype2.lua ]]--
+--[[ NodeDef.paramtype .. NodeDef.paramtype2 split off into ./paramtype2.lua ]]
+--
 
 ---@class NodeDef
 --[[
@@ -202,7 +205,6 @@ See the explanation about wallmounted for details.
 Otherwise, the rotation is always the same on vertical placement.
 ]]
 ---@field wallmounted_rotate_vertical boolean?
-
 
 -- -------------------------------------------------------------------------- --
 
@@ -276,7 +278,6 @@ If true, liquids flow into and replace this node.
 Warning: making a liquid node 'floodable' will cause problems.
 ]]
 ---@field floodable boolean?
-
 
 -- ---------------------------- liquid properties --------------------------- --
 
@@ -549,9 +550,11 @@ liquid, flowingliquid drawtypes can only wave like liquids.
 ]]
 ---@field  waving NodeDef.waving?
 
---[[ NodeDefBase.sounds split off into ./sounds.lua ]]--
+--[[ NodeDefBase.sounds split off into ./sounds.lua ]]
+--
 
---[[ NodeDef.drop split off into ./drop.lua ]]--
+--[[ NodeDef.drop split off into ./drop.lua ]]
+--
 
 ---@class NodeDef
 --[[

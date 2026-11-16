@@ -18,9 +18,7 @@ local function naive_str_width(str)
         if char == 0x1b then
             -- Ignore escape sequences
             i = i + 1
-            if byte(str, i) == LPAREN then
-                i = str:find(")", i + 1, true) or str_length
-            end
+            if byte(str, i) == LPAREN then i = str:find(")", i + 1, true) or str_length end
         elseif char == 0xe1 then
             if (byte(str, i + 1) or 0) < 0x84 then
                 -- U+1000 - U+10FF
@@ -77,9 +75,7 @@ local ASTERISK = byte("*")
 local function parse_font_size(str)
     -- Only support *1.1 etc for now, I don't know if the other formats are
     -- used
-    if str and type(str) == "string" and byte(str, 1) == ASTERISK then
-        return tonumber(str:sub(2)) or 1
-    end
+    if str and type(str) == "string" and byte(str, 1) == ASTERISK then return tonumber(str:sub(2)) or 1 end
     return 1
 end
 
@@ -111,15 +107,11 @@ end
 
 local function get_and_fill_in_sizes(node)
     if node.type == "list" then
-        if node._flow_w and node._flow_h then
-            return node._flow_w, node._flow_h
-        end
+        if node._flow_w and node._flow_h then return node._flow_w, node._flow_h end
 
         local style = node.style
         local slot_w, slot_h = parse_v2f(style and style.size, 1, 1)
-        local spacing_w, spacing_h = parse_v2f(
-            style and style.spacing, 0.25, 0.25
-        )
+        local spacing_w, spacing_h = parse_v2f(style and style.spacing, 0.25, 0.25)
 
         local w = node.w * (slot_w + spacing_w) - spacing_w
         local h = node.h * (slot_h + spacing_h) - spacing_h
@@ -130,9 +122,7 @@ local function get_and_fill_in_sizes(node)
         return w, h
     end
 
-    if node.w and node.h then
-        return node.w, node.h
-    end
+    if node.w and node.h then return node.w, node.h end
 
     local f = size_getters[node.type]
     if not f then return 0, 0 end
@@ -157,10 +147,13 @@ size_getters.scroll_container = size_getters.container
 function size_getters.label(node)
     local style = node.style
     if node.h and style and style.font_size then
-        core.log("warning", "[flow] Labels with a fixed height set will be " ..
-            "positioned as if font_size was not specified for backwards " ..
-            "compatibility reasons. This behaviour is deprecated, please " ..
-            "avoid relying on it if possible.")
+        core.log(
+            "warning",
+            "[flow] Labels with a fixed height set will be "
+                .. "positioned as if font_size was not specified for backwards "
+                .. "compatibility reasons. This behaviour is deprecated, please "
+                .. "avoid relying on it if possible."
+        )
         style = nil
     end
 
@@ -189,9 +182,7 @@ function size_getters.field(node)
 
     -- This is done in apply_padding as well but the label size has already
     -- been calculated here
-    if not node._padding_top and node.label and #node.label > 0 then
-        node._padding_top = label_h
-    end
+    if not node._padding_top and node.label and #node.label > 0 then node._padding_top = label_h end
 
     local w, h = get_label_size(node.default, node.style)
     return max(w, label_w, 3), max(h, MIN_BUTTON_HEIGHT)
@@ -218,7 +209,7 @@ function size_getters.checkbox(node)
     return w + 0.4, h
 end
 
-local field_elems = {field = true, pwdfield = true, textarea = true}
+local field_elems = { field = true, pwdfield = true, textarea = true }
 
 local function apply_padding(node, x, y)
     local w, h = get_and_fill_in_sizes(node)
@@ -229,8 +220,7 @@ local function apply_padding(node, x, y)
         y = y + (node._flow_font_height or LABEL_HEIGHT) / 2
     elseif node.type == "checkbox" then
         y = y + h / 2
-    elseif field_elems[node.type] and not node._padding_top and node.label and
-            #node.label > 0 then
+    elseif field_elems[node.type] and not node._padding_top and node.label and #node.label > 0 then
         -- Add _padding_top to fields with labels that have a fixed size set
         local _, label_h = get_label_size(node.label)
         node._padding_top = label_h
@@ -259,9 +249,15 @@ local function apply_padding(node, x, y)
 end
 
 local invisible_elems = {
-    style = true, listring = true, scrollbaroptions = true, tableoptions = true,
-    tablecolumns = true, tooltip = true, style_type = true, set_focus = true,
-    listcolors = true
+    style = true,
+    listring = true,
+    scrollbaroptions = true,
+    tableoptions = true,
+    tablecolumns = true,
+    tooltip = true,
+    style_type = true,
+    set_focus = true,
+    listcolors = true,
 }
 
 local DEFAULT_SPACING = 0.2
@@ -271,9 +267,7 @@ function size_getters.vbox(vbox)
     local y = 0
     for _, node in ipairs(vbox) do
         if not invisible_elems[node.type] then
-            if y > 0 then
-                y = y + spacing
-            end
+            if y > 0 then y = y + spacing end
 
             local w, h = apply_padding(node, 0, y)
             width = max(width, w)
@@ -290,9 +284,7 @@ function size_getters.hbox(hbox)
     local height = 0
     for _, node in ipairs(hbox) do
         if not invisible_elems[node.type] then
-            if x > 0 then
-                x = x + spacing
-            end
+            if x > 0 then x = x + spacing end
 
             local w, h = apply_padding(node, x, 0)
             height = max(height, h)
@@ -321,9 +313,7 @@ function size_getters.padding(node)
     assert(#node == 1, "Padding can only have one element inside.")
     local n = node[1]
     local x, y = apply_padding(n, 0, 0)
-    if node.expand == nil then
-        node.expand = n.expand
-    end
+    if node.expand == nil then node.expand = n.expand end
     return x, y
 end
 
@@ -331,5 +321,4 @@ local function set_current_lang(lang)
     current_lang = lang
 end
 
-return apply_padding, get_and_fill_in_sizes, set_current_lang,
-    DEFAULT_SPACING, LABEL_HEIGHT, invisible_elems
+return apply_padding, get_and_fill_in_sizes, set_current_lang, DEFAULT_SPACING, LABEL_HEIGHT, invisible_elems

@@ -316,11 +316,13 @@ function PlayerRef:get_formspec_prepend() end
 
 -- ----------------------------- player control ----------------------------- --
 
---[[ PlayerRef:get_player_control() .. PlayerRef:get_player_control_bits() split off into ./player_control.lua ]]--
+--[[ PlayerRef:get_player_control() .. PlayerRef:get_player_control_bits() split off into ./player_control.lua ]]
+--
 
 -- ------------------------- player physics override ------------------------ --
 
---[[ PlayerRef:set_physics_override() .. PlayerRef:get_physics_override() splits off into ./player_physics_override.lua ]]--
+--[[ PlayerRef:set_physics_override() .. PlayerRef:get_physics_override() splits off into ./player_physics_override.lua ]]
+--
 
 -- ------------------------------- player hud ------------------------------- --
 
@@ -367,7 +369,8 @@ function PlayerRef:hud_get(id) end
 ---@return table<HUDID, HUDDef>
 function PlayerRef:hud_get_all() end
 
---[[ PlayerRef:hud_set_flags() .. PlayerRef:hud_get_flags() split off into ./player_hud_flags.lua ]]--
+--[[ PlayerRef:hud_set_flags() .. PlayerRef:hud_get_flags() split off into ./player_hud_flags.lua ]]
+--
 
 --[[
 * `hud_set_hotbar_itemcount(count)`: sets number of items in builtin hotbar
@@ -415,15 +418,21 @@ function PlayerRef:hud_get_hotbar_selected_image() end
 
 -- ----------------------------- player minimap ----------------------------- --
 
---[[ PlayerRef:set_minimap_modes() split off into ./player_minimap.lua ]]--
+--[[ PlayerRef:set_minimap_modes() split off into ./player_minimap.lua ]]
+--
 
 -- ------------------------------- player sky ------------------------------- --
 
---[[ PlayerRef:set_sky() .. PlayerRef:get_sky_color() split off into ./player_skybox.lua ]]--
---[[ PlayerRef:set_sun() .. PlayerRef:get_sun() split off into ./player_sun.lua ]]--
---[[ PlayerRef:set_moon() .. PlayerRef:get_moon() split off into ./player_moon.lua ]]--
---[[ PlayerRef:set_stars() .. PlayerRef:get_stars() split off into ./player_star.lua ]]--
---[[ PlayerRef:set_clouds() .. PlayerRef:get_clouds() split off into ./player_clouds.lua ]]--
+--[[ PlayerRef:set_sky() .. PlayerRef:get_sky_color() split off into ./player_skybox.lua ]]
+--
+--[[ PlayerRef:set_sun() .. PlayerRef:get_sun() split off into ./player_sun.lua ]]
+--
+--[[ PlayerRef:set_moon() .. PlayerRef:get_moon() split off into ./player_moon.lua ]]
+--
+--[[ PlayerRef:set_stars() .. PlayerRef:get_stars() split off into ./player_star.lua ]]
+--
+--[[ PlayerRef:set_clouds() .. PlayerRef:get_clouds() split off into ./player_clouds.lua ]]
+--
 
 --[[
 * `override_day_night_ratio(ratio or nil)`
@@ -547,7 +556,8 @@ function PlayerRef:get_camera() end
 ---@return boolean?
 function PlayerRef:send_mapblock(blockpos) end
 
---[[ PlayerRef:set_lighting() .. PlayerRef:get_lighting() split off into ./player_lighting.lua ]]--
+--[[ PlayerRef:set_lighting() .. PlayerRef:get_lighting() split off into ./player_lighting.lua ]]
+--
 
 -- ------------------------------- player misc ------------------------------ --
 
@@ -557,4 +567,5 @@ function PlayerRef:send_mapblock(blockpos) end
 ]]
 function PlayerRef:respawn() end
 
---[[ PlayerRef:get_flags() .. PlayerRef:set_flags() split off into ./player_flags.lua ]]--
+--[[ PlayerRef:get_flags() .. PlayerRef:set_flags() split off into ./player_flags.lua ]]
+--

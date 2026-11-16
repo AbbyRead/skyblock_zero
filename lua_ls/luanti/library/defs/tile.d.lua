@@ -84,7 +84,6 @@ The animation of the tile.
 ]]
 ---@field animation TileAnimationDef
 
-
 -- ----------------------------- TileDef.regular ---------------------------- --
 
 --[[

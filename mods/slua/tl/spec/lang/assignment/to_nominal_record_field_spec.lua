@@ -1,7 +1,9 @@
 local util = require("spec.util")
 
 describe("assignment to nominal record field", function()
-   it("passes", util.check([[
+    it(
+        "passes",
+        util.check([[
       local type Node = record
          foo: boolean
       end
@@ -10,9 +12,13 @@ describe("assignment to nominal record field", function()
       end
       local t: Type = {}
       t.node = {}
-   ]]))
+   ]])
+    )
 
-   it("fails if mismatch", util.check_type_error([[
+    it(
+        "fails if mismatch",
+        util.check_type_error(
+            [[
       local type Node = record
          foo: boolean
       end
@@ -21,22 +27,34 @@ describe("assignment to nominal record field", function()
       end
       local t: Type = {}
       t.node = 123
-   ]], {
-      { msg = "in assignment: got integer, expected Node" }
-   }))
+   ]],
+            {
+                { msg = "in assignment: got integer, expected Node" },
+            }
+        )
+    )
 
-   it("fails with incorrect literal index", util.check_type_error([[
+    it(
+        "fails with incorrect literal index",
+        util.check_type_error(
+            [[
       local type Node = record
           f: string
       end
 
       local root: Node = {}
       root["a"] = ""
-   ]], {
-      { msg = "invalid key 'a' in record 'root' of type Node" }
-   }))
+   ]],
+            {
+                { msg = "invalid key 'a' in record 'root' of type Node" },
+            }
+        )
+    )
 
-   it("fails with variable index with arbitrary string", util.check_type_error([[
+    it(
+        "fails with variable index with arbitrary string",
+        util.check_type_error(
+            [[
       local type Node = record
           f: string
       end
@@ -44,11 +62,16 @@ describe("assignment to nominal record field", function()
       local root: Node = {}
       local a = "f"
       root[a] = "x"
-   ]], {
-      { msg = "cannot index object of type Node with a string, consider using an enum" }
-   }))
+   ]],
+            {
+                { msg = "cannot index object of type Node with a string, consider using an enum" },
+            }
+        )
+    )
 
-   it("succeeds with variable index with enum", util.check([[
+    it(
+        "succeeds with variable index with enum",
+        util.check([[
       local type Node = record
           f: string
           g: string
@@ -62,5 +85,6 @@ describe("assignment to nominal record field", function()
       local root: Node = {}
       local a: Keys = "f"
       root[a] = "x"
-   ]]))
+   ]])
+    )
 end)

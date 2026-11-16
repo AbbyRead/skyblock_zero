@@ -16,9 +16,7 @@ local button_by_name = {}
 ---Assert the fields present in a page def. `build` is only required when `complete`.
 local function check_page(what, def, complete)
     assert(type(def) == "table", what .. ": def must be a table")
-    if complete or def.build ~= nil then
-        assert(type(def.build) == "function", what .. ": build must be a function")
-    end
+    if complete or def.build ~= nil then assert(type(def.build) == "function", what .. ": build must be a function") end
     assert(def.on_enter == nil or type(def.on_enter) == "function", what .. ": on_enter must be a function or nil")
     assert(def.on_leave == nil or type(def.on_leave) == "function", what .. ": on_leave must be a function or nil")
 end
@@ -26,9 +24,7 @@ end
 ---Assert the fields present in a button def. `image` and `tooltip` are only required when `complete`.
 local function check_button(what, def, complete)
     assert(type(def) == "table", what .. ": def must be a table")
-    if complete or def.image ~= nil then
-        assert(type(def.image) == "string", what .. ": image must be a string")
-    end
+    if complete or def.image ~= nil then assert(type(def.image) == "string", what .. ": image must be a string") end
     if complete or def.tooltip ~= nil then
         assert(type(def.tooltip) == "string", what .. ": tooltip must be a string")
     end
@@ -60,7 +56,9 @@ function sbz_ui.override_page(name, redef)
     check_page(what, redef, false)
     core.log("action", "[sbz_ui] Overriding page '" .. name .. "'")
     -- Merge in place so existing references to the def stay valid
-    for key, value in pairs(redef) do def[key] = value end
+    for key, value in pairs(redef) do
+        def[key] = value
+    end
 end
 
 ---Registers a tab button; without `def.action`, a click opens the page of the same name. Asserts the name is unused
@@ -88,7 +86,9 @@ function sbz_ui.override_button(name, redef)
     check_button(what, redef, false)
     assert(redef.name == nil or redef.name == name, what .. ": name cannot be changed")
     core.log("action", "[sbz_ui] Overriding button '" .. name .. "'")
-    for key, value in pairs(redef) do def[key] = value end
+    for key, value in pairs(redef) do
+        def[key] = value
+    end
 end
 
 -- Settings screens

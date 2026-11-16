@@ -101,7 +101,15 @@ sbz_api.register_stateful_generator("sbz_chem:nuclear_reactor", {
         meta:set_string(
             "formspec",
             "formspec_version[7]size[10.2,10.8]"
-                .. sbz_api.bar(0, 0, 0.2, 0.2, S(" Water Sources"), S("Reactor Water Storage"), S("Don't let it get too low."))
+                .. sbz_api.bar(
+                    0,
+                    0,
+                    0.2,
+                    0.2,
+                    S(" Water Sources"),
+                    S("Reactor Water Storage"),
+                    S("Don't let it get too low.")
+                )
                 .. [[
 list[context;rods;6.2,0.2;2,3;]
 list[current_player;main;0.2,5.4;8,4;]
@@ -172,7 +180,9 @@ listring[]
                 inv:add_item("rods", rodstack)
                 meta:set_string(
                     "infotext",
-                    S("Not enough water near the reactor, either put more water near your reactor (needs a lot around the reactor) or don't use plutonium fuel rods.")
+                    S(
+                        "Not enough water near the reactor, either put more water near your reactor (needs a lot around the reactor) or don't use plutonium fuel rods."
+                    )
                 )
                 return 0
             end
@@ -291,7 +301,9 @@ sbz_api.register_stateful_machine("sbz_chem:xray", {
         if supply < demand + xray_demand then
             meta:set_string(
                 "infotext",
-                S("Needs 1800 power. Maybe because of that this might be a little... dangerous... hmm.... no i'm sure it's nothing...")
+                S(
+                    "Needs 1800 power. Maybe because of that this might be a little... dangerous... hmm.... no i'm sure it's nothing..."
+                )
             )
             return 0, false
         end

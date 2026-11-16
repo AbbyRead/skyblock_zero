@@ -1,7 +1,9 @@
 local util = require("spec.util")
 
 describe("assignment to enum", function()
-   it("accepts a valid string", util.check([[
+    it(
+        "accepts a valid string",
+        util.check([[
       local type Direction = enum
          "north"
          "south"
@@ -12,9 +14,13 @@ describe("assignment to enum", function()
       local d: Direction
 
       d = "west"
-   ]]))
+   ]])
+    )
 
-   it("rejects an invalid string", util.check_type_error([[
+    it(
+        "rejects an invalid string",
+        util.check_type_error(
+            [[
       local type Direction = enum
          "north"
          "south"
@@ -25,7 +31,10 @@ describe("assignment to enum", function()
       local d: Direction
 
       d = "up"
-   ]], {
-      { msg = "string \"up\" is not a member of Direction" }
-   }))
+   ]],
+            {
+                { msg = 'string "up" is not a member of Direction' },
+            }
+        )
+    )
 end)

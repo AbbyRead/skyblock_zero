@@ -139,7 +139,6 @@ function NodeMetaRef:from_table(data) end
 ---@return MetadataTable.node.get
 function NodeMetaRef:to_table() end
 
-
 --[[
 * `get_inventory()`: returns `InvRef`
 ]]

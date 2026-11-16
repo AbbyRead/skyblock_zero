@@ -410,8 +410,8 @@ end
 -- Maps colorfacedir indices (0-7) to extended palette indices that match in color value
 local PALETTE_8_TO_256 = {
     [0] = 240, -- #FFFFFF
-    [1] = 96,  -- #FF0000
-    [2] = 98,  -- #FF8000
+    [1] = 96, -- #FF0000
+    [2] = 98, -- #FF8000
     [3] = 100, -- #FFFF00
     [4] = 104, -- #00FF00
     [5] = 108, -- #00FFFF
@@ -421,9 +421,9 @@ local PALETTE_8_TO_256 = {
 
 -- Maps colorfacedir indices (0-7) to colorwallmounted palette indices that match in color value
 local PALETTE_8_TO_32 = {
-    [0] = 0,  -- #FFFFFF
-    [1] = 8,  -- #FF0000
-    [2] = 9,  -- #FF8000
+    [0] = 0, -- #FFFFFF
+    [1] = 8, -- #FF0000
+    [2] = 9, -- #FF8000
     [3] = 10, -- #FFFF00
     [4] = 11, -- #00FF00
     [5] = 12, -- #00FFFF
@@ -582,7 +582,9 @@ local function try_merge_shape(itemstack, placer, full_block_name, pointed, is_n
         if is_outer_boundary and nudged_mask then
             -- Base mask targets the opposite side. Prioritize nudge.
             local mask, match = combine_octant_masks(current_mask, nudged_mask)
-            if mask and match then combined_mask, matches = mask, match end
+            if mask and match then
+                combined_mask, matches = mask, match
+            end
 
             -- Fallback to base
             if not combined_mask then

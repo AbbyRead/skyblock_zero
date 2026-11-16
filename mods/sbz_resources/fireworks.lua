@@ -178,7 +178,9 @@ end
 
 core.register_craftitem("sbz_resources:firework", {
     info_extra = {
-        S('You can activate it by "trying to dig with it" it, you can also try node breakers, or better yet, logic builders...'),
+        S(
+            'You can activate it by "trying to dig with it" it, you can also try node breakers, or better yet, logic builders...'
+        ),
     },
     description = S("Firework"),
     inventory_image = "firework.png",

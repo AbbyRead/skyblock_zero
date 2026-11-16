@@ -74,11 +74,11 @@ Variables:
 local async = {
     settings = core.settings,
 
--- TODO async registered_* has functions and userdata set to true instead
+    -- TODO async registered_* has functions and userdata set to true instead
     registered_items = core.registered_items,
     registered_nodes = core.registered_nodes,
     registered_tools = core.registered_tools,
     registered_craftitems = core.registered_craftitems,
     registered_aliases = core.registered_aliases,
--- TODO ... and more. it would have been nice if they just list everything that's available
+    -- TODO ... and more. it would have been nice if they just list everything that's available
 }

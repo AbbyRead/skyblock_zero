@@ -112,10 +112,14 @@ end
 
 ---@param category_name string
 ---@param symbol string
-function sbz_ui.set_category_symbol(category_name, symbol) set_field(category_name, "symbol", symbol) end
+function sbz_ui.set_category_symbol(category_name, symbol)
+    set_field(category_name, "symbol", symbol)
+end
 ---@param category_name string
 ---@param label string
-function sbz_ui.set_category_label(category_name, label) set_field(category_name, "label", label) end
+function sbz_ui.set_category_label(category_name, label)
+    set_field(category_name, "label", label)
+end
 ---@param category_name string
 ---@param description string
 function sbz_ui.set_category_description(category_name, description)
@@ -123,7 +127,9 @@ function sbz_ui.set_category_description(category_name, description)
 end
 ---@param category_name string
 ---@param index number
-function sbz_ui.set_category_index(category_name, index) set_field(category_name, "index", index) end
+function sbz_ui.set_category_index(category_name, index)
+    set_field(category_name, "index", index)
+end
 
 local CONFIG_FIELDS = { "symbol", "label", "description", "index", "condition" }
 

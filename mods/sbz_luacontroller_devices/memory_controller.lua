@@ -66,12 +66,12 @@ core.register_node("sbz_luacontroller_devices:memcontroller", {
             if meta:contains("key_" .. msg.key) then
                 sbz_luacs.send_luacomm_message(from_pos, {
                     type = msg.type,
-                    value = decompress(meta:get_string("key_" .. msg.key))
+                    value = decompress(meta:get_string("key_" .. msg.key)),
                 }, pos)
             else
                 sbz_luacs.send_luacomm_message(from_pos, {
                     type = msg.type,
-                    error = S("Key does not exist.")
+                    error = S("Key does not exist."),
                 }, pos)
             end
         elseif msg.type == "set" and msg.key then

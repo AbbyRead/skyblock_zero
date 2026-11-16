@@ -154,7 +154,8 @@ function multiblocks.form_multiblock(pos, schem)
         local node = sbz_api.get_node_force(ipos) or {}
         local meta = core.get_meta(ipos)
         if core.get_item_group(node.name, "wallsharing") == 1 then
-            local controller_positions = core.deserialize(meta:get_string("controller_positions")) --[[@as vector[]?]] or {}
+            local controller_positions = core.deserialize(meta:get_string("controller_positions")) --[[@as vector[]?]]
+                or {}
             controller_positions[#controller_positions + 1] = pos
             meta:set_string("controller_positions", core.serialize(controller_positions))
         else
@@ -170,7 +171,8 @@ function multiblocks.break_multiblock(pos, schem)
         local node = sbz_api.get_node_force(ipos) or {}
         local meta = core.get_meta(ipos)
         if core.get_item_group(node.name, "wallsharing") == 1 then
-            local controller_positions = core.deserialize(meta:get_string("controller_positions")) --[[@as vector[]?]] or {}
+            local controller_positions = core.deserialize(meta:get_string("controller_positions")) --[[@as vector[]?]]
+                or {}
             for k, v in ipairs(controller_positions) do
                 if h(v) == h(pos) then table.remove(controller_positions, k) end
             end

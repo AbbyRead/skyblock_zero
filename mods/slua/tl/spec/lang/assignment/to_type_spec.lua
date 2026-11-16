@@ -1,7 +1,10 @@
 local util = require("spec.util")
 
 describe("assignment to type", function()
-   it("is not allowed", util.check_type_error([[
+    it(
+        "is not allowed",
+        util.check_type_error(
+            [[
       local type R = record
          x: number
       end
@@ -9,7 +12,10 @@ describe("assignment to type", function()
       local r: R = {}
 
       R = r
-   ]], {
-      { msg = "cannot reassign a type" },
-   }))
+   ]],
+            {
+                { msg = "cannot reassign a type" },
+            }
+        )
+    )
 end)

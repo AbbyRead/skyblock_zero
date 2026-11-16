@@ -89,7 +89,8 @@ Unofficial note: I think you should use os.clock() for benchmarking instead
 ---@return int
 function core.get_us_time() end
 
---[[ after table.* intermission ]]--
+--[[ after table.* intermission ]]
+--
 
 --[[
 Returns the exact position on the surface of a pointed node.
@@ -113,6 +114,8 @@ after `uses` times of uses.
 ---@return Tool.wear
 function core.get_tool_wear_after_use(uses, initial_wear) end
 
---[[ core.get_dig_params() split off into ./dig_params.lua ]]--
+--[[ core.get_dig_params() split off into ./dig_params.lua ]]
+--
 
---[[ core.get_hit_params() split off into ./hit_params.lua ]]--
+--[[ core.get_hit_params() split off into ./hit_params.lua ]]
+--

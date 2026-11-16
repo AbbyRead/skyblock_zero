@@ -43,7 +43,6 @@ E.g. `["modname:entityname"] = true`, `["group:ghosty"] = true`.
 ]]
 ---@field objects table<Entity.namelike, ItemDef.pointabilities.value>?
 
-
 -- ----------------------------- ItemDef fields ----------------------------- --
 
 ---@class ItemDef

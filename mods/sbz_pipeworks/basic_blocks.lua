@@ -124,7 +124,11 @@ core.register_node("pipeworks:item_sorter", {
         meta:set_string("infotext", S("Item Sorter"))
     end,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
-        if placer and placer:is_player() and (placer --[[@as PlayerRef]]):get_player_control().aux1 then
+        if
+            placer
+            and placer:is_player()
+            and (placer --[[@as PlayerRef]]):get_player_control().aux1
+        then
             local meta = core.get_meta(pos)
             for i = 1, 6 do
                 meta:set_int("l" .. tostring(i) .. "s", 0)

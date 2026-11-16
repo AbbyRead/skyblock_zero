@@ -2,7 +2,8 @@
 
 -- luanti/doc/lua_api.md: 'core' namespace reference > Setting-related
 
---[[ core.settings split off into library/classes/Settings/LuantiSettings.lua ]]--
+--[[ core.settings split off into library/classes/Settings/LuantiSettings.lua ]]
+--
 
 --[[
 * `core.setting_get_pos(name)`: Loads a setting from the main settings and

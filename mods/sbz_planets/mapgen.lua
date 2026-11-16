@@ -114,9 +114,7 @@ core.register_on_generated(function(vm, minp, maxp, seed)
         local center = (vector.subtract(planet.max, planet.min) / 2) + planet.min
         local pdata = core.deserialize(planet.data) --[[@as sbz_planets.Data?]]
         local ptype_def = pdata and planets.types[pdata[1]]
-        if pdata and ptype_def then
-            ptype_def.mapgen(area, minp, maxp, seed, noises, data, pdata, center, vm)
-        end
+        if pdata and ptype_def then ptype_def.mapgen(area, minp, maxp, seed, noises, data, pdata, center, vm) end
     end
 
     vm:set_data(data)

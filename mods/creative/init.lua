@@ -15,7 +15,9 @@ local old_is_creative_enabled = core.is_creative_enabled
 ---@return boolean
 local function is_creative_enabled(player_name)
     if not player_name or player_name == "" then return old_is_creative_enabled(player_name) end
-    return core.check_player_privs(player_name, { creative = true }) or core.settings:get_bool("creative_mode") or old_is_creative_enabled(player_name)
+    return core.check_player_privs(player_name, { creative = true })
+        or core.settings:get_bool("creative_mode")
+        or old_is_creative_enabled(player_name)
 end
 core.is_creative_enabled = is_creative_enabled
 

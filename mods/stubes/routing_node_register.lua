@@ -30,7 +30,7 @@ local function move_connection(tube_state, dir1, dir2, pos)
     if dir1 ~= dir2 then -- if it is equal, you are just moving the entity
         assert(
             not tube_state.connections[dir2],
-            '[stubes]Tried overriding with `local function move_connection(...)` in stubes/transport.lua, report this is a bug'
+            "[stubes]Tried overriding with `local function move_connection(...)` in stubes/transport.lua, report this is a bug"
         )
         tube_state.connections[dir2] = tube_state.connections[dir1]
         tube_state.connections[dir1] = nil

@@ -18,9 +18,7 @@ local function get_wormhole_inv(player_name, target_pos)
     local inv_name = "wormhole_" .. player_name
     local old_pos = active_wormholes[player_name]
 
-    if old_pos then
-        core.forceload_free_block(old_pos, true)
-    end
+    if old_pos then core.forceload_free_block(old_pos, true) end
 
     core.forceload_block(target_pos, true)
     active_wormholes[player_name] = vector.new(target_pos)
@@ -80,9 +78,7 @@ local function get_wormhole_inv(player_name, target_pos)
         local node = core.get_node_or_nil(pos)
         local def = node and core.registered_nodes[node.name]
         local callback = def and def[callback_name]
-        if callback then
-            callback(pos, ...)
-        end
+        if callback then callback(pos, ...) end
     end
 
     local function node_allow(callback_name, count, ...)
@@ -132,9 +128,7 @@ local function get_wormhole_inv(player_name, target_pos)
                 force_resync_from_node(detached_inv, listname)
 
                 local remote_stack = real_inv:get_stack(listname, index)
-                if remote_stack:get_name() ~= stack:get_name() then
-                    return 0
-                end
+                if remote_stack:get_name() ~= stack:get_name() then return 0 end
 
                 local count = math.min(stack:get_count(), remote_stack:get_count())
                 return node_allow("allow_metadata_inventory_take", count, listname, index, stack, player)
@@ -149,13 +143,19 @@ local function get_wormhole_inv(player_name, target_pos)
                 local remote_from_stack = real_inv:get_stack(from_list, from_index)
                 local detached_from_stack = detached_inv:get_stack(from_list, from_index)
 
-                if remote_from_stack:get_name() ~= detached_from_stack:get_name() then
-                    return 0
-                end
+                if remote_from_stack:get_name() ~= detached_from_stack:get_name() then return 0 end
 
                 count = math.min(count, remote_from_stack:get_count())
-                return node_allow("allow_metadata_inventory_move", count,
-                    from_list, from_index, to_list, to_index, count, player)
+                return node_allow(
+                    "allow_metadata_inventory_move",
+                    count,
+                    from_list,
+                    from_index,
+                    to_list,
+                    to_index,
+                    count,
+                    player
+                )
             end,
 
             on_put = function(detached_inv, listname, index, stack, player)
@@ -172,8 +172,15 @@ local function get_wormhole_inv(player_name, target_pos)
 
             on_move = function(detached_inv, from_list, from_index, to_list, to_index, count, player)
                 sync_to_node(detached_inv, from_list, to_list)
-                call_node_inventory_callback("on_metadata_inventory_move", from_list, from_index, to_list, to_index,
-                    count, player)
+                call_node_inventory_callback(
+                    "on_metadata_inventory_move",
+                    from_list,
+                    from_index,
+                    to_list,
+                    to_index,
+                    count,
+                    player
+                )
                 force_resync_all_from_node(detached_inv)
             end,
         }, player_name)
@@ -228,7 +235,6 @@ local function resync_detached(player_name)
     end
 end
 
-
 core.register_on_player_receive_fields(function(player, formname, fields)
     if formname == "sbz_resources:wormhole_ui" then
         local player_name = player:get_player_name()
@@ -237,9 +243,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
         if target_pos then
             local node = core.get_node_or_nil(target_pos)
             local def = node and core.registered_nodes[node.name]
-            if def and def.on_receive_fields then
-                def.on_receive_fields(target_pos, formname, fields, player)
-            end
+            if def and def.on_receive_fields then def.on_receive_fields(target_pos, formname, fields, player) end
             resync_detached(player_name)
         end
 

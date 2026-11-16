@@ -143,9 +143,7 @@ core.register_node("jumpdrive:fleet_controller", {
             if #engines_pos_list == 0 then return end
 
             local ok, msg = jumpdrive.fleet.check_overlaps(pos, targetPos, engines_pos_list)
-            if not ok then
-                core.chat_send_player(playername, tostring(msg))
-            end
+            if not ok then core.chat_send_player(playername, tostring(msg)) end
 
             local index = 1
             local async_check
@@ -191,10 +189,7 @@ core.register_node("jumpdrive:fleet_controller", {
                 local node_meta = core.get_meta(node_pos)
                 playername = node_meta:get_string("owner")
             end
-            local delta = vector.subtract(
-                { x = meta:get_int("x"), y = meta:get_int("y"), z = meta:get_int("z") },
-                pos
-            )
+            local delta = vector.subtract({ x = meta:get_int("x"), y = meta:get_int("y"), z = meta:get_int("z") }, pos)
 
             local success, msg = jumpdrive.execute_jump(node_pos)
 

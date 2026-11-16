@@ -14,13 +14,9 @@ function embed_create_ctx_mt:__newindex(key, value)
 end
 
 local function embed_create_ctx(parent_ctx, name, prefix)
-    if not parent_ctx[name] then
-        parent_ctx[name] = {}
-    end
+    if not parent_ctx[name] then parent_ctx[name] = {} end
     local new_ctx = parent_ctx[name]
-    if not new_ctx.form then
-        new_ctx.form = {}
-    end
+    if not new_ctx.form then new_ctx.form = {} end
 
     if getmetatable(new_ctx.form) ~= embed_create_ctx_mt then
         new_ctx.form._flow_embed_prefix = prefix
@@ -49,17 +45,11 @@ local function embed_add_prefix(node, name, prefix)
     end
 
     -- Add prefix to all names
-    if node.name then
-        node.name = prefix .. node.name
-    end
+    if node.name then node.name = prefix .. node.name end
 
     -- Wrap callback functions
-    if node.on_event then
-        node.on_event = embed_wrap_callback_func(node.on_event, name, prefix)
-    end
-    if node.on_quit then
-        node.on_quit = embed_wrap_callback_func(node.on_quit, name, prefix)
-    end
+    if node.on_event then node.on_event = embed_wrap_callback_func(node.on_event, name, prefix) end
+    if node.on_quit then node.on_quit = embed_wrap_callback_func(node.on_quit, name, prefix) end
     if node.on_close_popover then
         node.on_close_popover = embed_wrap_callback_func(node.on_close_popover, name, prefix)
     end
@@ -68,9 +58,7 @@ local function embed_add_prefix(node, name, prefix)
     for _, child in ipairs(node) do
         embed_add_prefix(child, name, prefix)
     end
-    if node.popover then
-        embed_add_prefix(node.popover, name, prefix)
-    end
+    if node.popover then embed_add_prefix(node.popover, name, prefix) end
 end
 
 local change_ctx = ...

@@ -13,7 +13,7 @@ core.register_chatcommand("travelnet", {
         if not network then return false, "Network '" .. network_name .. "' not found" end
 
         local first_station_name = next(network)
-        if not first_station_name then return false, S("No stations found on network \"@1\"", network_name) end
+        if not first_station_name then return false, S('No stations found on network "@1"', network_name) end
 
         local first_station = network[first_station_name]
         local pos = first_station.pos

@@ -25,9 +25,7 @@ local function get_setting(toolname, key, default)
     end
 
     if value == nil then return default end
-    if value == "true" or value == "false" then
-        return core.settings:get_bool(used_key)
-    end
+    if value == "true" or value == "false" then return core.settings:get_bool(used_key) end
     return tonumber(value) or value
 end
 

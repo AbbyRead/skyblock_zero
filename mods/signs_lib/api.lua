@@ -1301,7 +1301,9 @@ core.register_lbm({
 core.register_chatcommand("regen_signs", {
     params = "",
     privs = { server = true },
-    description = S("Skims through all currently-loaded sign-bearing mapblocks, clears away any entities within each sign's node space, and regenerates their text entities, if any."),
+    description = S(
+        "Skims through all currently-loaded sign-bearing mapblocks, clears away any entities within each sign's node space, and regenerates their text entities, if any."
+    ),
     func = function(player_name, params)
         local allsigns = {}
         local totalsigns = 0

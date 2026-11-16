@@ -306,8 +306,8 @@ local function categorize_all()
         if not NEVER_LISTED[name] then all[#all + 1] = name end
     end
     table.sort(all)
----Every registered item name, hidden ones included
----@type string[]
+    ---Every registered item name, hidden ones included
+    ---@type string[]
     sbz_ui.all_items_list = all
 
     local uncategorized, weird_candidates = {}, {}
@@ -382,7 +382,9 @@ end)
 
 ---@param name string
 ---@return { category: string, source: string }[]
-function sbz_ui.explain_categories(name) return sbz_ui.category_reasons[name] or {} end
+function sbz_ui.explain_categories(name)
+    return sbz_ui.category_reasons[name] or {}
+end
 
 core.register_chatcommand("uicat", {
     params = S("[<item name>]"),

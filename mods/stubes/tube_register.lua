@@ -5,17 +5,17 @@ stube.registered_tubes = {}
 local function tube_nodebox(len, stretch_to)
     local full = 0.5
     local base_box = { -len, -len, -len, len, len, len }
-    if stretch_to == 'top' then
+    if stretch_to == "top" then
         base_box[5] = full
-    elseif stretch_to == 'bottom' then
+    elseif stretch_to == "bottom" then
         base_box[2] = -full
-    elseif stretch_to == 'front' then
+    elseif stretch_to == "front" then
         base_box[3] = -full
-    elseif stretch_to == 'back' then
+    elseif stretch_to == "back" then
         base_box[6] = full
-    elseif stretch_to == 'right' then
+    elseif stretch_to == "right" then
         base_box[4] = full
-    elseif stretch_to == 'left' then
+    elseif stretch_to == "left" then
         base_box[1] = -full
     end
     return base_box
@@ -63,33 +63,33 @@ local function register_single_tube(name, def, tubedef, dir, xc, yc, zc, nxc, ny
         end
     end
 
-    name = name .. '_' .. dir .. xc .. yc .. zc .. nxc .. nyc .. nzc
+    name = name .. "_" .. dir .. xc .. yc .. zc .. nxc .. nyc .. nzc
     if visible == false then
-        def.description = table.concat {
+        def.description = table.concat({
             def.description,
-            table.concat { ', state: ', '\n' },
-            table.concat { 'short: ', tostring(is_short), '\n' },
-            table.concat { 'dir: ', dir, '\n' },
-            table.concat { 'xc: ', xc, '\n' },
-            table.concat { 'yc: ', yc, '\n' },
-            table.concat { 'zc: ', zc, '\n' },
-            table.concat { 'nxc: ', nxc, '\n' },
-            table.concat { 'nyc: ', nyc, '\n' },
-            table.concat { 'nzc: ', nzc, '\n' },
-        }
+            table.concat({ ", state: ", "\n" }),
+            table.concat({ "short: ", tostring(is_short), "\n" }),
+            table.concat({ "dir: ", dir, "\n" }),
+            table.concat({ "xc: ", xc, "\n" }),
+            table.concat({ "yc: ", yc, "\n" }),
+            table.concat({ "zc: ", zc, "\n" }),
+            table.concat({ "nxc: ", nxc, "\n" }),
+            table.concat({ "nyc: ", nyc, "\n" }),
+            table.concat({ "nzc: ", nzc, "\n" }),
+        })
     end
 
-    local nodebox = { type = 'fixed', fixed = {} }
+    local nodebox = { type = "fixed", fixed = {} }
     local fixed = nodebox.fixed
 
-    if yc == 1 then table.insert(fixed, tube_nodebox(stube.tube_size, 'top')) end
-    if nyc == 1 then table.insert(fixed, tube_nodebox(stube.tube_size, 'bottom')) end
+    if yc == 1 then table.insert(fixed, tube_nodebox(stube.tube_size, "top")) end
+    if nyc == 1 then table.insert(fixed, tube_nodebox(stube.tube_size, "bottom")) end
 
-    if xc == 1 then table.insert(fixed, tube_nodebox(stube.tube_size, 'right')) end
-    if nxc == 1 then table.insert(fixed, tube_nodebox(stube.tube_size, 'left')) end
+    if xc == 1 then table.insert(fixed, tube_nodebox(stube.tube_size, "right")) end
+    if nxc == 1 then table.insert(fixed, tube_nodebox(stube.tube_size, "left")) end
 
-    if zc == 1 then table.insert(fixed, tube_nodebox(stube.tube_size, 'back')) end
-    if nzc == 1 then table.insert(fixed, tube_nodebox(stube.tube_size, 'front')) end
+    if zc == 1 then table.insert(fixed, tube_nodebox(stube.tube_size, "back")) end
+    if nzc == 1 then table.insert(fixed, tube_nodebox(stube.tube_size, "front")) end
     if visible then
         table.insert(
             fixed,
@@ -127,35 +127,35 @@ local function register_single_tube(name, def, tubedef, dir, xc, yc, zc, nxc, ny
         --
         -- If you are asking how i figured out all of this, it's called "brute forcing" (at least it felt like it, but was fun?)
         if dir == 0 then
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 3, '')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 4, '')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 5, '')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 6, '')
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 3, "")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 4, "")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 5, "")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 6, "")
         elseif dir == 1 then
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 3, '^[transformFY')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 4, '^[transformFY')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 5, '^[transformFY')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 6, '^[transformFY')
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 3, "^[transformFY")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 4, "^[transformFY")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 5, "^[transformFY")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 6, "^[transformFY")
         elseif dir == 2 then
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 1, '^[transformR270')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 2, '^[transformR270')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 5, '^[transformR90')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 6, '^[transformR270')
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 1, "^[transformR270")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 2, "^[transformR270")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 5, "^[transformR90")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 6, "^[transformR270")
         elseif dir == 3 then
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 1, '^[transformR90')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 2, '^[transformR90')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 5, '^[transformR270')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 6, '^[transformR90')
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 1, "^[transformR90")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 2, "^[transformR90")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 5, "^[transformR270")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 6, "^[transformR90")
         elseif dir == 4 then
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 1, '')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 2, '^[transformFY')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 3, '^[transformR270')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 4, '^[transformR90')
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 1, "")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 2, "^[transformFY")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 3, "^[transformR270")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 4, "^[transformR90")
         elseif dir == 5 then
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 1, '^[transformFY')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 2, '')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 3, '^[transformR90')
-            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 4, '^[transformR270')
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 1, "^[transformFY")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 2, "")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 3, "^[transformR90")
+            change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 4, "^[transformR270")
         end
     end
 
@@ -179,7 +179,7 @@ function stube.register_tube(name, def, tubedef)
     stube.edit_node_def(name, def)
 
     -- Alias
-    core.register_alias(name, name .. '_0000000')
+    core.register_alias(name, name .. "_0000000")
     def.drop = name
 
     -- One node per valid connection layout and direction; see docs/tube_nodes.md
@@ -216,11 +216,11 @@ end
 -- See textures/ directory for how this is done, alternatively you can do this manually and  split into 4 files (bad, horrible, ew)
 function stube.make_tube_textures_from(filename)
     return {
-        plain = filename .. '^[sheet:3x2:0,0',
-        noctr = filename .. '^[sheet:3x2:1,0',
-        ends = filename .. '^[sheet:3x2:2,0',
-        plain_up = filename .. '^[sheet:3x2:0,1',
-        noctr_up = filename .. '^[sheet:3x2:1,1',
+        plain = filename .. "^[sheet:3x2:0,0",
+        noctr = filename .. "^[sheet:3x2:1,0",
+        ends = filename .. "^[sheet:3x2:2,0",
+        plain_up = filename .. "^[sheet:3x2:0,1",
+        noctr_up = filename .. "^[sheet:3x2:1,1",
     }
 end
 

@@ -1,19 +1,15 @@
 -- CLI Usage Example:
 -- $ busted test.lua --output=gtest --verbose
 
-dofile('init.lua')
+dofile("init.lua")
 
 -- luacheck: read_globals assert it describe
 ---@diagnostic disable: inject-field, assign-type-mismatch
 
 local function test_parse(fs, expected_tree)
     -- Make single elements lists and add formspec_version
-    if expected_tree.type then
-        expected_tree = {expected_tree}
-    end
-    if not expected_tree.formspec_version then
-        expected_tree.formspec_version = 1
-    end
+    if expected_tree.type then expected_tree = { expected_tree } end
+    if not expected_tree.formspec_version then expected_tree.formspec_version = 1 end
 
     local tree = assert(formspec_ast.formspec_to_ast(fs))
     assert.same(tree, expected_tree)
@@ -29,11 +25,11 @@ it("can parse complex escapes", function()
     test_parse_unparse([=[label[123,456;yay abc def\, ghi\; jkl mno \]\\]]=], {
         formspec_version = 1,
         {
-            type = 'label',
+            type = "label",
             x = 123,
             y = 456,
-            label = 'yay abc def, ghi; jkl mno ]\\'
-        }
+            label = "yay abc def, ghi; jkl mno ]\\",
+        },
     })
 end)
 
@@ -83,7 +79,7 @@ it("can round-trip most elements", function()
         button_url_exit[1,2;3,4;test2;Test 2;https://example.com]
     ]]
     -- Strip leading newlines and all indentation spaces from the multi-line string
-    fs = ('\n' .. fs):gsub('\n[ \n]*', '')
+    fs = ("\n" .. fs):gsub("\n[ \n]*", "")
 
     test_parse_unparse(fs, {
         formspec_version = 2,
@@ -98,7 +94,7 @@ it("can round-trip most elements", function()
             y = 2,
         },
         {
-            type = "no_prepend"
+            type = "no_prepend",
         },
         {
             type = "container",
@@ -146,7 +142,7 @@ it("can round-trip most elements", function()
                     w = 4,
                     name = "name",
                     x = 0.5,
-                    type = "button"
+                    type = "button",
                 },
             },
         },
@@ -169,7 +165,7 @@ it("can round-trip most elements", function()
             y = 0,
             w = 1,
             name = "test",
-            items = {"abc", "def", "ghi", "jkl"},
+            items = { "abc", "def", "ghi", "jkl" },
             selected_idx = 2,
         },
         {
@@ -178,7 +174,7 @@ it("can round-trip most elements", function()
             y = 0,
             w = 1,
             name = "test",
-            items = {"abc", "def", "ghi", "jkl"},
+            items = { "abc", "def", "ghi", "jkl" },
             selected_idx = 2,
             index_event = true,
         },
@@ -253,10 +249,10 @@ it("can round-trip most elements", function()
         {
             type = "tablecolumns",
             tablecolumns = {
-                {type = "text", opts = {}},
-                {type = "image", opts = {}},
-                {type = "color", opts = {option = "value"}},
-                {type = "tree", opts = {}},
+                { type = "text", opts = {} },
+                { type = "image", opts = {} },
+                { type = "color", opts = { option = "value" } },
+                { type = "tree", opts = {} },
             },
         },
         {
@@ -410,7 +406,7 @@ end)
 local function remove_trailing_params(elem_s, elem, ...)
     local res = {}
     local strings = {}
-    local optional_params = {...}
+    local optional_params = { ... }
     -- Iterate backward through optional parameter groups to strip one parameter at a time
     for i = #optional_params, 1, -1 do
         local p = optional_params[i]
@@ -431,43 +427,46 @@ local function remove_trailing_params(elem_s, elem, ...)
         elem = {}
         -- Copy over properties, omitting keys present in the current optional parameter group
         for k, v in pairs(old_elem) do
-            if not no_copy[k] then
-                elem[k] = v
-            end
+            if not no_copy[k] then elem[k] = v end
         end
     end
     return table.concat(strings, ""), res
 end
 
 it("can parse model[]", function()
-    test_parse_unparse(remove_trailing_params(
-        "model[1,2;3,4;abc;def;ghi,jkl;5,6;true;false;7,8;9]",
-        {
-            type = "model",
-            x = 1,
-            y = 2,
-            w = 3,
-            h = 4,
-            name = "abc",
-            mesh = "def",
-            textures = {"ghi", "jkl"},
-            rotation_x = 5,
-            rotation_y = 6,
-            continuous = true,
-            mouse_control = false,
-            frame_loop_begin = 7,
-            frame_loop_end = 8,
-            animation_speed = 9
-        },
-        {"rotation_x", "rotation_y"}, "continuous", "mouse_control",
-        {"frame_loop_begin", "frame_loop_end"}, "animation_speed"
-    ))
+    test_parse_unparse(
+        remove_trailing_params(
+            "model[1,2;3,4;abc;def;ghi,jkl;5,6;true;false;7,8;9]",
+            {
+                type = "model",
+                x = 1,
+                y = 2,
+                w = 3,
+                h = 4,
+                name = "abc",
+                mesh = "def",
+                textures = { "ghi", "jkl" },
+                rotation_x = 5,
+                rotation_y = 6,
+                continuous = true,
+                mouse_control = false,
+                frame_loop_begin = 7,
+                frame_loop_end = 8,
+                animation_speed = 9,
+            },
+            { "rotation_x", "rotation_y" },
+            "continuous",
+            "mouse_control",
+            { "frame_loop_begin", "frame_loop_end" },
+            "animation_speed"
+        )
+    )
 end)
 
 it("can round-trip style[]", function()
-    local s = 'style[test1,test2;def=ghi]style_type[test;abc=def]'
+    local s = "style[test1,test2;def=ghi]style_type[test;abc=def]"
     assert.equals(s, assert(formspec_ast.interpret(s)))
-    test_parse('style[name,name2;bgcolor=blue;textcolor=yellow]', {
+    test_parse("style[name,name2;bgcolor=blue;textcolor=yellow]", {
         type = "style",
         selectors = {
             "name",
@@ -482,7 +481,7 @@ end)
 
 -- Test item/items compatibility
 it("can parse dropdown[]", function()
-    local expected = 'dropdown[0,0;1,2;test;abc,def,ghi,jkl;2;true]'
+    local expected = "dropdown[0,0;1,2;test;abc,def,ghi,jkl;2;true]"
     assert.equals(
         expected,
         assert(formspec_ast.ast_to_formspec({
@@ -493,7 +492,7 @@ it("can parse dropdown[]", function()
                 w = 1,
                 h = 2,
                 name = "test",
-                items = {"abc", "def", "ghi", "jkl"},
+                items = { "abc", "def", "ghi", "jkl" },
                 selected_idx = 2,
                 index_event = true,
             },
@@ -509,7 +508,7 @@ it("can parse dropdown[]", function()
                 w = 1,
                 h = 2,
                 name = "test",
-                item = {"abc", "def", "ghi", "jkl"},
+                item = { "abc", "def", "ghi", "jkl" },
                 selected_idx = 2,
                 index_event = true,
             },
@@ -519,31 +518,31 @@ end)
 
 -- Ensure the style[] unparse compatibility works correctly
 it("can unparse style with name", function()
-    local expected = 'style_type[test;abc=def]'
+    local expected = "style_type[test;abc=def]"
     assert.equals(
         expected,
         assert(formspec_ast.ast_to_formspec({
             {
-                type = 'style_type',
-                name = 'test',
+                type = "style_type",
+                name = "test",
                 props = {
-                    abc = 'def',
+                    abc = "def",
                 },
-            }
+            },
         }))
     )
     assert.equals(
         expected,
         assert(formspec_ast.ast_to_formspec({
             {
-                type = 'style_type',
+                type = "style_type",
                 selectors = {
-                    'test',
+                    "test",
                 },
                 props = {
-                    abc = 'def',
+                    abc = "def",
                 },
-            }
+            },
         }))
     )
 end)
@@ -551,8 +550,8 @@ end)
 -- Ensure flatten works correctly
 it("flattens formspecs correctly", function()
     assert.equals(
-        'label[0,0;abc]label[2,2;def]scroll_container[1,1;2,2;test;vertical]' ..
-            'image[1,1;1,1;def]scroll_container_end[]',
+        "label[0,0;abc]label[2,2;def]scroll_container[1,1;2,2;test;vertical]"
+            .. "image[1,1;1,1;def]scroll_container_end[]",
         formspec_ast.ast_to_formspec(formspec_ast.flatten(assert(formspec_ast.formspec_to_ast([[
             label[0,0;abc]
             container[3,2]
@@ -568,16 +567,12 @@ it("flattens formspecs correctly", function()
 end)
 
 it("interprets invsize[] and escapes correctly", function()
-    assert.equals(assert(formspec_ast.interpret('invsize[12,34]')),
-        'size[12,34]')
+    assert.equals(assert(formspec_ast.interpret("invsize[12,34]")), "size[12,34]")
 
-    assert.equals(assert(formspec_ast.interpret('label[1,2;abc\\')),
-        'label[1,2;abc]')
-    assert.equals(assert(formspec_ast.interpret('label[1,2;abc\\\\')),
-        'label[1,2;abc\\\\]')
+    assert.equals(assert(formspec_ast.interpret("label[1,2;abc\\")), "label[1,2;abc]")
+    assert.equals(assert(formspec_ast.interpret("label[1,2;abc\\\\")), "label[1,2;abc\\\\]")
 
-    assert.equals(formspec_ast.formspec_escape('label[1,2;abc\\def]'),
-        'label\\[1\\,2\\;abc\\\\def\\]')
+    assert.equals(formspec_ast.formspec_escape("label[1,2;abc\\def]"), "label\\[1\\,2\\;abc\\\\def\\]")
 end)
 
 it("safe_interpret", function()
@@ -590,62 +585,68 @@ it("safe_interpret", function()
             formspec_ast:crash[]
             textlist[1,2;3,4;test;a,b,c]
         ]]),
-        'formspec_version[5]size[3,3]label[0,0;Hi]image[1,2;3,4;a^b]' ..
-            'textlist[1,2;3,4;test;a,b,c]'
+        "formspec_version[5]size[3,3]label[0,0;Hi]image[1,2;3,4;a^b]" .. "textlist[1,2;3,4;test;a,b,c]"
     )
 end)
 
 it("can parse tabheader", function()
-    local fs =
-        "tabheader[1,2;name;a,b,c;1]" ..
-        "tabheader[1,2;name;a,b,c;1;false;true]" ..
-
+    local fs = "tabheader[1,2;name;a,b,c;1]"
+        .. "tabheader[1,2;name;a,b,c;1;false;true]"
         -- Width and height can only be specified if transparent and drawborder
         -- are specified
-        "tabheader[1,2;3,4;name;a,b,c;1;false;true]" ..
-        "tabheader[1,2;3;name;a,b,c;1;false;true]" ..
-        "tabheader[1,2;3;name;a,b,c;1;;]"
+        .. "tabheader[1,2;3,4;name;a,b,c;1;false;true]"
+        .. "tabheader[1,2;3;name;a,b,c;1;false;true]"
+        .. "tabheader[1,2;3;name;a,b,c;1;;]"
 
     test_parse_unparse(fs, {
         {
             type = "tabheader",
-            x = 1, y = 2,
+            x = 1,
+            y = 2,
             name = "name",
-            captions = {"a", "b", "c"},
-            current_tab = 1
+            captions = { "a", "b", "c" },
+            current_tab = 1,
         },
         {
             type = "tabheader",
-            x = 1, y = 2,
+            x = 1,
+            y = 2,
             name = "name",
-            captions = {"a", "b", "c"},
+            captions = { "a", "b", "c" },
             current_tab = 1,
             transparent = false,
-            draw_border = true
+            draw_border = true,
         },
         {
             type = "tabheader",
-            x = 1, y = 2, w = 3, h = 4,
+            x = 1,
+            y = 2,
+            w = 3,
+            h = 4,
             name = "name",
-            captions = {"a", "b", "c"},
+            captions = { "a", "b", "c" },
             current_tab = 1,
             transparent = false,
-            draw_border = true
+            draw_border = true,
         },
         {
             type = "tabheader",
-            x = 1, y = 2, h = 3,
+            x = 1,
+            y = 2,
+            h = 3,
             name = "name",
-            captions = {"a", "b", "c"},
+            captions = { "a", "b", "c" },
             current_tab = 1,
             transparent = false,
-            draw_border = true
+            draw_border = true,
         },
         {
             type = "tabheader",
-            x = 1, y = 2, h = 3,
+            x = 1,
+            y = 2,
+            h = 3,
             name = "name",
-            captions = {"a", "b", "c"},
+            captions = { "a", "b", "c" },
             current_tab = 1,
         },
     })
@@ -657,16 +658,16 @@ it("does not parse invalid tabheader elements", function()
     assert.is_nil(formspec_ast.formspec_to_ast("tabheader[1,2;3,4;name;a,b,c;1]"))
 end)
 
-describe("helpers", function ()
-    describe("walk", function ()
-        it("walks over every element", function ()
+describe("helpers", function()
+    describe("walk", function()
+        it("walks over every element", function()
             local tree = {
                 { type = "box", color = "green" },
                 { type = "label", label = "the text" },
                 {
                     type = "container",
-                    { type = "label", label = "the text" }
-                }
+                    { type = "label", label = "the text" },
+                },
             }
             for node in formspec_ast.walk(tree) do
                 node.visited = true
@@ -677,19 +678,19 @@ describe("helpers", function ()
                 {
                     type = "container",
                     visited = true,
-                    { type = "label", label = "the text", visited = true }
-                }
+                    { type = "label", label = "the text", visited = true },
+                },
             }, tree)
         end)
-        it("can be stopped", function ()
-                local tree = {
+        it("can be stopped", function()
+            local tree = {
                 { type = "box", color = "green" },
                 { type = "label", label = "the text" },
                 {
                     type = "container",
-                    { type = "label", label = "the text" }
+                    { type = "label", label = "the text" },
                 },
-                { type = "label", label = "the text" }
+                { type = "label", label = "the text" },
             }
             local count = 0
             for node in formspec_ast.walk(tree) do
@@ -703,26 +704,26 @@ describe("helpers", function ()
                 {
                     type = "container",
                     visited = true,
-                    { type = "label", label = "the text" }
+                    { type = "label", label = "the text" },
                 },
-                { type = "label", label = "the text" }
+                { type = "label", label = "the text" },
             }, tree)
         end)
-        it("can accept custom element list", function ()
+        it("can accept custom element list", function()
             local tree = {
                 { type = "box", color = "green" },
                 { type = "label", label = "the text" },
                 {
                     type = "nonsensewordhere",
-                    { type = "label", label = "the text" }
+                    { type = "label", label = "the text" },
                 },
                 {
                     type = "container",
-                    { type = "label", label = "the text" }
+                    { type = "label", label = "the text" },
                 },
-                { type = "label", label = "the text" }
+                { type = "label", label = "the text" },
             }
-            for node in formspec_ast.walk(tree, {nonsensewordhere = true}) do
+            for node in formspec_ast.walk(tree, { nonsensewordhere = true }) do
                 node.visited = true
             end
             assert.same({
@@ -731,31 +732,31 @@ describe("helpers", function ()
                 {
                     type = "nonsensewordhere",
                     visited = true,
-                    { type = "label", label = "the text", visited = true }
+                    { type = "label", label = "the text", visited = true },
                 },
                 {
                     type = "container",
                     visited = true,
-                    { type = "label", label = "the text" }
+                    { type = "label", label = "the text" },
                 },
-                { type = "label", label = "the text", visited = true }
+                { type = "label", label = "the text", visited = true },
             }, tree)
         end)
-        it("can provide parent info when walking", function ()
+        it("can provide parent info when walking", function()
             local tree = {
                 { type = "box", color = "green" },
                 { type = "label", label = "the text" },
                 {
                     type = "container",
-                    { type = "label", label = "the text" }
+                    { type = "label", label = "the text" },
                 },
-                { type = "label", label = "the text" }
+                { type = "label", label = "the text" },
             }
             local logged_indexes = {}
             for node, parent, index in formspec_ast.walk(tree) do
                 node.visited = true
                 parent.parent_of = (parent.parent_of or 0) + 1
-                logged_indexes[#logged_indexes+1] = index
+                logged_indexes[#logged_indexes + 1] = index
             end
             assert.same({
                 parent_of = 4,
@@ -765,27 +766,27 @@ describe("helpers", function ()
                     type = "container",
                     visited = true,
                     parent_of = 1,
-                    { type = "label", label = "the text", visited = true }
+                    { type = "label", label = "the text", visited = true },
                 },
                 { type = "label", label = "the text", visited = true },
             }, tree)
             -- NOTE: this is, in effect, asserting the order of the crawl
-            assert.same({ 1, 2, 3, 1, 4}, logged_indexes)
+            assert.same({ 1, 2, 3, 1, 4 }, logged_indexes)
         end)
-        it("parent info can be modified without failure", function ()
+        it("parent info can be modified without failure", function()
             -- INFO: This test is a regression test.
             local tree = {
                 { type = "box", color = "green" },
                 { type = "label", label = "the text" },
                 {
                     type = "container",
-                    { type = "label", label = "the text" }
-                }
+                    { type = "label", label = "the text" },
+                },
             }
             local found_child = false
             for node, parent in formspec_ast.walk(tree) do
                 if node.type == "container" then
-                    node[#node+1] = { type = "label", label = "the new text" }
+                    node[#node + 1] = { type = "label", label = "the new text" }
                 elseif parent.type == "container" then
                     node.is_child_thingy = true
                     if not found_child then
@@ -804,14 +805,14 @@ describe("helpers", function ()
                     {
                         type = "container",
                         is_child_thingy = true,
-                        { type = "box", color = "red", is_child_thingy = true }
+                        { type = "box", color = "red", is_child_thingy = true },
                     },
                     {
                         type = "label",
                         label = "the new text",
-                        is_child_thingy = true
-                    }
-                }
+                        is_child_thingy = true,
+                    },
+                },
             }, tree)
         end)
     end)

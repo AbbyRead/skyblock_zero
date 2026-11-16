@@ -175,7 +175,6 @@ Whether the new move/sneak code is used.
 ]]
 ---@field new_move boolean
 
-
 -- ---------------------------- PlayerRef methods --------------------------- --
 
 ---@class PlayerRef

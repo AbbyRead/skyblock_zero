@@ -24,25 +24,25 @@ sbz_api.recipe.register_craft_type({
 })
 
 core.register_on_mods_loaded(function()
-	for source, fluid_cell in pairs(sbz_api.sources2fluid_cells) do
-		local def = core.registered_items[fluid_cell]
-		local item = ItemStack(def.cooled_form)
+    for source, fluid_cell in pairs(sbz_api.sources2fluid_cells) do
+        local def = core.registered_items[fluid_cell]
+        local item = ItemStack(def.cooled_form)
 
-		local source_stack = ItemStack(def.liquid_form)
-		source_stack:get_meta():set_string("count_meta", "1kL")
+        local source_stack = ItemStack(def.liquid_form)
+        source_stack:get_meta():set_string("count_meta", "1kL")
 
-		sbz_api.recipe.register_craft({
-			type = "melting",
-			output = source_stack,
-			items = { item },
-		})
+        sbz_api.recipe.register_craft({
+            type = "melting",
+            output = source_stack,
+            items = { item },
+        })
 
-		sbz_api.recipe.register_craft({
-			type = "cooling",
-			output = item,
-			items = { source_stack },
-		})
-	end
+        sbz_api.recipe.register_craft({
+            type = "cooling",
+            output = item,
+            items = { source_stack },
+        })
+    end
 end)
 
 sbz_api.register_stateful_machine("sbz_chem:melter", {
@@ -115,10 +115,10 @@ listring[]
             local liquid_inv = core.deserialize(meta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
             local slot = liquid_inv[1]
             --reset type if empty so it can be used with multi fluids
-            if slot.count <= 0 then 
-				slot.count = 0
-				slot.name = "any"
-			end
+            if slot.count <= 0 then
+                slot.count = 0
+                slot.name = "any"
+            end
 
             if slot.name ~= out:get_name() and slot.name ~= "any" then
                 meta:set_string(
@@ -159,12 +159,12 @@ listring[]
 })
 
 core.register_craft({
-	output = "sbz_chem:melter_off",
-	recipe = {
-		{"sbz_power:fluid_pipe",          "sbz_power:fluid_tank",            "sbz_power:fluid_pipe"},
-		{"sbz_resources:heating_element", "sbz_resources:heating_element",   "sbz_resources:heating_element"},
-		{"sbz_resources:matter_blob",     "sbz_resources:retaining_circuit", "sbz_resources:matter_blob"},
-	}
+    output = "sbz_chem:melter_off",
+    recipe = {
+        { "sbz_power:fluid_pipe", "sbz_power:fluid_tank", "sbz_power:fluid_pipe" },
+        { "sbz_resources:heating_element", "sbz_resources:heating_element", "sbz_resources:heating_element" },
+        { "sbz_resources:matter_blob", "sbz_resources:retaining_circuit", "sbz_resources:matter_blob" },
+    },
 })
 
 sbz_api.register_stateful_machine("sbz_chem:cooler", {
@@ -252,16 +252,15 @@ listring[]
 
             slot.count = slot.count - decremented
 
-			--moved to before reset so the tooltip is right
-			meta:set_string("infotext", S("Cooling - Inside: @1 @2", slot.count, slot.name))
-			
-			if slot.count <= 0 then
-				slot.count = 0
-				slot.name = "any"
-			end
+            --moved to before reset so the tooltip is right
+            meta:set_string("infotext", S("Cooling - Inside: @1 @2", slot.count, slot.name))
+
+            if slot.count <= 0 then
+                slot.count = 0
+                slot.name = "any"
+            end
 
             meta:set_string("liquid_inv", core.serialize(liquid_inv)) -- EWww: TODO: re-work the entire liquid inventory system to not use this stupid serialize crap
-            
 
             core.sound_play({ name = "simple_alloy_furnace_running", gain = 0.6 }, { pos = pos })
             return power_needed
@@ -279,10 +278,10 @@ listring[]
     light_source = 14,
 })
 core.register_craft({
-	output = "sbz_chem:cooler_off",
-	recipe = {
-		{"sbz_power:fluid_pipe",          "sbz_power:fluid_tank",            "sbz_power:fluid_pipe"},
-		{"sbz_resources:cooling_coils", "sbz_resources:cooling_coils",   "sbz_resources:cooling_coils"},
-		{"sbz_resources:matter_blob",     "sbz_resources:retaining_circuit", "sbz_resources:matter_blob"},
-	}
+    output = "sbz_chem:cooler_off",
+    recipe = {
+        { "sbz_power:fluid_pipe", "sbz_power:fluid_tank", "sbz_power:fluid_pipe" },
+        { "sbz_resources:cooling_coils", "sbz_resources:cooling_coils", "sbz_resources:cooling_coils" },
+        { "sbz_resources:matter_blob", "sbz_resources:retaining_circuit", "sbz_resources:matter_blob" },
+    },
 })

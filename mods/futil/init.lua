@@ -7,6 +7,4 @@ futil.dofile("data_structures", "init") -- depends on util
 futil.dofile("minetest", "init") -- depends on util and data_structures
 
 ---@diagnostic disable-next-line: undefined-global
-if INIT == "game" then
-	futil.async_dofile("init")
-end
+if INIT == "game" then futil.async_dofile("init") end

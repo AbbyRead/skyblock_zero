@@ -25,7 +25,7 @@ local function move_connection(tube_state, dir1, dir2, pos)
     if dir1 ~= dir2 then -- if it is equal, you are just moving the entity
         assert(
             not tube_state.connections[dir2],
-            '[stubes]Tried overriding with `local function move_connection(...)` in stubes/transport.lua, report this is a bug'
+            "[stubes]Tried overriding with `local function move_connection(...)` in stubes/transport.lua, report this is a bug"
         )
         tube_state.connections[dir2] = tube_state.connections[dir1]
         tube_state.connections[dir1] = nil
@@ -165,7 +165,7 @@ function stube.update_tube(tube_hpos, tube_def, tube_state, prefix)
         return
     end
 
-    if IG(next_node.name, 'stube') == 1 then -- Worst case: another tube, oh no xD
+    if IG(next_node.name, "stube") == 1 then -- Worst case: another tube, oh no xD
         local success, next_tube_hpos, next_tube_def, next_tube_type_array, next_tube_prefix =
             push_items_to_next_tube(next_node, next_pos, tube_state, tube_dir, tube_vpos)
         if success == true then -- HACK: HACK: I don't know how this works but it does

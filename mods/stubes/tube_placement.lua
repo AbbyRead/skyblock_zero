@@ -25,7 +25,7 @@ function stube.get_connect_tubes_to(pos, dir, pointed_thing, sneaking)
         local neighbor_pos = pos + neighbor_dir_from_origin
         local neighbor_node = stube.get_or_load_node(neighbor_pos)
 
-        if core.get_item_group(neighbor_node.name, 'stube') == 1 then
+        if core.get_item_group(neighbor_node.name, "stube") == 1 then
             local split = stube.split_tube_name(neighbor_node.name)
             local pointing_to = (core.wallmounted_to_dir(split.dir) + neighbor_pos)
 
@@ -45,7 +45,7 @@ function stube.get_connect_tubes_to(pos, dir, pointed_thing, sneaking)
     if pointed_thing then
         local node = stube.get_or_load_node(pointed_thing.under)
 
-        if core.get_item_group(node.name, 'stube') == 1 then
+        if core.get_item_group(node.name, "stube") == 1 then
             local split = stube.split_tube_name(node.name)
             split.dir = dir
             make_connection(split.connections, dir)
@@ -60,7 +60,7 @@ function stube.get_connect_tubes_to(pos, dir, pointed_thing, sneaking)
         local front_pos = pos + vdir
         local front_node = stube.get_or_load_node(front_pos)
 
-        if core.get_item_group(front_node.name, 'stube') == 1 then
+        if core.get_item_group(front_node.name, "stube") == 1 then
             local split = stube.split_tube_name(front_node.name)
 
             make_connection(split.connections, split.dir)
@@ -98,7 +98,7 @@ function stube.get_placed_tube_node(tube_name, pos, tube_dir, pointed_thing, sne
         local neighbor_pos = vector.add(pos, neighbor_dir)
         local neighbor_node = stube.get_or_load_node(neighbor_pos)
 
-        if core.get_item_group(neighbor_node.name, 'stube') == 1 then
+        if core.get_item_group(neighbor_node.name, "stube") == 1 then
             local tube_params = stube.get_tube_name_info(neighbor_node.name)
             if vector.equals(vector.add(core.wallmounted_to_dir(tube_params[1]), neighbor_pos), pos) then -- If the tube is pointing to ours
                 make_connection(connections, neighbor_dir_number)
@@ -163,9 +163,9 @@ function stube.get_placed_tube_node(tube_name, pos, tube_dir, pointed_thing, sne
         local vdir = core.wallmounted_to_dir(tube_dir)
         local front_pos = pos + vdir
         local front_node = stube.get_or_load_node(front_pos)
-        if core.get_item_group(front_node.name, 'stube') == 1 then make_connection(connections, tube_dir) end
+        if core.get_item_group(front_node.name, "stube") == 1 then make_connection(connections, tube_dir) end
     end
-    return { name = stube.get_prefix_tube_name(tube_name) .. '_' .. tube_dir .. table.concat(connections) }
+    return { name = stube.get_prefix_tube_name(tube_name) .. "_" .. tube_dir .. table.concat(connections) }
 end
 
 function stube.place_tube(name, pos, tube_dir, pointed_thing, sneaking)
@@ -208,7 +208,7 @@ end
 ---@see stube.update
 function stube.update_placement_single(pos)
     local node = stube.get_or_load_node(pos)
-    if core.get_item_group(node.name, 'stube') ~= 1 then return end
+    if core.get_item_group(node.name, "stube") ~= 1 then return end
 
     local split = stube.split_tube_name(node.name)
 
@@ -226,7 +226,7 @@ function stube.update_placement_single(pos)
             -- first case: pointing to air/incompatible node
             if
                 not (
-                    ig(connection_node.name, 'stube') == 1
+                    ig(connection_node.name, "stube") == 1
                     or stube.is_receiver(connection_node) == true -- Not using stube.can_connect_to_receiver because that can be a bit expensive
                 )
             then
@@ -234,7 +234,7 @@ function stube.update_placement_single(pos)
             end
 
             -- second case: connection is pointing to a tube that is not connected to it (=> a weird/out of place connection)
-            if ig(connection_node.name, 'stube') == 1 then
+            if ig(connection_node.name, "stube") == 1 then
                 local other_tube_split = stube.split_tube_name(connection_node.name)
 
                 local other_connection_index = (i + 3) % 6
@@ -280,7 +280,7 @@ function stube.update_placement_single(pos)
         local next_pos = pos + core.wallmounted_to_dir(split.dir)
         local next_node = stube.get_or_load_node(next_pos)
         -- also make sure the neighboring tube is properly connected, this must not occur with short tubes
-        if core.get_item_group(next_node.name, 'stube') == 1 then
+        if core.get_item_group(next_node.name, "stube") == 1 then
             local next_tube_split = stube.split_tube_name(next_node.name)
             make_connection(next_tube_split.connections, core.dir_to_wallmounted(pos - next_pos))
 
@@ -306,7 +306,7 @@ end
 function stube.tube_after_place(pos, placer, stack, pointed)
     if not placer then return end
     if not placer:is_valid() then return end
-    if pointed.type ~= 'node' then return end
+    if pointed.type ~= "node" then return end
 
     local face = vector.subtract(pointed.above, pointed.under)
     local dir = core.dir_to_wallmounted(face)
@@ -381,7 +381,7 @@ function stube.default_tube_rightclick(pos, node, clicker, itemstack, pointed_th
         for i = 0, 6 do
             local connection = state.connections[i]
             if connection then
-                local leftover = player_inv:add_item('main', connection.stack)
+                local leftover = player_inv:add_item("main", connection.stack)
                 if leftover:is_empty() then
                     local ent = connection.entity
                     state.connections[i] = nil

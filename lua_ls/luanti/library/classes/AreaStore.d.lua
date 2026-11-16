@@ -23,7 +23,6 @@ Maximum corner of the area (inclusive).
 ]]
 ---@field max ivec
 
-
 --[[
 Area information returned when `include_data` is `true`.
 ]]

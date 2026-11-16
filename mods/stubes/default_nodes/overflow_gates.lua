@@ -48,21 +48,21 @@ local function gate_try_output(state, item, pos, out_pos, out_node, dir, possibl
 end
 
 local gate_size = 0.5 - 0.0001
-stube.register_routing_node('stubes:overflow_gate', {
-    description = 'Overflow Gate',
+stube.register_routing_node("stubes:overflow_gate", {
+    description = "Overflow Gate",
     groups = { stube_routing_node = 1, not_in_creative_inventory = stube.experimental and 1 or 0 },
 
     -- visuals:
-    tiles = { { name = 'stube_junction.png', backface_culling = false } },
-    use_texture_alpha = 'clip',
-    drawtype = 'nodebox',
+    tiles = { { name = "stube_junction.png", backface_culling = false } },
+    use_texture_alpha = "clip",
+    drawtype = "nodebox",
     sunlight_propagates = true,
     node_box = {
-        type = 'fixed',
+        type = "fixed",
         fixed = { -gate_size, -gate_size, -gate_size, gate_size, gate_size, gate_size }, -- avoid z fighting, this is an "easter egg" if you manage to notice it
     },
-    paramtype2 = 'color',
-    paramtype = 'light',
+    paramtype2 = "color",
+    paramtype = "light",
 }, {
     speed = stube.default_routing_node_speed,
     accept = function(state, tubed_item, pos, accept_dir)

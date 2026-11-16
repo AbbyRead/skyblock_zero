@@ -157,7 +157,7 @@ do -- Data Disk recipe scope
     core.register_craft({
         output = Data_Disk,
         type = "shapeless",
-        recipe = { LM, MP }
+        recipe = { LM, MP },
     })
 end
 

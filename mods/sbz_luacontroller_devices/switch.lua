@@ -98,6 +98,6 @@ do -- Switch recipe scope
     core.register_craft({
         output = Switch,
         type = "shapeless",
-        recipe = { Co, Lu }
+        recipe = { Co, Lu },
     })
 end

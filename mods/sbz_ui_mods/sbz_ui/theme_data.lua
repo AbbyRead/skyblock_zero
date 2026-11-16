@@ -105,7 +105,8 @@ builtin("utilitarian", {
 builtin("tilde", {
     name = S("Tilde"),
     description = S(
-    "Theme inspired by tilde.team. This theme will most likely change a lot in the future. Some things may look ugly."),
+        "Theme inspired by tilde.team. This theme will most likely change a lot in the future. Some things may look ugly."
+    ),
     settings = {
         FONT = {
             type = "bool",
@@ -285,7 +286,9 @@ end
 ---@return string[] problems Empty when the theme is well formed
 function sbz_ui.validate_theme(theme)
     local problems = {}
-    local function problem(fmt, ...) problems[#problems + 1] = fmt:format(...) end
+    local function problem(fmt, ...)
+        problems[#problems + 1] = fmt:format(...)
+    end
 
     if type(theme.name) ~= "string" or theme.name == "" then problem("name is missing") end
     if type(theme.description) ~= "string" then problem("description is missing") end
@@ -317,7 +320,10 @@ function sbz_ui.validate_theme(theme)
             if numeric and type(def.min) == "number" and type(def.max) == "number" and def.min > def.max then
                 problem("%s: min is above max", label)
             end
-            if def.max_length ~= nil and (def.type ~= "string" or type(def.max_length) ~= "number" or def.max_length < 1) then
+            if
+                def.max_length ~= nil
+                and (def.type ~= "string" or type(def.max_length) ~= "number" or def.max_length < 1)
+            then
                 problem("%s: max_length must be a positive number on a string setting", label)
             end
             if (def.when_true ~= nil or def.when_false ~= nil) and def.type ~= "bool" then
@@ -346,8 +352,11 @@ function sbz_ui.validate_theme(theme)
                     problem("%s: role mono_font needs a when_true fragment", label)
                 end
             elseif name == "HUE" or name == "FONT" then
-                problem("%s: legacy name without a role; set role = \"%s\"", label,
-                    name == "HUE" and "hue" or "mono_font")
+                problem(
+                    '%s: legacy name without a role; set role = "%s"',
+                    label,
+                    name == "HUE" and "hue" or "mono_font"
+                )
             end
         end
     end
@@ -383,8 +392,9 @@ function sbz_ui.validate_theme(theme)
     if theme.background and type(theme.background.image) ~= "string" then problem("background.image is missing") end
 
     for tag, key in pairs(theme.hypertext_tags or {}) do
-        if not (theme.colors and theme.colors[key]) then problem("hypertext_tags.%s uses missing color %s", tag,
-                tostring(key)) end
+        if not (theme.colors and theme.colors[key]) then
+            problem("hypertext_tags.%s uses missing color %s", tag, tostring(key))
+        end
     end
 
     return problems

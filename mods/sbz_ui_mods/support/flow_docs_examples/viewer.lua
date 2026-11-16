@@ -9,8 +9,16 @@ local M = {}
 
 -- Options that only work on the root element, so they move to the wrapper.
 local HOISTED = {
-    "window_position", "window_anchor", "window_padding", "no_prepend",
-    "bgcolor", "fbgcolor", "bg_fullscreen", "bgimg", "bgimg_middle", "on_quit",
+    "window_position",
+    "window_anchor",
+    "window_padding",
+    "no_prepend",
+    "bgcolor",
+    "fbgcolor",
+    "bg_fullscreen",
+    "bgimg",
+    "bgimg_middle",
+    "on_quit",
 }
 
 local BTN_SIZE = 1
@@ -24,14 +32,12 @@ local viewer
 
 function M.reload()
     local flow_path = core.get_modpath("flow")
-    local docs_dir = core.settings:get("flow_docs_examples.docs_dir")
-        or (flow_path .. "/docs")
+    local docs_dir = core.settings:get("flow_docs_examples.docs_dir") or (flow_path .. "/docs")
     examples = {}
     for _, block in ipairs(docs.load(flow_path, docs_dir)) do
         examples[#examples + 1] = loader.prepare(block)
     end
-    core.log("action", ("[flow_docs_examples] %d examples loaded from %s")
-        :format(#examples, docs_dir))
+    core.log("action", ("[flow_docs_examples] %d examples loaded from %s"):format(#examples, docs_dir))
 end
 
 function M.count()
@@ -54,20 +60,18 @@ local function wrap_text(text, width, max_lines)
 end
 
 local function error_panel(message)
-    return gui.VBox{
+    return gui.VBox({
         min_w = 8,
-        gui.Label{label = "This example could not be shown:"},
-        gui.Label{label = wrap_text(tostring(message), 60, 8)},
-    }
+        gui.Label({ label = "This example could not be shown:" }),
+        gui.Label({ label = wrap_text(tostring(message), 60, 8) }),
+    })
 end
 
 -- Apply a formspec prepend set by an example, or restore the player's own.
 local function apply_prepend(player, text)
     local name = player:get_player_name()
     if text then
-        if saved_prepend[name] == nil then
-            saved_prepend[name] = player:get_formspec_prepend()
-        end
+        if saved_prepend[name] == nil then saved_prepend[name] = player:get_formspec_prepend() end
         player:set_formspec_prepend(text)
     elseif saved_prepend[name] ~= nil then
         player:set_formspec_prepend(saved_prepend[name])
@@ -90,13 +94,12 @@ local function visit(player, ctx, index)
         ctx.form[key] = nil
     end
 
-    local state = {index = index, show_source = false}
+    local state = { index = index, show_source = false }
     ctx.fde = state
     last_index[player:get_player_name()] = index
 
     apply_prepend(player, nil)
-    local ok, build, start, extras = pcall(loader.instantiate,
-        examples[index], player)
+    local ok, build, start, extras = pcall(loader.instantiate, examples[index], player)
     if not ok then
         state.error = build
         return
@@ -109,11 +112,8 @@ local function visit(player, ctx, index)
     end
 
     -- Catch layout and formspec errors now rather than in flow's event code.
-    local rendered, err = pcall(viewer.render_to_formspec_string, viewer,
-        player, ctx, true)
-    if not rendered then
-        state.error = err
-    end
+    local rendered, err = pcall(viewer.render_to_formspec_string, viewer, player, ctx, true)
+    if not rendered then state.error = err end
 end
 
 local function step(delta)
@@ -124,14 +124,21 @@ local function step(delta)
 end
 
 local function arrow(name, label, x, on_event)
-    return gui.Container{
-        w = 0, h = 0, align_v = "center",
-        gui.Button{
-            name = name, label = label, on_event = on_event,
-            x = x, y = -BTN_SIZE / 2, w = BTN_SIZE, h = BTN_SIZE,
-            style = {noclip = true},
-        },
-    }
+    return gui.Container({
+        w = 0,
+        h = 0,
+        align_v = "center",
+        gui.Button({
+            name = name,
+            label = label,
+            on_event = on_event,
+            x = x,
+            y = -BTN_SIZE / 2,
+            w = BTN_SIZE,
+            h = BTN_SIZE,
+            style = { noclip = true },
+        }),
+    })
 end
 
 local function toggle_source()
@@ -147,37 +154,46 @@ local function caption(text, show_source, on_toggle)
         longest = math.max(longest, #line)
         count = count + 1
     end
-    return gui.Container {
+    return gui.Container({
         w = 0,
         h = 0,
         align_v = "end",
-        gui.Box {
-            x = -2, y = 1, w = 17, h = 1,
+        gui.Box({
+            x = -2,
+            y = 1,
+            w = 17,
+            h = 1,
             color = "#000000B0",
             style = { noclip = true },
-        },
-        gui.Label {
-            x = -1, y = 1.2, w = 15, h = 2,
+        }),
+        gui.Label({
+            x = -1,
+            y = 1.2,
+            w = 15,
+            h = 2,
             label = text,
             style = { noclip = true },
-        },
-        gui.Button {
-            x = -3, y = -1, w = 1.2, h = 1,
+        }),
+        gui.Button({
+            x = -3,
+            y = -1,
+            w = 1.2,
+            h = 1,
             label = show_source and "Demo" or "Code",
             on_event = on_toggle,
             style = { noclip = true },
-        },
-    }
+        }),
+    })
 end
 
 -- Wrap the example so it keeps its exact size, with controls outside it.
 local function frame(root, text, nav_enabled, show_source, on_toggle)
-    local outer = gui.HBox{padding = 0, spacing = 0}
+    local outer = gui.HBox({ padding = 0, spacing = 0 })
     for _, key in ipairs(HOISTED) do
         outer[key] = root[key]
         root[key] = nil
     end
-    outer.window_padding = outer.window_padding or {x = 0.1, y = 0.1}
+    outer.window_padding = outer.window_padding or { x = 0.1, y = 0.1 }
 
     -- Undo any prepend the example set, then run the example's own handler.
     local example_quit = outer.on_quit
@@ -200,17 +216,23 @@ viewer = flow.make_gui(function(player, ctx)
 
     local root
     if state.show_source then
-        root = gui.VBox{
-            gui.Label{label = "Original Source: " .. example.file .. ":" .. example.line},
-            gui.Textarea {
-                w = 15, h = 8,
+        root = gui.VBox({
+            gui.Label({ label = "Original Source: " .. example.file .. ":" .. example.line }),
+            gui.Textarea({
+                w = 15,
+                h = 8,
                 name = "fde_source_code",
                 label = "",
                 default = example.code,
-            },
-        }
-        local text = ("%d/%d  %s\n%s:%d  [source view]"):format(state.index, #examples,
-            example.id, example.file, example.line)
+            }),
+        })
+        local text = ("%d/%d  %s\n%s:%d  [source view]"):format(
+            state.index,
+            #examples,
+            example.id,
+            example.file,
+            example.line
+        )
         return frame(root, text, true, state.show_source, toggle_source())
     end
 
@@ -236,12 +258,9 @@ viewer = flow.make_gui(function(player, ctx)
     elseif example.kind == "snippet" then
         notes[#notes + 1] = "code only"
     end
-    if state.adjusted then
-        notes[#notes + 1] = "size adjusted"
-    end
+    if state.adjusted then notes[#notes + 1] = "size adjusted" end
     local note = #notes > 0 and ("  [" .. table.concat(notes, ", ") .. ")") or ""
-    local text = ("%d/%d  %s\n%s:%d%s"):format(state.index, #examples,
-        example.id, example.file, example.line, note)
+    local text = ("%d/%d  %s\n%s:%d%s"):format(state.index, #examples, example.id, example.file, example.line, note)
     return frame(root, text, true, state.show_source, toggle_source())
 end)
 
@@ -255,8 +274,7 @@ function M.write_index()
     if #examples == 0 then M.reload() end
     local lines = {}
     for i, example in ipairs(examples) do
-        lines[i] = ("%3d  %s  (%s:%d)"):format(i, example.id, example.file,
-            example.line)
+        lines[i] = ("%3d  %s  (%s:%d)"):format(i, example.id, example.file, example.line)
     end
     local path = core.get_worldpath() .. "/flow_docs_examples.txt"
     core.safe_file_write(path, table.concat(lines, "\n") .. "\n")
@@ -265,12 +283,8 @@ end
 
 -- Open the viewer. `where` may be nil, a number, an id, "reload", or search text.
 function M.open(player, where)
-    if where == "reload" or #examples == 0 then
-        M.reload()
-    end
-    if #examples == 0 then
-        return false, "No examples found. Check the docs folder."
-    end
+    if where == "reload" or #examples == 0 then M.reload() end
+    if #examples == 0 then return false, "No examples found. Check the docs folder." end
 
     ---@type integer?
     local index = last_index[player:get_player_name()] or 1
@@ -289,13 +303,9 @@ function M.open(player, where)
         for i, example in ipairs(examples) do
             if index then break end
             local hay = (example.id .. " " .. example.title):lower()
-            if hay:find(needle, 1, true) then
-                index = i
-            end
+            if hay:find(needle, 1, true) then index = i end
         end
-        if not index then
-            return false, "No example matches \"" .. where .. "\"."
-        end
+        if not index then return false, 'No example matches "' .. where .. '".' end
     end
 
     local ctx = {}
@@ -305,7 +315,11 @@ function M.open(player, where)
 end
 
 -- Exposed for tests.
-M._viewer = function() return viewer end
-M._examples = function() return examples end
+M._viewer = function()
+    return viewer
+end
+M._examples = function()
+    return examples
+end
 
 return M

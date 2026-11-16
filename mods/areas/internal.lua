@@ -139,9 +139,7 @@ function areas:remove(id, recurse)
         local parent = current_area.parent
         local children = self:getChildren(id)
         for _, cid in pairs(children) do
-            if self.areas[cid] then
-                self.areas[cid].parent = parent
-            end
+            if self.areas[cid] then self.areas[cid].parent = parent end
         end
     end
 

@@ -86,7 +86,10 @@ core.register_chatcommand("dev_platform", {
 -- Define the maximum distance
 local max_distance = 32
 core.register_chatcommand("dev_close", {
-    description = S("Get the 8 closest unique nodes within a distance of @1 and receive them as items - for debugging only", max_distance),
+    description = S(
+        "Get the 8 closest unique nodes within a distance of @1 and receive them as items - for debugging only",
+        max_distance
+    ),
     privs = { ["server"] = true },
     func = function(name)
         local player = core.get_player_by_name(name)
@@ -207,7 +210,9 @@ core.register_chatcommand("dev_regen", {
 })
 
 core.register_chatcommand("dev_mapblocks", {
-    description = S("Sends you all the mapblocks in the radius. RADIUS IS IN MAPBLOCKS!! may not work... in singleplayer at least"),
+    description = S(
+        "Sends you all the mapblocks in the radius. RADIUS IS IN MAPBLOCKS!! may not work... in singleplayer at least"
+    ),
     params = "[radius]",
     privs = { ["server"] = true },
     func = function(name, param)

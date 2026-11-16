@@ -11,7 +11,7 @@ local VOL_MAX = 100
 local VOL_FADE_STEP = 4
 
 -- =========================================================================
--- WORKAROUND (Engine Sound Fade): +0.001 offset prevents sound handle deletion 
+-- WORKAROUND (Engine Sound Fade): +0.001 offset prevents sound handle deletion
 -- at zero volume in older Luanti engine versions.
 -- REMOVE AFTER: Luanti engine update fixing zero-volume sound_fade handling.
 -- =========================================================================
@@ -26,9 +26,7 @@ local HUDBARS_INIT_DELAY = 0.5
 ---@param player PlayerRef
 ---@param rows integer
 local function update_positions(player, rows)
-    if type(update_hudbar_positions) == "function" then
-        update_hudbar_positions(player, rows * HOTBAR_ROW_SIZE)
-    end
+    if type(update_hudbar_positions) == "function" then update_hudbar_positions(player, rows * HOTBAR_ROW_SIZE) end
 end
 
 -- HUD / inventory screen
@@ -49,18 +47,18 @@ local function hud_screen(player, ctx)
     local lite = sbz_ui.get_style(player).is_lite_mode
     local hotbar_row = lite and gui.VBox or gui.HBox
 
-    return gui.VBox {
+    return gui.VBox({
         spacing = ROW_SPACING,
-        gui.Checkbox {
+        gui.Checkbox({
             name = "autohide_hp",
             label = S("Autohide HP"),
             selected = meta:get_int("no_autohide_hp") ~= 1,
-            on_event = sbz_ui.clicking(
-                function(p, c) p:get_meta():set_int("no_autohide_hp", c.form.autohide_hp and 0 or 1) end
-            ),
-        },
-        hotbar_row {
-            gui.Field {
+            on_event = sbz_ui.clicking(function(p, c)
+                p:get_meta():set_int("no_autohide_hp", c.form.autohide_hp and 0 or 1)
+            end),
+        }),
+        hotbar_row({
+            gui.Field({
                 name = "hotbar_size",
                 label = S("Hotbar Slots"),
                 default = tostring(player:hud_get_hotbar_itemcount()),
@@ -79,17 +77,19 @@ local function hud_screen(player, ctx)
                     set_rows(rows)
                     return true
                 end,
-            },
+            }),
             -- The server can't see the client's hotbar rows, so the player states them
-            gui.Checkbox {
+            gui.Checkbox({
                 name = "cb_double_row",
                 label = S("Raise Damage/Breath Bars"),
                 selected = meta:get_int("hotbar_rows") == 2,
                 align_v = "bottom",
-                on_event = sbz_ui.clicking(function(_, c) set_rows(c.form.cb_double_row and 2 or 1) end),
-            },
-        },
-        gui.Field {
+                on_event = sbz_ui.clicking(function(_, c)
+                    set_rows(c.form.cb_double_row and 2 or 1)
+                end),
+            }),
+        }),
+        gui.Field({
             name = "zoom_fov",
             label = S("Zoom FOV"),
             default = tostring(player:get_properties().zoom_fov),
@@ -101,9 +101,9 @@ local function hud_screen(player, ctx)
                 p:set_properties({ zoom_fov = zoom })
                 return false
             end,
-        },
+        }),
         -- Also available as /ui_lite
-        gui.Checkbox {
+        gui.Checkbox({
             name = "cb_lite_mode",
             label = S("Lite mode (compact inventory)"),
             selected = sbz_ui.get_setting(player, "lite") == true,
@@ -111,8 +111,8 @@ local function hud_screen(player, ctx)
                 sbz_ui.set_setting(p, "lite", c.form.cb_lite_mode)
                 return true -- Redraw at the new window size
             end),
-        },
-    }
+        }),
+    })
 end
 
 -- BGM volume screen
@@ -148,24 +148,24 @@ local function bgm_screen(player, ctx)
         table.insert(scroll_children, label_spec)
     end
 
-    return gui.VBox {
+    return gui.VBox({
         spacing = 0,
         sbz_ui.hypertext(
             player,
             { w = 1, h = 1.2, text = S("Adjust BGM Volume") },
             "<mono><big><center>%s</center></big></mono>"
         ),
-        gui.VBox {
+        gui.VBox({
             spacing = 0,
             -- Magic trick to make it seem like the percent indicator updates while dragging
-            gui.Stack {
+            gui.Stack({
                 align_h = "center",
                 gui.ScrollContainer(scroll_children),
-            },
-            gui.ScrollbarOptions {
+            }),
+            gui.ScrollbarOptions({
                 opts = { min = VOL_MIN, max = VOL_MAX, smallstep = 1, largestep = 10, thumbsize = 5 },
-            },
-            gui.Scrollbar {
+            }),
+            gui.Scrollbar({
                 name = "bgm_slider",
                 orientation = "horizontal",
                 h = 0.8,
@@ -183,9 +183,9 @@ local function bgm_screen(player, ctx)
                     if handle then core.sound_fade(handle, VOL_FADE_STEP, (value / VOL_MAX) + VOL_FADE_HACK) end
                     return false -- returning false prevents formspec re-rendering from dropping the nubbin
                 end,
-            },
-        },
-    }
+            }),
+        }),
+    })
 end
 
 sbz_ui.register_player_settings_screen({ display_name = S("HUD/Inventory"), name = "hud", build = hud_screen })
@@ -205,11 +205,11 @@ sbz_ui.settings_form = flow.make_gui(function(player, ctx)
         if screen.name == ctx.selected then selected = screen end
     end
 
-    local sidebar = gui.VBox {
+    local sidebar = gui.VBox({
         sbz_ui.big_hypertext(player, { w = 1, h = 1.5, text = S("Player Settings") }),
-    }
+    })
     for _, screen in ipairs(sbz_ui.settings_screens) do
-        sidebar[#sidebar + 1] = gui.Button {
+        sidebar[#sidebar + 1] = gui.Button({
             label = screen.display_name,
             min_w = SIDEBAR_BTN_MIN_W,
             style = screen == selected and { bgcolor = pal.neutral_green } or nil,
@@ -220,17 +220,17 @@ sbz_ui.settings_form = flow.make_gui(function(player, ctx)
                 last_selected[p:get_player_name()] = screen.name
                 return true
             end,
-        }
+        })
     end
 
     -- The screen fills its panel; the panel fills the window beside the sidebar
     local screen = selected.build(player, ctx)
     screen.expand = true
-    local content = sbz_ui.panel(player, gui.VBox { screen })
+    local content = sbz_ui.panel(player, gui.VBox({ screen }))
     content.expand = true
 
     -- Overlaid on the window's top-right corner, so it takes no layout room
-    local close = gui.Button {
+    local close = gui.Button({
         label = "X",
         w = CLOSE_BTN_SIZE,
         h = CLOSE_BTN_SIZE,
@@ -241,17 +241,17 @@ sbz_ui.settings_form = flow.make_gui(function(player, ctx)
             sbz_ui.form:show(p, sbz_ui.get_context(p))
             return false
         end),
-    }
-    return gui.Stack {
-        gui.HBox {
+    })
+    return gui.Stack({
+        gui.HBox({
             spacing = sbz_ui.metrics.column_gap,
             min_w = min.w,
             min_h = min.h,
             sbz_ui.panel(player, sidebar),
             content,
-        },
+        }),
         close,
-    }
+    })
 end)
 
 ---Opens the settings form on the last viewed screen
@@ -260,7 +260,9 @@ function sbz_ui.show_settings_formspec(player)
     sbz_ui.settings_form:show(player, { selected = last_selected[player:get_player_name()] })
 end
 
-core.register_on_leaveplayer(function(player) last_selected[player:get_player_name()] = nil end)
+core.register_on_leaveplayer(function(player)
+    last_selected[player:get_player_name()] = nil
+end)
 
 -- Re-apply persisted HUD settings whenever the player (re)joins
 core.register_on_joinplayer(function(player)

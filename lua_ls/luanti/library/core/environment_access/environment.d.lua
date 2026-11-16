@@ -404,9 +404,11 @@ function core.find_nodes_in_area_under_air(pos1, pos2, nodenames) end
 
 -- ---------------------- mapblocks and map generation ---------------------- --
 
---[[ core.get_value_noise() .. core.get_perlin() split off into library/classes/ValueNoise.lua ]]--
+--[[ core.get_value_noise() .. core.get_perlin() split off into library/classes/ValueNoise.lua ]]
+--
 
---[[ core.get_voxel_manip() split off into library/classes/VoxelManip.lua ]]--
+--[[ core.get_voxel_manip() split off into library/classes/VoxelManip.lua ]]
+--
 
 --[[
 * `core.set_gen_notify(flags, [deco_ids], [custom_ids])`
@@ -536,7 +538,8 @@ Unofficial note: this relates to the biome humidity, idk override it and make yo
 ---@return number?
 function core.get_humidity(pos) end
 
---[[ core.get_biome_data() split off into ./biome_data.lua ]]--
+--[[ core.get_biome_data() split off into ./biome_data.lua ]]
+--
 
 --[[
 * `core.get_biome_id(biome_name)`
@@ -559,7 +562,8 @@ function core.get_biome_id(biome_name) end
 ---@return string?
 function core.get_biome_name(biome_id) end
 
---[[ core.get_mapgen_params() .. core.set_mapgen_setting_noiseparams() split off into ./mapgen_setting.lua ]]--
+--[[ core.get_mapgen_params() .. core.set_mapgen_setting_noiseparams() split off into ./mapgen_setting.lua ]]
+--
 
 --[=[
 * `core.get_mapgen_edges([mapgen_limit[, chunksize]])`
@@ -585,7 +589,8 @@ function core.get_mapgen_edges(mapgen_limit, chunksize) end
 ---@return ivec
 function core.get_mapgen_chunksize() end
 
---[[ core.get_mapgen_setting() .. core.get_noiseparams() split off into ./mapgen_setting.lua ]]--
+--[[ core.get_mapgen_setting() .. core.get_noiseparams() split off into ./mapgen_setting.lua ]]
+--
 
 --[[
 * `core.set_noiseparams(name, noiseparams, set_default)`
@@ -692,7 +697,8 @@ function core.clear_objects(options) end
 ---@param pos2 ivector?
 function core.load_area(pos1, pos2) end
 
---[[ core.emerge_area() split off into ./emerge_area.lua ]]--
+--[[ core.emerge_area() split off into ./emerge_area.lua ]]
+--
 
 --[[
 * `core.delete_area(pos1, pos2)`
@@ -720,7 +726,8 @@ Though i am sure you can make it work out
 ---@return boolean, Node.get
 function core.line_of_sight(pos1, pos2) end
 
---[[ core.raycast() split off into classes/Raycast.lua ]]--
+--[[ core.raycast() split off into classes/Raycast.lua ]]
+--
 
 --[[
 * `core.find_path(pos1, pos2, searchdistance, max_jump, max_drop, algorithm)`

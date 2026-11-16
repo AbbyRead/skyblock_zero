@@ -42,9 +42,7 @@ end
 ---@param def sbz_api.Craft
 function sbz_api.recipe.register_craft(def)
     -- Allow def.items to be passed as a single itemstring instead of a table of itemstrings
-    if type(def.items) == "string" then
-        def.items = { def.items }
-    end
+    if type(def.items) == "string" then def.items = { def.items } end
 
     -- i know i know its a HACK: - it allows for registering crafts for craft types which haven't loaded in yet
     core.after(0, function()
@@ -75,11 +73,14 @@ function sbz_api.register_recycle_recipe(item_name)
     local item = ItemStack(item_name)
     local def = item:get_definition()
     if def == nil then
-        core.log("warning", "sbz_api.register_recycle_recipe could not get a definition from ItemStack(" .. item_name .. ").")
+        core.log(
+            "warning",
+            "sbz_api.register_recycle_recipe could not get a definition from ItemStack(" .. item_name .. ")."
+        )
         return
     end
-    if (def.recycle_into ~= nil and def.recycle_into ~= "") then
-        if (not def.recycle_type or def.recycle_type == "normal" or def.recycle_type == "regular") then
+    if def.recycle_into ~= nil and def.recycle_into ~= "" then
+        if not def.recycle_type or def.recycle_type == "normal" or def.recycle_type == "regular" then
             core.register_craft({
                 output = def.recycle_into,
                 type = "shapeless",
@@ -114,7 +115,9 @@ function sbz_api.recipe.resolve_craft(item_or_list, type, is_list)
     assert(craft_def, type .. " is not a valid craft type")
 
     if is_list and craft_def.single then
-        for slot, stack in pairs(item_or_list --[=[@as ItemStack[]]=]) do
+        for slot, stack in
+            pairs(item_or_list --[=[@as ItemStack[]]=])
+        do
             local name, count, decremented = sbz_api.recipe.resolve_craft(stack, type, false)
             if name then return name, count, decremented, slot end
         end
@@ -182,7 +185,9 @@ function sbz_api.recipe.resolve_craft_raw_single(item_or_list, type, is_list)
     assert(craft_def, type .. " is not a valid craft type")
 
     if is_list and craft_def.single then
-        for slot, stack in pairs(item_or_list --[=[@as ItemStack[]]=]) do
+        for slot, stack in
+            pairs(item_or_list --[=[@as ItemStack[]]=])
+        do
             local crafts, success = sbz_api.recipe.resolve_craft_raw_single(stack, type, false)
             if success then return crafts, true, slot end
         end

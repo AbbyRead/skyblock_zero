@@ -201,7 +201,6 @@ Strength of the volumetric light effect from 0 (off, default) to 1 (strongest).
 ]]
 ---@field strength number
 
-
 -- ----------------------------- PlayerLightDef ----------------------------- --
 
 --[[

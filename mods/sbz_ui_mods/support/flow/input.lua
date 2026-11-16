@@ -12,15 +12,15 @@ local function range_check_transformer(items_length)
         local num = tonumber(value)
         if num and num == num then
             num = floor(num)
-            if num >= 1 and num <= items_length then
-                return num
-            end
+            if num >= 1 and num <= items_length then return num end
         end
     end
 end
 
 local function simple_transformer(func)
-    return function() return func end
+    return function()
+        return func
+    end
 end
 
 -- Functions that transform field values into the easiest to use type
@@ -47,18 +47,17 @@ end
 
 function field_value_transformers.dropdown(node, _, formspec_version)
     local items = node.items or {}
-    if node.index_event and not node._index_event_hack then
-        return range_check_transformer(#items)
-    end
+    if node.index_event and not node._index_event_hack then return range_check_transformer(#items) end
 
     -- MT will start sanitising formspec fields on its own at some point
     -- (https://github.com/minetest/minetest/pull/14878), however it may strip
     -- escape sequences from dropdowns as well. Since we know what the actual
     -- value of the dropdown is anyway, we can just enable index_event for new
     -- clients and keep the same behaviour
-    if (formspec_version and formspec_version >= 4) or
-            (core.global_exists("fs51") and
-             fs51.monkey_patching_enabled) then
+    if
+        (formspec_version and formspec_version >= 4)
+        or (core.global_exists("fs51") and fs51.monkey_patching_enabled)
+    then
         node.index_event = true
 
         -- Detect reuse of the same Dropdown element (this is unsupported and
@@ -74,9 +73,7 @@ function field_value_transformers.dropdown(node, _, formspec_version)
 
     -- Make sure that the value sent by the client is in the list of items
     return function(value)
-        if table.indexof(items, value) > 0 then
-            return value
-        end
+        if table.indexof(items, value) > 0 then return value end
     end
 end
 
@@ -91,9 +88,7 @@ function field_value_transformers.table(node, tablecolumn_count)
         -- don't think the client can un-select a row so it should be safe to
         -- ignore any 0 sent by the client to guarantee that the row will be
         -- valid if the default value is valid
-        if row >= 1 and row <= rows then
-            return row
-        end
+        if row >= 1 and row <= rows then return row end
     end
 end
 
@@ -101,9 +96,7 @@ function field_value_transformers.textlist(node)
     local rows = node.listelems and #node.listelems or 0
     return function(value)
         local index = floor(core.explode_textlist_event(value).index)
-        if index >= 1 and index <= rows then
-            return index
-        end
+        if index >= 1 and index <= rows then return index end
     end
 end
 
@@ -126,39 +119,52 @@ local default_value_fields = {
 }
 
 local sensible_defaults = {
-    default = "", selected = false, selected_idx = 1, value = 0,
+    default = "",
+    selected = false,
+    selected_idx = 1,
+    value = 0,
 }
 
 local button_types = {
-    button = true, image_button = true, item_image_button = true,
-    button_exit = true, image_button_exit = true
+    button = true,
+    image_button = true,
+    item_image_button = true,
+    button_exit = true,
+    image_button_exit = true,
 }
 
 -- Removes on_event from a formspec_ast tree and returns a callbacks table
-local function parse_callbacks(tree, ctx_form, auto_name_id,
-        replace_backgrounds, formspec_version)
+local function parse_callbacks(tree, ctx_form, auto_name_id, replace_backgrounds, formspec_version)
     local callbacks, on_key_enters
     local btn_callbacks = {}
     local saved_fields = {}
     local tablecolumn_count = 1
     -- Flow adds fields that formspec_ast nodes do not declare
-    for node in formspec_ast.walk(tree) --[[@as fun(): table<string, any>]] do
+    for node in
+        formspec_ast.walk(tree) --[[@as fun(): table<string, any>]]
+    do
         if node.type == "container" then
             if node.bgcolor then
                 local padding = node.padding or 0
                 table.insert(node, 1, {
-                    type = "box", color = node.bgcolor,
-                    x = -padding, y = -padding,
-                    w = node.w + padding * 2, h = node.h + padding * 2,
+                    type = "box",
+                    color = node.bgcolor,
+                    x = -padding,
+                    y = -padding,
+                    w = node.w + padding * 2,
+                    h = node.h + padding * 2,
                 })
             end
             if node.bgimg then
                 local padding = node.padding or 0
                 table.insert(node, 1, {
                     type = node.bgimg_middle and "background9" or "background",
-                    texture_name = node.bgimg, middle_x = node.bgimg_middle,
-                    x = -padding, y = -padding,
-                    w = node.w + padding * 2, h = node.h + padding * 2,
+                    texture_name = node.bgimg,
+                    middle_x = node.bgimg_middle,
+                    x = -padding,
+                    y = -padding,
+                    w = node.w + padding * 2,
+                    h = node.h + padding * 2,
                 })
             end
 
@@ -179,8 +185,7 @@ local function parse_callbacks(tree, ctx_form, auto_name_id,
             -- Store the amount of columns for input validation
             tablecolumn_count = max(#node.tablecolumns, 1)
         elseif replace_backgrounds then
-            if (node.type == "background" or node.type == "background9") and
-                    not node.auto_clip then
+            if (node.type == "background" or node.type == "background9") and not node.auto_clip then
                 node.type = "image"
             end
         elseif node.type == "scroll_container" then
@@ -196,17 +201,14 @@ local function parse_callbacks(tree, ctx_form, auto_name_id,
                 -- Update ctx.form if there is no current value, otherwise
                 -- change the node's value to the saved one.
                 local value = ctx_form[node_name]
-                if node.type == "dropdown" and (not node.index_event or
-                        node._index_event_hack) then
+                if node.type == "dropdown" and (not node.index_event or node._index_event_hack) then
                     -- Special case for dropdowns without index_event
                     local items = node.items or {}
                     if value == nil then
                         ctx_form[node_name] = items[node.selected_idx or 1]
                     else
                         local idx = table.indexof(items, value)
-                        if idx > 0 then
-                            node.selected_idx = idx
-                        end
+                        if idx > 0 then node.selected_idx = idx end
                     end
 
                     node.selected_idx = node.selected_idx or 1
@@ -233,10 +235,8 @@ local function parse_callbacks(tree, ctx_form, auto_name_id,
                 -- Add the corresponding value transformer to
                 -- saved_fields
                 local get_transformer = field_value_transformers[node.type]
-                saved_fields[node_name] = get_transformer and
-                    get_transformer(node, tablecolumn_count,
-                        formspec_version) or
-                    default_field_value_transformer
+                saved_fields[node_name] = get_transformer and get_transformer(node, tablecolumn_count, formspec_version)
+                    or default_field_value_transformer
             elseif node.type == "hypertext" then
                 -- Experimental (may be broken in the future): Allow accessing
                 -- hypertext fields with "ctx.form.hypertext_name" as this is
@@ -254,18 +254,23 @@ local function parse_callbacks(tree, ctx_form, auto_name_id,
                 node_name = ("_#%x"):format(auto_name_id)
                 node.name = node_name
                 auto_name_id = auto_name_id + 1
-            elseif btn_callbacks[node_name] or
-                    (is_btn and saved_fields[node_name]) or
-                    (callbacks and callbacks[node_name]) then
-                core.log("warning", ("[flow] Multiple callbacks have " ..
-                    "been registered for elements with the same name (%q), " ..
-                    "this will not work properly."):format(node_name))
+            elseif
+                btn_callbacks[node_name]
+                or (is_btn and saved_fields[node_name])
+                or (callbacks and callbacks[node_name])
+            then
+                core.log(
+                    "warning",
+                    (
+                        "[flow] Multiple callbacks have "
+                        .. "been registered for elements with the same name (%q), "
+                        .. "this will not work properly."
+                    ):format(node_name)
+                )
 
                 -- Preserve previous behaviour
                 btn_callbacks[node_name] = nil
-                if callbacks then
-                    callbacks[node_name] = nil
-                end
+                if callbacks then callbacks[node_name] = nil end
                 is_btn = is_btn and not saved_fields[node_name]
             end
 
@@ -285,18 +290,22 @@ local function parse_callbacks(tree, ctx_form, auto_name_id,
             if is_field then
                 on_key_enters = on_key_enters or {}
                 if on_key_enters[node_name] then
-                    error(("Multiple on_key_enter callbacks registered for " ..
-                        "elements with the same name (%q)"):format(node_name))
+                    error(
+                        ("Multiple on_key_enter callbacks registered for " .. "elements with the same name (%q)"):format(
+                            node_name
+                        )
+                    )
                 end
                 on_key_enters[node_name] = node.on_key_enter
             else
-                core.log("warning",
-                    "[flow] on_key_enter only works with Field and Pwdfield")
+                core.log("warning", "[flow] on_key_enter only works with Field and Pwdfield")
             end
             node.on_key_enter = nil
         elseif is_field and node.close_on_enter then
-            core.log("warning", ("[flow] Field %q has close_on_enter " ..
-                "enabled but no on_key_enter callback."):format(node_name))
+            core.log(
+                "warning",
+                ("[flow] Field %q has close_on_enter " .. "enabled but no on_key_enter callback."):format(node_name)
+            )
         end
 
         -- Call _after_positioned (used internally for ScrollableVBox)

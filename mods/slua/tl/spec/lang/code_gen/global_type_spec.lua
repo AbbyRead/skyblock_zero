@@ -1,7 +1,10 @@
 local util = require("spec.util")
 
 describe("global type code generation", function()
-   it("does not elide global function type used only as type", util.gen([[
+    it(
+        "does not elide global function type used only as type",
+        util.gen(
+            [[
       global type MyFun = function(integer, integer): integer
 
       global function execute(f: MyFun, x: integer, y: integer): integer
@@ -13,7 +16,8 @@ describe("global type code generation", function()
       end
 
       execute(sum, 1, 2)
-   ]], [[
+   ]],
+            [[
       MyFun = {}
 
       function execute(f, x, y)
@@ -25,9 +29,14 @@ describe("global type code generation", function()
       end
 
       execute(sum, 1, 2)
-   ]]))
+   ]]
+        )
+    )
 
-   it("does not elide global record type used only as type", util.gen([[
+    it(
+        "does not elide global record type used only as type",
+        util.gen(
+            [[
       global type NotElided = record
          x: string
       end
@@ -39,7 +48,8 @@ describe("global type code generation", function()
       end
 
       print(use_as_type(r))
-   ]], [[
+   ]],
+            [[
       NotElided = {}
 
 
@@ -51,9 +61,14 @@ describe("global type code generation", function()
       end
 
       print(use_as_type(r))
-   ]]))
+   ]]
+        )
+    )
 
-   it("does not elide global record type used as a variable", util.gen([[
+    it(
+        "does not elide global record type used as a variable",
+        util.gen(
+            [[
       global type ConcreteViaVar = record
          x: string
       end
@@ -63,7 +78,8 @@ describe("global type code generation", function()
          { __index = ConcreteViaVar })
 
       print(c1.x)
-   ]], [[
+   ]],
+            [[
       ConcreteViaVar = {}
 
 
@@ -73,9 +89,14 @@ describe("global type code generation", function()
       { __index = ConcreteViaVar })
 
       print(c1.x)
-   ]]))
+   ]]
+        )
+    )
 
-   it("does not elide global record type used in record functions", util.gen([[
+    it(
+        "does not elide global record type used in record functions",
+        util.gen(
+            [[
       global type ConcreteViaMethod = record
          x: string
       end
@@ -87,7 +108,8 @@ describe("global type code generation", function()
       end
 
       print(c2:use_it())
-   ]], [[
+   ]],
+            [[
       ConcreteViaMethod = {}
 
 
@@ -99,5 +121,7 @@ describe("global type code generation", function()
       end
 
       print(c2:use_it())
-   ]]))
+   ]]
+        )
+    )
 end)

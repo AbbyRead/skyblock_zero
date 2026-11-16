@@ -1,7 +1,10 @@
 local util = require("spec.util")
 
 describe("macroexp code generation", function()
-   it("can use where with generic types", util.gen([[
+    it(
+        "can use where with generic types",
+        util.gen(
+            [[
       local type Success = record<T>
          where self.error == false
 
@@ -40,7 +43,8 @@ describe("macroexp code generation", function()
 
       call_me(ok(8675309))
       call_me(fail(911))
-   ]], [[
+   ]],
+            [[
 
 
 
@@ -79,9 +83,14 @@ describe("macroexp code generation", function()
 
       call_me(ok(8675309))
       call_me(fail(911))
-   ]]))
+   ]]
+        )
+    )
 
-   it("can resolve self for methods", util.gen([[
+    it(
+        "can resolve self for methods",
+        util.gen(
+            [[
       local record R
          x: number
 
@@ -97,7 +106,8 @@ describe("macroexp code generation", function()
       local r: R = { x = 10 }
       print(r:get_x())
       r()
-   ]], [[
+   ]],
+            [[
 
 
 
@@ -113,9 +123,14 @@ describe("macroexp code generation", function()
       local r: R = { x = 10 }
       print(r.x)
       print("R is " .. tostring(r.x) .. "!")
-   ]]))
+   ]]
+        )
+    )
 
-   it("can resolve metamethods", util.gen([[
+    it(
+        "can resolve metamethods",
+        util.gen(
+            [[
       local record R
          x: number
 
@@ -129,7 +144,8 @@ describe("macroexp code generation", function()
       if r > s then
          print("yes")
       end
-   ]], [[
+   ]],
+            [[
 
 
 
@@ -143,9 +159,14 @@ describe("macroexp code generation", function()
       if s.x < r.x then
          print("yes")
       end
-   ]]))
+   ]]
+        )
+    )
 
-   it("can resolve __eq metamethod (regression test for #814)", util.gen([[
+    it(
+        "can resolve __eq metamethod (regression test for #814)",
+        util.gen(
+            [[
       local type R = record
          x: number
          y: number
@@ -169,7 +190,8 @@ describe("macroexp code generation", function()
       if r == s then
          print("the 'x' fields are equal")
       end
-   ]], [[
+   ]],
+            [[
 
 
 
@@ -193,37 +215,54 @@ describe("macroexp code generation", function()
       if r.x == s.x then
          print("the 'x' fields are equal")
       end
-   ]]))
+   ]]
+        )
+    )
 
-   it("works with ...", util.gen([[
+    it(
+        "works with ...",
+        util.gen(
+            [[
       local macroexp macroprint(a: string, ...: string)
          return print(a, ...)
       end
 
       macroprint('varargs', 'dis', 'appear')
-   ]], [[
+   ]],
+            [[
 
 
 
 
       print('varargs', 'dis', 'appear')
-   ]]))
+   ]]
+        )
+    )
 
-   it("works with optional parameters", util.gen([[
+    it(
+        "works with optional parameters",
+        util.gen(
+            [[
       local macroexp macroprint(a: string, b ?: string, c ?: string)
          return print(a, b, c)
       end
 
       macroprint('arg1', 'arg2')
-   ]], [[
+   ]],
+            [[
 
 
 
 
       print('arg1', 'arg2', nil)
-   ]]))
+   ]]
+        )
+    )
 
-   it("overrides array __len", util.gen([[
+    it(
+        "overrides array __len",
+        util.gen(
+            [[
       local interface Foo is {integer}
          sz: integer
          metamethod __len: function(self) = macroexp(self: Foo)
@@ -233,7 +272,8 @@ describe("macroexp code generation", function()
 
       local f: Foo = {sz = 10}
       print(#f)
-   ]], [[
+   ]],
+            [[
 
 
 
@@ -243,6 +283,7 @@ describe("macroexp code generation", function()
 
       local f = {sz = 10}
       print(f.sz)
-   ]]))
+   ]]
+        )
+    )
 end)
-

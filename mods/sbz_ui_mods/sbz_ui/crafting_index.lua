@@ -125,8 +125,8 @@ end
 ---Populates `sbz_ui.items_by_craft_type` from `sbz_ui.crafts_for`.
 local function build_craft_type_index()
     local by_type = {}
----Item name set producible by each craft type
----@type table<string, table<string, boolean>>|nil
+    ---Item name set producible by each craft type
+    ---@type table<string, table<string, boolean>>|nil
     sbz_ui.items_by_craft_type = by_type
 
     local function index_item(type_name, item_name)

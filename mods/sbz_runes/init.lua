@@ -8,7 +8,7 @@ core.register_craftitem("sbz_runes:meteoric_rune", {
     ) .. "\n" .. core.colorize("#BF00FF", "1/100k chance when breaking Meteoric Matter."),
     inventory_image = "meteoric_rune.png",
     stack_max = 1,
-    groups = { hidden_from_encyclopedia = 1 }
+    groups = { hidden_from_encyclopedia = 1 },
 })
 
 core.register_craftitem("sbz_runes:core_rune", {
@@ -19,7 +19,7 @@ core.register_craftitem("sbz_runes:core_rune", {
     ) .. "\n" .. core.colorize("#BF00FF", S("1/10m chance when punching The Core.")),
     inventory_image = "core_rune.png",
     stack_max = 1,
-    groups = { hidden_from_encyclopedia = 1 }
+    groups = { hidden_from_encyclopedia = 1 },
 })
 
 core.register_craftitem("sbz_runes:firework_rune", {
@@ -30,18 +30,18 @@ core.register_craftitem("sbz_runes:firework_rune", {
     ) .. "\n" .. core.colorize("#BF00FF", S("1/1m chance when firing off a firework rocket.")),
     inventory_image = "firework_rune.png",
     stack_max = 1,
-    groups = { hidden_from_encyclopedia = 1 }
+    groups = { hidden_from_encyclopedia = 1 },
 })
 
 core.register_craftitem("sbz_runes:halo_rune", {
     ui_category = "weird",
-    description = S("¤ Halo Rune\n")
-        .. core.colorize("#00FFFF", S("Cosmetic: A divine ring of light floats above you."))
-        .. "\n"
-        .. core.colorize("#BF00FF", S("1/10m chance when punching a Colorium Emitter.")),
+    description = S("¤ Halo Rune\n") .. core.colorize(
+        "#00FFFF",
+        S("Cosmetic: A divine ring of light floats above you.")
+    ) .. "\n" .. core.colorize("#BF00FF", S("1/10m chance when punching a Colorium Emitter.")),
     inventory_image = "halo_rune.png",
     stack_max = 1,
-    groups = { hidden_from_encyclopedia = 1 }
+    groups = { hidden_from_encyclopedia = 1 },
 })
 
 core.register_craftitem("sbz_runes:singularity_rune", {
@@ -52,7 +52,7 @@ core.register_craftitem("sbz_runes:singularity_rune", {
         .. core.colorize("#BF00FF", S("1/50k chance when falling into the Void.")),
     inventory_image = "singularity_rune.png",
     stack_max = 1,
-    groups = { hidden_from_encyclopedia = 1 }
+    groups = { hidden_from_encyclopedia = 1 },
 })
 
 local timer = 0

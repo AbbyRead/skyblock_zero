@@ -1,19 +1,19 @@
 category("Codegen option - concat_function_name", function(can)
-	can("concat_function_name option", function()
-		local code = "x = x .. x"
+    can("concat_function_name option", function()
+        local code = "x = x .. x"
 
-		local ast, errs = slua.tl_api.parse(code, "<input>.lua")
+        local ast, errs = slua.tl_api.parse(code, "<input>.lua")
 
-		local generated_code = slua.tl_api.generate(ast, "5.1", {
-			preserve_ident = true,
-			preserve_newlines = true,
-			preserve_hashbang = false,
-			sandbox_options = {
-				concat_function_name = "c",
-				banned_identifiers = {},
-				before_loop_end = "",
-			},
-		})
-		assert(generated_code == "x = c(x, x)")
-	end)
+        local generated_code = slua.tl_api.generate(ast, "5.1", {
+            preserve_ident = true,
+            preserve_newlines = true,
+            preserve_hashbang = false,
+            sandbox_options = {
+                concat_function_name = "c",
+                banned_identifiers = {},
+                before_loop_end = "",
+            },
+        })
+        assert(generated_code == "x = c(x, x)")
+    end)
 end)

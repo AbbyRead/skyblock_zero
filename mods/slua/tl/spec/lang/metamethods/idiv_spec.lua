@@ -1,8 +1,10 @@
 local util = require("spec.util")
 
 describe("binary metamethod __idiv", function()
-   describe("with number", function()
-      it("can be set on a record", util.check([[
+    describe("with number", function()
+        it(
+            "can be set on a record",
+            util.check([[
          local type Rec = record
             x: number
             metamethod __idiv: function(Rec, Rec): Rec
@@ -21,9 +23,12 @@ describe("binary metamethod __idiv", function()
          local s = setmetatable({ y = 20 } as Rec, rec_mt)
 
          print((r // s).x)
-      ]]))
+      ]])
+        )
 
-      it("can be used via the second argument", util.check([[
+        it(
+            "can be used via the second argument",
+            util.check([[
          local type Rec = record
             x: number
             metamethod __idiv: function(number, Rec): Rec
@@ -41,11 +46,14 @@ describe("binary metamethod __idiv", function()
          local s = setmetatable({ y = 20 } as Rec, rec_mt)
 
          print((10 // s).x)
-      ]]))
-   end)
+      ]])
+        )
+    end)
 
-   describe("with integer", function()
-      it("can be set on a record", util.check([[
+    describe("with integer", function()
+        it(
+            "can be set on a record",
+            util.check([[
          local type Rec = record
             x: integer
             metamethod __idiv: function(Rec, Rec): Rec
@@ -64,9 +72,12 @@ describe("binary metamethod __idiv", function()
          local s = setmetatable({ y = 20 } as Rec, rec_mt)
 
          print((r // s).x)
-      ]]))
+      ]])
+        )
 
-      it("can be used via the second argument", util.check([[
+        it(
+            "can be used via the second argument",
+            util.check([[
          local type Rec = record
             x: integer
             metamethod __idiv: function(integer, Rec): Rec
@@ -84,7 +95,7 @@ describe("binary metamethod __idiv", function()
          local s = setmetatable({ y = 20 } as Rec, rec_mt)
 
          print((10 // s).x)
-      ]]))
-   end)
-
+      ]])
+        )
+    end)
 end)

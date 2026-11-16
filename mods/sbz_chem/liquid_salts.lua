@@ -101,8 +101,6 @@ core.register_node(SALT_FLOWING, {
     liquid_range = 2,
 })
 
-
-
 -- fluoride/Flouride
 core.register_craftitem("sbz_chem:small_pile_of_fluoride", {
     description = S("Small pile of fluoride") .. " (CaF₂)",

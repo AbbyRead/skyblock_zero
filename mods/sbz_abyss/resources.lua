@@ -23,7 +23,6 @@ core.register_craftitem("sbz_abyss:muonium_paste", {
     end),
 })
 
-
 do -- Muonium Paste recipe scope
     local Muonium_Paste = "sbz_abyss:muonium_paste"
     local MU = "sbz_abyss:muonium"
@@ -31,8 +30,8 @@ do -- Muonium Paste recipe scope
     local CD = "sbz_resources:core_dust"
     core.register_craft({
         type = "shapeless",
-        output = Muonium_Paste ,
-        recipe = { MU, CD, EM, },
+        output = Muonium_Paste,
+        recipe = { MU, CD, EM },
     })
 end
 

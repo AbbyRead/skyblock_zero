@@ -10,7 +10,7 @@ M.refresh = nil
 
 -- Starting ctx for examples that need one the docs do not show.
 local START_CTX = {
-    {file = "huds.md", match = "ctx.score", ctx = {score = 42}},
+    { file = "huds.md", match = "ctx.score", ctx = { score = 42 } },
 }
 
 local function noop() end
@@ -18,8 +18,7 @@ local function noop() end
 local function fallback_item()
     local names = {}
     for name, def in pairs(core.registered_nodes) do
-        if name ~= "air" and name ~= "ignore" and name ~= "unknown"
-                and (def.description or "") ~= "" then
+        if name ~= "air" and name ~= "ignore" and name ~= "unknown" and (def.description or "") ~= "" then
             names[#names + 1] = name
         end
     end
@@ -30,9 +29,7 @@ end
 local function find_mesh()
     local names = {}
     for name, def in pairs(core.registered_nodes) do
-        if def.drawtype == "mesh" and def.mesh then
-            names[#names + 1] = name
-        end
+        if def.drawtype == "mesh" and def.mesh then names[#names + 1] = name end
     end
     table.sort(names)
     local def = names[1] and core.registered_nodes[names[1]]
@@ -81,9 +78,13 @@ local function adjust_code(example)
                     code = code:sub(1, from - 1) .. edit[2] .. code:sub(to + 1)
                     changed = true
                 else
-                    core.log("warning", ("[flow_docs_examples] %s:%d: adjustment"
-                        .. " no longer matches"):format(example.file,
-                        example.line))
+                    core.log(
+                        "warning",
+                        ("[flow_docs_examples] %s:%d: adjustment" .. " no longer matches"):format(
+                            example.file,
+                            example.line
+                        )
+                    )
                 end
             end
         end
@@ -94,22 +95,19 @@ end
 local function adapt_source(code)
     -- The docs fetch a player that only exists in the playground (or in
     -- singleplayer). Use the viewing player instead.
-    code = code:gsub("core%.get_player_by_name%(\"([%w_]+)\"%)", function(name)
-        if name == "current_player" or name == "playground"
-                or name == "singleplayer" then
-            return "player"
-        end
+    code = code:gsub('core%.get_player_by_name%("([%w_]+)"%)', function(name)
+        if name == "current_player" or name == "playground" or name == "singleplayer" then return "player" end
     end)
     code = code:gsub("([\"'])([%w_%-]+%.png)%1", function(q, name)
         return q .. fix_texture(name) .. q
     end)
-    code = code:gsub("(item_name%s*=%s*)\"([^\"]+)\"", function(pre, name)
+    code = code:gsub('(item_name%s*=%s*)"([^"]+)"', function(pre, name)
         if core.registered_items[name] then return end
-        return pre .. "\"" .. fallback_item() .. "\""
+        return pre .. '"' .. fallback_item() .. '"'
     end)
-    code = code:gsub("\"model%.obj\"", function()
+    code = code:gsub('"model%.obj"', function()
         local mesh = find_mesh()
-        return mesh and ("\"" .. mesh .. "\"") or nil
+        return mesh and ('"' .. mesh .. '"') or nil
     end)
     return code
 end
@@ -117,12 +115,9 @@ end
 -- Return "form" (defines a flow form), "expr" (an element expression), or
 -- "snippet" (code with no UI of its own).
 local function classify(code)
-    if code:find("flow.make_gui", 1, true) then
-        return "form"
-    end
+    if code:find("flow.make_gui", 1, true) then return "form" end
     for line in code:gmatch("[^\n]+") do
-        if not (line:match("^%s*%-%-") or line:match("^%s*$")
-                or line:match("^local gui%s*=")) then
+        if not (line:match("^%s*%-%-") or line:match("^%s*$") or line:match("^local gui%s*=")) then
             return line:match("^gui%.%u") and "expr" or "snippet"
         end
     end
@@ -135,8 +130,7 @@ local function add_return(code)
         lines[#lines + 1] = line
     end
     for i, line in ipairs(lines) do
-        if not (line:match("^%s*%-%-") or line:match("^%s*$")
-                or line:match("^local gui%s*=")) then
+        if not (line:match("^%s*%-%-") or line:match("^%s*$") or line:match("^local gui%s*=")) then
             lines[i] = "return " .. line
             break
         end
@@ -145,7 +139,7 @@ local function add_return(code)
 end
 
 -- Core functions that must not run for real inside an example.
-local IGNORED = {after = true, show_formspec = true, close_formspec = true}
+local IGNORED = { after = true, show_formspec = true, close_formspec = true }
 
 -- Wraps the viewing player. Forwards to the real player but records formspec
 -- prepends so the viewer can apply and undo them.
@@ -154,14 +148,18 @@ local function stand_in(player, captured)
     function own.set_formspec_prepend(_, text)
         captured.prepend = text
     end
-    return setmetatable({}, {__index = function(_, key)
-        if own[key] then return own[key] end
-        local value = player[key]
-        if type(value) == "function" then
-            return function(_, ...) return value(player, ...) end
-        end
-        return value
-    end})
+    return setmetatable({}, {
+        __index = function(_, key)
+            if own[key] then return own[key] end
+            local value = player[key]
+            if type(value) == "function" then
+                return function(_, ...)
+                    return value(player, ...)
+                end
+            end
+            return value
+        end,
+    })
 end
 
 -- Sandbox that records forms and ignores registrations and show calls.
@@ -169,7 +167,7 @@ local function make_env(captured, player)
     local function make_gui(build)
         local real = flow.make_gui(build)
         captured.build = build
-        local proxy = {_build = build}
+        local proxy = { _build = build }
         local function remember(_, _, ctx)
             captured.ctx = ctx
         end
@@ -179,7 +177,9 @@ local function make_env(captured, player)
         end
         proxy.show, proxy.set_as_inventory_for = remember, remember
         proxy.show_hud = remember
-        proxy.update = function() refresh() end
+        proxy.update = function()
+            refresh()
+        end
         proxy.update_where = function(_, func)
             if func(player, captured.current_ctx or {}) then refresh() end
         end
@@ -189,27 +189,37 @@ local function make_env(captured, player)
         end
         -- Skip real rendering to keep flow's per-player state untouched.
         function proxy.render_to_formspec_string()
-            return "", function() return false end,
-                {w = 1, h = 1, formspec_version = 7}
+            return "", function()
+                return false
+            end, { w = 1, h = 1, formspec_version = 7 }
         end
         return proxy
     end
 
-    local flow_proxy = setmetatable({make_gui = make_gui}, {__index = flow})
-    local core_proxy = setmetatable({}, {__index = function(_, key)
-        if IGNORED[key] or key:find("^register_") then return noop end
-        return core[key]
-    end})
+    local flow_proxy = setmetatable({ make_gui = make_gui }, { __index = flow })
+    local core_proxy = setmetatable({}, {
+        __index = function(_, key)
+            if IGNORED[key] or key:find("^register_") then return noop end
+            return core[key]
+        end,
+    })
     return setmetatable({
-        flow = flow_proxy, core = core_proxy, minetest = core_proxy,
-        gui = gui, player = player and stand_in(player, captured),
-    }, {__index = _G})
+        flow = flow_proxy,
+        core = core_proxy,
+        minetest = core_proxy,
+        gui = gui,
+        player = player and stand_in(player, captured),
+    }, { __index = _G })
 end
 
 function M.prepare(block)
     return {
-        kind = classify(block.code), code = block.code, file = block.file,
-        line = block.line, title = block.path, id = block.id,
+        kind = classify(block.code),
+        code = block.code,
+        file = block.file,
+        line = block.line,
+        title = block.path,
+        id = block.id,
     }
 end
 
@@ -229,33 +239,36 @@ end
 
 -- Sandbox where unknown globals (my_gui, hud, ...) record method calls.
 local function make_snippet_env(player, ctx, calls)
-    local names = {[player] = "player", [ctx] = "ctx"}
+    local names = { [player] = "player", [ctx] = "ctx" }
     local env = make_env({}, player)
     env.player, env.ctx = player, ctx
 
     local function recorder(name)
         local obj = {}
         names[obj] = name
-        return setmetatable(obj, {__index = function(_, method)
-            return function(_, ...)
-                local args = {}
-                for i = 1, select("#", ...) do
-                    args[i] = describe((select(i, ...)), names)
+        return setmetatable(obj, {
+            __index = function(_, method)
+                return function(_, ...)
+                    local args = {}
+                    for i = 1, select("#", ...) do
+                        args[i] = describe((select(i, ...)), names)
+                    end
+                    calls[#calls + 1] = ("%s:%s(%s)"):format(name, method, table.concat(args, ", "))
                 end
-                calls[#calls + 1] = ("%s:%s(%s)"):format(name, method,
-                    table.concat(args, ", "))
-            end
-        end})
+            end,
+        })
     end
 
-    return setmetatable(env, {__index = function(_, key)
-        local value = rawget(_G, key)
-        if value == nil then
-            value = recorder(key)
-            rawset(env, key, value)
-        end
-        return value
-    end})
+    return setmetatable(env, {
+        __index = function(_, key)
+            local value = rawget(_G, key)
+            if value == nil then
+                value = recorder(key)
+                rawset(env, key, value)
+            end
+            return value
+        end,
+    })
 end
 
 -- Show a code-only snippet with the calls it makes when run.
@@ -265,16 +278,13 @@ local function snippet_builder(example, src, name)
         local calls = {}
         setfenv(chunk, make_snippet_env(player, ctx, calls))
         local ok, err = pcall(chunk)
-        if not ok then
-            calls[#calls + 1] = "Error: " .. tostring(err)
-        end
-        return gui.VBox{
-            gui.Label{label = "This snippet has no UI. Its code:"},
-            gui.Label{label = example.code},
-            gui.Label{label = "Calls recorded when it runs:"},
-            gui.Label{label = #calls > 0 and table.concat(calls, "\n")
-                or "(none)"},
-        }
+        if not ok then calls[#calls + 1] = "Error: " .. tostring(err) end
+        return gui.VBox({
+            gui.Label({ label = "This snippet has no UI. Its code:" }),
+            gui.Label({ label = example.code }),
+            gui.Label({ label = "Calls recorded when it runs:" }),
+            gui.Label({ label = #calls > 0 and table.concat(calls, "\n") or "(none)" }),
+        })
     end
 end
 
@@ -287,21 +297,18 @@ function M.instantiate(example, player)
     local name = ("=%s:%d"):format(example.file, example.line)
     local captured = {}
     local env = make_env(captured, player)
-    local extras = {adjusted = adjusted}
+    local extras = { adjusted = adjusted }
 
     local start
     for _, fix in ipairs(START_CTX) do
-        if fix.file == example.file and example.code:find(fix.match, 1, true) then
-            start = fix.ctx
-        end
+        if fix.file == example.file and example.code:find(fix.match, 1, true) then start = fix.ctx end
     end
 
     if example.kind == "form" then
         local chunk = assert(loadstring(src, name))
         setfenv(chunk, env)
         chunk()
-        local build = assert(captured.build,
-            "the example never calls flow.make_gui")
+        local build = assert(captured.build, "the example never calls flow.make_gui")
         extras.prepend = captured.prepend
 
         -- Keep the ctx of the latest draw for update_where() callbacks.
@@ -315,35 +322,33 @@ function M.instantiate(example, player)
         if example.code:find("render_to_formspec_string", 1, true) then
             local inner = build
             build = function(player_obj, ctx)
-                return gui.VBox {
-                    gui.Label {label = "This label belongs to the outer formspec"},
+                return gui.VBox({
+                    gui.Label({ label = "This label belongs to the outer formspec" }),
                     inner(player_obj, ctx),
-                }
+                })
             end
         end
         return build, captured.ctx or start, extras
     end
 
-    if example.kind == "snippet" then
-        return snippet_builder(example, src, name), start, extras
-    end
+    if example.kind == "snippet" then return snippet_builder(example, src, name), start, extras end
 
     local chunk = assert(loadstring(add_return(src), name))
     setfenv(chunk, env)
 
     -- "..." in the docs stands for more list entries.
-    local fill = {"Second value", "Value 3", "..."}
-    if src:find("textures%s*=%s*{[^}]*%.%.%.") then
-        fill = {}
-    end
+    local fill = { "Second value", "Value 3", "..." }
+    if src:find("textures%s*=%s*{[^}]*%.%.%.") then fill = {} end
 
     -- Like the playground template, the code can use player and ctx.
     return function(player_obj, ctx)
         env.player, env.ctx = player_obj, ctx
-        local res = {chunk(unpack(fill))}
+        local res = { chunk(unpack(fill)) }
         if #res == 1 then return res[1] end
         return gui.VBox(res)
-    end, start, extras
+    end,
+        start,
+        extras
 end
 
 return M

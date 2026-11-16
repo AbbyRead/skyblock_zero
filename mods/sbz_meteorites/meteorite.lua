@@ -7,17 +7,21 @@ end
 local meteorite_node_types = {
     matter_blob = { "sbz_meteorites:meteoric_matter", "sbz_meteorites:meteoric_metal" },
     emitter = { "sbz_meteorites:meteoric_emittrium", "sbz_meteorites:meteoric_metal" },
-    antimatter_blob = { "sbz_meteorites:meteoric_antimatter", "sbz_meteorites:meteoric_antimatter", core = "sbz_meteorites:antineutronium" },
+    antimatter_blob = {
+        "sbz_meteorites:meteoric_antimatter",
+        "sbz_meteorites:meteoric_antimatter",
+        core = "sbz_meteorites:antineutronium",
+    },
     strange_blob = { "sbz_resources:strange_blob", "sbz_resources:strange_blob" },
 }
-local meteorite_types = { "matter_blob", "emitter", "antimatter_blob", "strange_blob"}
+local meteorite_types = { "matter_blob", "emitter", "antimatter_blob", "strange_blob" }
 
 function sbz_api.register_meteorite_type(name, def)
-	assert(name, "Cannot register meteorite type: missing name")
-	assert(type(def) == "table", "Cannot register meteorite type: def not a table. Expected table, got "..type(def))
-	assert(def[1], "Cannot register meteorite type: missing outer material")
-	meteorite_node_types[name] = def
-	table.insert(meteorite_types, name)
+    assert(name, "Cannot register meteorite type: missing name")
+    assert(type(def) == "table", "Cannot register meteorite type: def not a table. Expected table, got " .. type(def))
+    assert(def[1], "Cannot register meteorite type: missing outer material")
+    meteorite_node_types[name] = def
+    table.insert(meteorite_types, name)
 end
 
 -- Meteorites fly through liquids, so let the rock replace them too, otherwise nothing forms under water
@@ -34,13 +38,9 @@ local function meteorite_explode(pos, type)
     local node_types = meteorite_node_types
     local protected = core.is_protected(pos, ".meteorite")
     if not protected and can_form_in(pos) then
-        core.set_node(
-            pos,
-            { name = node_types[type].core or "sbz_meteorites:neutronium" }
-        )
+        core.set_node(pos, { name = node_types[type].core or "sbz_meteorites:neutronium" })
     end
 
-    
     if not protected then
         for _ = 1, 16 do
             local new_pos = pos + vector.new(math.random(-1, 1), math.random(-1, 1), math.random(-1, 1))
@@ -130,7 +130,7 @@ core.register_entity("sbz_meteorites:meteorite", {
             local pos = self.object:get_pos()
 
             if vector.in_area(pos, vector.new(-100, -100, -100), vector.new(100, 100, 100)) then
-                table.remove(types,4) -- dont want strange meteorites spawning to some noob who wont know what to do
+                table.remove(types, 4) -- dont want strange meteorites spawning to some noob who wont know what to do
             end
 
             self.type = types[math.random(#types)]
@@ -168,41 +168,38 @@ core.register_entity("sbz_meteorites:meteorite", {
     end,
     ---@param self sbz.Meteorite
     explode = function(self, pos)
-    	pos = pos or self.object:get_pos()
+        pos = pos or self.object:get_pos()
         meteorite_explode(pos:round(), self.type)
-        core.sound_play(
-            { name = "distant-explosion-47562", gain = 0.4 },
-            { pos = pos, max_hear_distance = 300 }
-        )
+        core.sound_play({ name = "distant-explosion-47562", gain = 0.4 }, { pos = pos, max_hear_distance = 300 })
         self.object:remove()
     end,
     ---@param self sbz.Meteorite
     decelerate = function(self, dvel)
-    	local initvel = self.object:get_velocity()
-    	local velmag = initvel:length()
-		if velmag <= dvel then
-			self.object:set_velocity(vector.zero())
-			return
-		end
-		self.object:add_velocity(initvel * (-dvel / velmag))
+        local initvel = self.object:get_velocity()
+        local velmag = initvel:length()
+        if velmag <= dvel then
+            self.object:set_velocity(vector.zero())
+            return
+        end
+        self.object:add_velocity(initvel * (-dvel / velmag))
     end,
     ---@param self sbz.Meteorite
     check_node = function(self, pos, decelmul, explosionpos)
-    	local nodename = core.get_node(pos).name
-    	if nodename == "ignore" or nodename == "air" then return false end
-    	if core.get_item_group(nodename, "meteorite_clip") == 0 then
-    		local def = core.registered_nodes[nodename]
-    		if (def.liquidtype ~= "none") or def.liquid_move_physics then
-    			self:decelerate((def.move_resistance or def.liquid_viscosity) * 0.0625)
-    			return false
-    		end
-    		if def.air_equivalent then return false end
-    		if not (def.walkable or def.climbable) then return false end
-			if core.get_item_group(nodename, "meteorite_noclip") > 0 then return false end
-		end
-		--colliding with something, should explode
-		self:explode(explosionpos)
-		return true
+        local nodename = core.get_node(pos).name
+        if nodename == "ignore" or nodename == "air" then return false end
+        if core.get_item_group(nodename, "meteorite_clip") == 0 then
+            local def = core.registered_nodes[nodename]
+            if (def.liquidtype ~= "none") or def.liquid_move_physics then
+                self:decelerate((def.move_resistance or def.liquid_viscosity) * 0.0625)
+                return false
+            end
+            if def.air_equivalent then return false end
+            if not (def.walkable or def.climbable) then return false end
+            if core.get_item_group(nodename, "meteorite_noclip") > 0 then return false end
+        end
+        --colliding with something, should explode
+        self:explode(explosionpos)
+        return true
     end,
     ---@param self sbz.Meteorite
     on_step = function(self, dtime)
@@ -213,20 +210,16 @@ core.register_entity("sbz_meteorites:meteorite", {
         for x = -1, 1 do
             for y = -1, 1 do
                 for z = -1, 1 do
-                    if self:check_node(pos:offset(x,y,z), 1) then
-                        return
-                    end
+                    if self:check_node(pos:offset(x, y, z), 1) then return end
                 end
             end
         end
         local dpos = object:get_velocity() * dtime
         local raycast = core.raycast(pos - dpos, pos + dpos, false, true)
         for pointed in raycast do
-        	if pointed.type == "node" then
-        		if self:check_node(pointed.under, dpos:length(), pointed.above) then
-        			return
-        		end
-        	end
+            if pointed.type == "node" then
+                if self:check_node(pointed.under, dpos:length(), pointed.above) then return end
+            end
         end
 
         local diag = vector.new(1, 1, 1)
@@ -270,7 +263,7 @@ local function meteorite_player_collision(dtime)
             local lt = obj:get_luaentity()
             if lt and lt.name == "sbz_meteorites:meteorite" then
                 ---@cast lt sbz.Meteorite
-            	lt:explode()
+                lt:explode()
             end
         end
     end

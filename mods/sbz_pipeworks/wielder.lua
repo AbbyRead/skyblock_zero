@@ -249,9 +249,7 @@ pipeworks.register_wielder({
         local old_stack = ItemStack(stack)
         local item_def = core.registered_items[stack:get_name()]
 
-        if not item_def then
-            return false
-        end
+        if not item_def then return false end
 
         if item_def.on_use then
             stack = item_def.on_use(stack, fakeplayer, pointed) or stack

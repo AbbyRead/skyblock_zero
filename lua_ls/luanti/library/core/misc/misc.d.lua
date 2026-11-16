@@ -116,7 +116,8 @@ function core.get_position_from_hash(hash) end
 
 -- --------------------------------- groups --------------------------------- --
 
---[[ core.get_item_group() .. core.get_node_group() split off into ./get_group.lua ]]--
+--[[ core.get_item_group() .. core.get_node_group() split off into ./get_group.lua ]]
+--
 
 --[[
 * `core.raillike_group(name)`: returns a rating
@@ -559,7 +560,8 @@ function core.compare_block_status(pos, condition) end
 
 -- -------------------------------------------------------------------------- --
 
---[[ core.request_insecure_environment() split off into ./insecure_environment.lua ]]--
+--[[ core.request_insecure_environment() split off into ./insecure_environment.lua ]]
+--
 
 --[[
 * `core.global_exists(name)`

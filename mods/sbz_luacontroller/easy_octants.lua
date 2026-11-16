@@ -55,13 +55,13 @@ end
 function easy_octants.shape_from_clump_booleans(booleans)
     local octant_mask = 0
     if booleans[1] then octant_mask = octant_mask + 128 end -- c7
-    if booleans[2] then octant_mask = octant_mask + 64  end -- c6
-    if booleans[3] then octant_mask = octant_mask + 32  end -- c5
-    if booleans[4] then octant_mask = octant_mask + 16  end -- c4
-    if booleans[5] then octant_mask = octant_mask + 8   end -- c3
-    if booleans[6] then octant_mask = octant_mask + 4   end -- c2
-    if booleans[7] then octant_mask = octant_mask + 2   end -- c1
-    if booleans[8] then octant_mask = octant_mask + 1   end -- c0
+    if booleans[2] then octant_mask = octant_mask + 64 end -- c6
+    if booleans[3] then octant_mask = octant_mask + 32 end -- c5
+    if booleans[4] then octant_mask = octant_mask + 16 end -- c4
+    if booleans[5] then octant_mask = octant_mask + 8 end -- c3
+    if booleans[6] then octant_mask = octant_mask + 4 end -- c2
+    if booleans[7] then octant_mask = octant_mask + 2 end -- c1
+    if booleans[8] then octant_mask = octant_mask + 1 end -- c0
 
     local matches = sbz_sub_blocks.get_shape_data(octant_mask)
     assert(matches and matches[1], "No shape matches the given clump booleans.")

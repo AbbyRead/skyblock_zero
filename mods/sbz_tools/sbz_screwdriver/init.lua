@@ -41,9 +41,7 @@ end
 -- the 45-degree midpoints between adjacent directions.
 local function get_camera_facing_axis(user)
     local look = user and user:get_look_dir() or vector.new(0, 0, 1)
-    if math.abs(look.x) >= math.abs(look.z) then
-        return vector.new(look.x >= 0 and 1 or -1, 0, 0)
-    end
+    if math.abs(look.x) >= math.abs(look.z) then return vector.new(look.x >= 0 and 1 or -1, 0, 0) end
     return vector.new(0, 0, look.z >= 0 and 1 or -1)
 end
 
@@ -250,10 +248,11 @@ sbz_screwdriver.handler = function(itemstack, user, pointed_thing, click, uses)
 end
 
 core.register_tool("sbz_screwdriver:screwdriver", {
-    description = S("Screwdriver") .. "\n"
-        .. S("Dig: Yaw rotate clockwise from top-down perspective (Shift+Dig: reverse)") .. "\n"
-        .. S("Place: Pitch rotate from player's perspective (Shift+Place: reverse)") .. "\n"
-        .. S("Aux1+Dig: Roll rotate from player's perspective (Aux1+Place: reverse)"),
+    description = S("Screwdriver") .. "\n" .. S(
+        "Dig: Yaw rotate clockwise from top-down perspective (Shift+Dig: reverse)"
+    ) .. "\n" .. S("Place: Pitch rotate from player's perspective (Shift+Place: reverse)") .. "\n" .. S(
+        "Aux1+Dig: Roll rotate from player's perspective (Aux1+Place: reverse)"
+    ),
     inventory_image = "sbz_screwdriver.png",
     groups = { tool = 1 },
     on_use = function(itemstack, user, pointed_thing)

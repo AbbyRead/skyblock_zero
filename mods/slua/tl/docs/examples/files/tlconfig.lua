@@ -1,4 +1,4 @@
 return {
-   build_dir = "build",
-   source_dir = "src",
+    build_dir = "build",
+    source_dir = "src",
 }

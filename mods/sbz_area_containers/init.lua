@@ -143,7 +143,6 @@ end
 local function get_new_room_pos(room_world_area, room_size)
     local pos
 
-
     for _ = 1, 10 do
         pos = multiply_vector(
             vector.random_in_area(
@@ -233,11 +232,11 @@ function sbz_area_containers.new_room(player_name, data)
     return id
 end
 
-function sbz_area_containers.teleport_to_room(player, id, room_size,room_spawn_pos , entry_point)
+function sbz_area_containers.teleport_to_room(player, id, room_size, room_spawn_pos, entry_point)
     local room = sbz_room_containers.room_areastore:get_area(id, true, false)
     if not room then return end
 
---     if there is no entry point set don't try to teleport to one
+    --     if there is no entry point set don't try to teleport to one
     if entry_point ~= nil then
         local entrypoints_in_room = core.find_nodes_in_area(room.min, room.max, entry_point)
         if #entrypoints_in_room > 0 then
@@ -280,7 +279,6 @@ function sbz_area_containers.exit_room(pos, player)
     player:set_pos(vector.add(pos, vector.new(0, 1, 0)))
 end
 
-
 function sbz_area_containers.room_exists(id)
     if not id then return false end
     if sbz_room_containers.room_areastore:get_area(id, false, false) == true then
@@ -294,7 +292,7 @@ function sbz_area_containers.get_room_size_by_id(id)
     if not id then return end
     local data = sbz_room_containers.room_areastore:get_area(id, true, false)
     if not data then return end
-    return vector.add(vector.subtract(data.max ,data.min), vector.new(1,1,1) )
+    return vector.add(vector.subtract(data.max, data.min), vector.new(1, 1, 1))
 end
 
 function sbz_area_containers.get_room_pos_by_id(id)
@@ -302,50 +300,39 @@ function sbz_area_containers.get_room_pos_by_id(id)
     return sbz_room_containers.room_areastore:get_area(id, true, false)
 end
 
-
-
 function sbz_area_containers.delete_room(id)
     if not id then return end
     local apos = sbz_area_containers.get_room_pos_by_id(id)
     if not apos then return end
     local container_ids = sbz_room_containers.player_container_ids or {}
 
-
     for player, ids in pairs(container_ids) do
         for i = 1, #ids do
-        if ids[i] == id then
-            table.remove(ids, i)
-            -- if list becomes empty and you want to delete the player key:
-            -- if #ids == 0 then container_ids[player] = nil end
-        end
+            if ids[i] == id then
+                table.remove(ids, i)
+                -- if list becomes empty and you want to delete the player key:
+                -- if #ids == 0 then container_ids[player] = nil end
+            end
         end
     end
     local pos1 = apos.min
     local pos2 = apos.max
 
-    local minp = vector.new(
-        math.min(pos1.x, pos2.x),
-        math.min(pos1.y, pos2.y),
-        math.min(pos1.z, pos2.z)
-    )
-    local maxp = vector.new(
-        math.max(pos1.x, pos2.x),
-        math.max(pos1.y, pos2.y),
-        math.max(pos1.z, pos2.z)
-    )
+    local minp = vector.new(math.min(pos1.x, pos2.x), math.min(pos1.y, pos2.y), math.min(pos1.z, pos2.z))
+    local maxp = vector.new(math.max(pos1.x, pos2.x), math.max(pos1.y, pos2.y), math.max(pos1.z, pos2.z))
 
     local vm = core.get_voxel_manip()
     local emin, emax = vm:read_from_map(minp, maxp)
-    local area = VoxelArea:new{MinEdge=emin, MaxEdge=emax}
+    local area = VoxelArea:new({ MinEdge = emin, MaxEdge = emax })
     local data = vm:get_data()
     local air_id = core.get_content_id("air")
 
     for z = minp.z, maxp.z do
         for y = minp.y, maxp.y do
-        for x = minp.x, maxp.x do
-            local vi = area:index(x, y, z)
-            data[vi] = air_id
-        end
+            for x = minp.x, maxp.x do
+                local vi = area:index(x, y, z)
+                data[vi] = air_id
+            end
         end
     end
 
@@ -354,7 +341,6 @@ function sbz_area_containers.delete_room(id)
 
     sbz_room_containers.room_areastore:remove_area(id)
     sbz_room_containers.player_container_ids = container_ids
-
 end
 
 ----=============----
@@ -480,7 +466,7 @@ core.register_node("sbz_area_containers:room_container", {
         local id = sbz_area_containers.new_room(placer:get_player_name(), data)
         if id ~= false then
             meta:set_int("linked", 1)
-            meta:set_string('infotext', 'Linked with room #' .. id)
+            meta:set_string("infotext", "Linked with room #" .. id)
             sbz_room_containers.room_container_links[id] = core.hash_node_position(pos)
             meta:set_int("id", id)
         else
@@ -548,10 +534,6 @@ core.register_node("sbz_area_containers:room_container", {
     end,
 })
 
-
-
-
-
 do -- Area Container Room Container recipe scope
     local Room_Container = "sbz_area_containers:room_container"
     local BS = "sbz_resources:black_sand"
@@ -592,42 +574,40 @@ mesecon.register_mvps_stopper("sbz_area_containers:room_exit")
 ----=================----
 
 core.register_on_player_receive_fields(function(player, formname, fields)
-	if formname ~= "sbz_area_containers:set_room_id" then
-		return
-	end
-	local name = player:get_player_name()
-	local pos = sbz_area_containers.player_container_formloc[name]
-	if not pos then return end
-	local meta = core.get_meta(pos)
-	for k, _ in pairs(fields) do
-		if string.sub(k, 1, 2) == "id" then
-			-- I spent too long trying to find a func to get reach distance. 16 nodes is probably ok
-			if vector.distance(player:get_pos(), pos) > 16 then
-				core.chat_send_player(name, "The room container is too far away")
-				-- Do not return, the player might send a quit event afterwards
-				goto continue
-			end
-			local id = string.sub(k, 3)
-			local owned_ids = sbz_area_containers.player_container_ids[name]
-			if not owned_ids then
-				core.chat_send_player(name, "You do not have any registered room IDs")
-				goto continue
-			end
-			for _, v in pairs(owned_ids) do
-				if v == tonumber(id) then
-					meta:set_int("id", v)
-					meta:set_string("infotext", "Linked with room #" .. id)
-					goto continue
-				end
-			end
-			core.chat_send_player(name, "You do not own the ID you are trying to set.")
-		elseif k == "quit" then
-			sbz_area_containers.player_container_formloc[name] = nil
-		end
-		::continue::
-	end
+    if formname ~= "sbz_area_containers:set_room_id" then return end
+    local name = player:get_player_name()
+    local pos = sbz_area_containers.player_container_formloc[name]
+    if not pos then return end
+    local meta = core.get_meta(pos)
+    for k, _ in pairs(fields) do
+        if string.sub(k, 1, 2) == "id" then
+            -- I spent too long trying to find a func to get reach distance. 16 nodes is probably ok
+            if vector.distance(player:get_pos(), pos) > 16 then
+                core.chat_send_player(name, "The room container is too far away")
+                -- Do not return, the player might send a quit event afterwards
+                goto continue
+            end
+            local id = string.sub(k, 3)
+            local owned_ids = sbz_area_containers.player_container_ids[name]
+            if not owned_ids then
+                core.chat_send_player(name, "You do not have any registered room IDs")
+                goto continue
+            end
+            for _, v in pairs(owned_ids) do
+                if v == tonumber(id) then
+                    meta:set_int("id", v)
+                    meta:set_string("infotext", "Linked with room #" .. id)
+                    goto continue
+                end
+            end
+            core.chat_send_player(name, "You do not own the ID you are trying to set.")
+        elseif k == "quit" then
+            sbz_area_containers.player_container_formloc[name] = nil
+        end
+        ::continue::
+    end
 end)
 
 core.register_on_leaveplayer(function(player)
-	sbz_area_containers.player_container_formloc[player:get_player_name()] = nil
+    sbz_area_containers.player_container_formloc[player:get_player_name()] = nil
 end)

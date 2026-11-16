@@ -190,7 +190,7 @@ describe("store comments in syntax tree", function()
         assert.same("record", record_def.typename)
         local expected_comments = {
             x = "-- this is a comment",
-            y = "-- another comment"
+            y = "-- another comment",
         }
         for field_name, _ in pairs(record_def.fields) do
             assert.same(expected_comments[field_name], record_def.field_comments[field_name][1][1].text)
@@ -214,7 +214,7 @@ describe("store comments in syntax tree", function()
         assert.same("record", record_def.typename)
         local expected_comments = {
             x = "-- this is a comment",
-            y = "-- another comment"
+            y = "-- another comment",
         }
         for field_name, _ in pairs(record_def.fields) do
             assert.same(expected_comments[field_name], record_def.field_comments[field_name][1][1].text)
@@ -248,7 +248,7 @@ describe("store comments in syntax tree", function()
         local expected_comments = {
             Bar = "-- this is a comment",
             Baz = "-- another comment",
-            Qux = "-- yet another comment"
+            Qux = "-- yet another comment",
         }
         for field_name, _ in pairs(record_def.fields) do
             assert.same(expected_comments[field_name], record_def.field_comments[field_name][1][1].text)
@@ -295,7 +295,7 @@ describe("store comments in syntax tree", function()
         local record_def = result.ast[1].value.newtype.def
         assert.same("record", record_def.typename)
         local expected_comments = {
-            ["bar"] = {"-- this is a comment", "-- another comment"}
+            ["bar"] = { "-- this is a comment", "-- another comment" },
         }
         for field_name, _ in pairs(record_def.fields) do
             local n = #record_def.field_comments[field_name]
@@ -327,7 +327,7 @@ describe("store comments in syntax tree", function()
         assert.same("interface", interface_def.typename)
         local expected_comments = {
             x = "-- this is a comment",
-            y = "-- another comment"
+            y = "-- another comment",
         }
         for field_name, _ in pairs(interface_def.fields) do
             assert.same(expected_comments[field_name], interface_def.field_comments[field_name][1][1].text)
@@ -351,7 +351,7 @@ describe("store comments in syntax tree", function()
         assert.same("interface", interface_def.typename)
         local expected_comments = {
             x = "-- this is a comment",
-            y = "-- another comment"
+            y = "-- another comment",
         }
         for field_name, _ in pairs(interface_def.fields) do
             assert.same(expected_comments[field_name], interface_def.field_comments[field_name][1][1].text)
@@ -385,7 +385,7 @@ describe("store comments in syntax tree", function()
         local expected_comments = {
             Bar = "-- this is a comment",
             Baz = "-- another comment",
-            Qux = "-- yet another comment"
+            Qux = "-- yet another comment",
         }
         for field_name, _ in pairs(interface_def.fields) do
             assert.same(expected_comments[field_name], interface_def.field_comments[field_name][1][1].text)
@@ -432,7 +432,7 @@ describe("store comments in syntax tree", function()
         local interface_def = result.ast[1].value.newtype.def
         assert.same("interface", interface_def.typename)
         local expected_comments = {
-            ["bar"] = {"-- this is a comment", "-- another comment"}
+            ["bar"] = { "-- this is a comment", "-- another comment" },
         }
         for field_name, _ in pairs(interface_def.fields) do
             local n = #interface_def.field_comments[field_name]
@@ -464,7 +464,7 @@ describe("store comments in syntax tree", function()
         assert.same("enum", enum_def.typename)
         local expected_comments = {
             ["A"] = "-- this is a comment",
-            ["B"] = "-- another comment"
+            ["B"] = "-- another comment",
         }
         for value_name, _ in pairs(enum_def.enumset) do
             assert.same(expected_comments[value_name], enum_def.value_comments[value_name][1].text)
@@ -487,7 +487,7 @@ describe("store comments in syntax tree", function()
         local record_def = result.ast[1].value.newtype.def
         assert.same("record", record_def.typename)
         local expected_comments = {
-            ["f"] = {nil, "--- it can be a boolean too", nil}
+            ["f"] = { nil, "--- it can be a boolean too", nil },
         }
         for field_name, _ in pairs(record_def.fields) do
             local n = #record_def.field_comments[field_name]
@@ -574,9 +574,15 @@ describe("store comments in syntax tree", function()
         assert.same("statements", result.ast.kind)
         assert.same("local_declaration", result.ast[1].kind)
         assert.same(1, #result.ast[1].comments)
-        assert.same("--[=[\n                this is a long comment\n                that spans multiple lines\n            ]=]", result.ast[1].comments[1].text)
+        assert.same(
+            "--[=[\n                this is a long comment\n                that spans multiple lines\n            ]=]",
+            result.ast[1].comments[1].text
+        )
         assert.same(1, #result.ast.unattached_comments)
-        assert.same("--[=[\n                this is another long comment\n                that spans multiple lines\n            ]=]", result.ast.unattached_comments[1].text)
+        assert.same(
+            "--[=[\n                this is another long comment\n                that spans multiple lines\n            ]=]",
+            result.ast.unattached_comments[1].text
+        )
     end)
     it("only attaches at most one long comment", function()
         local result = tl.check_string([[
@@ -595,9 +601,15 @@ describe("store comments in syntax tree", function()
         assert.same("statements", result.ast.kind)
         assert.same("local_declaration", result.ast[1].kind)
         assert.same(1, #result.ast[1].comments)
-        assert.same("--[=[\n                this is another long comment\n                that spans multiple lines\n            ]=]", result.ast[1].comments[1].text)
+        assert.same(
+            "--[=[\n                this is another long comment\n                that spans multiple lines\n            ]=]",
+            result.ast[1].comments[1].text
+        )
         assert.same(1, #result.ast.unattached_comments)
-        assert.same("--[=[\n                this is a long comment\n                that spans multiple lines\n            ]=]", result.ast.unattached_comments[1].text)
+        assert.same(
+            "--[=[\n                this is a long comment\n                that spans multiple lines\n            ]=]",
+            result.ast.unattached_comments[1].text
+        )
     end)
     it("does not mix different comment types", function()
         local result = tl.check_string([[

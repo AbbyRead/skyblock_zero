@@ -191,8 +191,12 @@ local function cancel_meteorite(pos, meta, param2)
     local entities = core.get_objects_inside_radius(center_pos, 1)
     for k, v in pairs(entities) do
         local luaentity = v:get_luaentity() --[[@as sbz.EmergingMeteorite?]]
-        if luaentity and luaentity.name == "sbz_meteorites:emerging_meteorite" and luaentity.origin
-            and core.hash_node_position(luaentity.origin) == core.hash_node_position(pos) then
+        if
+            luaentity
+            and luaentity.name == "sbz_meteorites:emerging_meteorite"
+            and luaentity.origin
+            and core.hash_node_position(luaentity.origin) == core.hash_node_position(pos)
+        then
             v:remove()
             break
         end
@@ -215,8 +219,12 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
             local entities = core.get_objects_inside_radius(old_center, 1)
             for k, v in pairs(entities) do
                 local le = v:get_luaentity() --[[@as sbz.EmergingMeteorite?]]
-                if le and le.name == "sbz_meteorites:emerging_meteorite" and le.origin
-                    and core.hash_node_position(le.origin) == core.hash_node_position(pos) then
+                if
+                    le
+                    and le.name == "sbz_meteorites:emerging_meteorite"
+                    and le.origin
+                    and core.hash_node_position(le.origin) == core.hash_node_position(pos)
+                then
                     v:remove()
                     break
                 end
@@ -246,8 +254,12 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
             local entities = core.get_objects_inside_radius(pos, 10)
             for k, v in pairs(entities) do
                 local le = v:get_luaentity() --[[@as sbz.EmergingMeteorite?]]
-                if le and le.name == "sbz_meteorites:emerging_meteorite" and le.origin
-                    and core.hash_node_position(le.origin) == core.hash_node_position(pos) then
+                if
+                    le
+                    and le.name == "sbz_meteorites:emerging_meteorite"
+                    and le.origin
+                    and core.hash_node_position(le.origin) == core.hash_node_position(pos)
+                then
                     v:remove()
                     break
                 end
@@ -433,15 +445,10 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
                 meta:set_string("counts", core.serialize(c))
             end
         else
-            if fields.discard then
-                cancel_meteorite(pos, meta, core.get_node(pos).param2)
-            end
+            if fields.discard then cancel_meteorite(pos, meta, core.get_node(pos).param2) end
         end
 
-        meta:set_string(
-            "formspec",
-            get_meteorite_maker_formspec(pos, meta, get_counts(meta))
-        )
+        meta:set_string("formspec", get_meteorite_maker_formspec(pos, meta, get_counts(meta)))
     end,
     output_inv = "main",
     input_inv = "main",

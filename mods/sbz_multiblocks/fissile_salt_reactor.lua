@@ -22,7 +22,7 @@ local SMELTER_OUTPUT_STORAGE = 100
 local SMELTER_RECIPE_INPUTS = {
     "sbz_chem:lithium_block",
     "sbz_chem:thorium_block",
-    "sbz_chem:fluorite_salt_crystal"
+    "sbz_chem:fluorite_salt_crystal",
 }
 local SMELTER_RECIPE_OUTPUT_COUNT = 9
 
@@ -451,16 +451,9 @@ sbz_api.register_machine(
             local controller_pos = vector.from_string(meta:get_string("controller_pos"))
             local controller_node
             if controller_pos then controller_node = sbz_api.get_node_force(controller_pos) end
-            if
-                controller_pos
-                and controller_node
-                and (controller_node or {}).name == SMELTER_CONTROLLER
-            then
+            if controller_pos and controller_node and (controller_node or {}).name == SMELTER_CONTROLLER then
                 if supply < demand + SMELTER_POWER_PER_OPERATION then
-                    meta:set_string(
-                        "infotext",
-                        S("Not enough power, needs: @1Cj", SMELTER_POWER_PER_OPERATION)
-                    )
+                    meta:set_string("infotext", S("Not enough power, needs: @1Cj", SMELTER_POWER_PER_OPERATION))
                     return 0
                 end
 
@@ -473,10 +466,7 @@ sbz_api.register_machine(
                     return 0
                 end
 
-                meta:set_string(
-                    "infotext",
-                    S("Smelting, consuming @1Cj", SMELTER_POWER_PER_OPERATION)
-                )
+                meta:set_string("infotext", S("Smelting, consuming @1Cj", SMELTER_POWER_PER_OPERATION))
                 return SMELTER_POWER_PER_OPERATION
             end
 
@@ -708,10 +698,7 @@ core.register_node(
 
             set_reactor_core_active(pos, true)
             meta:set_int("last_active", os.time())
-            meta:set_string(
-                "infotext",
-                S("Running, generating @1Cj per tick.", REACTOR_POWER_OUTPUT)
-            )
+            meta:set_string("infotext", S("Running, generating @1Cj per tick.", REACTOR_POWER_OUTPUT))
             refresh_reactor_formspec(pos)
             return REACTOR_POWER_OUTPUT
         end,
@@ -863,10 +850,7 @@ core.register_node(
             if slot.count <= 0 then
                 meta:set_string("infotext", S("Waiting for Lithium-Thorium Tetrafluoride (LiThF₄)."))
             else
-                meta:set_string(
-                    "infotext",
-                    ("Fissile salt: %s/%s"):format(slot.count, lqinv.max_count_in_each_stack)
-                )
+                meta:set_string("infotext", ("Fissile salt: %s/%s"):format(slot.count, lqinv.max_count_in_each_stack))
             end
             meta:set_string("formspec", sbz_api.liquid_storage_fs(slot.count, lqinv.max_count_in_each_stack))
 
@@ -910,20 +894,13 @@ sbz_api.register_generator(
             local controller_pos = vector.from_string(meta:get_string("controller_pos"))
             local controller_node
             if controller_pos then controller_node = sbz_api.get_node_force(controller_pos) end
-            if
-                controller_pos
-                and controller_node
-                and (controller_node or {}).name == REACTOR_CONTROLLER
-            then
+            if controller_pos and controller_node and (controller_node or {}).name == REACTOR_CONTROLLER then
                 local power, no_retry = core.registered_nodes[controller_node.name].generate_power(
                     controller_pos,
                     core.get_meta(controller_pos)
                 )
                 if power > 0 then
-                    meta:set_string(
-                        "infotext",
-                        S("Generating @1Cj per tick, using fissile salt.", power)
-                    )
+                    meta:set_string("infotext", S("Generating @1Cj per tick, using fissile salt.", power))
                 else
                     meta:set_string("infotext", S("Waiting for fissile salt."))
                 end

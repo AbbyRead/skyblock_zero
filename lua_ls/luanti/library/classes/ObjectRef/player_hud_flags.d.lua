@@ -97,7 +97,6 @@ Client's permission to view chat on the HUD. Does not affect the console.
 ]]
 ---@field chat boolean
 
-
 -- ---------------------------- PlayerRef methods --------------------------- --
 
 ---@class PlayerRef

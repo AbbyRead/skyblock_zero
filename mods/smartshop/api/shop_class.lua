@@ -143,7 +143,9 @@ end
 ---@return string[] itemstrings
 function shop_class:get_refund()
     local refund = self.meta:get("refund")
-    return (refund and parse_json(refund) --[[@as string[]?]]) or {}
+    return (
+        refund and parse_json(refund) --[[@as string[]?]]
+    ) or {}
 end
 
 function shop_class:has_refund()

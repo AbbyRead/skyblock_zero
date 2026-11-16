@@ -8,7 +8,7 @@ local SLIDER_THUMB_DIVISOR = 20 -- Thumb spans 1/20 of the range
 -- Lite mode has the inventory's fixed window size, and only the preview may scroll, so the
 -- rest is laid out tighter. The description takes whatever height is left, from `desc_h` up.
 -- =========================================================================
--- WORKAROUND (Flow Mono-Font Width): Explicit width floors (list_w) because 
+-- WORKAROUND (Flow Mono-Font Width): Explicit width floors (list_w) because
 -- Flow underestimates button text width when using monospace fonts.
 -- REMOVE AFTER: Flow library update supporting automatic mono-font sizing.
 -- =========================================================================
@@ -90,7 +90,7 @@ end
 ---@return table widget
 local function theme_button(name, selected, pal)
     local theme_def = sbz_ui.theme_data[name]
-    return gui.Button{
+    return gui.Button({
         label = theme_def.name or name,
         style = selected and { bgcolor = pal.neutral_green } or nil,
         on_event = sbz_ui.clicking(function(p, c)
@@ -100,7 +100,7 @@ local function theme_button(name, selected, pal)
             apply_theme(p)
             return true
         end),
-    }
+    })
 end
 
 ---Widget used for a setting: its `widget` property when it fits, else by type.
@@ -123,24 +123,24 @@ local function config_widget(name, setting_def, value)
     local kind = widget_kind(setting_def)
 
     if kind == "checkbox" then
-        return gui.Checkbox{
+        return gui.Checkbox({
             name = widget_name,
             label = setting_def.description,
             selected = value,
             on_event = sbz_ui.clicking(apply_config),
-        }
+        })
     end
 
     if kind == "slider" then
         local min_val, max_val = assert(setting_def.min), assert(setting_def.max)
         local current = value or setting_def.default or min_val
-        return gui.VBox{
+        return gui.VBox({
             spacing = 0.1,
-            gui.Label{ label = setting_def.description },
-            gui.HBox{
+            gui.Label({ label = setting_def.description }),
+            gui.HBox({
                 spacing = 0.2,
-                gui.Label{ label = tostring(current), min_w = SLIDER_VALUE_W },
-                gui.ScrollbarOptions{
+                gui.Label({ label = tostring(current), min_w = SLIDER_VALUE_W }),
+                gui.ScrollbarOptions({
                     opts = {
                         min = min_val,
                         max = max_val,
@@ -148,8 +148,8 @@ local function config_widget(name, setting_def, value)
                         largestep = 10,
                         thumbsize = math.max(1, math.ceil((max_val - min_val) / SLIDER_THUMB_DIVISOR)),
                     },
-                },
-                gui.Scrollbar{
+                }),
+                gui.Scrollbar({
                     name = widget_name,
                     orientation = "horizontal",
                     w = 1,
@@ -157,18 +157,18 @@ local function config_widget(name, setting_def, value)
                     expand = true,
                     value = current,
                     on_event = apply_config,
-                },
-            },
-        }
+                }),
+            }),
+        })
     end
 
-    return gui.Field{
+    return gui.Field({
         name = widget_name,
         label = setting_def.description,
         default = value == nil and "" or tostring(value),
         enter_after_edit = true,
         on_key_enter = apply_config,
-    }
+    })
 end
 
 ---Themes screen: fixed-width theme list on the left; on the right the config panel,
@@ -185,7 +185,7 @@ local function build_themes_screen(player, ctx)
     local m = sbz_ui.get_style(player).is_lite_mode and COMPACT or NORMAL
 
     -- The description is expanded and bottom-aligned, so it takes the slack under the buttons
-    local list = gui.VBox{ spacing = m.spacing, min_w = m.list_w, gui.Label{ label = S("Themes") } }
+    local list = gui.VBox({ spacing = m.spacing, min_w = m.list_w, gui.Label({ label = S("Themes") }) })
     for _, name in ipairs(sbz_ui.theme_order) do
         list[#list + 1] = theme_button(name, name == selected_name, pal)
     end
@@ -195,10 +195,10 @@ local function build_themes_screen(player, ctx)
         "<global valign=bottom halign=left>%s"
     )
 
-    local config = gui.VBox{ spacing = m.spacing, gui.Label{ label = S("Theme configuration") } }
+    local config = gui.VBox({ spacing = m.spacing, gui.Label({ label = S("Theme configuration") }) })
     local settings = selected_theme.settings
     if not settings then
-        config[#config + 1] = gui.Label{ label = S("This theme cannot be configured") }
+        config[#config + 1] = gui.Label({ label = S("This theme cannot be configured") })
     else
         -- Sorted so the widget order is deterministic
         local ordered = {}
@@ -210,26 +210,26 @@ local function build_themes_screen(player, ctx)
             config[#config + 1] = config_widget(key, settings[key], player_defaults[key])
         end
 
-        config[#config + 1] = gui.Button{
+        config[#config + 1] = gui.Button({
             label = S("Reset to defaults"),
             align_h = "left",
             on_event = sbz_ui.clicking(reset_config),
-        }
+        })
     end
 
     -- Rebuilt with the form, so the preview follows every theme and config change
     local preview = sbz_ui.panel(player, sbz_ui.theme_preview(player, ctx))
     preview.expand = true
 
-    return gui.HBox{
+    return gui.HBox({
         spacing = sbz_ui.metrics.column_gap,
         sbz_ui.panel(player, list),
-        gui.VBox{
+        gui.VBox({
             expand = true,
             sbz_ui.panel(player, config),
             preview,
-        },
-    }
+        }),
+    })
 end
 
 -- Inserted at the front, so Themes is the first tab (and the default one)

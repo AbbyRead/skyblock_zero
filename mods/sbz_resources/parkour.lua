@@ -63,7 +63,7 @@ core.register_node(
         sounds = sbz_audio.matter(),
         info_extra = S("You should punch it, and place some close to each other."),
         paramtype2 = "color",
-        groups = { matter = 1 , bouncy = 90},
+        groups = { matter = 1, bouncy = 90 },
         tiles = { "emittrium_block_bouncy.png" },
     })
 )
@@ -75,8 +75,14 @@ do -- Emittrium Block recipe scope
         output = Emittrium_Block,
         type = "shapeless",
         recipe = {
-            RE, RE, RE, RE,
-            RE, RE, RE, RE,
+            RE,
+            RE,
+            RE,
+            RE,
+            RE,
+            RE,
+            RE,
+            RE,
         },
     })
 end

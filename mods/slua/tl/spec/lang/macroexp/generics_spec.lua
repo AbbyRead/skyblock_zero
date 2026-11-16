@@ -1,7 +1,10 @@
 local util = require("spec.util")
 
 describe("macroexp with generics", function()
-   it("can resolve type arguments", util.gen([[
+    it(
+        "can resolve type arguments",
+        util.gen(
+            [[
       local interface Component
          name: string
       end
@@ -38,7 +41,8 @@ describe("macroexp with generics", function()
       local sprockets = a:getColumn(Sprocket)
       print(widgets[1].color)
       print(sprockets[1].size)
-   ]], [[
+   ]],
+            [[
 
 
 
@@ -75,5 +79,7 @@ describe("macroexp with generics", function()
       local sprockets = a.columns[Sprocket]
       print(widgets[1].color)
       print(sprockets[1].size)
-   ]]))
+   ]]
+        )
+    )
 end)

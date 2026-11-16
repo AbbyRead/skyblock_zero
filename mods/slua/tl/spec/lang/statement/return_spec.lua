@@ -2,22 +2,38 @@ local tl = require("teal.api.v2")
 local util = require("spec.util")
 
 describe("return", function()
-   describe("arity", function()
-      it("with too many directly", util.strict_check_type_error([[
+    describe("arity", function()
+        it(
+            "with too many directly",
+            util.strict_check_type_error(
+                [[
          local function foo(): number, string
             return 1, "hello", "wat"
          end
-      ]], {
-         { msg = "excess return values" }
-      }, {}))
+      ]],
+                {
+                    { msg = "excess return values" },
+                },
+                {}
+            )
+        )
 
-      it("with too few directly", util.strict_and_lax_check([[
+        it(
+            "with too few directly",
+            util.strict_and_lax_check(
+                [[
          local function foo(): number, string
             return 1
          end
-      ]], {}))
+      ]],
+                {}
+            )
+        )
 
-      it("with too many indirectly", util.strict_check_type_error([[
+        it(
+            "with too many indirectly",
+            util.strict_check_type_error(
+                [[
          local function bar(): number, string, string
             return 1, "hello", "wat"
          end
@@ -25,11 +41,18 @@ describe("return", function()
          local function foo(): number, string
             return bar()
          end
-      ]], {
-         { msg = "excess return values" }
-      }, {}))
+      ]],
+                {
+                    { msg = "excess return values" },
+                },
+                {}
+            )
+        )
 
-      it("with too few indirectly", util.strict_and_lax_check([[
+        it(
+            "with too few indirectly",
+            util.strict_and_lax_check(
+                [[
          local function bar(): number
             return 1
          end
@@ -37,26 +60,40 @@ describe("return", function()
          local function foo(): number, string
             return bar()
          end
-      ]], {}))
+      ]],
+                {}
+            )
+        )
 
-      it("with zero (regression test for #741)", util.check([[
+        it(
+            "with zero (regression test for #741)",
+            util.check([[
          local function bar() end
 
          local function foo()
             return bar()
          end
-      ]]))
-   end)
+      ]])
+        )
+    end)
 
-   describe("type checking", function()
-      it("checks all returns of a call with proper locations", util.check_type_error([[
+    describe("type checking", function()
+        it(
+            "checks all returns of a call with proper locations",
+            util.check_type_error(
+                [[
          local function foo1(): (boolean, any) return coroutine.resume(nil) end
          local function foo2(): (boolean, string) return coroutine.resume(nil) end
-      ]], {
-         { y = 2, x = 58, msg = "in return value: got <any type>, expected string" }
-      }))
+      ]],
+                {
+                    { y = 2, x = 58, msg = "in return value: got <any type>, expected string" },
+                }
+            )
+        )
 
-      it("expands tuples but not nominals (regression test for #249)", util.check([[
+        it(
+            "expands tuples but not nominals (regression test for #249)",
+            util.check([[
          local type A = number
          local type B = record
            h: unionAorB
@@ -71,9 +108,12 @@ describe("return", function()
              assert(false, 'head of A; ' .. n as A)
            end
          end
-      ]]))
+      ]])
+        )
 
-      it("flow expected type into return expressions (regression test for #553)", util.check([[
+        it(
+            "flow expected type into return expressions (regression test for #553)",
+            util.check([[
          local enum Type
             "add"
             "change"
@@ -85,53 +125,63 @@ describe("return", function()
                    b == 0 and "add"    or
                               "change"
          end
-      ]]))
-   end)
+      ]])
+        )
+    end)
 
-   describe("module is inferred", function()
-      it("from first use (#334)", util.check([[
+    describe("module is inferred", function()
+        it(
+            "from first use (#334)",
+            util.check([[
          if math.random(2) then
             return "hello"
          else
             return "world"
          end
-      ]]))
+      ]])
+        )
 
-      it("detects mismatches (#334)", util.check_type_error([[
+        it(
+            "detects mismatches (#334)",
+            util.check_type_error(
+                [[
          if math.random(2) then
             return "hello"
          else
             return 123
          end
-      ]], {
-         { msg = "in return value (inferred at foo.tl:2:13): got integer, expected string" }
-      }))
+      ]],
+                {
+                    { msg = "in return value (inferred at foo.tl:2:13): got integer, expected string" },
+                }
+            )
+        )
 
-      it("when exporting userdata record", function ()
-         util.mock_io(finally, {
-            ["mod.tl"] = [[
+        it("when exporting userdata record", function()
+            util.mock_io(finally, {
+                ["mod.tl"] = [[
                local record R
                   userdata
                end
                local r: R
                return r
             ]],
-            ["foo.tl"] = [[
+                ["foo.tl"] = [[
                local r = require("mod")
                return r
             ]],
-         })
+            })
 
-         local result, err = tl.check_file("foo.tl")
+            local result, err = tl.check_file("foo.tl")
 
-         assert.same(nil, err)
-         assert.same({}, result.syntax_errors)
-         assert.same({}, result.type_errors)
-      end)
+            assert.same(nil, err)
+            assert.same({}, result.syntax_errors)
+            assert.same({}, result.type_errors)
+        end)
 
-      it("when exporting type alias (regression test for #586)", function ()
-         util.mock_io(finally, {
-            ["mod.tl"] = [[
+        it("when exporting type alias (regression test for #586)", function()
+            util.mock_io(finally, {
+                ["mod.tl"] = [[
                local record R
                   n: number
                end
@@ -141,35 +191,35 @@ describe("return", function()
                local inst: Mod
                return inst
             ]],
-            ["merged.tl"] = [[
+                ["merged.tl"] = [[
                local mod = require("mod")
                return {
                   mod = mod
                }
             ]],
-            ["foo.tl"] = [[
+                ["foo.tl"] = [[
                local merged = require("merged")
                local t: merged.mod.T
                print(t.n)
             ]],
-         })
+            })
 
-         local result, err = tl.check_file("foo.tl")
+            local result, err = tl.check_file("foo.tl")
 
-         assert.same(nil, err)
-         assert.same({}, result.syntax_errors)
-         assert.same({}, result.type_errors)
-      end)
+            assert.same(nil, err)
+            assert.same({}, result.syntax_errors)
+            assert.same({}, result.type_errors)
+        end)
 
-      it("when exporting a generic (regression test for #804)", function ()
-         util.mock_io(finally, {
-            ["foo.tl"] = [[
+        it("when exporting a generic (regression test for #804)", function()
+            util.mock_io(finally, {
+                ["foo.tl"] = [[
                local record Foo<T>
                   bar: T
                end
                return Foo
             ]],
-            ["main.tl"] = [[
+                ["main.tl"] = [[
                local Foo = require("foo")
 
                local foo: Foo<integer>
@@ -180,25 +230,25 @@ describe("return", function()
 
                print(string.format("bar: %d", foo.bar + 1))
             ]],
-         })
+            })
 
-         local result, err = tl.check_file("main.tl")
+            local result, err = tl.check_file("main.tl")
 
-         assert.same(nil, err)
-         assert.same({}, result.syntax_errors)
-         assert.same({}, result.type_errors)
-      end)
+            assert.same(nil, err)
+            assert.same({}, result.syntax_errors)
+            assert.same({}, result.type_errors)
+        end)
 
-      it("when exporting a typealias (variation on regression test for #804)", function ()
-         util.mock_io(finally, {
-            ["foo.tl"] = [[
+        it("when exporting a typealias (variation on regression test for #804)", function()
+            util.mock_io(finally, {
+                ["foo.tl"] = [[
                local record Foo<T>
                   bar: T
                end
                local type FooInteger = Foo<integer>
                return FooInteger
             ]],
-            ["main.tl"] = [[
+                ["main.tl"] = [[
                local Foo = require("foo")
 
                local foo: Foo
@@ -209,24 +259,24 @@ describe("return", function()
 
                print(string.format("bar: %d", foo.bar + 1))
             ]],
-         })
+            })
 
-         local result, err = tl.check_file("main.tl")
+            local result, err = tl.check_file("main.tl")
 
-         assert.same(nil, err)
-         assert.same({}, result.syntax_errors)
-         assert.same({}, result.type_errors)
-      end)
+            assert.same(nil, err)
+            assert.same({}, result.syntax_errors)
+            assert.same({}, result.type_errors)
+        end)
 
-      it("when exporting a non-generic (variation on regression test for #804)", function ()
-         util.mock_io(finally, {
-            ["foo.tl"] = [[
+        it("when exporting a non-generic (variation on regression test for #804)", function()
+            util.mock_io(finally, {
+                ["foo.tl"] = [[
                local record Foo
                   bar: integer
                end
                return Foo
             ]],
-            ["main.tl"] = [[
+                ["main.tl"] = [[
                local Foo = require("foo")
 
                local foo: Foo
@@ -237,19 +287,19 @@ describe("return", function()
 
                print(string.format("bar: %d", foo.bar + 1))
             ]],
-         })
+            })
 
-         local result, err = tl.check_file("main.tl")
+            local result, err = tl.check_file("main.tl")
 
-         assert.same(nil, err)
-         assert.same({}, result.syntax_errors)
-         assert.same({}, result.type_errors)
-      end)
-   end)
+            assert.same(nil, err)
+            assert.same({}, result.syntax_errors)
+            assert.same({}, result.type_errors)
+        end)
+    end)
 
-   it("when exporting type alias through multiple levels", function ()
-      util.mock_io(finally, {
-         ["mod.tl"] = [[
+    it("when exporting type alias through multiple levels", function()
+        util.mock_io(finally, {
+            ["mod.tl"] = [[
             local record R
                n: number
             end
@@ -260,27 +310,30 @@ describe("return", function()
             local inst: Mod
             return inst
          ]],
-         ["merged.tl"] = [[
+            ["merged.tl"] = [[
             local mod = require("mod")
             return {
                mod = mod
             }
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local merged = require("merged")
             local t: merged.mod.T
             print(t.n)
          ]],
-      })
+        })
 
-      local result, err = tl.check_file("foo.tl")
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same(nil, err)
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same(nil, err)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("does not crash when a return type inference causes an error", util.check_type_error([[
+    it(
+        "does not crash when a return type inference causes an error",
+        util.check_type_error(
+            [[
       local type A = record
       end
 
@@ -293,10 +346,12 @@ describe("return", function()
       local function fail(): A | B
          return f()
       end
-   ]], {
-      -- the duplicated error is not ideal, but it's harmless, and better than a crash
-      { y = 10, msg = "cannot discriminate a union between multiple table types" },
-      { y = 11, msg = "cannot discriminate a union between multiple table types" },
-   }))
-
+   ]],
+            {
+                -- the duplicated error is not ideal, but it's harmless, and better than a crash
+                { y = 10, msg = "cannot discriminate a union between multiple table types" },
+                { y = 11, msg = "cannot discriminate a union between multiple table types" },
+            }
+        )
+    )
 end)

@@ -10,9 +10,7 @@ local function get_next_event_id()
         local current = core.ipc_get(COUNTER_KEY)
         local next_id = (current or 0) + 1
 
-        if core.ipc_cas(COUNTER_KEY, current, next_id) then
-            return next_id
-        end
+        if core.ipc_cas(COUNTER_KEY, current, next_id) then return next_id end
     end
 end
 

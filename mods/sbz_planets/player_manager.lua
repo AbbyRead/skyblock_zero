@@ -15,10 +15,8 @@ core.register_globalstep(function(dtime)
 
             local _, planet = next(planets)
             if planet then -- Translates to: If the amount of planets that the player is inside of isn't zero
-                local data = assert(
-                    core.deserialize(planet.data) --[[@as sbz_planets.Data?]],
-                    "Something went horribly wrong"
-                )
+                local data =
+                    assert(core.deserialize(planet.data) --[[@as sbz_planets.Data?]], "Something went horribly wrong")
                 local type = data[1]
                 local type_def = sbz_api.planets.types[type]
                 if type_def.light and not sbz_api.forced_light[v:get_player_name()] then
@@ -31,7 +29,9 @@ core.register_globalstep(function(dtime)
                     unlock_achievement(v:get_player_name(), "qid_secret_anticolorium_planets")
                 end
             else
-                if not sbz_api.forced_light[v:get_player_name()] then player_monoids.light:del_change(v, "sbz_planets:light") end
+                if not sbz_api.forced_light[v:get_player_name()] then
+                    player_monoids.light:del_change(v, "sbz_planets:light")
+                end
                 player_monoids.saturation:del_change(v, "sbz_planets:saturation")
             end
         end

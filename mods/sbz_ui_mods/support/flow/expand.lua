@@ -1,5 +1,4 @@
-local DEFAULT_SPACING, LABEL_HEIGHT, apply_padding, get_and_fill_in_sizes,
-    invisible_elems, modpath = ...
+local DEFAULT_SPACING, LABEL_HEIGHT, apply_padding, get_and_fill_in_sizes, invisible_elems, modpath = ...
 local align_types = {}
 
 function align_types.fill(node, x, w, extra_space)
@@ -20,29 +19,32 @@ function align_types.fill(node, x, w, extra_space)
         node[1] = {
             type = "style",
             -- MT 5.1.0 only supports one style selector
-            selectors = {"_#"},
+            selectors = { "_#" },
 
             -- bgimg_pressed is included for 5.1.0 support
             -- bgimg_hovered is unnecessary as it was added in 5.2.0 (which
             -- also adds support for :hovered and :pressed)
-            props = {bgimg = "", bgimg_pressed = ""},
+            props = { bgimg = "", bgimg_pressed = "" },
         }
 
         -- Use the newer pressed selector as well in case the deprecated one is
         -- removed
         node[2] = {
             type = "style",
-            selectors = {"_#:hovered", "_#:pressed"},
-            props = {bgimg = ""},
+            selectors = { "_#:hovered", "_#:pressed" },
+            props = { bgimg = "" },
         }
 
         node[3] = {
             type = "image_button",
             texture_name = "blank.png",
             drawborder = false,
-            x = 0, y = 0,
-            w = node.w + extra_space, h = node.h,
-            name = "_#", label = node.label,
+            x = 0,
+            y = 0,
+            w = node.w + extra_space,
+            h = node.h,
+            name = "_#",
+            label = node.label,
             style = node.style,
         }
 
@@ -51,9 +53,12 @@ function align_types.fill(node, x, w, extra_space)
             type = "image_button",
             texture_name = "blank.png",
             drawborder = false,
-            x = 0, y = 0,
-            w = node.w + extra_space, h = node.h,
-            name = "_#", label = "",
+            x = 0,
+            y = 0,
+            w = node.w + extra_space,
+            h = node.h,
+            name = "_#",
+            label = "",
         }
 
         node.y = node.y - (node._flow_font_height or LABEL_HEIGHT) / 2
@@ -66,9 +71,13 @@ function align_types.fill(node, x, w, extra_space)
     if node[w] then
         node[w] = node[w] + extra_space
     else
-        core.log("warning", "[flow] Unknown element: \"" ..
-            tostring(node.type) .. "\". Please make sure that flow is " ..
-            "up-to-date and the element has a size set (if required).")
+        core.log(
+            "warning",
+            '[flow] Unknown element: "'
+                .. tostring(node.type)
+                .. '". Please make sure that flow is '
+                .. "up-to-date and the element has a size set (if required)."
+        )
         node[w] = extra_space
     end
 end
@@ -100,15 +109,15 @@ align_types.center = align_types.center
 
 -- Try to guess at what the best expansion setting is
 local auto_align_center = {
-    image = true, animated_image = true, model = true, item_image_button = true
+    image = true,
+    animated_image = true,
+    model = true,
+    item_image_button = true,
 }
 function align_types.auto(node, x, w, extra_space, cross)
-    if auto_align_center[node.type] then
-        return align_types.center(node, x, w, extra_space)
-    end
+    if auto_align_center[node.type] then return align_types.center(node, x, w, extra_space) end
 
-    if x == "y" or (node.type ~= "label" and node.type ~= "checkbox") or
-            (node.expand and not cross) then
+    if x == "y" or (node.type ~= "label" and node.type ~= "checkbox") or (node.expand and not cross) then
         return align_types.fill(node, x, w, extra_space)
     end
 end
@@ -121,8 +130,7 @@ local function expand(box)
         x, w, align_h, y, h, align_v = "x", "w", "align_h", "y", "h", "align_v"
     elseif box_type == "vbox" then
         x, w, align_h, y, h, align_v = "y", "h", "align_v", "x", "w", "align_h"
-    elseif box_type == "stack" or
-            (box_type == "padding" and box[1].expand) then
+    elseif box_type == "stack" or (box_type == "padding" and box[1].expand) then
         box.type = "container"
         box._enable_bgimg_hack = true
         for _, node in ipairs(box) do
@@ -132,18 +140,19 @@ local function expand(box)
                     width, height = get_and_fill_in_sizes(node)
                 end
                 local padding_x2 = (node.padding or 0) * 2
-                align_types[node.align_h or "auto"](node, "x", "w", box.w -
-                    width - padding_x2)
-                align_types[node.align_v or "auto"](node, "y", "h", box.h -
-                    height - padding_x2 - (node._padding_top or 0))
+                align_types[node.align_h or "auto"](node, "x", "w", box.w - width - padding_x2)
+                align_types[node.align_v or "auto"](
+                    node,
+                    "y",
+                    "h",
+                    box.h - height - padding_x2 - (node._padding_top or 0)
+                )
             end
         end
         return expand_child_boxes(box)
     elseif box_type == "container" or box_type == "scroll_container" then
         for _, node in ipairs(box) do
-            if node.x == 0 and node.expand and box.w then
-                node.w = box.w
-            end
+            if node.x == 0 and node.expand and box.w then node.w = box.w end
             expand(node)
             handle_popovers(box, node)
         end
@@ -178,8 +187,7 @@ local function expand(box)
                     width, height = height, width
                 end
             end
-            free_space = free_space - width - (node.padding or 0) * 2 -
-                (y == "x" and node._padding_top or 0)
+            free_space = free_space - width - (node.padding or 0) * 2 - (y == "x" and node._padding_top or 0)
 
             if node.expand then
                 expandable[node] = i
@@ -191,11 +199,14 @@ local function expand(box)
 
             -- Nodes are expanded in the other direction no matter what their
             -- expand setting is
-            if box_h > height or (node.type == "label" and
-                    align_v == "align_h") then
-                align_types[node[align_v] or "auto"](node, y, h,
-                    box_h - height - (node.padding or 0) * 2 -
-                    (y == "y" and node._padding_top or 0), true)
+            if box_h > height or (node.type == "label" and align_v == "align_h") then
+                align_types[node[align_v] or "auto"](
+                    node,
+                    y,
+                    h,
+                    box_h - height - (node.padding or 0) * 2 - (y == "y" and node._padding_top or 0),
+                    true
+                )
             end
         end
     end
@@ -208,18 +219,14 @@ local function expand(box)
 
             -- Shift other elements along
             for j = node_idx + 1, #box do
-                if box[j][x] then
-                    box[j][x] = box[j][x] + extra_space
-                end
+                if box[j][x] then box[j][x] = box[j][x] + extra_space end
             end
         end
     elseif align_h == "align_h" then
         -- Use the image_button hack on labels regardless of the amount of free
         -- space if this is in a horizontal box.
         for node in pairs(expandable) do
-            if node.type == "label" then
-                align_types[node.align_h or "auto"](node, "x", "w", 0)
-            end
+            if node.type == "label" then align_types[node.align_h or "auto"](node, "x", "w", 0) end
         end
     end
 
@@ -243,8 +250,6 @@ function expand_child_boxes(box)
     end
 end
 
-handle_popovers = assert(loadfile(modpath .. "/popover.lua"))(
-    align_types, apply_padding, get_and_fill_in_sizes, expand
-)
+handle_popovers = assert(loadfile(modpath .. "/popover.lua"))(align_types, apply_padding, get_and_fill_in_sizes, expand)
 
 return expand

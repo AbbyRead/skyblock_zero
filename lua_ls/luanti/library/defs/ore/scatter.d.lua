@@ -2,7 +2,6 @@
 
 -- luanti/doc/lua_api.md: Ores
 
-
 -- ------------------------ OreDef.scatter.__partial ------------------------ --
 
 ---@class _.OreDef.scatter.__partial
@@ -28,7 +27,6 @@ nodes are coal ore.
 ---@field clust_size int?
 
 -- ----------------------------- OreDef.scatter ----------------------------- --
-
 
 --[[
 Scatter ore with a uniform distribution: randomly chooses a location and

@@ -66,8 +66,8 @@ local function assemble_network_coroutine(start_pos)
     local batch_size = 16384
 
     local h_origin = h(start_pos)
-    local seen = {[h_origin] = true}
-    local members = {h_origin}
+    local seen = { [h_origin] = true }
+    local members = { h_origin }
     local nodes_processed = 0
 
     local stack = {}
@@ -156,36 +156,42 @@ sbz_api.register_generator("sbz_power:photon_energy_converter", {
         "photon_energy_converter.png",
     },
     groups = { matter = 1 },
-action = function(pos, node, meta, supply, demand)
-    local hpos = h(pos)
-    local net_id = pos2network[hpos]
+    action = function(pos, node, meta, supply, demand)
+        local hpos = h(pos)
+        local net_id = pos2network[hpos]
 
-    -- 1. Conflict?
-    if networks["FAILED_" .. hpos] then
-        meta:set_string("infotext", "Error: Another converter detected!\nOther converter found at: " .. networks["FAILED_" .. hpos])
+        -- 1. Conflict?
+        if networks["FAILED_" .. hpos] then
+            meta:set_string(
+                "infotext",
+                "Error: Another converter detected!\nOther converter found at: " .. networks["FAILED_" .. hpos]
+            )
+            return 0
+        end
+
+        -- 2. Finished?
+        if net_id and networks[net_id] then
+            meta:set_string("infotext", "Generating " .. string.format(networks[net_id]) .. "\nNet ID: " .. net_id)
+            return networks[net_id]
+        end
+
+        -- 3. Growing
+        if jobs[hpos] then
+            local current_power = job_progress[hpos] or 0
+            meta:set_string(
+                "infotext",
+                string.format("Calibrating...\nProgress: " .. sbz_api.format_power(current_power))
+            )
+            return current_power
+        end
+
+        -- 4. Start job if nothing is happening
+        jobs[hpos] = coroutine.create(function()
+            assemble_network_coroutine(pos)
+        end)
+
         return 0
-    end
-
-    -- 2. Finished?
-    if net_id and networks[net_id] then
-      meta:set_string("infotext", "Generating " .. string.format(networks[net_id]) .. "\nNet ID: " .. net_id)
-        return networks[net_id]
-    end
-
-    -- 3. Growing
-    if jobs[hpos] then
-        local current_power = job_progress[hpos] or 0
-        meta:set_string("infotext", string.format("Calibrating...\nProgress: " .. sbz_api.format_power(current_power)))
-        return current_power
-    end
-
-    -- 4. Start job if nothing is happening
-    jobs[hpos] = coroutine.create(function()
-        assemble_network_coroutine(pos)
-    end)
-
-    return 0
-end,
+    end,
     on_construct = remove_nets,
     on_destruct = remove_nets,
 })

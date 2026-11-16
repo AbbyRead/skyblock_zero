@@ -1,7 +1,10 @@
 local util = require("spec.util")
 
 describe("__is with macroexp", function()
-   it("can expand a constant expression", util.gen([[
+    it(
+        "can expand a constant expression",
+        util.gen(
+            [[
       local record R1
          metamethod __is: function(self: R1|R2): boolean = macroexp(_self: R1|R2): boolean
             return true
@@ -27,7 +30,8 @@ describe("__is with macroexp", function()
       if rs2 is R2 then
          print("yes")
       end
-   ]], [[
+   ]],
+            [[
 
 
 
@@ -53,9 +57,14 @@ describe("__is with macroexp", function()
       if false then
          print("yes")
       end
-   ]]))
+   ]]
+        )
+    )
 
-   it("can expand self in an expression", util.gen([[
+    it(
+        "can expand self in an expression",
+        util.gen(
+            [[
       local record R1
          metamethod __is: function(self: R1): boolean = macroexp(self: R1): boolean
             return self.kind == "r1"
@@ -85,7 +94,8 @@ describe("__is with macroexp", function()
       if rs2 is R2 then
          print("yes")
       end
-   ]], [[
+   ]],
+            [[
 
 
 
@@ -115,5 +125,7 @@ describe("__is with macroexp", function()
       if rs2.kind == "r2" then
          print("yes")
       end
-   ]]))
+   ]]
+        )
+    )
 end)

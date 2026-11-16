@@ -77,7 +77,9 @@ function node_visuals.set_visual(pos, item_name, opts)
     opts = opts or {}
     local found = node_visuals.find_visuals(pos, opts.entity_name)
     local keep = table.remove(found, 1)
-    for _, obj in ipairs(found) do obj:remove() end
+    for _, obj in ipairs(found) do
+        obj:remove()
+    end
 
     if item_name == "" then
         if keep then keep:remove() end

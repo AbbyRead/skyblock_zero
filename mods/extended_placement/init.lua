@@ -3,18 +3,18 @@ local VertHud = {}
 local hud_horiz_def = {
     hud_elem_type = "image",
     text = "extended_placement_horiz.png",
-    position = {x = 0.5, y = 0.5},
-    scale = {x = 1, y = 1},
-    alignment = {x = 0, y = 0},
-    offset = {x = 0, y = 0}
+    position = { x = 0.5, y = 0.5 },
+    scale = { x = 1, y = 1 },
+    alignment = { x = 0, y = 0 },
+    offset = { x = 0, y = 0 },
 }
 local hud_vert_def = {
     hud_elem_type = "image",
     text = "extended_placement_vert.png",
-    position = {x = 0.5, y = 0.5},
-    scale = {x = 1, y = 1},
-    alignment = {x = 0, y = 0},
-    offset = {x = 0, y = 0}
+    position = { x = 0.5, y = 0.5 },
+    scale = { x = 1, y = 1 },
+    alignment = { x = 0, y = 0 },
+    offset = { x = 0, y = 0 },
 }
 
 local function target_at_player_height(eye_pos, target, step_dir)
@@ -25,12 +25,8 @@ local function target_at_player_height(eye_pos, target, step_dir)
 end
 
 local function target_in_player(eye_pos, target, step_dir)
-    if not target_at_player_height(eye_pos, target, step_dir) then
-        return
-    end
-    if (math.abs(target.above.x - eye_pos.x) < 1) and (math.abs(target.above.z - eye_pos.z) < 1) then
-        return true
-    end
+    if not target_at_player_height(eye_pos, target, step_dir) then return end
+    if (math.abs(target.above.x - eye_pos.x) < 1) and (math.abs(target.above.z - eye_pos.z) < 1) then return true end
 end
 
 local function get_vertical_target(eye_pos, scaled_look_dir, player)
@@ -41,7 +37,11 @@ local function get_vertical_target(eye_pos, scaled_look_dir, player)
     local target
     local direction
     for pointed_thing in pointed do
-        if pointed_thing and (pointed_thing.type == "node") and not target_at_player_height(eye_pos, pointed_thing, step_dir) then
+        if
+            pointed_thing
+            and (pointed_thing.type == "node")
+            and not target_at_player_height(eye_pos, pointed_thing, step_dir)
+        then
             target = pointed_thing
             target.above = vector.add(target.under, step_dir)
             direction = step_dir
@@ -57,7 +57,11 @@ local function get_horizontal_target(eye_pos, scaled_look_dir, step_dir)
     local target
     local direction
     for pointed_thing in pointed do
-        if pointed_thing and (pointed_thing.type == "node") and not target_in_player(eye_pos, pointed_thing, step_dir) then
+        if
+            pointed_thing
+            and (pointed_thing.type == "node")
+            and not target_in_player(eye_pos, pointed_thing, step_dir)
+        then
             target = pointed_thing
             target.above = vector.add(target.under, step_dir)
             direction = step_dir
@@ -90,13 +94,9 @@ local function do_player_placement_checks(player, dtime)
         player:hud_remove(VertHud[pname])
         VertHud[pname] = nil
     end
-    if not player:get_wielded_item() then
-        return
-    end
+    if not player:get_wielded_item() then return end
     local wield_name = ItemStack().get_name(player:get_wielded_item())
-    if not core.registered_nodes[wield_name] then
-        return
-    end
+    if not core.registered_nodes[wield_name] then return end
     local dir = player:get_look_dir()
     local eye_pos = player:get_pos()
     eye_pos.y = eye_pos.y + player:get_properties().eye_height
@@ -117,32 +117,18 @@ local function do_player_placement_checks(player, dtime)
     local pointed = core.raycast(eye_pos, vector.add(eye_pos, scaled_look_dir), false, false)
     local pointed_node
     for pointed_thing in pointed do
-        if pointed_thing and (pointed_thing.type == "node") then
-            pointed_node = pointed_thing
-        end
+        if pointed_thing and (pointed_thing.type == "node") then pointed_node = pointed_thing end
     end
-    if pointed_node then
-        return
-    end
+    if pointed_node then return end
     local target, direction = get_extended_placement_target(eye_pos, scaled_look_dir, direction_vec, player)
-    if not target or not direction then
-        return
-    end
-    if (direction.y ~= 0) then
-        if not VertHud[pname] then
-            VertHud[pname] = player:hud_add(hud_vert_def)
-        end
+    if not target or not direction then return end
+    if direction.y ~= 0 then
+        if not VertHud[pname] then VertHud[pname] = player:hud_add(hud_vert_def) end
     elseif (direction.x ~= 0) or (direction.z ~= 0) then
-        if (not HorizHud[pname]) then
-            HorizHud[pname] = player:hud_add(hud_horiz_def)
-        end
+        if not HorizHud[pname] then HorizHud[pname] = player:hud_add(hud_horiz_def) end
     end
-    if not player.get_player_control(player).place then
-        return
-    end
-    if (place_cooldown[player] < 0.3) then
-        return
-    end
+    if not player.get_player_control(player).place then return end
+    if place_cooldown[player] < 0.3 then return end
     place_cooldown[player] = 0
     if HorizHud[pname] then
         player:hud_remove(HorizHud[pname])
@@ -152,42 +138,31 @@ local function do_player_placement_checks(player, dtime)
         player:hud_remove(VertHud[pname])
         VertHud[pname] = nil
     end
-    if core.is_protected(target.above, player:get_player_name()) then
-        return
-    end
+    if core.is_protected(target.above, player:get_player_name()) then return end
     local wieldstack = player:get_wielded_item()
     local item_def = core.registered_items[wieldstack.get_name(wieldstack)]
-    if not item_def or not item_def.on_place then
-        return
-    end
+    if not item_def or not item_def.on_place then return end
     local newstack, position = item_def.on_place(wieldstack, player, target)
-    if newstack then
-        player:set_wielded_item(newstack)
-    end
-    if not position then
-        return
-    end
+    if newstack then player:set_wielded_item(newstack) end
+    if not position then return end
     local placed_node = core.get_node(position)
     local placed_node_def = core.registered_nodes[placed_node.name]
-    local sound_param = {pos = position, to_player = player:get_player_name()}
-    if not placed_node_def.sounds or not placed_node_def.sounds.place then
-        return
-    end
+    local sound_param = { pos = position, to_player = player:get_player_name() }
+    if not placed_node_def.sounds or not placed_node_def.sounds.place then return end
     core.sound_play(placed_node_def.sounds.place, sound_param, true)
 end
 
-core.register_globalstep(function (dtime)
-for _, player in pairs(core.get_connected_players()) do
-    do_player_placement_checks(player, dtime)
-end
-
+core.register_globalstep(function(dtime)
+    for _, player in pairs(core.get_connected_players()) do
+        do_player_placement_checks(player, dtime)
+    end
 end)
 
-core.register_on_joinplayer(function (player)
+core.register_on_joinplayer(function(player)
     place_cooldown[player] = 0
 end)
 
-core.register_on_leaveplayer(function (player)
+core.register_on_leaveplayer(function(player)
     HorizHud[player] = nil
     VertHud[player] = nil
     place_cooldown[player] = nil

@@ -754,7 +754,6 @@ Key for selecting hotbar slot 32.
 ]]
 ---@field keymap_slot32 _.LuantiSettings.key?
 
-
 -- ------------------------ [Controls] [*Touchscreen] ----------------------- --
 
 --[[

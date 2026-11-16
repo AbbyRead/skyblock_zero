@@ -1,7 +1,10 @@
 local util = require("spec.util")
 
 describe("bidirectional inference for table literals", function()
-   it("declaration directs inference of table (regression test for #375)", util.check_type_error([[
+    it(
+        "declaration directs inference of table (regression test for #375)",
+        util.check_type_error(
+            [[
       local record Container
          enum TypeEnum
             "number"
@@ -14,11 +17,16 @@ describe("bidirectional inference for table literals", function()
          { type = 'who'    },
       }
       print(x)
-   ]], {
-      { msg = "in record field: type: string \"who\" is not a member of TypeEnum" },
-   }))
+   ]],
+            {
+                { msg = 'in record field: type: string "who" is not a member of TypeEnum' },
+            }
+        )
+    )
 
-   it("directed inference produces correct results for incomplete records (regression test for #348)", util.check([[
+    it(
+        "directed inference produces correct results for incomplete records (regression test for #348)",
+        util.check([[
       local record test_t
          a: number
          b: number
@@ -33,9 +41,13 @@ describe("bidirectional inference for table literals", function()
             b=2
          }
       }
-   ]]))
+   ]])
+    )
 
-   it("directed inference produces correct results for methods (regression test for #407)", util.check_type_error([[
+    it(
+        "directed inference produces correct results for methods (regression test for #407)",
+        util.check_type_error(
+            [[
       local record Foo
          enum Eno
             "a"
@@ -47,11 +59,17 @@ describe("bidirectional inference for table literals", function()
       local f: Foo
 
       f:bar({ "a", "b" })
-   ]], {
-      { msg = 'expected an array: at index 2: string "b" is not a member of Eno' }
-   }))
+   ]],
+            {
+                { msg = 'expected an array: at index 2: string "b" is not a member of Eno' },
+            }
+        )
+    )
 
-   it("resolves nominals across nested generics (regression test for #499)", util.check_type_error([[
+    it(
+        "resolves nominals across nested generics (regression test for #499)",
+        util.check_type_error(
+            [[
       local record Tree<X>
         {Tree<X>}
         item: X
@@ -62,11 +80,17 @@ describe("bidirectional inference for table literals", function()
         { item = 2 },
         { item = "wtf", { item = 4 } },
       }
-   ]], {
-      { msg = 'in record field: item: got string "wtf", expected number' }
-   }))
+   ]],
+            {
+                { msg = 'in record field: item: got string "wtf", expected number' },
+            }
+        )
+    )
 
-   it("resolves self type from records (regression test for #846)", util.check_type_error([[
+    it(
+        "resolves self type from records (regression test for #846)",
+        util.check_type_error(
+            [[
       local record Struct<T>
          a: T
          b: T
@@ -80,11 +104,17 @@ describe("bidirectional inference for table literals", function()
       }
 
       print(a.a, a.b, a.c)
-   ]], {
-      { msg = 'in record field: c: got integer, expected Struct' }
-   }))
+   ]],
+            {
+                { msg = "in record field: c: got integer, expected Struct" },
+            }
+        )
+    )
 
-   it("resolves self type in function fields (regression test for #846)", util.check_type_error([[
+    it(
+        "resolves self type in function fields (regression test for #846)",
+        util.check_type_error(
+            [[
       local record Struct<T>
          a: T
          b: T
@@ -98,11 +128,17 @@ describe("bidirectional inference for table literals", function()
       }
 
       print(a.a, a.b, a.c)
-   ]], {
-      { msg = 'in record field: c: argument 1: got integer, expected Struct' }
-   }))
+   ]],
+            {
+                { msg = "in record field: c: argument 1: got integer, expected Struct" },
+            }
+        )
+    )
 
-   it("resolves self type from interfaces (regression test for #846)", util.check_type_error([[
+    it(
+        "resolves self type from interfaces (regression test for #846)",
+        util.check_type_error(
+            [[
       local interface Struct<T>
          a: T
          b: T
@@ -116,7 +152,10 @@ describe("bidirectional inference for table literals", function()
       }
 
       print(a.a, a.b, a.c)
-   ]], {
-      { msg = 'in record field: c: got integer, expected Struct' }
-   }))
+   ]],
+            {
+                { msg = "in record field: c: got integer, expected Struct" },
+            }
+        )
+    )
 end)

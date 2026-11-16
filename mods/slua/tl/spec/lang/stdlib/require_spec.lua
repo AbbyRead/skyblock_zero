@@ -2,16 +2,22 @@ local tl = require("teal.api.v2")
 local util = require("spec.util")
 
 describe("require", function()
-   it("reports module not found", util.check_type_error([[
+    it(
+        "reports module not found",
+        util.check_type_error(
+            [[
       local notfound = require "modulenotfound"
-   ]], {
-      { y = 1, msg = "module not found: 'modulenotfound'" }
-   }))
+   ]],
+            {
+                { y = 1, msg = "module not found: 'modulenotfound'" },
+            }
+        )
+    )
 
-   it("for .tl files, complain if required module has no type information", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["box.lua"] = [[
+    it("for .tl files, complain if required module has no type information", function()
+        -- ok
+        util.mock_io(finally, {
+            ["box.lua"] = [[
             local box = {}
 
             function box.foo(n)
@@ -20,24 +26,24 @@ describe("require", function()
 
             return box
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local Box = require "box"
 
             Box.foo(123)
          ]],
-      })
-      local result, err = tl.check_file("foo.tl")
+        })
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same(0, #result.syntax_errors)
-      assert.same({
-         { filename = "foo.tl", y = 1, x = 33, msg = "no type information for required module: 'box'" },
-      }, result.type_errors)
-   end)
+        assert.same(0, #result.syntax_errors)
+        assert.same({
+            { filename = "foo.tl", y = 1, x = 33, msg = "no type information for required module: 'box'" },
+        }, result.type_errors)
+    end)
 
-   it("exports functions", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["box.tl"] = [[
+    it("exports functions", function()
+        -- ok
+        util.mock_io(finally, {
+            ["box.tl"] = [[
             local box = {}
 
             function box.foo(n: number): string
@@ -46,22 +52,22 @@ describe("require", function()
 
             return box
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local Box = require "box"
 
             Box.foo(123)
          ]],
-      })
-      local result, err = tl.check_file("foo.tl")
+        })
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same(0, #result.syntax_errors)
-      assert.same(0, #result.type_errors)
-   end)
+        assert.same(0, #result.syntax_errors)
+        assert.same(0, #result.type_errors)
+    end)
 
-   it("exports types", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["point.tl"] = [[
+    it("exports types", function()
+        -- ok
+        util.mock_io(finally, {
+            ["point.tl"] = [[
             local type Point = record
                x: number
                y: number
@@ -78,23 +84,23 @@ describe("require", function()
 
             return point
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local point = require "point"
 
             global function bla(p: point.Point)
                print(p.x, p.y)
             end
          ]],
-      })
-      local result, err = tl.check_file("foo.tl")
+        })
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("local types can be exported indirectly, but not their names", function ()
-      util.mock_io(finally, {
-         ["box.tl"] = [[
+    it("local types can be exported indirectly, but not their names", function()
+        util.mock_io(finally, {
+            ["box.tl"] = [[
             local box = {}
 
             local type Box = record
@@ -110,7 +116,7 @@ describe("require", function()
 
             return box
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local box = require "box"
 
             -- passing a table that matches the local type works
@@ -120,17 +126,17 @@ describe("require", function()
             local anotherbox = b
             anotherbox = { x = 10, y = 10, w = 123, h = 120 }
          ]],
-      })
-      local result, err = tl.check_file("foo.tl")
+        })
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("exported types resolve regardless of module name", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["point.tl"] = [[
+    it("exported types resolve regardless of module name", function()
+        -- ok
+        util.mock_io(finally, {
+            ["point.tl"] = [[
             local type Point = record
                x: number
                y: number
@@ -147,7 +153,7 @@ describe("require", function()
 
             return point
          ]],
-         ["bar.tl"] = [[
+            ["bar.tl"] = [[
             local bar = {}
 
             local mypoint = require "point"
@@ -158,7 +164,7 @@ describe("require", function()
 
             return bar
          ]],
-         ["bla.tl"] = [[
+            ["bla.tl"] = [[
             local type bla = record
                record subtype
                   xx: number
@@ -171,7 +177,7 @@ describe("require", function()
 
             return bla
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local pnt = require "point"
             local bar = require "bar"
             local bla1 = require "bla"
@@ -183,17 +189,17 @@ describe("require", function()
 
             use_point(bar.get_point():move(5, 5))
          ]],
-      })
-      local result, err = tl.check_file("foo.tl")
+        })
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("local types can get exported", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["point.tl"] = [[
+    it("local types can get exported", function()
+        -- ok
+        util.mock_io(finally, {
+            ["point.tl"] = [[
             local type Point = record
                x: number
                y: number
@@ -210,7 +216,7 @@ describe("require", function()
 
             return point
          ]],
-         ["bar.tl"] = [[
+            ["bar.tl"] = [[
             local mypoint = require "point"
 
             local type rec = record
@@ -227,7 +233,7 @@ describe("require", function()
                rec = rec,
             }
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local pnt = require "point"
             local bar = require "bar"
 
@@ -241,17 +247,17 @@ describe("require", function()
                yy = 20,
             }
          ]],
-      })
-      local result, err = tl.check_file("foo.tl")
+        })
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("return types of exported functions are checked", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["point.tl"] = [[
+    it("return types of exported functions are checked", function()
+        -- ok
+        util.mock_io(finally, {
+            ["point.tl"] = [[
             local type Point = record
                x: number
                y: number
@@ -268,7 +274,7 @@ describe("require", function()
 
             return point
          ]],
-         ["bar.tl"] = [[
+            ["bar.tl"] = [[
             local mypoint = require "point"
 
             local type rec = record
@@ -285,7 +291,7 @@ describe("require", function()
                rec = rec,
             }
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local pnt = require "point"
             local bar = require "bar"
 
@@ -299,24 +305,24 @@ describe("require", function()
                yy = 20,
             }
          ]],
-      })
-      local result, err = tl.check_file("foo.tl")
+        })
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({
-         {
-            filename = "foo.tl",
-            msg = "wrong number of arguments (given 0, expects 1)",
-            x = 22,
-            y = 8,
-         },
-      }, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({
+            {
+                filename = "foo.tl",
+                msg = "wrong number of arguments (given 0, expects 1)",
+                x = 22,
+                y = 8,
+            },
+        }, result.type_errors)
+    end)
 
-   it("equality of nominal types does not depend on module names", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["point.tl"] = [[
+    it("equality of nominal types does not depend on module names", function()
+        -- ok
+        util.mock_io(finally, {
+            ["point.tl"] = [[
             local type Point = record
                x: number
                y: number
@@ -328,24 +334,24 @@ describe("require", function()
 
             return point
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local point1 = require "point"
             local point2 = require "point"
 
             local a: point1.Point = { x = 1, y = 2 }
             local b: point2.Point = a
          ]],
-      })
-      local result, err = tl.check_file("foo.tl")
+        })
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("does not get confused by similar names", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["point.tl"] = [[
+    it("does not get confused by similar names", function()
+        -- ok
+        util.mock_io(finally, {
+            ["point.tl"] = [[
             local type Point = record
                x: number
                y: number
@@ -361,7 +367,7 @@ describe("require", function()
 
             return point
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local point1 = require "point"
 
             local type Point = record
@@ -373,17 +379,22 @@ describe("require", function()
             local myp: Point = { foo = "hello" }
             point1.f(myp)
          ]],
-      })
-      local result, err = tl.check_file("foo.tl")
+        })
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same(1, #result.type_errors)
-      assert.match("Point (defined in foo.tl:3) is not a Point (defined in ./point.tl:1)", result.type_errors[1].msg, 1, true)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same(1, #result.type_errors)
+        assert.match(
+            "Point (defined in foo.tl:3) is not a Point (defined in ./point.tl:1)",
+            result.type_errors[1].msg,
+            1,
+            true
+        )
+    end)
 
-   it("catches errors in exported functions", function ()
-      util.mock_io(finally, {
-         ["box.tl"] = [[
+    it("catches errors in exported functions", function()
+        util.mock_io(finally, {
+            ["box.tl"] = [[
             local box = {}
 
             function box.foo(n: number): string
@@ -392,24 +403,24 @@ describe("require", function()
 
             return box
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local Box = require "box"
 
             Box.foo(123)
          ]],
-      })
-      local result, err = tl.check_file("foo.tl")
+        })
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same(0, #result.syntax_errors)
-      assert.same({}, result.env.loaded["foo.tl"].type_errors)
-      assert.same(1, #result.env.loaded["./box.tl"].type_errors)
-      assert.match("cannot use operator ..", result.env.loaded["./box.tl"].type_errors[1].msg)
-   end)
+        assert.same(0, #result.syntax_errors)
+        assert.same({}, result.env.loaded["foo.tl"].type_errors)
+        assert.same(1, #result.env.loaded["./box.tl"].type_errors)
+        assert.match("cannot use operator ..", result.env.loaded["./box.tl"].type_errors[1].msg)
+    end)
 
-   it("exports global types", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["box.tl"] = [[
+    it("exports global types", function()
+        -- ok
+        util.mock_io(finally, {
+            ["box.tl"] = [[
             local box = {}
 
             -- global type
@@ -426,22 +437,22 @@ describe("require", function()
 
             return box
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local box = require "box"
 
             box.foo({ x = 10, y = 10, w = 123, h = 120 })
          ]],
-      })
-      local result, err = tl.check_file("foo.tl")
+        })
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same(0, #result.syntax_errors)
-      assert.same(0, #result.type_errors)
-   end)
+        assert.same(0, #result.syntax_errors)
+        assert.same(0, #result.type_errors)
+    end)
 
-   it("exports scoped types", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["box.tl"] = [[
+    it("exports scoped types", function()
+        -- ok
+        util.mock_io(finally, {
+            ["box.tl"] = [[
             local record box
                record Box
                   x: number
@@ -457,22 +468,22 @@ describe("require", function()
 
             return box
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local Box = require "box"
 
             Box.foo({ x = 10, y = 10, w = 123, h = 120 })
          ]],
-      })
-      local result, err = tl.check_file("foo.tl")
+        })
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same(0, #result.syntax_errors)
-      assert.same(0, #result.type_errors)
-   end)
+        assert.same(0, #result.syntax_errors)
+        assert.same(0, #result.type_errors)
+    end)
 
-   it("nested types resolve in definition files", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["someds.d.tl"] = [[
+    it("nested types resolve in definition files", function()
+        -- ok
+        util.mock_io(finally, {
+            ["someds.d.tl"] = [[
             local type someds = record
                type Event = record
                end
@@ -482,7 +493,7 @@ describe("require", function()
 
             return someds
          ]],
-         ["main.tl"] = [[
+            ["main.tl"] = [[
             local someds = require("someds")
 
             global function main()
@@ -491,17 +502,17 @@ describe("require", function()
                someds.subscribe(b)
             end
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same(0, #result.syntax_errors)
-      assert.same(0, #result.type_errors)
-   end)
+        assert.same(0, #result.syntax_errors)
+        assert.same(0, #result.type_errors)
+    end)
 
-   it("nested types resolve in definition files required with different name", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["someds.d.tl"] = [[
+    it("nested types resolve in definition files required with different name", function()
+        -- ok
+        util.mock_io(finally, {
+            ["someds.d.tl"] = [[
             local type someds = record
                type Event = record
                end
@@ -511,7 +522,7 @@ describe("require", function()
 
             return someds
          ]],
-         ["main.tl"] = [[
+            ["main.tl"] = [[
             local som = require("someds")
 
             global function main()
@@ -520,17 +531,17 @@ describe("require", function()
                som.subscribe(b)
             end
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same(0, #result.syntax_errors)
-      assert.same(0, #result.type_errors)
-   end)
+        assert.same(0, #result.syntax_errors)
+        assert.same(0, #result.type_errors)
+    end)
 
-   it("nested types with metamethods resolve in definition files required with different names (#326)", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["my_huge_lib_name.d.tl"] = [[
+    it("nested types with metamethods resolve in definition files required with different names (#326)", function()
+        -- ok
+        util.mock_io(finally, {
+            ["my_huge_lib_name.d.tl"] = [[
             local record my_huge_lib_name
               record nested_type
                 f: function(my_huge_lib_name.nested_type, my_huge_lib_name.nested_type)
@@ -540,23 +551,23 @@ describe("require", function()
             end
             return my_huge_lib_name
          ]],
-         ["main.tl"] = [[
+            ["main.tl"] = [[
             local lib = require 'my_huge_lib_name'
             local v = lib.new()
             v:f(v) -- this works fine
             print(v + 2)
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("generic nested types resolve in definition files", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["someds.d.tl"] = [[
+    it("generic nested types resolve in definition files", function()
+        -- ok
+        util.mock_io(finally, {
+            ["someds.d.tl"] = [[
             local type someds = record
                type Event = record<T>
                   x: T
@@ -567,7 +578,7 @@ describe("require", function()
 
             return someds
          ]],
-         ["main.tl"] = [[
+            ["main.tl"] = [[
             local someds = require("someds")
 
             global function main()
@@ -576,16 +587,16 @@ describe("require", function()
                someds.subscribe(b)
             end
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("cannot extend a record object with unknown types outside of scope", function ()
-      util.mock_io(finally, {
-         ["love.d.tl"] = [[
+    it("cannot extend a record object with unknown types outside of scope", function()
+        util.mock_io(finally, {
+            ["love.d.tl"] = [[
             global type LoveGraphics = record
                print: function(text: string)
             end
@@ -597,7 +608,7 @@ describe("require", function()
 
             global love: Love
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             function love.draw()
                love.graphics.print("<3")
             end
@@ -606,20 +617,23 @@ describe("require", function()
                love.graphics.print("</3")
             end
          ]],
-      })
+        })
 
-      local env = assert(tl.new_env({ predefined_modules = {"love"} }))
-      local result, err = tl.check_file("foo.tl", env)
+        local env = assert(tl.new_env({ predefined_modules = { "love" } }))
+        local result, err = tl.check_file("foo.tl", env)
 
-      assert.same(nil, err)
-      assert.same({}, result.syntax_errors)
-      assert.same(1, #result.type_errors)
-      assert.match("cannot add undeclared function 'draws' outside of the scope where 'love' was originally declared", result.type_errors[1].msg)
-   end)
+        assert.same(nil, err)
+        assert.same({}, result.syntax_errors)
+        assert.same(1, #result.type_errors)
+        assert.match(
+            "cannot add undeclared function 'draws' outside of the scope where 'love' was originally declared",
+            result.type_errors[1].msg
+        )
+    end)
 
-   it("cannot extend a record type with unknown types outside of scope", function ()
-      util.mock_io(finally, {
-         ["love.d.tl"] = [[
+    it("cannot extend a record type with unknown types outside of scope", function()
+        util.mock_io(finally, {
+            ["love.d.tl"] = [[
             global type love_graphics = record
                print: function(text: string)
             end
@@ -629,7 +643,7 @@ describe("require", function()
                graphics: love_graphics
             end
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             function love.draw()
                love.graphics.print("<3")
             end
@@ -638,71 +652,77 @@ describe("require", function()
                love.graphics.print("</3")
             end
          ]],
-      })
+        })
 
-      local env = assert(tl.new_env({ predefined_modules = {"love"} }))
-      local result, err = tl.check_file("foo.tl", env)
+        local env = assert(tl.new_env({ predefined_modules = { "love" } }))
+        local result, err = tl.check_file("foo.tl", env)
 
-      assert.same(nil, err)
-      assert.same({}, result.syntax_errors)
-      assert.same(1, #result.type_errors)
-      assert.match("cannot add undeclared function 'draws' outside of the scope where 'love' was originally declared", result.type_errors[1].msg)
-   end)
+        assert.same(nil, err)
+        assert.same({}, result.syntax_errors)
+        assert.same(1, #result.type_errors)
+        assert.match(
+            "cannot add undeclared function 'draws' outside of the scope where 'love' was originally declared",
+            result.type_errors[1].msg
+        )
+    end)
 
-   it("cannot extend a record type outside of scope", function ()
-      util.mock_io(finally, {
-         ["widget.tl"] = [[
+    it("cannot extend a record type outside of scope", function()
+        util.mock_io(finally, {
+            ["widget.tl"] = [[
             local type Widget = record
                 draw: function(self: Widget)
             end
 
             return Widget
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local Widget = require("widget")
 
             function Widget:totally_unrelated_function()
                 print("heyo")
             end
          ]],
-      })
+        })
 
-      local result, err = tl.check_file("foo.tl")
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same(nil, err)
-      assert.same({}, result.syntax_errors)
-      assert.same(1, #result.type_errors)
-      assert.match("cannot add undeclared function 'totally_unrelated_function' outside of the scope where 'Widget' was originally declared", result.type_errors[1].msg)
-   end)
+        assert.same(nil, err)
+        assert.same({}, result.syntax_errors)
+        assert.same(1, #result.type_errors)
+        assert.match(
+            "cannot add undeclared function 'totally_unrelated_function' outside of the scope where 'Widget' was originally declared",
+            result.type_errors[1].msg
+        )
+    end)
 
-   it("can redeclare a function that was previously declared outside of scope", function ()
-      util.mock_io(finally, {
-         ["widget.tl"] = [[
+    it("can redeclare a function that was previously declared outside of scope", function()
+        util.mock_io(finally, {
+            ["widget.tl"] = [[
             local type Widget = record
                 draw: function(self: Widget)
             end
 
             return Widget
          ]],
-         ["foo.tl"] = [[
+            ["foo.tl"] = [[
             local Widget = require("widget")
 
             function Widget:draw()
                 print("heyo")
             end
          ]],
-      })
+        })
 
-      local result, err = tl.check_file("foo.tl")
+        local result, err = tl.check_file("foo.tl")
 
-      assert.same(nil, err)
-      assert.same({}, result.syntax_errors)
-      assert.same(0, #result.type_errors)
-   end)
+        assert.same(nil, err)
+        assert.same({}, result.syntax_errors)
+        assert.same(0, #result.type_errors)
+    end)
 
-   it("can extend a global defined in scope", function ()
-      util.mock_io(finally, {
-         ["luaunit.d.tl"] = [[
+    it("can extend a global defined in scope", function()
+        util.mock_io(finally, {
+            ["luaunit.d.tl"] = [[
             global type luaunit_runner_t = record
                setOutputType: function(luaunit_runner_t, string)
                runSuite: function(luaunit_runner_t, any): integer
@@ -719,7 +739,7 @@ describe("require", function()
 
             return luaunit
          ]],
-         ["tests.tl"] = [[
+            ["tests.tl"] = [[
             local lu = require("luaunit")
             local os = require("os")
 
@@ -737,53 +757,53 @@ describe("require", function()
                 os.exit(code)
             end
          ]],
-      })
+        })
 
-      local result, err = tl.check_file("tests.tl")
+        local result, err = tl.check_file("tests.tl")
 
-      assert.same(nil, err)
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same(nil, err)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("can use type definitions to do dynamic dispatch on module returns (#334)", function()
-      util.mock_io(finally, {
-         ["minimal/type/Front.d.tl"] = [[
+    it("can use type definitions to do dynamic dispatch on module returns (#334)", function()
+        util.mock_io(finally, {
+            ["minimal/type/Front.d.tl"] = [[
             local record Front
                bool: boolean
             end
             return Front
          ]],
-         ["minimal/back.tl"] = [[
+            ["minimal/back.tl"] = [[
             local Front = require "minimal.type.Front"
             return function(bool: boolean): Front return {bool = bool} end
          ]],
-         ["minimal/middle-true.tl"] = [[
+            ["minimal/middle-true.tl"] = [[
             return (require "minimal.back")(true)
          ]],
-         ["minimal/middle-false.tl"] = [[
+            ["minimal/middle-false.tl"] = [[
             return (require "minimal.back")(false)
          ]],
-         ["minimal/front.tl"] = [[
+            ["minimal/front.tl"] = [[
             if true then return require "minimal.middle-true" else return require "minimal.middle-false" end
          ]],
-         ["minimal/proof.tl"] = [[
+            ["minimal/proof.tl"] = [[
             local front = require "minimal.front"
             print(front.bool)
          ]],
-      })
+        })
 
-      local result, err = tl.check_file("minimal/proof.tl")
+        local result, err = tl.check_file("minimal/proof.tl")
 
-      assert.same(nil, err)
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same(nil, err)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("does not crash when localizing alias types from other records, a is forwarding b", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["main.tl"] = [[
+    it("does not crash when localizing alias types from other records, a is forwarding b", function()
+        -- ok
+        util.mock_io(finally, {
+            ["main.tl"] = [[
             local a = require("a")
 
             local type MyA = a.AliasA
@@ -801,14 +821,14 @@ describe("require", function()
             print(ww.x)
             print(zz.y)
          ]],
-         ["a.tl"] = [[
+            ["a.tl"] = [[
             local b = require("b")
             local type BA_in_A = b.AliasA
             local type BB_in_A = b.AliasB
 
             return b
          ]],
-         ["b.tl"] = [[
+            ["b.tl"] = [[
             local interface TypeA
                x: number
             end
@@ -824,17 +844,17 @@ describe("require", function()
 
             return b
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("does not crash when localizing alias types from other records, a is aliasing b aliases", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["main.tl"] = [[
+    it("does not crash when localizing alias types from other records, a is aliasing b aliases", function()
+        -- ok
+        util.mock_io(finally, {
+            ["main.tl"] = [[
             local a = require("a")
             local b = require("b")
 
@@ -863,7 +883,7 @@ describe("require", function()
             ww = w
             w = ww
          ]],
-         ["a.tl"] = [[
+            ["a.tl"] = [[
             local b = require("b")
 
             local record a
@@ -873,7 +893,7 @@ describe("require", function()
 
             return a
          ]],
-         ["b.tl"] = [[
+            ["b.tl"] = [[
             local interface TypeA
                x: number
             end
@@ -889,17 +909,17 @@ describe("require", function()
 
             return b
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   describe("circular requires", function()
-      it("can be made using type-requires in order", function ()
-         util.mock_io(finally, {
-            ["main.tl"] = [[
+    describe("circular requires", function()
+        it("can be made using type-requires in order", function()
+            util.mock_io(finally, {
+                ["main.tl"] = [[
                -- Process Person first, then House.
 
                local type Person = require("person")
@@ -912,7 +932,7 @@ describe("require", function()
 
                h.owner = p
             ]],
-            ["person.tl"] = [[
+                ["person.tl"] = [[
                -- Since Person is processed first, this is not a circular require
                -- and the full type will be available for use below.
                local type House = require("house")
@@ -927,7 +947,7 @@ describe("require", function()
 
                return Person
             ]],
-            ["house.tl"] = [[
+                ["house.tl"] = [[
                -- This is a circular require because House is required by Person:
                -- this will not fail and this module can only refer to the type Person,
                -- but it cannot use its contents.
@@ -939,18 +959,18 @@ describe("require", function()
 
                return House
             ]],
-         })
-         local result, err = tl.check_file("main.tl")
+            })
+            local result, err = tl.check_file("main.tl")
 
-         assert.same(0, #result.syntax_errors)
-         assert.same(0, #result.env.loaded["main.tl"].type_errors)
-         assert.same(0, #result.env.loaded["./house.tl"].type_errors)
-         assert.same(0, #result.env.loaded["./person.tl"].type_errors)
-      end)
+            assert.same(0, #result.syntax_errors)
+            assert.same(0, #result.env.loaded["main.tl"].type_errors)
+            assert.same(0, #result.env.loaded["./house.tl"].type_errors)
+            assert.same(0, #result.env.loaded["./person.tl"].type_errors)
+        end)
 
-      it("will report errors if circular requires are out-of-order", function ()
-         util.mock_io(finally, {
-            ["main.tl"] = [[
+        it("will report errors if circular requires are out-of-order", function()
+            util.mock_io(finally, {
+                ["main.tl"] = [[
                -- Processing in reverse will cause a clash:
                local type House = require("house")
                local type Person = require("person")
@@ -962,7 +982,7 @@ describe("require", function()
 
                h.owner = p
             ]],
-            ["house.tl"] = [[
+                ["house.tl"] = [[
                -- This is processed first, and will cause no issues.
                local type Person = require("person")
 
@@ -972,7 +992,7 @@ describe("require", function()
 
                return House
             ]],
-            ["person.tl"] = [[
+                ["person.tl"] = [[
                -- However, this is a circular require because Person was required by House.
                -- this module can only refer to the type House, but it cause errors
                -- when trying to use its contents, since they're not fully defined yet.
@@ -988,22 +1008,22 @@ describe("require", function()
 
                return Person
             ]],
-         })
-         local result, err = tl.check_file("main.tl")
+            })
+            local result, err = tl.check_file("main.tl")
 
-         assert.same(0, #result.syntax_errors)
-         assert.same(0, #result.env.loaded["main.tl"].type_errors)
-         assert.same(0, #result.env.loaded["./house.tl"].type_errors)
-         assert.same(2, #result.env.loaded["./person.tl"].type_errors)
-         assert.same({
-            { filename = "./person.tl", y = 10, x = 27, msg = "cannot dereference a type from a circular require" },
-            { filename = "./person.tl", y = 12, x = 38, msg = "cannot dereference a type from a circular require" },
-         }, result.env.loaded["./person.tl"].type_errors)
-      end)
+            assert.same(0, #result.syntax_errors)
+            assert.same(0, #result.env.loaded["main.tl"].type_errors)
+            assert.same(0, #result.env.loaded["./house.tl"].type_errors)
+            assert.same(2, #result.env.loaded["./person.tl"].type_errors)
+            assert.same({
+                { filename = "./person.tl", y = 10, x = 27, msg = "cannot dereference a type from a circular require" },
+                { filename = "./person.tl", y = 12, x = 38, msg = "cannot dereference a type from a circular require" },
+            }, result.env.loaded["./person.tl"].type_errors)
+        end)
 
-      it("can avoid ordering issues by separating circular declarations from implementations", function ()
-         util.mock_io(finally, {
-            ["main.tl"] = [[
+        it("can avoid ordering issues by separating circular declarations from implementations", function()
+            util.mock_io(finally, {
+                ["main.tl"] = [[
                local type Person = require("person")
                local type House = require("house")
 
@@ -1014,7 +1034,7 @@ describe("require", function()
 
                h.owner = p
             ]],
-            ["types/house.tl"] = [[
+                ["types/house.tl"] = [[
                -- This declares House, and needs the Person type.
                local type Person = require("types.person")
 
@@ -1025,7 +1045,7 @@ describe("require", function()
 
                return House
             ]],
-            ["house.tl"] = [[
+                ["house.tl"] = [[
                -- This implements House, and needs the Person type.
                -- the order here doesn't matter.
                local type House = require("types.house")
@@ -1040,7 +1060,7 @@ describe("require", function()
 
                return House
             ]],
-            ["types/person.tl"] = [[
+                ["types/person.tl"] = [[
                -- This declares Person, and needs the House type.
                local type House = require("types.house")
 
@@ -1051,7 +1071,7 @@ describe("require", function()
 
                return Person
             ]],
-            ["person.tl"] = [[
+                ["person.tl"] = [[
                -- This implements Person, and needs the House type.
                -- the order here doesn't matter.
                local type House = require("types.house")
@@ -1066,20 +1086,20 @@ describe("require", function()
 
                return Person
             ]],
-         })
-         local result, err = tl.check_file("main.tl")
+            })
+            local result, err = tl.check_file("main.tl")
 
-         assert.same({}, result.syntax_errors)
-         assert.same({}, result.env.loaded["main.tl"].type_errors)
-         assert.same({}, result.env.loaded["./house.tl"].type_errors)
-         assert.same({}, result.env.loaded["./person.tl"].type_errors)
-         assert.same({}, result.env.loaded["./types/house.tl"].type_errors)
-         assert.same({}, result.env.loaded["./types/person.tl"].type_errors)
-      end)
+            assert.same({}, result.syntax_errors)
+            assert.same({}, result.env.loaded["main.tl"].type_errors)
+            assert.same({}, result.env.loaded["./house.tl"].type_errors)
+            assert.same({}, result.env.loaded["./person.tl"].type_errors)
+            assert.same({}, result.env.loaded["./types/house.tl"].type_errors)
+            assert.same({}, result.env.loaded["./types/person.tl"].type_errors)
+        end)
 
-      it("by separating circular declarations from implementations, require order doesn't matter", function ()
-         util.mock_io(finally, {
-            ["main.tl"] = [[
+        it("by separating circular declarations from implementations, require order doesn't matter", function()
+            util.mock_io(finally, {
+                ["main.tl"] = [[
                -- flipped to show that order doesn't matter:
                local type House = require("house")
                local type Person = require("person")
@@ -1091,7 +1111,7 @@ describe("require", function()
 
                h.owner = p
             ]],
-            ["types/house.tl"] = [[
+                ["types/house.tl"] = [[
                -- This declares House, and needs the Person type.
                local type Person = require("types.person")
 
@@ -1102,7 +1122,7 @@ describe("require", function()
 
                return House
             ]],
-            ["house.tl"] = [[
+                ["house.tl"] = [[
                -- This implements House, and needs the Person type.
                -- the order here doesn't matter.
                local type Person = require("types.person")
@@ -1117,7 +1137,7 @@ describe("require", function()
 
                return House
             ]],
-            ["types/person.tl"] = [[
+                ["types/person.tl"] = [[
                -- This declares Person, and needs the House type.
                local type House = require("types.house")
 
@@ -1128,7 +1148,7 @@ describe("require", function()
 
                return Person
             ]],
-            ["person.tl"] = [[
+                ["person.tl"] = [[
                -- This implements Person, and needs the House type.
                -- the order here doesn't matter.
                local type House = require("types.house")
@@ -1143,18 +1163,21 @@ describe("require", function()
 
                return Person
             ]],
-         })
-         local result, err = tl.check_file("main.tl")
+            })
+            local result, err = tl.check_file("main.tl")
 
-         assert.same({}, result.syntax_errors)
-         assert.same({}, result.env.loaded["main.tl"].type_errors)
-         assert.same({}, result.env.loaded["./house.tl"].type_errors)
-         assert.same({}, result.env.loaded["./person.tl"].type_errors)
-         assert.same({}, result.env.loaded["./types/house.tl"].type_errors)
-         assert.same({}, result.env.loaded["./types/person.tl"].type_errors)
-      end)
+            assert.same({}, result.syntax_errors)
+            assert.same({}, result.env.loaded["main.tl"].type_errors)
+            assert.same({}, result.env.loaded["./house.tl"].type_errors)
+            assert.same({}, result.env.loaded["./person.tl"].type_errors)
+            assert.same({}, result.env.loaded["./types/house.tl"].type_errors)
+            assert.same({}, result.env.loaded["./types/person.tl"].type_errors)
+        end)
 
-      it("dynamic require resolves to 'any', which can then be casted", util.check_type_error([[
+        it(
+            "dynamic require resolves to 'any', which can then be casted",
+            util.check_type_error(
+                [[
          local record Mod
             f: function()
          end
@@ -1169,16 +1192,19 @@ describe("require", function()
 
          local x: Mod = n1
          local y: Mod = n2
-      ]], {
-         { y = 13, msg = "got <any type>, expected Mod" },
-         { y = 14, msg = "got <any type>, expected Mod" },
-      }))
-   end)
+      ]],
+                {
+                    { y = 13, msg = "got <any type>, expected Mod" },
+                    { y = 14, msg = "got <any type>, expected Mod" },
+                }
+            )
+        )
+    end)
 
-   it("in 'local type' accepts dots for extracting nested types", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["mod.tl"] = [[
+    it("in 'local type' accepts dots for extracting nested types", function()
+        -- ok
+        util.mock_io(finally, {
+            ["mod.tl"] = [[
             local record mod
                record Foo<K>
                   something: K
@@ -1188,7 +1214,7 @@ describe("require", function()
 
             return mod
          ]],
-         ["main.tl"] = [[
+            ["main.tl"] = [[
             local type Foo = require("mod").Foo
             local function f(v: Foo<integer>)
                print(v.something)
@@ -1197,36 +1223,36 @@ describe("require", function()
                x = v
             end
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("in 'local type' with dots fails if not a record", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["mod.tl"] = [[
+    it("in 'local type' with dots fails if not a record", function()
+        -- ok
+        util.mock_io(finally, {
+            ["mod.tl"] = [[
             return 123
          ]],
-         ["main.tl"] = [[
+            ["main.tl"] = [[
             local type Foo = require("mod").Foo
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({
-         { filename = "main.tl", x = 30, y = 1, msg = "'require' did not return a type, got integer" },
-         { filename = "main.tl", x = 45, y = 1, msg = "cannot index key 'Foo' in type integer" },
-      }, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({
+            { filename = "main.tl", x = 30, y = 1, msg = "'require' did not return a type, got integer" },
+            { filename = "main.tl", x = 45, y = 1, msg = "cannot index key 'Foo' in type integer" },
+        }, result.type_errors)
+    end)
 
-   it("in 'local type' with dots fails if not a record", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["mod.tl"] = [[
+    it("in 'local type' with dots fails if not a record", function()
+        -- ok
+        util.mock_io(finally, {
+            ["mod.tl"] = [[
             local record mod
                record Bar
                end
@@ -1234,22 +1260,22 @@ describe("require", function()
 
             return mod
          ]],
-         ["main.tl"] = [[
+            ["main.tl"] = [[
             local type Foo = require("mod").Foo
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({
-         { filename = "main.tl", x = 45, y = 1, msg = "nested type 'Foo' not found in record" },
-      }, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({
+            { filename = "main.tl", x = 45, y = 1, msg = "nested type 'Foo' not found in record" },
+        }, result.type_errors)
+    end)
 
-   it("in 'local type' does not accept arbitrary expressions", function ()
-      -- ok
-      util.mock_io(finally, {
-         ["mod.tl"] = [[
+    it("in 'local type' does not accept arbitrary expressions", function()
+        -- ok
+        util.mock_io(finally, {
+            ["mod.tl"] = [[
             local record mod
                record Foo<K>
                   something: K
@@ -1258,29 +1284,34 @@ describe("require", function()
 
             return mod
          ]],
-         ["main.tl"] = [[
+            ["main.tl"] = [[
             local type Foo = require("mod") + "hello"
             local function f(v: Foo)
                print(v.something)
             end
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same({
-         { filename = "main.tl", x = 30, y = 1, msg = "require() in type declarations cannot be part of larger expressions" }
-      }, result.syntax_errors)
-   end)
+        assert.same({
+            {
+                filename = "main.tl",
+                x = 30,
+                y = 1,
+                msg = "require() in type declarations cannot be part of larger expressions",
+            },
+        }, result.syntax_errors)
+    end)
 
-   it("can localize a record and load and alternative implementation (#759)", function ()
-      util.mock_io(finally, {
-         ["my-lua-utf8.tl"] = [[
+    it("can localize a record and load and alternative implementation (#759)", function()
+        util.mock_io(finally, {
+            ["my-lua-utf8.tl"] = [[
             local record my_lua_utf8
             end
 
             return my_lua_utf8
          ]],
-         ["main.tl"] = [[
+            ["main.tl"] = [[
             local type Utf8 = utf8
             local utf8: Utf8 = utf8
             if not utf8 then
@@ -1291,23 +1322,23 @@ describe("require", function()
             end
             print(utf8.charpattern)
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("a module returning an interface gives a helpful error message (#829)", function ()
-      util.mock_io(finally, {
-         ["ifoo.tl"] = [[
+    it("a module returning an interface gives a helpful error message (#829)", function()
+        util.mock_io(finally, {
+            ["ifoo.tl"] = [[
             local interface IFoo
                bar: function(self)
             end
 
             return IFoo
          ]],
-         ["main.tl"] = [[
+            ["main.tl"] = [[
             local IFoo = require("ifoo")
 
             local record Foo is IFoo
@@ -1317,21 +1348,21 @@ describe("require", function()
                print("bar")
             end
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({
-         { filename = "main.tl", x = 33, y = 1, msg = "module type is abstract: interface IFoo" }
-      }, result.type_errors)
-      assert.same({
-         { filename = "main.tl", x = 19, y = 1, msg = "hint: consider using 'local type' instead", tag = "hint" }
-      }, result.warnings)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({
+            { filename = "main.tl", x = 33, y = 1, msg = "module type is abstract: interface IFoo" },
+        }, result.type_errors)
+        assert.same({
+            { filename = "main.tl", x = 19, y = 1, msg = "hint: consider using 'local type' instead", tag = "hint" },
+        }, result.warnings)
+    end)
 
-   it("a module returning an interface instance can be required concretely (#825)", function ()
-      util.mock_io(finally, {
-         ["foo.tl"] = [[
+    it("a module returning an interface instance can be required concretely (#825)", function()
+        util.mock_io(finally, {
+            ["foo.tl"] = [[
             local interface IFoo
                bar: function(self)
             end
@@ -1340,30 +1371,30 @@ describe("require", function()
 
             return foo
          ]],
-         ["main.tl"] = [[
+            ["main.tl"] = [[
             local foo = require("foo")
 
             foo.bar = function(self)
                print("bar")
             end
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("a module returning a generic interface can be required", function ()
-      util.mock_io(finally, {
-         ["ifoo.tl"] = [[
+    it("a module returning a generic interface can be required", function()
+        util.mock_io(finally, {
+            ["ifoo.tl"] = [[
             local interface IFoo<T>
                bar: function(self, T)
             end
 
             return IFoo
          ]],
-         ["main.tl"] = [[
+            ["main.tl"] = [[
             local type IFoo = require("ifoo")
 
             local fs: IFoo<string> = {}
@@ -1372,16 +1403,16 @@ describe("require", function()
                print(s)
             end
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("a generic interface can be extracted from a required module", function ()
-      util.mock_io(finally, {
-         ["foo.tl"] = [[
+    it("a generic interface can be extracted from a required module", function()
+        util.mock_io(finally, {
+            ["foo.tl"] = [[
             local record foo
                interface IFoo<T>
                   bar: function(self, T)
@@ -1390,7 +1421,7 @@ describe("require", function()
 
             return foo
          ]],
-         ["main.tl"] = [[
+            ["main.tl"] = [[
             local type IFoo = require("foo").IFoo
 
             local fs: IFoo<string> = {}
@@ -1399,29 +1430,28 @@ describe("require", function()
                print(s)
             end
          ]],
-      })
-      local result, err = tl.check_file("main.tl")
+        })
+        local result, err = tl.check_file("main.tl")
 
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-   end)
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+    end)
 
-   it("needs_compat annotations do not propagate across module interfaces", function ()
-      util.mock_io(finally, {
-         ["foo.tl"] = [[
+    it("needs_compat annotations do not propagate across module interfaces", function()
+        util.mock_io(finally, {
+            ["foo.tl"] = [[
             local VALUE = math.maxinteger
 
             return { VALUE = VALUE }
          ]],
-      })
-      local output, result = tl.gen([[
+        })
+        local output, result = tl.gen([[
          local foo = require("foo")
 
          local foo_value = foo.VALUE
       ]])
-      assert.same({}, result.syntax_errors)
-      assert.same({}, result.type_errors)
-      assert.same("op", result.ast[#result.ast].exps[1].kind)
-   end)
-
+        assert.same({}, result.syntax_errors)
+        assert.same({}, result.type_errors)
+        assert.same("op", result.ast[#result.ast].exps[1].kind)
+    end)
 end)

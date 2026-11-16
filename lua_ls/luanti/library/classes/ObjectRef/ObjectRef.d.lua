@@ -344,7 +344,8 @@ function ObjectRefBase:set_detach() end
 
 -- ---------------------------------- bones --------------------------------- --
 
---[[ ObjectRef:set_bone_position() .. ObjectRef:get_bone_overrides() split off into ./bones.lua ]]--
+--[[ ObjectRef:set_bone_position() .. ObjectRef:get_bone_overrides() split off into ./bones.lua ]]
+--
 
 -- ----------------------------- object property ---------------------------- --
 
@@ -405,7 +406,8 @@ function ObjectRefBase:get_effective_observers() end
 
 -- --------------------------------- nametag -------------------------------- --
 
---[[ ObjectRef:get_nametag_attributes() .. ObjectRef:set_nametag_attributes() split off into ./nametag.lua ]]--
+--[[ ObjectRef:get_nametag_attributes() .. ObjectRef:set_nametag_attributes() split off into ./nametag.lua ]]
+--
 
 -- ---------------------------------- GUID ---------------------------------- --
 

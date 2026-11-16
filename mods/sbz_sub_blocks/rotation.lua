@@ -47,40 +47,40 @@ local new_facedir = sbz_sub_blocks.facedir_axis_rotation[current_facedir][P_X]
 -- `up` and `right` refer to the reference face's local meanings
 local FACEDIR_ORIENTATION = {
     -- reference face on +Y (top)
-    [0]  = { normal="+Y", up="+Z", right="+X" },
-    [1]  = { normal="+Y", up="+X", right="-Z" },
-    [2]  = { normal="+Y", up="-Z", right="-X" },
-    [3]  = { normal="+Y", up="-X", right="+Z" },
+    [0] = { normal = "+Y", up = "+Z", right = "+X" },
+    [1] = { normal = "+Y", up = "+X", right = "-Z" },
+    [2] = { normal = "+Y", up = "-Z", right = "-X" },
+    [3] = { normal = "+Y", up = "-X", right = "+Z" },
 
     -- reference face on +Z (south side)
-    [4]  = { normal="+Z", up="-Y", right="+X" },
-    [5]  = { normal="+Z", up="+X", right="+Y" },
-    [6]  = { normal="+Z", up="+Y", right="-X" },
-    [7]  = { normal="+Z", up="-X", right="-Y" },
+    [4] = { normal = "+Z", up = "-Y", right = "+X" },
+    [5] = { normal = "+Z", up = "+X", right = "+Y" },
+    [6] = { normal = "+Z", up = "+Y", right = "-X" },
+    [7] = { normal = "+Z", up = "-X", right = "-Y" },
 
     -- reference face on -Z (north side)
-    [8]  = { normal="-Z", up="+Y", right="+X" },
-    [9]  = { normal="-Z", up="+X", right="-Y" },
-    [10] = { normal="-Z", up="-Y", right="-X" },
-    [11] = { normal="-Z", up="-X", right="+Y" },
+    [8] = { normal = "-Z", up = "+Y", right = "+X" },
+    [9] = { normal = "-Z", up = "+X", right = "-Y" },
+    [10] = { normal = "-Z", up = "-Y", right = "-X" },
+    [11] = { normal = "-Z", up = "-X", right = "+Y" },
 
     -- reference face on +X (west side)
-    [12] = { normal="+X", up="+Z", right="-Y" },
-    [13] = { normal="+X", up="-Y", right="-Z" },
-    [14] = { normal="+X", up="-Z", right="+Y" },
-    [15] = { normal="+X", up="+Y", right="+Z" },
+    [12] = { normal = "+X", up = "+Z", right = "-Y" },
+    [13] = { normal = "+X", up = "-Y", right = "-Z" },
+    [14] = { normal = "+X", up = "-Z", right = "+Y" },
+    [15] = { normal = "+X", up = "+Y", right = "+Z" },
 
     -- reference face on -X (east side)
-    [16] = { normal="-X", up="+Z", right="+Y" },
-    [17] = { normal="-X", up="+Y", right="-Z" },
-    [18] = { normal="-X", up="-Z", right="-Y" },
-    [19] = { normal="-X", up="-Y", right="+Z" },
+    [16] = { normal = "-X", up = "+Z", right = "+Y" },
+    [17] = { normal = "-X", up = "+Y", right = "-Z" },
+    [18] = { normal = "-X", up = "-Z", right = "-Y" },
+    [19] = { normal = "-X", up = "-Y", right = "+Z" },
 
     -- reference face on -Y (bottom)
-    [20] = { normal="-Y", up="+Z", right="-X" },
-    [21] = { normal="-Y", up="-X", right="-Z" },
-    [22] = { normal="-Y", up="-Z", right="+X" },
-    [23] = { normal="-Y", up="+X", right="+Z" },
+    [20] = { normal = "-Y", up = "+Z", right = "-X" },
+    [21] = { normal = "-Y", up = "-X", right = "-Z" },
+    [22] = { normal = "-Y", up = "-Z", right = "+X" },
+    [23] = { normal = "-Y", up = "+X", right = "+Z" },
 }
 
 local function axis_str(axis, sign)
@@ -112,9 +112,7 @@ end
 
 local function find_facedir(normal, up, right)
     for facedir, ori in pairs(FACEDIR_ORIENTATION) do
-        if ori.normal == normal and ori.up == up and ori.right == right then
-            return facedir
-        end
+        if ori.normal == normal and ori.up == up and ori.right == right then return facedir end
     end
     return nil
 end
@@ -157,18 +155,30 @@ local WUV_FRAME_BY_NORMAL = {
 }
 
 local AXIS_ENUM_TO_STR = {
-    [P_X] = "+X", [P_Y] = "+Y", [P_Z] = "+Z",
-    [M_X] = "-X", [M_Y] = "-Y", [M_Z] = "-Z",
+    [P_X] = "+X",
+    [P_Y] = "+Y",
+    [P_Z] = "+Z",
+    [M_X] = "-X",
+    [M_Y] = "-Y",
+    [M_Z] = "-Z",
 }
 
 local STR_TO_AXIS_ENUM = {
-    ["+X"] = P_X, ["+Y"] = P_Y, ["+Z"] = P_Z,
-    ["-X"] = M_X, ["-Y"] = M_Y, ["-Z"] = M_Z,
+    ["+X"] = P_X,
+    ["+Y"] = P_Y,
+    ["+Z"] = P_Z,
+    ["-X"] = M_X,
+    ["-Y"] = M_Y,
+    ["-Z"] = M_Z,
 }
 
 local AXIS_NEGATE = {
-    [P_X] = M_X, [P_Y] = M_Y, [P_Z] = M_Z,
-    [M_X] = P_X, [M_Y] = P_Y, [M_Z] = P_Z,
+    [P_X] = M_X,
+    [P_Y] = M_Y,
+    [P_Z] = M_Z,
+    [M_X] = P_X,
+    [M_Y] = P_Y,
+    [M_Z] = P_Z,
 }
 
 -- Sanity-check WUV_FRAME_BY_NORMAL against FACEDIR_ORIENTATION at load
@@ -301,34 +311,32 @@ sbz_sub_blocks.default_corner_style = {
 }
 
 sbz_sub_blocks.default_facing_modes = {
-    corner              = "corner",
-    notched             = "corner",
-    clump               = "corner",
-    hinge               = "corner",
-    chevron             = "corner",
-    checkered           = "corner",
-    sconce              = "corner",
-    boot                = "corner",
-    hateful_bow         = "corner",
-    hedgehog            = "corner",
-    triple_diagonal     = "corner",
-    triple_notched      = "corner",
-    triagonal           = "corner",
+    corner = "corner",
+    notched = "corner",
+    clump = "corner",
+    hinge = "corner",
+    chevron = "corner",
+    checkered = "corner",
+    sconce = "corner",
+    boot = "corner",
+    hateful_bow = "corner",
+    hedgehog = "corner",
+    triple_diagonal = "corner",
+    triple_notched = "corner",
+    triagonal = "corner",
     triagonally_notched = "corner",
-    lefty               = "corner",
-    righty              = "corner",
-    rabbit              = "corner",
-    cubby               = "side",
-    stair               = "side",
-    step                = "side",
-    slab                = "slab",
+    lefty = "corner",
+    righty = "corner",
+    rabbit = "corner",
+    cubby = "side",
+    stair = "side",
+    step = "side",
+    slab = "slab",
 }
 
 local function resolve_facing_mode(shape, corner_style)
     if shape == "slab" then return "slab" end
-    if corner_style == nil then
-        return sbz_sub_blocks.default_facing_modes[shape] or "side"
-    end
+    if corner_style == nil then return sbz_sub_blocks.default_facing_modes[shape] or "side" end
     return corner_style and "corner" or "side"
 end
 
@@ -399,9 +407,9 @@ end
 
 -- Base facedir values per normal axis and sign
 local FACE_BASE_FACEDIR = {
-    y = { [1] = 0,  [-1] = 20 },
-    z = { [1] = 4,  [-1] = 8  },
-    x = { [1] = 12, [-1] = 16 }
+    y = { [1] = 0, [-1] = 20 },
+    z = { [1] = 4, [-1] = 8 },
+    x = { [1] = 12, [-1] = 16 },
 }
 
 -- Extracts local 2D coordinates on the face based on the required quadrants
@@ -505,10 +513,7 @@ end
 -- precisely right = normal x up, matching the up x right = normal
 -- convention every entry in FACEDIR_ORIENTATION follows).
 local function right_from_normal_and_up(normal_axis, normal_sign, up_axis, up_sign)
-    return vec_to_axis_sign(vec_cross(
-        axis_to_vec(normal_axis, normal_sign),
-        axis_to_vec(up_axis, up_sign)
-    ))
+    return vec_to_axis_sign(vec_cross(axis_to_vec(normal_axis, normal_sign), axis_to_vec(up_axis, up_sign)))
 end
 
 -- Facedir from the raycast hit point, or nil if intersection data is
@@ -528,8 +533,7 @@ local function raycast_facedir(pointed_thing, facing_mode)
     local face_axis, face_sign = dominant_face_axis(normal)
 
     -- Get local 2D coords and their axis/sign mapping
-    local u, v, u_axis, u_sign, v_axis, v_sign =
-        get_local_uv(offset, face_axis, face_sign)
+    local u, v, u_axis, u_sign, v_axis, v_sign = get_local_uv(offset, face_axis, face_sign)
 
     local up, right, axis_str_val
 
@@ -552,8 +556,7 @@ local function raycast_facedir(pointed_thing, facing_mode)
             -- Keep the clicked face's own normal as "up" so the slab
             -- stands upright instead of toppling onto its side.
             local up_axis, up_sign = face_axis, face_sign
-            local right_axis, right_sign =
-                right_from_normal_and_up(target_axis, target_sign, up_axis, up_sign)
+            local right_axis, right_sign = right_from_normal_and_up(target_axis, target_sign, up_axis, up_sign)
 
             axis_str_val = axis_str(target_axis, target_sign)
             up = axis_str(up_axis, up_sign)
@@ -578,7 +581,11 @@ local function raycast_facedir(pointed_thing, facing_mode)
     local facedir = assert(
         find_facedir(axis_str_val, up, right),
         "sbz_sub_blocks: FACEDIR_ORIENTATION missing mapping for normal="
-            .. axis_str_val .. " up=" .. up .. " right=" .. right
+            .. axis_str_val
+            .. " up="
+            .. up
+            .. " right="
+            .. right
     )
 
     return facedir

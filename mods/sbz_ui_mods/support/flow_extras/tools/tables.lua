@@ -11,18 +11,16 @@ local unpack = table.unpack or unpack
 ---@return fun(callback:fun(control:C, ...:V):R): R[] # The final function builds a list and returns it
 ---@nodiscard
 function flow_extras.For(iterator, invariant, control)
-	return function (callback)
-		local accumulator = {}
-		while true do
-			local iteration_result = { iterator(invariant, control) }
-			control = iteration_result[1]
-			if not control then
-				break
-			end
-			accumulator[#accumulator+1] = callback(unpack(iteration_result))
-		end
-		return accumulator
-	end
+    return function(callback)
+        local accumulator = {}
+        while true do
+            local iteration_result = { iterator(invariant, control) }
+            control = iteration_result[1]
+            if not control then break end
+            accumulator[#accumulator + 1] = callback(unpack(iteration_result))
+        end
+        return accumulator
+    end
 end
 
 ---@class flow_extras.table_join
@@ -33,29 +31,27 @@ flow_extras.table_join = {}
 ---@param a table modified with the features in b
 ---@param b table
 function flow_extras.table_join.unpack(a, b)
-	for _, value in ipairs(b) do
-		a[#a+1] = value
-	end
+    for _, value in ipairs(b) do
+        a[#a + 1] = value
+    end
 end
 
 ---merge values into first table, ignoring duplicates
 ---@param a table modified with the features in b
 ---@param b table
 function flow_extras.table_join.ignore(a, b)
-	for key, value in pairs(b) do
-		if not a[key] then
-			a[key] = value
-		end
-	end
+    for key, value in pairs(b) do
+        if not a[key] then a[key] = value end
+    end
 end
 
 ---merge values into first table, replacing duplicates
 ---@param a table modified with the features in b
 ---@param b table
 function flow_extras.table_join.replace(a, b)
-	for key, value in pairs(b) do
-		a[key] = value
-	end
+    for key, value in pairs(b) do
+        a[key] = value
+    end
 end
 
 ---merge two tables, numeric indexes are merged like table.unpack, others are merged like flow_extras.table_join.ignore
@@ -64,13 +60,13 @@ end
 ---@param a table modified with the features in b
 ---@param b table
 function flow_extras.table_join.unpack_ignore(a, b)
-	for key, value in pairs(b) do
-		if type(key) == "number" then
-			a[#a+1] = value
-		elseif not a[key] then
-			a[key] = value
-		end
-	end
+    for key, value in pairs(b) do
+        if type(key) == "number" then
+            a[#a + 1] = value
+        elseif not a[key] then
+            a[key] = value
+        end
+    end
 end
 
 ---merge two tables, numeric indexes are merged like table.unpack, others are merged like flow_extras.table_join.replace
@@ -79,11 +75,11 @@ end
 ---@param a table modified with the features in b
 ---@param b table
 function flow_extras.table_join.unpack_replace(a, b)
-	for key, value in pairs(b) do
-		if type(key) == "number" then
-			a[#a+1] = value
-		else
-			a[key] = value
-		end
-	end
+    for key, value in pairs(b) do
+        if type(key) == "number" then
+            a[#a + 1] = value
+        else
+            a[key] = value
+        end
+    end
 end

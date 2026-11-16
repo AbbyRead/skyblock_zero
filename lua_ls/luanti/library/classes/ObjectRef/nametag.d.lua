@@ -45,7 +45,6 @@ automatically based on user settings. Default: `false`.
 ]]
 ---@field bgcolor ColorSpec|false?
 
-
 -- ---------------------------- ObjectRef methods --------------------------- --
 
 ---@class _.ObjectRef.__base

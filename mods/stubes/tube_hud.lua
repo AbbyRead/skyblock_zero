@@ -19,7 +19,7 @@ function stube.get_player_pointing(player, filter)
 
     local ray = core.raycast(eye_pos, vector.add(eye_pos, vector.multiply(look_dir, look_max)), false, false)
     for pointed_thing in ray do
-        if pointed_thing.type == 'node' then
+        if pointed_thing.type == "node" then
             local node = core.get_node(pointed_thing.under)
             if filter(node, pointed_thing) then return pointed_thing.under, pointed_thing, node end
         end
@@ -30,7 +30,7 @@ function stube.hud_update(player)
     local player_name = player:get_player_name()
 
     local tube_pos, _, tube_node = stube.get_player_pointing(player, function(node) -- rip performance
-        return core.get_item_group(node.name, 'stube') == 1
+        return core.get_item_group(node.name, "stube") == 1
     end)
 
     if ids[player_name] then
@@ -48,13 +48,13 @@ function stube.hud_update(player)
     for dir, connection in pairs(tube_state.connections) do
         table.insert(
             ids[player_name],
-            player:hud_add {
-                type = 'waypoint',
+            player:hud_add({
+                type = "waypoint",
                 precision = 0,
                 name = tostring(connection.stack:get_count()),
                 number = (connection.stack:get_count() / connection.stack:get_stack_max()) * 0xFFFFFF, -- i love the not at all confusing HUD api
                 world_pos = stube.get_precise_connection_pos(tube_pos, dir),
-            }
+            })
         )
     end
 end

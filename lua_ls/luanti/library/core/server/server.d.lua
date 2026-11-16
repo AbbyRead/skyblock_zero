@@ -71,4 +71,5 @@ function core.remove_player(name) end
 ---@return boolean success
 function core.remove_player_auth(name) end
 
---[[ core.dynamic_add_media() split off into dynamic_media.lua ]]--
+--[[ core.dynamic_add_media() split off into dynamic_media.lua ]]
+--

@@ -43,9 +43,7 @@ local COLOR_PARAMTYPE2 = {
 local function tiles_worldaligned(tiles)
     if not tiles then return nil end
     for _, t in ipairs(tiles) do
-        if type(t) == "table" and t.align_style then
-            return t.align_style == "world"
-        end
+        if type(t) == "table" and t.align_style then return t.align_style == "world" end
     end
     return nil
 end
@@ -88,7 +86,9 @@ local function expand_tiles(tiles)
     if n == 0 or n >= 6 then return tiles end
     local last = tiles[n]
     local out = {}
-    for i = 1, 6 do out[i] = tiles[i] or last end
+    for i = 1, 6 do
+        out[i] = tiles[i] or last
+    end
     return out
 end
 
@@ -115,7 +115,7 @@ local SHAPE_INNER_QUADRANTS = {
     slab = { [1] = { 1, 2, 3, 4 } },
     triagonal = { [1] = { 4 }, [2] = { 3 }, [3] = { 2 }, [4] = { 4 }, [5] = { 3 }, [6] = { 1 } },
     triagonally_notched = { [1] = { 1 }, [2] = { 2 }, [3] = { 3 }, [4] = { 1 }, [5] = { 2 }, [6] = { 4 } },
-    checkered = { [1] = { 2, 3 }, [2] = { 2, 3 }, [3] = { 2, 3 }, [4] = { 2, 3 }, [5] = { 1, 4 }, [6] = { 1, 4 }, },
+    checkered = { [1] = { 2, 3 }, [2] = { 2, 3 }, [3] = { 2, 3 }, [4] = { 2, 3 }, [5] = { 1, 4 }, [6] = { 1, 4 } },
     corner = { [1] = { 2, 3, 4 }, [3] = { 2 }, [6] = { 1 } },
     boot = { [1] = { 3 }, [3] = { 3 }, [4] = { 1, 3 }, [5] = { 4 }, [6] = { 2, 4 } },
     lefty = { [1] = { 1, 2 }, [3] = { 1, 3 }, [5] = { 2 }, [6] = { 4 } },

@@ -110,7 +110,15 @@ core.register_node("sbz_power:power_fluid_pipe", {
     paramtype = "light",
     sunlight_propagates = true,
 
-    groups = { matter = 1, cracky = 3, fluid_pipe_connects = 1, ui_fluid = 1, sbz_fluid_conducts = 1, pipe_connects = 1, pipe_conducts = 1, },
+    groups = {
+        matter = 1,
+        cracky = 3,
+        fluid_pipe_connects = 1,
+        ui_fluid = 1,
+        sbz_fluid_conducts = 1,
+        pipe_connects = 1,
+        pipe_conducts = 1,
+    },
 
     node_box = {
         type = "connected",

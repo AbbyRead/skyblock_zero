@@ -204,8 +204,12 @@ core.register_globalstep(function(dtime)
         if pos.y < safetynet_low - 100 then unlock_achievement(player:get_player_name(), "qid_emptiness") end
         local pstate = sbz_api.allow_players_in_abyss
         local player_state
-        if type(pstate) == "table" and pstate[player:get_player_name()] then player_state = pstate[player:get_player_name()].state end
-        if player_state ~= "" and player_state ~= nil then unlock_achievement(player:get_player_name(), "qid_new_beginnings") end
+        if type(pstate) == "table" and pstate[player:get_player_name()] then
+            player_state = pstate[player:get_player_name()].state
+        end
+        if player_state ~= "" and player_state ~= nil then
+            unlock_achievement(player:get_player_name(), "qid_new_beginnings")
+        end
         -- someone already down in the abyss must not end the loop for everyone after them
         local in_abyss = pos.y < -29000 and player_state ~= nil and player_state ~= ""
         if (player_state == "trapped" or pos.y < safetynet_low - 300) and not in_abyss then

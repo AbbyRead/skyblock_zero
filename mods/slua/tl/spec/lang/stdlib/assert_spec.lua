@@ -1,7 +1,10 @@
 local util = require("spec.util")
 
 describe("assert", function()
-   it("propagates its known facts even with locals", util.check_type_error([[
+    it(
+        "propagates its known facts even with locals",
+        util.check_type_error(
+            [[
       local function f(): string | boolean
          return true
       end
@@ -15,19 +18,30 @@ describe("assert", function()
       print(y .. "!")
       x = f()
       print(x .. "!")
-   ]], {
-      { y = 11, msg = "cannot use operator '..' for types string | boolean and string" },
-      { y = 13, msg = "cannot use operator '..' for types string | boolean and string" },
-   }))
+   ]],
+            {
+                { y = 11, msg = "cannot use operator '..' for types string | boolean and string" },
+                { y = 13, msg = "cannot use operator '..' for types string | boolean and string" },
+            }
+        )
+    )
 
-   it("ignores additional arguments", util.check([[
+    it(
+        "ignores additional arguments",
+        util.check([[
       local f = assert(io.open("nonexistent.txt"))
-   ]]))
+   ]])
+    )
 
-   it("does not crash on no arguments (regression test for #1038)", util.check_type_error([[
+    it(
+        "does not crash on no arguments (regression test for #1038)",
+        util.check_type_error(
+            [[
       assert()
-   ]], {
-      { y = 1, msg = "wrong number of arguments" },
-   }))
-
+   ]],
+            {
+                { y = 1, msg = "wrong number of arguments" },
+            }
+        )
+    )
 end)

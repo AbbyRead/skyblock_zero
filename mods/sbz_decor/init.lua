@@ -51,8 +51,8 @@ core.register_node(
         sunlight_propagates = true,
         walkable = true,
         recycle_into = "sbz_resources:matter_dust 16",
-          -- 4 blobs per 2 factory floors (2:1 ratio); 8 dust per blob; 2 blobs = 16 dust
-        recycle_type = "crushing"
+        -- 4 blobs per 2 factory floors (2:1 ratio); 8 dust per blob; 2 blobs = 16 dust
+        recycle_type = "crushing",
     })
 )
 
@@ -62,7 +62,7 @@ do -- Factory Floor recipe scope
     core.register_craft({
         output = Factory_Floor .. " 2",
         type = "shapeless",
-        recipe = { MB, MB, MB, MB }
+        recipe = { MB, MB, MB, MB },
     })
 end
 
@@ -72,7 +72,7 @@ do -- Factory Floor recipe scope
     core.register_craft({
         output = Factory_Floor .. " 2",
         type = "shapeless",
-        recipe = { MB, MB, MB, MB }
+        recipe = { MB, MB, MB, MB },
     })
     sbz_api.register_recycle_recipe(Factory_Floor)
 end
@@ -98,8 +98,8 @@ core.register_node(
         sunlight_propagates = true,
         walkable = true,
         recycle_into = "sbz_resources:matter_dust 16",
-          -- 2 blobs per factory floor (tiling 1:1 with regular); 8 dust per blob; 2 blobs = 16 dust
-        recycle_type = "crushing"
+        -- 2 blobs per factory floor (tiling 1:1 with regular); 8 dust per blob; 2 blobs = 16 dust
+        recycle_type = "crushing",
     })
 )
 
@@ -111,7 +111,7 @@ do -- Factory Floor (Tiled) recipe scope
     core.register_craft({
         output = Factory_Floor_Tiled .. " 4",
         type = "shapeless",
-        recipe = { FF, FF, FF, FF, },
+        recipe = { FF, FF, FF, FF },
     })
     sbz_api.register_recycle_recipe(Factory_Floor_Tiled)
 end
@@ -253,23 +253,18 @@ local function get_ladder_on_place(ladder_name)
         recursed = recursed or 0
         if recursed > LADDER_AUTOPLACE_LIMIT then return end
 
-        if pointed.type ~= "node" then
-            return core.item_place_node(stack, placer, pointed)
-        end
+        if pointed.type ~= "node" then return core.item_place_node(stack, placer, pointed) end
 
         local target = pointed.under
         local node = core.get_node(target)
 
-        if node.name ~= ladder_name then
-            return core.item_place_node(stack, placer, pointed)
-        end
+        if node.name ~= ladder_name then return core.item_place_node(stack, placer, pointed) end
 
         pointed.under = vector.add(target, LADDER_UP)
         pointed.above = vector.add(pointed.above, LADDER_UP)
 
         if core.get_node(pointed.under).name == ladder_name then
-            local next_on_place =
-                core.registered_nodes[ladder_name].on_place --[[@as LadderPlaceCallback]]
+            local next_on_place = core.registered_nodes[ladder_name].on_place --[[@as LadderPlaceCallback]]
 
             return next_on_place(stack, placer, pointed, recursed + 1)
         end

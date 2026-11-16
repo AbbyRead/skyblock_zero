@@ -23,21 +23,21 @@ local function junction_move_away_from_center(state, target_dir, item, pos)
 end
 
 local junction_size = 0.5 - 0.0001
-stube.register_routing_node('stubes:junction', {
-    description = 'Tube Junction',
+stube.register_routing_node("stubes:junction", {
+    description = "Tube Junction",
     groups = { stube_routing_node = 1, not_in_creative_inventory = stube.experimental and 1 or 0 },
 
     -- visuals:
-    tiles = { { name = 'stube_junction.png', backface_culling = false } },
-    use_texture_alpha = 'clip',
-    drawtype = 'nodebox',
+    tiles = { { name = "stube_junction.png", backface_culling = false } },
+    use_texture_alpha = "clip",
+    drawtype = "nodebox",
     sunlight_propagates = true,
     node_box = {
-        type = 'fixed',
+        type = "fixed",
         fixed = { -junction_size, -junction_size, -junction_size, junction_size, junction_size, junction_size }, -- avoid z fighting, this is an "easter egg" if you manage to notice it
     },
-    paramtype2 = 'color',
-    paramtype = 'light',
+    paramtype2 = "color",
+    paramtype = "light",
 }, {
     speed = speed,
     accept = function(state, tubed_item, pos, accept_dir)

@@ -2,13 +2,13 @@ local align_types, apply_padding, get_and_fill_in_sizes, expand = ...
 
 local function handle_popovers(box, node)
     local popover = node.popover
-    if not popover then
-        return
-    end
+    if not popover then return end
 
     -- Copy popovers to their parent
-    assert(node.type == "container" or node.type == "scroll_container",
-        "Popovers are currently only supported on container elements")
+    assert(
+        node.type == "container" or node.type == "scroll_container",
+        "Popovers are currently only supported on container elements"
+    )
 
     local offset_x, offset_y = node.x, node.y
     if not popover._flow_popover_root then
@@ -36,8 +36,7 @@ local function handle_popovers(box, node)
 
     if node.type == "scroll_container" then
         local ctx = flow.get_context()
-        local offset = (ctx.form[node.scrollbar_name] or 0) *
-            (node.scroll_factor or 0.1)
+        local offset = (ctx.form[node.scrollbar_name] or 0) * (node.scroll_factor or 0.1)
         if node.orientation == "horizontal" then
             offset_x = offset_x - offset
         else

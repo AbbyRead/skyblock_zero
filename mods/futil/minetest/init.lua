@@ -15,11 +15,11 @@ futil.dofile("minetest", "vector")
 
 ---@diagnostic disable-next-line: undefined-global
 if INIT == "game" then
-	futil.dofile("minetest", "globalstep")
-	futil.dofile("minetest", "hud_ephemeral")
-	futil.dofile("minetest", "hud_manager")
-	futil.dofile("minetest", "inventory")
-	futil.dofile("minetest", "object")
-	futil.dofile("minetest", "object_properties")
-	futil.dofile("minetest", "raycast")
+    futil.dofile("minetest", "globalstep")
+    futil.dofile("minetest", "hud_ephemeral")
+    futil.dofile("minetest", "hud_manager")
+    futil.dofile("minetest", "inventory")
+    futil.dofile("minetest", "object")
+    futil.dofile("minetest", "object_properties")
+    futil.dofile("minetest", "raycast")
 end

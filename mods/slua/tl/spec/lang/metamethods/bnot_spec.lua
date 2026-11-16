@@ -1,7 +1,9 @@
 local util = require("spec.util")
 
 describe("unary metamethod __bnot", function()
-   it("can be set on a record", util.check([[
+    it(
+        "can be set on a record",
+        util.check([[
       local type Rec = record
          x: number
          metamethod __bnot: function(Rec): string
@@ -16,9 +18,12 @@ describe("unary metamethod __bnot", function()
       local r = setmetatable({} as Rec, rec_mt)
 
       print((~r):upper())
-   ]]))
+   ]])
+    )
 
-   it("can return arbitrary types", util.check([[
+    it(
+        "can return arbitrary types",
+        util.check([[
       local type Rec = record
          x: number
          metamethod __bnot: function(Rec): Rec
@@ -33,5 +38,6 @@ describe("unary metamethod __bnot", function()
       local r = setmetatable({} as Rec, rec_mt)
 
       print((~r).x)
-   ]]))
+   ]])
+    )
 end)

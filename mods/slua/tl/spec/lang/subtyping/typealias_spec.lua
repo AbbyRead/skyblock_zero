@@ -1,7 +1,9 @@
 local util = require("spec.util")
 
 describe("typealias", function()
-   it("nested type aliases match", util.check([[
+    it(
+        "nested type aliases match",
+        util.check([[
       local record R
          enum E
          end
@@ -15,9 +17,12 @@ describe("typealias", function()
       function R.g(use_alias: R.E2)
          R.f(use_alias)
       end
-   ]]))
+   ]])
+    )
 
-   it("resolves early, works with unions", util.check([[
+    it(
+        "resolves early, works with unions",
+        util.check([[
       local record R
          record P
             x: integer
@@ -31,9 +36,12 @@ describe("typealias", function()
             print("hello")
          end
       end
-   ]]))
+   ]])
+    )
 
-   it("resolves early even if type arguments are not used (regression test for #881)", util.check([[
+    it(
+        "resolves early even if type arguments are not used (regression test for #881)",
+        util.check([[
       local record Foo<T> end
       local record Bar<T> end
 
@@ -42,9 +50,12 @@ describe("typealias", function()
 
       local type Test = {StringFoo: StringBar}
       local test: Test = {}
-   ]]))
+   ]])
+    )
 
-   it("nested generic type aliases work with early resolution (regression test for #888)", util.check([[
+    it(
+        "nested generic type aliases work with early resolution (regression test for #888)",
+        util.check([[
       local record Generic<T>
          x: T
       end
@@ -52,5 +63,6 @@ describe("typealias", function()
       local record Export
          type Test = Generic<string>
       end
-   ]]))
+   ]])
+    )
 end)

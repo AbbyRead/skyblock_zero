@@ -1,7 +1,9 @@
 local util = require("spec.util")
 
 describe("nested long strings and comments", function()
-   it("long comment within long string", util.check [=[
+    it(
+        "long comment within long string",
+        util.check([=[
       local foo = [===[
             long string line 1
             --[[
@@ -10,8 +12,11 @@ describe("nested long strings and comments", function()
             long string line 2
          ]===]
    ]=])
+    )
 
-   it("long string within long comment", util.check [=[
+    it(
+        "long string within long comment",
+        util.check([=[
       --[===[
          long comment line 1
          [[
@@ -21,4 +26,5 @@ describe("nested long strings and comments", function()
       ]===]
       local foo = 1
    ]=])
+    )
 end)

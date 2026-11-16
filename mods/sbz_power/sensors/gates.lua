@@ -103,7 +103,9 @@ local function lgate_action(func)
         if not links then
             meta:set_string(
                 "infotext",
-                S('Needs to be connected with machine linker, make one link with the name "A" and one link with the name "B"')
+                S(
+                    'Needs to be connected with machine linker, make one link with the name "A" and one link with the name "B"'
+                )
             )
             return 0
         end
@@ -380,12 +382,12 @@ local function register_inverted_craft(N1, N2)
     local IL = "sbz_resources:simple_inverted_logic_circuit"
     core.register_craft({
         type = "shapeless",
-        output =   N1,
+        output = N1,
         recipe = { N2, IL },
     })
     core.register_craft({
         type = "shapeless",
-        output =   N2,
+        output = N2,
         recipe = { N1, IL },
     })
 end
@@ -409,18 +411,18 @@ do -- Logic gate recipe scopes
 
     core.register_craft({
         type = "shapeless",
-        output =   OR .. " 2",
+        output = OR .. " 2",
         recipe = { Buffer, Buffer },
     })
     core.register_craft({
         type = "shapeless",
-        output =   AND .. " 2",
+        output = AND .. " 2",
         recipe = { Buffer, NOT },
     })
 
     core.register_craft({
         type = "shapeless",
-        output =   XOR .. " 2",
+        output = XOR .. " 2",
         recipe = { OR, AND },
     })
 end

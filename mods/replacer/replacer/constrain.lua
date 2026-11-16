@@ -56,10 +56,7 @@ end
 function replacer.permit_replace(pos, old_node_def, new_node_def, player_ref, player_name, player_inv, creative_or_give)
     if r.deny_list[old_node_def.name] then
         return false,
-            S(
-                "Replacing nodes of type \"@1\" is not allowed on this server. Replacement failed.",
-                old_node_def.name
-            )
+            S('Replacing nodes of type "@1" is not allowed on this server. Replacement failed.', old_node_def.name)
     end
     if core.is_protected(pos, player_name) then return false, S("Protected at @1", pos_to_string(pos)) end
     return true

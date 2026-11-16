@@ -504,10 +504,13 @@ function drawers.register_drawer_upgrade(name, def)
 end
 
 core.register_chatcommand("drawers_fix", {
-    description = S("Refreshes nearby drawer contents' visual indicators.\n"
-        .. "Should not be necessary except to update in bulk on an old save.\n"
-        .. "Issues: github.com/ChefZander/skyblock_zero/issues\n"
-        .. "Discussion: @1", "discord.gg/kHPbzrfcJ4"),
+    description = S(
+        "Refreshes nearby drawer contents' visual indicators.\n"
+            .. "Should not be necessary except to update in bulk on an old save.\n"
+            .. "Issues: github.com/ChefZander/skyblock_zero/issues\n"
+            .. "Discussion: @1",
+        "discord.gg/kHPbzrfcJ4"
+    ),
     func = function(name)
         local player = core.get_player_by_name(name)
         if not player then return end

@@ -633,15 +633,11 @@ core.register_node(
                 return { velocity }
             end,
             can_insert = function(pos, node, stack, direction)
-                if not vector.equals(pipeworks.facedir_to_right_dir(node.param2), direction) then
-                    return false
-                end
+                if not vector.equals(pipeworks.facedir_to_right_dir(node.param2), direction) then return false end
                 return instatube_can_insert(pos, node, stack, direction)
             end,
             insert_object = function(pos, node, stack, dir, owner, ordering)
-                if not vector.equals(pipeworks.facedir_to_right_dir(node.param2), dir) then
-                    return stack
-                end
+                if not vector.equals(pipeworks.facedir_to_right_dir(node.param2), dir) then return stack end
                 return instatube_insert_object(pos, node, stack, dir, owner, ordering)
             end,
             priority = 80,
@@ -743,17 +739,11 @@ listring[]
             return 0
         end,
         _luacomm_receive = function(pos, msg, from_pos)
-            if type(msg) ~= "table" then
-                return
-            end
+            if type(msg) ~= "table" then return end
 
-            if msg.type ~= "write" then
-                return
-            end
+            if msg.type ~= "write" then return end
 
-            if type(msg.data) ~= "table" then
-                return
-            end
+            if type(msg.data) ~= "table" then return end
 
             local inv = core.get_meta(pos):get_inventory()
 
@@ -763,9 +753,7 @@ listring[]
             local slot = 1
 
             for _, item in ipairs(msg.data) do
-                if slot > 5 then
-                    break
-                end
+                if slot > 5 then break end
 
                 local stack
 
@@ -1040,7 +1028,7 @@ core.register_node(
             matter = 1,
             instatube = 1,
             cracky = 3,
-            
+
             tubedevice_receiver = 1,
             tubedevice = 1,
         },
@@ -1114,7 +1102,12 @@ core.register_node(
     unifieddyes.def({
         description = "Power Instatube",
         sounds = sbz_audio.glass(),
-        connects_to = { "sbz_instatube:instant_tube", "group:tubedevice", "pipeworks:automatic_filter_injector", "group:pipe_connects" },
+        connects_to = {
+            "sbz_instatube:instant_tube",
+            "group:tubedevice",
+            "pipeworks:automatic_filter_injector",
+            "group:pipe_connects",
+        },
         info_extra = { "Deliver items in record time! (Also less lag and less weird behavior!)" },
         connect_sides = { "top", "bottom", "front", "left", "back", "right" },
         paramtype2 = "color",
@@ -1129,10 +1122,10 @@ core.register_node(
         groups = {
             matter = 1,
             cracky = 3,
-            
+
             instatube = 1,
-			pipe_connects = 1,
-			pipe_conducts = 1,
+            pipe_connects = 1,
+            pipe_conducts = 1,
             tubedevice_receiver = 1,
             tubedevice = 1,
         },
@@ -1164,7 +1157,12 @@ core.register_node(
     unifieddyes.def({
         description = "Power Battery Instatube",
         sounds = sbz_audio.glass(),
-        connects_to = { "sbz_instatube:instant_tube", "group:tubedevice", "pipeworks:automatic_filter_injector", "group:pipe_connects" },
+        connects_to = {
+            "sbz_instatube:instant_tube",
+            "group:tubedevice",
+            "pipeworks:automatic_filter_injector",
+            "group:pipe_connects",
+        },
         info_extra = { "Deliver items in record time! (Also less lag and less weird behavior!)" },
         connect_sides = { "top", "bottom", "front", "left", "back", "right" },
         paramtype2 = "color",
@@ -1180,14 +1178,14 @@ core.register_node(
             matter = 1,
             cracky = 3,
             instatube = 1,
-			pipe_connects = 1,
-			pipe_conducts = 1,
+            pipe_connects = 1,
+            pipe_conducts = 1,
             tubedevice_receiver = 1,
             tubedevice = 1,
             sbz_battery = 1,
             sbz_machine = 1,
         },
-		battery_max = battery_capacity,
+        battery_max = battery_capacity,
         node_box = {
             type = "connected",
             disconnected = wire(wire_size),
@@ -1216,10 +1214,13 @@ core.register_node(
             )
             meta:set_string("infotext", string.format(S("Battery: %s power"), sbz_api.format_power(power, max_power)))
         end,
-        
+
         action = function(pos, node, meta, supply, demand)
             local current_power = meta:get_int("power")
-            meta:set_string("infotext", string.format(S("Battery: %s power"), sbz_api.format_power(current_power, battery_capacity)))
+            meta:set_string(
+                "infotext",
+                string.format(S("Battery: %s power"), sbz_api.format_power(current_power, battery_capacity))
+            )
         end,
     })
 )

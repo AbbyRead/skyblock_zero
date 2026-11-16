@@ -181,9 +181,7 @@ core.register_node("sbz_abyss:loot_container", {
             sbz_realms.generate_loot(inv, { "main" }, 1)
         else
             local scale = 1
-            if actions.conf and type(actions.conf.scale) == "number" then
-                scale = scale * actions.conf.scale
-            end
+            if actions.conf and type(actions.conf.scale) == "number" then scale = scale * actions.conf.scale end
             sbz_realms.generate_loot(inv, { "main", actions.realm_type }, scale)
         end
         keep_at_most_one_part(inv)
@@ -227,6 +225,10 @@ core.register_abm({
     action = function(pos, node, active_object_count, active_object_count_wider)
         local prefab = sbz_realms.load_prefab_from_file(PF .. "rift_obelisk.prefab")
         if not prefab then return end
-        sbz_realms.load_prefab(vector.subtract(pos, vector.new(1, 1, 1)), vector.add(pos, vector.new(31, 31, 31)), prefab)
+        sbz_realms.load_prefab(
+            vector.subtract(pos, vector.new(1, 1, 1)),
+            vector.add(pos, vector.new(31, 31, 31)),
+            prefab
+        )
     end,
 })

@@ -2,7 +2,9 @@ local S = core.get_translator("travelnet")
 
 return function(node_info, fields, player)
     local network = travelnet.get_network(node_info.props.owner_name, node_info.props.station_network)
-    if not network then return false, S("Station '@1' does not exist (anymore?)" .. " " .. "on this network.", fields.target or "?") end
+    if not network then
+        return false, S("Station '@1' does not exist (anymore?)" .. " " .. "on this network.", fields.target or "?")
+    end
 
     if node_info.node ~= nil and node_info.props.is_elevator then
         for k, _ in pairs(network) do
@@ -94,7 +96,9 @@ return function(node_info, fields, player)
         target_pos = vector.add(target_pos, player_model_vec)
         -- add travelnet bottom plate offset
         target_pos = vector.add(target_pos, { x = 0, y = 0.05, z = 0 })
-        if sbz_api.no_teleport_list[player:get_player_name()] == true then return false, S("You can't teleport right now") end
+        if sbz_api.no_teleport_list[player:get_player_name()] == true then
+            return false, S("You can't teleport right now")
+        end
         player:set_pos(target_pos)
         travelnet.rotate_player(target_pos, player)
     end

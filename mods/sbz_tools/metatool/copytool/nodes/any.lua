@@ -15,9 +15,15 @@ local definition = {
 }
 
 -- Returning false from before_read/before_write prevents copy and paste on unknown nodes.
-function definition:before_read() return false end
-function definition:before_write() return false end
-function definition:before_info() return true end
+function definition:before_read()
+    return false
+end
+function definition:before_write()
+    return false
+end
+function definition:before_info()
+    return true
+end
 function definition:copy() end
 function definition:paste() end
 

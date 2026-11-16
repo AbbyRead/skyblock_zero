@@ -6,12 +6,10 @@ formspec_ast.formspec_escape = core.formspec_escape
 -- Parses and unparses plain formspecs and just unparses AST trees.
 function formspec_ast.interpret(spec, custom_handlers)
     local ast = spec --[[@as formspec_ast.Tree?]]
-    if type(spec) == 'string' then
+    if type(spec) == "string" then
         local err
         ast, err = formspec_ast.formspec_to_ast(spec, custom_handlers)
-        if not ast then
-            return nil, err
-        end
+        if not ast then return nil, err end
     end
     return formspec_ast.ast_to_formspec(ast --[[@as formspec_ast.Tree]])
 end
@@ -45,9 +43,7 @@ local function walk_inner(tree, container_elements)
         -- Get child at index
         local elem = tree[i]
         while not elem do -- current child is invalid
-            if parent_idx < 1 then
-                return
-            end
+            if parent_idx < 1 then return end
 
             -- Restore parent's relative index
             tree, i = parent_trees[parent_idx], parent_indexes[parent_idx]
@@ -63,7 +59,7 @@ end
 
 -- Returns an iterator over all nodes in a formspec AST, including ones in
 -- containers.
-local default_container_elements = {container = true, scroll_container = true}
+local default_container_elements = { container = true, scroll_container = true }
 ---@param provided_container_elms? table<string, true>
 function formspec_ast.walk(tree, provided_container_elms)
     return walk_inner(tree, provided_container_elms or default_container_elements)
@@ -85,9 +81,7 @@ end
 -- Returns the first element in the AST tree that has the given name.
 function formspec_ast.get_element_by_name(tree, name)
     for elem in formspec_ast.walk(tree) do
-        if elem.name == name then
-            return elem
-        end
+        if elem.name == name then return elem end
     end
 end
 
@@ -96,9 +90,7 @@ end
 function formspec_ast.get_elements_by_name(tree, name)
     local res = {}
     for elem in formspec_ast.walk(tree) do
-        if elem.name == name then
-            table.insert(res, elem)
-        end
+        if elem.name == name then table.insert(res, elem) end
     end
     return res
 end
@@ -107,7 +99,7 @@ end
 function formspec_ast.apply_offset(elements, x, y)
     x, y = x or 0, y or 0
     for _, elem in ipairs(elements) do
-        if type(elem.x) == 'number' and type(elem.y) == 'number' then
+        if type(elem.x) == "number" and type(elem.y) == "number" then
             elem.x = elem.x + x
             elem.y = elem.y + y
         end
@@ -115,11 +107,11 @@ function formspec_ast.apply_offset(elements, x, y)
 end
 
 -- Removes container elements and fixes nodes inside containers.
-local flatten_containers = {container = true}
+local flatten_containers = { container = true }
 function formspec_ast.flatten(tree)
-    local res = {formspec_version=tree.formspec_version}
+    local res = { formspec_version = tree.formspec_version }
     for elem in walk_inner(table.copy(tree), flatten_containers) do
-        if elem.type == 'container' then
+        if elem.type == "container" then
             formspec_ast.apply_offset(elem, elem.x, elem.y)
         else
             table.insert(res, elem)
@@ -132,27 +124,22 @@ end
 -- formspec_ast.interpret first and will return an error message if the
 -- formspec could not be parsed.
 function formspec_ast.show_formspec(player, formname, formspec)
-    if core.is_player(player) then
-        player = player:get_player_name()
-    end
-    if type(player) ~= 'string' or player == '' then
-        return 'No such player!'
-    end
+    if core.is_player(player) then player = player:get_player_name() end
+    if type(player) ~= "string" or player == "" then return "No such player!" end
 
     local new_fs, err = formspec_ast.interpret(formspec)
     if new_fs then
         core.show_formspec(player, formname, new_fs)
     else
-        core.log('warning', 'formspec_ast.show_formspec(): ' ..
-            tostring(err))
+        core.log("warning", "formspec_ast.show_formspec(): " .. tostring(err))
         return err
     end
 end
 
 -- Alias invsize[] to size[]
-formspec_ast.register_element('invsize', function(raw, parse)
+formspec_ast.register_element("invsize", function(raw, parse)
     return {
-        type = 'size',
+        type = "size",
         w = parse.number(raw[1][1]),
         h = parse.number(raw[1][2]),
     }
@@ -163,54 +150,53 @@ end)
 -- animation workaround.
 -- This may be removed from a later formspec_ast release.
 -- size[5,2]formspec_ast:centered_label[0,0;5,1;Centered label]
-formspec_ast.register_element('formspec_ast:centered_label', function(raw,
-        parse)
+formspec_ast.register_element("formspec_ast:centered_label", function(raw, parse)
     -- Create a container
     return {
-        type = 'container',
+        type = "container",
         x = parse.number(raw[1][1]),
         y = parse.number(raw[1][2]),
 
         -- Add a background-less image button with the text.
         {
-            type = 'image_button',
+            type = "image_button",
             x = 0,
             y = 0,
             w = parse.number(raw[2][1]),
             h = parse.number(raw[2][2]),
-            texture_name = 'blank.png',
-            name = '',
+            texture_name = "blank.png",
+            name = "",
             label = parse.string(raw[3]),
             noclip = true,
             drawborder = false,
-            pressed_texture_name = '',
+            pressed_texture_name = "",
         },
 
         -- Add another background-less image button to hack around the click
         -- animation.
         {
-            type = 'image_button',
+            type = "image_button",
             x = 0,
             y = 0,
             w = parse.number(raw[2][1]),
             h = parse.number(raw[2][2]),
-            texture_name = '',
-            name = '',
-            label = '',
+            texture_name = "",
+            name = "",
+            label = "",
             noclip = true,
             drawborder = false,
-            pressed_texture_name = '',
+            pressed_texture_name = "",
         },
     }
 end)
 
 -- Add a formspec element to crash clients
 -- This may be removed from a later formspec_ast release.
-formspec_ast.register_element('formspec_ast:crash', function(_, _)
+formspec_ast.register_element("formspec_ast:crash", function(_, _)
     return {
-        type = 'list',
-        inventory_location = '___die',
-        list_name = 'crash',
+        type = "list",
+        inventory_location = "___die",
+        list_name = "crash",
         x = 0,
         y = 0,
         w = 0,

@@ -43,7 +43,6 @@ Whether the player takes damage from nodes.
 ]]
 ---@field node_damage boolean?
 
-
 -- ---------------------------- PlayerRef methods --------------------------- --
 
 ---@class PlayerRef

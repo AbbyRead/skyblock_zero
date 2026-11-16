@@ -329,7 +329,6 @@ Minimal level of logging to be written to chat. Default `"error"`.
 ]]
 ---@field random_input boolean?
 
-
 ---@class _.LuantiSettings.advanced.developer_options.debugging.ctx_server : _.LuantiSettings.advanced.developer_options.debugging.ctx_common
 --[[
 #    Enable random mod loading (mainly used for testing).

@@ -51,7 +51,6 @@ Collide with other objects if physical = true
 ]]
 ---@field collide_with_objects boolean?
 
-
 ---@class _.ObjectProperties.__base.get
 --[[
 Collide with `walkable` nodes.
@@ -62,7 +61,8 @@ Collide with other objects if physical = true
 ]]
 ---@field collide_with_objects boolean
 
---[[ ObjectPropertiesBaseSet.collisionbox .. ObjectPropertiesBaseGet.selectionbox split off into box.lua ]]--
+--[[ ObjectPropertiesBaseSet.collisionbox .. ObjectPropertiesBaseGet.selectionbox split off into box.lua ]]
+--
 
 -- -------------------------------------------------------------------------- --
 
@@ -231,7 +231,6 @@ Sets background color of nametag
 Default: false
 ]]
 ---@field nametag_bgcolor ColorSpec
-
 
 -- -------------------------------------------------------------------------- --
 

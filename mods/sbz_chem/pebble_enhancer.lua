@@ -54,12 +54,8 @@ listring[current_player;main]listring[context;input]listring[current_player;main
         if cache_time > 0 and os.time() - cache_time < 5 then
             rad = meta:get_float("rad_cache_value")
         else
-            local rad_nodes = core.find_nodes_in_area(
-                vector.subtract(pos, 2),
-                vector.add(pos, 2),
-                { "group:radioactive" },
-                true
-            )
+            local rad_nodes =
+                core.find_nodes_in_area(vector.subtract(pos, 2), vector.add(pos, 2), { "group:radioactive" }, true)
             rad = 0
             for nodename, poslist in pairs(rad_nodes) do
                 local val = core.get_item_group(nodename, "radioactive")
@@ -91,9 +87,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
             local outputs = {}
 
             for _, v in pairs(crafts) do
-                if not v.chance or math.random() <= v.chance / 100 then
-                    outputs[#outputs + 1] = ItemStack(v.output)
-                end
+                if not v.chance or math.random() <= v.chance / 100 then outputs[#outputs + 1] = ItemStack(v.output) end
             end
 
             for k, v in ipairs(outputs) do
@@ -116,9 +110,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
 
         if worked then
             local infotext = S("Enhancing...")
-            if efficiency > 1 then
-                infotext = S("Enhancing... (x@1)", efficiency)
-            end
+            if efficiency > 1 then infotext = S("Enhancing... (x@1)", efficiency) end
             meta:set_string("infotext", infotext)
             core.sound_play(
                 { name = "gen_strong_cycling_hum", gain = 0.8 },

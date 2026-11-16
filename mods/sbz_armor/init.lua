@@ -272,26 +272,26 @@ sbz_ui.register_page("sbz_armor", {
 
         local location = "detached:sbz_armor:" .. player:get_player_name()
         local props = player:get_properties()
-        return gui.HBox{
+        return gui.HBox({
             spacing = 0.4,
-            gui.List{
+            gui.List({
                 inventory_location = location,
                 list_name = "main",
                 w = SLOT_COLS,
                 h = math.ceil(#piece_types.by_id / SLOT_COLS),
-            },
-            gui.Listring{ inventory_location = location, list_name = "main" },
-            gui.Listring{ inventory_location = "current_player", list_name = "main" },
-            gui.Model{
+            }),
+            gui.Listring({ inventory_location = location, list_name = "main" }),
+            gui.Listring({ inventory_location = "current_player", list_name = "main" }),
+            gui.Model({
                 w = MODEL_W,
                 h = MODEL_H,
                 mesh = props.mesh,
                 textures = props.textures,
                 rotation_x = 0,
                 rotation_y = 180,
-            },
+            }),
             sbz_ui.hypertext(player, { w = TEXT_W, h = TEXT_H, text = table.concat(protections, "\n") }),
-        }
+        })
     end,
 })
 

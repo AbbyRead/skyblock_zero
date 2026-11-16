@@ -38,12 +38,16 @@ local GRID_SPAN = sbz_ui.metrics.span(CRAFT_GRID_WIDTH, SLOT_SIZE, SLOT_GAP)
 
 ---@param name string
 ---@return boolean
-local function is_group_spec(name) return name:sub(1, #GROUP_PREFIX) == GROUP_PREFIX end
+local function is_group_spec(name)
+    return name:sub(1, #GROUP_PREFIX) == GROUP_PREFIX
+end
 
 ---No-op marker for a translatable format string that is applied later.
 ---@param s string
 ---@return string
-local function NS(s) return s end
+local function NS(s)
+    return s
+end
 
 ---Panel that takes whatever room its parent leaves, holding `text` wrapped to fit.
 ---A Textarea without a name is read-only and scrolls when the text is too tall.
@@ -51,7 +55,7 @@ local function NS(s) return s end
 ---@param text string
 ---@return table widget
 local function description_panel(player, text)
-    local panel = sbz_ui.panel(player, gui.Textarea { w = 1, h = 1, default = sbz_ui.plain_text(player, text) })
+    local panel = sbz_ui.panel(player, gui.Textarea({ w = 1, h = 1, default = sbz_ui.plain_text(player, text) }))
     panel.expand = true
     return panel
 end
@@ -129,20 +133,22 @@ local function stack_button(size, item, replacement)
             .. S("Replaced by: @1", ("%s [%s]"):format(replacement:get_description(), replacement:get_name()))
     end
 
-    local button = gui.ItemImageButton {
+    local button = gui.ItemImageButton({
         w = size,
         h = size,
         item_name = displayitem,
         label = show_is_group and "G" or "",
         tooltip = tooltip ~= "" and tooltip or nil,
-        on_event = function(player, ctx) return sbz_ui.on_item_click(player, ctx --[[@as PlayerUIState]], selectitem) end,
-    }
+        on_event = function(player, ctx)
+            return sbz_ui.on_item_click(player, ctx --[[@as PlayerUIState]], selectitem)
+        end,
+    })
     if not replacement then return button end
 
-    return gui.Stack {
+    return gui.Stack({
         button,
-        gui.Label { label = "R", align_h = "right", align_v = "top" },
-    }
+        gui.Label({ label = "R", align_h = "right", align_v = "top" }),
+    })
 end
 
 ---Row of buttons that run `on_press(amount)` for each amount.
@@ -150,13 +156,15 @@ end
 ---@param on_press fun(player: PlayerRef, ctx: PlayerUIState, amount: integer): boolean|nil
 ---@return table row HBox, extendable with more buttons
 local function amount_buttons(amounts, on_press)
-    local row = gui.HBox { spacing = 0.05 }
+    local row = gui.HBox({ spacing = 0.05 })
     for _, amount in ipairs(amounts) do
-        row[#row + 1] = gui.Button {
+        row[#row + 1] = gui.Button({
             min_w = AMOUNT_BTN_MIN_W,
             label = tostring(amount),
-            on_event = sbz_ui.clicking(function(p, c) return on_press(p, c, amount) end),
-        }
+            on_event = sbz_ui.clicking(function(p, c)
+                return on_press(p, c, amount)
+            end),
+        })
     end
     return row
 end
@@ -210,7 +218,7 @@ end
 ---@param min_w number|nil
 ---@return table widget
 local function centered_label(text, min_w)
-    return gui.Label { label = text, min_w = min_w, align_h = "center", style = { font = "mono" } }
+    return gui.Label({ label = text, min_w = min_w, align_h = "center", style = { font = "mono" } })
 end
 
 ---Ingredient grid of a craft, right-aligned to the span of a full-size grid.
@@ -251,14 +259,14 @@ local function ingredient_grid(craft, craft_type, display_size)
         for x = 1, display_size.width do
             local stack = x <= row_width and items[(y - 1) * row_width + x] or nil
             buttons[#buttons + 1] = stack and stack_button(size, stack, replacements[stack])
-                or gui.ItemImageButton { w = size, h = size, item_name = "" }
+                or gui.ItemImageButton({ w = size, h = size, item_name = "" })
         end
     end
-    return gui.VBox {
+    return gui.VBox({
         align_h = "right",
         expand = true,
         sbz_ui.grid(buttons, display_size.width, size, { spacing = SLOT_GAP }),
-    }
+    })
 end
 
 ---Invisible button style: no background in any state.
@@ -280,10 +288,10 @@ local function craft_type_arrow(craft, craft_type, label)
         sbz_ui.set_filter(p, c, "type:" .. craft.type)
         return true
     end)
-    return gui.Stack {
+    return gui.Stack({
         align_v = "center",
-        gui.Image { w = ARROW_SIZE, h = ARROW_SIZE, texture_name = sbz_ui.icons.arrow },
-        gui.ImageButton {
+        gui.Image({ w = ARROW_SIZE, h = ARROW_SIZE, texture_name = sbz_ui.icons.arrow }),
+        gui.ImageButton({
             w = TYPE_ICON_SIZE,
             h = TYPE_ICON_SIZE,
             texture_name = craft_type.icon,
@@ -291,8 +299,8 @@ local function craft_type_arrow(craft, craft_type, label)
             align_h = "center",
             align_v = "center",
             on_event = filter_by_type,
-        },
-    }
+        }),
+    })
 end
 
 ---Horizontal alternate navigation: first, previous, position, next and last
@@ -316,21 +324,31 @@ local function alternate_controls(dir, alternate, alternates)
     local position = centered_label(("%d/%d"):format(alternate, alternates), ALT_LABEL_MIN_W)
     position.tooltip = S(recipe_text[dir], alternate, alternates)
 
-    local row = gui.HBox { spacing = 0.05, align_h = "center", visible = alternates > 1 }
+    local row = gui.HBox({ spacing = 0.05, align_h = "center", visible = alternates > 1 })
     local function nav_button(icon, dimmed, tooltip, target)
-        return gui.ImageButton {
+        return gui.ImageButton({
             w = ALT_BTN_SIZE,
             h = ALT_BTN_SIZE,
             texture_name = sbz_ui.icons.dimmed(icon, dimmed),
             tooltip = tooltip,
-            on_event = function(p, c) return set_index(p, c, target(c)) end,
-        }
+            on_event = function(p, c)
+                return set_index(p, c, target(c))
+            end,
+        })
     end
-    row[1] = nav_button(sbz_ui.icons.first, at_start, first_alt_text[dir], function() return 1 end)
-    row[2] = nav_button(sbz_ui.icons.prev, at_start, prev_alt_text[dir], function(c) return c.alternate_index - 1 end)
+    row[1] = nav_button(sbz_ui.icons.first, at_start, first_alt_text[dir], function()
+        return 1
+    end)
+    row[2] = nav_button(sbz_ui.icons.prev, at_start, prev_alt_text[dir], function(c)
+        return c.alternate_index - 1
+    end)
     row[3] = position
-    row[4] = nav_button(sbz_ui.icons.next, at_end, next_alt_text[dir], function(c) return c.alternate_index + 1 end)
-    row[5] = nav_button(sbz_ui.icons.last, at_end, last_alt_text[dir], function() return alternates end)
+    row[4] = nav_button(sbz_ui.icons.next, at_end, next_alt_text[dir], function(c)
+        return c.alternate_index + 1
+    end)
+    row[5] = nav_button(sbz_ui.icons.last, at_end, last_alt_text[dir], function()
+        return alternates
+    end)
     return row
 end
 
@@ -377,12 +395,12 @@ end
 local function no_craft_row(dir, item_name)
     -- Hug the arrow
     local near = dir == "recipe" and "right" or "left"
-    local no_side = gui.VBox {
+    local no_side = gui.VBox({
         align_h = near,
         align_v = "center",
-        gui.Image { w = SLOT_SIZE, h = SLOT_SIZE, align_h = "center", texture_name = "ui_no.png" },
+        gui.Image({ w = SLOT_SIZE, h = SLOT_SIZE, align_h = "center", texture_name = "ui_no.png" }),
         centered_label(no_recipe_text[dir]),
-    }
+    })
     local item_side = stack_button(SLOT_SIZE, ItemStack(item_name))
     item_side.align_h = dir == "usage" and "right" or "left"
     item_side.align_v = "center"
@@ -390,22 +408,22 @@ local function no_craft_row(dir, item_name)
     if dir == "recipe" then
         left, right = no_side, item_side
     end
-    return gui.HBox {
+    return gui.HBox({
         spacing = ARROW_SPACING,
         min_h = GRID_SPAN,
-        gui.VBox { min_w = GRID_SPAN, align_h = "right", align_v = "center", left },
-        gui.Image { w = ARROW_SIZE, h = ARROW_SIZE, texture_name = sbz_ui.icons.arrow },
-        gui.VBox { align_v = "center", right },
-    }
+        gui.VBox({ min_w = GRID_SPAN, align_h = "right", align_v = "center", left }),
+        gui.Image({ w = ARROW_SIZE, h = ARROW_SIZE, texture_name = sbz_ui.icons.arrow }),
+        gui.VBox({ align_v = "center", right }),
+    })
 end
 
 ---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@return table widget
 local function build_body(player, ctx)
-    local title = gui.Label { label = S("Crafting Guide"), align_v = "top" }
+    local title = gui.Label({ label = S("Crafting Guide"), align_v = "top" })
     local selected_stack = ctx.item
-    if not selected_stack then return gui.VBox { title } end
+    if not selected_stack then return gui.VBox({ title }) end
 
     local item_name = selected_stack:get_name()
 
@@ -420,7 +438,7 @@ local function build_body(player, ctx)
     local has_give = enable_guide_give and sbz_ui.can_give(player)
 
     ---@type flow.Node
-    local give_widget = gui.Nil {}
+    local give_widget = gui.Nil({})
     if has_give then
         give_widget = sbz_ui.labeled(
             S("Give me:"),
@@ -435,13 +453,13 @@ local function build_body(player, ctx)
     local description = description_panel(player, description_text(dir, item_name))
 
     if not craft then
-        return gui.VBox {
+        return gui.VBox({
             title,
             no_craft_row(dir, item_name),
             alternate_controls(dir, 1, 1),
             give_widget,
             description,
-        }
+        })
     end
 
     local outputs = {}
@@ -451,14 +469,14 @@ local function build_body(player, ctx)
         if output:get_name() == item_name then ctx.item = output end
     end
 
-    local results = gui.VBox {
+    local results = gui.VBox({
         align_v = "center",
-        gui.Flow {
+        gui.Flow({
             w = RESULT_COLS * (SLOT_SIZE + RESULT_SPACING),
             spacing = RESULT_SPACING,
             unpack(outputs),
-        },
-    }
+        }),
+    })
 
     local craft_type = sbz_ui.registered_craft_types[craft.type] or sbz_ui.craft_type_defaults(craft.type, {})
     local label = craft_type_label(craft, craft_type)
@@ -467,37 +485,39 @@ local function build_body(player, ctx)
         or { width = craft_type.width, height = craft_type.height }
     local grid = display_size.width and ingredient_grid(craft, craft_type, display_size)
     grid = grid
-        or gui.Textarea { w = GRID_SPAN, h = GRID_SPAN / 2, default = S("This recipe is too large to be displayed.") }
+        or gui.Textarea({ w = GRID_SPAN, h = GRID_SPAN / 2, default = S("This recipe is too large to be displayed.") })
 
     -- Stacked rather than side by side: info and actions together can exceed the body width
-    local bottom = gui.VBox { spacing = 0.1 }
+    local bottom = gui.VBox({ spacing = 0.1 })
 
-    local actions = gui.HBox { spacing = 0.4 }
+    local actions = gui.HBox({ spacing = 0.4 })
     if enable_guide_craft and craft_type.uses_crafting_grid and display_size.width <= CRAFT_GRID_WIDTH then
         local row = amount_buttons(CRAFT_AMOUNTS, craftguide_craft)
-        row[#row + 1] = gui.Button {
+        row[#row + 1] = gui.Button({
             min_w = AMOUNT_BTN_MIN_W,
             label = S("All"),
-            on_event = sbz_ui.clicking(function(p, c) return craftguide_craft(p, c, CRAFT_ALL) end),
-        }
+            on_event = sbz_ui.clicking(function(p, c)
+                return craftguide_craft(p, c, CRAFT_ALL)
+            end),
+        })
         actions[#actions + 1] = sbz_ui.labeled(S("To craft grid:"), row)
     end
     if has_give then actions[#actions + 1] = give_widget end
     if #actions > 0 then bottom[#bottom + 1] = actions end
 
-    return gui.VBox {
+    return gui.VBox({
         title,
-        gui.HBox {
+        gui.HBox({
             spacing = ARROW_SPACING,
             min_h = GRID_SPAN,
-            gui.VBox { min_w = GRID_SPAN, align_v = "center", grid },
+            gui.VBox({ min_w = GRID_SPAN, align_v = "center", grid }),
             craft_type_arrow(craft, craft_type, label),
             results,
-        },
+        }),
         alternate_controls(dir, alternate, alternates),
-        #bottom > 0 and bottom or gui.Nil {},
+        #bottom > 0 and bottom or gui.Nil({}),
         description,
-    }
+    })
 end
 
 sbz_ui.register_page("craftguide", {

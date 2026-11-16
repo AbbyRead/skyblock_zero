@@ -1,8 +1,9 @@
-
 local util = require("spec.util")
 
 describe("flow typing in 'if' statements", function()
-   it("detects if branch returns", util.check([[
+    it(
+        "detects if branch returns",
+        util.check([[
       local x: integer | string
 
       if x is string then
@@ -11,9 +12,12 @@ describe("flow typing in 'if' statements", function()
 
       -- x is known to be integer!
       print(x + 1)
-   ]]))
+   ]])
+    )
 
-   it("detects if all branches return", util.check([[
+    it(
+        "detects if all branches return",
+        util.check([[
       local x: integer | boolean | string
 
       if x is string then
@@ -24,9 +28,13 @@ describe("flow typing in 'if' statements", function()
 
       -- x is known to be integer!
       print(x + 1)
-   ]]))
+   ]])
+    )
 
-   it("detects if not all branches return", util.check_type_error([[
+    it(
+        "detects if not all branches return",
+        util.check_type_error(
+            [[
       local x: integer | boolean | string
 
       if x is string then
@@ -37,11 +45,16 @@ describe("flow typing in 'if' statements", function()
 
       -- x is NOT known to be integer!
       print(x + 1)
-   ]], {
-      { msg = "cannot use operator '+' for types integer | boolean | string and integer" },
-   }))
+   ]],
+            {
+                { msg = "cannot use operator '+' for types integer | boolean | string and integer" },
+            }
+        )
+    )
 
-   it("detects if all nested branches return", util.check([[
+    it(
+        "detects if all nested branches return",
+        util.check([[
       local x: integer | boolean | string
       local a: integer
 
@@ -57,9 +70,13 @@ describe("flow typing in 'if' statements", function()
 
       -- x is known to be integer!
       print(x + 1)
-   ]]))
+   ]])
+    )
 
-   it("detect if not all nested branches return", util.check_type_error([[
+    it(
+        "detect if not all nested branches return",
+        util.check_type_error(
+            [[
       local x: integer | boolean | string
       local a: integer
 
@@ -75,11 +92,17 @@ describe("flow typing in 'if' statements", function()
 
       -- x is NOT known to be integer!
       print(x + 1)
-   ]], {
-      { msg = "cannot use operator '+' for types integer | boolean | string and integer" },
-   }))
+   ]],
+            {
+                { msg = "cannot use operator '+' for types integer | boolean | string and integer" },
+            }
+        )
+    )
 
-   it("detects if last branch doesn't return", util.check_type_error([[
+    it(
+        "detects if last branch doesn't return",
+        util.check_type_error(
+            [[
       local x: integer | boolean | string
 
       if x is string then
@@ -90,11 +113,16 @@ describe("flow typing in 'if' statements", function()
 
       -- x is NOT known to be integer!
       print(x + 1)
-   ]], {
-      { msg = "cannot use operator '+' for types integer | boolean | string and integer" },
-   }))
+   ]],
+            {
+                { msg = "cannot use operator '+' for types integer | boolean | string and integer" },
+            }
+        )
+    )
 
-   it("detects if last nested branches return", util.check([[
+    it(
+        "detects if last nested branches return",
+        util.check([[
       local x: integer | boolean | string
       local a: integer
 
@@ -110,9 +138,13 @@ describe("flow typing in 'if' statements", function()
 
       -- x is known to be integer!
       print(x + 1)
-   ]]))
+   ]])
+    )
 
-   it("detect if not nested all last branches return", util.check_type_error([[
+    it(
+        "detect if not nested all last branches return",
+        util.check_type_error(
+            [[
       local x: integer | boolean | string
       local a: integer
 
@@ -128,12 +160,18 @@ describe("flow typing in 'if' statements", function()
 
       -- x is NOT known to be integer!
       print(x + 1)
-   ]], {
-      { msg = "cannot use operator '+' for types integer | boolean | string and integer" },
-   }))
+   ]],
+            {
+                { msg = "cannot use operator '+' for types integer | boolean | string and integer" },
+            }
+        )
+    )
 
-   -- see also pending test "detects empty unions" in spec/operators/is_spec.lua
-   it("detects a union value to be nil if all types are exhausted (regression test for #695)", util.check_warnings([[
+    -- see also pending test "detects empty unions" in spec/operators/is_spec.lua
+    it(
+        "detects a union value to be nil if all types are exhausted (regression test for #695)",
+        util.check_warnings(
+            [[
       global function f2(val: string|number)
          if val is string then
             print(val)
@@ -143,9 +181,15 @@ describe("flow typing in 'if' statements", function()
             error("string or number expected")
          end
       end
-   ]], {}, {}))
+   ]],
+            {},
+            {}
+        )
+    )
 
-   it("do not widen if type remains the same (regression test for #994)", util.check([[
+    it(
+        "do not widen if type remains the same (regression test for #994)",
+        util.check([[
       local type T = table
       global function a() : string
          local value : string | T
@@ -158,9 +202,12 @@ describe("flow typing in 'if' statements", function()
             return "" .. value .. ""
          end
       end
-   ]]))
+   ]])
+    )
 
-   it("do not widen back type if type in all blocks are the same", util.check([[
+    it(
+        "do not widen back type if type in all blocks are the same",
+        util.check([[
       local t: number | string | boolean
       local u: number | string
       t = 12
@@ -170,9 +217,13 @@ describe("flow typing in 'if' statements", function()
          t = 9
       end
       local v: integer = t
-   ]]))
+   ]])
+    )
 
-   it("widen back type if type in blocks are different", util.check_type_error([[
+    it(
+        "widen back type if type in blocks are different",
+        util.check_type_error(
+            [[
       local t: number | string | boolean
       local u: number | string
       t = 12
@@ -182,9 +233,12 @@ describe("flow typing in 'if' statements", function()
          t = 9
       end
       local v: integer = t
-   ]], {
-      -- if we produced a union of each if branch, we could provide
-      -- a more specific type here
-      { msg = "got number | string | boolean, expected integer" },
-   }))
+   ]],
+            {
+                -- if we produced a union of each if branch, we could provide
+                -- a more specific type here
+                { msg = "got number | string | boolean, expected integer" },
+            }
+        )
+    )
 end)

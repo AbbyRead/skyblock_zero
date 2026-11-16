@@ -31,7 +31,7 @@ stube = {
     -- By default, world path + "stube_data"
     -- When it is corrupted or if it cannot be read, and `debug` mode is turned off, the file will be moved to "stube_data.unreadable.old"
     -- It is not wise to restore this on a public server, even if you somehow make it readable
-    save_file_location = core.get_worldpath() .. '/stube_data',
+    save_file_location = core.get_worldpath() .. "/stube_data",
 
     -- if stubes is still experimental
     -- this means stubes wont appear in the creative inventory
@@ -55,23 +55,23 @@ end
 local mp = core.get_modpath(core.get_current_modname())
 
 --- Library:
-dofile(mp .. '/entity.lua')
+dofile(mp .. "/entity.lua")
 
-dofile(mp .. '/tube_info.lua')
-dofile(mp .. '/receiver_types.lua')
-dofile(mp .. '/tube_placement.lua')
-dofile(mp .. '/tube_register.lua')
-dofile(mp .. '/tube_transport.lua')
-dofile(mp .. '/tube_hud.lua')
-dofile(mp .. '/tube_placement_preview.lua')
+dofile(mp .. "/tube_info.lua")
+dofile(mp .. "/receiver_types.lua")
+dofile(mp .. "/tube_placement.lua")
+dofile(mp .. "/tube_register.lua")
+dofile(mp .. "/tube_transport.lua")
+dofile(mp .. "/tube_hud.lua")
+dofile(mp .. "/tube_placement_preview.lua")
 
-dofile(mp .. '/routing_node_register.lua')
+dofile(mp .. "/routing_node_register.lua")
 
 --- Default nodes:
 
-local default_nodes_path = mp .. '/default_nodes'
-dofile(default_nodes_path .. '/tubes.lua')
-dofile(default_nodes_path .. '/junction.lua')
-dofile(default_nodes_path .. '/overflow_gates.lua')
+local default_nodes_path = mp .. "/default_nodes"
+dofile(default_nodes_path .. "/tubes.lua")
+dofile(default_nodes_path .. "/junction.lua")
+dofile(default_nodes_path .. "/overflow_gates.lua")
 
-dofile(mp .. '/save_load_items.lua')
+dofile(mp .. "/save_load_items.lua")

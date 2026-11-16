@@ -23,7 +23,9 @@ function sbz_luacs.serialize_mem(mem, max)
 
     if size == false then
         return false,
-            S("The mem table could not be serialized. You must not include any functions, threads, cdata or userdata in the mem table.")
+            S(
+                "The mem table could not be serialized. You must not include any functions, threads, cdata or userdata in the mem table."
+            )
     end
 
     if size > max then
@@ -148,7 +150,9 @@ function sbz_luacs.get_env(sandbox)
 
             if cost == false then
                 error(
-                    S("The message you are sending cannot be serialized. Your message cannot contain functions, userdata, cdata or threads.")
+                    S(
+                        "The message you are sending cannot be serialized. Your message cannot contain functions, userdata, cdata or threads."
+                    )
                 )
             end
             if cost > sbz_luacs.max_luacomm_message_length then

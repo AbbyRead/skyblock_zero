@@ -328,6 +328,7 @@ reinf
 repulsor
 repulsors
 respawn
+respawned
 respawnplayer
 RRGGBB
 RRGGBBAA
@@ -407,6 +408,7 @@ uncolorable
 uncraftable
 uncrafted
 undiggable
+unequip
 unhash
 unifieddyes
 unmov

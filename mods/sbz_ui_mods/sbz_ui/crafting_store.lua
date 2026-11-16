@@ -35,7 +35,9 @@ local canonical_keys = {}
 local function stack_strings(value, out)
     out = out or {}
     if type(value) == "table" then
-        for _, v in pairs(value) do stack_strings(v, out) end
+        for _, v in pairs(value) do
+            stack_strings(v, out)
+        end
     elseif value ~= nil and value ~= "" then
         out[#out + 1] = ItemStack(value):to_string()
     end
@@ -46,7 +48,9 @@ end
 local function ingredient_names(recipe, out)
     out = out or {}
     if type(recipe) == "table" then
-        for _, v in pairs(recipe) do ingredient_names(v, out) end
+        for _, v in pairs(recipe) do
+            ingredient_names(v, out)
+        end
     elseif type(recipe) == "string" and recipe ~= "" then
         out[#out + 1] = recipe:match("^%S+")
     end
@@ -100,12 +104,16 @@ function sbz_ui.register_craft(options)
         if type(outputs) == "string" then
             outputs = { outputs }
         elseif type(outputs) == "userdata" then
-            outputs = { outputs --[[@as ItemStack]] }
+            outputs = {
+                outputs --[[@as ItemStack]],
+            }
         end
         assert(type(outputs) == "table", "Invalid 'output' field: " .. type(options.output))
 
         options.output = {}
-        for _, itemstack in ipairs(outputs --[=[@as (string|ItemStack)[]]=]) do
+        for _, itemstack in
+            ipairs(outputs --[=[@as (string|ItemStack)[]]=])
+        do
             local stack = ItemStack(itemstack)
             if not stack:is_empty() then table.insert(options.output, stack) end
         end

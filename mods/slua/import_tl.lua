@@ -9,13 +9,13 @@ local tl = {}
 local ran_modules = {} ---@type { [string]: boolean }
 
 local function get_or_load_module(modname)
-	if ran_modules[modname] then
-		return tl[modname]
-	else
-		ran_modules[modname] = true
-		tl[modname] = tl[modname]()
-		return tl[modname]
-	end
+    if ran_modules[modname] then
+        return tl[modname]
+    else
+        ran_modules[modname] = true
+        tl[modname] = tl[modname]()
+        return tl[modname]
+    end
 end
 
 local old_package, old_require = package, require
@@ -24,10 +24,10 @@ package = {}
 package.preload = tl
 
 function require(modname)
-	return get_or_load_module(modname)
+    return get_or_load_module(modname)
 end
 
-slua.tl_api = loadfile(core.get_modpath "slua" .. "/tl/tl.lua")()
+slua.tl_api = loadfile(core.get_modpath("slua") .. "/tl/tl.lua")()
 
 package = old_package
 require = old_require
@@ -45,12 +45,10 @@ slua.tl = tl
 ---@param opts slua.compile_options
 ---@return string? generated_code, slua.syntax_error[]? errs
 slua.compile = function(code, opts, chunkname)
-	chunkname = chunkname or "<input>.lua"
-	local ast, errs = slua.tl_api.parse(code, chunkname)
-	if #errs > 0 then
-		return nil, errs
-	end
-	return slua.tl_api.generate(ast, "5.1", opts)
+    chunkname = chunkname or "<input>.lua"
+    local ast, errs = slua.tl_api.parse(code, chunkname)
+    if #errs > 0 then return nil, errs end
+    return slua.tl_api.generate(ast, "5.1", opts)
 end
 
 ---@see slua.compile
@@ -59,18 +57,16 @@ end
 ---@param chunkname string
 ---@return string? generated_code, slua.syntax_error[]? errs
 slua.default_compile = function(code, chunkname)
-	local ast, errs = slua.tl_api.parse(code, chunkname)
-	if #errs > 0 then
-		return nil, errs
-	end
-	return slua.tl_api.generate(ast, "5.1", {
-		preserve_ident = true,
-		preserve_newlines = true,
-		preserve_hashbang = false,
-		sandbox_options = {
-			banned_identifiers = { ["__slua"] = true },
-			concat_function_name = "__slua.concat",
-			before_loop_end = "__slua.limit_function()",
-		},
-	})
+    local ast, errs = slua.tl_api.parse(code, chunkname)
+    if #errs > 0 then return nil, errs end
+    return slua.tl_api.generate(ast, "5.1", {
+        preserve_ident = true,
+        preserve_newlines = true,
+        preserve_hashbang = false,
+        sandbox_options = {
+            banned_identifiers = { ["__slua"] = true },
+            concat_function_name = "__slua.concat",
+            before_loop_end = "__slua.limit_function()",
+        },
+    })
 end

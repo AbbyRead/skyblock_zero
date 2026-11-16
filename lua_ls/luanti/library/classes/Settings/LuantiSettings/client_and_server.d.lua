@@ -3,7 +3,6 @@
 -- builtin/settingtypes.txt
 -- minetest.conf.example
 
-
 -- Section context mapping:
 -- * [Client and Server] [*Client]: [client]
 -- * [Client and Server] [*Server]: [server]
@@ -147,7 +146,7 @@
 ]]
 ---@field name string?
 
- -- ---------- [Client and Server] [*Server] [**Serverlist and MOTD] --------- --
+-- ---------- [Client and Server] [*Server] [**Serverlist and MOTD] --------- --
 
 ---@class _.LuantiSettings.client_and_server.server.serverlist_and_motd.ctx_common
 --[[
@@ -215,7 +214,7 @@
 
 ---@class _.LuantiSettings.client_and_server.server.serverlist_and_motd.ctx_client : _.LuantiSettings.client_and_server.server.serverlist_and_motd.ctx_common
 
- -- -------------- [Client and Server] [*Server] [**Networking] -------------- --
+-- -------------- [Client and Server] [*Server] [**Networking] -------------- --
 
 ---@class _.LuantiSettings.client_and_server.server.networking
 --[[

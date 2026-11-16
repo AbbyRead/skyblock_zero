@@ -283,7 +283,10 @@ core.register_node("sbz_power:reactor_infoscreen", {
         local linked_pos = vector.from_string(meta:get_string("linked_pos"))
         local linked_node = linked_pos and sbz_api.get_node_force(linked_pos)
         local linked_name = linked_node and linked_node.name or ""
-        if not linked_pos or (linked_name ~= "sbz_power:reactor_core_on" and linked_name ~= "sbz_power:reactor_core_off") then
+        if
+            not linked_pos
+            or (linked_name ~= "sbz_power:reactor_core_on" and linked_name ~= "sbz_power:reactor_core_off")
+        then
             core.log("Not linked, name " .. linked_name)
             meta:set_string("formspec", "")
             return
@@ -543,7 +546,7 @@ local function core_tick(pos)
         local water_meta = core.get_meta(water)
         local water_inv = core.deserialize(water_meta:get_string("liquid_inv")) --[[@as sbz.LiquidInv]]
         if water_inv[1].count == 0 then
-			info_meta:set_string("err", S("Not enough coolant"))
+            info_meta:set_string("err", S("Not enough coolant"))
             sbz_api.turn_off(pos)
             return
         end

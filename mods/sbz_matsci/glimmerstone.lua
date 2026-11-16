@@ -42,7 +42,7 @@ core.register_node("sbz_matsci:compressed_dust", {
     sounds = sbz_audio.matter(),
 })
 
-do 
+do
     local DB = "sbz_resources:dust"
     core.register_craft({
         output = "sbz_matsci:compressed_dust",
@@ -63,7 +63,7 @@ core.register_node("sbz_matsci:double_compressed_dust", {
     sounds = sbz_audio.matter(),
 })
 
-do 
+do
     local DB = "sbz_matsci:compressed_dust"
     core.register_craft({
         output = "sbz_matsci:double_compressed_dust",
@@ -84,7 +84,7 @@ core.register_node("sbz_matsci:triple_compressed_dust", {
     sounds = sbz_audio.matter(),
 })
 
-do 
+do
     local DB = "sbz_matsci:double_compressed_dust"
     core.register_craft({
         output = "sbz_matsci:triple_compressed_dust",
@@ -96,7 +96,7 @@ do
     })
 end
 
-do 
+do
     local DB = "sbz_matsci:triple_compressed_dust"
     core.register_craft({
         output = "sbz_matsci:rough_glimmerstone",
@@ -111,11 +111,9 @@ end
 core.register_tool("sbz_matsci:iron_chisel", {
     description = "Primitive Iron Chisel",
     inventory_image = "chisel.png",
-    
+
     on_use = function(itemstack, user, pointed_thing)
-        if pointed_thing.type ~= "node" then
-            return itemstack
-        end
+        if pointed_thing.type ~= "node" then return itemstack end
 
         local pos = pointed_thing.under
         local node = core.get_node(pos)
@@ -138,7 +136,7 @@ core.register_craftitem("sbz_matsci:iron_rod", {
 core.register_craft({
     output = "sbz_matsci:iron_rod",
     type = "shapeless",
-    recipe = { "sbz_chem:iron_ingot" }
+    recipe = { "sbz_chem:iron_ingot" },
 })
 
 core.register_craft({

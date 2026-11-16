@@ -254,12 +254,14 @@ local function pattern_toolbar(style)
     local buttons = {}
 
     for index, pattern in ipairs(craft_patterns) do
-        buttons[index] = gui.ImageButton {
+        buttons[index] = gui.ImageButton({
             w = PATTERN_BTN,
             h = PATTERN_BTN,
             texture_name = pattern.ico,
-            on_event = function(player) return craft_organize(player, index) end,
-        }
+            on_event = function(player)
+                return craft_organize(player, index)
+            end,
+        })
     end
 
     local per_row = style.is_lite_mode and #craft_patterns or PATTERNS_PER_ROW
@@ -274,54 +276,54 @@ local function crafting_zone(player, style)
     if enable_craft_rotate then
         table.insert(
             buttons_rotate_clear,
-            gui.ImageButton {
+            gui.ImageButton({
                 w = button_size,
                 h = button_size,
                 texture_name = "pattern_rotate.png",
                 on_event = sbz_ui.clicking(craft_rotate_cw),
-            }
+            })
         )
     end
 
     if enable_craft_clear then
         table.insert(
             buttons_rotate_clear,
-            gui.ImageButton {
+            gui.ImageButton({
                 w = button_size,
                 h = button_size,
                 texture_name = "pattern_clear.png",
                 on_event = sbz_ui.clicking(craft_clear),
-            }
+            })
         )
     end
 
     local arrow = enable_craft_all
-            and gui.Stack {
-                gui.Image {
+            and gui.Stack({
+                gui.Image({
                     w = 1,
                     h = 1,
                     align_v = "fill",
                     texture_name = "ui_crafting_long_arrow.png",
-                },
-                gui.Button {
+                }),
+                gui.Button({
                     label = S("All"),
                     align_h = "center",
                     align_v = "center",
                     w = 0.9,
                     on_event = craft_craftall,
-                },
-            }
-        or gui.Image {
+                }),
+            })
+        or gui.Image({
             w = 1,
             h = 1,
             texture_name = sbz_ui.icons.arrow,
             align_v = "top",
-        }
+        })
 
-    return gui.HBox {
+    return gui.HBox({
         spacing = 0.15,
         padding = 0.1,
-        #buttons_rotate_clear > 0 and gui.VBox(buttons_rotate_clear) or gui.Nil {},
+        #buttons_rotate_clear > 0 and gui.VBox(buttons_rotate_clear) or gui.Nil({}),
         sbz_ui.list(player, {
             inventory_location = "current_player",
             list_name = "craft",
@@ -336,17 +338,17 @@ local function crafting_zone(player, style)
             h = 1,
             align_v = "top",
         }),
-        gui.Spacer {},
-        gui.VBox {
+        gui.Spacer({}),
+        gui.VBox({
             align_h = "end",
             align_v = "end",
-            gui.Label {
+            gui.Label({
                 label = S("Lookup"),
                 align_h = "end",
                 align_v = "end",
-            },
+            }),
             -- sbz_ui.list inlined as a reference example
-            flow_extras.List {
+            flow_extras.List({
                 inventory_location = "detached:" .. player_name .. "_lookup_slot",
                 list_name = "main",
                 tooltip = S("Drop an item here to look up its recipes."),
@@ -355,25 +357,25 @@ local function crafting_zone(player, style)
                 bgimg = sbz_ui.get_slot_icon_texture(player, "sbz_lookup_slot_icon.png"),
                 align_h = "end",
                 align_v = "end",
-            },
-        },
-    }
+            }),
+        }),
+    })
 end
 
 ---Trash slot with its label, for pages that place it themselves.
 ---@param player PlayerRef
 ---@return table widget
 function sbz_ui.trash_slot(player)
-    return gui.VBox {
+    return gui.VBox({
         spacing = 0.1,
         padding = 0,
         align_h = "start",
         align_v = "end",
 
-        gui.Label {
+        gui.Label({
             label = S("Trash"),
             align_h = "start",
-        },
+        }),
         sbz_ui.list(player, {
             inventory_location = "detached:trash",
             list_name = "main",
@@ -384,34 +386,34 @@ function sbz_ui.trash_slot(player)
             align_h = "start",
             align_v = "center",
         }),
-    }
+    })
 end
 
 local function build_refill_slot(player)
     local player_name = player:get_player_name() or ""
 
-    return gui.VBox {
+    return gui.VBox({
         spacing = 0.1,
         padding = 0,
         align_h = "start",
         align_v = "end",
 
-        gui.Label {
+        gui.Label({
             label = S("Refill"),
             w = 1,
             align_h = "start",
-        },
+        }),
 
-        gui.List {
+        gui.List({
             align_h = "start",
             align_v = "end",
             w = 1,
             h = 1,
             inventory_location = "detached:" .. player_name .. "_refill_slot",
             list_name = "main",
-        },
-        gui.Spacer {},
-    }
+        }),
+        gui.Spacer({}),
+    })
 end
 
 -------------------------------------------------------------------------------
@@ -437,33 +439,33 @@ sbz_ui.register_page("craft", {
         local refill_slot_enabled = core.is_creative_enabled(player_name)
         local refill_slot = refill_slot_enabled and build_refill_slot(player) or nil
 
-        return gui.VBox {
+        return gui.VBox({
             padding = 0,
-            gui.Label {
+            gui.Label({
                 label = S("Crafting"),
-            },
+            }),
 
             enable_craft_organize and pattern_toolbar(style) or nil,
 
-            gui.VBox {
+            gui.VBox({
                 spacing = 0.1,
                 padding = 0,
-                gui.HBox {
+                gui.HBox({
                     spacing = 0,
                     padding = 0,
-                    gui.VBox {
+                    gui.VBox({
                         spacing = 0.1,
                         trash_slot,
-                        gui.Spacer {},
+                        gui.Spacer({}),
                         refill_slot,
-                    },
+                    }),
                     crafting_zone(player, style),
-                },
-            },
-            gui.Listring {
+                }),
+            }),
+            gui.Listring({
                 inventory_location = "current_player",
                 list_name = "main",
-            },
-        }
+            }),
+        })
     end,
 })

@@ -633,7 +633,7 @@ function unifieddyes.def(d, on_dig)
     d.paramtype2 = d.paramtype2 or "color"
     d.palette = d.palette or unifieddyes.palettes[d.paramtype2]
     if d.paramtype2 == "color" then
-        d.param2 = d.param2 or 240             -- Default of full white: #FFFFFF
+        d.param2 = d.param2 or 240 -- Default of full white: #FFFFFF
         d.place_param2 = d.place_param2 or 240 -- Value for param2 that is set when player places the node
     end
 

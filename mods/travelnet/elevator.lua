@@ -10,7 +10,8 @@ function travelnet.show_nearest_elevator(pos, owner_name, param2)
     if not player_travelnets then
         core.chat_send_player(
             owner_name,
-            S("Congratulations! This is your first elevator. "
+            S(
+                "Congratulations! This is your first elevator. "
                     .. "You can build an elevator network by placing further elevators somewhere above "
                     .. "or below this one. Just make sure that the x and z coordinate are the same."
             )
@@ -27,7 +28,8 @@ function travelnet.show_nearest_elevator(pos, owner_name, param2)
     then
         core.chat_send_player(
             owner_name,
-            S("This elevator will automatically connect to the "
+            S(
+                "This elevator will automatically connect to the "
                     .. "other elevators you have placed at different heights. Just enter a station name "
                     .. 'and click on "store" to set it up. Or just punch it to set the height as station '
                     .. "name."

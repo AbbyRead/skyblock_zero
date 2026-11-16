@@ -47,7 +47,11 @@ function sbz_ui.get_inventory_size(style)
     if style.is_lite_mode then
         return {
             w = metrics.slots(metrics.inv_cols) + metrics.column_gap + metrics.slots(style.pagecols) - 2.9,
-            h = metrics.slots(style.pagerows) + metrics.slots(style.tab_rows) + metrics.gap + (2 * metrics.panel_pad) + 0.15,
+            h = metrics.slots(style.pagerows)
+                + metrics.slots(style.tab_rows)
+                + metrics.gap
+                + (2 * metrics.panel_pad)
+                + 0.15,
         }
     else
         return {
@@ -66,7 +70,10 @@ end
 local function resolve_page(ctx)
     local page = sbz_ui.pages[ctx.page]
     if page then return page end
-    core.log("warning", "[sbz_ui] Unknown page '" .. tostring(ctx.page) .. "', falling back to '" .. sbz_ui.default .. "'")
+    core.log(
+        "warning",
+        "[sbz_ui] Unknown page '" .. tostring(ctx.page) .. "', falling back to '" .. sbz_ui.default .. "'"
+    )
     page = sbz_ui.pages[sbz_ui.default]
     if page then
         ctx.page = sbz_ui.default
@@ -86,7 +93,7 @@ local function page_column(player, ctx, style, body, options)
     local with_inventory = options.draw_inventory ~= false
     body.expand = true
 
-    local dock = gui.VBox{ spacing = metrics.gap }
+    local dock = gui.VBox({ spacing = metrics.gap })
     if with_inventory then
         local inventory = sbz_ui.main_inventory(player)
         inventory.align_h = "left"
@@ -94,12 +101,12 @@ local function page_column(player, ctx, style, body, options)
     end
     if not style.is_lite_mode then dock[#dock + 1] = browser.tab_buttons(player, ctx, style) end
 
-    return gui.VBox{
+    return gui.VBox({
         spacing = metrics.gap,
         min_w = metrics.page_w,
         body,
-        #dock > 0 and dock or gui.Nil{},
-    }
+        #dock > 0 and dock or gui.Nil({}),
+    })
 end
 
 ---Right column: categories on top, then the item grid with its status row, and the search
@@ -111,29 +118,29 @@ end
 local function browser_column(player, ctx, style)
     local grid = browser.item_grid(ctx, style)
     grid.expand = true
-    local browse = gui.VBox{
+    local browse = gui.VBox({
         spacing = metrics.btn_gap,
         expand = true,
         browser.status_row(ctx, style),
         grid,
-    }
+    })
 
     local controls = browser.search_controls(player, ctx, style)
     controls.align_h = "center"
 
-    return gui.VBox{
+    return gui.VBox({
         spacing = metrics.btn_gap,
         browser.categories(player, ctx, style),
         -- Rows below the category panel line up with the item grid, which is
         -- narrower than the panel by the panel's padding
-        gui.VBox{
+        gui.VBox({
             spacing = metrics.gap,
             expand = true,
             align_h = "center",
             browse,
             controls,
-        },
-    }
+        }),
+    })
 end
 
 ---One Flow form for the whole inventory: the registered page's body on the
@@ -144,16 +151,16 @@ sbz_ui.form = flow.make_gui(function(player, flow_ctx)
     local state = flow_ctx --[[@as PlayerUIState]]
     local style = sbz_ui.get_style(player)
     local page = resolve_page(state)
-    if not page then return gui.Nil{} end
+    if not page then return gui.Nil({}) end
     local body, options = page.build(player, state, style)
 
     local left = page_column(player, state, style, body, options or {})
     -- Overlaid, so showing or hiding it never shifts the page
-    if state.notice then left = gui.Stack{ left, sbz_ui.notice_banner(player, state.notice, metrics.page_w) } end
+    if state.notice then left = gui.Stack({ left, sbz_ui.notice_banner(player, state.notice, metrics.page_w) }) end
 
-    return gui.HBox{
+    return gui.HBox({
         spacing = metrics.column_gap,
         left,
         browser_column(player, state, style),
-    }
+    })
 end)

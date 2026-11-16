@@ -120,10 +120,7 @@ local function make_link(meta, pos, placer)
     local dz = math.abs(pos.z - linked_pos.z)
 
     if dx > linked_range or dy > linked_range or dz > linked_range then
-        core.chat_send_player(
-            placer:get_player_name(),
-            S("Outside of the radius")
-        )
+        core.chat_send_player(placer:get_player_name(), S("Outside of the radius"))
         return
     end
 

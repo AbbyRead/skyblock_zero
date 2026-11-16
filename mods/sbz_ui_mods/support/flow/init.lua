@@ -2,20 +2,21 @@ local DEBUG = false
 flow = {}
 local modpath = core.get_modpath("flow")
 
-local apply_padding, get_and_fill_in_sizes, set_current_lang,
-    DEFAULT_SPACING, LABEL_HEIGHT, invisible_elems =
+local apply_padding, get_and_fill_in_sizes, set_current_lang, DEFAULT_SPACING, LABEL_HEIGHT, invisible_elems =
     dofile(modpath .. "/layout.lua")
 
 local expand = assert(loadfile(modpath .. "/expand.lua"))(
-    DEFAULT_SPACING, LABEL_HEIGHT, apply_padding, get_and_fill_in_sizes,
-    invisible_elems, modpath
+    DEFAULT_SPACING,
+    LABEL_HEIGHT,
+    apply_padding,
+    get_and_fill_in_sizes,
+    invisible_elems,
+    modpath
 )
 
 local parse_callbacks = dofile(modpath .. "/input.lua")
 
-assert(loadfile(modpath .. "/widgets.lua"))(
-    DEFAULT_SPACING, get_and_fill_in_sizes
-)
+assert(loadfile(modpath .. "/widgets.lua"))(DEFAULT_SPACING, get_and_fill_in_sizes)
 
 -- Renders the GUI into hopefully valid AST
 -- This won't fill in names
@@ -25,7 +26,7 @@ local function render_ast(node, embedded)
     expand(node)
     local res = {
         formspec_version = 7,
-        {type = "size", w = w, h = h},
+        { type = "size", w = w, h = h },
     }
 
     if not embedded then
@@ -53,15 +54,12 @@ local function render_ast(node, embedded)
             }
             node.window_padding = nil
         end
-        if node.no_prepend then
-            res[#res + 1] = {type = "no_prepend"}
-        end
+        if node.no_prepend then res[#res + 1] = { type = "no_prepend" } end
 
         if node.fbgcolor or node.bgcolor or node.bg_fullscreen ~= nil then
             -- Hack to prevent breaking mods that rely on the old (broken)
             -- behaviour of fbgcolor
-            if node.fbgcolor == "#08080880" and node.bgcolor == nil and
-                    node.bg_fullscreen == nil then
+            if node.fbgcolor == "#08080880" and node.bgcolor == nil and node.bg_fullscreen == nil then
                 node.bg_fullscreen = true
                 node.fbgcolor = nil
             end
@@ -70,7 +68,7 @@ local function render_ast(node, embedded)
                 type = "bgcolor",
                 bgcolor = node.bgcolor,
                 fbgcolor = node.fbgcolor,
-                fullscreen = node.bg_fullscreen
+                fullscreen = node.bg_fullscreen,
             }
             node.bgcolor = nil
             node.fbgcolor = nil
@@ -81,8 +79,13 @@ local function render_ast(node, embedded)
         if node.bgimg then
             res[#res + 1] = {
                 type = node.bgimg_middle and "background9" or "background",
-                texture_name = node.bgimg, middle_x = node.bgimg_middle,
-                x = 0, y = 0, w = 0, h = 0, auto_clip = true,
+                texture_name = node.bgimg,
+                middle_x = node.bgimg_middle,
+                x = 0,
+                y = 0,
+                w = 0,
+                h = 0,
+                auto_clip = true,
             }
             node.bgimg = nil
         end
@@ -105,8 +108,7 @@ local function render_ast(node, embedded)
         }
         res[#res + 1] = node.popover
 
-        assert(not node.popover.popover,
-            "Nested popovers are not supported")
+        assert(not node.popover.popover, "Nested popovers are not supported")
     end
 
     return res
@@ -116,9 +118,7 @@ local Form = {}
 
 local current_ctx, current_player
 function flow.get_context()
-    if not current_ctx then
-        error("get_context() was called outside of a GUI function!", 2)
-    end
+    if not current_ctx then error("get_context() was called outside of a GUI function!", 2) end
     return current_ctx, current_player
 end
 
@@ -138,14 +138,12 @@ local function insert_style_elem(tree, idx, node, props, sels)
             if suffix then
                 selectors[i] = base_selector .. ":" .. suffix
             else
-                core.log("warning", "[flow] Invalid style selector: " ..
-                    tostring(sel))
+                core.log("warning", "[flow] Invalid style selector: " .. tostring(sel))
             end
         end
     else
         selectors[1] = base_selector
     end
-
 
     table.insert(tree, idx, {
         type = style_type and "style_type" or "style",
@@ -175,9 +173,7 @@ end
 local function extract_props(t)
     local res = {}
     for k, v in pairs(t) do
-        if k ~= "sel" and type(k) == "string" then
-            res[k] = v
-        end
+        if k ~= "sel" and type(k) == "string" then res[k] = v end
     end
     return res
 end
@@ -201,8 +197,7 @@ local function insert_shorthand_elements(tree)
             local next_idx = insert_style_elem(tree, i, node, props)
 
             for _, substyle in ipairs(node.style) do
-                next_idx = insert_style_elem(tree, next_idx, node,
-                    extract_props(substyle), substyle.sel:split(","))
+                next_idx = insert_style_elem(tree, next_idx, node, extract_props(substyle), substyle.sel:split(","))
             end
         end
 
@@ -218,7 +213,10 @@ local function insert_shorthand_elements(tree)
                 local w, h = get_and_fill_in_sizes(node)
                 table.insert(tree, i, {
                     type = "tooltip",
-                    x = node.x, y = node.y, w = w, h = h,
+                    x = node.x,
+                    y = node.y,
+                    w = w,
+                    h = h,
                     tooltip_text = node.tooltip,
                 })
             end
@@ -229,7 +227,7 @@ local function insert_shorthand_elements(tree)
         elseif node.type == "field" then
             if not node.close_on_enter then
                 table.insert(tree, i, {
-                    type = 'field_close_on_enter',
+                    type = "field_close_on_enter",
                     name = node.name,
                     close_on_enter = false,
                 })
@@ -237,7 +235,7 @@ local function insert_shorthand_elements(tree)
 
             if node.enter_after_edit then
                 table.insert(tree, i, {
-                    type = 'field_enter_after_edit',
+                    type = "field_enter_after_edit",
                     name = node.name,
                     enter_after_edit = true,
                 })
@@ -269,8 +267,7 @@ function Form:_render(player, ctx, formspec_version, id1, embedded, lang_code)
     local box = self._build(player, ctx)
 
     -- Restore the original ctx.form
-    assert(ctx.form == wrapped_form,
-        "Changing the value of ctx.form is not supported!")
+    assert(ctx.form == wrapped_form, "Changing the value of ctx.form is not supported!")
     ctx.form = orig_form
 
     -- The numbering of automatically named elements is continued from previous
@@ -294,31 +291,29 @@ function Form:_render(player, ctx, formspec_version, id1, embedded, lang_code)
     for var in pairs(used_ctx_vars) do
         -- Only add it if there is no callback and the name exists in the
         -- formspec.
-        if saved_fields[var] and (not callbacks or not callbacks[var]) then
-            redraw_if_changed[var] = true
-        end
+        if saved_fields[var] and (not callbacks or not callbacks[var]) then redraw_if_changed[var] = true end
     end
 
     set_current_lang(nil)
 
-    return tree, {
-        self = self,
-        callbacks = callbacks,
-        btn_callbacks = btn_callbacks,
-        saved_fields = saved_fields,
-        on_key_enters = on_key_enters,
-        redraw_if_changed = redraw_if_changed,
-        ctx = ctx,
-        auto_name_id = id2,
-    }
+    return tree,
+        {
+            self = self,
+            callbacks = callbacks,
+            btn_callbacks = btn_callbacks,
+            saved_fields = saved_fields,
+            on_key_enters = on_key_enters,
+            redraw_if_changed = redraw_if_changed,
+            ctx = ctx,
+            auto_name_id = id2,
+        }
 end
 
 local function prepare_form(self, player, formname, ctx, auto_name_id)
     local name = player:get_player_name()
     local info = core.get_player_information(name)
-    local tree, form_info = self:_render(player, ctx,
-        info and info.formspec_version, auto_name_id, false,
-        info and info.lang_code)
+    local tree, form_info =
+        self:_render(player, ctx, info and info.formspec_version, auto_name_id, false, info and info.lang_code)
 
     local fs = assert(formspec_ast.ast_to_formspec(tree))
 
@@ -329,8 +324,7 @@ end
 local open_formspecs = {}
 local function show_form(self, player, formname, ctx, auto_name_id)
     local name = player:get_player_name()
-    local fs, form_info = prepare_form(self, player, formname, ctx,
-        auto_name_id)
+    local fs, form_info = prepare_form(self, player, formname, ctx, auto_name_id)
 
     open_formspecs[name] = form_info
     core.show_formspec(name, formname, fs)
@@ -339,8 +333,7 @@ end
 local next_formname = 0
 function Form:show(player, ctx)
     if type(player) == "string" then
-        core.log("warning",
-            "[flow] Calling form:show() with a player name is deprecated")
+        core.log("warning", "[flow] Calling form:show() with a player name is deprecated")
         player = core.get_player_by_name(player)
         if not player then return end
     end
@@ -350,18 +343,16 @@ function Form:show(player, ctx)
 
     -- Form name collisions are theoretically possible but probably won't
     -- happen in practice (and if they do the impact will be minimal)
-    next_formname = (next_formname + 1) % 2^53
+    next_formname = (next_formname + 1) % 2 ^ 53
 end
 
 function Form:show_hud(player, ctx)
     if not core.global_exists("hud_fs") then
-        error("[flow] Form:show_hud() requires the hud_fs mod to be " ..
-            "installed!", 2)
+        error("[flow] Form:show_hud() requires the hud_fs mod to be " .. "installed!", 2)
     end
 
     local info = core.get_player_information(player:get_player_name())
-    local tree = self:_render(player, ctx or {}, nil, nil, nil,
-        info and info.lang_code)
+    local tree = self:_render(player, ctx or {}, nil, nil, nil, info and info.lang_code)
     hud_fs.show_hud(player, self, tree)
 end
 
@@ -369,13 +360,10 @@ local open_inv_formspecs = {}
 function Form:set_as_inventory_for(player, ctx)
     local name = player:get_player_name()
     local old_form_info = open_inv_formspecs[name]
-    if not ctx and old_form_info and old_form_info.self == self then
-        ctx = old_form_info.ctx
-    end
+    if not ctx and old_form_info and old_form_info.self == self then ctx = old_form_info.ctx end
 
     -- Formname of "" is inventory
-    local fs, form_info = prepare_form(self, player, "", ctx or {},
-        old_form_info and old_form_info.auto_name_id)
+    local fs, form_info = prepare_form(self, player, "", ctx or {}, old_form_info and old_form_info.auto_name_id)
 
     open_inv_formspecs[name] = form_info
     player:set_inventory_formspec(fs)
@@ -395,14 +383,18 @@ local render_to_formspec_auto_name_ids = {}
 function Form:render_to_formspec_string(player, ctx, standalone)
     local name = player:get_player_name()
     local info = core.get_player_information(name)
-    local tree, form_info = self:_render(player, ctx or {},
-        info and info.formspec_version, render_to_formspec_auto_name_ids[name],
-        not standalone, info and info.lang_code)
+    local tree, form_info = self:_render(
+        player,
+        ctx or {},
+        info and info.formspec_version,
+        render_to_formspec_auto_name_ids[name],
+        not standalone,
+        info and info.lang_code
+    )
     local public_form_info
     if not standalone then
         local size = table.remove(tree, 1)
-        public_form_info = {w = size.w, h = size.h,
-            formspec_version = tree.formspec_version}
+        public_form_info = { w = size.w, h = size.h, formspec_version = tree.formspec_version }
         tree.formspec_version = nil
     end
     local fs = assert(formspec_ast.ast_to_formspec(tree))
@@ -413,9 +405,13 @@ function Form:render_to_formspec_string(player, ctx, standalone)
         -- the player is offline, unlike the _real_ formspec submission.
         local player = core.get_player_by_name(name)
         if not player then
-            core.log("warning", "[flow] Player " .. name ..
-                " was offline when render_to_formspec_string event was" ..
-                " triggered. Events were not passed through.")
+            core.log(
+                "warning",
+                "[flow] Player "
+                    .. name
+                    .. " was offline when render_to_formspec_string event was"
+                    .. " triggered. Events were not passed through."
+            )
             return nil
         end
         return fs_process_events(player, form_info, fields)
@@ -448,24 +444,19 @@ end
 -- This function may eventually call core.update_formspec if/when it gets
 -- added (https://github.com/minetest/minetest/issues/13142)
 local function update_form(self, player, form_info)
-    show_form(self, player, form_info.formname, form_info.ctx,
-        form_info.auto_name_id)
+    show_form(self, player, form_info.formname, form_info.ctx, form_info.auto_name_id)
 end
 
 function Form:update(player)
     local form_info = open_formspecs[player:get_player_name()]
-    if form_info and form_info.self == self then
-        update_form(self, player, form_info)
-    end
+    if form_info and form_info.self == self then update_form(self, player, form_info) end
 end
 
 function Form:update_where(func)
     for name, form_info in pairs(open_formspecs) do
         if form_info.self == self then
             local player = core.get_player_by_name(name)
-            if player and func(player, form_info.ctx) then
-                update_form(self, player, form_info)
-            end
+            if player and func(player, form_info.ctx) then update_form(self, player, form_info) end
         end
     end
 end
@@ -474,10 +465,10 @@ Form.embed = assert(loadfile(modpath .. "/embed.lua"))(function(new_context)
     current_ctx = new_context
 end)
 
-local form_mt = {__index = Form}
+local form_mt = { __index = Form }
 ---@diagnostic disable-next-line: duplicate-set-field
 function flow.make_gui(build_func)
-    return setmetatable({_build = build_func}, form_mt)
+    return setmetatable({ _build = build_func }, form_mt)
 end
 
 -- Declared locally above to be accessible to render_to_formspec_string
@@ -499,8 +490,10 @@ function fs_process_events(player, form_info, fields)
                 -- potential to break things. Please open an issue if you
                 -- (somehow) need to use longer text in fields.
                 local name = player:get_player_name()
-                core.log("warning", "[flow] Player " .. name .. " tried" ..
-                    " submitting a large field value (>60 kB), ignoring.")
+                core.log(
+                    "warning",
+                    "[flow] Player " .. name .. " tried" .. " submitting a large field value (>60 kB), ignoring."
+                )
             else
                 local new_value = transformer(raw_value)
                 if new_value ~= nil then
@@ -523,9 +516,7 @@ function fs_process_events(player, form_info, fields)
     -- likely uncommon (so allocating an empty table would be useless)
     if callbacks then
         for field in pairs(fields) do
-            if callbacks[field] and callbacks[field](player, ctx) then
-                redraw_fs = true
-            end
+            if callbacks[field] and callbacks[field](player, ctx) then redraw_fs = true end
         end
     end
 
@@ -593,14 +584,12 @@ if core.is_singleplayer() then
 
     local example_form
     core.register_chatcommand("flow-example", {
-        privs = {server = true},
+        privs = { server = true },
         params = "",
         description = S("Shows an example form"),
         func = function(name)
             -- Only load example.lua when it's needed
-            if not example_form then
-                example_form = dofile(modpath .. "/example.lua")
-            end
+            if not example_form then example_form = dofile(modpath .. "/example.lua") end
             example_form:show(core.get_player_by_name(name))
             return true, ""
         end,
@@ -610,8 +599,6 @@ end
 if DEBUG then
     -- Run the local, git-ignored scratch file (not part of the repository)
     local f, err = loadfile(modpath .. "/test-fs.lua")
-    if f then
-        return f()
-    end
+    if f then return f() end
     core.log("error", "[flow] " .. tostring(err))
 end

@@ -6,7 +6,6 @@
 -- Section context mapping:
 -- * [Graphics and Audio]: [client]
 
-
 -- -------------------- [Graphics and Audio] [*Graphics] -------------------- --
 
 -- --------------- [Graphics and Audio] [*Graphics] [**Screen] -------------- --
@@ -490,9 +489,7 @@ General visual effect settings.
 ]]
 ---@field performance_tradeoffs boolean?
 
-
 -- ------------ [Graphics and Audio] [*Effects] [**Waving Nodes] ------------ --
-
 
 --[[
 Settings for waving nodes (leaves, plants and liquids).
@@ -994,7 +991,6 @@ Settings for the chat.
 (Chat font size) 0 0 72
 ]]
 ---@field chat_font_size int?
-
 
 -- ------ [Graphics and Audio] [*User Interface] [**Content Repository] ----- --
 

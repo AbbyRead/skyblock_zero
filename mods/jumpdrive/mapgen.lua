@@ -33,9 +33,7 @@ local function collect_mapgen_events()
         local event = core.ipc_get(event_key)
 
         -- The mapgen thread might not have finished writing yet.
-        if not event then
-            break
-        end
+        if not event then break end
 
         table.insert(events, event)
         core.ipc_set(event_key, nil)

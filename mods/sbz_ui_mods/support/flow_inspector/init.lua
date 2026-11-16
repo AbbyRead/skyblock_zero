@@ -20,18 +20,18 @@ local type_cache = {
 -- Return a human-readable type for the node
 local function human_readable_type(node)
     -- Allow overriding the displayed type
-    if node.inspector_type then
-        return node.inspector_type
-    end
+    if node.inspector_type then return node.inspector_type end
 
-    if node.type == "tooltip" and node.visible == false and
-            node.gui_element_name == nil and node.tooltip_text == nil then
+    if
+        node.type == "tooltip"
+        and node.visible == false
+        and node.gui_element_name == nil
+        and node.tooltip_text == nil
+    then
         return "Nil"
     end
 
-    if node.type == "container" and #node == 0 and node.visible == false then
-        return "Spacer"
-    end
+    if node.type == "container" and #node == 0 and node.visible == false then return "Spacer" end
 
     local t = node.type or "?"
     if not type_cache[t] then
@@ -85,8 +85,7 @@ local icons = {
     Vertlabel = "flow_inspector_widget_label.png^[colorize:#fff^[transform3",
 }
 
-local function build_elements(node, elements, cells, parents, indexes,
-        id_to_icon, icon_to_id, indent)
+local function build_elements(node, elements, cells, parents, indexes, id_to_icon, icon_to_id, indent)
     if type(node) ~= "table" then
         node = {
             inspector_type = "(not a widget)",
@@ -98,11 +97,16 @@ local function build_elements(node, elements, cells, parents, indexes,
         indent = indent - 1
     else
         -- Detect ScrollableVBox
-        if node.type == "hbox" and #node == 3 and
-                node[1].type == "scroll_container" and #node[1] == 1 and
-                node[1][1].type == "vbox" and node[1][1].name and
-                node[2].type == "scrollbaroptions" and
-                node[3].type == "scrollbar" then
+        if
+            node.type == "hbox"
+            and #node == 3
+            and node[1].type == "scroll_container"
+            and #node[1] == 1
+            and node[1][1].type == "vbox"
+            and node[1][1].name
+            and node[2].type == "scrollbaroptions"
+            and node[3].type == "scrollbar"
+        then
             node.inspector_type = "ScrollableVBox"
             node[1].inspector_hidden = true
             node[1][1].inspector_type = "(internal container)"
@@ -117,15 +121,11 @@ local function build_elements(node, elements, cells, parents, indexes,
         cells[#cells + 1] = indent
 
         local readable_type = human_readable_type(node)
-        local icon = node.inspector_icon or icons[readable_type] or
-            "flow_inspector_widget_default.png"
-        if node.type == "box" and not node.inspector_icon and node.color
-                and node.color:match("^[A-Za-z0-9#]+$") then
+        local icon = node.inspector_icon or icons[readable_type] or "flow_inspector_widget_default.png"
+        if node.type == "box" and not node.inspector_icon and node.color and node.color:match("^[A-Za-z0-9#]+$") then
             icon = icon .. "^[multiply:" .. node.color
         end
-        if node.visible == false then
-            icon = icon .. "^[multiply:#aaa"
-        end
+        if node.visible == false then icon = icon .. "^[multiply:#aaa" end
 
         -- Dynamically allocate icon IDs as needed
         if not icon_to_id[icon] then
@@ -145,8 +145,7 @@ local function build_elements(node, elements, cells, parents, indexes,
     end
 
     for i, n in ipairs(node) do
-        build_elements(n, elements, cells, parents, indexes, id_to_icon,
-            icon_to_id, indent + 1)
+        build_elements(n, elements, cells, parents, indexes, id_to_icon, icon_to_id, indent + 1)
         parents[n] = node
         indexes[n] = i
     end
@@ -173,12 +172,15 @@ end
 local ctx_key = {}
 
 -- Allow loading flow_inspector multiple times to inspect itself
-local table_name = ("*flow_inspector*%x"):format(math.random(0, 2^30))
+local table_name = ("*flow_inspector*%x"):format(math.random(0, 2 ^ 30))
 local tabheader_name = table_name .. "_tab"
 
 local auto_align_center = {
-    image = true, animated_image = true, model = true,
-    item_image_button = true, list = true
+    image = true,
+    animated_image = true,
+    model = true,
+    item_image_button = true,
+    list = true,
 }
 local function get_geometry(node, parents)
     local x, y, w, h = node.x or 0, node.y or 0, node.w or 0, node.h or 0
@@ -187,8 +189,7 @@ local function get_geometry(node, parents)
         y = y - (node._flow_font_height or 0.4) / 2
         if align_h == "center" or align_h == "center" then
             align_h = "fill"
-        elseif not align_h or align_h == "auto" and parents[node] and
-                parents[node].type == "vbox" then
+        elseif not align_h or align_h == "auto" and parents[node] and parents[node].type == "vbox" then
             align_h = "start"
             node.align_h = "start"
         end
@@ -200,23 +201,37 @@ local function get_geometry(node, parents)
         y = y - h
     end
 
-    if ((not align_h or align_h == "auto") and auto_align_center[node.type]) or
-            (align_h == "fill" and node.type == "list") then
+    if
+        ((not align_h or align_h == "auto") and auto_align_center[node.type])
+        or (align_h == "fill" and node.type == "list")
+    then
         align_h = "center"
     end
-    if ((not align_v or align_v == "auto") and (auto_align_center[node.type] or
-            node.type == "label" or node.type == "checkbox")) or
-            (align_v == "fill" and (node.type == "list" or
-            node.type == "label" or node.type == "checkbox")) then
+    if
+        (
+            (not align_v or align_v == "auto")
+            and (auto_align_center[node.type] or node.type == "label" or node.type == "checkbox")
+        )
+        or (align_v == "fill" and (node.type == "list" or node.type == "label" or node.type == "checkbox"))
+    then
         align_v = "center"
     end
 
     return x, y, w, h, align_h, align_v
 end
 
-local tooltip_properties = {"padding", "expand", "align_h", "align_v",
-    "texture_name", "item_name", "color", "on_event", "inventory_location",
-    "list_name"}
+local tooltip_properties = {
+    "padding",
+    "expand",
+    "align_h",
+    "align_v",
+    "texture_name",
+    "item_name",
+    "color",
+    "on_event",
+    "inventory_location",
+    "list_name",
+}
 -- Build a container of buttons to overlay on the form for picking an element
 local function build_overlay(node, elements, parents)
     local padding = node.padding or 0
@@ -224,31 +239,27 @@ local function build_overlay(node, elements, parents)
     local container
     if #node > 0 then
         -- Container element
-        container = {type = node.type, w = node.w, h = node.h,
-            spacing = node.spacing, orientation = node.orientation,
-            scrollbar_name = node.scrollbar_name}
+        container = {
+            type = node.type,
+            w = node.w,
+            h = node.h,
+            spacing = node.spacing,
+            orientation = node.orientation,
+            scrollbar_name = node.scrollbar_name,
+        }
 
         -- Copy properties to the overlay
         for _, n in ipairs(node) do
-            if type(n) == "table" and n.x then
-                container[#container + 1] = build_overlay(n, elements, parents)
-            end
+            if type(n) == "table" and n.x then container[#container + 1] = build_overlay(n, elements, parents) end
         end
     end
 
     -- Create a tooltip with a subset of the properties
-    local tooltip = {human_readable_type(node)}
-    if node.name and not node.inspector_type then
-        tooltip[#tooltip + 1] = ("\tname = %q,"):format(node.name)
-    end
-    if node.visible == false then
-        tooltip[#tooltip + 1] = "\tvisible = false,"
-    end
+    local tooltip = { human_readable_type(node) }
+    if node.name and not node.inspector_type then tooltip[#tooltip + 1] = ("\tname = %q,"):format(node.name) end
+    if node.visible == false then tooltip[#tooltip + 1] = "\tvisible = false," end
     for _, prop in ipairs(tooltip_properties) do
-        if node[prop] then
-            tooltip[#tooltip + 1] = ("\t%s = %s,"):format(prop,
-                dump(node[prop]):gsub("\n", "\n\t"))
-        end
+        if node[prop] then tooltip[#tooltip + 1] = ("\t%s = %s,"):format(prop, dump(node[prop]):gsub("\n", "\n\t")) end
     end
 
     if #tooltip > 1 then
@@ -257,24 +268,31 @@ local function build_overlay(node, elements, parents)
     end
 
     local btn = {
-        type = "button", x = -padding, y = -padding, w = 0, h = 0,
-        expand = true, padding = -padding,
+        type = "button",
+        x = -padding,
+        y = -padding,
+        w = 0,
+        h = 0,
+        expand = true,
+        padding = -padding,
         visible = not node.inspector_hidden,
         tooltip = table.concat(tooltip, "\n"),
         on_event = function(_, ctx)
             ctx.form[table_name] = table.indexof(elements, node)
             ctx[ctx_key].show_picker = nil
             return true
-        end
+        end,
     }
 
     local overlay = {
-        type = "stack", expand = node.expand, padding = node.padding,
-        btn, container
+        type = "stack",
+        expand = node.expand,
+        padding = node.padding,
+        btn,
+        container,
     }
 
-    overlay.x, overlay.y, overlay.w, overlay.h, overlay.align_h,
-        overlay.align_v = get_geometry(node, parents)
+    overlay.x, overlay.y, overlay.w, overlay.h, overlay.align_h, overlay.align_v = get_geometry(node, parents)
 
     if node._padding_top then
         overlay.y = overlay.y - node._padding_top
@@ -333,8 +351,7 @@ local function hot_reload(player, ctx)
     local new_form
     ---@diagnostic disable-next-line: duplicate-set-field
     function flow.make_gui(...)
-        assert(new_form == nil,
-            "flow.make_gui called multiple times in the file!")
+        assert(new_form == nil, "flow.make_gui called multiple times in the file!")
         new_form = old_make_gui(...)
         return new_form
     end
@@ -359,11 +376,13 @@ end
 
 -- Translate cryptic flow errors into readable ones
 local function translate_error_message(err)
-    if err:find("attempt to get length of local", 1, true) and
-            err:find("/flow/" ..
-                "[^\n]-: in function 'naive_str_width'") then
-        err = "A value in an attribute of an element is not a string, but " ..
-            "flow expects it to be one.\nFull error:\n" .. err
+    if
+        err:find("attempt to get length of local", 1, true)
+        and err:find("/flow/" .. "[^\n]-: in function 'naive_str_width'")
+    then
+        err = "A value in an attribute of an element is not a string, but "
+            .. "flow expects it to be one.\nFull error:\n"
+            .. err
     end
 
     return err
@@ -390,12 +409,11 @@ local warnings_mt = {
             return S("No warnings.")
         end
         return table.concat(self, "\n\n")
-    end
+    end,
 }
 
 local sort_order = {}
-for i, key in ipairs({"w", "h", "name", "align_h", "align_v", "padding",
-        "spacing"}) do
+for i, key in ipairs({ "w", "h", "name", "align_h", "align_v", "padding", "spacing" }) do
     sort_order[key] = ("\1%02x"):format(i)
 end
 
@@ -408,21 +426,20 @@ inspector = flow.make_gui(function(player, ctx)
     ---@param ... any
     local function capture_log(...)
         local level, msg = ...
-        if (level == "warning" or level == "deprecated" or
-                level == "error") and msg then
+        if (level == "warning" or level == "deprecated" or level == "error") and msg then
             warnings[#warnings + 1] = msg
         end
         return old_log(...)
     end
     core.log = capture_log
-    core.after(0, function() core.log = old_log end)
+    core.after(0, function()
+        core.log = old_log
+    end)
 
     local name = player:get_player_name()
 
     -- Create the debug_infos table if it will be used
-    if not ictx.show_picker then
-        debug_infos = {}
-    end
+    if not ictx.show_picker then debug_infos = {} end
 
     local ok, tree = xpcall(function()
         return ictx.inspected_form._build(player, ctx)
@@ -430,13 +447,13 @@ inspector = flow.make_gui(function(player, ctx)
 
     if not ok then
         ictx.error = tree
-        tree = gui.Spacer{inspector_type = "(error building GUI)"}
+        tree = gui.Spacer({ inspector_type = "(error building GUI)" })
     end
 
     tree.padding = tree.padding or 0.3
     local add_bgimg = not tree.bgimg and not tree.no_prepend
     local elements, cells, parents, indexes = {}, {}, {}, {}
-    local id_to_icon = {align = "inline"}
+    local id_to_icon = { align = "inline" }
     build_elements(tree, elements, cells, parents, indexes, id_to_icon, {}, 0)
 
     local tree_idx = ctx.form[table_name] or 1
@@ -444,13 +461,11 @@ inspector = flow.make_gui(function(player, ctx)
         -- Store the path of the selected element
         ictx.last_elem = tree_idx
         local selected_elem = (ictx.prev_elements or elements)[tree_idx]
-        ictx.path = build_path(selected_elem, ictx.prev_parents or parents,
-            ictx.prev_indexes or indexes)
+        ictx.path = build_path(selected_elem, ictx.prev_parents or parents, ictx.prev_indexes or indexes)
     end
 
     -- Store the previous parents/indexes to figure out the path with
-    ictx.prev_elements, ictx.prev_parents, ictx.prev_indexes =
-        elements, parents, indexes
+    ictx.prev_elements, ictx.prev_parents, ictx.prev_indexes = elements, parents, indexes
 
     -- Update the selected element based on the path
     local node = path_to_elem(ictx.path, tree)
@@ -463,18 +478,18 @@ inspector = flow.make_gui(function(player, ctx)
 
     -- HACK: Force flow to calculate the size of all elements
     local layout_ok, err = xpcall(function()
-        gui.Flow{w = 999, tree}
+        gui.Flow({ w = 999, tree })
     end, debug.traceback)
     if not layout_ok then
         ictx.error = err
         -- The inspector does not like a non-box element being the root
-        tree = gui.Stack{
+        tree = gui.Stack({
             min_h = 1,
-            gui.Label{
+            gui.Label({
                 label = S("Error when laying out GUI"),
-                align_h = "center"
-            }
-        }
+                align_h = "center",
+            }),
+        })
     end
 
     -- Show the error message after any warnings
@@ -482,22 +497,24 @@ inspector = flow.make_gui(function(player, ctx)
 
     if ictx.show_picker then
         -- Build an overlay
-        tree = gui.Stack{
+        tree = gui.Stack({
             tree,
-            gui.StyleType{
-                selectors = {"button"},
-                props = {border = false, bgimg = "", bgimg_middle = 8,
-                    bgimg_hovered = "flow_inspector_selection.png"},
-            },
-            gui.StyleType{
-                selectors = {"button:hovered", "button:pressed"},
-                props = {bgimg = "flow_inspector_selection.png", border = false,
-                    bgimg_middle = 8},
-            },
-            build_overlay(tree, elements, parents)
-        }
-    elseif node and node.x and node.y and node.w and node.h and
-            parents[node] then
+            gui.StyleType({
+                selectors = { "button" },
+                props = {
+                    border = false,
+                    bgimg = "",
+                    bgimg_middle = 8,
+                    bgimg_hovered = "flow_inspector_selection.png",
+                },
+            }),
+            gui.StyleType({
+                selectors = { "button:hovered", "button:pressed" },
+                props = { bgimg = "flow_inspector_selection.png", border = false, bgimg_middle = 8 },
+            }),
+            build_overlay(tree, elements, parents),
+        })
+    elseif node and node.x and node.y and node.w and node.h and parents[node] then
         -- Show a border around the selected element
         -- The position and size are copied from the element in case it has
         -- already been rendered
@@ -511,25 +528,44 @@ inspector = flow.make_gui(function(player, ctx)
         h = h + padding * 2 + padding_top
         node.x, node.y = padding, node.y - y
 
-        local stack = gui.Stack{
-            x = x, y = y, w = w, h = h, expand = node.expand,
+        local stack = gui.Stack({
+            x = x,
+            y = y,
+            w = w,
+            h = h,
+            expand = node.expand,
             bgcolor = "#030",
-            gui.Stack{
-                x = 0, y = 0, w = w, h = h,
-                align_h = align_h, align_v = align_v,
+            gui.Stack({
+                x = 0,
+                y = 0,
+                w = w,
+                h = h,
+                align_h = align_h,
+                align_v = align_v,
                 node,
-                gui.Image{
-                    x = 0, y = 0, w = 0, h = 0,
-                    align_h = "fill", align_v = "fill",
-                    texture_name = "flow_inspector_padding.png", middle_x = 8
-                },
-                gui.Image{
-                    x = padding, y = padding, w = 0, h = 0, padding = padding,
-                    align_h = "fill", align_v = "fill",
-                    texture_name = "flow_inspector_selection.png", middle_x = 8
-                },
-            },
-        }
+                gui.Image({
+                    x = 0,
+                    y = 0,
+                    w = 0,
+                    h = 0,
+                    align_h = "fill",
+                    align_v = "fill",
+                    texture_name = "flow_inspector_padding.png",
+                    middle_x = 8,
+                }),
+                gui.Image({
+                    x = padding,
+                    y = padding,
+                    w = 0,
+                    h = 0,
+                    padding = padding,
+                    align_h = "fill",
+                    align_v = "fill",
+                    texture_name = "flow_inspector_selection.png",
+                    middle_x = 8,
+                }),
+            }),
+        })
 
         parents[node][indexes[node]] = stack
     end
@@ -545,13 +581,17 @@ inspector = flow.make_gui(function(player, ctx)
     elseif node and not ictx.show_picker then
         local keys = {}
         for k, v in pairs(node) do
-            if type(k) == "string" and k ~= "type" and k:sub(1, 1) ~= "_" and
-                    k:sub(1, 10) ~= "inspector_" and k ~= "x" and k ~= "y" and
-                    (k ~= "name" or not node.inspector_type) then
+            if
+                type(k) == "string"
+                and k ~= "type"
+                and k:sub(1, 1) ~= "_"
+                and k:sub(1, 10) ~= "inspector_"
+                and k ~= "x"
+                and k ~= "y"
+                and (k ~= "name" or not node.inspector_type)
+            then
                 local msg = ("\t%s = %s,"):format(k, dump(v):gsub("\n", "\n\t"))
-                if k == "w" or k == "h" then
-                    msg = msg .. " -- Before expansion"
-                end
+                if k == "w" or k == "h" then msg = msg .. " -- Before expansion" end
                 keys[msg] = k
                 selected_info[#selected_info + 1] = msg
             end
@@ -563,9 +603,7 @@ inspector = flow.make_gui(function(player, ctx)
         table.insert(selected_info, 1, S("@1{", human_readable_type(node)))
         selected_info[#selected_info + 1] = "}"
         local source = get_element_source(debug_info)
-        if source then
-            selected_info[#selected_info + 1] = source
-        end
+        if source then selected_info[#selected_info + 1] = source end
     end
 
     -- center the form and add a background if required
@@ -577,123 +615,145 @@ inspector = flow.make_gui(function(player, ctx)
         tree.bgimg_middle = 32
     end
 
-    local win_info = core.get_player_window_information and
-        core.get_player_window_information(name)
-    local size = win_info and win_info.max_formspec_size or {x = 0, y = 0}
-    return gui.HBox{
-        no_prepend = true, bg_fullscreen = true, spacing = 1, padding = 0,
-        min_w = size.x, min_h = size.y,
+    local win_info = core.get_player_window_information and core.get_player_window_information(name)
+    local size = win_info and win_info.max_formspec_size or { x = 0, y = 0 }
+    return gui.HBox({
+        no_prepend = true,
+        bg_fullscreen = true,
+        spacing = 1,
+        padding = 0,
+        min_w = size.x,
+        min_h = size.y,
 
         -- Left side pane
-        gui.VBox{
-            bgimg = "flow_inspector_bg.png", bgimg_middle = 32, padding = 0.3,
-            gui.Label{label = S("Flow inspector")},
-            gui.TableOptions{
-                opts = {opendepth = 3},
-            },
-            gui.TableColumns{
+        gui.VBox({
+            bgimg = "flow_inspector_bg.png",
+            bgimg_middle = 32,
+            padding = 0.3,
+            gui.Label({ label = S("Flow inspector") }),
+            gui.TableOptions({
+                opts = { opendepth = 3 },
+            }),
+            gui.TableColumns({
                 tablecolumns = {
-                    {type = "tree", opts = {}},
-                    {type = "image", opts = id_to_icon},
-                    {type = "color", opts = {}},
-                    {type = "text", opts = {align = "inline"}},
-                    {type = "color", opts = {}},
-                    {type = "text", opts = {}},
+                    { type = "tree", opts = {} },
+                    { type = "image", opts = id_to_icon },
+                    { type = "color", opts = {} },
+                    { type = "text", opts = { align = "inline" } },
+                    { type = "color", opts = {} },
+                    { type = "text", opts = {} },
                 },
-            },
-            gui.Table{
-                w = 6, h = 10, expand = true, cells = cells,
+            }),
+            gui.Table({
+                w = 6,
+                h = 10,
+                expand = true,
+                cells = cells,
                 name = table_name,
-            },
+            }),
 
-            gui.Checkbox{
+            gui.Checkbox({
                 name = table_name .. "hide_right_pane",
                 label = S("Hide side pane"),
-            },
-            gui.Button{
+            }),
+            gui.Button({
                 label = ictx.show_picker and S("Cancel") or S("Pick element"),
                 on_event = function()
                     ictx.show_picker = not ictx.show_picker
                     return true
                 end,
-            },
-        },
+            }),
+        }),
 
         -- Reset tablecolumns
-        gui.TableColumns{
+        gui.TableColumns({
             tablecolumns = {
-                {type = "text", opts = {}},
+                { type = "text", opts = {} },
             },
-        },
+        }),
 
         tree,
 
         -- Reset styles
-        gui.StyleType{
-            selectors = {"button", "button:hovered", "button:pressed"},
-            props = {bgimg = "", border = ""},
-        },
+        gui.StyleType({
+            selectors = { "button", "button:hovered", "button:pressed" },
+            props = { bgimg = "", border = "" },
+        }),
 
         -- Right side pane
-        ctx.form[table_name .. "hide_right_pane"] and gui.Nil{} or gui.VBox{
-            bgimg = "flow_inspector_bg.png", bgimg_middle = 32, padding = 0.3,
-            gui.Tabheader{
-                w = 6, h = 0.6, name = tabheader_name,
-                captions = {S("Selected element"), S("Context")},
-                draw_border = false
-            },
-            gui.Textarea{w = 6, h = 3, expand = ictx.error == nil,
-                default = table.concat(selected_info, "\n")},
-            gui.Label{label = ictx.error and S("Error") or S("Warnings")},
-            -- `warnings` is converted with __tostring when rendered (see warnings_mt)
-            gui.Textarea{w = 6, h = 3, default = warnings --[[@as string]],
-                expand = ictx.error ~= nil},
-            gui.Button{
-                label = S("Hot reload"),
-                on_event = hot_reload,
-            },
+        ctx.form[table_name .. "hide_right_pane"] and gui.Nil({})
+            or gui.VBox({
+                bgimg = "flow_inspector_bg.png",
+                bgimg_middle = 32,
+                padding = 0.3,
+                gui.Tabheader({
+                    w = 6,
+                    h = 0.6,
+                    name = tabheader_name,
+                    captions = { S("Selected element"), S("Context") },
+                    draw_border = false,
+                }),
+                gui.Textarea({
+                    w = 6,
+                    h = 3,
+                    expand = ictx.error == nil,
+                    default = table.concat(selected_info, "\n"),
+                }),
+                gui.Label({ label = ictx.error and S("Error") or S("Warnings") }),
+                -- `warnings` is converted with __tostring when rendered (see warnings_mt)
+                gui.Textarea({
+                    w = 6,
+                    h = 3,
+                    default = warnings --[[@as string]],
+                    expand = ictx.error ~= nil,
+                }),
+                gui.Button({
+                    label = S("Hot reload"),
+                    on_event = hot_reload,
+                }),
 
-            -- Only show debug button when running in terminal
-            in_terminal and gui.Button{
-                label = S("Open debug shell"),
-                tooltip = S("The debug shell will be opened in Luanti's " ..
-                    "console.\nThe server will be unresponsive until the " ..
-                    "debug shell is exited."),
-                on_event = run_debug_shell,
-            } or gui.Nil{},
+                -- Only show debug button when running in terminal
+                in_terminal and gui.Button({
+                    label = S("Open debug shell"),
+                    tooltip = S(
+                        "The debug shell will be opened in Luanti's "
+                            .. "console.\nThe server will be unresponsive until the "
+                            .. "debug shell is exited."
+                    ),
+                    on_event = run_debug_shell,
+                }) or gui.Nil({}),
 
-            gui.Button{
-                label = ictx.confirm_disable and S("Click again to confirm") or
-                    S("Disable inspector"),
-                on_event = function(player)
-                    if ictx.confirm_disable then
-                        inspector_players[name] = nil
-                        ctx[ctx_key] = nil
-                        local form = ictx.inspected_form
-                        form[ictx.show_func](form, player, ctx)
-                        return
-                    end
-
-                    ictx.confirm_disable = true
-                    core.after(3, function()
-                        player = core.get_player_by_name(name)
-                        if player and ctx[ctx_key] == ictx then
-                            ictx.confirm_disable = nil
-                            if ictx.show_func == "set_as_inventory_for" then
-                                inspector:set_as_inventory_for(player, ctx)
-                            else
-                                inspector:update(player)
-                            end
+                gui.Button({
+                    label = ictx.confirm_disable and S("Click again to confirm") or S("Disable inspector"),
+                    on_event = function(player)
+                        if ictx.confirm_disable then
+                            inspector_players[name] = nil
+                            ctx[ctx_key] = nil
+                            local form = ictx.inspected_form
+                            form[ictx.show_func](form, player, ctx)
+                            return
                         end
-                    end)
-                    return true
-                end,
-            },
-        },
-    }
+
+                        ictx.confirm_disable = true
+                        core.after(3, function()
+                            player = core.get_player_by_name(name)
+                            if player and ctx[ctx_key] == ictx then
+                                ictx.confirm_disable = nil
+                                if ictx.show_func == "set_as_inventory_for" then
+                                    inspector:set_as_inventory_for(player, ctx)
+                                else
+                                    inspector:update(player)
+                                end
+                            end
+                        end)
+                        return true
+                    end,
+                }),
+            }),
+    })
 end)
 
-local commonly_incorrect_types = {"name", "label", "default"}
+local commonly_incorrect_types = { "name", "label", "default" }
 
 -- Wrap a widget constructor to record its source line and warn about
 -- non-string attributes
@@ -711,16 +771,22 @@ local function wrap_func(func)
                 if node[key] ~= nil and type(node[key]) ~= "string" then
                     local source = get_element_source(info) or "unknown file"
                     local msg = debug.traceback(
-                        "[flow_inspector] The \"" .. key ..
-                        "\" attribute in a " .. human_readable_type(node) ..
-                        " element (" .. source .. ") should be a string, " ..
-                        "not \"" .. type(node[key]) .. "\". This may lead " ..
-                        "to errors or unexpected behaviour.", 2
+                        '[flow_inspector] The "'
+                            .. key
+                            .. '" attribute in a '
+                            .. human_readable_type(node)
+                            .. " element ("
+                            .. source
+                            .. ") should be a string, "
+                            .. 'not "'
+                            .. type(node[key])
+                            .. '". This may lead '
+                            .. "to errors or unexpected behaviour.",
+                        2
                     )
 
                     -- Remove flow_inspector from the traceback
-                    msg = msg:match("(.-)\n\t%[C%]: in function 'xpcall'\n" ..
-                        "[^\n]+flow_inspector") or msg
+                    msg = msg:match("(.-)\n\t%[C%]: in function 'xpcall'\n" .. "[^\n]+flow_inspector") or msg
 
                     core.log("warning", msg)
                 end
@@ -757,18 +823,17 @@ end
 
 -- Open the inspector for a specific form
 function flow_inspector.inspect(player, form)
-    return inspector:show(player, {[ctx_key] = {inspected_form = form}})
+    return inspector:show(player, { [ctx_key] = { inspected_form = form } })
 end
 
 -- Monkey patch form:show to load the inspector if enabled
 local Form = getmetatable(inspector).__index
-for _, func in ipairs({"show", "set_as_inventory_for"}) do
+for _, func in ipairs({ "show", "set_as_inventory_for" }) do
     local old_func = Form[func]
     Form[func] = function(self, player, ctx)
-        if self ~= inspector and
-                inspector_players[player:get_player_name()] then
+        if self ~= inspector and inspector_players[player:get_player_name()] then
             ctx = ctx or {}
-            ctx[ctx_key] = ctx[ctx_key] or {show_func = func}
+            ctx[ctx_key] = ctx[ctx_key] or { show_func = func }
             ctx[ctx_key].inspected_form = self
             self = inspector
         end
@@ -780,8 +845,7 @@ local old_update = Form.update
 function Form:update(player)
     if self ~= inspector then
         inspector:update_where(function(player2, ctx)
-            return ctx[ctx_key].inspected_form == self and
-                player:get_player_name() == player2:get_player_name()
+            return ctx[ctx_key].inspected_form == self and player:get_player_name() == player2:get_player_name()
         end)
     end
     return old_update(self, player)
@@ -791,9 +855,7 @@ local old_update_where = Form.update_where
 function Form:update_where(func)
     if self ~= inspector then
         inspector:update_where(function(player, ctx)
-            if ctx[ctx_key].inspected_form == self then
-                return func(player, ctx)
-            end
+            if ctx[ctx_key].inspected_form == self then return func(player, ctx) end
         end)
     end
     return old_update_where(self, func)
@@ -803,8 +865,7 @@ local old_close = Form.close
 function Form:close(player)
     if self ~= inspector then
         inspector:update_where(function(player2, ctx)
-            if ctx[ctx_key].inspected_form == self and
-                    player:get_player_name() == player2:get_player_name() then
+            if ctx[ctx_key].inspected_form == self and player:get_player_name() == player2:get_player_name() then
                 inspector:close(player)
             end
         end)
@@ -813,14 +874,13 @@ function Form:close(player)
 end
 
 core.register_chatcommand("inspector", {
-    privs = {server = true},
+    privs = { server = true },
     params = "",
     description = S("Toggles the flow inspector"),
     func = function(name, param)
         if param == "" then
             inspector_players[name] = not inspector_players[name] or nil
-            return true, inspector_players[name] and S("Inspector enabled!") or
-                S("Inspector disabled!")
+            return true, inspector_players[name] and S("Inspector enabled!") or S("Inspector disabled!")
         end
 
         ---@diagnostic disable-next-line: missing-return-value

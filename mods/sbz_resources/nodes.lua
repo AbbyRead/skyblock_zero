@@ -536,7 +536,7 @@ core.register_node("sbz_resources:compressed_core_dust", {
     },
     groups = { matter = 2, oddly_breakable_by_hand = 1, explody = 10, charged = 1 },
     sounds = sbz_audio.matter(),
-    recycle_into = "sbz_resources:core_dust 8"
+    recycle_into = "sbz_resources:core_dust 8",
 })
 
 do -- Compressed Core Dust recipe scope

@@ -40,8 +40,9 @@ else
             return vector.new(x, y, z)
         elseif string.sub(x_str, 1, 1) == "~" or string.sub(y_str, 1, 1) == "~" or string.sub(z_str, 1, 1) == "~" then
             return nil,
-                S("Relative coordinates is not supported on this server. "
-                    .. "Please upgrade Minetest to 5.7.0 or newer versions."
+                S(
+                    "Relative coordinates is not supported on this server. "
+                        .. "Please upgrade Minetest to 5.7.0 or newer versions."
                 )
         end
     end
@@ -91,8 +92,7 @@ core.register_chatcommand("area_pos2", {
 
 core.register_chatcommand("area_pos", {
     params = "set/set1/set2/get",
-    description = S("Set area protection region, position 1, or position 2 by punching nodes, or display the region."
-    ),
+    description = S("Set area protection region, position 1, or position 2 by punching nodes, or display the region."),
     func = function(name, param)
         if param == "set" then -- Set both area positions
             areas.set_pos[name] = "pos1"

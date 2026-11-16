@@ -242,7 +242,7 @@ sbz_api.register_trunk(
         leaves = "sbz_bio:colorium_leaves",
         sounds = sbz_audio.wood_solid(),
         recycle_into = "unifieddyes:colorium_powder 4", -- only for CNC reference
-        recycle_type = "sub_block_related"
+        recycle_type = "sub_block_related",
     })
 )
 sbz_sub_blocks.register("sbz_bio:colorium_tree")

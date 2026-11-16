@@ -1,7 +1,9 @@
 local util = require("spec.util")
 
 describe("nominals", function()
-   it("references get resolved in the same scope", util.check([[
+    it(
+        "references get resolved in the same scope",
+        util.check([[
       -- unresolved nominal reference
       local has_unr: function(where: Node)
 
@@ -16,9 +18,12 @@ describe("nominals", function()
       has_unr = function(where: Node)
          print(where)
       end
-   ]]))
+   ]])
+    )
 
-   it("references get resolved across scopes", util.check([[
+    it(
+        "references get resolved across scopes",
+        util.check([[
       -- unresolved nominal reference
       local has_unr: function(where: Node)
 
@@ -35,5 +40,6 @@ describe("nominals", function()
       has_unr = function(where: Node)
          print(where)
       end
-   ]]))
+   ]])
+    )
 end)

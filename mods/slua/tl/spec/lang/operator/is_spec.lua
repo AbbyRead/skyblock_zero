@@ -1,43 +1,63 @@
 local util = require("spec.util")
 
 describe("flow analysis with is", function()
-   it("does not crash on inexistent variables (regression test for #409)", util.check_type_error([[
+    it(
+        "does not crash on inexistent variables (regression test for #409)",
+        util.check_type_error(
+            [[
       local function f(a: b, c: string): boolean
           if x == nil or #x == 0 then
               return false
           end
       end
-   ]], {
-      { y = 1, msg = "unknown type b"},
-      { y = 2, msg = "cannot resolve a type for x here"},
-      { y = 2, msg = "unknown variable: x"},
-      { y = 2, msg = "cannot resolve a type for x here"},
-   }))
+   ]],
+            {
+                { y = 1, msg = "unknown type b" },
+                { y = 2, msg = "cannot resolve a type for x here" },
+                { y = 2, msg = "unknown variable: x" },
+                { y = 2, msg = "cannot resolve a type for x here" },
+            }
+        )
+    )
 
-   describe("on expressions", function()
-      it("narrows type on expressions with and", util.check([[
+    describe("on expressions", function()
+        it(
+            "narrows type on expressions with and",
+            util.check([[
          local x: number | string
 
          local s = x is string and x:lower()
-      ]]))
+      ]])
+        )
 
-      it("does not narrow type on expressions with conditional 'is' and or", util.check_type_error([[
+        it(
+            "does not narrow type on expressions with conditional 'is' and or",
+            util.check_type_error(
+                [[
          local x: number | string
 
          local r = x is string and (x:sub(1,1) == "a") or (x:upper() == "k")
-      ]], {
-         { x = 62, msg = "cannot index key 'upper' in variable 'x' of type number | string"}
-      }))
+      ]],
+                {
+                    { x = 62, msg = "cannot index key 'upper' in variable 'x' of type number | string" },
+                }
+            )
+        )
 
-      it("does not narrow type on expressions with conditional 'is' and or", util.check([[
+        it(
+            "does not narrow type on expressions with conditional 'is' and or",
+            util.check([[
          local x: number | string
 
          x = "b"
          local s = x is string and (x:sub(1,1) == "a" and x) or "somethingelse"
          print(s:upper())
-      ]]))
+      ]])
+        )
 
-      it("narrows type on expressions with not", util.check([[
+        it(
+            "narrows type on expressions with not",
+            util.check([[
          local x: number | string
 
          local function ohoh(n: number): number
@@ -49,9 +69,13 @@ describe("flow analysis with is", function()
          end
 
          local s = not x is string and ohoh(x + 1)
-      ]]))
+      ]])
+        )
 
-      it("does not narrow 'or' type on conditional expressions with not", util.check_type_error([[
+        it(
+            "does not narrow 'or' type on conditional expressions with not",
+            util.check_type_error(
+                [[
          local x: number | string
 
          local function ohoh(n: number): number
@@ -63,40 +87,57 @@ describe("flow analysis with is", function()
          end
 
          local s = not x is string and ohoh(x + 1) or x:upper() -- x <= 10 may fall into x:upper()
-      ]], {
-         { y = 11, x = 57, msg = [[cannot index key 'upper' in variable 'x' of type number | string]]}
-      }))
+      ]],
+                {
+                    { y = 11, x = 57, msg = [[cannot index key 'upper' in variable 'x' of type number | string]] },
+                }
+            )
+        )
 
-      it("propagates with 'and' and 'assert' because result is known to be truthy", util.check([[
+        it(
+            "propagates with 'and' and 'assert' because result is known to be truthy",
+            util.check([[
          local record Foo
          end
          local makeFoo: function(string): Foo
          local a: string | Foo
          local _b: Foo = a is string and assert(makeFoo(a)) or a
-      ]]))
+      ]])
+        )
 
-      it("does not propagate with 'and' and arbitrary functions because result may be nil", util.check_type_error([[
+        it(
+            "does not propagate with 'and' and arbitrary functions because result may be nil",
+            util.check_type_error(
+                [[
          local record Foo
          end
          local makeFoo: function(string): Foo
          local a: string | Foo
          local _b: Foo = a is string and makeFoo(a) or a
-      ]], {
-         { msg = "got string | Foo, expected Foo" },
-      }))
-   end)
+      ]],
+                {
+                    { msg = "got string | Foo, expected Foo" },
+                }
+            )
+        )
+    end)
 
-   describe("on if", function()
-      it("resolves both then and else branches", util.check([[
+    describe("on if", function()
+        it(
+            "resolves both then and else branches",
+            util.check([[
          local t: number | string
          if t is number then
             print(t + 1)
          else
             print(t:upper())
          end
-      ]]))
+      ]])
+        )
 
-      it("works for type arguments", util.check([[
+        it(
+            "works for type arguments",
+            util.check([[
          local function test<T>(t: T)
             if t is number then
                print(t + 1)
@@ -104,9 +145,12 @@ describe("flow analysis with is", function()
                print(t)
             end
          end
-      ]]))
+      ]])
+        )
 
-      it("not works for type arguments", util.check([[
+        it(
+            "not works for type arguments",
+            util.check([[
          local function test<T>(t: T)
             if not t is number then
                print(t)
@@ -114,27 +158,36 @@ describe("flow analysis with is", function()
                print(t + 1)
             end
          end
-      ]]))
+      ]])
+        )
 
-      it("negates with not", util.check([[
+        it(
+            "negates with not",
+            util.check([[
          local t: number | string
          if not t is number then
             print(t:upper())
          else
             print(t + 1)
          end
-      ]]))
+      ]])
+        )
 
-      it("resolves with elseif", util.check([[
+        it(
+            "resolves with elseif",
+            util.check([[
          local v: number | string | {boolean}
          if v is number then
             v = v + 1
          elseif v is string then
             print(v:upper())
          end
-      ]]))
+      ]])
+        )
 
-      it("resolves with else and a type definition (regression test for #250)", util.check([[
+        it(
+            "resolves with else and a type definition (regression test for #250)",
+            util.check([[
          local type A = number
          local type B = record
            h: UnionAorB
@@ -149,9 +202,12 @@ describe("flow analysis with is", function()
              return n + 1
            end
          end
-      ]]))
+      ]])
+        )
 
-      it("resolves incrementally with elseif", util.check([[
+        it(
+            "resolves incrementally with elseif",
+            util.check([[
          local v: number | string | {boolean}
          if v is number then
             v = v + 1
@@ -160,9 +216,12 @@ describe("flow analysis with is", function()
          else
             local b: {boolean} = v
          end
-      ]]))
+      ]])
+        )
 
-      it("can use inferred facts in elseif expression", util.check([[
+        it(
+            "can use inferred facts in elseif expression",
+            util.check([[
          local record Rec
             op: string
          end
@@ -172,20 +231,32 @@ describe("flow analysis with is", function()
          elseif v.op:match("something") then
             print(v.op:upper())
          end
-      ]]))
+      ]])
+        )
 
-      it("resolves partially", util.check_type_error([[
+        it(
+            "resolves partially",
+            util.check_type_error(
+                [[
          local v: number | string | {boolean}
          if v is number then
             print(v + 1)
          else
             print(v:upper()) -- v is string | {boolean}
          end
-      ]], {
-         { msg = [[cannot index key 'upper' in variable 'v' of type string | {boolean} (inferred at foo.tl:4:10)]] }
-      }))
+      ]],
+                {
+                    {
+                        msg = [[cannot index key 'upper' in variable 'v' of type string | {boolean} (inferred at foo.tl:4:10)]],
+                    },
+                }
+            )
+        )
 
-      it("builds union types with is and or", util.check_type_error([[
+        it(
+            "builds union types with is and or",
+            util.check_type_error(
+                [[
          local v: number | boolean | {string}
          if (v is number) or (v is boolean) then
             print(v + 1) -- ERR
@@ -194,11 +265,17 @@ describe("flow analysis with is", function()
                print(s:upper())
             end
          end
-      ]], {
-         { msg = "cannot use operator '+' for types number | boolean" },
-      }))
+      ]],
+                {
+                    { msg = "cannot use operator '+' for types number | boolean" },
+                }
+            )
+        )
 
-      it("builds union types with is and or (parses priorities correctly)", util.check_type_error([[
+        it(
+            "builds union types with is and or (parses priorities correctly)",
+            util.check_type_error(
+                [[
          local v: number | boolean | {string}
          if v is number or v is boolean then
             print(v + 1) -- ERR
@@ -207,11 +284,16 @@ describe("flow analysis with is", function()
                print(s:upper())
             end
          end
-      ]], {
-         { msg = "cannot use operator '+' for types number | boolean" },
-      }))
+      ]],
+                {
+                    { msg = "cannot use operator '+' for types number | boolean" },
+                }
+            )
+        )
 
-      it("resolves incrementally with elseif and negation", util.check([[
+        it(
+            "resolves incrementally with elseif and negation",
+            util.check([[
          local v: number | string | {boolean}
          if v is number then
             print(v + 1)
@@ -220,22 +302,35 @@ describe("flow analysis with is", function()
          else
             v = {true, false}
          end
-      ]]))
+      ]])
+        )
 
-      it("rejects other side of the union in the tested branch", util.check_type_error([[
+        it(
+            "rejects other side of the union in the tested branch",
+            util.check_type_error(
+                [[
          local t: number | string
          if t is number then
             print(t:upper())
          else
             print(t + 1)
          end
-      ]], {
-         { y = 3, msg = [[cannot index key 'upper' in variable 't' of type number (inferred at foo.tl:2:15)]] },
-         { y = 5, msg = [[cannot use operator '+' for types string (inferred at foo.tl:4:10) and integer]] },
-      }))
+      ]],
+                {
+                    {
+                        y = 3,
+                        msg = [[cannot index key 'upper' in variable 't' of type number (inferred at foo.tl:2:15)]],
+                    },
+                    { y = 5, msg = [[cannot use operator '+' for types string (inferred at foo.tl:4:10) and integer]] },
+                }
+            )
+        )
 
-      -- this is not an empty union because `number | string` implies nil.
-      pending("detects empty unions", util.check_type_error([[
+        -- this is not an empty union because `number | string` implies nil.
+        pending(
+            "detects empty unions",
+            util.check_type_error(
+                [[
          local t: number | string
          if t is number then
             t = t + 1
@@ -244,11 +339,16 @@ describe("flow analysis with is", function()
          else
             print(t)
          end
-      ]], {
-         { y = 6, msg = 'cannot resolve a type for t here' },
-      }))
+      ]],
+                {
+                    { y = 6, msg = "cannot resolve a type for t here" },
+                }
+            )
+        )
 
-      it("is combined with other tests narrows it, but prevents its negation from narrowing types (any)", util.check([[
+        it(
+            "is combined with other tests narrows it, but prevents its negation from narrowing types (any)",
+            util.check([[
          local function func(x: string, y: string): string
             return x > y and x .. "!" or x
          end
@@ -262,9 +362,12 @@ describe("flow analysis with is", function()
                return d -- d is still any here
             end
          end
-      ]]))
+      ]])
+        )
 
-      it("is combined with other tests narrows it, but prevents its negation from narrowing types (union)", util.check([[
+        it(
+            "is combined with other tests narrows it, but prevents its negation from narrowing types (union)",
+            util.check([[
          local function func(x: string, y: string): string
             return x > y and x .. "!" or x
          end
@@ -279,9 +382,13 @@ describe("flow analysis with is", function()
                return d
             end
          end
-      ]]))
+      ]])
+        )
 
-      it("else narrows the negation of 'or' if both of its sides match 'is' purely", util.check_type_error([[
+        it(
+            "else narrows the negation of 'or' if both of its sides match 'is' purely",
+            util.check_type_error(
+                [[
          local a: string | number
          local b: boolean | number | thread
          local c: number
@@ -291,12 +398,18 @@ describe("flow analysis with is", function()
          else
             local isb: boolean = b
          end
-      ]], {
-         { y = 6, msg = "got boolean | thread (inferred at" },
-         { y = 8, msg = "got boolean | number (inferred at" },
-      }))
+      ]],
+                {
+                    { y = 6, msg = "got boolean | thread (inferred at" },
+                    { y = 8, msg = "got boolean | number (inferred at" },
+                }
+            )
+        )
 
-      it("else narrows the negation of the pure side of 'or'", util.check_type_error([[
+        it(
+            "else narrows the negation of the pure side of 'or'",
+            util.check_type_error(
+                [[
          local a: string | number
          local b: boolean | number | thread
          local c: number
@@ -306,12 +419,18 @@ describe("flow analysis with is", function()
          else
             local isb: boolean = b
          end
-      ]], {
-         { y = 6, msg = "got boolean | thread (inferred at" },
-         { y = 8, msg = "got boolean | number (inferred at" },
-      }))
+      ]],
+                {
+                    { y = 6, msg = "got boolean | thread (inferred at" },
+                    { y = 8, msg = "got boolean | number (inferred at" },
+                }
+            )
+        )
 
-      it("else narrows the negation of the pure side of 'or' (reverse)", util.check_type_error([[
+        it(
+            "else narrows the negation of the pure side of 'or' (reverse)",
+            util.check_type_error(
+                [[
          local a: string | number
          local b: boolean | number | thread
          local c: number
@@ -321,12 +440,18 @@ describe("flow analysis with is", function()
          else
             local isb: boolean = b
          end
-      ]], {
-         { y = 6, msg = "got thread | boolean (inferred at" },
-         { y = 8, msg = "got boolean | number (inferred at" },
-      }))
+      ]],
+                {
+                    { y = 6, msg = "got thread | boolean (inferred at" },
+                    { y = 8, msg = "got boolean | number (inferred at" },
+                }
+            )
+        )
 
-      it("else narrows the negation of the pure side of 'or' (reverse)", util.check_type_error([[
+        it(
+            "else narrows the negation of the pure side of 'or' (reverse)",
+            util.check_type_error(
+                [[
          local a: string | number
          local b: boolean | number | thread
          local c: number
@@ -336,12 +461,18 @@ describe("flow analysis with is", function()
          else
             local isb: boolean = b
          end
-      ]], {
-         { y = 6, msg = "got thread | boolean (inferred at" },
-         { y = 8, msg = "got boolean | number (inferred at" },
-      }))
+      ]],
+                {
+                    { y = 6, msg = "got thread | boolean (inferred at" },
+                    { y = 8, msg = "got boolean | number (inferred at" },
+                }
+            )
+        )
 
-      it("else narrows the negation of 'or' if both of its sides match 'is' unconditionally", util.check_type_error([[
+        it(
+            "else narrows the negation of 'or' if both of its sides match 'is' unconditionally",
+            util.check_type_error(
+                [[
          local a: string | number
          local b: boolean | thread
          local c: number
@@ -353,26 +484,36 @@ describe("flow analysis with is", function()
             print(a:upper())
             local isb: boolean = b
          end
-      ]], {
-         { y = 9, msg = "cannot index key 'upper' in variable 'a' of type string | number" },
-         { y = 10, msg = "got boolean | thread, expected boolean" },
-      }))
+      ]],
+                {
+                    { y = 9, msg = "cannot index key 'upper' in variable 'a' of type string | number" },
+                    { y = 10, msg = "got boolean | thread, expected boolean" },
+                }
+            )
+        )
 
-
-      it("does not crash on invalid variables", util.check_type_error([[
+        it(
+            "does not crash on invalid variables",
+            util.check_type_error(
+                [[
          local t: number | string
          if x is number then
             print("foo")
          else
             print("hello")
          end
-      ]], {
-         { y = 2, x = 13, msg = "unknown variable: x" },
-         { y = 2, x = 15, msg = "cannot resolve a type for x here" },
-         { y = 4, x = 10, msg = "cannot resolve a type for x here" },
-      }))
+      ]],
+                {
+                    { y = 2, x = 13, msg = "unknown variable: x" },
+                    { y = 2, x = 15, msg = "cannot resolve a type for x here" },
+                    { y = 4, x = 10, msg = "cannot resolve a type for x here" },
+                }
+            )
+        )
 
-      it("can resolve on else block even if it can't on if block (#210)", util.check([[
+        it(
+            "can resolve on else block even if it can't on if block (#210)",
+            util.check([[
          local function foo(v: any)
             if not v is string then
                print("foo")
@@ -380,9 +521,13 @@ describe("flow analysis with is", function()
                print(v:upper())
             end
          end
-      ]]))
+      ]])
+        )
 
-      it("attempting to use a type as a value produces sensible messages (#210)", util.check_type_error([[
+        it(
+            "attempting to use a type as a value produces sensible messages (#210)",
+            util.check_type_error(
+                [[
          local record MyRecord
            my_record_field: number
          end
@@ -395,15 +540,21 @@ describe("flow analysis with is", function()
          else
             print(a.my_record_field)  --  11
          end
-      ]], {
-         { msg = "can only use 'is' on variables, not types" },
-         { msg = "cannot use a type definition as a concrete value" },
-         { msg = "can only use 'is' on variables, not types" },
-         { msg = "cannot use a type definition as a concrete value" },
-         { msg = "cannot use a type definition as a concrete value" },
-      }))
+      ]],
+                {
+                    { msg = "can only use 'is' on variables, not types" },
+                    { msg = "cannot use a type definition as a concrete value" },
+                    { msg = "can only use 'is' on variables, not types" },
+                    { msg = "cannot use a type definition as a concrete value" },
+                    { msg = "cannot use a type definition as a concrete value" },
+                }
+            )
+        )
 
-      it("produces no errors or warnings for checks on unions of records", util.check_warnings([[
+        it(
+            "produces no errors or warnings for checks on unions of records",
+            util.check_warnings(
+                [[
          local record R1
             metamethod __is: function(self: R1|R2): boolean = macroexp(_self: R1|R2): boolean
                return true
@@ -429,9 +580,16 @@ describe("flow analysis with is", function()
          if rs2 is R2 then
             print("yes")
          end
-      ]], {}, {}))
+      ]],
+                {},
+                {}
+            )
+        )
 
-      it("gen cleaner checking codes for nil", util.gen([[
+        it(
+            "gen cleaner checking codes for nil",
+            util.gen(
+                [[
          local record R
             f: function()
          end
@@ -441,7 +599,8 @@ describe("flow analysis with is", function()
          if not r is nil then
             r.f()
          end
-      ]], [[
+      ]],
+                [[
 
 
 
@@ -450,12 +609,15 @@ end
 local r = get()
 if not (r == nil) then
    r.f()
-end]]))
+end]]
+            )
+        )
+    end)
 
-   end)
-
-   describe("on while", function()
-      pending("needs to resolve a fixpoint to accept some valid code", util.check([[
+    describe("on while", function()
+        pending(
+            "needs to resolve a fixpoint to accept some valid code",
+            util.check([[
          local t: number | string
          t = 1
          if t is number then
@@ -469,9 +631,13 @@ end]]))
                end
             end
          end
-      ]]))
+      ]])
+        )
 
-      it("widens narrowed union if value is assigned", util.check_type_error([[
+        it(
+            "widens narrowed union if value is assigned",
+            util.check_type_error(
+                [[
          local t: number | string
          t = 1
          if t is number then
@@ -484,11 +650,16 @@ end]]))
                end
             end
          end
-      ]], {
-         { y = 4, msg = [[cannot use operator '<' for types number | string and integer]] },
-      }))
+      ]],
+                {
+                    { y = 4, msg = [[cannot use operator '<' for types number | string and integer]] },
+                }
+            )
+        )
 
-      it("preserves narrowed union in loop if value is not assigned", util.check([[
+        it(
+            "preserves narrowed union in loop if value is not assigned",
+            util.check([[
          local function f(s: string, fn: function())
             print(s)
             fn()
@@ -516,9 +687,12 @@ end]]))
                end)
             end
          end
-      ]]))
+      ]])
+        )
 
-      it("resolves is on the test", util.check([[
+        it(
+            "resolves is on the test",
+            util.check([[
          local function process(ts: {number | string})
             local t: number | string
             t = ts[1]
@@ -529,21 +703,34 @@ end]]))
                t = ts[i]
             end
          end
-      ]]))
-   end)
+      ]])
+        )
+    end)
 
-   describe("code gen", function()
-      describe("limitations", function()
-         it("cannot discriminate a union between multiple table types", util.check_type_error([[
+    describe("code gen", function()
+        describe("limitations", function()
+            it(
+                "cannot discriminate a union between multiple table types",
+                util.check_type_error(
+                    [[
             local t: {number} | {string}
             if t is {number} then
                print(t)
             end
-         ]], {
-            { y = 1, msg = [[cannot discriminate a union between multiple table types: {number} | {string}]] },
-         }))
+         ]],
+                    {
+                        {
+                            y = 1,
+                            msg = [[cannot discriminate a union between multiple table types: {number} | {string}]],
+                        },
+                    }
+                )
+            )
 
-         it("cannot discriminate a union between records", util.check_type_error([[
+            it(
+                "cannot discriminate a union between records",
+                util.check_type_error(
+                    [[
             local type R1 = record
                foo: string
             end
@@ -551,33 +738,53 @@ end]]))
                foo: string
             end
             local t: R1 | R2
-         ]], {
-            { y = 7, msg = [[cannot discriminate a union between multiple table types: R1 | R2]] },
-         }))
+         ]],
+                    {
+                        { y = 7, msg = [[cannot discriminate a union between multiple table types: R1 | R2]] },
+                    }
+                )
+            )
 
-         it("cannot discriminate a union between multiple string/enum types", util.check_type_error([[
+            it(
+                "cannot discriminate a union between multiple string/enum types",
+                util.check_type_error(
+                    [[
             local type Enum = enum
                "hello"
                "world"
             end
             local t: string | Enum
-         ]], {
-            { y = 5, msg = [[cannot discriminate a union between multiple string/enum types: string | Enum]] },
-         }))
+         ]],
+                    {
+                        {
+                            y = 5,
+                            msg = [[cannot discriminate a union between multiple string/enum types: string | Enum]],
+                        },
+                    }
+                )
+            )
 
-         it("literal strings are truthy, preserve 'is' inference", util.check([[
+            it(
+                "literal strings are truthy, preserve 'is' inference",
+                util.check([[
             local x: number | string
 
             local s = x is string and "literal" or tostring(x / 2)
-         ]]))
+         ]])
+            )
 
-         it("literal numbers are truthy, preserve 'is' inference", util.check([[
+            it(
+                "literal numbers are truthy, preserve 'is' inference",
+                util.check([[
             local x: number | string
 
             local n = x is number and 123 or tonumber(x:sub(1,2))
-         ]]))
+         ]])
+            )
 
-         it("literal tables are truthy, preserve 'is' inference", util.check([[
+            it(
+                "literal tables are truthy, preserve 'is' inference",
+                util.check([[
             local x: number | string
 
             local record R
@@ -585,19 +792,29 @@ end]]))
             end
 
             local r: R = x is number and { z = 123.0 } or { z = tonumber(x:sub(1,2)) }
-         ]]))
+         ]])
+            )
 
-         it("relational operators do not preserve 'is' inference", util.check_type_error([[
+            it(
+                "relational operators do not preserve 'is' inference",
+                util.check_type_error(
+                    [[
             local x: number | string
 
             local n = x is number and x < 123 or tonumber(x:sub(1,2))
-         ]], {
-            { y = 3, msg = "cannot use operator 'or' for types boolean and number" },
-            { y = 3, x = 61, msg = "cannot index key 'sub' in variable 'x' of type number | string" },
-         }))
-      end)
+         ]],
+                    {
+                        { y = 3, msg = "cannot use operator 'or' for types boolean and number" },
+                        { y = 3, x = 61, msg = "cannot index key 'sub' in variable 'x' of type number | string" },
+                    }
+                )
+            )
+        end)
 
-      it("generates type checks for primitive types", util.gen([[
+        it(
+            "generates type checks for primitive types",
+            util.gen(
+                [[
          local function process(ts: {number | string | boolean})
             local t: number | string | boolean
             t = ts[1]
@@ -607,7 +824,8 @@ end]]))
                print(t)
             end
          end
-      ]], [[
+      ]],
+                [[
          local type = type; local function process(ts)
             local t
             t = ts[1]
@@ -617,9 +835,14 @@ end]]))
                print(t)
             end
          end
-      ]]))
+      ]]
+            )
+        )
 
-      it("generates type checks for non-primitive types", util.gen([[
+        it(
+            "generates type checks for non-primitive types",
+            util.gen(
+                [[
          local type U = record
             userdata
          end
@@ -634,7 +857,8 @@ end]]))
                print(t)
             end
          end
-      ]], [[
+      ]],
+                [[
          local type = type
 
 
@@ -649,9 +873,14 @@ end]]))
                print(t)
             end
          end
-      ]]))
+      ]]
+            )
+        )
 
-      it("generates type checks expanding unions (#742)", util.gen([[
+        it(
+            "generates type checks expanding unions (#742)",
+            util.gen(
+                [[
          global record Foo
            bar: string
          end
@@ -665,7 +894,8 @@ end]]))
            end
            return 3
          end
-      ]], [[
+      ]],
+                [[
          local type = type; Foo = {}
 
 
@@ -679,9 +909,14 @@ end]]))
            end
            return 3
          end
-      ]]))
+      ]]
+            )
+        )
 
-      it("generates type checks applying __is to discriminated records in unions", util.gen([[
+        it(
+            "generates type checks applying __is to discriminated records in unions",
+            util.gen(
+                [[
          local interface Type
             typename: string
          end
@@ -701,7 +936,8 @@ end]]))
            end
            return 3
          end
-      ]], [[
+      ]],
+                [[
 
 
 
@@ -721,9 +957,14 @@ end]]))
            end
            return 3
          end
-      ]]))
+      ]]
+            )
+        )
 
-      it("generates type checks applying __is to discriminated records in unions expanding alias", util.gen([[
+        it(
+            "generates type checks applying __is to discriminated records in unions expanding alias",
+            util.gen(
+                [[
          local interface Type
             typename: string
          end
@@ -745,7 +986,8 @@ end]]))
            end
            return 3
          end
-      ]], [[
+      ]],
+                [[
 
 
 
@@ -767,18 +1009,25 @@ end]]))
            end
            return 3
          end
-      ]]))
-   end)
+      ]]
+            )
+        )
+    end)
 
-   it("generic unions can resolve correctly (regression test for #787)", util.check([[
+    it(
+        "generic unions can resolve correctly (regression test for #787)",
+        util.check([[
       local type Maybe<T> = T | boolean
       local x: Maybe<string>
       if not x is boolean then
           print("Result: "..x)
       end
-   ]]))
+   ]])
+    )
 
-   it("union specialization with interface subtyping produces a valid type (regression test)", util.check([[
+    it(
+        "union specialization with interface subtyping produces a valid type (regression test)",
+        util.check([[
       local interface IA
          where self.t == "a"
 
@@ -801,5 +1050,6 @@ end]]))
 
       if t and t is R and t.rfield then
       end
-   ]]))
+   ]])
+    )
 end)

@@ -15,11 +15,27 @@
         "anitmatter"
     ],
     "cSpell.words": [
+        "basexp",
+        "colorizehsl",
+        "framecount",
+        "hardlight",
         "hudbar",
+        "invcube",
+        "invcubeside",
+        "lpha",
+        "luac",
+        "luacomm",
+        "luacs",
+        "makealpha",
+        "maxpower",
         "pagecols",
         "pagerows",
+        "popchar",
         "Storinators",
+        "subtexp",
+        "subtrie",
         "tabbtnscroll",
+        "texp",
         "toggleable"
     ],
 }

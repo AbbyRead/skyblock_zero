@@ -1,7 +1,9 @@
 local util = require("spec.util")
 
 describe("subtyping of interfaces:", function()
-   it("record inherits interface array definition", util.check([[
+    it(
+        "record inherits interface array definition",
+        util.check([[
       local interface MyInterface
          is {MyInterface}
          x: integer
@@ -13,9 +15,12 @@ describe("subtyping of interfaces:", function()
 
       local r: MyRecord = {}
       print(#r)
-   ]]))
+   ]])
+    )
 
-   it("record <: interface", util.check([[
+    it(
+        "record <: interface",
+        util.check([[
       local interface MyInterface
          x: integer
       end
@@ -29,9 +34,12 @@ describe("subtyping of interfaces:", function()
 
       local r: MyRecord = { x = 2 }
       f(r)
-   ]]))
+   ]])
+    )
 
-   it("prototype record <: interface", util.check([[
+    it(
+        "prototype record <: interface",
+        util.check([[
       local interface MyInterface
          x: integer
       end
@@ -45,9 +53,12 @@ describe("subtyping of interfaces:", function()
 
       MyRecord.x = 2
       f(MyRecord)
-   ]]))
+   ]])
+    )
 
-   it("record <: interface (regression test for #859, example without generics)", util.check([[
+    it(
+        "record <: interface (regression test for #859, example without generics)",
+        util.check([[
       local interface IFoo
          get_value: function(self): integer
       end
@@ -72,9 +83,12 @@ describe("subtyping of interfaces:", function()
 
       local foo = create_foo(5)
       print(foo:get_value())
-    ]]))
+    ]])
+    )
 
-   it("generic record <: generic interface (regression test for #859)", util.check([[
+    it(
+        "generic record <: generic interface (regression test for #859)",
+        util.check([[
       local interface IFoo<T>
          get_value: function(self): T
       end
@@ -104,9 +118,13 @@ describe("subtyping of interfaces:", function()
 
       local foo = create_foo(5)
       print(foo:get_value())
-   ]]))
+   ]])
+    )
 
-   it("regression test when matching against an unknown type", util.check_type_error([[
+    it(
+        "regression test when matching against an unknown type",
+        util.check_type_error(
+            [[
       local interface B
       end
 
@@ -114,12 +132,18 @@ describe("subtyping of interfaces:", function()
 
       if x is W then
       end
-   ]], {
-      { msg = "x (of type B) can never be a W" },
-      { msg = "unknown type W" },
-   }))
+   ]],
+            {
+                { msg = "x (of type B) can never be a W" },
+                { msg = "unknown type W" },
+            }
+        )
+    )
 
-   it("regression test for #830", util.check_lines([[
+    it(
+        "regression test for #830",
+        util.check_lines(
+            [[
       local interface IFoo
       end
 
@@ -134,28 +158,33 @@ describe("subtyping of interfaces:", function()
 
       local foo:Foo
 
-   ]], {
-      { line = "bar(foo)" },
-      { line = "bar(Foo)" },
-      { line = "bar(IFoo)", err = "IFoo is not a Foo" },
-      { line = "bar(foo as Foo)" },
-      { line = "bar(Foo as Foo)" },
-      { line = "bar(IFoo as Foo)", err = "interfaces are abstract" },
-      { line = "bar(foo as IFoo)", err = "IFoo is not a Foo" },
-      { line = "bar(Foo as IFoo)", err = "IFoo is not a Foo"  },
-      { line = "bar(IFoo as IFoo)", err = "interfaces are abstract" },
-      { line = "qux(foo)" },
-      { line = "qux(Foo)" },
-      { line = "qux(IFoo)", err = "interfaces are abstract" },
-      { line = "qux(foo as Foo)" },
-      { line = "qux(Foo as Foo)" },
-      { line = "qux(IFoo as Foo)", err = "interfaces are abstract" },
-      { line = "qux(foo as IFoo)" },
-      { line = "qux(Foo as IFoo)" },
-      { line = "qux(IFoo as IFoo)", err = "interfaces are abstract" },
-   }))
+   ]],
+            {
+                { line = "bar(foo)" },
+                { line = "bar(Foo)" },
+                { line = "bar(IFoo)", err = "IFoo is not a Foo" },
+                { line = "bar(foo as Foo)" },
+                { line = "bar(Foo as Foo)" },
+                { line = "bar(IFoo as Foo)", err = "interfaces are abstract" },
+                { line = "bar(foo as IFoo)", err = "IFoo is not a Foo" },
+                { line = "bar(Foo as IFoo)", err = "IFoo is not a Foo" },
+                { line = "bar(IFoo as IFoo)", err = "interfaces are abstract" },
+                { line = "qux(foo)" },
+                { line = "qux(Foo)" },
+                { line = "qux(IFoo)", err = "interfaces are abstract" },
+                { line = "qux(foo as Foo)" },
+                { line = "qux(Foo as Foo)" },
+                { line = "qux(IFoo as Foo)", err = "interfaces are abstract" },
+                { line = "qux(foo as IFoo)" },
+                { line = "qux(Foo as IFoo)" },
+                { line = "qux(IFoo as IFoo)", err = "interfaces are abstract" },
+            }
+        )
+    )
 
-   it("interface fields are covariant (regression test for #944)", util.check([[
+    it(
+        "interface fields are covariant (regression test for #944)",
+        util.check([[
       local interface Move
       end
 
@@ -175,9 +204,13 @@ describe("subtyping of interfaces:", function()
 
       local record Test2 is Bird
       end
-   ]]))
+   ]])
+    )
 
-   it("interface fields are covariant (regression test for #944)", util.check_type_error([[
+    it(
+        "interface fields are covariant (regression test for #944)",
+        util.check_type_error(
+            [[
       local interface Move
       end
 
@@ -197,11 +230,17 @@ describe("subtyping of interfaces:", function()
 
       local record Test2 is Bird
       end
-   ]], {
-      { y = 12, msg = "'move' does not match definition in interface Animal" }
-   }))
+   ]],
+            {
+                { y = 12, msg = "'move' does not match definition in interface Animal" },
+            }
+        )
+    )
 
-   it("interface fields are covariant even if interface not instantiated (regression test for #944)", util.check_type_error([[
+    it(
+        "interface fields are covariant even if interface not instantiated (regression test for #944)",
+        util.check_type_error(
+            [[
       local interface Move
       end
 
@@ -215,20 +254,32 @@ describe("subtyping of interfaces:", function()
       local interface Bird is Animal
           move: Move
       end
-   ]], {
-      { y = 12, msg = "'move' does not match definition in interface Animal" }
-   }))
+   ]],
+            {
+                { y = 12, msg = "'move' does not match definition in interface Animal" },
+            }
+        )
+    )
 
-   it("early-outs on nonexistent nested interface types (regression test for #986)", util.check_type_error([[
+    it(
+        "early-outs on nonexistent nested interface types (regression test for #986)",
+        util.check_type_error(
+            [[
       local interface Example
       end
 
       local fails: Example.A.B = {}
-   ]], {
-      { y = 4, msg = "unknown type Example.A.B" }
-   }))
+   ]],
+            {
+                { y = 4, msg = "unknown type Example.A.B" },
+            }
+        )
+    )
 
-   it("interface :> record but not the other way around", util.check_type_error([[
+    it(
+        "interface :> record but not the other way around",
+        util.check_type_error(
+            [[
       local interface I
       end
 
@@ -243,17 +294,23 @@ describe("subtyping of interfaces:", function()
 
       local wants_r1: R = i or r
       local wants_r2: R = r or i
-   ]], {
-      { y = 13, msg = "I is not a R" },
-      { y = 14, msg = "I is not a R" },
-   }))
+   ]],
+            {
+                { y = 13, msg = "I is not a R" },
+                { y = 14, msg = "I is not a R" },
+            }
+        )
+    )
 
-   it("array inheritance works (regression test for #1022)", util.check([[
+    it(
+        "array inheritance works (regression test for #1022)",
+        util.check([[
       local interface A is {string}
       end
       local interface B is A
       end
       local _a: A = { "a", "b" }
       local _b: B = { "c" }
-   ]]))
+   ]])
+    )
 end)

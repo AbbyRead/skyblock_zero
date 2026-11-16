@@ -1,55 +1,70 @@
 local util = require("spec.util")
 
 describe("coroutine", function()
-   describe("create", function()
-      it("returns a thread", util.check([[
+    describe("create", function()
+        it(
+            "returns a thread",
+            util.check([[
          local t: thread = coroutine.create(function() end)
-      ]]))
-   end)
+      ]])
+        )
+    end)
 
-   describe("isyieldable", function()
-      it("returns a boolean", util.check([[
+    describe("isyieldable", function()
+        it(
+            "returns a boolean",
+            util.check([[
          local b: boolean = coroutine.isyieldable()
-      ]]))
+      ]])
+        )
+    end)
 
-   end)
-
-   describe("resume", function()
-      it("returns a boolean", util.check([[
+    describe("resume", function()
+        it(
+            "returns a boolean",
+            util.check([[
          local t = coroutine.create(function() end)
          local ok: boolean = coroutine.resume(t)
-      ]]))
+      ]])
+        )
+    end)
 
-   end)
-
-   describe("running", function()
-      it("returns a thread and boolean", util.check([[
+    describe("running", function()
+        it(
+            "returns a thread and boolean",
+            util.check([[
          local t, is_main: thread, boolean = coroutine.running()
-      ]]))
+      ]])
+        )
+    end)
 
-   end)
-
-   describe("status", function()
-      it("returns a string", util.check([[
+    describe("status", function()
+        it(
+            "returns a string",
+            util.check([[
          local t = coroutine.create(function() end)
          local s: string = coroutine.status(t)
-      ]]))
+      ]])
+        )
+    end)
 
-   end)
-
-   describe("wrap", function()
-      it("returns a function", util.check([[
+    describe("wrap", function()
+        it(
+            "returns a function",
+            util.check([[
          local f: function = coroutine.wrap(function() end)
-      ]]))
+      ]])
+        )
+    end)
 
-   end)
-
-   describe("yield", function()
-      it("exists", util.check([[
+    describe("yield", function()
+        it(
+            "exists",
+            util.check([[
          coroutine.create(function()
             coroutine.yield()
          end)
-      ]]))
-
-   end)
+      ]])
+        )
+    end)
 end)

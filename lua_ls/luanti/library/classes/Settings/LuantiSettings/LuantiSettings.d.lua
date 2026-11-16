@@ -121,7 +121,8 @@ The settings have the format `key = value`. Example:
 ---@class LuantiSettings
 local LuantiSettings = {}
 
---[[ LuantiSettings:get() split off into ./settings_enums.lua ]]--
+--[[ LuantiSettings:get() split off into ./settings_enums.lua ]]
+--
 
 --[[
 * `get(key)`: returns a value
@@ -172,7 +173,8 @@ function LuantiSettings:get_np_group(key) end
 ---@return NoiseParams.3d? value
 function LuantiSettings:get_np_group(key) end
 
---[[ LuantiSettings:get_flags() split off into ./settings_flags.lua ]]--
+--[[ LuantiSettings:get_flags() split off into ./settings_flags.lua ]]
+--
 
 --[[
 * `get_flags(key)`:
@@ -196,7 +198,8 @@ function LuantiSettings:get_flags(key) end
 ---@return vec? value
 function LuantiSettings:get_pos(key) end
 
---[[ LuantiSettings:set() split off into ./settings_enums.lua ]]--
+--[[ LuantiSettings:set() split off into ./settings_enums.lua ]]
+--
 
 --[[
 * `set(key, value)`

@@ -228,11 +228,17 @@ end
 function metatool.form.register_form(form_name, form_def)
     local name = get_form_name(form_name)
     if not name then
-        core.log("warning", string.format("metatool.form.register_form Registration failed, invalid form_name: %s", form_name))
+        core.log(
+            "warning",
+            string.format("metatool.form.register_form Registration failed, invalid form_name: %s", form_name)
+        )
         return
     end
     if type(form_def) ~= "table" then
-        core.log("warning", string.format("metatool.form.register_form Registration failed, invalid form_def type: %s", type(form_def)))
+        core.log(
+            "warning",
+            string.format("metatool.form.register_form Registration failed, invalid form_def type: %s", type(form_def))
+        )
         return
     end
     metatool.form.register_global_handler()

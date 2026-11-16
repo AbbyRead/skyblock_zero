@@ -1,40 +1,36 @@
 function futil.get_location_string(inv)
-	local location = inv:get_location()
-	if location.type == "node" then
-		return ("nodemeta:%i,%i,%i"):format(location.pos.x, location.pos.y, location.pos.z)
-	elseif location.type == "player" then
-		return ("player:%s"):format(location.name)
-	elseif location.type == "detached" then
-		return ("detached:%s"):format(location.name)
-	else
-		error(("unexpected location? %s"):format(dump(location)))
-	end
+    local location = inv:get_location()
+    if location.type == "node" then
+        return ("nodemeta:%i,%i,%i"):format(location.pos.x, location.pos.y, location.pos.z)
+    elseif location.type == "player" then
+        return ("player:%s"):format(location.name)
+    elseif location.type == "detached" then
+        return ("detached:%s"):format(location.name)
+    else
+        error(("unexpected location? %s"):format(dump(location)))
+    end
 end
 
 -- InvRef:remove_item() ignores metadata, and sometimes that's wrong
 -- for logic, see InventoryList::removeItem in inventory.cpp
 function futil.remove_item_with_meta(inv, listname, itemstack)
-	itemstack = ItemStack(itemstack)
-	if itemstack:is_empty() then
-		return ItemStack()
-	end
-	local removed = ItemStack()
-	for slot = 1, inv:get_size(listname) do
-		local inv_stack = inv:get_stack(listname, slot)
-		if
-			inv_stack:get_name() == itemstack:get_name()
-			and inv_stack:get_wear() == itemstack:get_wear()
-			and inv_stack:get_meta() == itemstack:get_meta()
-		then
-			local still_to_remove = itemstack:get_count() - removed:get_count()
-			local leftover = removed:add_item(inv_stack:take_item(still_to_remove))
-			-- if we've requested to remove more than the stack size, ignore the limit
-			removed:set_count(removed:get_count() + leftover:get_count())
-			inv:set_stack(listname, slot, inv_stack)
-			if removed:get_count() == itemstack:get_count() then
-				break
-			end
-		end
-	end
-	return removed
+    itemstack = ItemStack(itemstack)
+    if itemstack:is_empty() then return ItemStack() end
+    local removed = ItemStack()
+    for slot = 1, inv:get_size(listname) do
+        local inv_stack = inv:get_stack(listname, slot)
+        if
+            inv_stack:get_name() == itemstack:get_name()
+            and inv_stack:get_wear() == itemstack:get_wear()
+            and inv_stack:get_meta() == itemstack:get_meta()
+        then
+            local still_to_remove = itemstack:get_count() - removed:get_count()
+            local leftover = removed:add_item(inv_stack:take_item(still_to_remove))
+            -- if we've requested to remove more than the stack size, ignore the limit
+            removed:set_count(removed:get_count() + leftover:get_count())
+            inv:set_stack(listname, slot, inv_stack)
+            if removed:get_count() == itemstack:get_count() then break end
+        end
+    end
+    return removed
 end

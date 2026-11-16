@@ -195,9 +195,7 @@ core.register_entity("sbz_resources:shock_crystal_entity", {
     end,
     ---@param self sbz.OwnedEntity
     on_step = function(self, dtime, move_result)
-        if move_result.collides then
-            zap(self.object, self.owner)
-        end
+        if move_result.collides then zap(self.object, self.owner) end
     end,
 })
 

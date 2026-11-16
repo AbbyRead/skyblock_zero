@@ -35,7 +35,7 @@ do -- Quartz Sand recipe scope
     core.register_craft({
         output = QS,
         type = "shapeless",
-        recipe = { SN, SD }
+        recipe = { SN, SD },
     })
 end
 
@@ -51,7 +51,7 @@ core.register_craft({
     recipe = "sbz_matsci:silicon_dioxide_dust",
 })
 
-do 
+do
     local DB = "sbz_matsci:darkstone_brick"
     core.register_craft({
         output = "sbz_matsci:darkstone_bricks",

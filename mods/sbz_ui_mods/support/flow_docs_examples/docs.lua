@@ -14,9 +14,7 @@ end
 local function list_docs(flow_path, docs_dir)
     local present = {}
     for _, name in ipairs(core.get_dir_list(docs_dir, false)) do
-        if name:match("%.md$") then
-            present[name] = true
-        end
+        if name:match("%.md$") then present[name] = true end
     end
 
     local ordered = {}
@@ -46,13 +44,9 @@ end
 local function heading_parts(headings)
     local parts = {}
     for level = 2, 6 do
-        if headings[level] then
-            parts[#parts + 1] = headings[level]
-        end
+        if headings[level] then parts[#parts + 1] = headings[level] end
     end
-    if #parts == 0 then
-        parts[1] = headings[1] or ""
-    end
+    if #parts == 0 then parts[1] = headings[1] or "" end
     return parts
 end
 
@@ -76,9 +70,7 @@ local function extract_blocks(text, file)
                 end
                 block = nil
             else
-                if line:sub(1, #indent) == indent then
-                    line = line:sub(#indent + 1)
-                end
+                if line:sub(1, #indent) == indent then line = line:sub(#indent + 1) end
                 block.lines[#block.lines + 1] = line
             end
         else
@@ -88,8 +80,12 @@ local function extract_blocks(text, file)
                 indent = fence_indent
                 local parts = heading_parts(headings)
                 block = {
-                    file = file, line = lineno + 1, lang = lang, lines = {},
-                    path = table.concat(parts, " > "), parts = parts,
+                    file = file,
+                    line = lineno + 1,
+                    lang = lang,
+                    lines = {},
+                    path = table.concat(parts, " > "),
+                    parts = parts,
                 }
             elseif hashes and #hashes <= 6 then
                 headings[#hashes] = title:gsub("`", "")
@@ -106,7 +102,7 @@ end
 local function assign_ids(blocks)
     local seen = {}
     for _, block in ipairs(blocks) do
-        local segments = {slugify(block.file:gsub("%.md$", ""))}
+        local segments = { slugify(block.file:gsub("%.md$", "")) }
         for _, part in ipairs(block.parts) do
             segments[#segments + 1] = slugify(part)
         end

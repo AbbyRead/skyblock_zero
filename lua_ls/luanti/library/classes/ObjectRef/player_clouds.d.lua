@@ -84,7 +84,6 @@ Shadow color, applied to the base of the cloud.
 ---@class PlayerRef
 local PlayerRef
 
-
 --[[
 * `set_clouds(cloud_parameters)`: set cloud parameters
     * Passing no arguments resets clouds to their default values.

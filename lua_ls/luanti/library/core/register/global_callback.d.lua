@@ -150,7 +150,8 @@ Callback for `core.register_on_rightclickplayer`.
 ---@param f fn.on_rightclickplayer
 function core.register_on_rightclickplayer(f) end
 
---[[ core.register_on_player_hpchange() .. core.register_on_dieplayer() split off into ./hpchange.lua ]]--
+--[[ core.register_on_player_hpchange() .. core.register_on_dieplayer() split off into ./hpchange.lua ]]
+--
 
 --[[
 Callback for `core.register_on_respawnplayer`. Return `true` to disable regular player placement.
@@ -228,9 +229,11 @@ Callback for `core.register_on_auth_fail`.
 ---@param f fn.on_auth_fail
 function core.register_on_auth_fail(f) end
 
---[[ core.register_on_cheat() split into ./cheat.lua ]]--
+--[[ core.register_on_cheat() split into ./cheat.lua ]]
+--
 
---[[ core.register_playerevent() split into ./playerevent.lua ]]--
+--[[ core.register_playerevent() split into ./playerevent.lua ]]
+--
 
 -- ---------------------------------- chat ---------------------------------- --
 
@@ -263,7 +266,8 @@ function core.register_on_chatcommand(f) end
 
 -- -------------------------------- formspec -------------------------------- --
 
---[[ core.register_on_player_receive_fields() split off into ./player_receive_fields.lua ]]--
+--[[ core.register_on_player_receive_fields() split off into ./player_receive_fields.lua ]]
+--
 
 --[[
 Callback for `core.register_on_craft`. Return an `ItemStack` to replace the output, or `nil` to leave it.
@@ -294,7 +298,8 @@ Callback for `core.register_craft_predict`. Return an `ItemStack` to replace the
 ---@param f fn.craft_predict
 function core.register_craft_predict(f) end
 
---[[ core.register_allow_player_inventory_action() .. core.register_on_player_inventory_action() split off into ./inventory_action.lua ]]--
+--[[ core.register_allow_player_inventory_action() .. core.register_on_player_inventory_action() split off into ./inventory_action.lua ]]
+--
 
 -- ------------------------------- protection ------------------------------- --
 

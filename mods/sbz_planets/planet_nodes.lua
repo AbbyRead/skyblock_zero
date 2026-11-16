@@ -266,13 +266,9 @@ core.register_node("sbz_planets:snow_layer", {
 
         -- Case 1: Stays at the original position (doesn't fall)
         if vector.equals(search_pos, pos) then
-            if node.param2 >= MAX_LEVEL then 
-                core.swap_node(pos, { name = "sbz_planets:snow" })
-            end
+            if node.param2 >= MAX_LEVEL then core.swap_node(pos, { name = "sbz_planets:snow" }) end
             -- Play sound at original position
-            if place_sound then
-                core.sound_play(place_sound, {pos = pos})
-            end
+            if place_sound then core.sound_play(place_sound, { pos = pos }) end
             return
         end
 
@@ -291,9 +287,7 @@ core.register_node("sbz_planets:snow_layer", {
             core.swap_node(search_pos, { name = "sbz_planets:snow_layer", param2 = combined })
         end
         -- Play sound at the lower merged position
-        if place_sound then
-            core.sound_play(place_sound, {pos = search_pos})
-        end
+        if place_sound then core.sound_play(place_sound, { pos = search_pos }) end
     end,
 })
 
@@ -473,8 +467,14 @@ do -- Snow recipe scope
         output = Snow,
         type = "shapeless",
         recipe = {
-            SB, SB, SB, SB,
-            SB, SB, SB, SB,
+            SB,
+            SB,
+            SB,
+            SB,
+            SB,
+            SB,
+            SB,
+            SB,
         },
     })
     sbz_api.register_recycle_recipe(Snow)

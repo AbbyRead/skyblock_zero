@@ -28,7 +28,7 @@ core.register_node("sbz_luacontroller_devices:node_inspector", {
                 local min
                 local max
                 if msg.min == nil or msg.max == nil then
-                    local offset = vector.new(range,range,range)
+                    local offset = vector.new(range, range, range)
                     min = vector.subtract(pos, offset)
                     max = vector.add(pos, offset)
                 else
