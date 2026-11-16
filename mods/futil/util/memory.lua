@@ -1,4 +1,4 @@
--- i have no idea how accurate this is, i use documentation from the below link for a few things
+-- I have no idea how accurate this is, I use documentation from the below link for a few things
 -- https://wowwiki-archive.fandom.com/wiki/Lua_object_memory_sizes
 
 local function estimate_memory_usage(thing, seen)

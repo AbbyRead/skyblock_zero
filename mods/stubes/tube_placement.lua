@@ -241,7 +241,7 @@ function stube.update_placement_single(pos)
                 if other_connection_index == 0 then other_connection_index = 6 end
                 if other_tube_split.connections[other_connection_index] == 0 then split.connections[i] = 0 end
 
-                -- another case: The tube wants nothing to do with us (manifests as arrows pointing away from eachother), should disconnect
+                -- another case: The tube wants nothing to do with us (manifests as arrows pointing away from each other), should disconnect
                 -- so all connected tubes should point to us, if not disconnect
                 if
                     connection_dir ~= split.dir
@@ -289,7 +289,7 @@ function stube.update_placement_single(pos)
             -- but the alternative is really ugly (as in, in-game looks, not source code) soo gotta deal with it
 
             local set_to = stube.join_tube_name(next_tube_split)
-            if not core.registered_nodes[set_to] then -- okay this is the extremely lazy way, how did i not think of this earlier
+            if not core.registered_nodes[set_to] then -- okay this is the extremely lazy way, how did I not think of this earlier
                 make_connection(next_tube_split.connections, next_tube_split.dir)
                 set_to = stube.join_tube_name(next_tube_split)
             end

@@ -199,7 +199,7 @@ function replacer.on_player_receive_fields(player, form_name, fields)
         node = entry.node
         mode = r.history_include_mode and entry.mode or nil
     elseif fields.quit then
-        -- user closed formspec with escape or other clicking manouver
+        -- user closed formspec with escape or other clicking maneuver
         return
     else
         -- some hacked client forging formspec?

@@ -26,4 +26,4 @@ In-game, STubes should refer to themselves as just item tubes, but in code and c
 
 * Tubed item visuals which are not near the player are not shown, so costly `move_to` calls are avoided.
 * It should be able to handle 10 000 item stacks easily.
-* "should be more than pipeworks i hope"
+* "should be more than pipeworks I hope"

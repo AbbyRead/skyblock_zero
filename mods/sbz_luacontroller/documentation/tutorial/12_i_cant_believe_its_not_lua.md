@@ -1,15 +1,15 @@
 # I Can't Believe It's Not Lua
-(these are nerd things that should ideally be invisible to you if everything is working correctly, i just want to write about it)
+(these are nerd things that should ideally be invisible to you if everything is working correctly, I just want to write about it)
 
 Luacontrollers process code with a lightly modified version of `tl` (the compiler for the Teal language) before running it.
-You can learn about it in [URL:https://teal-language.org/] if you want to, **all types are ignored when compiling so it's useless** and i don't recommend relying on it. This behavior may change (luacontrollers can move to something simpler).
+You can learn about it in [URL:https://teal-language.org/] if you want to, **all types are ignored when compiling so it's useless** and I don't recommend relying on it. This behavior may change (luacontrollers can move to something simpler).
 
 The only thing that isn't possible to do in Teal, but is possible in luaJIT, is to obtain `cdata` by using the syntax for it (for example `5ull` *in luaJIT* gives you cdata). All other things should be possible.
 
 All of this is handled by the `slua` sandboxing library.
 
 # Why!?
-`tl` (the compiler for the Teal programming language) was the only lua to lua compiler i found, that i could easily modify to serve my needs.
+`tl` (the compiler for the Teal programming language) was the only lua to lua compiler I found, that I could easily modify to serve my needs.
 
 # ??? why do you need that
 Limiting lua code in luanti using debug hooks is not sufficient and this seems to be the only alternative
@@ -40,7 +40,7 @@ end
 ```
 And allows us to limit by time instead of instructions without annoying the user too much.
 
-Additionally, i don't have to disable JIT compilation for the sandboxed code, and it doesn't mess with debug hooks.
+Additionally, I don't have to disable JIT compilation for the sandboxed code, and it doesn't mess with debug hooks.
 
 ### How?
 I can define a limiting function that calls `coroutine.yield("something")` after some amount of time has passed. (I cannot allow the luacontroller to make coroutines)
@@ -116,7 +116,7 @@ _G["__slua"] = {} -- Error!
 _G["__slua"].limit_function = function() end -- Error!
 ```
 
-But if you wanted to, you can directly call functions from it, i don't know why you would:
+But if you wanted to, you can directly call functions from it, I don't know why you would:
 ```lua
 print(_G["__slua"].concat("meow ", ":3"))
 ```

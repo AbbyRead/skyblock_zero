@@ -17,7 +17,7 @@ local function has_rings(type, radius)
     if radius % def.ring_chance == 1 then
         local rand = PcgRandom(radius, { 13452142 })
         return true, vector.new(rand:next(0, 360) * sbz_api.deg2rad, rand:next(0, 360) * sbz_api.deg2rad, 0)
-        -- yes i knowww im using the radius as a seed... proabbly shouldn't xD
+        -- yes I knowww im using the radius as a seed... probably shouldn't xD
     end
     return false
 end

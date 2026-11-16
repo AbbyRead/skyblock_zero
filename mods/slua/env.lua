@@ -119,7 +119,7 @@ local function safe_getinfo()
     return function(f, what)
         -- so umm... obviously: It shouldn't be able to get the function
         -- the rest is okay
-        -- i think
+        -- I think
         local info = debug.getinfo(f, what)
         info.func = nil
         return info

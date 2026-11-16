@@ -65,7 +65,7 @@ function slua.get_default_limit_function(time, message)
 end
 
 --- Makes it so that for function `f`, running `("some string"):some_function()` will make `some_function` point to the one in the global environment, not in the sandboxed environment
---- So that in the sandbox, you can't do `function string.some_function` to potentially, intentionally, create vurnabilities
+--- So that in the sandbox, you can't do `function string.some_function` to potentially, intentionally, create vulnerabilities
 ---
 --- However, it is not worth doing this for every simple function
 ---@param f function

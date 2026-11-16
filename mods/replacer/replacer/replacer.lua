@@ -631,7 +631,7 @@ function replacer.tool_def_basic()
         description = rb.description_basic,
         inventory_image = "replacer_replacer.png",
         stack_max = 1, -- it has to store information - thus only one can be stacked
-        liquids_pointable = true, -- it is ok to painit in/with water
+        liquids_pointable = true, -- it is ok to paint in/with water
         --node_placement_prediction = nil,
         -- place node(s)
         on_place = r.on_place,

@@ -40,7 +40,7 @@ slua.tl = tl
 --- So that:
 ---  1) We don't get bombarded with useless type information making it hard to debug
 ---  2) It's faster that way
---- So that is why i am not using tl.gen(), and instead tl.parse() with tl.generate(), because tl.gen uses the type checker(i think) to get the ast
+--- So that is why I am not using tl.gen(), and instead tl.parse() with tl.generate(), because tl.gen uses the type checker(I think) to get the ast
 ---@param code string Any untrusted code, is teal code
 ---@param opts slua.compile_options
 ---@return string? generated_code, slua.syntax_error[]? errs

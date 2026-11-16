@@ -124,7 +124,7 @@ local function process_pipeworks_connect_sides(connect_sides, node, tube_dir)
     local facedir_vector = core.facedir_to_dir(facedir)
     if facedir > 23 then facedir = 0 end
     local rotate_by = -vector.dir_to_rotation(facedir_vector)
-    if math.floor(facedir / 4) ~= 0 and rotate_by.y < -1 then rotate_by.x = -(math.pi / 2) end -- HACK, that i am not going to fix, this was derived from brute force, it allows placing tubes to tube devices from above work, specifically filter injectors
+    if math.floor(facedir / 4) ~= 0 and rotate_by.y < -1 then rotate_by.x = -(math.pi / 2) end -- HACK, that I am not going to fix, this was derived from brute force, it allows placing tubes to tube devices from above work, specifically filter injectors
     local correct_dir = vector.rotate(tube_dir, rotate_by)
     local wallmounted_dir = core.dir_to_wallmounted(correct_dir)
 
@@ -226,7 +226,7 @@ end
 --- groups: tube=1, tubedevice = 1
 --- def: def.tubelike = 1, def.tube ~= nil
 ---
---- i think that's enough ways to maybe identify them
+--- I think that's enough ways to maybe identify them
 local function is_pipeworks_tube(name)
     local def = core.registered_nodes[name] --[[@as table]]
     if not def then return false end

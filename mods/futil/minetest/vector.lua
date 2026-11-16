@@ -333,7 +333,7 @@ function futil.vector.matrix_to_rotation(matrix)
 end
 
 function futil.vector.inverse_rotation(rot)
-    -- since the determinant of a rotation matrix is 1, the inverse is just the transpose and i don't have to write
+    -- since the determinant of a rotation matrix is 1, the inverse is just the transpose and I don't have to write
     -- a matrix inverter
     return futil.vector.matrix_to_rotation(futil.matrix.transpose(futil.vector.rotation_to_matrix(rot)))
 end
@@ -346,7 +346,7 @@ function futil.vector.compose_rotations(rot1, rot2)
 end
 
 -- https://palitri.com/vault/stuff/maths/Rays%20closest%20point.pdf
--- this was originally part of the ballistics mod but i don't need it there anymore
+-- this was originally part of the ballistics mod but I don't need it there anymore
 function futil.vector.closest_point_to_two_lines(last_pos, last_vel, cur_pos, cur_vel, threshold)
     threshold = threshold or 0.0001 -- if certain values are too close to 0, the results will not be good
     local a = cur_vel

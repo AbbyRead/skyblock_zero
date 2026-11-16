@@ -1,4 +1,4 @@
----@diagnostic disable-next-line: lowercase-global I don't get why that's even a thing, i mean i guess its helpful
+---@diagnostic disable-next-line: lowercase-global I don't get why that's even a thing, I mean I guess its helpful
 sbz_luacs = {
     -- == Linking configuration == --
 
@@ -58,7 +58,7 @@ sbz_api.register_stateful_machine("sbz_luacontroller:luacontroller", {
     end,
     info_extra = S("Documentation included!"),
 
-    -- not actually the most complex node in this game i think? i think that title should go to the switching staiton tbh
+    -- not actually the most complex node in this game I think? I think that title should go to the switching station tbh
     -- info_extra = "The most complex node in this game",
 
     action = sbz_luacs.on_tick,

@@ -649,7 +649,7 @@ core.register_node(
 )
 
 local vector_zero = vector.zero()
--- i hope indexing this is faster than indexing node def
+-- I hope indexing this is faster than indexing node def
 special_insert_logic["sbz_instatube:one_way_instatube"] = function(pos, node, dir)
     return vector.equals(pipeworks.facedir_to_right_dir(node.param2), dir) or vector.equals(vector_zero, dir)
 end
@@ -966,7 +966,7 @@ core.register_node(
             connect_right = wire(wire_size, "right"),
         },
         use_texture_alpha = "clip",
-        -- how convenient, almost like i modified pipeworks for this or something
+        -- how convenient, almost like I modified pipeworks for this or something
         on_construct = function(pos)
             local meta = core.get_meta(pos)
             meta:set_int("can_receive", 1) -- Enabled by default

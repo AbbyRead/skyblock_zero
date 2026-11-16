@@ -281,7 +281,7 @@ core.register_node(
         description = S("Matter Ladder"),
         sounds = sbz_audio.matter(),
         drawtype = "nodebox",
-        node_box = { -- nodebox inspired by that one 3d ladders mod, but i made this myself with nodebox editor
+        node_box = { -- nodebox inspired by that one 3d ladders mod, but I made this myself with nodebox editor
             type = "fixed",
             -- stylua: ignore
             fixed = {
@@ -343,7 +343,7 @@ core.register_node(
         description = S("Antimatter Ladder"),
         sounds = sbz_audio.antimatter(),
         drawtype = "nodebox",
-        node_box = { -- nodebox inspired by that one 3d ladders mod, but i made this myself with nodebox editor
+        node_box = { -- nodebox inspired by that one 3d ladders mod, but I made this myself with nodebox editor
             type = "fixed",
             -- stylua: ignore
             fixed = {

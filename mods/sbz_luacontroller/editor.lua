@@ -155,7 +155,7 @@ sbz_luacs.loglevels = {
     verbose = 1,
     info = 2,
     default = 3,
-    warning = 4, -- "You did something wrong but i am not going to error" - use rarely, prefer error-ing when you can
+    warning = 4, -- "You did something wrong but I am not going to error" - use rarely, prefer error-ing when you can
     error = 5,
 }
 

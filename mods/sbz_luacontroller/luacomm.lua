@@ -3,7 +3,7 @@
 --
 -- To be able to receive messages from this protocol, you MUST be a node and have _luacomm_receive = function(from_pos, pos, message) [...] end in your node definition
 --
--- interpret the name as "*luac*ontroller *comm*unication"
+-- interpret the name as "luac" (luacontroller) + "comm" (communication)
 --
 -- Also, **the messages sent through this protocol should be limited in size (as determined by sbz_luacs.object_size) by sbz_luacs.max_luacomm_message_length**
 

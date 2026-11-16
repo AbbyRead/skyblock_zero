@@ -250,7 +250,7 @@
 ### Internal Improvements
 
 - Instead of using a hacky crafting system dependant on unified inventory, sbz now has it's own way of doing crushing/centrifuging/whatever with machines
-- In the various lag statues, switched away from using `core.get_us_time`, and instead using `os.clock`, i don't know if this is actually better
+- In the various lag statues, switched away from using `core.get_us_time`, and instead using `os.clock`, I don't know if this is actually better
 
 # Release 37 - sorry for the long wait :) - the "Oh UI looks decent now... and what's that? it's not a buggy mess anymore?"
 
@@ -461,7 +461,7 @@
 - player is now invisible, replaced by a white particle trail
 - removed players hand
 - Add 3 new quests "Global Power", "Pretty Pebbles" and "Concrete Plan"
-- Rightclicking the core will now also give materials
+- Right-clicking the core will now also give materials
 - Bumped 'Advanced Extractor' chance to extract 'Core Dust' from 1/50 to 1/25
 - Add Dirt, Soil and Stone Nodes
 - Add 'Raw Emittrium' and 'Pebble' Items

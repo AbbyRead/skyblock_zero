@@ -8,7 +8,7 @@ function travelnet.formspecs.current(options, player_name)
     local current_form = player_formspec_data[player_name] and player_formspec_data[player_name].current_form
     if current_form then return current_form(options, player_name) end
     if travelnet.is_falsey_string(options.station_network) then
-        -- request initinal data
+        -- request initial data
         if options.is_elevator then
             return travelnet.formspecs.edit_elevator(options, player_name)
         else

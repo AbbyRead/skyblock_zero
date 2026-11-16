@@ -478,7 +478,7 @@ local function core_tick(pos)
                     --                elseif node == "sbz_power:reactor_core" then
                     --                    err = "What is a core doing in your reactor shell?"
                     ---                end
-                    --- -- no i think i can leave it in, people are going to make funny designs and im all for it!
+                    --- -- no I think I can leave it in, people are going to make funny designs and im all for it!
                 elseif node == "sbz_power:reactor_infoscreen" then
                     if nodes.info == nil then
                         nodes.info = vec

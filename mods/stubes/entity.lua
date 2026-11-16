@@ -75,7 +75,7 @@ local function get_player_positions()
 end
 
 --- Adds/removes tubestate visuals depending on if they are actually needed
---- PERF: Time complexity: O(amount_of_tubes*amount_of_players) i think, not great, **but its potential to cause lag has yet to be verified**
+--- PERF: Time complexity: O(amount_of_tubes*amount_of_players) I think, not great, **but its potential to cause lag has yet to be verified**
 --- Optionally supply player_positions when you are calling this more than two times.
 ---
 ---@param pos vector

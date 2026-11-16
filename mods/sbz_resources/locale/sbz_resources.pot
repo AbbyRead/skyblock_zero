@@ -453,7 +453,7 @@ msgid "Stabilized Strange Blob"
 msgstr ""
 
 #: mods/sbz_resources/strange_matter.lua:171
-msgid "Now i can enjoy the never-before seen green color with less of the... strange-ness..."
+msgid "Now I can enjoy the never-before seen green color with less of the... strange-ness..."
 msgstr ""
 
 #: mods/sbz_resources/tools.lua:6

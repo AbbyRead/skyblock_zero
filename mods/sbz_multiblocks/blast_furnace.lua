@@ -429,7 +429,7 @@ core.register_node(
             "blast_furnace_heater_inner.png",
         },
         --    overlay_tiles = {
-        -- Hehe, whoever made the glasslike_framed drawtype certainly did NOT think of this use i can bet,
+        -- Hehe, whoever made the glasslike_framed drawtype certainly did NOT think of this use I can bet,
         --        "blast_furnace_heater_top.png",
         --},
         -- edit: does not work

@@ -130,7 +130,7 @@ category("Environment and Sandboxing", function(it)
     it("string.format is limited", function()
         run_and_expect(
             make_sandbox_with_basic_env([[
-			for s in string.format, "%q", "" do end -- Copyright: ONLY for this single one line of code in this specific file: unknown (scary) (i stole it) (legal trouble awaiting) (in actuality probably fine as i doubt that single line is copyrightable)
+			for s in string.format, "%q", "" do end -- Copyright: ONLY for this single one line of code in this specific file: unknown (scary) (I stole it) (legal trouble awaiting) (in actuality probably fine as I doubt that single line is copyrightable)
 		]]),
             false,
             string_length_error(env_config.max_string_len)

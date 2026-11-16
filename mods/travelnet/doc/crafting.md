@@ -17,7 +17,7 @@ MineClone 2: Replace mese with a redstone block.
 
 
 ## Elevator
-Transports you to eleveators on the same x and y coordinates.
+Transports you to elevators on the same x and y coordinates.
 
 Recipe:
 ```

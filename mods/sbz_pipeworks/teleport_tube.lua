@@ -1,4 +1,4 @@
--- tp tube but modifieed :D
+-- tp tube but modified :D
 local S = core.get_translator("pipeworks")
 local storage = core.get_mod_storage()
 

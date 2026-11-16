@@ -172,7 +172,7 @@ do -- Electric Soil recipe scope
     })
 end
 
--- yes i get it, boo, happens outside of the habitat regulator, oh well, i actually like abms
+-- yes I get it, boo, happens outside of the habitat regulator, oh well, I actually like abms
 local get_grass_spread_action = function(require_water)
     return function(start_pos)
         local delayed = {}

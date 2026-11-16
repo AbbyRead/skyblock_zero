@@ -60,7 +60,7 @@ function conjugate(self)
 end
 
 function inverse(self)
-    -- TODO this is just a fancy normalization *of the conjungate*,
+    -- TODO this is just a fancy normalization *of the conjugate*,
     -- which for rotations is the inverse
     return modlib.vector.divide_scalar(conjugate(self), self[1] ^ 2 + self[2] ^ 2 + self[3] ^ 2 + self[4] ^ 2)
 end

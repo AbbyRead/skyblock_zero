@@ -27,7 +27,7 @@ category("Codegen option - before_loop_end", function(can)
         end
     end
 
-    -- i will go the order that is in teal/gen/lua_generator.tl
+    -- I will go the order that is in teal/gen/lua_generator.tl
     -- all of these will be infinite loops, using before_loop_end option should allow you to add a function that can break you out of those
 
     can("while", make_test("while true do end -- classic"))

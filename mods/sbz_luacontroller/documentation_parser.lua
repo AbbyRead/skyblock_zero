@@ -1,4 +1,4 @@
--- i love lua patterns
+-- I love lua patterns
 
 local function text_in_tag(text, tag)
     return string.format("<%s>%s</%s>", tag, text, tag)
@@ -55,7 +55,7 @@ local function comment(text)
     return text_in_tag(remove_tags(text), tags.comment_color)
 end
 
--- (not actually "real" syntax highlighting but yknow it works)
+-- (not actually "real" syntax highlighting but y'know it works)
 local function syntax_highlight(code)
     return code
         -- keywords
@@ -85,7 +85,7 @@ local function syntax_highlight(code)
         :gsub("[%w_]+%(", function_color)
         -- other tokens
         :gsub("%+", other_token)
-        :gsub("[^%-]%-[^%-]", minus_token) -- this is there to avoid detecting comments.. i know awkward
+        :gsub("[^%-]%-[^%-]", minus_token) -- this is there to avoid detecting comments.. I know awkward
         :gsub("%*", other_token)
         :gsub("%%", other_token)
         :gsub("%^", other_token)
@@ -143,7 +143,7 @@ local function parse(markdown)
         end)
         :gsub("```lua(.-)```", function(text)
             local code = text:sub(2) -- gets rid of newline
-            text = text:gsub("\n", "\n%\1") -- cursed :3 (to not be evil, i will explain: this is because hypertext likes to ignore indenting)
+            text = text:gsub("\n", "\n%\1") -- cursed :3 (to not be evil, I will explain: this is because hypertext likes to ignore indenting)
 
             return text_in_tag(syntax_highlight(text), tags.codeblock)
                 .. ("<action name=apply_to_luac%s><mono>[Apply to luacontroller]</mono></action>\n"):format(

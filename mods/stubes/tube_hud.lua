@@ -52,7 +52,7 @@ function stube.hud_update(player)
                 type = "waypoint",
                 precision = 0,
                 name = tostring(connection.stack:get_count()),
-                number = (connection.stack:get_count() / connection.stack:get_stack_max()) * 0xFFFFFF, -- i love the not at all confusing HUD api
+                number = (connection.stack:get_count() / connection.stack:get_stack_max()) * 0xFFFFFF, -- I love the not at all confusing HUD api
                 world_pos = stube.get_precise_connection_pos(tube_pos, dir),
             })
         )

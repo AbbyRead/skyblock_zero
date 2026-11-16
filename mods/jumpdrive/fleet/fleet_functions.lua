@@ -16,7 +16,7 @@ jumpdrive.fleet.check_overlaps = function(controllerPos, targetPos, engine_pos_l
             local pos_b = engine_pos_list[j]
             local radius_b = jumpdrive.get_radius(pos_b)
 
-            -- Engine i (farther) jumps before engine j (closer).
+            -- Engine I (farther) jumps before engine j (closer).
             -- If closer engine is within farther source cube, it would be moved away
             -- before its own jump, making the stored position in the jump list stale.
             local in_source = pos_b.x >= pos_a.x - radius_a

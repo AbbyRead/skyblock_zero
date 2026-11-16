@@ -66,10 +66,10 @@ for k, v in pairs(factory_types) do
         --Sets the pool when a rift is searching for a target for no pool leave out
         pool = "factory",
 
-        --The block for the build in generateor to set the wall to if it is nil it will not generate
+        --The block for the build in generator to set the wall to if it is nil it will not generate
         set_wall = "sbz_abyss:border",
 
-        --The block for the build in generateor to set the floor to if it is nil it will not generate
+        --The block for the build in generator to set the floor to if it is nil it will not generate
         set_floor = "sbz_abyss:factory_floor_tiling",
 
         --Sets the skybox anything here gets passed to player:set_sky auto reset when the player leaves

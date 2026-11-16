@@ -2,7 +2,7 @@ local S = core.get_translator("sbz_power")
 
 -- light, node type
 
--- i hope its performant at least a little bit
+-- I hope its performant at least a little bit
 local function basic_ish_switch(n, ...)
     local args = { ... }
     return args[n]
@@ -66,7 +66,7 @@ sbz_api.register_stateful_machine(
             local meta = core.get_meta(pos)
             meta:set_string("formspec", get_light_sensor_formspec(pos, meta))
         end,
-        on_receive_fields = function(pos, _, fields, sender) -- why give me _ when i cant use it
+        on_receive_fields = function(pos, _, fields, sender) -- why give me _ when I cant use it
             local meta = core.get_meta(pos)
             local name = sender:get_player_name()
             if fields.light_level then
@@ -114,7 +114,7 @@ sbz_api.register_stateful_machine(
             if operation == 0 then operation = 1 end
             local light_level = core.get_node_light(links.A[1], 0)
 
-            -- you know... i could leave this without any comments so that you struggle to figure out what it does... yeah i will do that
+            -- you know... I could leave this without any comments so that you struggle to figure out what it does... yeah I will do that
             -- have fun
             local state = basic_ish_switch(
                 operation,
@@ -208,7 +208,7 @@ sbz_api.register_stateful_machine(
             local meta = core.get_meta(pos)
             meta:set_string("formspec", get_node_sensor_formspec(pos, meta))
         end,
-        on_receive_fields = function(pos, _, fields, sender) -- why give me _ when i cant use it
+        on_receive_fields = function(pos, _, fields, sender) -- why give me _ when I cant use it
             if fields.node_type then
                 local meta = core.get_meta(pos)
                 local name = sender:get_player_name()

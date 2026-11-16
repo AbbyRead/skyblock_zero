@@ -1,5 +1,5 @@
 --- Game design: There should be a reason to not use the fastest tube all the time
---- So i am going to passionately give you that reason: Some routing blocks are too slow for them
+--- So I am going to passionately give you that reason: Some routing blocks are too slow for them
 ---
 --- Oh btw, the routing blocks will have the speed of a fast tube, because if you want to replace slow tubes with just routing blocks, sure go ahead! that's a creative solution to a fun problem!
 

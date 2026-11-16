@@ -281,7 +281,7 @@ function drawers.register_drawer(name, def)
         def.after_dig_node = pipeworks.after_dig
 
         def.tube.return_input_invref = function(pos, node, dir, owner)
-            local inv = core.get_meta(pos):get_inventory() -- fakelib.create_inventory() -- fakelib is weird so i wont use it here
+            local inv = core.get_meta(pos):get_inventory() -- fakelib.create_inventory() -- fakelib is weird so I wont use it here
             local vis = drawers.drawer_visuals[core.hash_node_position(pos)]
             if not vis then return false end
             for i = 1, 4 do

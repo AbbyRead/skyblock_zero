@@ -77,7 +77,7 @@ msgid "Hologram Projector"
 msgstr ""
 
 #: mods/sbz_luacontroller_devices/init.lua:6
-msgid "If the server has priv locked the HTTP interface controller, this priv makes you able to place it. Called \"nic_user\" for legay reasons"
+msgid "If the server has priv locked the HTTP interface controller, this priv makes you able to place it. Called \"nic_user\" for legacy reasons"
 msgstr ""
 
 #: mods/sbz_luacontroller_devices/item_db.lua:35

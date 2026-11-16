@@ -16,7 +16,7 @@ Improvements to documentation and code are welcome!
 
 ## Can you trust this?
 Well, the worst thing that could happen is likely the server freezing or crashing due to a flaw. (Unless someone finds a vulnerability with `setfenv` or JIT compilation if that is enabled)  
-Not much different than mesecons luacontrollers i think.
+Not much different than mesecons luacontrollers I think.
 
 Known flaws:
 - There is nothing to help you with memory limiting <https://codeberg.org/skyblock_zero/skyblock_zero/issues/53>

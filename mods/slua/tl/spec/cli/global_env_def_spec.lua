@@ -33,7 +33,7 @@ describe("--global-env-def argument", function()
             }),
             function()
                 local pd = io.popen(
-                    util.tl_cmd("check", "--global-env-def", "module_that_doesnt_exist", "test.tl") .. " 2>&1",
+                    util.tl_cmd("check", "--global-env-def", "module_that_does_not_exist", "test.tl") .. " 2>&1",
                     "r"
                 )
                 local output = pd:read("*a")

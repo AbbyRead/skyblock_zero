@@ -188,7 +188,7 @@ function fluid_transport.assemble_network(start_pos, frompos)
     networks[net_id] = {
         dirty = false,
     } -- a simple array of machines, beautiful really
-    -- realistically, a dirty = true scenario should never happen, but who knows what i will do in the future
+    -- realistically, a dirty = true scenario should never happen, but who knows what I will do in the future
     local net = networks[net_id]
     local seen = {}
     local h = core.hash_node_position
@@ -379,7 +379,7 @@ do
                 end
             end
 
-            -- default string sorting, ASCII order i guess
+            -- default string sorting, ASCII order I guess
             table.sort(non_water_liquids)
             table.insert_all(list, non_water_liquids)
         end

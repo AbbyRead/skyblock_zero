@@ -1,5 +1,5 @@
 --[[
-old description, i like it enough to keep:
+old description, I like it enough to keep:
   "like the digibuilder... but better... yea!
    more overpowered!!"
 
@@ -262,7 +262,7 @@ sbz_api.register_machine("sbz_luacontroller_devices:builder", {
             return
         end
 
-        -- doing this because i don't want whatever garbage data the luacontroller adds to a table into the queue
+        -- doing this because I don't want whatever garbage data the luacontroller adds to a table into the queue
 
         if not sbz_luacs.is_vector(msg.pos) then return end
         if not sbz_luacs.in_square_area(pos, msg.pos, range) then return end

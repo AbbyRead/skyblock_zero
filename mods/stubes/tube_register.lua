@@ -125,7 +125,7 @@ local function register_single_tube(name, def, tubedef, dir, xc, yc, zc, nxc, ny
         -- All we have to do is change one arrow basically
         -- I don't know if there is a better way to do this than these if statements, possibly/
         --
-        -- If you are asking how i figured out all of this, it's called "brute forcing" (at least it felt like it, but was fun?)
+        -- If you are asking how I figured out all of this, it's called "brute forcing" (at least it felt like it, but was fun?)
         if dir == 0 then
             change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 3, "")
             change_tile_dir(arranged_connections, def.tiles, tubedef.textures, 4, "")

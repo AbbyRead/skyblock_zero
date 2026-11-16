@@ -3,7 +3,7 @@ local S = core.get_translator("sbz_luacontroller_devices")
 ---@type HTTPApiTable
 local http = ...
 
--- i rewrote it so it no longer uses code from digistuff
+-- I rewrote it so it no longer uses code from digistuff
 -- but the thing that directly inspired this is at https://github.com/mt-mods/digistuff/blob/master/nic.lua for those curious
 
 local settings = core.settings

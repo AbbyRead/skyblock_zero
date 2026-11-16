@@ -38,7 +38,7 @@ core.register_node("sbz_luacontroller_devices:node_mover", {
         end
 
         if core.is_protected(pos1, owner) or core.is_protected(pos2, owner) then return end
-        sbz_api.move_node(pos1, pos2) -- how simple! i wonder if anything is going on to make this work
+        sbz_api.move_node(pos1, pos2) -- how simple! I wonder if anything is going on to make this work
     end,
 })
 

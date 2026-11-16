@@ -1,10 +1,10 @@
 -- FIXME: Implement this
 -- FIXME: the actual code is at the bottom
--- FIXME: i am feeling burned out, so i really really don't want to finish this
+-- FIXME: I am feeling burned out, so I really really don't want to finish this
 -- FIXME:
--- FIXME: If it is required for me to finish this for that PR to be merged, i will finish it
--- FIXME: but otherwise, i really don't feel like it even if this is a really cool node
--- FIXME: All you need to do is have sane type checking i guess
+-- FIXME: If it is required for me to finish this for that PR to be merged, I will finish it
+-- FIXME: but otherwise, I really don't feel like it even if this is a really cool node
+-- FIXME: All you need to do is have sane type checking I guess
 
 local S = core.get_translator("sbz_luacontroller_devices")
 
@@ -521,7 +521,7 @@ core.register_node("sbz_luacontroller_devices:hologram_projector", {
 --     description = 'Hologram Projector',
 --     info_extra = 'Inspired by the holoemitter mod.',
 --     groups = { ui_luacs = 1, matter = 1 },
---     -- sonuds = sbz_api.sounds.matter(),
+--     -- sounds = sbz_api.sounds.matter(),
 --     on_logic_send = exec_command,
 --     tiles = { 'hologram_projector.png' },
 --     on_punch = function(pos, _, player)

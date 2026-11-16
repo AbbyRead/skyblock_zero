@@ -1,6 +1,6 @@
 # Hypertext Markup
 
-[`gui.Hypertext`](functional-elements.md#guihypertext) shows text that is written in a small markup language with tags that look like HTML tags. It can be used to make text bold, coloured, bigger, or centerd, to add pictures, and to add clickable links.
+[`gui.Hypertext`](functional-elements.md#guihypertext) shows text that is written in a small markup language with tags that look like HTML tags. It can be used to make text bold, coloured, bigger, or centered, to add pictures, and to add clickable links.
 
 The markup language is defined by Luanti, see [Markup Language](https://api.luanti.org/formspec/#markup-language) in the Luanti API documentation.
 
@@ -76,7 +76,7 @@ These tags are always available. You can add more with `<tag ...>`.
 | `<normal>...</normal>`                   | Normal size text           |
 | `<big>...</big>`                         | Big text                   |
 | `<bigger>...</bigger>`                   | Bigger text                |
-| `<center>...</center>`                   | centerd text               |
+| `<center>...</center>`                   | centered text              |
 | `<left>...</left>`                       | Left-aligned text          |
 | `<right>...</right>`                     | Right-aligned text         |
 | `<justify>...</justify>`                 | Justified text             |

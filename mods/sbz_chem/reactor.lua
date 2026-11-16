@@ -193,7 +193,7 @@ listring[]
         rodtimer = meta:get_int("rod_timer")
         local tier = meta:get_int("rod_tier")
 
-        -- 1 water every tick i guess... for all fuel rods... sure
+        -- 1 water every tick I guess... for all fuel rods... sure
         -- so check water
         if lqinv[1].count <= 0 then
             -- attempt to explode
@@ -223,12 +223,12 @@ listring[]
             -- basically just put it in a pond you should be good and don't let radiated water kill your reactor
 
             -- edit, the information above is outdated:
-            -- 31 water nodes in 11x11x11 space, just have some water pls, i changed div by 2 to div by 4
+            -- 31 water nodes in 11x11x11 space, just have some water pls, I changed div by 2 to div by 4
             -- edit: ok so.. yeah this needs to be optimized... so it will only get called once per 15s
             local count = meta:get_int("liquid_check")
             if (count + (pos.x + pos.y + pos.z)) % 15 == 0 then
                 if count_nodes_within_radius(pos, "sbz_resources:water_source", 5) < ((5 * 5 * 5) - 1) / 4 then
-                    -- i know... duplicating explosion code... cringe bad yeah yeah
+                    -- I know... duplicating explosion code... cringe bad yeah yeah
                     local owner = core.get_meta(pos):get_string("owner")
                     core.sound_play({ name = "distant-explosion-47562", gain = 0.4 }, { pos = pos }) -- we gotta get better sfx
                     sbz_api.explode(pos, 20 * 2, 0.9 * 2, false, owner)

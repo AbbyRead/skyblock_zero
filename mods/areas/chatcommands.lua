@@ -236,7 +236,7 @@ core.register_chatcommand("list_areas", {
                     indices[area.owner] = #counts
                 end
             end
-            -- Alphabatical name sorting
+            -- Alphabetical name sorting
             table.sort(counts, function(kv_a, kv_b)
                 return kv_a[1] < kv_b[1]
             end)

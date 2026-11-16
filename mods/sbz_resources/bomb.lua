@@ -32,7 +32,7 @@ core.register_entity("sbz_resources:bomb_stick_entity", {
     end,
     ---@param self sbz.OwnedEntity
     on_punch = function(self)
-        -- use to defend yourself i guess idk lmfao good luck!
+        -- use to defend yourself I guess idk lmfao good luck!
         detonate(self.object, self.owner)
     end,
     ---@param self sbz.OwnedEntity

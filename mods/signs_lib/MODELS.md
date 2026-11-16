@@ -58,7 +58,7 @@ To create the text entity model, assuming you're starting with a properly-UV-map
 2. Switch to Object Mode.
 3. Select the sign model.
 4. Create a linked duplicate (`Alt-D` in my keymap), as distinct from a simple duplicate (`Shift-D`).  Blender will automatically select the duplicate and immediately go into move/translate mode to let you move it around.
-5. Without bothering to move the duplicate, press `R` `X` to go into rotatation mode around the X axis, which will also snap the duplicate back to its precise starting point in the process.
+5. Without bothering to move the duplicate, press `R` `X` to go into rotation mode around the X axis, which will also snap the duplicate back to its precise starting point in the process.
 6. Rotate the duplicate by 90°, thus putting it upright, with its back side flush with the +0.5m mark on the Y axis.
 7. With the duplicate still selected, switch to Edit Mode.
 8. Select only the duplicate sign's front face.

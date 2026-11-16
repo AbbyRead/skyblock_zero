@@ -197,7 +197,7 @@ gui.Container {
 This container element places its children on top of each other. All child elements are expanded in both directions.
 
 !!! note
-    Some elements (such as centerd labels) won't pass clicks through to the element below them.
+    Some elements (such as centered labels) won't pass clicks through to the element below them.
 
 ### Example
 

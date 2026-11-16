@@ -6,7 +6,7 @@ Text from the upstream README that no longer fits the main README.
 
 i use this to create a common basic API that all of my mods share. it grabs a lot of mod metadata from e.g. mod.conf and settingtypes.txt and automatically makes those values available.
 
-this mod is primarily for my own use, but i'd be elated if other people find it useful. suggestions are welcome, but note that my own patterns come first in any suggested changes. the more mods i create which depend on this (there's over 70 and counting, though only 50 or 60 are released), the harder it will be to change fundamental features. but if i've made major mistake somehow, please let me know sooner rather than later!
+this mod is primarily for my own use, but i'd be elated if other people find it useful. suggestions are welcome, but note that my own patterns come first in any suggested changes. the more mods I create which depend on this (there's over 70 and counting, though only 50 or 60 are released), the harder it will be to change fundamental features. but if i've made major mistake somehow, please let me know sooner rather than later!
 
 ## Upstream API sketch
 
@@ -49,7 +49,7 @@ modname = {
 
         check_minetest_version = function(major, minor, patch, other, reason)
             assert(..., "check that the required version of the game engine is present. \"other\" is reserved for " ..
-                "future use, once i figure out how to deal w/ engine forks."
+                "future use, once I figure out how to deal w/ engine forks."
             )
         end,
 
@@ -75,4 +75,4 @@ modname = {
 }
 ```
 
-note that fmod itself is created w/ this same boilerplate; therefore, i can indicate that certain mods require an up-to-date version of fmod to operate.
+note that fmod itself is created w/ this same boilerplate; therefore, I can indicate that certain mods require an up-to-date version of fmod to operate.

@@ -38,7 +38,7 @@ do -- Strange Blob recipe scope
     sbz_sub_blocks.register(Strange_Blob)
 end
 
--- its been a while since i got to use these
+-- its been a while since I got to use these
 -- - frog
 core.register_abm({
     label = "Strange blob infecting",
@@ -107,7 +107,7 @@ core.register_tool("sbz_resources:strange_cleaner", {
         if core.is_protected(target, user:get_player_name()) then
             return core.record_protection_violation(target, user:get_player_name())
         end
-        -- ok great, i guess now... we should like... try to convert nodes i guess
+        -- ok great, I guess now... we should like... try to convert nodes I guess
 
         -- take away wear
 

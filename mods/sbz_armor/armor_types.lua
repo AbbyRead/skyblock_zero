@@ -72,7 +72,7 @@ for armor_type, armor_name in pairs(armor_types_to_names) do
         strange = 100,
     }, 120, "sbz_resources:compressed_core_dust")
 
-    -- NOW... the late game armor i guess(?) yeah sorry, not balanced
+    -- NOW... the late game armor I guess(?) yeah sorry, not balanced
 
     make_armor(armor_type, armor_name, "sbz_armor:reactor_shell_", "Reactor Shell ", "#5b6ee1", {
         matter = 40,

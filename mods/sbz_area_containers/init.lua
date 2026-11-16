@@ -79,7 +79,7 @@ local WP = core.get_worldpath()
 local save_path = WP .. "/sbz_area_containers_"
 
 local function save()
-    sbz_room_containers.room_areastore:to_file(save_path .. "areastore") -- i am not using core.serialize on areastore:to_string because that will uhh, that may 2x the file size probably and take too long
+    sbz_room_containers.room_areastore:to_file(save_path .. "areastore") -- I am not using core.serialize on areastore:to_string because that will uhh, that may 2x the file size probably and take too long
     local data = {
         player_container_ids = sbz_room_containers.player_container_ids,
         room_container_links = sbz_room_containers.room_container_links,

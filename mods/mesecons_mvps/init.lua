@@ -64,7 +64,7 @@ sbz_api.move_node = function(A, B)
     -- what the fuck is this?
     -- please never do your code like this
     -- take this as an example of what to not do, how to NOT design systems, etc. :-)
-    -- or you know improve it, i should be the one doing that
+    -- or you know improve it, I should be the one doing that
 
     for _, v in pairs(sbz_api.all_caches) do
         local expires = v.expire_on_jump_or_move

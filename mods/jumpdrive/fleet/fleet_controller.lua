@@ -104,7 +104,7 @@ core.register_node("jumpdrive:fleet_controller", {
 
         local targetPos = { x = meta:get_int("x"), y = meta:get_int("y"), z = meta:get_int("z") }
 
-        -- sort by distance, farthes first
+        -- sort by distance, farthest first
         jumpdrive.fleet.sort_engines(pos, engines_pos_list)
 
         -- apply new coordinates

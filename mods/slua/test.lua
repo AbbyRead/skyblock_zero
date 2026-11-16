@@ -3,7 +3,7 @@
 -- SETUP
 assert(
     not core,
-    "You are running this the wrong way, i mean, who am i to tell you what you can do with your computer, go ahead, remove this assert"
+    "You are running this the wrong way, I mean, who am I to tell you what you can do with your computer, go ahead, remove this assert"
 )
 
 core = {

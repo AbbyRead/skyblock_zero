@@ -1,4 +1,4 @@
-# Reporting vurnabilities
+# Reporting vulnerabilities
 
 - If it's a sandbox escape, try privately disclosing that somehow
     - I don't expect this bug to happen
@@ -18,9 +18,9 @@
 
 (Yes, all of those are different links)
 
-These issues would be really bad, but luckily are really obscure... is it bad that i am bringing attention to them? i hope not.
+These issues would be really bad, but luckily are really obscure... is it bad that I am bringing attention to them? I hope not.
 
-All lua sandboxing solutions suffer from at least one of those issues. (Except libox if you use it correctly, and if you do, the experience for the user(user=human whose code is being sandboxed) would be miserable. That is the reason i am making this project.)
+All lua sandboxing solutions suffer from at least one of those issues. (Except libox if you use it correctly, and if you do, the experience for the user(user=human whose code is being sandboxed) would be miserable. That is the reason I am making this project.)
 
 ## In rare cases: sandbox escape
 - https://github.com/loosewheel/lwcomputers/blame/7c1d49b0551873a0e9f5bccd3b3c83bd86514837/computer_env.lua#L27 - For example this allows a trivial sandbox escape

@@ -48,7 +48,7 @@ local special_cases = { ["sbz_bio:fiberweed"] = true }
 sbz_api.bio_can_turn_into = can_turn_into -- modding support :)
 sbz_api.bio_special_cases = special_cases
 
--- i actually forgot what this is for
+-- I actually forgot what this is for
 -- i assume it's for checking if the stuff above is good
 core.after(0, function()
     for initial_node, node_list in pairs(can_turn_into) do
@@ -79,7 +79,7 @@ function sbz_api.plant_growth_tick(num_ticks, mutation_chance)
     return function(pos, node)
         local rad = radiation_check(pos)
         -- MUTATIONS
-        -- mutation_chance% chance to mutate every second, when a basic neutron emitter is less than 1 node nearby (rad value of 9 i think?)
+        -- mutation_chance% chance to mutate every second, when a basic neutron emitter is less than 1 node nearby (rad value of 9 I think?)
         local chance = ((rad / 9) * mutation_chance) / 100
         if math.random() < chance then
             local nn = node.name

@@ -4,7 +4,7 @@ They allow you to display a 32x32 (or smaller) image.
 To send an image, you have to send a nested table like this:
 ```lua
 -- == Colors ==
--- The format for colors is 0xRRGGBB (where R/G/B is a number from 0 to F, i think you know how this works)
+-- The format for colors is 0xRRGGBB (where R/G/B is a number from 0 to F, I think you know how this works)
 -- The somewhat unknown "0x" syntax in lua just specifies a number
 -- ... So colors are actually just regular numbers
 

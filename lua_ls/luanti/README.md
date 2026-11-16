@@ -93,17 +93,17 @@ The main goal of this Luadef is to write a high quality source of annotation dat
 # Acknowledgements
 There are a couple projects that was developed with similar ideas that I (corpserot) remember seeing. I would like to show my appreciation for their efforts with this simple acknowledgement in chronological order of discovery. Note that this project only look at Luanti's source code along with its documents, meaning I don't use any information elsewhere (it's unnecessary anyways). Please don't bother me about licensing from these other projects.
 
-1. Special acknowledgemen to [luanti_lsp_definitions](https://github.com/TheEt1234/luanti_lsp_definitions) by TheEt1234. The direct ancestor of this project. Licensed 0BSD, but it mixed in a lot of LGPLv2.1 contents from Luanti. Thusly, it would have been LGPLv2.1.
+1. Special acknowledgement to [luanti_lsp_definitions](https://github.com/TheEt1234/luanti_lsp_definitions) by TheEt1234. The direct ancestor of this project. Licensed 0BSD, but it mixed in a lot of LGPLv2.1 contents from Luanti. Thusly, it would have been LGPLv2.1.
 2. [luanti-lls-definitions](https://codeberg.org/fgaz/luanti-lls-definitions) by fgaz introduced me to LuaCATS. Licensed EUPLv1.2-or-later.
 3. [Typescript-to-lua](https://typescripttolua.github.io/) approach by jordan4ibanez in his game, [Crafter](https://github.com/jordan4ibanez/crafter). The Luanti API is defined in [`minetest-api.d.ts`](https://github.com/jordan4ibanez/crafter/blob/main/minetest-api.d.ts) Perhaps the most developed typed representation of Luanti API before this project. Licensed GPLv3.
 4. [luanti-api](https://git.minetest.land/archie/luanti-api/) by archie. Licensed GPLv3. Public around the same timeframe as my Luadef.
 5. [luanti-ide-helper](https://github.com/Voxrame/luanti-ide-helper/) by Team Lord. Licensed MIT. Public after both luanti-api and my Luadef.
 
 # Quick Q&A
-## Can i use Luacheck with this?
+## Can I use Luacheck with this?
 No.
 
-## Can i use LuaDoc/LDoc with this?
+## Can I use LuaDoc/LDoc with this?
 No. You should use the language server's documentation generator instead ([LuaLS](https://luals.github.io/wiki/export-docs/)) ([EmmyLua](https://github.com/EmmyLuaLs/emmylua-analyzer-rust/tree/main/crates/emmylua_doc_cli))
 
 ## Can I use [Luanti Tools VSCode(ium) extension](https://marketplace.visualstudio.com/items?itemName=GreenXenith.minetest-tools) together with this?
@@ -139,7 +139,7 @@ Or, if you prefer to just ignore everything for now and enable it one by one:
   Get-ChildItem -Recurse -Filter *.lua | ForEach-Object { '"' + $_.FullName.Replace((Get-Location).Path + '\', '').Replace('\', '/') + '",' }
   ```
 
-## If i use this, do i have to use a LGPL-compliant license for my game/mod?
+## If I use this, do I have to use a LGPL-compliant license for my game/mod?
 ***Disclaimer: I am not a lawyer, and nothing in this material should be taken as legal advice. It may even be inaccurate. No attorney–client relationship is created by your use of this information provided for informative purposes. You should not act or rely on any information provided here without seeking the advice of a qualified attorney licensed in your jurisdiction. I disclaim all liability for actions you take or fail to take based on any content provided.***
 
 You may skip this if you're well-informed about copyleft software licenses.

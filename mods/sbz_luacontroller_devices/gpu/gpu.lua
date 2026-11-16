@@ -3,9 +3,9 @@
 -- It heavily relies on integer colors, they are in the form 0xRRGGBB (where R/G/B are hex digits, yes you can write a lua number like this)
 -- Does not support or work with transparency
 
--- I hear you asking, "So, how am i going to read a 1000 line file?"
+-- I hear you asking, "So, how am I going to read a 1000 line file?"
 -- Well, there are sections starting with `-- ===`, that should help you, you should have a keyboard shortcut memorized to your editor's search function
--- If you can break this up in a useful way that would be nice (and i don't mean every single little thing in its own file, you can only do that for april fools)
+-- If you can break this up in a useful way that would be nice (and I don't mean every single little thing in its own file, you can only do that for april fools)
 
 local S = core.get_translator("sbz_luacontroller_devices")
 
@@ -25,7 +25,7 @@ local min, max, abs = math.min, math.max, math.abs
 -- === Buffer data manipulation utilities ===
 
 -- my hope is that luaJIT inlines this and there will be no cost to it being a function
--- I will pretend like this happens because if it doesn't i will go insane coding this
+-- I will pretend like this happens because if it doesn't I will go insane coding this
 local function buffer_get(data, x, y, xsize)
     return data[(y - 1) * xsize + x]
 end
@@ -69,7 +69,7 @@ end
 -- === Things that were deemed to be too much for this file ===
 
 local mp = core.get_modpath("sbz_luacontroller_devices")
-local blend = assert(loadfile(mp .. "/gpu/blending.lua"))() ---@type function i like defining types like this
+local blend = assert(loadfile(mp .. "/gpu/blending.lua"))() ---@type function I like defining types like this
 local font = assert(loadfile(mp .. "/gpu/font.lua"))() ---@type table
 local shader = assert(loadfile(mp .. "/gpu/shader.lua"))(buffer_get, buffer_set, int_color_to_rgb, rgb_to_int_color) ---@type function
 local apply_matrix_transform, apply_convolution_matrix = ---@type function, function
@@ -330,7 +330,7 @@ local commands = {
             local x, y = command.x, command.y -- can be outside the buffer even
 
             -- the names xi and yi mean like when you do `for i=1,...`
-            -- i am lazy with the naming
+            -- I am lazy with the naming
 
             local data = buffer.data
             local r_squared = r ^ 2
@@ -619,7 +619,7 @@ local commands = {
             -- font = type_any, -- unused for now, (was meant to be a selection from different types of fonts)
             -- ...and it may never be used again
             -- unless someone contributes, which would be extremely improbable
-            -- maybe i am proven wrong
+            -- maybe I am proven wrong
             -- maybe there is someone with passion for this
             -- maybe that is you?
         },

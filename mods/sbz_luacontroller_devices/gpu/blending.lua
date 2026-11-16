@@ -1,6 +1,6 @@
 -- explodebits and implodebits from digistuff
 -- inspired heavily by digistuff actually, https://github.com/mt-mods/digistuff/blob/master/gpu.lua
--- digistuff is licensed under LGPLv3 or later, so i believe i can use their code here
+-- digistuff is licensed under LGPLv3 or later, so I believe I can use their code here
 
 local function explodebits(input, count)
     local output = {}

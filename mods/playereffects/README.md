@@ -39,7 +39,7 @@ Player Effects can be configured. Just edit the file `settings.lua`. You find ev
 
 ## Information for modders
 
-This is a framework for other mods to depend on. It provides means to define, apply and remove temporary status effects to players in a (hopefully) unobtrusive way. A status effect is an effect for a player which changes some property of the player. This property can be practically everything. Currently, the framework supports one kind of effect, which I call "exclusive effects". For each property (speed, gravity, whatver), there can be only one effect in place at the same time. Here are some examples for possible status effects:
+This is a framework for other mods to depend on. It provides means to define, apply and remove temporary status effects to players in a (hopefully) unobtrusive way. A status effect is an effect for a player which changes some property of the player. This property can be practically everything. Currently, the framework supports one kind of effect, which I call "exclusive effects". For each property (speed, gravity, whatever), there can be only one effect in place at the same time. Here are some examples for possible status effects:
 
 - high walking speed (`speed` property)
 - high jump height (`jump` property)

@@ -16,13 +16,13 @@ if not (core.global_exists("mtt") and mtt.enabled) then
     local y_min = 2000
     local y_max = 20000
     local mapgen_limit = 31000
-    if mg_limit ~= 31007 then -- Confusing code, i know - was done to make mapgen not break with old worlds
+    if mg_limit ~= 31007 then -- Confusing code, I know - was done to make mapgen not break with old worlds
         mapgen_limit = mg_limit - 1000
     end
     if y_max > mg_limit then y_max = mg_limit - 500 end
     local area = planets.area
 
-    area:reserve(planets.num_planets) -- Improves performance i hope
+    area:reserve(planets.num_planets) -- Improves performance I hope
     local random = PcgRandom(assert(tonumber(core.get_mapgen_setting("seed"))))
 
     for planet_type, planet_def in pairs(planets.types) do

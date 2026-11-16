@@ -1,7 +1,7 @@
 # How slua works
 
 It modifies the lua code that is about to get sandboxed. I don't think there is a better solution to this problem than doing that.  
-You can try :D i would love if you did!
+You can try :D I would love if you did!
 
 Slua will:
 - replace concatenation expressions like `x .. y` with `__slua.concat(x, y)`
@@ -24,7 +24,7 @@ __slua.limiting_function() end
     ```
     Would turn into
     ```lua
-        local _not_allowed = {} -- It cannot make a syntax error in the code generation stage, so it just does this instead... yeah i know... not optimal... but it's okay!
+        local _not_allowed = {} -- It cannot make a syntax error in the code generation stage, so it just does this instead... yeah I know... not optimal... but it's okay!
         local function f(_not_allowed) end
     ```
 
@@ -32,4 +32,4 @@ Slua does this by using a slightly modified version of the `tl` (compiler for th
 When you are writing code to be sandboxed to slua, you are technically writing [teal code](https://teal-language.org), but almost all valid lua code should be valid teal code, so you don't have to think about it.
 
 If you think modifying syntax is not an ideal solution, then you would be correct.  
-The original plan with this was to run lua inside lua but i realized i didn't have to.
+The original plan with this was to run lua inside lua but I realized I didn't have to.

@@ -21,7 +21,7 @@ An open reading item for this structure is in [TODO.md](TODO.md).
 
 ## Footnotes about the algorithms
 
-Currently, we're hard-coding the usage of the [median of medians](https://en.wikipedia.org/wiki/Median_of_medians) algorithm as the pivot strategy, as this resulted in unexpectedly dramatic improvements over random selection in some informal performance tests i did.
+Currently, we're hard-coding the usage of the [median of medians](https://en.wikipedia.org/wiki/Median_of_medians) algorithm as the pivot strategy, as this resulted in unexpectedly dramatic improvements over random selection in some informal performance tests I did.
 
 ## Footnotes about results
 

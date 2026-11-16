@@ -22,7 +22,7 @@ You should have received a copy of the GNU General Public License along with thi
 
 `models/turret.bbmodel` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`models/turrent.gltf` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`models/turret.gltf` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 ## Images and Textures
 

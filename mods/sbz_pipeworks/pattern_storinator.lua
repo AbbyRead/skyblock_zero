@@ -198,7 +198,7 @@ listring[]
             local inv = meta:get_inventory()
             inv_cache.data[h(pos)] = nil
             if listname == "pattern" then
-                local stack_copy = ItemStack(stack) -- i saw this in item sorters soo, yeah im doing that too
+                local stack_copy = ItemStack(stack) -- I saw this in item sorters soo, yeah im doing that too
                 local stack_at_index = inv:get_stack("pattern", index)
                 stack_at_index:add_item(stack_copy)
                 inv:set_stack("pattern", index, stack_at_index)
@@ -229,7 +229,7 @@ listring[]
             inv_cache.data[h(pos)] = nil
 
             if listname == "pattern" then
-                local stack_copy = ItemStack(stack) -- i saw this in item sorters soo, yeah im doing that too
+                local stack_copy = ItemStack(stack) -- I saw this in item sorters soo, yeah im doing that too
                 local stack_at_index = inv:get_stack("pattern", index)
                 stack_at_index:take_item(stack_copy:get_count())
                 inv:set_stack("pattern", index, stack_at_index)

@@ -31,7 +31,7 @@ core.register_node("sbz_luacontroller_devices:object_detector", {
             local player_pos = player:get_pos()
             if vector.distance(player_pos, pos) <= radius then
                 result[#result + 1] = {
-                    is_player = player:is_player(), -- i think this might just be true sometimes
+                    is_player = player:is_player(), -- I think this might just be true sometimes
                     name = player:get_player_name(),
 
                     camera = {

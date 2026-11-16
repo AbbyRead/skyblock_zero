@@ -673,7 +673,7 @@ end
 function sbz_realms.get_realm_id_by_pos(pos)
     local ids = sbz_room_containers.room_areastore:get_areas_for_pos(pos, true, false)
     if not next(ids) then return end
-    return next(ids) -- if there are multiple ids the code has a problem, i won't concern myself with such things however
+    return next(ids) -- if there are multiple ids the code has a problem, I won't concern myself with such things however
 end
 
 ---Look up the realm type of a room, caching it in `sbz_realms.realm_type`.

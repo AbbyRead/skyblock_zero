@@ -66,7 +66,7 @@ end
 
 core.register_on_punchplayer(punchplayer_func)
 
--- i added
+-- I added
 local knockback = core.calculate_knockback
 ---@param player PlayerRef
 ---@param hitter ObjectRef

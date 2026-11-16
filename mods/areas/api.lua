@@ -218,7 +218,7 @@ function areas:canInteractInArea(pos1, pos2, name, allow_open)
         -- The area blocks if the area is closed or open areas aren't
         -- acceptable to the caller, and the area isn't owned.
         -- Note: We can't return directly here, because there might be
-        -- an exclosing owned area that we haven't gotten to yet.
+        -- an enclosing owned area that we haven't gotten to yet.
         if not blocking_area and (not allow_open or not area.open) and (not name or not self:isAreaOwner(id, name)) then
             blocking_area = id
         end

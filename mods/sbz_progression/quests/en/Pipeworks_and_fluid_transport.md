@@ -353,7 +353,7 @@ Requires: qid_automatic_filter_injectors
 Fluid Storage Tanks are storinators for fluids. They can store 100 nodes of fluid. That's a lot! (But not really if you compare it to the amount of nodes that a basic Storinator can store.)
 
 Tip: Once any fluid storage has received one type of liquid, it will always continue to receive that type of liquid.  
-This means that if you have a fluid storage that was previously filled with liquid aluminium, but now you want to fill it with water, you will need to replace that fluid storage block.  
+This means that if you have a fluid storage that was previously filled with liquid aluminum, but now you want to fill it with water, you will need to replace that fluid storage block.  
 This applies to pretty much all of fluid transport.
 
 ### Meta

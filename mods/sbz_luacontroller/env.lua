@@ -84,7 +84,7 @@ function sbz_luacs.get_env(sandbox)
     sbz_luacs.update_env_links(sandbox.meta, env)
 
     -- this is a workaround for a bug
-    -- if i actually tried to find the root cause i would go insane
+    -- if I actually tried to find the root cause I would go insane
     local function get_event()
         local e
         repeat
@@ -124,10 +124,10 @@ function sbz_luacs.get_env(sandbox)
             sandbox.meta:set_string("terminal", "")
         end),
 
-        -- no i am not intentionally making my code look like Java
+        -- no I am not intentionally making my code look like Java
         -- this is needed
         -- sandbox.pos can change and will change
-        -- (btw it needs to be copied, it not being copied would be a vurnability)
+        -- (btw it needs to be copied, it not being copied would be a vulnerability)
         get_pos = function()
             return vector.copy(sandbox.pos)
         end,

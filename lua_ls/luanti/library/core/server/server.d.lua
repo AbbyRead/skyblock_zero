@@ -21,7 +21,7 @@ function core.request_shutdown(message, reconnect, delay) end
 function core.cancel_shutdown_requests() end
 
 --[[
-Unofficial note: This is really cool i didn't know this
+Unofficial note: This is really cool I didn't know this
 * `core.get_server_status(name, joined)`
     * Returns the server status string when a player joins or when the command
       `/status` is called. Returns `nil` or an empty string when the message is

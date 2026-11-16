@@ -15,7 +15,7 @@ function sbz_api.is_sky_exposed(pos)
     end
     return true
     --]]
-    return true -- i think this is just stupid, why would they need to be exposed to the sky, for what? the sun? we dont have that here theidealist....
+    return true -- I think this is just stupid, why would they need to be exposed to the sky, for what? the sun? we dont have that here theidealist....
 end
 
 function sbz_api.is_hydrated(pos)

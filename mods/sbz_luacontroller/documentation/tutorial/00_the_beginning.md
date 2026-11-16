@@ -7,7 +7,7 @@ All luacontroller documentation (located in `sbz_luacontrollers/documentation`) 
 
 # Acknowledgements
 - Luacontrollers were inspired by the mesecons luacontrollers
-- Luacontrollers use the `tl` compiler to limit code (yes its as strange as you think it is, and no i don't think there is a better way)
+- Luacontrollers use the `tl` compiler to limit code (yes its as strange as you think it is, and no I don't think there is a better way)
 - Formspec screens were inspired by the digistuff touchscreen
 - Lua builders were inspired by digibuilders
 - GPUs were heavily inspired by digistuff GPUs, and use code from digistuff GPUs

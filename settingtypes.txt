@@ -1,5 +1,5 @@
 # Makes servers less laggy, but no effect on singleplayer
-# Sacrifices visuals for less bandwith and more performance
+# Sacrifices visuals for less bandwidth and more performance
 sbz_server_mode (Server Optimizations) enum auto auto,on,off
 
 # Controls backface culling on pipeworks tubes

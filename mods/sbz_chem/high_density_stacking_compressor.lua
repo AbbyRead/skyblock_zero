@@ -1,6 +1,6 @@
 local S = core.get_translator("sbz_chem")
 
--- To hide that 65536 is imposibble I use an exponential cost function and make
+-- To hide that 65536 is impossible I use an exponential cost function and make
 -- the cost of this last item 2^63 power. I believe this is reasonable.
 local MAX_COMPRESSED_COUNT = 65535
 local LOG_BASE = 63 * math.log(2) / MAX_COMPRESSED_COUNT

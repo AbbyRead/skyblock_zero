@@ -59,7 +59,7 @@ local wallmounted_to_dir = {
           {  0,  0, -1 },
 }
 
--- i attempted to optimize this function as much as i possibly could
+-- I attempted to optimize this function as much as I possibly could
 
 local function assemble_network_coroutine(start_pos)
     -- This is the best possible value, source: https://i-made-it.up

@@ -66,7 +66,7 @@ sbz_api.planets.register_type({
                 local vi = area:index(minp.x, y, z)
                 for x = minp.x, maxp.x do
                     if vector.distance(vector.new(x, y, z), center) <= prad - shapenoise[ni] then
-                        -- rewriting of https://github.com/gaelysam/valleys_mapgen/blob/9a672a7a2beca2baf9f4bc99a1fb2707c02a90f7/mapgen.lua#L409 i guess(?)
+                        -- rewriting of https://github.com/gaelysam/valleys_mapgen/blob/9a672a7a2beca2baf9f4bc99a1fb2707c02a90f7/mapgen.lua#L409 I guess(?)
                         local n1, n2 = math.abs(cave1noise[ni]) < 0.07, math.abs(cave2noise[ni]) < 0.07
                         if not (n1 and n2) then data[vi] = c_dwarf end
                     end
@@ -120,7 +120,7 @@ sbz_api.planets.register_type({
             local xyzvec = vector.new(x, y, z)
             local dist_to_center = vector.distance(xyzvec, center)
             if dist_to_center <= prad - (shapenoise[ni] * 1.1) then
-                -- rewriting of https://github.com/gaelysam/valleys_mapgen/blob/9a672a7a2beca2baf9f4bc99a1fb2707c02a90f7/mapgen.lua#L409 i guess(?)
+                -- rewriting of https://github.com/gaelysam/valleys_mapgen/blob/9a672a7a2beca2baf9f4bc99a1fb2707c02a90f7/mapgen.lua#L409 I guess(?)
                 data[vi] = c_stone
                 local n1, n2 = math.abs(cave1noise[ni]) < 0.07, math.abs(cave2noise[ni]) < 0.07
                 if (n1 and n2) and not (dist_to_center <= (prad / 4.5)) then data[vi] = c_air end
@@ -242,7 +242,7 @@ sbz_api.planets.register_type({
             local radius_value = prad - (shapenoise[ni] * 0.5)
 
             if dist_to_center <= radius_value then
-                -- rewriting of https://github.com/gaelysam/valleys_mapgen/blob/9a672a7a2beca2baf9f4bc99a1fb2707c02a90f7/mapgen.lua#L409 i guess(?)
+                -- rewriting of https://github.com/gaelysam/valleys_mapgen/blob/9a672a7a2beca2baf9f4bc99a1fb2707c02a90f7/mapgen.lua#L409 I guess(?)
                 data[vi] = c_stone
                 local n1, n2 = math.abs(cave1noise[ni]) < 0.07, math.abs(cave2noise[ni]) < 0.07
                 if (n1 and n2) and not (dist_to_center <= (prad / 4.5)) then data[vi] = c_air end
@@ -394,7 +394,7 @@ sbz_api.planets.register_type({
             local xyzvec = vector.new(x, y, z)
             local dist_to_center = vector.distance(xyzvec, center)
             if dist_to_center <= prad - (shapenoise[ni] * 1.1) then
-                -- rewriting of https://github.com/gaelysam/valleys_mapgen/blob/9a672a7a2beca2baf9f4bc99a1fb2707c02a90f7/mapgen.lua#L409 i guess(?)
+                -- rewriting of https://github.com/gaelysam/valleys_mapgen/blob/9a672a7a2beca2baf9f4bc99a1fb2707c02a90f7/mapgen.lua#L409 I guess(?)
                 data[vi] = c_stone
                 local n1, n2 = math.abs(cave1noise[ni]) < 0.07, math.abs(cave2noise[ni]) < 0.07
                 if (n1 and n2) and not (dist_to_center <= (prad / 4.5)) then data[vi] = c_air end

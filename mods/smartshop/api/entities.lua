@@ -10,7 +10,7 @@ local get_wield_image = futil.get_wield_image
 local v_add = vector.add
 local v_sub = vector.subtract
 
--- i wanted to cache entities by position, but see
+-- I wanted to cache entities by position, but see
 -- https://github.com/minetest/minetest/blob/8bf1609cccba24e2516ecb98dbf694b91fe697bf/doc/lua_api.txt#L6824-L6829
 function api.get_entities(pos)
     local objects = {}

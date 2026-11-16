@@ -41,7 +41,7 @@ stube = {
 --- This function is guaranteed to get a node
 --- ------------------------------------------
 ---
---- Creating a utils file just for this is silly, so i am putting it here
+--- Creating a utils file just for this is silly, so I am putting it here
 --- BTW: This is a trick from the mt-mods/technic luanti mod
 ---@param pos ivec
 ---@return Node.get

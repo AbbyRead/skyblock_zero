@@ -1,6 +1,6 @@
--- soo i saw https://github.com/HybridDog/function_delayer/blob/master/init.lua
--- i thought it would help the server be more stable when theres like 500 tnt exploding at once
--- but i guess not
+-- soo I saw https://github.com/HybridDog/function_delayer/blob/master/init.lua
+-- I thought it would help the server be more stable when theres like 500 tnt exploding at once
+-- but I guess not
 -- so im making my own
 
 local laggy = 1
@@ -25,7 +25,7 @@ core.register_globalstep(function(dtime)
             lag = lag + (os.clock() - t0)
         end
     else
-        -- only execute one task... i know laggy
+        -- only execute one task... I know laggy
         local task = table.remove(tasks)
         if task ~= nil then task() end
     end

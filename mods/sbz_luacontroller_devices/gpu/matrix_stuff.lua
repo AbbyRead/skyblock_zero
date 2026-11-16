@@ -1,9 +1,9 @@
--- yes this is similar to what is in digistuff because i contributed something similar to this to digistuff
--- this lacks interpolation because i think it would look bad and also less complexity
+-- yes this is similar to what is in digistuff because I contributed something similar to this to digistuff
+-- this lacks interpolation because I think it would look bad and also less complexity
 
 local buffer_get, buffer_set, int_color_to_rgb, rgb_to_int_color, max_buffer_size = ... ---@type function, function, function, function, integer
 
--- (unlike the matrix_invert_3x3 function, i did this one myself)
+-- (unlike the matrix_invert_3x3 function, I did this one myself)
 local function matrix_invert_2x2(mat)
     local a, b, c, d = mat[1][1], mat[1][2], mat[2][1], mat[2][2]
     local inv_det = 1 / ((a * d) - (b * c))
@@ -15,8 +15,8 @@ local function matrix_invert_2x2(mat)
 end
 
 -- this function specifically, was created by an LLM (modified)
--- from digistuff, where i was the one to contribute it
--- yea i feel bad
+-- from digistuff, where I was the one to contribute it
+-- yea I feel bad
 local function matrix_invert_3x3(mat)
     local a, b, c, d, e, f, g, h, i =
         mat[1][1], mat[1][2], mat[1][3], mat[2][1], mat[2][2], mat[2][3], mat[3][1], mat[3][2], mat[3][3]

@@ -77,7 +77,7 @@ All of this is also fully available in luanti's async environment.
         - So the string metatable's `__index` field gets changed to `sandboxed_env.string` instead
         - Problem now is, that your code now can't use those unsafe functions, and sandboxed code can modify them
         - To evade that problem, this function creates a new function that temporarily sets the string metatable's `__index` to the regular `string` table for itself, then sets it back to the sandboxed `string` table
-        - (i hope this made sense, sorry, i am bad with words)
+        - (I hope this made sense, sorry, I am bad with words)
 
 # tl
 - `output_code, syntax_errors = slua.default_compile(code, chunkname)` - `slua.compile` but with default options

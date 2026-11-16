@@ -1,6 +1,6 @@
 -- Aliases
--- (they werent actually tested, and i hope this works)
--- (i hope you can see why testing this would be a pain in the ass)
+-- (they weren't actually tested, and I hope this works)
+-- (I hope you can see why testing this would be a pain in the ass)
 -- have fun
 
 core.register_alias("sbz_logic:lua_controller_on", "sbz_luacontroller:luacontroller_on")

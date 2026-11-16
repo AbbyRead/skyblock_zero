@@ -38,7 +38,7 @@ OR
     power_port = <pos>,
 }
 ]]
--- i mean, i'm not going to rotate it with those weird angles am i
+-- I mean, i'm not going to rotate it with those weird angles am i
 -- ok it's the easiest way
 local h = core.hash_node_position
 function multiblocks.rotate_schematic(schem, dir)

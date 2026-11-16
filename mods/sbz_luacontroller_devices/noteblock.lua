@@ -1,5 +1,5 @@
--- This time i wrote it myself, did not look at digistuff implementation
--- I assume the only thing that was in digistuff was the on_logic_send, so that part i re-implemented
+-- This time I wrote it myself, did not look at digistuff implementation
+-- I assume the only thing that was in digistuff was the on_logic_send, so that part I re-implemented
 
 -- Position is intentionally not allowed to be set, to encourage building multiple note blocks
 
@@ -57,7 +57,7 @@ core.register_node("sbz_luacontroller_devices:noteblock", {
             if start_time and type(start_time) ~= "number" then return end
             if max_hear_distance and type(max_hear_distance) ~= "number" then return end
 
-            -- i sure hope nobody is confused!
+            -- I sure hope nobody is confused!
             max_hear_distance = max_hear_distance or max_max_hear_distance
             max_hear_distance = math.min(max_max_hear_distance, math.abs(max_hear_distance))
 

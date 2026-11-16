@@ -712,7 +712,7 @@ function core.delete_area(pos1, pos2) end
 
 --[[
 Unofficial note: The annoying thing about this little function is that it is hardcoded to check specifically for "air", nothing else
-Though i am sure you can make it work out
+Though I am sure you can make it work out
 
 * `core.line_of_sight(pos1, pos2)`: returns `boolean, pos`
     * Checks if there is anything other than air between pos1 and pos2.

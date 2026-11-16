@@ -35,7 +35,7 @@ slua.env.add_luanti_utils(env, env_config) -- If you want luanti exclusive stuff
 
 ## How to add a custom function to the environment
 ```lua
--- note: When i am referring to "spamming" a function, i mean doing something like
+-- note: When I am referring to "spamming" a function, I mean doing something like
 -- f(); f(); f(); f(); f()..., without a loop
 -- If `f` can take a significant amount of time when spammed like this, and doesn't call the limiting function, this can be a problem
 
@@ -53,7 +53,7 @@ slua.env.add_luanti_utils(env, env_config) -- If you want luanti exclusive stuff
 --    - Escape the string sandbox, so that functions that use ("string"):whatever() syntax won't be messed up
 -- 
 -- slua.make_safer does both of those things (and also checks the length of all string arguments), so we can use that
--- i hope this made sense
+-- I hope this made sense
 
 env.core.set_node = slua.make_safer(core.set_node, env_config)
 

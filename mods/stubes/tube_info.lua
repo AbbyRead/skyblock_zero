@@ -52,9 +52,9 @@ function stube.join_tube_name(split)
     return split.prefix .. "_" .. split.dir .. table.concat(split.connections, "")
 end
 
--- the order in which i chose the connections was kinda stupid, because it isn't the wallmounted direction
+-- the order in which I chose the connections was kinda stupid, because it isn't the wallmounted direction
 --
--- so i have to do this sort of thing instead of just doing connections[wallmounted]=1
+-- so I have to do this sort of thing instead of just doing connections[wallmounted]=1
 -- This table is {[wallmounted_dir] = stube_connection_index}
 -- stube_connection_index is {[1] = xc, [2] = yc, [3] = zc, [4] = nxc, ...and so on
 -- so we are mapping wallmounted to that, does that make sense? if not make a github issue!

@@ -1,7 +1,7 @@
 # Copyright and Licensing of your Work
 First and foremost, I suggest you at the very least educate yourself a bit on copyright in general. There are many online resources, but you can start with the following:
 
-- [Wikiepdia's article on Copyright](https://en.wikipedia.org/wiki/Copyright) and even youtube videos.
+- [Wikipedia's article on Copyright](https://en.wikipedia.org/wiki/Copyright) and even youtube videos.
 - [US Copyright Office's article on copyright](https://www.copyright.gov/what-is-copyright/) which of course is US-specific.
 - [Github's quick guide to open source software licensing](https://github.com/readme/guides/open-source-licensing). Broadly covers licenses common within open source (that includes Luanti!).
 

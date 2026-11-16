@@ -1,6 +1,6 @@
 -- Aliases :D
 -- (not tested, would be a pain)
--- (these arent backwards compatible replacements, no, not at all)
+-- (these aren't backwards compatible replacements, no, not at all)
 
 local nodes = {
     "builder",

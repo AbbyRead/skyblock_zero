@@ -530,7 +530,7 @@ msgstr ""
 #: mods/sbz_power/sensors/item_sensor.lua:51
 msgid ""
 "Checks if a machine can be inserted to with an item.\n"
-"You can use it to attempt to optimize your giant instatube set up i guess."
+"You can use it to attempt to optimize your giant instatube set up I guess."
 msgstr ""
 
 #: mods/sbz_power/sensors/item_sensor.lua:102

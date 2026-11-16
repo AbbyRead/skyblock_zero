@@ -1,5 +1,5 @@
 [Appearance]
-# Specifies how the value indicators (i.e. health, breah, etc.) look. There are 3 styles
+# Specifies how the value indicators (i.e. health, breath, etc.) look. There are 3 styles
 # available. You can choose between the default progress-bar-like bars and the good
 # old statbars like you know from vanilla Luanti.
 # These values are possible:
@@ -36,7 +36,7 @@ hudbars_alignment_pattern (HUD bars alignment pattern) enum zigzag zigzag,stack_
 # need to worry about it.
 #
 # Syntax:
-# The setting has to be specified as a comma-seperated list of key=value pairs, where a key
+# The setting has to be specified as a comma-separated list of key=value pairs, where a key
 # refers to the identifier of a HUD bar and the value refers to the slot number of where the
 # HUD bar should be placed. The slot number must be an integer greater of equal to 0. Where
 # the HUD bars will be displayed exactly depends on the alignment pattern being used.

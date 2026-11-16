@@ -93,7 +93,7 @@ core.register_node(
                     local ok = sbz_luacs.object_size(data, disk_size_limit, true)
                     if not ok then return end
 
-                    -- yes i know this is horrible for strings with binary data
+                    -- yes I know this is horrible for strings with binary data
                     local serialized = core.serialize(data)
                     if not serialized then return end
                     if #serialized > disk_size_limit then return end
@@ -103,7 +103,7 @@ core.register_node(
 
                 if type(msg.name) == "string" then
                     if #msg.name >= max_name_len_limit then return end
-                    disk_meta:set_string("name", (msg.name):gsub("%c", "")) -- yes i must get rid of all the control characters sorry
+                    disk_meta:set_string("name", (msg.name):gsub("%c", "")) -- yes I must get rid of all the control characters sorry
                 end
 
                 if msg.insert_changes_code ~= nil then

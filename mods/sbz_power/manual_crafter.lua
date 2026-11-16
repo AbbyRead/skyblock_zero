@@ -94,7 +94,7 @@ local function craft(user, meta)
 
     -- how much can we craft?
     --   => How much resources can we remove?
-    --   => How much can we fit? (In inventory before the crafting, slightly inconvenient for players i know)
+    --   => How much can we fit? (In inventory before the crafting, slightly inconvenient for players I know)
 
     local can_craft = craft_amount
     for name, amount in pairs(items) do
@@ -102,7 +102,7 @@ local function craft(user, meta)
     end
 
     -- Since there isn't a great way to judge free space in a player's inventory
-    -- i have to resort to this
+    -- I have to resort to this
     local max_space = 0
     for i = 1, #user_list do
         local stack = user_list[i]

@@ -62,7 +62,7 @@ end
 function sbz_luacs.create_sandbox(pos, meta)
     if not sbz_luacs.can_run_sandbox(meta) then return false end
 
-    local id = tostring(math.random(-999000, 999000)) -- good enough probably, i hope
+    local id = tostring(math.random(-999000, 999000)) -- good enough probably, I hope
 
     local sandbox = {
         pos = pos,

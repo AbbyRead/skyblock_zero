@@ -344,7 +344,7 @@ function core.decode_base64(string) end
 -- ------------------------------- protection ------------------------------- --
 
 --[[
-Unofficial note: Do NOT localize it, i know you want to, just don't
+Unofficial note: Do NOT localize it, I know you want to, just don't
 * `core.is_protected(pos, name)`: returns boolean
     * Returning `true` restricts the player `name` from modifying (i.e. digging,
        placing) the node at position `pos`.

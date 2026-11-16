@@ -124,7 +124,7 @@ function futil.math.do_intervals_overlap(min1, max1, min2, max2)
     return min1 <= max2 and min2 <= max1
 end
 
--- i took one class from kahan and can't stop doing this
+-- I took one class from kahan and can't stop doing this
 local function round(n)
     local d = n % 1
     local i = n - d

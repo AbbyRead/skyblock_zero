@@ -35,7 +35,7 @@ return function(node_info, _, player)
 
         travelnet.log(
             "action",
-            "repared station '"
+            "repaired station '"
                 .. owner_name
                 .. "' on network '"
                 .. station_network

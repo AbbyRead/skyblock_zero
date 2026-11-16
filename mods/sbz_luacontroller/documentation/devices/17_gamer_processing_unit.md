@@ -84,14 +84,14 @@ Any positions must be inside the buffer.
     -- any mention of a `pixel` is always a number in the form of 0xRRGGBB (where R/G/B are hex digits)
     -- "nested" is a table where `t[y][x] = pixel`, screens accept "nested"
     -- "png" is a base64 png of the buffer, luanti "[png:" texture modifier accepts this one
-    -- "raw" is the gpu buffer, a table with `xsize`, `ysize` and where `t[(y - 1) * t.xsize + x] = pixel` (oooooo i can obfuscate information by sounding fancy!)
+    -- "raw" is the gpu buffer, a table with `xsize`, `ysize` and where `t[(y - 1) * t.xsize + x] = pixel` (oooooo I can obfuscate information by sounding fancy!)
     export_type = "nested",
 }
 
 {
     type = "load", -- Loads `data` into the buffer at `index`
     index = 2,
-    data = {0xff3322, 0x1100ff, 0xff1997, 0xff1225, ...}, -- a flat table where `t[(y - 1) * xsize + x] = 0xRRGGBB` (where R/G/B are hex digits) (oh... i actually don't know how to explain this in a less obtuse way)
+    data = {0xff3322, 0x1100ff, 0xff1997, 0xff1225, ...}, -- a flat table where `t[(y - 1) * xsize + x] = 0xRRGGBB` (where R/G/B are hex digits) (oh... I actually don't know how to explain this in a less obtuse way)
 
     xsize = 5,
     ysize = 5,

@@ -164,7 +164,7 @@ end
 
 -- /community is added here, because it's what a fork is likely to change
 core.register_chatcommand("community", {
-    privs = { ["interact"] = true }, -- useful in a server i guess? if someone has had their interact taken away, they might not have the best things to add to discussions
+    privs = { ["interact"] = true }, -- useful in a server I guess? if someone has had their interact taken away, they might not have the best things to add to discussions
     func = function(name, param)
         core.show_formspec(
             name,
@@ -725,8 +725,8 @@ function sbz_api.punch(target, hitter, time_from_last_punch, tool_caps, dir)
         target:punch(hitter, time_from_last_punch, tool_caps, dir)
     else
         -- entity damage mechanism, see... uhh... the f#ck@ng lua api xD
-        -- at first i thought "why the hell is this here"
-        -- now i know
+        -- at first I thought "why the hell is this here"
+        -- now I know
         time_from_last_punch = time_from_last_punch or 0
         local damage = 0
         local armor_groups = target:get_armor_groups()

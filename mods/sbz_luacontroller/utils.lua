@@ -1,5 +1,5 @@
 -- Use with sbz_luacs.delay
--- Example: sbz_luacs.delay(0, sbz_luacs.dalayable_functions.send_event, sandbox, event)
+-- Example: sbz_luacs.delay(0, sbz_luacs.delayable_functions.send_event, sandbox, event)
 -- Not a string because keeping it simple allows you to more easily track down the function in your editor
 --  if you have a language server
 sbz_luacs.delayable_functions = {}
@@ -101,7 +101,7 @@ end
 --- - Object must also be serializable for the size to be accurate, to check if the object is serializable, set `serializable` to true
 ---    - What counts as "serializable" is determined by what you can serialize in luanti, without insecure environment
 --- - Functions are considered un-serializable
---- - Also cdata's uint_64 or int64 are considered unserializable too (Even if i could program my own serializer, i dont want that)
+--- - Also cdata's uint_64 or int64 are considered unserializable too (Even if I could program my own serializer, I dont want that)
 ---@param object any
 ---@param max_size integer? Bytes, returns false if `object` size is above that, does not return a complete size
 ---@param serializable boolean? Makes the function return false if object is not serializable

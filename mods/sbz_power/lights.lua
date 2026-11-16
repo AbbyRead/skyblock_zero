@@ -23,7 +23,7 @@ sbz_api.register_stateful_machine("sbz_power:powered_lamp", {
 })
 
 -- https://github.com/mt-mods/technic/blob/32f1d5a9e76a17b075259b0824db29730c9beb06/technic/machines/LV/lamp.lua#L15
--- i used that to help with the registration
+-- I used that to help with the registration
 core.register_node("sbz_power:funny_air", {
     description = S("Funny air (YOU HACKER YOU!!!!)"),
     info_extra = S(
@@ -33,7 +33,7 @@ core.register_node("sbz_power:funny_air", {
     ),
     drawtype = "airlike",
     paramtype = "light",
-    -- drop = "" -- nope, intentionally commented out hehehehe, technic did the same thing, i mean this isn't a mod soup so you probably wont be able to obtain it but like yea, heheheheehe
+    -- drop = "" -- nope, intentionally commented out hehehehe, technic did the same thing, I mean this isn't a mod soup so you probably wont be able to obtain it but like yea, heheheheehe
     light_source = 14,
     diggable = false,
     groups = { not_in_creative_inventory = 1, explody = 10000, airlike = 1 },
@@ -54,7 +54,7 @@ local size = {
 }
 -- so 12x12x12 cube around the thing
 
-local c_funny_air = core.get_content_id("sbz_power:funny_air") -- we going low level! (i havent used this function since mapgen...)
+local c_funny_air = core.get_content_id("sbz_power:funny_air") -- we going low level! (I haven't used this function since mapgen...)
 local c_air = core.get_content_id("air")
 local data = {}
 local function illuminate(pos)

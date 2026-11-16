@@ -22,11 +22,11 @@ function Set:_init(t_or_i)
                 end
             end
         elseif type(t_or_i) == "table" then
-            for i = 1, #t_or_i do
+            for i = 1, #t_or_I do
                 self:add(t_or_i[i])
             end
         elseif type(t_or_i) == "function" or getmetatable(t_or_i).__call then
-            for v in t_or_i do
+            for v in t_or_I do
                 self:add(v)
             end
         else

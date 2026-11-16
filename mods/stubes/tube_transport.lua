@@ -1,4 +1,4 @@
--- Items are transferred 1 item/update... unless you change it i guess
+-- Items are transferred 1 item/update... unless you change it I guess
 
 local h, uh = core.hash_node_position, core.get_position_from_hash
 

@@ -6,7 +6,7 @@
             It really doesn't, if you want to add something, add it in decode_text_and_meta function, where its decoding the meta
 
     What does this actually do:
-        It is technically a serializer/deserializer that turns quests into markdown or markdown into quests, i think?
+        It is technically a serializer/deserializer that turns quests into markdown or markdown into quests, I think?
 
     Syntax:
 Stuff above gets ignored, could be like a disclaimer that this contains spoilers

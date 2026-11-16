@@ -19,7 +19,7 @@ local meteorite_recipes = {
         type = "emitter",
         requires = {
             -- now... my reasoning
-            -- i decided that emittrium should be a lot denser than matter blobs
+            -- I decided that emittrium should be a lot denser than matter blobs
             -- so like, 1 emittrium = 3 matter blobs
             -- emitter meteorites are by far THE FASTEST to manufacture
             "sbz_resources:raw_emittrium 200",
@@ -97,7 +97,7 @@ local function get_meteorite_maker_formspec(pos, meta, counts)
         for k, v in pairs(counts_arr) do
             k = v
             v = counts[v]
-            if core.registered_items[k] == nil then error(dump(k)) end -- it's a dev-time error i guess you could say
+            if core.registered_items[k] == nil then error(dump(k)) end -- it's a dev-time error I guess you could say
             local desc = core.registered_items[k].short_description or core.registered_items[k].description
             local text = string.format("%s: %s/%s", desc, v.current, v.max)
             y = y + 0.5
@@ -352,7 +352,7 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
         end
 
         -- min: 0.5, max: 2
-        -- edit: nah, screw that min = 0.5, i will just make it math.min to 0.1
+        -- edit: nah, screw that min = 0.5, I will just make it math.min to 0.1
         local size_to_apply = math.max(0.3, (sum_current / sum_max) * 2)
         our_meteorite:set_properties({
             visual_size = {
