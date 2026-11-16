@@ -40,25 +40,40 @@ local function slot_column(player, location, i)
 
     local control
     if def and def.kind == "storage" then
-        control = gui.Button{
+        control = gui.Button {
             label = S("Open"),
             on_event = sbz_ui.clicking(function(p, ctx) return open_storinator(p, ctx, i) end),
         }
     elseif def and def.toggleable ~= false then
         local off = is_disabled(stack)
-        control = gui.Button{
+        control = gui.Button {
             label = off and S("Off") or S("On"),
             tooltip = off and S("Turn on") or S("Turn off"),
             on_event = sbz_ui.clicking(function(p) return toggle_slot(p, list) end),
         }
     else
-        control = gui.Label{ label = def and "" or S("Empty") }
+        control = gui.Label {
+            align_h = "center",
+            w = 1.1,
+            label = def and "" or S("Empty"),
+        }
     end
 
-    return gui.VBox{
+    -- Each equipment slot gets its own vertical group.
+    return gui.VBox {
         min_w = SLOT_COLUMN_MIN_W,
-        gui.Label{ label = S("Slot @1", tostring(i)) },
-        sbz_ui.list(player, { inventory_location = location, list_name = list, w = 1, h = 1 }),
+        align_h = "center",
+        gui.Label {
+            align_h = "center",
+            w = 1.1,
+            label = S("Slot @1", tostring(i)),
+        },
+        sbz_ui.list(player, {
+            inventory_location = location,
+            list_name = list,
+            w = 1,
+            h = 1,
+        }),
         control,
     }
 end
@@ -66,9 +81,17 @@ end
 sbz_ui.register_page("equipment", {
     build = function(player)
         local location = "detached:" .. inv_name(player)
-        local columns = gui.HBox{ spacing = 0.5 }
-        for i = 1, EQUIPMENT_SLOTS do columns[#columns + 1] = slot_column(player, location, i) end
-        return gui.VBox{ gui.Label{ label = S("Equipment") }, columns }
+        local columns = gui.HBox { align_h = "center", spacing = 0.5, padding = 0.2 }
+
+        for i = 1, EQUIPMENT_SLOTS do
+            columns[#columns + 1] = slot_column(player, location, i)
+        end
+
+        return gui.VBox {
+            align_h = "start",
+            gui.Label { label = S("Equipment") },
+            columns,
+        }
     end,
 })
 
@@ -77,29 +100,25 @@ sbz_ui.register_page("equipment", {
 ---@return table widget
 local function storinator_switcher(player)
     local inv = player:get_inventory()
-    local row = gui.HBox{ spacing = 0.25 }
+    local row = gui.HBox { spacing = 0.25 }
+
     for i = 1, EQUIPMENT_SLOTS do
         local stack = get_equipment_stack(player, i)
         local def = stack:get_definition()
+
         if get_storage_slots(stack) then
             local contents = slot_bag_list(player, i)
             local used, size = 0, 0
+
             if contents then
                 size = inv:get_size(contents)
                 for si = 1, size do
                     if not inv:get_stack(contents, si):is_empty() then used = used + 1 end
                 end
             end
-            row[#row + 1] = gui.ImageButton{
-                w = 1,
-                h = 1,
-                texture_name = (type(def.inventory_image) == "table" and def.inventory_image.name or def.inventory_image) or "blank.png",
-                label = used .. "/" .. size,
-                tooltip = S("Portable Storinator @1", tostring(i)),
-                on_event = sbz_ui.clicking(function(p, c) return open_storinator(p, c, i) end),
-            }
         end
     end
+
     return row
 end
 
@@ -120,11 +139,14 @@ local function storage_list(player, contents, full_rows, last_row)
         remainder_align = "left",
         align_h = "left",
     }
+
     if full_rows == 0 then
-        -- No whole row to hang the remainder on
-        if last_row == 0 then return gui.Nil{} end
+        -- No whole row to hang the remainder on.
+        if last_row == 0 then return gui.Nil {} end
+
         fields.w, fields.h, fields.remainder = last_row, 1, nil
     end
+
     return sbz_ui.list(player, fields)
 end
 
@@ -133,12 +155,13 @@ for slot_i = 1, EQUIPMENT_SLOTS do
         build = function(player, ctx, style)
             local stack = get_equipment_stack(player, slot_i)
             local slots = get_storage_slots(stack) or 0
-            -- Whole rows as one list, the partial last row as the remainder below it
+
+            -- Whole rows as one list, the partial last row as the remainder below it.
             local full_rows = math.floor(slots / STORAGE_SLOTS_PER_ROW)
             local last_row = slots % STORAGE_SLOTS_PER_ROW
             local contents = slot_bag_list(player, slot_i) or BAG_PREFIX .. "none"
 
-            local close = gui.Button{
+            local close = gui.Button {
                 label = S("Close"),
                 align_h = "center",
                 on_event = sbz_ui.clicking(function(p, c)
@@ -146,25 +169,49 @@ for slot_i = 1, EQUIPMENT_SLOTS do
                     return true
                 end),
             }
-            -- The label takes the slack, which puts the trash slot above the list's last column
-            local header = gui.HBox{
-                gui.Label{ label = S("Equipment Slot @1", tostring(slot_i)), expand = true, align_h = "left" },
+
+            -- The label takes the slack, which puts the trash slot above the list's last column.
+            local header = gui.HBox {
+                gui.Label {
+                    label = S("Equipment Slot @1", tostring(slot_i)),
+                    expand = true,
+                    align_h = "left",
+                },
             }
-            -- The switcher and trash slot share the header row, and Close joins it when there is no room below
+
+            -- The switcher and trash slot share the header row, and Close joins it when there is no room below.
             if style.is_lite_mode then
                 header[#header + 1] = close
             else
                 header[#header + 1] = storinator_switcher(player)
-                if sbz_ui.can_use_trash(player) then header[#header + 1] = sbz_ui.trash_slot(player) end
             end
 
-            return gui.VBox{
-                header,
+            local trash = gui.Nil {}
+            if sbz_ui.can_use_trash(player) then trash = sbz_ui.trash_slot(player) end
+
+            return gui.VBox {
+                align_h = "center",
+                gui.Stack {
+                    gui.HBox {
+                        align_h = "start",
+                        header,
+                    },
+                    gui.HBox {
+                        align_h = "end",
+                        trash,
+                        not style.is_lite_mode and close or gui.Nil {},
+                    },
+                },
                 storage_list(player, contents, full_rows, last_row),
-                gui.Listring{ inventory_location = "current_name", list_name = contents },
-                gui.Listring{ inventory_location = "current_player", list_name = "main" },
-                not style.is_lite_mode and close or gui.Nil{},
+                gui.Listring {
+                    inventory_location = "current_name",
+                    list_name = contents,
+                },
+                gui.Listring {
+                    inventory_location = "current_player",
+                    list_name = "main",
+                },
             }
-        end,
+        end
     })
 end
