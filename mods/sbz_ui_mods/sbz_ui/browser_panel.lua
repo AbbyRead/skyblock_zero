@@ -37,7 +37,7 @@ end
 ---@return table|nil widget nil when the player cannot clear their inventory
 local function clear_inventory_button(player, style)
     if not sbz_ui.can_clear_inventory(player) then return nil end
-    return gui.ImageButton{
+    return gui.ImageButton {
         w = style.btn_size,
         h = style.btn_size,
         texture_name = icons.trash,
@@ -59,15 +59,17 @@ local function tab_buttons(player, ctx, style)
         if not (style.is_lite_mode and def.hide_lite) then
             local enabled = def.condition == nil or def.condition(player)
             if enabled then
-                widgets[#widgets + 1] = gui.ImageButton{
+                widgets[#widgets + 1] = gui.ImageButton {
                     w = style.btn_size,
                     h = style.btn_size,
                     texture_name = def.image,
                     tooltip = def.tooltip,
-                    on_event = function(p, c) return on_tab_click(p, c --[[@as PlayerUIState]], def) end,
+                    on_event = function(p, c)
+                        return on_tab_click(p, c --[[@as PlayerUIState]], def)
+                    end,
                 }
             elseif not hide_disabled then
-                widgets[#widgets + 1] = gui.Image{
+                widgets[#widgets + 1] = gui.Image {
                     w = style.btn_size,
                     h = style.btn_size,
                     texture_name = def.image .. "^[colorize:#808080:alpha",
@@ -81,7 +83,7 @@ local function tab_buttons(player, ctx, style)
     local strip = grid(widgets, style.tab_cols, style.btn_size)
     local rows = math.ceil(#widgets / style.tab_cols)
     if rows <= style.tab_rows then return strip end
-    return gui.ScrollableVBox{
+    return gui.ScrollableVBox {
         name = "tabbtnscroll",
         h = metrics.span(style.tab_rows, style.btn_size, BTN_SPACING),
         strip,
@@ -113,7 +115,7 @@ local function categories(player, ctx, style)
         return gui.ImageButton(def)
     end
 
-    local row = gui.HBox{ spacing = BTN_SPACING }
+    local row = gui.HBox { spacing = BTN_SPACING }
     for index, category in ipairs(category_list) do
         local column = index - scroll
         if column > 0 and column <= cols then
@@ -133,7 +135,7 @@ local function categories(player, ctx, style)
             -- Not the `tooltip` parameter: that is emitted before the button, and an item button
             -- then replaces it with its item's description when Luanti parses the button. A
             -- gui.Tooltip placed after the button wins. It is invisible and takes no space.
-            row[#row + 1] = gui.Tooltip{ gui_element_name = button_name, tooltip_text = tooltip }
+            row[#row + 1] = gui.Tooltip { gui_element_name = button_name, tooltip_text = tooltip }
         end
     end
 
@@ -152,16 +154,16 @@ local function categories(player, ctx, style)
     end
 
     -- The label takes the slack. Unusable arrows are hidden, not removed, so they keep their space.
-    local header = gui.HBox{
+    local header = gui.HBox {
         spacing = BTN_SPACING,
-        gui.Label{ label = S("Category:"), expand = true, align_h = "left" },
+        gui.Label { label = S("Category:"), expand = true, align_h = "left" },
     }
     if count > cols then
         header[#header + 1] = scroll_button(icons.prev, -1, S("Scroll categories left"), scroll > 0)
         header[#header + 1] = scroll_button(icons.next, 1, S("Scroll categories right"), count - scroll > cols)
     end
 
-    return sbz_ui.panel(player, gui.VBox{ spacing = BTN_SPACING, header, row })
+    return sbz_ui.panel(player, gui.VBox { spacing = BTN_SPACING, header, row })
 end
 
 ---@param itemname string
@@ -220,12 +222,14 @@ local function item_grid(ctx, style)
         if item then
             local tooltip = sbz_ui.get_item_description(name)
             if item.mod_origin then tooltip = tooltip .. " [" .. item.mod_origin .. "]" end
-            buttons[#buttons + 1] = gui.ItemImageButton{
+            buttons[#buttons + 1] = gui.ItemImageButton {
                 w = size,
                 h = size,
                 item_name = name,
                 tooltip = tooltip,
-                on_event = function(p, c) return sbz_ui.on_item_click(p, c --[[@as PlayerUIState]], name) end,
+                on_event = function(p, c)
+                    return sbz_ui.on_item_click(p, c --[[@as PlayerUIState]], name)
+                end,
             }
         end
     end
@@ -233,9 +237,9 @@ local function item_grid(ctx, style)
     -- Blank cells keep a short last page from resizing the grid
     local cells = grid(buttons, style.pagecols, size, { rows = style.pagerows })
     if #buttons > 0 then return cells end
-    return gui.Stack{
+    return gui.Stack {
         cells,
-        gui.Label{
+        gui.Label {
             label = style.is_lite_mode and S("No matches.") or S("No matching items"),
             align_h = "left",
             align_v = "top",
@@ -268,17 +272,17 @@ local function status_row(ctx, style)
     local page_text = lite and S("@1/@2", tostring(current), tostring(total))
         or S("Page") .. ": " .. S("@1 of @2", tostring(current), tostring(total))
 
-    local row = gui.HBox{ spacing = STATUS_GAP }
+    local row = gui.HBox { spacing = STATUS_GAP }
     -- The translated page text is escaped, so size by the plain form
     local page_chars = #tostring(current) + #tostring(total) + (lite and 1 or 11)
-    row[#row + 1] = gui.Label{ label = page_text }
+    row[#row + 1] = gui.Label { label = page_text }
 
     if ctx.filter ~= "" then
         local room = math.floor((width - page_chars * CHAR_WIDTH - STATUS_GAP) / CHAR_WIDTH)
         room = math.max(1, room - (lite and 0 or FILTER_PREFIX_CHARS))
         local text = ctx.filter
         if #text > room then text = text:sub(1, math.max(1, room - 3)) .. "..." end
-        row[#row + 1] = gui.Label{
+        row[#row + 1] = gui.Label {
             label = lite and text or S("Filter") .. ": " .. text,
             tooltip = S("Filter") .. ": " .. ctx.filter,
             expand = true,
@@ -288,7 +292,8 @@ local function status_row(ctx, style)
     return row
 end
 
----Search Control buttons appear below the craftguide items list
+---Search Control buttons appear below the craftguide items list.
+---In lite mode the tab buttons follow the navigation row.
 ---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@param style PerPlayerStyle
@@ -297,7 +302,7 @@ local function search_controls(player, ctx, style)
     local size = style.btn_size
 
     local function button(image, tooltip, on_event)
-        return gui.ImageButton{ w = size, h = size, texture_name = image, tooltip = tooltip, on_event = on_event }
+        return gui.ImageButton { w = size, h = size, texture_name = image, tooltip = tooltip, on_event = on_event }
     end
 
     local function submit(p, c)
@@ -331,7 +336,7 @@ local function search_controls(player, ctx, style)
     end
 
     -- The field takes whatever width the two buttons beside it leave
-    local search_row = gui.HBox{
+    local search_row = gui.HBox {
         spacing = BTN_SPACING,
         sbz_ui.themed_field(player, {
             name = "searchbox",
@@ -349,28 +354,34 @@ local function search_controls(player, ctx, style)
             return true
         end),
     }
-
-    local nav_row = gui.HBox{
+    local nav_row = gui.HBox {
         spacing = BTN_SPACING,
         button(icons.first, S("First page"), go_to_page(nil, 1)),
         button(icons.prev, S("Back one page"), go_to_page(-1)),
         button(icons.next, S("Forward one page"), go_to_page(1)),
         button(icons.last, S("Last page"), go_to_page(nil, total_pages)),
     }
+
     local sort_az = sort_button("sbz_az_sort_icon.png", S("Sort by Name, A-Z"), true)
     local sort_id = sort_button("sbz_id_sort_icon.png", S("Sort by Item ID (mod:item)"), false)
 
-    -- Full: the sort buttons end the nav row. Lite: no room, so they form a column beside both rows.
-    if not style.is_lite_mode then
-        nav_row[#nav_row + 1] = sort_az
-        nav_row[#nav_row + 1] = sort_id
-        return gui.VBox{ spacing = BTN_SPACING, search_row, nav_row }
-    end
-    return gui.HBox{
+    -- Put sort buttons at the end of the navigation row in both modes.
+    nav_row[#nav_row + 1] = sort_az
+    nav_row[#nav_row + 1] = sort_id
+
+    local below_items_list = {
         spacing = BTN_SPACING,
-        gui.VBox{ spacing = BTN_SPACING, search_row, nav_row },
-        gui.VBox{ spacing = BTN_SPACING, sort_az, sort_id },
+        search_row,
+        nav_row,
     }
+
+    if style.is_lite_mode then
+        local tabs = tab_buttons(player, ctx, style)
+        tabs.align_h = "left" -- Same cell pitch as the nav row, so the columns line up
+        below_items_list[#below_items_list + 1] = tabs
+    end
+
+    return gui.VBox(below_items_list)
 end
 
 ---Builders for the item browser column and the tab strip; item_browser.lua composes them.

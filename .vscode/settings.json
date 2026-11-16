@@ -14,4 +14,9 @@
     "cSpell.ignoreWords": [
         "anitmatter"
     ],
+    "cSpell.words": [
+        "pagecols",
+        "pagerows",
+        "tabbtnscroll"
+    ],
 }

@@ -14,12 +14,12 @@ local STYLES = {
     },
     lite = {
         is_lite_mode = true,
-        -- 5 columns = the 4 nav buttons + the sort column beside them, so the
+        -- 6 columns = the nav row (4 page buttons + 2 sort buttons), so the
         -- grid, categories and tabs are as wide as the controls below
-        pagecols = 5,
+        pagecols = 6,
         pagerows = 5,
         btn_size = 0.7,
-        tab_cols = 5,
+        tab_cols = 6,
         tab_rows = 2,
     },
 }
@@ -46,7 +46,7 @@ end
 function sbz_ui.get_inventory_size(style)
     if style.is_lite_mode then
         return {
-            w = metrics.slots(metrics.inv_cols) + metrics.column_gap + metrics.slots(style.pagecols) - 1.65,
+            w = metrics.slots(metrics.inv_cols) + metrics.column_gap + metrics.slots(style.pagecols) - 2.9,
             h = metrics.slots(style.pagerows) + metrics.slots(style.tab_rows) + metrics.gap + (2 * metrics.panel_pad) + 0.15,
         }
     else
@@ -120,12 +120,6 @@ local function browser_column(player, ctx, style)
 
     local controls = browser.search_controls(player, ctx, style)
     controls.align_h = "center"
-    local dock = gui.VBox{ spacing = metrics.btn_gap, controls }
-    if style.is_lite_mode then
-        local tabs = browser.tab_buttons(player, ctx, style)
-        tabs.align_h = "center"
-        dock[#dock + 1] = tabs
-    end
 
     return gui.VBox{
         spacing = metrics.btn_gap,
@@ -137,7 +131,7 @@ local function browser_column(player, ctx, style)
             expand = true,
             align_h = "center",
             browse,
-            dock,
+            controls,
         },
     }
 end
