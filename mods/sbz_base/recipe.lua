@@ -131,7 +131,8 @@ function sbz_api.recipe.resolve_craft(item_or_list, type, is_list)
         local craft = crafts[math.random(1, #crafts)]
         local input_count = craft.input_count
         if input_count > count then return end
-        return ItemStack(craft.output), math.floor(count / input_count), input_count
+        local output = craft.output[1]
+        return ItemStack(output), math.floor(count / input_count), input_count
     end
 
     local list = item_or_list --[=[@as ItemStack[]]=]
