@@ -325,8 +325,8 @@ local function crafting_zone(player, style)
         }
 
     return gui.HBox {
-        spacing = 0,
-        padding = 0,
+        spacing = 0.1,
+        padding = 0.1,
         #side > 0 and gui.VBox(side) or gui.Nil {},
         sbz_ui.list(player, {
             inventory_location = "current_player",
@@ -350,11 +350,12 @@ end
 ---@return table widget
 function sbz_ui.trash_slot(player)
     return gui.VBox {
-        spacing = 0,
+        spacing = 0.2,
+        padding = 0,
 
         gui.Label {
             label = S("Trash"),
-            align_h = "end",
+            align_h = "start",
         },
 
         gui.Stack({
@@ -368,7 +369,7 @@ function sbz_ui.trash_slot(player)
                 w = 1,
                 h = 1,
                 bgimg = false,
-                align_h = "center",
+                align_h = "start",
                 align_v = "center",
             }),
 
@@ -386,7 +387,7 @@ local function build_refill_slot(player)
     local player_name = player:get_player_name() or ""
 
     return gui.VBox {
-        spacing = 0,
+        spacing = 0.2,
         padding = 0,
         align_h = "start",
         align_v = "end",
@@ -485,7 +486,7 @@ sbz_ui.register_page("craft", {
             gui.VBox {
                 gui.HBox {
                     gui.VBox {
-                        align_v = "end",
+                        align_v = "center",
                         trash_slot,
                         refill_slot,
                     },
