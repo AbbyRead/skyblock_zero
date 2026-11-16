@@ -77,7 +77,7 @@ local definition = {
         }
     end,
     paste = function(self, node, pos, player, data)
-        -- Restore SCI metatdata from tool memory
+        -- Restore SCI metadata from tool memory
         local meta = core.get_meta(pos)
         meta:set_string("owner", data.myvalue)
     end,

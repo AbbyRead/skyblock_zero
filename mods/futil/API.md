@@ -240,7 +240,7 @@ this is *VERY OUT OF DATE*. this is a mod for my (flux's) personal use, and main
 
 * `futil.functional.filter(pred, t)`
 
-  returns an interator which returns the values of table `t` which match predicate `pred`
+  returns an iterator which returns the values of table `t` which match predicate `pred`
 
 * `futil.functional.iall(i)`
 

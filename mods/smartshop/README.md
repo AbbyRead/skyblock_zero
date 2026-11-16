@@ -76,7 +76,7 @@ why should you use this fork over AiTechEye's?
 - saner external storage semantics. get rid of the label "wifi" because it's confusing.
 - automatically makes correct change for known currency mods
 - API for easy integration with many other kinds of mods
-- comes with built-in compatability w/ mesecons, mescons_mvps, pipeworks, and tubelib
+- comes with built-in compatibility w/ mesecons, mesecons_mvps, pipeworks, and tubelib
 - no hard dependencies on minetest_game or other mods
 
 ## Settings

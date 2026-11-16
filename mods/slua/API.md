@@ -2,7 +2,7 @@ This is not a guide, and it is not an explanation of how slua works, this is API
 Slua has a common pattern of having `one_high_level_function`, that is made up of multiple lower level functions that you can use to recreate that `one_high_level_function`, and you may need to learn about those lower level functions.  
 This API documentation may send you to other functions to avoid repeating itself.
 
-All of this is also fully avaliable in luanti's async environment.
+All of this is also fully available in luanti's async environment.
 
 # slua
 - `slua = {}` - all slua functions will be in this table
@@ -66,7 +66,7 @@ All of this is also fully avaliable in luanti's async environment.
         - See `slua.escape_string_sandbox` as to why this is a thing
 - `f = slua.get_default_limit_function(time, message)`
     - Returns a function that will call `coroutine.yield(message)` after `time` has passed since the first call of it
-    - time is in miliseconds
+    - time is in milliseconds
 - `f = slua.escape_string_sandbox(f)`
     - returned function will escape any string metatable sandboxing that has been thrown at it
     - `f` must not call any sandbox-provided functions, unless it re-instates that string metatable sandboxing
@@ -149,7 +149,7 @@ All of this is also fully avaliable in luanti's async environment.
             -- The standard for an internal table in slua-type sandboxes is `__slua`
             banned_identifiers = { ["__slua"] = true },
 
-            -- This option will replace concatination (so like `x .. y`, but can be VASTLY more complicated)
+            -- This option will replace concatenation (so like `x .. y`, but can be VASTLY more complicated)
             -- with your own function, so that for example `x .. y` may become `__slua.concat(x, y)`
             concat_function_name = "__slua.concat",
 

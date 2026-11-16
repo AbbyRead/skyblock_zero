@@ -55,7 +55,7 @@ describe("assignment to multiple variables", function()
     )
 
     it(
-        "reports unsufficient rvalues as an error, tricky",
+        "reports insufficient rvalues as an error, tricky",
         util.check_type_error(
             [[
       local type T = record

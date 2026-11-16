@@ -10,8 +10,8 @@ sbz_luacs = {
     -- (cannot be changed in runtime for silly reasons, if that's an issue those silly reasons can go away, the sandbox_config function is a local in env.lua that actually controls these)
 
     max_string_len = 64000, -- Functions will refuse to work if the string length exceeds this
-    max_loadstring_code_length = 10000, -- tl will refuse to transpile if code length exceedes this limit.
-    time_limit = 8, -- miliseconds
+    max_loadstring_code_length = 10000, -- tl will refuse to transpile if code length exceeds this limit.
+    time_limit = 8, -- milliseconds
 
     -- == Environment configuration == --
 

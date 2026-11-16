@@ -505,7 +505,7 @@
 - Added "Advanced Extractors" Optional Quest / Achievement
 - Fixed Infinite Energy, see: <https://content.minetest.net/threads/8584/>
 - Added Simple Charge Generator
-- Added Emitter Immitator
+- Added Emitter Imitator
 
 # Release 1
 

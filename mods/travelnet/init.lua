@@ -134,7 +134,7 @@ if travelnet.elevator_enabled then
     mod_dofile("elevator") -- allows up/down transfers only
 end
 if travelnet.doors_enabled then
-    -- doors that open and close automaticly when the travelnet or elevator is used
+    -- doors that open and close automatically when the travelnet or elevator is used
     mod_dofile("doors")
 end
 

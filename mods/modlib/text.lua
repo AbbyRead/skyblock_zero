@@ -79,14 +79,14 @@ end
 function split(text, delimiter, limit, plain)
     limit = limit or math.huge
     local parts = {}
-    local occurences = 1
+    local occurrences = 1
     local last_index = 1
     local index = string.find(text, delimiter, 1, plain)
-    while index and occurences < limit do
+    while index and occurrences < limit do
         table.insert(parts, string.sub(text, last_index, index - 1))
         last_index = index + string.len(delimiter)
         index = string.find(text, delimiter, index + string.len(delimiter), plain)
-        occurences = occurences + 1
+        occurrences = occurrences + 1
     end
     table.insert(parts, string.sub(text, last_index))
     return parts

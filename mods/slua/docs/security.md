@@ -14,7 +14,7 @@
 - https://github.com/minetest-mods/mesecons/issues/516
 - https://github.com/minetest-mods/mesecons/issues/415
 - https://github.com/loosewheel/lwcomputers (As cool as this mod is, it is beyond saving and should not be anywhere near multiplayer)
-    - fun excercise: try to find a bug that will let you freeze a server in that project
+    - fun exercise: try to find a bug that will let you freeze a server in that project
 
 (Yes, all of those are different links)
 
@@ -28,8 +28,8 @@ All lua sandboxing solutions suffer from at least one of those issues. (Except l
 - this type of bug is rare, you allow the user to mess function environments or somehow completely miss `setfenv` to cause it
 - but also extremely destructive, in multiplayer, assume that if this bug is present, any player can permanently destroy your world, and access everything in that world (and all unencrypted data)
 
-# What can cause bugs/vurnabilities
-- (assume not) hardware: cpu vurnabilities? (could they even be abused there?)
+# What can cause bugs/vulnerabilities
+- (assume not) hardware: cpu vulnerabilities? (could they even be abused there?)
 - (assume not) lua5.1/luajit: There could be a flaw in those interpreters that would make sandboxing even more painful (like `setfenv` not actually working)
 - tl: There could be a bug that could hang the tl compiler during parsing/code generation, this would be painful
 - slua/slua's changes to tl: This is probably the most likely one

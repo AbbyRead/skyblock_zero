@@ -13,7 +13,7 @@ luacomm_send(links.itemdb, {
     value_above = 8, -- optional, matches item if the items `group` value is above this
 })
 
-local list = luacomm_await_response(links.itemdb).msg -- a list of items, if you didnt include any optional fields you will get a list of every item
+local list = luacomm_await_response(links.itemdb).msg -- a list of items, if you didn't include any optional fields you will get a list of every item
 ```
 
 ## `get_def`

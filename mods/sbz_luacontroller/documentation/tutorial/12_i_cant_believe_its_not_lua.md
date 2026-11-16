@@ -15,11 +15,11 @@ All of this is handled by the `slua` sandboxing library.
 Limiting lua code in luanti using debug hooks is not sufficient and this seems to be the only alternative
 
 ## String concatenation
-In luaJIT at least, there is no way to change the behavior of string concatination. String concatination can create a lot of lag in a very small amount of instructions. This is an issue for things that use debug hooks to limit sandboxed code.
+In luaJIT at least, there is no way to change the behavior of string concatenation. String concatenation can create a lot of lag in a very small amount of instructions. This is an issue for things that use debug hooks to limit sandboxed code.
 
 If a debug hook limits code by the time taken, instead of the instructions, it will be very inconsistent and it will result in an unreliable experience for the user.
 
-Using a compiler to modify the source code to turn string concatination into a function call seems to be the only way to limit it in a way that is convenient to the user?
+Using a compiler to modify the source code to turn string concatenation into a function call seems to be the only way to limit it in a way that is convenient to the user?
 
 ```lua
 -- THIS:

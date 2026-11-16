@@ -1,5 +1,5 @@
 -- This version of the travelnet box allows to move up or down only.
--- The network name is determined automaticly from the position (x/z coordinates).
+-- The network name is determined automatically from the position (x/z coordinates).
 -- Author: Sokomine
 local S = core.get_translator("travelnet")
 

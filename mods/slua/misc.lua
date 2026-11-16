@@ -44,12 +44,12 @@ function slua.make_safer(f, config, ignore_functions_in_arguments)
 end
 
 --- Not using core.get_us_time, because non-luanti does not have that
----@return number miliseconds
+---@return number milliseconds
 local get_time = function()
     return os.clock() * 1000
 end
 
----@param time number miliseconds
+---@param time number milliseconds
 ---@param message any The message sent to coroutine.yield
 ---@return function
 function slua.get_default_limit_function(time, message)

@@ -47,7 +47,7 @@ luacomm_send(links.noteblock, {
     },
     -- You can have multiple sounds at once
 
-    -- The note block forgets about the sound after firing it (doesnt mean luanti does)
+    -- The note block forgets about the sound after firing it (doesn't mean luanti does)
 })
 ```
 

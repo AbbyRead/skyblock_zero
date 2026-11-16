@@ -10,7 +10,7 @@
     * Format of `size` is `{x=dimx, y=dimy, z=dimz}`. The `z` component is
       omitted for 2D noise, and it must be larger than 1 for 3D noise
       (otherwise `nil` is returned).
-    * **Important**: Requires the mapgen environment to be initalized, do not
+    * **Important**: Requires the mapgen environment to be initialized, do not
       use at load time.
 ]]
 ---@nodiscard
@@ -23,7 +23,7 @@ function ValueNoiseMap(noiseparams, size) end
 * `core.get_value_noise_map(noiseparams, size)`
     * Same as `ValueNoiseMap`, but the actual seed used is the noiseparams seed
       plus the world seed, to create world-specific noise.
-    * **Important**: Requires the mapgen environment to be initalized, do not
+    * **Important**: Requires the mapgen environment to be initialized, do not
       use at load time.
 ]]
 ---@nodiscard
@@ -77,7 +77,7 @@ For each of the functions with an optional `buffer` parameter: If `buffer` is
 not nil, this table will be used to store the result instead of creating a new
 table.
 
-**Important**: These require the mapgen environment to be initalized, do not
+**Important**: These require the mapgen environment to be initialized, do not
 use at load time.
 ]]
 ---@class ValueNoiseMap

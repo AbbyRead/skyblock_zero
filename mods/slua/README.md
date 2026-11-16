@@ -6,7 +6,7 @@ See [docs/guide.md](docs/guide.md) to get started.
 Improvements to documentation and code are welcome!
 
 ## Problems that this library solves
-- Reliable string concatination limiting (see <https://github.com/minetest-mods/mesecons/issues/516>)
+- Reliable string concatenation limiting (see <https://github.com/minetest-mods/mesecons/issues/516>)
 - Limiting sandbox execution time without using debug hooks
     - Allows for keeping JIT compilation enabled
     - In sandboxes inside coroutines, you might want to automatically yield when the sandbox is using too much time instead of throwing an error, but you cannot yield in debug hooks
@@ -15,7 +15,7 @@ Improvements to documentation and code are welcome!
 - [Skyblock Zero's luacontrollers](https://codeberg.org/skyblock_zero/skyblock_zero/src/branch/master/mods/sbz_luacontroller)
 
 ## Can you trust this?
-Well, the worst thing that could happen is likely the server freezing or crashing due to a flaw. (Unless someone finds a vurnability with `setfenv` or JIT compilation if that is enabled)  
+Well, the worst thing that could happen is likely the server freezing or crashing due to a flaw. (Unless someone finds a vulnerability with `setfenv` or JIT compilation if that is enabled)  
 Not much different than mesecons luacontrollers i think.
 
 Known flaws:

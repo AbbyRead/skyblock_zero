@@ -75,7 +75,7 @@ end
 local form_highth = 0.8
 local form_width = 8
 
---Internel function should not be used outside of conf
+--Internal function should not be used outside of conf
 ---@param confspec sbz_realms.ConfDefinition[]
 ---@param conf_in sbz_realms.Conf? Stored values; converted in place.
 ---@return string? formspec Nil when there is nothing to show.

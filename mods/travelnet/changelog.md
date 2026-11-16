@@ -25,7 +25,7 @@
 					 Added buttons to move stations up or down in the list, independent on when they where added.
 					 Fixed undeclared globals.
 					 Changed deprecated functions set_look_yaw/pitch to current functions.
-22.07.17 - Fixed bug with locked travelnets being removed from the network due to not beeing recognized.
+22.07.17 - Fixed bug with locked travelnets being removed from the network due to not being recognized.
 30.08.16 - If the station the traveler just travelled to no longer exists, the player is sent back to the
 					 station where he/she came from.
 30.08.16 - Attaching a travelnet box to a non-existent network of another player is possible (requested by OldCoder).

@@ -1,4 +1,4 @@
--- btw "ms_used" means "miliseconds taken" in this codebase
+-- btw "ms_used" means "milliseconds taken" in this codebase
 
 --- pos/meta should be updated on move
 

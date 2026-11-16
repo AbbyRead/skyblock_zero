@@ -79,7 +79,7 @@ category("Environment and Sandboxing", function(it)
         )
     end)
 
-    it("Sandbox concatination is limited", function()
+    it("Sandbox concatenation is limited", function()
         run_and_expect(
             make_sandbox_with_basic_env([[
 			x = string.rep("a", 64000)
@@ -113,7 +113,7 @@ category("Environment and Sandboxing", function(it)
     end)
 
     it(
-        "string.find won't pattern match, and no pattern matching functions are avaliable in the basic environment",
+        "string.find won't pattern match, and no pattern matching functions are available in the basic environment",
         function()
             run_and_expect(
                 make_sandbox_with_basic_env("string.find('a', 'b', 1, false)"),

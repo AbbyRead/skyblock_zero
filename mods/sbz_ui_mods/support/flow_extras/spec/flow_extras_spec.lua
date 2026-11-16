@@ -99,7 +99,7 @@ describe("List", function()
                 flow_extras.List({ inventory_location = "a", list_name = "b", w = 1, h = 1 })
             )
         end)
-        it("can be overriden with a string", function()
+        it("can be overridden with a string", function()
             assert.same(
                 gui.Stack({
                     align_h = "center",
@@ -1059,7 +1059,7 @@ describe("tools", function()
                 values = { vbox = true, asdf = true, fdsa = true },
             }))
         end)
-        it("can search via differnt property other than type", function()
+        it("can search via different property other than type", function()
             assert.True(flow_extras.contains({
                 tree = {
                     gui.Nil({}),

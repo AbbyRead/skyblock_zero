@@ -12,7 +12,7 @@ core.register_on_mods_loaded(function()
 
     if travelnet.remove_priv == "travelnet_remove" then
         core.register_privilege("travelnet_remove", {
-            description = S("allows to dig travelnet boxes which belog to nets of other players"),
+            description = S("allows to dig travelnet boxes which belong to nets of other players"),
             give_to_singleplayer = false,
         })
     elseif not core.registered_privileges[travelnet.remove_priv] then

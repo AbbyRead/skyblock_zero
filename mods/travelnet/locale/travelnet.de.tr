@@ -86,6 +86,6 @@ There is something wrong with the configuration of this station.=Die Konfigurati
 [travelnet] migrating from json-file to mod-storage=[travelnet] Migrieren von json-file zu mod-storage
 [travelnet] migrating from serialize-file to mod-storage=[travelnet] Migrieren von serialize-file zu mod-storage
 allows to attach travelnet boxes to travelnets of other players=erlaubt es, Stationen zu den Reisenetzwerken anderer Spieler hinzuzufügen
-allows to dig travelnet boxes which belog to nets of other players=erlaubt es, die Reisenetz-Stationen anderer Spieler zu entfernen
+allows to dig travelnet boxes which belong to nets of other players=erlaubt es, die Reisenetz-Stationen anderer Spieler zu entfernen
 Travelnet-Box=Reisenetzbox
 Travelnet-Box (unconfigured)=Reisenetzbox (nicht konfiguriert)

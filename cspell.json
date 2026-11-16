@@ -8,5 +8,6 @@
             "addWords": true
         }
     ],
-    "dictionaries": ["project-words"]
+    "dictionaries": ["project-words"],
+    "ignorePaths": ["mods/modlib/web/html/entities.lua"]
 }

@@ -86,6 +86,6 @@ There is something wrong with the configuration of this station.=
 [travelnet] migrating from json-file to mod-storage=
 [travelnet] migrating from serialize-file to mod-storage=
 allows to attach travelnet boxes to travelnets of other players=
-allows to dig travelnet boxes which belog to nets of other players=
+allows to dig travelnet boxes which belong to nets of other players=
 Travelnet-Box=
 Travelnet-Box (unconfigured)=

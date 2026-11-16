@@ -16,7 +16,7 @@ local env = {}
 local env_config = {
     max_string_len = 64000, -- Should be good enough (mesecons luacontrollers have this set as the limit for string.rep)
 
-    -- 8 miliseconds, you can do more, you can do less
+    -- 8 milliseconds, you can do more, you can do less
     -- It will also send the message "timeout", you can change that as well to anything
     --
     -- you can also make your own limiting function if you wanted to
@@ -43,7 +43,7 @@ slua.env.add_luanti_utils(env, env_config) -- If you want luanti exclusive stuff
 -- EXAMPLE 1: core.set_node (don't actually put this in your sandbox like that)
 
 -- Assumptions:
---     - it can't take a significant amount of time (a function like "create_a_number_of_thingys(number)" where `number` is unlimited could take a significant amount of time)
+--     - it can't take a significant amount of time (a function like "create_a_number_of_thingies(number)" where `number` is unlimited could take a significant amount of time)
 --     - it doesn't take functions as an argument
 --     - It uses ("string"):some_function() syntax (it doesn't but imagine as if it did)
 --     - it may take a lot of time when spammed

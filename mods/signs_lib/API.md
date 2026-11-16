@@ -337,7 +337,7 @@ Supplying one or both of the following in the pole/post node's definition will c
 
     If supplied, this function will be run when the mod is looking for a normal vertical pole/post.  Useful if the target node's orientation and/or shape determine what sides a sign can attach to.  For example, [Pipeworks](https://forum.minetest.net/viewtopic.php?pid=27794) uses this to figure out if a sign can be attached to a tube or pipe, depending on the tube's/pipe's number of junctions, and on its orientation and that of the placed sign.
 
-    * `def`: the placed sign's node defintion
+    * `def`: the placed sign's node definition
     * `pole_pos`: the target node's position
     * `pole_node`: the target node itself
     * `pole_def`: its node definition
