@@ -439,8 +439,8 @@ local function build_lookup_slot(player)
             }),
 
             gui.Image {
-                w = 1.2,
-                h = 1.2,
+                w = 1,
+                h = 1,
                 align_h = "center",
                 align_v = "center",
                 texture_name = sbz_ui.get_slot_icon_texture(player, "sbz_lookup_slot_icon.png"),
@@ -482,7 +482,7 @@ sbz_ui.register_page("craft", {
 
             enable_craft_organize and pattern_toolbar(style) or nil,
 
-            gui.Container {
+            gui.VBox {
                 gui.HBox {
                     gui.VBox {
                         align_v = "end",
