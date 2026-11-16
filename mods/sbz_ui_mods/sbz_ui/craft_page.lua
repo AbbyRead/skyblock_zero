@@ -55,15 +55,8 @@ local function craft_craftall(player)
     temporary_inv:set_list("craft", craft_list)
 
     local count = 0
-    local blocked_by_stamina = false
 
     while true do
-        if stamina.get_saturation and stamina.get_saturation(player) <= craft_all_min_saturation then
-            sbz_ui.show_error(player, S("You are too hungry to use Craft All at this time."))
-            blocked_by_stamina = true
-            break
-        end
-
         local output, decrement =
             core.get_craft_result({ method = "normal", width = inventory_width, items = craft_list })
 
@@ -106,7 +99,7 @@ local function craft_craftall(player)
 
     if count > 0 then sbz_ui.play_click(player:get_player_name()) end
 
-    return blocked_by_stamina
+    return false
 end
 
 local function craft_organize(player, pattern_id)
