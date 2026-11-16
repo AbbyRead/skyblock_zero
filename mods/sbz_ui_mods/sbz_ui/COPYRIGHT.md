@@ -81,6 +81,8 @@ You may find each of these inside `textures/` or a subfolder thereof.
 
 `pencil.png` Copyright (C) 2026 AbbyRead. CC0. Hand-drawn.
 
+`sbz_go_home_icon.png`, `sbz_home_icon.png`, `sbz_set_home_icon.png` (3 files) Copyright (C) 2026 AbbyRead. CC0. Hand-drawn.
+
 `ui_craft_icon.png`, `ui_craftguide_icon.png`, `ui_reset_icon.png`, `ui_search_icon.png`, `ui_trash_icon.png` (5 files) Copyright (C) 2024 TheEt1234. CC BY-SA 4.0. Replace the original mod assets.
 
 `ui_dir_icon.png`, `ui_double_icon.png`, `ui_skip_icon.png` (3 files) Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
@@ -106,8 +108,6 @@ You may find each of these inside `textures/` or a subfolder thereof.
 `ui_moon_icon.png` By Gregory H. Revera. CC BY-SA 3.0. http://commons.wikimedia.org/wiki/File:FullMoon2010.jpg
 
 `ui_sun_icon.png` By Thomas Bresson. CC BY 3.0. http://commons.wikimedia.org/wiki/File:2012-10-13_15-29-35-sun.jpg
-
-`ui_gohome_icon.png`, `ui_home_icon.png`, `ui_sethome_icon.png` From Wikimedia Commons. GPL v2+. http://commons.wikimedia.org/wiki/File:Home_256x256.png
 
 `ui_craft_mapgen_ore.png` By Krock. CC BY-SA 4.0. Derived from "default_stone.png" (celeron55) and "default_tin_lump.png" (paramat).
 
