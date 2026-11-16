@@ -161,7 +161,7 @@ function sbz_luacs.send_event_to_sandbox(pos, event)
 
     if sandbox.getting_event then
         if event == nil then return true end
-        return sbz_luacs.activate_sandbox(sandbox, event) -- only place where an event is passsed
+        return sbz_luacs.activate_sandbox(sandbox, event) -- only place where an event is passed
     end
 
     if event ~= nil then

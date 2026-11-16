@@ -25,7 +25,7 @@ Hisham Muhammad.
 ### Fixes
 
 * Fixed array inheritance: an interface that inherits another interface
-  that inherits an array type can be used as that array type corectly
+  that inherits an array type can be used as that array type correctly
   (#1023)
 * Fixed inference of tuple table declarations mixing non-aggregate
   and aggregate types. (#1035)
@@ -428,7 +428,7 @@ Muhammad.
   Some of the fixes include:
   * `tl check` now reports if the input file does not exist.
   * Reporting location of the end of an `if` block correctly.
-  * No longer crash if a `require()` epression fails to resolve (#778).
+  * No longer crash if a `require()` expression fails to resolve (#778).
   * `tl types` now reports the types of variables in `for` loops.
   * Improved error message when calling functions with insufficient
     arguments.
@@ -444,7 +444,7 @@ Muhammad.
   * Localizing a record no longer makes the local a type (#759).
   * Bad assignments of record tables are reported (#752).
   * Nominal type alias declarations work as expected (#238).
-  * Nominals with generics can be resolved correcty (#777).
+  * Nominals with generics can be resolved correctly (#777).
   * Nested types are not closed too early (#775).
   * Not failing when resolving nested empty tables.
   * Exporting generics and type aliases from modules correctly
@@ -546,7 +546,7 @@ and Hisham Muhammad.
 
 ### Fixes
 
-* Acept record method declaration for nested records. (#648)
+* Accept record method declaration for nested records. (#648)
 * Do not consider an inner type to be a missing key when declaring
   a total table. (#647)
 * Change inference order in function calls to better match programmer
@@ -655,7 +655,7 @@ Pierre Chapuis, @lenscas, Stéphane Veyret, and Hisham Muhammad.
 * Fixed an error when exporting type aliases. (#586)
 * `__call` metamethods that are declared using a type alias
   now resolve correctly. (#605)
-* Generic return types are more consistenly checked,
+* Generic return types are more consistently checked,
   potentially reporting errors that went undetected before.
 * Fixed type variable name conflicts in record functions,
   ensuring nested uses of generic record functions using
@@ -976,7 +976,7 @@ into one of two categories:
   * if your variables are meant to be integers (indices in an array, counters,
     line-column coordinates, etc.), most likely your code will already be using
     them as `integer` because `local x = 0` now infers to `integer`.
-  * If you explictly declared it as `local x: number`,
+  * If you explicitly declared it as `local x: number`,
     just change it to `local x: integer`.
   * Your functions will often feature arguments and return types declared
     as `number` where they should now be `integer`,
@@ -1029,7 +1029,7 @@ into one of two categories:
 ### Fixes
 
 * Nested type alias now work as expected
-* Fix a crash when doing flow inference on inexistant variables (#409)
+* Fix a crash when doing flow inference on inexistent variables (#409)
 * Fix partial resolution of type arguments
 * Some fixes related to arrayrecords
   * Nested types now work correctly with arrayrecords
@@ -1050,7 +1050,7 @@ or function arguments where the types are known.
 
 There have been also various improvements in the API and tooling departments,
 all aiming to produce better development experience -- do keep an eye for
-exciting things thet are in the works in this area!
+exciting things that are in the works in this area!
 
 This release features commits by Patrick Desaulniers, Corey Williamson, and
 Hisham Muhammad.

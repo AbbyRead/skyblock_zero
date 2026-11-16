@@ -16,7 +16,7 @@ Without any other add-ons, this mod upgrades only the default wooden and steel s
 
 ## Text formatting
 
-In general, text is rendered exactly as-written, left-to-right, top to bottom, without any translations or modifications. The standard fonts support 7-bit ASCII as well as Cyrllic.
+In general, text is rendered exactly as-written, left-to-right, top to bottom, without any translations or modifications. The standard fonts support 7-bit ASCII as well as Cyrillic.
 
 That said, there are some basic text formatting options:
 
@@ -28,7 +28,7 @@ That said, there are some basic text formatting options:
 
   Writing "\^" followed by a letter "a" through "h" will produce double-wide versions of these arrows, in the same order. These wide arrows occupy 0x89 to 0x91 in the character set.
 
-  To write a "\^" on a sign, wirte "#\^"
+  To write a "\^" on a sign, write "#\^"
 
 - A color may be specified in the sign text by using "\#" followed by a single hexadcimal digit (0-9 or a-f). These colors come from the standard Linux/IRC/CGA color set, and are shown in the sign's formspec. Any color change will remain in effect until changed again, or until the next line break. Any number of color changes in any arbitrary arrangement is allowed.
 

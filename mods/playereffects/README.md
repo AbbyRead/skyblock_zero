@@ -21,7 +21,7 @@ This is an framework for assigning temporary status effects to players. This mod
 
 ## Information for players
 
-This mod alone is not aimed directly at players. Briefly, the point of this mod is to help other mods to implement temporary status effects for players in a clean and consistant way. Here is the information which may be relevant to you: Your current status effects are shown on the HUD on the right side, along with a timer which shows the time until the effect gets disabled. It is possible for the server to disable this feature entirely. Some status effects may also be hidden and are never exposed to the HUD.
+This mod alone is not aimed directly at players. Briefly, the point of this mod is to help other mods to implement temporary status effects for players in a clean and consistent way. Here is the information which may be relevant to you: Your current status effects are shown on the HUD on the right side, along with a timer which shows the time until the effect gets disabled. It is possible for the server to disable this feature entirely. Some status effects may also be hidden and are never exposed to the HUD.
 
 You only have to install this mod iff you have a mod which implements Player Effects.
 
@@ -39,7 +39,7 @@ Player Effects can be configured. Just edit the file `settings.lua`. You find ev
 
 ## Information for modders
 
-This is a framework for other mods to depend on. It provides means to define, apply and remove temporary status effects to players in a (hopefully) unobstrusive way. A status effect is an effect for a player which changes some property of the player. This property can be practically everything. Currently, the framework supports one kind of effect, which I call "exclusive effects". For each property (speed, gravity, whatver), there can be only one effect in place at the same time. Here are some examples for possible status effects:
+This is a framework for other mods to depend on. It provides means to define, apply and remove temporary status effects to players in a (hopefully) unobtrusive way. A status effect is an effect for a player which changes some property of the player. This property can be practically everything. Currently, the framework supports one kind of effect, which I call "exclusive effects". For each property (speed, gravity, whatver), there can be only one effect in place at the same time. Here are some examples for possible status effects:
 
 - high walking speed (`speed` property)
 - high jump height (`jump` property)
@@ -244,7 +244,7 @@ Returns `true` iff the provided player has an effect of the specified effect typ
 
 ##### Parameters
 
-- `playername`: Name of the player to check the existance of the effect type for
+- `playername`: Name of the player to check the existence of the effect type for
 - `effect_type_id`: Identifier of the effect type.
 
 ## Examples

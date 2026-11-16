@@ -1,4 +1,4 @@
---- Aproach:
+--- Approach:
 --- 1) Item tries to go to the target direction (junction algo)
 --- 2) Once there, try seeing if it can insert to it
 ---     - If yes, great

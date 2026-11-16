@@ -615,7 +615,7 @@ Values of `shadow_filters`: the shadow filtering quality (soft shadow method).
 ]]
 ---@field shadow_filters LuantiSettings.enums.shadow_filters?
 --[[
-#    Enable colored shadows for transculent nodes.
+#    Enable colored shadows for translucent nodes.
 #    This is expensive.
 #
 #    Requires: enable_dynamic_shadows, opengl

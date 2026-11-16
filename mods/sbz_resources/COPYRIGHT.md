@@ -248,7 +248,7 @@ You should have received a copy of the GNU General Public License along with thi
 
 `textures/simple_logic_circuit.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/simple_procesor.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`textures/simple_processor.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/stable_strange_blob.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 

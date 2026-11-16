@@ -90,7 +90,7 @@ local function apply_matrix_transform(buffer, matrix, x1, y1, x2, y2, origin_x, 
 end
 
 -- https://www.youtube.com/watch?v=KuXjwB4LzSA
--- (didnt use any code from it, just used it to understand the concept)
+-- (didn't use any code from it, just used it to understand the concept)
 local function apply_convolution_matrix(buffer, matrix, x1, y1, x2, y2)
     local matrix_size = #matrix
     local xsize = buffer.xsize

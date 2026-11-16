@@ -206,5 +206,5 @@ end
 
 -- Prevent any further modifications to the gui table
 function gui_mt.__newindex()
-    error("Cannot modifiy gui table")
+    error("Cannot modify gui table")
 end

@@ -32,8 +32,8 @@ Skyblock: Zero licenses for code is per-mod instead of per-file in order to simp
 If it is the first time you modified a mod, that usually means your name has yet to appear in the *Source Code* section of `COPYRIGHT.md`. Please fix that following the contributor's copyright notice format discussed earlier (the other contributors' copyright notices should help hint you too).
 
 You don't need to study all licenses, just the ones you're working with directly. Extra resources on specific source code licenses:
-- [GPL family of licenses](https://www.fsf.org/licensing/education/) (including LGPL) are discusssed in-depth by its steward, the Free Software Foundation. These licenses are popular within the Luanti community, so it's beneficial to take the time studying a bit on this.
-- [MIT license aka MIT/Expat license](https://en.wikipedia.org/wiki/MIT_License) is also a popular permissive license within the Luanti comunity. Unlike the GPL family, this is a [permissive license](https://en.wikipedia.org/wiki/Permissive_software_license).
+- [GPL family of licenses](https://www.fsf.org/licensing/education/) (including LGPL) are discussed in-depth by its steward, the Free Software Foundation. These licenses are popular within the Luanti community, so it's beneficial to take the time studying a bit on this.
+- [MIT license aka MIT/Expat license](https://en.wikipedia.org/wiki/MIT_License) is also a popular permissive license within the Luanti community. Unlike the GPL family, this is a [permissive license](https://en.wikipedia.org/wiki/Permissive_software_license).
 
 Some licenses require you to add a copyright notice on files modified from the original mod. Currently, this is required by the LGPL-2.0, LGPL-2.1, GPL-2.0 and Apache-2.0 licenses. In such cases, you will be attributing people like so:
 

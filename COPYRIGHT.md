@@ -6,7 +6,7 @@ Generally, source code of original Skyblock: Zero mods are licensed under GPL-3.
 
 Images, sounds and 3D models collectively referred to as *assets* or *media* introduced for Skyblock: Zero are licensed under a Creative Commons license (defaulting to CC BY-SA 4.0) or the same license of the original work. The most restrictive media license is CC BY-SA 4.0 and CC BY-SA 3.0. Forked/Modified third party mods usually have some assets replaced or removed from the original mod hence those assets are detached completely from the original mod's licensing.
 
-"Technical changes" refer to *strictly functional, non-transformative De Minimis changes* as opposed to transformative changes that would be *eligible* for copyright. Examples includes minor text reformatting, typo fixes, indentation changes, size optimizations, file format transcoding, near lossless transformations, and metadata stripping. These changes are not mentioned, implying that technical changes occured.
+"Technical changes" refer to *strictly functional, non-transformative De Minimis changes* as opposed to transformative changes that would be *eligible* for copyright. Examples includes minor text reformatting, typo fixes, indentation changes, size optimizations, file format transcoding, near lossless transformations, and metadata stripping. These changes are not mentioned, implying that technical changes occurred.
 
 In each both original mods and forked third party mods, there is a `COPYRIGHT.md` file containing more detailed copyright information.
 

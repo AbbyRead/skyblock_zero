@@ -3,7 +3,7 @@
 --- You must not add any new non-optional parameters
 --- i mean thats not part of the license, its just, i'd rather you not, or it will be a real pain in the butt to update?
 ---@class stube.RoutingState: table
----@field items table Routing nodes can store tubes hovewer they like
+---@field items table Routing nodes can store tubes however they like
 ---@field updated_at number Not really used, as routing blocks can't update outside of their trigger
 ---@field to_remove? boolean
 

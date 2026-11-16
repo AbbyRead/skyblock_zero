@@ -2,7 +2,7 @@
 --   further travelnets can only be installed by the owner or by people with the travelnet_attach priv
 --   digging of such a travelnet is limited to the owner and to people with the
 --   travelnet_remove priv (useful for admins to clean up)
--- (this can be overrided in config.lua)
+-- (this can be overridden in config.lua)
 -- Author: Sokomine
 
 local S = core.get_translator("travelnet")

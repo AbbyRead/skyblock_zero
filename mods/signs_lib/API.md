@@ -10,7 +10,7 @@ In this text, common terms such as `pos`, `node`, or `placer`/`digger` will not 
 
   The supplied node name will be prepended with ":", so that any mod can register signs under any other mod's namespace, if desired.
 
-  Many items have default settings applied when omitted, most of which would produce something equivalent to "default:sign_wall_wood" if enough other node defintion settings were to be included.
+  Many items have default settings applied when omitted, most of which would produce something equivalent to "default:sign_wall_wood" if enough other node definition settings were to be included.
 
   * `drawtype = "string"`
 

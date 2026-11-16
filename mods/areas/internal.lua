@@ -89,7 +89,7 @@ function areas:populateStore()
     self.store_ids = store_ids
 end
 
--- Guarentees returning an unused index in areas.areas
+-- Guarantees returning an unused index in areas.areas
 local index_cache = 0
 local function findFirstUnusedIndex()
     local t = areas.areas

@@ -11,7 +11,7 @@
   - [ ] A pagnator widget for use with `Navabble`
   - [ ] Custom message text supported (with translation as well, ofc)
 - [ ] Reactive Boxes
-  - [ ] reacts to width of client, if availiable.
+  - [ ] reacts to width of client, if available.
   - [ ] behave like breakpoints from the CSS library Bootstrap
 - [ ] Each type of for loop as a map-like function
 - [ ] `{Widget,table}[][] -> WidgetArgs[]`

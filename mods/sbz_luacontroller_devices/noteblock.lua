@@ -1,4 +1,4 @@
--- This time i wrote it myself, did not look at digistuff imlementation
+-- This time i wrote it myself, did not look at digistuff implementation
 -- I assume the only thing that was in digistuff was the on_logic_send, so that part i re-implemented
 
 -- Position is intentionally not allowed to be set, to encourage building multiple note blocks

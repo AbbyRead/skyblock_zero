@@ -36,7 +36,7 @@ msgid "That node is not a luacontroller."
 msgstr ""
 
 #: mods/sbz_luacontroller/link_tool.lua:77
-msgid "Luacontroller succesfully linked to the linking tool!"
+msgid "Luacontroller successfully linked to the linking tool!"
 msgstr ""
 
 #: mods/sbz_luacontroller/link_tool.lua:97

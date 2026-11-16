@@ -174,7 +174,7 @@ If your mod used the old paradigm where you craft a neutral-colored item, place 
 
 * Remove all crafting recipes for all colored versions of that node, keeping only the one that makes the "neutral" one.
 
-* Add the above recipes helper call (which replaces those delted recipes)
+* Add the above recipes helper call (which replaces those deleted recipes)
 
 * If your colored node is based on someone else's neutral node, for example if you made a mod that creates multiple colors of minetest_game's default clay, you may find it best to create a single "stand-in" node that's identical to the neutral node, but named for your mod, hidden from the creative inventory, and which has a properly-prepared grayscale texture image in addition to the above keys.  Use `core.override_item()` to add the `palette` and `airbrush_replacement_node` keys, and the `ud_param2_colorable` group, to that "someone else's" node.  Then use that node and your custom, hidden node in the craft helper call.
 

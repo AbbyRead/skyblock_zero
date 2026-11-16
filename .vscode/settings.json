@@ -14,14 +14,17 @@
     "cSpell.ignoreWords": [
         "anitmatter"
     ],
+    "cSpell.allowCompoundWords": true,
     "cSpell.words": [
         "basexp",
         "colorizehsl",
+        "completionist",
         "framecount",
         "hardlight",
         "hudbar",
         "invcube",
         "invcubeside",
+        "kpoppel",
         "lpha",
         "luac",
         "luacomm",
@@ -31,6 +34,7 @@
         "pagecols",
         "pagerows",
         "popchar",
+        "regen",
         "Storinators",
         "subtexp",
         "subtrie",

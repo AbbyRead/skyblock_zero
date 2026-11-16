@@ -812,7 +812,7 @@ end
 function signs_lib.update_sign(pos, fields)
     local meta = core.get_meta(pos)
 
-    -- legacy udpate
+    -- legacy update
     if meta:get_string("formspec") ~= "" then meta:set_string("formspec", "") end
 
     local text = fields and fields.text or meta:get_string("text")

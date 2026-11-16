@@ -82,7 +82,7 @@ local function try_to_link_to_tool(stack, pos, placer)
     if not ndef.can_sensor_link then return sbz_api.displayDialogLine(name, S("Can't link with that.")) end
     -- ok yeah it can link
     meta:set_string("linked", core.serialize(pos))
-    core.chat_send_player(name, S("Succesfully linked to the sensor."))
+    core.chat_send_player(name, S("Successfully linked to the sensor."))
     happy_particles(pos)
 end
 

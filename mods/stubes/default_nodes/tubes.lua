@@ -62,5 +62,5 @@ stube.register_tube("stubes:very_fast_tube", {
     get_next_pos_and_node = stube.default_get_next_pos_and_node,
 })
 
--- Excercise for the viewer: You can make your own TRULY FAST TUBE
+-- Exercise for the viewer: You can make your own TRULY FAST TUBE
 -- Copy the definition for very_fast_tube, change the speed to zero, and change the name

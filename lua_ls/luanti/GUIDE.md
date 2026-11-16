@@ -111,7 +111,7 @@ Dependencies matter for annotations. If code is annotated, you'll have to fetch 
 
 There are two approaches to dependency depending on what you're developing:
 
-- Game developers should just include their dependencies inside their game (preferrably through git submodules or a dependency manager).
+- Game developers should just include their dependencies inside their game (preferably through git submodules or a dependency manager).
 
 - Mod developers... a good solution has yet to exist. You would have to manually fetch all of your dependencies for development. It gets complicated when trying to support many games...
 

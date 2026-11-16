@@ -103,7 +103,7 @@ describe("long comment", function()
         })
     )
 
-    it("preseves long comments in tokens", function()
+    it("preserves long comments in tokens", function()
         local syntax_errors = {}
         local tokens = tl.lex(dedent([[
          --[==[

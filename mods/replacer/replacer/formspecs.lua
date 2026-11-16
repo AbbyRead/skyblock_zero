@@ -224,7 +224,7 @@ function replacer.show_mode_formspec(player, mode)
     if 4 > version then
         formspec = r.get_form_modes_default(mode)
     else
-        -- version 4 allows us to use proper dropdowns and other gimmics
+        -- version 4 allows us to use proper dropdowns and other gimmicks
         formspec = r.get_form_modes_4(player, mode)
     end
     -- show the formspec to player

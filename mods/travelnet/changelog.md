@@ -14,7 +14,7 @@
 24.12.17 - Added support for localization through intllib.
 					 Added localization for German (de).
 					 Door opening/closing can now handle more general doors.
-17.07.17 - Added more detailled licence information.
+17.07.17 - Added more detailed license information.
 					 TNT and DungeonMasters ought to leave travelnets and elevators untouched now.
 					 Added function to register elevator doors.
 					 Added elevator doors made out of tin ingots.
@@ -25,12 +25,12 @@
 					 Added buttons to move stations up or down in the list, independent on when they where added.
 					 Fixed undeclared globals.
 					 Changed deprecated functions set_look_yaw/pitch to current functions.
-22.07.17 - Fixed bug with locked travelnets beeing removed from the network due to not beeing recognized.
-30.08.16 - If the station the traveller just travelled to no longer exists, the player is sent back to the
+22.07.17 - Fixed bug with locked travelnets being removed from the network due to not beeing recognized.
+30.08.16 - If the station the traveler just travelled to no longer exists, the player is sent back to the
 					 station where he/she came from.
-30.08.16 - Attaching a travelnet box to a non-existant network of another player is possible (requested by OldCoder).
+30.08.16 - Attaching a travelnet box to a non-existent network of another player is possible (requested by OldCoder).
 					 Still requires the travelnet_attach-priv.
-05.10.14 - Added an optional abm so that the travelnet network can heal itshelf in case of loss of the savefile.
+05.10.14 - Added an optional abm so that the travelnet network can heal itself in case of loss of the savefile.
 					 If you want to use this, set
 								 travelnet.enable_abm = true
 					 in config.lua and edit the interval in the abm to suit your needs.
@@ -45,7 +45,7 @@
 				 - removed nodes that are not intended for manual use from creative inventory
 				 - improved naming of station levels for the elevator
 21.06.13 - elevator stations are sorted by height instead of date of creation as is the case with travelnet boxes
-				 - elevator stations are named automaticly
+				 - elevator stations are named automatically
 20.06.13 - doors can be opened and closed from inside the travelnet box/elevator
 				 - the elevator can only move vertically; the network name is defined by its x and z coordinate
 13.06.13 - bugfix
@@ -59,7 +59,7 @@
 				 - beam effect is disabled by default
 20.03.13 - added inventory image provided by VanessaE
 				 - fixed bug that made it impossible to remove stations from the net
-				 - if the station a player beamed to no longer exists, the station will be removed automaticly
+				 - if the station a player beamed to no longer exists, the station will be removed automatically
 				 - with the travelnet_attach priv, you can now attach your box to the nets of other players
 				 - in newer versions of Minetest, the players yaw is set so that he/she looks out of the receiving box
 				 - target list is now centered if there are less than 9 targets

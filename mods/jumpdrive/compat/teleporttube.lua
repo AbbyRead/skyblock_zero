@@ -5,7 +5,7 @@ end
 
 local is_compatible = pipeworks.tptube and pipeworks.tptube.remove_tube
 if not is_compatible then
-    core.log("warning", "[jumpdrive] tp-tube api not comptible, consider upgrading the pipeworks mod")
+    core.log("warning", "[jumpdrive] tp-tube api not compatible, consider upgrading the pipeworks mod")
 end
 
 function jumpdrive.teleporttube_compat(from, to)

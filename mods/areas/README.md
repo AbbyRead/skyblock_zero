@@ -62,7 +62,7 @@ For example: `/add_owner 123 BobTheBuilder Diamond lighthouse`
 
 - `/list_areas` -- Lists all of the areas that you own, or all areas if you have the `areas` privilege.
 
-- `/find_areas <Regex>` -- Finds areas using a Lua regular expresion. For example, to find castles:
+- `/find_areas <Regex>` -- Finds areas using a Lua regular expression. For example, to find castles:
 
       /find_areas [Cc]astle
 

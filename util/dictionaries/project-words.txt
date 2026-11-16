@@ -98,6 +98,7 @@ explody
 exptime
 extrex
 Extrosim
+f3mboy
 facedir
 fakelib
 fakeplayer

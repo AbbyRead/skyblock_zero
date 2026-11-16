@@ -24,7 +24,7 @@ describe("assignment to multiple variables", function()
     )
 
     it(
-        "reports unsufficient rvalues as an error, simple",
+        "reports insufficient rvalues as an error, simple",
         util.check_type_error(
             [[
       local a, b = 1, 2

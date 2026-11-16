@@ -30,7 +30,7 @@ Path separator
 DIR_DELIM = nil
 
 --[[
-Luanti provids the bitop library. Avoid using this unless you really need bit
+Luanti provides the bitop library. Avoid using this unless you really need bit
 manipulation as it's not faster than JIT traced arithmetic operations.
 
 * @see [luanti/doc/lua_api.md >> Bit Library](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#bit-library)

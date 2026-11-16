@@ -176,7 +176,7 @@ describe("List", function()
             end)
         end)
     end)
-    it("works with two demensions", function()
+    it("works with two dimensions", function()
         assert.same(
             gui.Stack({
                 align_h = "center",
@@ -924,7 +924,7 @@ describe("tools", function()
             })
             assert.equal(label, flow_extras.search({ tree = tree, value = "label" })())
         end)
-        it("can search via differnt property instead of type", function()
+        it("can search via different property instead of type", function()
             local tree = {
                 gui.Nil({}),
                 gui.Box({ color = "green" }),

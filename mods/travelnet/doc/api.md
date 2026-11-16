@@ -8,14 +8,14 @@ Returns the per-player travelnet data, for example:
 -- auto-create a new entry if it not exists
 local travelnets = travelnet.get_travelnets(playername, true)
 
--- return the exsiting data, nil if no entry found
+-- return the existing data, nil if no entry found
 local travelnets = travelnet.get_travelnets(playername)
 ```
 
 ## travelnet.set_travelnets(playername, travelnets)
 
 Sets and saves the updated travelnet data for the player
-**NOTE**: this function also perists changes
+**NOTE**: this function also persists changes
 
 ```lua
 -- retrieve the player-data

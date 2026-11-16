@@ -3,7 +3,7 @@
 - (NYI) `.emmyrc.json` is the default EmmyLua project configuration. You're expected to override it with your editor's personal project configuration.
 - `config.json` is the addon configuration file. The `"settings"` portion should be minimal to encourage the developer to decide their own language server configurations.
 - `GUIDE.md` is the guide for users.
-- `MAINTAINENCE.md` is the guide for maintaining this project. Please read it if you would like to contribute.
+- `MAINTENANCE.md` is the guide for maintaining this project. Please read it if you would like to contribute.
 - `library/` has definition files related to engine API. There is a short description at the top of each file. The contents are arranged following `lua_api.md`
   - `library/classes/` has definition files related to classes.
   - `library/core/` has definition files related to the `core` namespace.

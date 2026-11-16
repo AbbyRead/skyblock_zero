@@ -590,7 +590,7 @@ msgid "Can't link with that."
 msgstr ""
 
 #: mods/sbz_power/sensors/sensor_linker.lua:86
-msgid "Succesfully linked to the sensor."
+msgid "Successfully linked to the sensor."
 msgstr ""
 
 #: mods/sbz_power/sensors/sensor_linker.lua:91

@@ -106,7 +106,7 @@ local response = luacomm_await_response(links.fleet).msg
 ```lua
 luacomm_send(links.fleet, {command = "jump"})
 local response = luacomm_await_response(links.fleet).msg
--- figuring out what the response will be is an excercise for the viewer
+-- figuring out what the response will be is an exercise for the viewer
 ```
 
 

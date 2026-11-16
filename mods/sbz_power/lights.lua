@@ -54,7 +54,7 @@ local size = {
 }
 -- so 12x12x12 cube around the thing
 
-local c_funny_air = core.get_content_id("sbz_power:funny_air") -- we goin low level! (i havent used this function since mapgen...)
+local c_funny_air = core.get_content_id("sbz_power:funny_air") -- we going low level! (i havent used this function since mapgen...)
 local c_air = core.get_content_id("air")
 local data = {}
 local function illuminate(pos)

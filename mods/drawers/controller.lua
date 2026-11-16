@@ -178,7 +178,7 @@ local function controller_get_drawer_index(pos, itemstring)
 end
 
 local function controller_insert_to_drawers(pos, stack)
-    -- Inizialize metadata
+    -- Initialize metadata
     local meta = core.get_meta(pos)
     local inv = meta:get_inventory()
 

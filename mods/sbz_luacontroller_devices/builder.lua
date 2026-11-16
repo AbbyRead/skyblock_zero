@@ -56,7 +56,7 @@ local function set_node_rotation(pos, rotation)
     return true
 end
 
--- Not nessecarily building
+-- Not necessarily building
 local function place(pos, player, inv, index, dir)
     local item = inv:get_stack("main", index)
     local item_def = item:get_definition()

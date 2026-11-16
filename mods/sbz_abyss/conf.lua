@@ -47,7 +47,7 @@ function sbz_realms.get_conf(pos)
     return conf
 end
 
---Internel function should not be used outside of conf
+--Internal function should not be used outside of conf
 ---Convert a formspec string back to the entry's type; unconvertible values are returned unchanged.
 ---@param type_wanted sbz_realms.ConfType
 ---@param value any

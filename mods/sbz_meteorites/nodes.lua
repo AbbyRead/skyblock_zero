@@ -136,7 +136,7 @@ do -- Neutronium/Anti-Neutronium swap recipes scope
     })
 end
 
--- clean meteorite stuff that isnt used
+-- clean meteorite stuff that isn't used
 local meteorite_nodes = {
     "sbz_meteorites:meteoric_matter",
     "sbz_meteorites:meteoric_antimatter",

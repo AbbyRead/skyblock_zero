@@ -41,7 +41,7 @@ for _, realm_type in ipairs({ "sbz_abyss_mines", "sbz_abyss_parkour" }) do
     sbz_realms.loot_tables[realm_type] = super_jetpack_loot
 end
 
---due to reasons the realm_type e.g. "sbz_abyss_factory" the seprator between the two has to be _
+--due to reasons the realm_type e.g. "sbz_abyss_factory" the separator between the two has to be _
 --so if you mod is foo and the realm_type is bar you would get foo_bar
 local factory_types = {
     { name = "sbz_abyss_factory", size = vector.new(32, 32, 32) },

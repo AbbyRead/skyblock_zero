@@ -14,7 +14,7 @@ All of this is handled by the `slua` sandboxing library.
 # ??? why do you need that
 Limiting lua code in luanti using debug hooks is not sufficient and this seems to be the only alternative
 
-## String concatination
+## String concatenation
 In luaJIT at least, there is no way to change the behavior of string concatination. String concatination can create a lot of lag in a very small amount of instructions. This is an issue for things that use debug hooks to limit sandboxed code.
 
 If a debug hook limits code by the time taken, instead of the instructions, it will be very inconsistent and it will result in an unreliable experience for the user.

@@ -18,7 +18,7 @@ sbz_realms.register_trigger("sbz_abyss:teleporter", "on_enter_node", "teleport",
     local other_conf = sbz_realms.get_conf(other[1])
     if not other_conf then return end
     local other_org
-    -- determin if the player needs to get redirected
+    -- determine if the player needs to get redirected
     local r = math.rad(0)
     if actions.conf.x ~= other_conf.x or actions.conf.n ~= other_conf.n then
         if actions.conf.x == other_conf.x and actions.conf.n ~= other_conf.n then

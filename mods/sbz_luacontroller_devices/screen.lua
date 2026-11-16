@@ -1,7 +1,7 @@
 -- Copied some original digiscreen code by cheapie, at https://cheapiesystems.com/git/digiscreen/tree/init.lua
 -- that is licensed under the "Unlicense" (so public domain?) at the time of this writing
 
--- Colors are in byte string because they get concatinated
+-- Colors are in byte string because they get concatenated
 -- Yes, core.serialize makes the data 2x longer
 
 local S = core.get_translator("sbz_luacontroller_devices")

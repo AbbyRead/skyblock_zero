@@ -84,7 +84,7 @@ When Place-button is pressed, Rotation Mode does not make much sense as mostly a
 - /replacer (audio | chat) (1 | 0) toggles chat messages for advanced users. Also allows muting sounds. This command also accepts variants of "on"/"off" words in several languages.
 - /place_all [dry-run][ move_player][ no_support_node][ [`<include pattern1>`] ... [ `<include patternN>`]] This is only available to players with **priv** priv and only in development mode. [Read the comments in (test.lua)](test.lua)
 
-# Privelages
+# Privileges
 
 **creative** priv allows setting to more node-types and **give** priv allows to set to any. They both unlock modes even for basic replacer and allow using without charge constrain.
 
@@ -106,7 +106,7 @@ Crafting:
 
 Punch (dig/use on) any node or entity you want to know more about.
 
-Right-click (place) on any node to get information of the adjacent node. The node that would be placed if you were weilding something placeable.
+Right-click (place) on any node to get information of the adjacent node. The node that would be placed if you were wielding something placeable.
 
 This is useful to inspect a node that is otherwise unclickable. E.g. airlight or activated stealthnodes.
 

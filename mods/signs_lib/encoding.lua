@@ -274,7 +274,7 @@ function signs_lib.Utf8ToAnsi(s)
                 scope = scope[b]
                 if "string" == type(scope) then
                     r, scope = r .. scope, nil
-                    j = -1 -- supress general UTF-8 parser
+                    j = -1 -- suppress general UTF-8 parser
                 end
             else
                 scope = nil
@@ -284,7 +284,7 @@ function signs_lib.Utf8ToAnsi(s)
         end
 
         -- general UTF-8 parser
-        if j == -1 then -- supressed by legacy parser
+        if j == -1 then -- suppressed by legacy parser
             j = nil
         elseif b < 0x80 then
             if j then

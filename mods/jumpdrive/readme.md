@@ -120,7 +120,7 @@ Settings in minetest.conf:
 
 ## Preflight check
 
-The preflight check can be overriden to execute additional checks:
+The preflight check can be overridden to execute additional checks:
 
 ```lua
 jumpdrive.preflight_check = function(source, destination, radius, player)

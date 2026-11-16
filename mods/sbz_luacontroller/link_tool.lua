@@ -74,7 +74,7 @@ local function link_tool_to_luac(stack, pos, placer)
     end
 
     meta:set_string("linked", vector.to_string(pos))
-    core.chat_send_player(name, S("Luacontroller succesfully linked to the linking tool!"))
+    core.chat_send_player(name, S("Luacontroller successfully linked to the linking tool!"))
 
     core.add_particlespawner({
         amount = 1000,

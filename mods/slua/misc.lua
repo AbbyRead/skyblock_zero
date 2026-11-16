@@ -67,7 +67,7 @@ end
 --- Makes it so that for function `f`, running `("some string"):some_function()` will make `some_function` point to the one in the global environment, not in the sandboxed environment
 --- So that in the sandbox, you can't do `function string.some_function` to potentially, intentionally, create vurnabilities
 ---
---- Hovewer, it is not worth doing this for every simple function
+--- However, it is not worth doing this for every simple function
 ---@param f function
 ---@return function
 function slua.escape_string_sandbox(f)

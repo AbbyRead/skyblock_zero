@@ -1,6 +1,6 @@
 # slua
 
-A library to help in sandboxing lua, by transpiling the source code (no this is not a joke) (yes, this is likely neccessary).  
+A library to help in sandboxing lua, by transpiling the source code (no this is not a joke) (yes, this is likely necessary).  
 See [docs/guide.md](docs/guide.md) to get started.
 
 Improvements to documentation and code are welcome!

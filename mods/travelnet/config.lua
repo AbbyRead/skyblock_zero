@@ -21,7 +21,7 @@ travelnet.doors_enabled = false --core.settings:get_bool("travelnet.doors_enable
 -- starts an abm which re-adds travelnet stations to networks in case the savefile got lost
 travelnet.abm_enabled = core.settings:get_bool("travelnet.abm_enabled", false)
 
--- change these if you want other receipes for travelnet or elevator
+-- change these if you want other recipes for travelnet or elevator
 travelnet.travelnet_recipe = {
     { "sbz_resources:phlogiston_circuit", "sbz_resources:phlogiston_circuit", "sbz_resources:phlogiston_circuit" },
     { "sbz_resources:warp_crystal", "sbz_resources:warp_crystal", "sbz_resources:warp_crystal" },
@@ -85,9 +85,9 @@ travelnet.allow_dig = function(player_name, owner_name, network_name, pos)
 end
 
 -- if this function returns false, then player player_name will not be allowed to use
--- the travelnet station_name_start on networ network_name owned by owner_name to travel to
+-- the travelnet station_name_start on network network_name owned by owner_name to travel to
 -- the station station_name_target on the same network;
--- if this function returns true, the player will be transfered to the target station;
+-- if this function returns true, the player will be transferred to the target station;
 -- you can use this code to i.e. charge the player money for the transfer or to limit
 -- usage of stations to players in the same fraction on PvP servers
 ---@param player_name string

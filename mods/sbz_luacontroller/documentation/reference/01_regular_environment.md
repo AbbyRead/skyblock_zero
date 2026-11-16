@@ -23,7 +23,7 @@ This environment is created by the `slua` mod.
 `dump2` - luanti addition, almost unchanged
 
 ## `string`
-All the functions that pattern match aren't avaliable, because limiting pattern matching is impossible.
+All the functions that pattern match aren't available, because limiting pattern matching is impossible.
 `string.byte` - unchanged
 `string.char` - unchanged
 `string.find` - it must be plain
@@ -83,4 +83,4 @@ See luanti documentation to learn more about vectors.
 
 
 
-"almost unchanged" means that it has been changed but the change is not noticable to the user
+"almost unchanged" means that it has been changed but the change is not noticeable to the user

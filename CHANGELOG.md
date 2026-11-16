@@ -165,7 +165,7 @@
 - **Fixed Refined Firmament recipe** (@ComaBerenices) in #4
 - **Changed explosion destruction calculation style** (@JaneJuice) in #5
 - **Fixed a potential bug with charged fields** (@frogTheSecond) in #6
-- **Fixed or improved various sound effect imlementations** (@lazy-orb-weaver, @AbbyRead) in [#17, #30]
+- **Fixed or improved various sound effect implementations** (@lazy-orb-weaver, @AbbyRead) in [#17, #30]
 - **Implemented semi-dynamic placement of damage/breath/stamina bars** (@AbbyRead) in #20
 - **Fixed jetpack icon misrepresenting state on re-join** (@lazy-orb-weaver) in #31
 - **Fixed BGM volume slider initialization** (@AbbyRead) in #32
@@ -194,7 +194,7 @@
 # Release 42
 
 - Added a setting that toggles the welcome message
-- Seperated submodule contributions from sbz contributions in credits, so that people that have nothing to do with sbz don't get confused
+- Separated submodule contributions from sbz contributions in credits, so that people that have nothing to do with sbz don't get confused
 - Added wormholes
 - Fix crash with questbooks in node breakers
 - Stubes (still hidden):
@@ -301,7 +301,7 @@
 - made fluid pipe look better
 - added instatubes
 - Added blast furnace
-- Made switching station lag not show fractions of miliseconds
+- Made switching station lag not show fractions of milliseconds
 - Optimized switching stations
 - Optimized super powered lamps
 - Optimized reactors
@@ -440,7 +440,7 @@
 # Release 9
 
 - New questline "Decorator"
-- Moved "Emitter Immitators" to the Decorator questline
+- Moved "Emitter Imitators" to the Decorator questline
 - New quest: "Photon Lamps" in Decorator Questline
 - Added Photon Lamps
 - Fixed a bug reported by @theidealist (ty)
@@ -468,7 +468,7 @@
 
 # Release 6
 
-- 'Emitter Immitator' now gives off twice as much light
+- 'Emitter Imitator' now gives off twice as much light
 - Introduced the Quest Book instead of the Guide (which has been removed)
 - Ported 7 Quests over from the old quest system
 - Added 6 new quests covering most of the current gameplay
@@ -503,7 +503,7 @@
 - Added Advanced Matter Extractor
 - Made Emitters display a message when clicked
 - Added "Advanced Extractors" Optional Quest / Achievement
-- Fixed Infite Energy, see: <https://content.minetest.net/threads/8584/>
+- Fixed Infinite Energy, see: <https://content.minetest.net/threads/8584/>
 - Added Simple Charge Generator
 - Added Emitter Immitator
 

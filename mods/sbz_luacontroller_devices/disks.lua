@@ -1,6 +1,6 @@
 -- small size because its item meta and item meta always gets transmitted to the client so we want to make sure that its small, sorry
 -- if you solve this problem you are free to make it bigger ^w^
--- (no you cannot compress it, item meta doesnt support compression, more specifically anything that has the string.char(1) will fail in fun ways)
+-- (no you cannot compress it, item meta doesn't support compression, more specifically anything that has the string.char(1) will fail in fun ways)
 local S = core.get_translator("sbz_luacontroller_devices")
 
 local disk_size_limit = 8 * 1024

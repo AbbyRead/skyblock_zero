@@ -8,7 +8,7 @@ See `COPYRIGHT.md` for up-to-date copyright information. README contents below i
 
 ## Description
 
-A flexible sprint mod supporting stamina, hunger and coexistance with other physics altering mods.
+A flexible sprint mod supporting stamina, hunger and coexistence with other physics altering mods.
 
 ## Licensing
 

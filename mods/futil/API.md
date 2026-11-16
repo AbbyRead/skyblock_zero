@@ -236,7 +236,7 @@ this is *VERY OUT OF DATE*. this is a mod for my (flux's) personal use, and main
 
 * `futil.functional.ifilter(pred, i)`
 
-  returns an interator which returns the values of iterator `i` which match predicate `pred`
+  returns an iterator which returns the values of iterator `i` which match predicate `pred`
 
 * `futil.functional.filter(pred, t)`
 

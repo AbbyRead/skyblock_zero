@@ -150,7 +150,7 @@ local adam7_passes = {
         chunk_crc = 0xFFFFFFFF
         local chunk_type = read(4)
         if chunk_type == "IDAT" then
-            assert(idat_allowed, "no chunks inbetween IDAT chunks allowed")
+            assert(idat_allowed, "no chunks in between IDAT chunks allowed")
             if color_type.color == "palette" then assert(palette, "PLTE chunk expected") end
             insert(idat_content, read(chunk_length))
         else

@@ -394,7 +394,7 @@ function deep_foreach_any(table, func)
     visit(table)
 end
 
--- Recursively counts occurences of objects (non-primitives including strings) in a table.
+-- Recursively counts occurrences of objects (non-primitives including strings) in a table.
 function count_objects(value)
     local counts = {}
     if value == nil then
