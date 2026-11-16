@@ -17,8 +17,8 @@ local STYLES = {
         -- 6 columns = the nav row (4 page buttons + 2 sort buttons), so the
         -- grid, categories and tabs are as wide as the controls below
         pagecols = 6,
-        pagerows = 5,
-        btn_size = 0.7,
+        pagerows = 6,
+        btn_size = 0.7, -- Note: not currently used
         tab_cols = 6,
         tab_rows = 2,
     },
@@ -35,7 +35,7 @@ end
 
 local creative = rawget(_G, "creative") or rawget(_G, "creative_inventory")
 if creative then
-    function creative.set_creative_formspec(player, start_i, pagenum)
+    function creative.set_creative_formspec(player, start_i, page_num)
         return
     end
 end

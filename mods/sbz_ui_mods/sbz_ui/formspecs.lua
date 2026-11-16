@@ -27,7 +27,10 @@ end
 ---@param fields flow_extras.List_fields
 function sbz_ui.list(player, fields)
     local bg = sbz_ui.get_theme(player).list_bg
-    assert(bg == nil or bg == false or type(bg) == "string" or type(bg) == "table", "sbz_ui.list: theme list_bg must be a string, table or nil")
+    assert(
+        bg == nil or bg == false or type(bg) == "string" or type(bg) == "table",
+        "sbz_ui.list: theme list_bg must be a string, table or nil"
+    )
     if fields.bgimg == nil then fields.bgimg = bg or false end
     local widget = flow_extras.List(fields)
     -- flow_extras only applies alignment to its wrapper box (when it makes one)
@@ -35,6 +38,19 @@ function sbz_ui.list(player, fields)
     widget.align_v = widget.align_v or fields.align_v
     return widget
 end
+
+-- Equivalent inline of sbz_ui.list:
+--[[
+return flow_extras.List({
+    inventory_location = "detached:" .. player_name .. "_lookup_slot",
+    list_name = "main",
+    w = 1,
+    h = 1,
+    bgimg = false,
+    align_h = "end",
+    align_v = "end",
+})
+]]
 
 ---Main inventory list; with a theme `list_bg_hotbar`, the first N slots (N = the hotbar size) get that texture
 ---@param player PlayerRef
@@ -76,7 +92,7 @@ function sbz_ui.icon_slot(player, def)
         align_h = "center",
         align_v = "center",
     })
-    stack[2] = gui.Image{
+    stack[2] = gui.Image {
         w = def.icon_size,
         h = def.icon_size,
         -- Overhang the slot without growing the stack
@@ -101,7 +117,7 @@ end
 
 ---One flat color filling a Stack. An image rather than a box.
 local function stack_fill(color, inset)
-    return gui.Image{
+    return gui.Image {
         w = 0,
         h = 0,
         align_h = "fill",
@@ -111,16 +127,13 @@ local function stack_fill(color, inset)
     }
 end
 
-
 --------------------------------------------------------------------------------
 -- UI Elements & Widgets
 --------------------------------------------------------------------------------
 
 ---@param label string
 ---@param widget table
-function sbz_ui.labeled(label, widget)
-    return gui.VBox{ spacing = 0, gui.Label{ label = label }, widget }
-end
+function sbz_ui.labeled(label, widget) return gui.VBox { spacing = 0, gui.Label { label = label }, widget } end
 
 ---Field (`def` is a gui.Field definition) with a themed box behind it when the theme defines one
 ---@param player PlayerRef
@@ -138,15 +151,15 @@ function sbz_ui.themed_field(player, def)
     local stack
     if outline then
         -- Opaque ring, then the fill inset by the outline width
-        stack = gui.Stack{
+        stack = gui.Stack {
             stack_fill(outline),
             stack_fill(fill or box_color, FIELD_OUTLINE),
             gui.Field(def),
         }
     elseif fill then
-        stack = gui.Stack{ bgcolor = box_color, stack_fill(fill), gui.Field(def) }
+        stack = gui.Stack { bgcolor = box_color, stack_fill(fill), gui.Field(def) }
     else
-        stack = gui.Stack{ bgcolor = box_color, gui.Field(def) }
+        stack = gui.Stack { bgcolor = box_color, gui.Field(def) }
     end
     stack.expand, stack.align_h, stack.align_v = expand, align_h, align_v
     return stack
@@ -157,7 +170,7 @@ end
 ---@param player PlayerRef
 ---@param content table
 function sbz_ui.panel(player, content)
-    return gui.Stack{
+    return gui.Stack {
         bgcolor = sbz_ui.get_theme_color(player, "box"),
         padding = metrics.panel_pad,
         content,
@@ -178,13 +191,13 @@ function sbz_ui.notice_banner(player, notice, max_w)
         h = lines * NOTICE.line_h,
         text = core.hypertext_escape(plain),
     }, ("<center><style color=%s>%%s</style></center>"):format(NOTICE.color))
-    
-    return gui.Stack{
+
+    return gui.Stack {
         align_h = "center",
         align_v = "top",
         padding = NOTICE.margin,
         -- The margin stays outside the tinted stack, as a container tints its own padding
-        gui.Stack{ bgcolor = NOTICE.bg, gui.VBox{ padding = NOTICE.pad, text } },
+        gui.Stack { bgcolor = NOTICE.bg, gui.VBox { padding = NOTICE.pad, text } },
     }
 end
 
@@ -218,24 +231,23 @@ function sbz_ui.grid(widgets, cols, cell_size, opts)
     opts = opts or {}
     local spacing = opts.spacing or metrics.btn_gap
     local rows = math.max(opts.rows or 0, math.ceil(#widgets / cols))
-    if rows == 0 then return gui.Nil{} end
+    if rows == 0 then return gui.Nil {} end
     local function spaced(constructor)
         return function(children)
             children.spacing = spacing
             return constructor(children)
         end
     end
-    return flow_extras.Grid{
+    return flow_extras.Grid {
         w = cols,
         h = rows,
         VBox = spaced(gui.VBox),
         HBox = spaced(gui.HBox),
         children_by_index = function(i)
-            return widgets[i] or gui.Spacer{ expand = false, min_w = cell_size, min_h = cell_size }
+            return widgets[i] or gui.Spacer { expand = false, min_w = cell_size, min_h = cell_size }
         end,
     }
 end
-
 
 --------------------------------------------------------------------------------
 -- Background Detached Inventory Setup
