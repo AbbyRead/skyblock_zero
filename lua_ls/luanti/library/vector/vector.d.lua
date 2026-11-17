@@ -55,14 +55,6 @@
 ---@field y number
 ---@field z number
 --[[
-Metatable used by the 3D vector class.
-
-* @added 5.5.0
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
-]]
----@field metatable VectorLib
---[[
 Not recommended as it is accessed and modified through `__index` and
 `__newindex` functions resulting in more work than using xyz.
 

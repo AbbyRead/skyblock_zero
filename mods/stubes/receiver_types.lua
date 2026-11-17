@@ -213,11 +213,12 @@ stube.register_receiver_type({
 if core.global_exists("pipeworks") then -- hijack pipeworks for our benefit nye hehe
     local old_scan_for_tube_objects = pipeworks.scan_for_tube_objects -- this runs when ANY PIPEWORKS TUBE OR TUBEDEVICE GETS PLACED, really convenient for me :)
 
-    ---@diagnostic disable-next-line: duplicate-set-field
-    function pipeworks.scan_for_tube_objects(pos)
+    ---@param pos vector
+    local function scan_for_tube_objects(pos)
         stube.update_placement(pos)
         return old_scan_for_tube_objects(pos)
     end
+    pipeworks.scan_for_tube_objects = scan_for_tube_objects
 end
 
 -- Pipeworks **tube** compatibility (yes it has to be different) (yes this is pointless)

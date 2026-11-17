@@ -124,28 +124,9 @@ The user may be any ObjectRef or nil.
 ---| '"short_dig_long_place"' # Short tap = dig, long tap = place
 ---| '"user"' # Engine-dependent default behavior
 
----@class SimpleSoundSpec
----@field name? string
----@field gain? number
----@field pitch? number
----@field max_hear_distance? number
-
----@class ToolCapabilities
----@field full_punch_interval number
----@field max_drop_level integer
----@field groupcaps table<string, { times: number[], uses: integer, maxlevel: integer }>
----@field damage_groups table<string, integer>
----@field punch_attack_uses? integer
-
 ---@class WearColor
 ---@field blend? "constant"|"linear"
 ---@field color_stops table<number, string>
-
----@class ItemSoundSpec
----@field breaks? SimpleSoundSpec
----@field eat? SimpleSoundSpec
----@field punch_use? SimpleSoundSpec
----@field punch_use_air? SimpleSoundSpec
 
 -- -------------------------------------------------------------------------- --
 

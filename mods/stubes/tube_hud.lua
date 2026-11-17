@@ -40,7 +40,7 @@ function stube.hud_update(player)
         ids[player_name] = nil
     end
 
-    if not tube_pos then return end
+    if not tube_pos or not tube_node then return end
     local tube_state = stube.all_stubes[stube.get_prefix_tube_name(tube_node.name)][core.hash_node_position(tube_pos)]
     if not tube_state then return end
 

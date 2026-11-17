@@ -67,6 +67,7 @@ end
 ------------------------------
 
 local real_player = core.get_player_by_name("singleplayer")
+assert(real_player, "[fakelib] Player 'singleplayer' must be online")
 local fake_player = fakelib.create_player("singleplayer")
 
 -- Type check

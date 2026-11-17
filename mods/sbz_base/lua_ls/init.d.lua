@@ -6,6 +6,9 @@ Additional fields specific to SBZ: original_pos, owner (player name, "" if none)
 ---@class NodeDef
 ---@field on_blast fun(pos:ivec, intensity:number?, original_pos:ivec?, owner:string?, radius:number?)?
 
+---@class sbz_api
+---@field activate_safetynet fun(player_name: string, pos: vector): boolean Return false to skip the abyss safety net. Defined by sbz_progression, wrapped by sbz_area_containers.
+
 ---@alias sbz_api.OnPlace ItemDef.on_place
 
 ---Timed key-value store cleared by the globalstep. Created by `sbz_api.make_cache`.

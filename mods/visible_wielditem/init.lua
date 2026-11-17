@@ -5,7 +5,7 @@ local entity_name = "visible_wielditem:visible_wielditem"
 local function create_entity(player)
     local pos = player:get_pos()
     if not pos then return end -- HACK deal with player object being invalidated before on_leaveplayer has been called
-    local entity = core.add_entity(pos, entity_name):get_luaentity()
+    local entity = core.add_entity(pos, entity_name):get_luaentity() --[[@as visible_wielditem.Entity]]
     entity:_set_player(player)
     return entity
 end
@@ -123,13 +123,16 @@ core.register_entity(entity_name, {
         static_save = false,
         shaded = true,
     },
+    ---@param self visible_wielditem.Entity
     on_activate = function(self)
         local object = self.object
         object:set_armor_groups({ immortal = 1 })
     end,
+    ---@param self visible_wielditem.Entity
     _force_resend = function(self) -- HACK
         self.object:set_pos(self.object:get_pos())
     end,
+    ---@param self visible_wielditem.Entity
     _update_attachment = function(self)
         if not self._item then return end
         local object = self.object
@@ -150,15 +153,18 @@ core.register_entity(entity_name, {
         )
         self:_force_resend()
     end,
+    ---@param self visible_wielditem.Entity
     _set_player = function(self, player)
         self._player = player -- HACK this assumes that PlayerRefs don't change
         self:_set_item(player:get_wielded_item())
         self:_update_attachment()
         get_player_data(player).entity = self
     end,
+    ---@param self visible_wielditem.Entity
     on_deactivate = function(self)
         create_entity(self._player)
     end,
+    ---@param self visible_wielditem.Entity
     _set_item = function(self, item)
         self._item = item
         local object = self.object
@@ -176,9 +182,11 @@ core.register_entity(entity_name, {
         })
         self:_update_attachment()
     end,
+    ---@param self visible_wielditem.Entity
     _refresh = function(self)
         self:_set_item(self._item)
     end,
+    ---@param self visible_wielditem.Entity
     _remove = function(self)
         self.on_deactivate = function() end -- don't recreate entity; it's supposed to be removed
         self.object:remove()

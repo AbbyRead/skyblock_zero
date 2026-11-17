@@ -21,3 +21,14 @@
 ---Engine entity for dropped items (`__builtin:item`).
 ---@class ItemEntity: Entity
 ---@field itemstring string
+
+---Invisible entity attached to a player that renders their wielded item.
+---@class visible_wielditem.Entity: Entity
+---@field _player PlayerRef Player the entity is attached to.
+---@field _item ItemStack Item currently displayed.
+---@field _force_resend fun(self: visible_wielditem.Entity)
+---@field _update_attachment fun(self: visible_wielditem.Entity)
+---@field _set_player fun(self: visible_wielditem.Entity, player: PlayerRef)
+---@field _set_item fun(self: visible_wielditem.Entity, item: ItemStack)
+---@field _refresh fun(self: visible_wielditem.Entity)
+---@field _remove fun(self: visible_wielditem.Entity)

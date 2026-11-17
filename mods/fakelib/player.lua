@@ -1,3 +1,20 @@
+---Per-instance state; every field is created lazily or from `create_player` options.
+---@class fakelib.PlayerData
+---@field name? string
+---@field guid? string
+---@field inventory? InvRef
+---@field metadata? MetaDataRef
+---@field position? vector
+---@field pitch? number
+---@field yaw? number
+---@field controls? table<string, boolean>
+---@field wield_index? integer
+---@field wield_list? string
+
+---@class fakelib.Player
+---@field is_fake_player true
+---@field data fakelib.PlayerData
+---@field add_velocity fun(self: fakelib.Player, vel: vector) No-op installed from the list below.
 local fake_player = { is_fake_player = true }
 local identifier = "fakelib:player"
 local check, secure_table = ...
@@ -541,7 +558,7 @@ do
         "send_mapblock",
     }
     for _, func in ipairs(functions) do
-        fake_player[func] = function() end
+        rawset(fake_player, func, function() end)
     end
 end
 

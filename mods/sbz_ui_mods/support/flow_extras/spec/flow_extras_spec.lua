@@ -14,6 +14,14 @@ local assert = busted.assert
 ---@field marked? boolean
 ---@field visited? boolean
 
+---Marker fields the Grid specs set in the VBox/HBox callbacks.
+---@class flow.Widget.VBox
+---@field a? number
+
+---@class flow.Widget.HBox
+---@field a? number
+---@field b? number
+
 local spy = busted.spy
 
 local function nilfn() end
@@ -1195,8 +1203,9 @@ describe("tools", function()
                     return true
                 end
                 flow_extras.set_wrapped_context({}, fake_player, function()
-                    ---@diagnostic disable-next-line: missing-fields
-                    return flow_extras.set_wrapped_context({}, { is_player = fake_player.is_player }, function()
+                    local stub = {}
+                    stub.is_player = fake_player.is_player
+                    return flow_extras.set_wrapped_context({}, stub, function()
                         return gui.Label({ label = "hi" })
                     end)
                 end)

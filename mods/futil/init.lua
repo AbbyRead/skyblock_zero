@@ -1,5 +1,6 @@
 fmod.check_version({ year = 2023, month = 7, day = 14 }) -- async dofile
 
+---@class futil: fmod.instance
 futil = fmod.create()
 
 futil.dofile("util", "init")

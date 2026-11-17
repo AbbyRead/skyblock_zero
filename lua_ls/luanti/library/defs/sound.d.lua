@@ -10,12 +10,12 @@ single-channel (mono) files.
 ]]
 ---@class SimpleSoundSpec.tablefmt
 --[[
-Sound-group name. If `""`, no sound is played. A sound group is the set of
-all sound files named `<sound-group name>[.<single digit>].ogg`; one of them
-is chosen at random when played. Sound files can only be referred to by their
-sound-group name.
+Sound-group name. If `""` or unset, no sound is played. A sound group is the
+set of all sound files named `<sound-group name>[.<single digit>].ogg`; one of
+them is chosen at random when played. Sound files can only be referred to by
+their sound-group name.
 ]]
----@field name string
+---@field name string?
 --[[
 Volume (`1.0` = 100%), must be non-negative. OpenAL clamps sound gain to a
 maximum of `1.0`; setting a higher gain for a positional sound increases the

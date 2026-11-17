@@ -191,6 +191,11 @@ core.register_on_craft(function(itemstack, player, old_craft_grid, craft_inv)
     if achievement_name then unlock_achievement(player:get_player_name(), achievement_name) end
 end)
 
+-- overridden by sbz_area_containers
+function sbz_api.activate_safetynet(player_name, pos)
+    return true
+end
+
 core.register_globalstep(function(dtime)
     for _, player in ipairs(core.get_connected_players()) do
         local pos = player:get_pos()

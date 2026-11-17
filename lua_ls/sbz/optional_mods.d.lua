@@ -24,8 +24,19 @@ factions = {}
 ---@class monitoring.Metric
 ---@field inc fun(value?: number)
 ---@field set fun(value: number)
----@field wrap fun<F>(fn: F): F Count calls of `fn`
----@field wraptime fun<F>(fn: F): F Count microseconds spent in `fn`
+local Metric = {}
+
+---Count calls of `fn`.
+---@generic F: function
+---@param fn F
+---@return F
+function Metric.wrap(fn) end
+
+---Count microseconds spent in `fn`.
+---@generic F: function
+---@param fn F
+---@return F
+function Metric.wraptime(fn) end
 
 ---@class monitoring.MetricOptions
 ---@field autoflush boolean|nil

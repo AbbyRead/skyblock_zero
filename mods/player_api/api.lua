@@ -178,7 +178,8 @@ function core.calculate_knockback(player, ...)
 end
 
 -- Check each player and apply animations
-function player_api.globalstep()
+---@param _dtime number Passed through for mods that override this function.
+function player_api.globalstep(_dtime)
     for _, player in ipairs(core.get_connected_players()) do
         local name = player:get_player_name()
         local player_data = players[name]
