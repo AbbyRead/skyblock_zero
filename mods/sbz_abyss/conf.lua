@@ -1,6 +1,4 @@
-local function S(inf)  --= core.get_translator("sbz_abyss")
-return inf
-end
+local S = core.get_translator("sbz_abyss")
 local E = core.formspec_escape
 
 ---@param ndef NodeDef
@@ -119,7 +117,7 @@ function sbz_realms._conf_gen_formspec(confspec, conf_in)
                     formspec = string.format(
                         "label[1,%f;%s]dropdown[%f,%f;5,%f;conf_%s;%s;%d;false]",
                         0.4 + ((count - 1) * form_highth),
-                        S(items.name),
+                        items.name, --passes in a allready excaped string
                         form_width - 5,
                         (count - 1) * form_highth,
                         form_highth,
