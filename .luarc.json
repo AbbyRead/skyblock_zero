@@ -4,7 +4,10 @@
     "completion.autoRequire": false,
     "diagnostics.disable": ["lowercase-global"],
     "workspace.checkThirdParty": "Disable",
-    "workspace.ignoreDir": ["mods/sbz_ui_mods/support/flow/test.lua"],
+    "workspace.ignoreDir": [
+        "mods/sbz_ui_mods/support/flow/test.lua",
+        "mods/slua/tl/"
+    ],
     "workspace.library": [
         "${workspaceFolder}/lua_ls"
     ],

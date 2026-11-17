@@ -119,7 +119,7 @@ sbz_api.register_stateful_machine("sbz_bio:neutron_emitter", {
     },
 }, {
     light_source = 14,
-    tiles = { { name = "neutron_emitter_on.png", animation = { type = "vertical_frames" } } },
+    tiles = { { name = "neutron_emitter_on.png", animation = { type = "vertical_frames", length = 2 } } },
     groups = { matter = 1, radioactive = 3 },
 })
 

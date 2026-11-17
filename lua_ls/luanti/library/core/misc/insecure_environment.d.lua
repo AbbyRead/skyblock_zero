@@ -10,6 +10,7 @@ Environment containing insecure (unsandboxed) functions, returned by
 NEVER allow other mods to access it; store it in a local variable.
 ]]
 ---@class corelib.insecure
+---@field require fun(modname: string): any
 local insecure = {}
 
 -- TODO inspect what's inside an insecure environment

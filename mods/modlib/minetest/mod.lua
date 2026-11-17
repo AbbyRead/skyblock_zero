@@ -49,7 +49,7 @@ function include(modname, file)
         file = modname
         modname = core.get_current_modname()
     end
-    return dofile(get_resource(modname, file))
+    return dofile(modlib.mod.get_resource(modname, file))
 end
 
 function include_env(file_or_string, env, is_string)
@@ -80,7 +80,7 @@ function extend(modname, file)
         file = modname
         modname = core.get_current_modname()
     end
-    include_env(get_resource(modname, file .. ".lua"), rawget(_G, modname))
+    include_env(modlib.mod.get_resource(modname, file .. ".lua"), rawget(_G, modname))
 end
 
 -- runs main.lua in table env
@@ -179,14 +179,14 @@ function configuration(modname)
         end
     end
     add(core.get_worldpath() .. "/conf/" .. modname)
-    add(get_resource(modname, "conf"))
+    add(modlib.mod.get_resource(modname, "conf"))
     local minetest_conf = settings[schema.name]
     if minetest_conf then
         overrides = modlib.table.deep_add_all(overrides, minetest_conf)
         conf = schema:load(overrides, { convert_strings = true, error_message = true })
     end
-    modlib.file.ensure_content(get_resource(modname, "settingtypes.txt"), settingtypes)
-    local readme_path = get_resource(modname, "Readme.md")
+    modlib.file.ensure_content(modlib.mod.get_resource(modname, "settingtypes.txt"), settingtypes)
+    local readme_path = modlib.mod.get_resource(modname, "Readme.md")
     local readme = modlib.file.read(readme_path)
     if readme then
         local modified = false

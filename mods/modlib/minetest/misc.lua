@@ -93,7 +93,7 @@ function get_node_inventory_image(nodename)
     if not chosen_tiles[2] then chosen_tiles[2] = chosen_tiles[1] end
     if not chosen_tiles[3] then chosen_tiles[3] = chosen_tiles[2] end
     local img = core.registered_items[nodename].inventory_image
-    if string.len(img) == 0 then img = nil end
+    if type(img) == "string" and string.len(img) == 0 then img = nil end
     return img or texture_modifier_inventorycube(chosen_tiles[1], chosen_tiles[2], chosen_tiles[3])
 end
 function check_player_privs(playername, privtable)
@@ -126,17 +126,20 @@ function decode_base64(base64)
     return core.decode_base64(base64)
 end
 
-local object_refs = core.object_refs
+local objects_by_guid = core.objects_by_guid
 --+ Objects inside radius iterator. Uses a linear search.
 function objects_inside_radius(pos, radius)
     radius = radius ^ 2
     local id, object, object_pos
     return function()
         repeat
-            id, object = next(object_refs, id)
-            object_pos = object:get_pos()
+            id, object = next(objects_by_guid, id)
+            object_pos = object and object:get_pos()
         until not object
-            or ((pos.x - object_pos.x) ^ 2 + (pos.y - object_pos.y) ^ 2 + (pos.z - object_pos.z) ^ 2) <= radius
+            or (
+                object_pos
+                and ((pos.x - object_pos.x) ^ 2 + (pos.y - object_pos.y) ^ 2 + (pos.z - object_pos.z) ^ 2) <= radius
+            )
         return object
     end
 end
@@ -146,12 +149,13 @@ function objects_inside_area(min, max)
     local id, object, object_pos
     return function()
         repeat
-            id, object = next(object_refs, id)
-            object_pos = object:get_pos()
+            id, object = next(objects_by_guid, id)
+            object_pos = object and object:get_pos()
         until not object
             or (
-                (min.x <= object_pos.x and min.y <= object_pos.y and min.z <= object_pos.z)
-                and (max.y >= object_pos.x and max.y >= object_pos.y and max.z >= object_pos.z)
+                object_pos
+                and (min.x <= object_pos.x and min.y <= object_pos.y and min.z <= object_pos.z)
+                and (max.x >= object_pos.x and max.y >= object_pos.y and max.z >= object_pos.z)
             )
         return object
     end

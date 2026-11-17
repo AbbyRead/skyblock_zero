@@ -84,7 +84,8 @@ function core.add_particlespawner(
     texture,
     playername
 )
-end
+end ---@diagnostic disable-line: missing-return
+
 --[[
 * Add a `ParticleSpawner`, an object that spawns an amount of particles
   over `time` seconds.
