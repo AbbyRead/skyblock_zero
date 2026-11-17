@@ -31,3 +31,6 @@
 ---@field GROUP_PREFIX string Prefix of group ingredient specs (`"group:"`)
 ---@field MATCH_ALL_AMOUNT integer `amount` value meaning "as many as possible"
 ---@field DEFAULT_STACK_MAX integer The `default_stack_max` setting, or 256 when unset
+---@field get_recipe_list fun(output: string): UiCraftRecipe[]|nil
+---@field get_usage_list fun(output: string): UiCraftRecipe[]|nil
+---@field get_registered_outputs fun(): string[]

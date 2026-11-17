@@ -139,20 +139,16 @@ function sbz_ui.register_craft(options)
     end
 end
 
----@param output string
----@return UiCraftRecipe[]|nil
+--  Based on get_recipe_list2 from unified_inventory (requires table indexing)
 function sbz_ui.get_recipe_list(output)
     assert(type(output) == "string")
     return sbz_ui.crafts_for.recipe[output]
 end
 
----@param output string
----@return UiCraftRecipe[]|nil
 function sbz_ui.get_usage_list(output)
     return sbz_ui.crafts_for.usage[output]
 end
 
----@return string[]
 function sbz_ui.get_registered_outputs()
     local outputs = {}
     for item_name, _ in pairs(sbz_ui.crafts_for.recipe) do

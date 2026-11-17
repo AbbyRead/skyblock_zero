@@ -81,6 +81,8 @@ You may find each of these inside `textures/` or a subfolder thereof.
 
 `pencil.png` Copyright (C) 2026 AbbyRead. CC0. Hand-drawn.
 
+`sbz_checkmark.png` Copyright (C) 2026 AbbyRead. CC0. Hand-drawn.
+
 `sbz_go_home_icon.png`, `sbz_home_icon.png`, `sbz_set_home_icon.png` (3 files) Copyright (C) 2026 AbbyRead. CC0. Hand-drawn.
 
 `ui_craft_icon.png`, `ui_craftguide_icon.png`, `ui_reset_icon.png`, `ui_search_icon.png`, `ui_trash_icon.png` (5 files) Copyright (C) 2024 TheEt1234. CC BY-SA 4.0. Replace the original mod assets.
@@ -102,8 +104,6 @@ You may find each of these inside `textures/` or a subfolder thereof.
 `pattern_1.png`, `pattern_3.png`, `pattern_3b.png`, `pattern_4.png`, `pattern_5.png`, `pattern_6.png`, `pattern_6b.png`, `pattern_6c.png`, `pattern_7.png`, `pattern_8.png`, `pattern_9.png`, `pattern_10.png`, `pattern_rotate.png`, `pattern_rotate2.png`, `pattern_clear.png`, `ui_crafting_long_arrow.png` (16 files) Merged in from Unified Inventory Plus. Copyright (C) 2017 Bousket and (C) 2022 fluxionary. CC0 1.0 Universal.
 
 `ui_teleport.png` From svgrepo.com. CC BY. https://www.svgrepo.com/svg/321565/teleport
-
-`ui_ok_icon.png` By Gregory Maxwell. Public Domain, CC BY 4.0. http://commons.wikimedia.org/wiki/File:Yes_check.svg
 
 `ui_moon_icon.png` By Gregory H. Revera. CC BY-SA 3.0. http://commons.wikimedia.org/wiki/File:FullMoon2010.jpg
 

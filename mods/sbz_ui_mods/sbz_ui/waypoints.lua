@@ -239,7 +239,7 @@ sbz_ui.register_page("waypoints", {
                 gui.ImageButton({
                     w = style.btn_size,
                     h = style.btn_size,
-                    texture_name = "ui_ok_icon.png",
+                    texture_name = "sbz_checkmark.png",
                     tooltip = S("Finish editing"),
                     on_event = confirm_rename,
                 }),
