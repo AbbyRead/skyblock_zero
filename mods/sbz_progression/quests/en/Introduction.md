@@ -160,7 +160,7 @@ Requires: qid_introduction
 
 Matter Plates are often used for machinery. They are simple to craft, yet very important.  
 
-You can get four Matter Plates by placing one matter blob into the crafting grid.
+You can get 16 Matter Plates by placing four matter blobs into the crafting grid.
 
 ### Meta
 
