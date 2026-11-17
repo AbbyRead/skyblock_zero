@@ -191,12 +191,6 @@ core.register_on_craft(function(itemstack, player, old_craft_grid, craft_inv)
     if achievement_name then unlock_achievement(player:get_player_name(), achievement_name) end
 end)
 
--- overridden by sbz later
----@diagnostic disable-next-line: duplicate-set-field
-function sbz_api.activate_safetynet(player_name, pos)
-    return true
-end
-
 core.register_globalstep(function(dtime)
     for _, player in ipairs(core.get_connected_players()) do
         local pos = player:get_pos()
@@ -211,23 +205,26 @@ core.register_globalstep(function(dtime)
             unlock_achievement(player:get_player_name(), "qid_new_beginnings")
         end
         -- someone already down in the abyss must not end the loop for everyone after them
-        local in_abyss = pos.y < -29000 and player_state ~= nil and player_state ~= ""
-        if (player_state == "trapped" or pos.y < safetynet_low - 300) and not in_abyss then
-            if sbz_api.activate_safetynet(player:get_player_name(), pos) then
-                sbz_api.displayDialogLine(player:get_player_name(), S("You fell off the platform."))
-                sbz_api.send_to_core(player)
 
-                -- Singularity Rune drop
-                if math.random(1, 50000) == 1 then -- 1/50k
-                    local rune = ItemStack("sbz_runes:singularity_rune")
-                    local inv = player:get_inventory()
-                    local rune_leftover = inv:add_item("main", rune)
+        if player_state ~= "nosafenet" then
+            local in_abyss = pos.y < -29000 and player_state ~= nil and player_state ~= ""
+            if (player_state == "trapped" or pos.y < safetynet_low - 300) and not in_abyss then
+                if sbz_api.activate_safetynet(player:get_player_name(), pos) then
+                    sbz_api.displayDialogLine(player:get_player_name(), S("You fell off the platform."))
+                    sbz_api.send_to_core(player)
 
-                    if not rune_leftover:is_empty() then core.add_item(pos, rune_leftover) end
+                    -- Singularity Rune drop
+                    if math.random(1, 50000) == 1 then -- 1/50k
+                        local rune = ItemStack("sbz_runes:singularity_rune")
+                        local inv = player:get_inventory()
+                        local rune_leftover = inv:add_item("main", rune)
 
-                    core.chat_send_all(
-                        S("⌠ Crazy Rare Drop: @1 just dropped a Singularity Rune! ⌡", player:get_player_name())
-                    )
+                        if not rune_leftover:is_empty() then core.add_item(pos, rune_leftover) end
+
+                        core.chat_send_all(
+                            S("⌠ Crazy Rare Drop: @1 just dropped a Singularity Rune! ⌡", player:get_player_name())
+                        )
+                    end
                 end
             end
         end

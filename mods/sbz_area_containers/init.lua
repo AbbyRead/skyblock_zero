@@ -132,9 +132,7 @@ sbz_area_containers.areasstore = sbz_room_containers.room_areastore
 sbz_area_containers.player_container_ids = sbz_room_containers.player_container_ids
 sbz_area_containers.player_container_formloc = {}
 
-local old_activate_safetynet = sbz_api.activate_safetynet
 function sbz_api.activate_safetynet(player_name, pos)
-    if old_activate_safetynet(player_name, pos) == false then return false end
     local rooms = sbz_room_containers.room_areastore:get_areas_for_pos(pos, false, false)
     if next(rooms) then return false end
     return true
