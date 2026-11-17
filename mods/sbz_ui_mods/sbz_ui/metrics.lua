@@ -2,7 +2,8 @@
 -- Sizes are in formspec units (1 = one item slot).
 
 ---@type sbz_ui.Metrics
-local metrics = {
+local metrics
+metrics = {
     slot_gap = 0.25, -- Default spacing between list[] slots
     slot_size = 1.25, -- Slot size (1) plus slot_gap
     btn_gap = 0.1, -- Between small icon buttons
@@ -12,15 +13,13 @@ local metrics = {
     inv_cols = 8, -- Main inventory width, in slots
     inv_rows = 4, -- Main inventory height, in slots
     page_w = 0, -- Assigned below, once `metrics.slots` exists
+    span = function(count, size, gap)
+        return count * (size + gap) - gap
+    end,
+    slots = function(count)
+        return metrics.span(count, 1, metrics.slot_gap)
+    end,
 }
-
-function metrics.span(count, size, gap)
-    return count * (size + gap) - gap
-end
-
-function metrics.slots(count)
-    return metrics.span(count, 1, metrics.slot_gap)
-end
 
 -- The page column is as wide as the main inventory
 metrics.page_w = metrics.slots(metrics.inv_cols)

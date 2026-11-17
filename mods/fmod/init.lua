@@ -54,7 +54,7 @@ local function create(fork, extra_private_state)
         has = build_has(mod_conf),
         settings = get_settings(modname),
 
-        ---@param required integer|osdate Required minimum version. Accepts either a Unix timestamp or a date table.
+        ---@param required integer|fmod.DateSpec Required minimum version. Accepts a Unix timestamp or a date table.
         ---@param reason? string Optional explanation for why the minimum version is required.
         ---@return nil
         check_version = function(required, reason)

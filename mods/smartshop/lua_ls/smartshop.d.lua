@@ -1,0 +1,31 @@
+---@meta
+
+---Settings from settingtypes.txt.
+---@class smartshop.Settings: fmod.settings
+---@field history_max integer Maximum entries kept in a shop's history.
+---@field storage_max_distance integer Maximum shop-to-storage distance for linking.
+---@field storage_link_time integer Seconds given to complete a storage link.
+---@field change_currency boolean Convert currency automatically.
+---@field enable_refund boolean Refund old-style shops.
+---@field admin_shop_priv string Name of the shop admin privilege.
+---@field error_behavior "crash"|"announce"|"log" Reaction to non-fatal serious errors.
+---@field enable_tests boolean
+
+---The mod's `fmod` instance plus the modules its files attach.
+---Module and class tables are loosely typed (`table`) until they get their own defs.
+---@class smartshop: fmod.instance
+---@field settings smartshop.Settings
+---@field api table Shop and storage API.
+---@field util table Helper functions.
+---@field nodes table Shared node callbacks.
+---@field entities table Display entity helpers.
+---@field resources table Sounds and craft materials.
+---@field compat table Optional mod integrations.
+---@field inv_class table Base inventory class.
+---@field node_class table Class of objects backed by a node.
+---@field shop_class table Shop class.
+---@field storage_class table Storage class.
+---@field player_inv_class table
+---@field tmp_inv_class table
+---@field tmp_shop_inv_class table
+smartshop = {}

@@ -24,3 +24,4 @@
 ---A collection of unofficial widgets for flow
 ---@see flow
 ---@class flow_extras
+flow_extras = {}

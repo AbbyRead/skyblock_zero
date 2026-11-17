@@ -1,16 +1,11 @@
 ---@diagnostic disable: undefined-global, lowercase-global, unused-local
-_G.hotbar_switching = {
-    default_controls = true,
-    silent = false,
-}
-
 -- Allow every player to switch by default.
-function hotbar_switching.can_player_switch(player)
+local function can_player_switch(player)
     return true
 end
 
 -- Shift the wield list so another row becomes the hotbar.
-function hotbar_switching.switch(player, row)
+local function switch(player, row)
     local listname = player:get_wield_list()
     local inv = player:get_inventory()
     local hotbar_size = player:hud_get_hotbar_itemcount()
@@ -37,6 +32,13 @@ function hotbar_switching.switch(player, row)
     end
     core.chat_send_player(player:get_player_name(), "[hotbar_switching] Moved your hotbar. " .. controls_text)
 end
+
+_G.hotbar_switching = {
+    default_controls = true,
+    silent = false,
+    can_player_switch = can_player_switch,
+    switch = switch,
+}
 
 -- core.get_modpath over core.global_exists in this case because `controls` is a super generic name
 if core.get_modpath("controls") then
