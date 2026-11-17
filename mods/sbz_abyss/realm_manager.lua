@@ -107,8 +107,6 @@ function sbz_realms.register_realm(realm_type, data)
             check = function(key, value, pos)
                 local actions = sbz_realms.get_actions(pos)
                 if value == true and key == "param2" and actions and actions.realm then
-                    core.chat_send_all(dump(actions.apos))
-                    core.chat_send_all("hel1")
                     do
                         local minp = actions.apos.min
                         local maxp = actions.apos.max
