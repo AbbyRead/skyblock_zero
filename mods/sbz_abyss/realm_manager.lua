@@ -99,6 +99,64 @@ function sbz_realms.register_realm(realm_type, data)
                 end
             end,
         },
+        {
+            type = "button",
+            id = "param2",
+            name = "reset param2",
+            default = "",
+            check = function(key, value, pos)
+                local actions = sbz_realms.get_actions(pos)
+                if value == true and key == "param2" and actions and actions.realm then
+                    core.chat_send_all(dump(actions.apos))
+                    core.chat_send_all("hel1")
+                    do
+                        local minp = actions.apos.min
+                        local maxp = actions.apos.max
+
+                        if minp and maxp then
+                            core.load_area(minp, maxp)
+
+                            local vm = core.get_voxel_manip()
+                            local emin, emax = vm:read_from_map(minp, maxp)
+                            local area = VoxelArea:new({ MinEdge = emin, MaxEdge = emax })
+
+                            local voxel_data = vm:get_data()
+                            local param2_data = vm:get_param2_data()
+                            local changed = false
+
+                            for z = minp.z, maxp.z do
+                                for y = minp.y, maxp.y do
+                                    for x = minp.x, maxp.x do
+                                        local index = area:index(x, y, z)
+
+                                        if param2_data[index] == 0 then
+                                            local node_name =
+                                                core.get_name_from_content_id(voxel_data[index])
+                                            local def = core.registered_nodes[node_name]
+
+                                            if def and def.palette
+                                                and (
+                                                    def.paramtype2 == "color"
+                                                    or def.paramtype2 == "colorwallmounted"
+                                                    or def.paramtype2 == "colorfacedir"
+                                                ) then
+                                                param2_data[index] = 240
+                                                changed = true
+                                            end
+                                        end
+                                    end
+                                end
+                            end
+
+                            if changed then
+                                vm:set_param2_data(param2_data)
+                                vm:write_to_map(true)
+                            end
+                        end
+                    end
+                end
+            end,
+        },
     }
     if realm.conf_def and type(data.conf) == "table" then
         for i = 1, #data.conf do

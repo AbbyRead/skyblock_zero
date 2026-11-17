@@ -179,20 +179,27 @@ function sbz_realms.set_area_to_air(pos1, pos2)
     vm:write_to_map()
 end
 
+local function nd(node)
+    if type(node) == "string" then node = { name = node, param2 = 240} end
+    return node
+end
+
 --The node id cache
 local nodes = {}
 
 local function nid(node)
-    if not nodes[node] then nodes[node] = core.get_content_id(node) end
-    return nodes[node]
+    local normal = nd(node)
+    if not nodes[normal] then nodes[normal] = core.get_content_id(normal.name) end
+    return nodes[normal]
 end
 
-local function fillarea(data, a, min, max, node)
+local function fillarea(data, param2_data, a, min, max, node)
     for z = min.z, max.z do
         for y = min.y, max.y do
             for x = min.x, max.x do
                 local vi = a:index(x, y, z)
-                data[vi] = node
+                data[vi] = nid(node)
+                param2_data[vi] = nd(node).param2
             end
         end
     end
@@ -214,6 +221,7 @@ function sbz_realms.mapgen(minp, maxp, seed, settings, realm)
     local vm = core.get_voxel_manip()
     local emin, emax = vm:read_from_map(minp, maxp)
     local data = vm:get_data()
+    local param2_data = vm:get_param2_data()
     local a = VoxelArea:new({
         MinEdge = emin,
         MaxEdge = emax,
@@ -223,7 +231,7 @@ function sbz_realms.mapgen(minp, maxp, seed, settings, realm)
         for k, v in pairs(settings.fill) do
             local pos1 = vector.add(minp, v.pos1)
             local pos2 = vector.add(minp, v.pos2)
-            fillarea(data, a, pos1, pos2, nid(v.node))
+            fillarea(data, param2_data, a, pos1, pos2, v.node)
         end
     end
     local ns = settings.noise_gen
@@ -253,6 +261,7 @@ function sbz_realms.mapgen(minp, maxp, seed, settings, realm)
                         for i = 1, d do
                             if cy >= 0 then
                                 data[a:index(x, ymin + cy, z)] = nid(node.node)
+                                param2_data[a:index(x, ymin + cy, z)] = nd(node.node).param2
                                 cy = cy - 1
                             end
                         end
@@ -266,7 +275,7 @@ function sbz_realms.mapgen(minp, maxp, seed, settings, realm)
             if v.type == "cubic" then
                 local pos1 = vector.add(minp, vector.subtract(v.point, vector.new(v.radius, v.radius, v.radius)))
                 local pos2 = vector.add(minp, vector.add(v.point, vector.new(v.radius, v.radius, v.radius)))
-                fillarea(data, a, pos1, pos2, nid(v.node))
+                fillarea(data, param2_data, a, pos1, pos2, v.node)
             end
         end
     end
@@ -316,7 +325,10 @@ function sbz_realms.mapgen(minp, maxp, seed, settings, realm)
                                         y + ((math.floor(s / v.clust_size)) % v.clust_size) - 1,
                                         z + (math.floor(s / v.clust_size ^ 2) - 1)
                                     )
-                                    if #wherein == 1 or wherein[data[tvi]] == true then data[tvi] = nid(v.ore) end
+                                    if #wherein == 1 or wherein[data[tvi]] == true then
+                                        data[tvi] = nid(v.ore)
+                                        param2_data[tvi] = nd(v.ore).param2
+                                    end
                                 end
                             end
                         end
@@ -329,7 +341,7 @@ function sbz_realms.mapgen(minp, maxp, seed, settings, realm)
     --Write the data
 
     vm:set_data(data)
-    vm:calc_lighting()
+    vm:set_param2_data(param2_data)
     vm:write_to_map(true)
     sbz_realms.update_map_features(minp, maxp, realm)
 end

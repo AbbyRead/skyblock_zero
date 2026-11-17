@@ -1,4 +1,6 @@
-local S = core.get_translator("sbz_abyss")
+local function S(inf)  --= core.get_translator("sbz_abyss")
+return inf
+end
 local E = core.formspec_escape
 
 ---@param ndef NodeDef
