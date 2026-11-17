@@ -10,25 +10,25 @@ local function split_by_space(s)
 end
 
 core.register_chatcommand("dev_abyss_state", {
-    description = S("Sets the abyss state for a player (none, trapped, free)"),
-    params = "<name> [free|trapped]",
+    description = S("Sets the abyss state for a player (none, trapped, free, nosafenet (nosafenet can cause issues becareful))"),
+    params = "<name> [free|trapped|nosafenet]",
 
     privs = { ["server"] = true },
     func = function(name, param)
         local pt = split_by_space(param)
         local pn, un = pt[1], pt[2]
         if not pn then
-            core.chat_send_player(name, S("Usage: /dev_abyss_state <name> [free|trapped]"))
+            core.chat_send_player(name, S("Usage: /dev_abyss_state <name> [free|trapped|nosafenet]"))
             return
         end
-        if un == "trapped" or un == "free" then
+        if un == "trapped" or un == "free" or un == "nosafenet" then
             sbz_api.allow_players_in_abyss[pn] = { state = un }
             storage:set_string("_player_abyss_state" .. pn, un)
         elseif un == nil then
             sbz_api.allow_players_in_abyss[pn] = nil
             storage:set_string("_player_abyss_state" .. pn, "")
         else
-            core.chat_send_player(name, S("Invalid state: '") .. un .. S("', use free or trapped"))
+            core.chat_send_player(name, S("Invalid state: '") .. un .. S("', use free, trapped, or nosafenet"))
         end
     end,
 })
