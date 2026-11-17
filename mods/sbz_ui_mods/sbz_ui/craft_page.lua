@@ -466,6 +466,10 @@ sbz_ui.register_page("craft", {
                 inventory_location = "current_player",
                 list_name = "main",
             }),
+            gui.Listring({
+                inventory_location = "current_player",
+                list_name = "craft",
+            }),
         })
     end,
 })
