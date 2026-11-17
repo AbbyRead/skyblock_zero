@@ -127,6 +127,8 @@ function sbz_realms.register_realm(realm_type, data)
     if data.set_wall or data.set_floor then
         -- if the floor is not set set it to the wall
         if data.set_floor == nil then data.set_floor = data.set_wall end
+        if type(data.set_wall) == "string" then data.set_wall = { name = data.set_wall} end
+        if type(data.set_floor) == "string" then data.set_floor = { name = data.set_floor} end
         realm.set_wall = data.set_wall
         realm.set_floor = data.set_floor
 
@@ -136,23 +138,29 @@ function sbz_realms.register_realm(realm_type, data)
             local emin, emax = vm:read_from_map(pos, maxpos)
             local area = VoxelArea:new({ MinEdge = emin, MaxEdge = emax })
             local data = vm:get_data()
-            local wall_id = core.get_content_id(realm.set_wall)
-            local floor_id = core.get_content_id(realm.set_floor)
+            local param2_data = vm:get_param2_data()
+            local wall_id = core.get_content_id(realm.set_wall.name)
+            local floor_id = core.get_content_id(realm.set_floor.name)
+            local wall_param2 = realm.set_wall.param2 or 240
+            local floor_param2 = realm.set_floor.param2 or 240
 
             for z = pos.z, maxpos.z do
                 for y = pos.y, maxpos.y do
                     for x = pos.x, maxpos.x do
+                        local index = area:index(x, y, z)
                         if x == pos.x or x == maxpos.x or y == maxpos.y or z == pos.z or z == maxpos.z then
-                            data[area:index(x, y, z)] = wall_id
+                            data[index] = wall_id
+                            param2_data[index] = wall_param2
                         elseif y == pos.y then
-                            data[area:index(x, y, z)] = floor_id
+                            data[index] = floor_id
+                            param2_data[index] = floor_param2
                         end
                     end
                 end
             end
 
             vm:set_data(data)
-            vm:calc_lighting()
+            vm:set_param2_data(param2_data)
             vm:write_to_map(true)
         end
     end
