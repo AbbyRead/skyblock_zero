@@ -113,13 +113,12 @@ local function apply_shader(buffer, shader, pos, from_pos)
 
     local new_data = {}
 
-    ---@diagnostic disable-next-line: redefined-local
-    local _, errmsg = pcall(run_fake_shader, new_data, data, xsize, ysize, env, f)
+    local _, run_err = pcall(run_fake_shader, new_data, data, xsize, ysize, env, f)
     debug.sethook()
-    if errmsg then
+    if run_err then
         return sbz_luacs.send_luacomm_message(from_pos, {
             type = "shader_error",
-            err = errmsg,
+            err = run_err,
         }, pos)
     end
     buffer.data = new_data

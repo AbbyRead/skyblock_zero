@@ -1,6 +1,5 @@
 local S = core.get_translator("sbz_base")
 
----@diagnostic disable-next-line: lowercase-global
 ---@class sbz_api
 sbz_api = {
     version = 48,

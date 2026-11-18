@@ -10,8 +10,8 @@
 Metatable used by the 3D vector class.
 
 * @added 5.5.0
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@field metatable VectorLib
 vector = {}
@@ -21,8 +21,8 @@ vector = {}
 --[[
 Returns a new vector `(a, b, c)`.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param x number
@@ -35,8 +35,8 @@ function vector.new(x, y, z) end
 Returns a copy of given vector.
 
 * @deprecated 5.X
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@deprecated
 ---@nodiscard
@@ -48,8 +48,8 @@ function vector.new(v) end
 Returns a new vector `(0, 0, 0)`
 
 * @deprecated 5.X
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@deprecated
 ---@nodiscard
@@ -59,8 +59,8 @@ function vector.new() end
 --[[
 Returns a new vector `(0, 0, 0)`
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@return vec
@@ -69,8 +69,8 @@ function vector.zero() end
 --[[
 Returns a new length 1 vector, pointing at a uniformly random direction.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@return vec
@@ -79,8 +79,8 @@ function vector.random_direction() end
 --[[
 Returns a copy of the given vector
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -97,8 +97,8 @@ Returns `nil` on failure.
 
 Format may have less or more spaces, less commas, or an extra comma at the end.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param s string
@@ -110,8 +110,8 @@ function vector.from_string(s, init) end
 Returns vector in the string format `"(x, y, z)"`.
 
 * @see [`tostring()`](lua://tostring) does the same
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -124,8 +124,8 @@ function vector.to_string(v) end
 Returns a new length 1 vector following direction from `p1` to `p2`.
 If `p1` and `p2` are identical, returns `(0, 0, 0)`.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param p1 vector
@@ -136,8 +136,8 @@ function vector.direction(p1, p2) end
 --[[
 Returns distance between `p1` and `p2`.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param p1 vector
@@ -148,8 +148,8 @@ function vector.distance(p1, p2) end
 --[[
 Returns length of `v`.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -160,8 +160,8 @@ function vector.length(v) end
 Returns a new length 1 vector following direction of `v`.
 If `v` has zero length, returns `(0, 0, 0)`.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -173,8 +173,8 @@ function vector.normalize(v) end
 --[[
 Returns a new vector with each component from `v` rounded down.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -184,8 +184,8 @@ function vector.floor(v) end
 --[[
 Returns a new vector with each component from `v` rounded up.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -196,8 +196,8 @@ function vector.ceil(v) end
 Returns a new vector with each component from `v` rounded to the nearest integer.
 At a multiple of 0.5, rounds away from zero.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -208,8 +208,8 @@ function vector.round(v) end
 Returns a new vector from sign of each component
 
 * @see math.sign()
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -220,8 +220,8 @@ function vector.sign(v, anchor) end
 --[[
 Returns a new vector from absolute values of each component
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -233,8 +233,8 @@ function vector.abs(v) end
 --[[
 Returns a new vector from `func` applied on each component.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -246,8 +246,8 @@ function vector.apply(v, func, ...) end
 --[[
 Returns a new vector from `func` combining each component of `v`and `w`.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -259,8 +259,8 @@ function vector.combine(v, w, func) end
 --[[
 Whether `v1` has components equal to `v2`
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v1 vector
@@ -273,8 +273,8 @@ Returns new vectors `minp` and `maxp` from components of `v1` and `v2`.
 - `minp`: vector with smaller components from both vectors
 - `maxp`: vector with larger components from both vectors
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v1 vector
@@ -287,8 +287,8 @@ function vector.sort(v1, v2) end
 --[[
 Returns the angle between `v1` and `v2` in radians.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v1 vector
@@ -299,8 +299,8 @@ function vector.angle(v1, v2) end
 --[[
 Returns the dot product of `v1` and `v2`.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v1 vector
@@ -311,8 +311,8 @@ function vector.dot(v1, v2) end
 --[[
 Returns the cross product of `v1` and `v2`.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v1 vector
@@ -323,8 +323,8 @@ function vector.cross(v1, v2) end
 --[[
 Returns a new vector from summing `v` and `(x,y,z)`.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -337,8 +337,8 @@ function vector.offset(v, x, y, z) end
 --[[
 Whether `v` is a vector class instance. Plain vectors will return `false`
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v any
@@ -349,8 +349,8 @@ function vector.check(v) end
 Whether `pos` is inside an area formed by `min` and `max` (inclusive).
 `min` components must be smaller than `max`. Otherwise, returns `false`.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param pos vector
@@ -362,8 +362,8 @@ function vector.in_area(pos, min, max) end
 --[[
 Returns a random integer position in area formed by `min` and `max` (inclusive).
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param min vector *`min` < `max`* for xyx components
@@ -377,8 +377,8 @@ function vector.random_in_area(min, max) end
 - `x` is a vector: Returns a new vector from summing `v` and `x`.
 - `x` is a number: Returns a new vector from adding `x` to each component of `v`.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -390,8 +390,8 @@ function vector.add(v, x) end
 - `x` is a vector: Returns a new vector from difference of `v` and `x`.
 - `x` is a number: Returns a new vector from subtracting `x` from each component of `v`.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -402,8 +402,8 @@ function vector.subtract(v, x) end
 --[[
 Returns a new vector from scaling `v` by `s`
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -414,8 +414,8 @@ function vector.multiply(v, s) end
 --[[
 Returns a new vector from scaling `v` by `1/s`
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -427,8 +427,8 @@ function vector.divide(v, s) end
 Returns the schur product between `v1` and `v2`.
 
 * @deprecated 5.X
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@deprecated
 ---@nodiscard
@@ -441,8 +441,8 @@ function vector.multiply(v1, v2) end
 Returns the schur product between `v1` and `(1/v2.x, 1/v2.y, 1/v2.z)`.
 
 * @deprecated 5.X
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@deprecated
 ---@nodiscard
@@ -459,9 +459,9 @@ Returns a new vector from applying rotation `r` to `v`. Angles are in radians.
 Rotation order is right-handed extrinsic pitch-yaw-roll. This is exceptional,
 following `ObjectRef:set_rotation()`. As a rotation matrix, it's written as `z*y*x`.
 
-* @see [luanti/doc/lua_api.md > Coordinate System](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#coordinate-system)
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Coordinate System](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#coordinate-system)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -475,8 +475,8 @@ the right hand rule, meaning it's counter clockwise looking inward from
 direction of `axis`.
 
 * @see luanti/doc/lua_api.md > Coordinate System
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param v vector
@@ -490,8 +490,8 @@ Returns a new rotation vector that would rotate +Z towards `forward` and +Y
 towards `up`. `up` must be the intrinsic +Y of `forward`, determining the roll.
 
 * @see luanti/doc/lua_api.md > Coordinate System
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@nodiscard
 ---@param forward vector

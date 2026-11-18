@@ -68,8 +68,10 @@ end)
 
 -- Don't pick up if the item is already in the inventory
 local old_handle_node_drops = core.handle_node_drops
----@diagnostic disable-next-line: duplicate-set-field
-function core.handle_node_drops(pos, drops, digger)
+---@param pos ivector
+---@param drops Item.stringfmt[]
+---@param digger ObjectRef
+local function handle_node_drops(pos, drops, digger)
     if not digger or not digger:is_player() or not core.is_creative_enabled(digger:get_player_name()) then
         return old_handle_node_drops(pos, drops, digger)
     end
@@ -80,3 +82,4 @@ function core.handle_node_drops(pos, drops, digger)
         end
     end
 end
+core.handle_node_drops = handle_node_drops

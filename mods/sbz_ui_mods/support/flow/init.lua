@@ -559,11 +559,9 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 
     if formname == "" then
         -- Special case for inventory forms
-        ---@diagnostic disable-next-line: undefined-field
         if redraw_fs or (fields.quit and form_info.ctx_form_modified) then
             form_info.self:set_as_inventory_for(player)
         end
-    ---@diagnostic disable-next-line: undefined-field
     elseif fields.quit then
         open_formspecs[name] = nil
     elseif redraw_fs then

@@ -1,4 +1,3 @@
----@diagnostic disable-next-line: lowercase-global I don't get why that's even a thing, I mean I guess its helpful
 sbz_luacs = {
     -- == Linking configuration == --
 

@@ -42,6 +42,7 @@ Functions:
 * IPC
 ]]
 ---@class corelib.mapgen : corelib.async
+---@field get_mapgen_params fun(): MapgenSettings.mapgen_param Deprecated: use `get_mapgen_setting`.
 local mapgen = {
     get_biome_id = core.get_biome_id,
     get_biome_name = core.get_biome_name,
@@ -49,8 +50,6 @@ local mapgen = {
     get_humidity = core.get_humidity,
     get_biome_data = core.get_biome_data,
     get_mapgen_object = core.get_mapgen_object,
-    ---@diagnostic disable-next-line: deprecated
-    get_mapgen_params = core.get_mapgen_params,
     get_mapgen_edges = core.get_mapgen_edges,
     get_mapgen_setting = core.get_mapgen_setting,
     get_noiseparams = core.get_noiseparams,

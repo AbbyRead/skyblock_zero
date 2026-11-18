@@ -883,7 +883,6 @@ core.register_chatcommand("inspector", {
             return true, inspector_players[name] and S("Inspector enabled!") or S("Inspector disabled!")
         end
 
-        ---@diagnostic disable-next-line: missing-return-value
         return false
     end,
 })

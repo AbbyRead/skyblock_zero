@@ -67,24 +67,7 @@ function core.add_particle(particle_def) end
 ---@param texture Texture
 ---@param playername string
 ---@return ParticleSpawnerID
-function core.add_particlespawner(
-    amount,
-    time,
-    minpos,
-    maxpos,
-    minvel,
-    maxvel,
-    minacc,
-    maxacc,
-    minexptime,
-    maxexptime,
-    minsize,
-    maxsize,
-    collisiondetection,
-    texture,
-    playername
-)
-end ---@diagnostic disable-line: missing-return
+function core.add_particlespawner(amount, time, minpos, maxpos, minvel, maxvel, minacc, maxacc, minexptime, maxexptime, minsize, maxsize, collisiondetection, texture, playername) end
 
 --[[
 * Add a `ParticleSpawner`, an object that spawns an amount of particles

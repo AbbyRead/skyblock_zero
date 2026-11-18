@@ -255,6 +255,18 @@ Defaults to true for players, false for other entities.
 If set to true the entity will show as a marker on the minimap.
 ]]
 ---@field show_on_minimap boolean?
+--[[
+Jump and step-up behavior. Defaults to `"legacy"` for players and entities.
+Supported by clients >= 5.16.0.
+
+* `"legacy"`: objects always jolt up on the edge of a node, which increases
+  climbing speed.
+* `"floaty"`: balance between `"legacy"` and `"rigid"`. Step-up is only possible
+  when standing on ground or falling. This allows walking over 1 node gaps.
+* `"rigid"`: step-up is only possible when standing on ground. You cannot
+  parkour clutch edges of nodes.
+]]
+---@field step_up_mode ObjectProperties.step_up_mode?
 
 ---@class _.ObjectProperties.__base.get
 --[[
@@ -277,6 +289,23 @@ Defaults to true for players, false for other entities.
 If set to true the entity will show as a marker on the minimap.
 ]]
 ---@field show_on_minimap boolean
+--[[
+Jump and step-up behavior. Defaults to `"legacy"` for players and entities.
+Supported by clients >= 5.16.0.
+
+* `"legacy"`: objects always jolt up on the edge of a node, which increases
+  climbing speed.
+* `"floaty"`: balance between `"legacy"` and `"rigid"`. Step-up is only possible
+  when standing on ground or falling. This allows walking over 1 node gaps.
+* `"rigid"`: step-up is only possible when standing on ground. You cannot
+  parkour clutch edges of nodes.
+]]
+---@field step_up_mode ObjectProperties.step_up_mode
+
+---@alias ObjectProperties.step_up_mode
+--- | "legacy"
+--- | "floaty"
+--- | "rigid"
 
 -- ---------------------------- ObjectProperties ---------------------------- --
 

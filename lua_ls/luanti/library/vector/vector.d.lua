@@ -42,8 +42,8 @@
 3D vector class instance
 
 * @added 5.5.0
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@class vec: VectorLib
 ---@operator unm:vec
@@ -59,8 +59,8 @@ Not recommended as it is accessed and modified through `__index` and
 `__newindex` functions resulting in more work than using xyz.
 
 * @added 5.5.0
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@field [1] number
 --[[
@@ -68,8 +68,8 @@ Not recommended as it is accessed and modified through `__index` and
 `__newindex` functions resulting in more work than using xyz.
 
 * @added 5.5.0
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@field [2] number
 --[[
@@ -77,8 +77,8 @@ Not recommended as it is accessed and modified through `__index` and
 `__newindex` functions resulting in more work than using xyz.
 
 * @added 5.5.0
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@field [3] number
 
@@ -92,8 +92,8 @@ are expected to be integers, such as node positions on a world grid.
 3D vector with optional xyz components. It is either a plain vector or vector
 class instance.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@alias vector.opt vec | vec3.opt
 
@@ -101,8 +101,8 @@ class instance.
 3D vector with xyz components. It is either a plain vector or vector class
 instance.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@alias vector vec | vec3
 
@@ -110,8 +110,8 @@ instance.
 3D integer vector with optional xyz components. It is either a plain vector or
 vector class instance. Passing floats are unspecified and may break.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@alias ivector.opt vector.opt
 
@@ -119,7 +119,7 @@ vector class instance. Passing floats are unspecified and may break.
 3D integer vector with xyz components. It is either a plain vector or vector
 class instance. Passing floats are unspecified and may break.
 
-* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/5.14.0/doc/lua_api.md#spatial-vectors)
-* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/5.14.0/builtin/common/vector.lua)
+* @see [luanti/doc/lua_api.md > Spatial Vectors](https://github.com/luanti-org/luanti/blob/8bb14e85/doc/lua_api.md#spatial-vectors)
+* @see [luanti/builtin/common/vector.lua](https://github.com/luanti-org/luanti/blob/8bb14e85/builtin/common/vector.lua)
 ]]
 ---@alias ivector vector

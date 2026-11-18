@@ -182,11 +182,13 @@ function sbz_realms.register_realm(realm_type, data)
 
     if data.set_wall or data.set_floor then
         -- if the floor is not set set it to the wall
-        if data.set_floor == nil then data.set_floor = data.set_wall end
-        if type(data.set_wall) == "string" then data.set_wall = { name = data.set_wall} end
-        if type(data.set_floor) == "string" then data.set_floor = { name = data.set_floor} end
-        realm.set_wall = data.set_wall
-        realm.set_floor = data.set_floor
+        local wall = data.set_wall
+        local floor = data.set_floor
+        if floor == nil then floor = wall end
+        if type(wall) == "string" then wall = { name = wall } end
+        if type(floor) == "string" then floor = { name = floor } end
+        realm.set_wall = wall
+        realm.set_floor = floor
 
         realm.generator[#realm.generator + 1] = function(pos, maxpos, id, realm)
             core.load_area(pos, maxpos)

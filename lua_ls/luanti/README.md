@@ -1,6 +1,6 @@
 # Luanti LSP Definitions
 - **Status:** All symbols are typed but may change. DRAFT 2 is in progress towards completing hover documents (see [issue#6](https://github.com/corpserot/luanti_lsp_definitions/issues/6))
-- **Luanti commit coverage:** `6d1a2080` (`5.14.X`)
+- **Luanti commit coverage:** `8bb14e85` (`5.19.0-dev`, no release tag yet)
 - **Target projects when testing:**
   - Each project has a custom private language server config. Please open an issue if you want its contents.
   - [Minetest Game (MTG)](https://github.com/luanti-org/minetest_game) commit `ac2bc0f5`

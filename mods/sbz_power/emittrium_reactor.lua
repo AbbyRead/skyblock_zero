@@ -244,8 +244,8 @@ core.register_node("sbz_power:reactor_infoscreen", {
             meta:set_int("linked", 0)
             return
         end
-        local linked_name = sbz_api.get_node_force(linked_pos)
-        if linked_name == nil then
+        local linked_node = sbz_api.get_node_force(linked_pos)
+        if linked_node == nil then
             if not try_linking(pos, meta) then
                 meta:set_string("infotext", S("No reactor nearby"))
                 meta:set_int("linked", 0)
@@ -255,8 +255,7 @@ core.register_node("sbz_power:reactor_infoscreen", {
             return
         end
 
-        ---@diagnostic disable-next-line: cast-local-type
-        linked_name = linked_name.name
+        local linked_name = linked_node.name
         if linked_name ~= "sbz_power:reactor_core_on" and linked_name ~= "sbz_power:reactor_core_off" then
             if not try_linking(pos, meta) then
                 meta:set_string("infotext", S("No reactor nearby"))

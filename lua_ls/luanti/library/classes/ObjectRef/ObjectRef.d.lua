@@ -298,6 +298,80 @@ function ObjectRefBase:get_animation() end
 ---@param frame_speed number
 function ObjectRefBase:set_animation_frame_speed(frame_speed) end
 
+--[[
+Animation track: a name or a track number. Track numbers start at 1. Names and
+numbers must not be mixed to refer to the same animation.
+]]
+---@alias ObjectRef.animation_track string|integer
+
+--[[
+Parameters of `play_animation` and `get_animations`. All fields are optional.
+
+* `min_frame = 0.0`, `max_frame = math.huge`: animation range in frames
+  (seconds), clamped on the client to the first and last frame of the track.
+* `start_frame`: where to start playing, defaults to `min_frame` if
+  `speed >= 0`, `max_frame` otherwise.
+* `speed = 1.0`: frames per second. A negative speed plays backwards, `0.0`
+  pauses.
+* `loop = true`: whether the animation repeats after completion.
+* `blend = 0.0`: transition time in seconds when changing to the new animation.
+* `priority = 0`: higher priority animations are applied after lower priority
+  ones and take precedence if the same bones are animated.
+]]
+---@class ObjectAnimationDef
+---@field min_frame number?
+---@field max_frame number?
+---@field start_frame number?
+---@field speed number?
+---@field loop boolean?
+---@field blend number?
+---@field priority integer?
+
+--[[
+* `play_animation(track, [animation])`
+    * Starts or restarts an animation on the given track.
+    * `.x` and `.b3d` models have only (at most) a single, unnamed track `1`.
+    * Animations continue at the current frame when the mesh is changed with
+      `set_properties({mesh = ...})`, but blending may be interrupted. If the
+      new mesh lacks some playing tracks, stop these tracks first.
+    * Example: `obj:play_animation("walk")`.
+    * Only supported properly by Luanti 5.17.0+ clients. Use `set_observers()`
+      to treat older clients differently.
+    * @added 5.17.0
+]]
+---@param track ObjectRef.animation_track
+---@param animation ObjectAnimationDef?
+function ObjectRefBase:play_animation(track, animation) end
+
+--[[
+* `update_animation(track, update)`
+    * `update.speed`: new animation speed.
+    * Example: `obj:update_animation("walk", {speed = 0})` pauses the track
+      named `walk` at the current frame.
+    * @added 5.17.0
+]]
+---@param track ObjectRef.animation_track
+---@param update { speed: number? }
+function ObjectRefBase:update_animation(track, update) end
+
+--[[
+* `stop_animation([track])`: stops animation on the given track, if playing.
+    * If no track is given, all currently playing animations are stopped.
+    * @added 5.17.0
+]]
+---@param track ObjectRef.animation_track?
+function ObjectRefBase:stop_animation(track) end
+
+--[[
+* `get_animations()`: returns a table of currently playing animations
+  `{[track] = animation}`, in the same format as the parameters of
+  `play_animation`.
+    * @added 5.17.0
+]]
+---@nodiscard
+---@return table<ObjectRef.animation_track, ObjectAnimationDef>
+function ObjectRefBase:get_animations() end
+
 -- ------------------------------- attachment ------------------------------- --
 
 --[[

@@ -1,6 +1,5 @@
----@diagnostic disable: undefined-global, lowercase-global, unused-local
 -- Allow every player to switch by default.
-local function can_player_switch(player)
+local function can_player_switch(_player)
     return true
 end
 

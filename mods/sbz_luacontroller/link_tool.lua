@@ -7,8 +7,9 @@ local waypoint_ids = {}
 
 ---@return { [string]: ivec3 }
 function sbz_luacs.get_luacontroller_links(meta)
-    ---@diagnostic disable-next-line: return-type-mismatch
-    return core.deserialize(meta:get_string("luacontroller_links")) or {}
+    local links = core.deserialize(meta:get_string("luacontroller_links"))
+    if type(links) ~= "table" then return {} end
+    return links --[[@as { [string]: ivec3 }]]
 end
 
 function sbz_luacs.set_luacontroller_links(meta, value)

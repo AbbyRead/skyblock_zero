@@ -197,6 +197,8 @@ function ibytes(text, start)
     return inextbyte, text, (start or 1) - 1
 end
 
+---@param count integer
+---@return integer ...
 local function _random_bytes(count)
     if count == 0 then return end
     return math.random(0, 0xFF), _random_bytes(count - 1)

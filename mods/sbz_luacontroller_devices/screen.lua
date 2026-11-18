@@ -46,10 +46,9 @@ core.register_entity("sbz_luacontroller_devices:screen_entity", {
     end,
 })
 
----@diagnostic disable-next-line: redefined-local
-local function generate_image(msg, max_resolution)
+local function generate_image(msg, max_res)
     local png_colors = {}
-    local size = math.min(max_resolution, #msg)
+    local size = math.min(max_res, #msg)
 
     local i = 0
     for y = 1, size do

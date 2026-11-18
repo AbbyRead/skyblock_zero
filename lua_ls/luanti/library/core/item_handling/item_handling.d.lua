@@ -120,6 +120,15 @@ Converts a yaw (angle) to a vector.
 function core.yaw_to_dir(yaw) end
 
 --[[
+Returns true if the given `paramtype2` contains color information (`color`,
+`colorwallmounted`, `colorfacedir`, etc.).
+]]
+---@nodiscard
+---@param ptype NodeDef.paramtype2
+---@return boolean
+function core.is_colored_paramtype(ptype) end
+
+--[[
 Removes everything but the color information from the given `param2` value.
 Returns `nil` if the given `paramtype2` does not contain color information.
 ]]

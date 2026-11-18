@@ -70,6 +70,7 @@ local function get_node_boxes(pos, type)
     end
     if box_type == "connected" then
         boxes = table.copy(boxes)
+        ---@type table<string, vec|boolean>
         local connect_sides = connect_sides_directions -- (ab)use directions as a "set" of sides
         if node_def.connect_sides then -- build set of sides from given list
             connect_sides = {}

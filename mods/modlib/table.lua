@@ -277,7 +277,7 @@ function same(a, b)
         for k, v in pairs(a) do
             count = count + 1
             assert(type(k) ~= "table", "table keys not supported")
-            if not is_same(v, b[k], same) then return false end
+            if not is_same(v, b[k]) then return false end
         end
         for _ in pairs(b) do
             count = count - 1

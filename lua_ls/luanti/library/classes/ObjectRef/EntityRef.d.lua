@@ -58,15 +58,18 @@ function EntityRef:get_acceleration() end
 -- --------------------- entity rotation and orientation -------------------- --
 
 --[[
-* `set_rotation(rot)`
+* `set_rotation(rot[, interpolate])`
     * Sets the rotation
     * `rot` is a vector (radians). X is pitch (elevation), Y is yaw (heading),
       and Z is roll (bank).
+    * `interpolate` (optional boolean) controls whether the client interpolates
+      the change. `false` applies it immediately. Default `true`.
     * Does not reset rotation incurred through `automatic_rotate`.
       Remove & re-add your objects to force a certain rotation.
 ]]
 ---@param rot vector
-function EntityRef:set_rotation(rot) end
+---@param interpolate boolean?
+function EntityRef:set_rotation(rot, interpolate) end
 
 --[[
 * `get_rotation()`: returns the rotation, a vector (radians)

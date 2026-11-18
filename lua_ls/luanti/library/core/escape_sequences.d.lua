@@ -63,4 +63,4 @@ function core.strip_colors(str) end
 ---@nodiscard
 ---@param str string
 ---@return string
-function core.strip_escape(str) end
+function core.strip_escapes(str) end

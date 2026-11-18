@@ -28,9 +28,10 @@ Returns a list of the mods' names that are loaded or yet to be loaded during sta
 * `load_order`: true sorts by load order, false sorts alphabetically. Default: `false`
   (since 5.16.0, feature `get_modnames_load_order`)
 ]]
+---@param load_order boolean?
 ---@return string[]
 ---@nodiscard
-function core.get_modnames() end
+function core.get_modnames(load_order) end
 
 --[[ core.get_game_info() split off into ./game_info.lua ]]
 --
@@ -42,6 +43,18 @@ Useful for storing custom data.
 ---@nodiscard
 ---@return Path
 function core.get_worldpath() end
+
+--[[
+Returns the mod data directory, e.g. `"/home/user/.minetest/mod_data/mymod"`.
+Useful for storing custom data independently of worlds.
+
+* Must be called during mod load time.
+* The directory can be read or written at any time.
+* Multiple Luanti instances may run at the same time, which can corrupt data.
+]]
+---@nodiscard
+---@return Path
+function core.get_mod_data_path() end
 
 --[[
 Returns true when running in singleplayer mode.
@@ -63,6 +76,14 @@ function core.is_singleplayer() end
 --
 
 -- ------------------------------- filesystem ------------------------------- --
+
+--[[
+Returns true if `path` exists. `path` can be either a directory or a file.
+]]
+---@nodiscard
+---@param path Path
+---@return boolean
+function core.path_exists(path) end
 
 --[[
 Creates the directory `path`, creating parent directories if they do not exist.

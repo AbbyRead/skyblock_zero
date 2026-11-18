@@ -150,10 +150,10 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
     local available_count = 0
 
     search_text = search_text or ""
-    local quest_list = {}
+    local quest_rows = {}
 
     local ins = function(element)
-        table.insert(quest_list, element)
+        table.insert(quest_rows, element)
     end
 
     local default_indent = "1"
@@ -212,8 +212,7 @@ local function get_questbook_formspec(selected_quest_index, player_name, quests_
         end
     end
 
-    ---@diagnostic disable-next-line: cast-local-type
-    quest_list = table.concat(quest_list, ",")
+    local quest_list = table.concat(quest_rows, ",")
 
     local formspec = ([[
 formspec_version[7]

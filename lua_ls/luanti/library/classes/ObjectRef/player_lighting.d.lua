@@ -201,6 +201,48 @@ Strength of the volumetric light effect from 0 (off, default) to 1 (strongest).
 ]]
 ---@field strength number
 
+-- --------------------------- PlayerLightDef.static ------------------------ --
+
+--[[
+Static world lighting parameters accepted by `PlayerRef:set_lighting`.
+Changing these parameters is an expensive operation for the client. No client
+setting requirements.
+
+* @added 5.18.0
+]]
+---@alias PlayerLightDef.static.set
+--- | PlayerLightDef.static.get
+--- | _.PlayerLightDef.static.set
+
+---@class _.PlayerLightDef.static.set
+--[[
+Lookup table converting light values (0-15) to brightness (0-255). Either 16
+numbers or an empty table to reset to the default. The values should be
+monotonically increasing and the last value should be 255, otherwise there
+might be lighting bugs.
+]]
+---@field light_curve number[]?
+--[[
+Strength of node ambient-occlusion shading. Lower is darker, higher is
+lighter. Recommended range 0.25 to 3.0, default `1.8`. `0.0` disables this
+shading entirely.
+]]
+---@field ao_gamma number?
+
+--[[
+Current static lighting parameters, as returned by `PlayerRef:get_lighting`.
+]]
+---@class PlayerLightDef.static.get
+--[[
+Lookup table converting light values (0-15) to brightness (0-255).
+]]
+---@field light_curve number[]
+--[[
+Strength of node ambient-occlusion shading. Lower is darker, higher is
+lighter. Default `1.8`.
+]]
+---@field ao_gamma number
+
 -- ----------------------------- PlayerLightDef ----------------------------- --
 
 --[[
@@ -242,6 +284,10 @@ Controls volumetric light (a.k.a. "godrays"). No effect on clients who have the
 "Volumetric Lighting" or "Bloom" effects disabled.
 ]]
 ---@field volumetric_light PlayerLightDef.volumetric_light.set?
+--[[
+Controls static world lighting. Expensive for the client to change.
+]]
+---@field static PlayerLightDef.static.set?
 
 --[[
 Current lighting parameters, as returned by `PlayerRef:get_lighting`.
@@ -278,6 +324,10 @@ Controls volumetric light (a.k.a. "godrays"). No effect on clients who have the
 "Volumetric Lighting" or "Bloom" effects disabled.
 ]]
 ---@field volumetric_light PlayerLightDef.volumetric_light.get
+--[[
+Controls static world lighting. Expensive for the client to change.
+]]
+---@field static PlayerLightDef.static.get
 
 -- ---------------------------- PlayerRef methods --------------------------- --
 

@@ -126,7 +126,6 @@ end)
 --- === THE ACTUAL IMPLEMENTATION === ---
 ----=================================----
 
----@diagnostic disable-next-line: lowercase-global
 sbz_area_containers = {}
 sbz_area_containers.areasstore = sbz_room_containers.room_areastore
 sbz_area_containers.player_container_ids = sbz_room_containers.player_container_ids

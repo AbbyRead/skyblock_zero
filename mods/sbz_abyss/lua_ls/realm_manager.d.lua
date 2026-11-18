@@ -111,6 +111,11 @@
 ---@field room_spawn_pos vector
 ---@field generate_area sbz_realms.GenerateAreaCallback?
 
+---Node used for the realm walls or floor.
+---@class sbz_realms.WallSpec
+---@field name string Node name.
+---@field param2 integer? Defaults to 240.
+
 ---A registered realm. Built by `sbz_realms.register_realm`, never by hand.
 ---@class sbz_realms.Realm
 ---@field realm_type string
@@ -127,8 +132,8 @@
 ---@field skybox PlayerSkyParameters.set? Applied on enter
 ---@field timer sbz_realms.RealmTimer? Automatic realm reset timer
 -- Generation settings
----@field set_wall string? Node name used for the room walls
----@field set_floor string? Node name used for the room floor
+---@field set_wall sbz_realms.WallSpec? Room walls
+---@field set_floor sbz_realms.WallSpec? Room floor
 ---@field prefab_load sbz_realms.PrefabLoad?
 ---@field prefab_stack table<string, sbz_realms.Prefab>? Loaded prefabs indexed by name
 ---@field generator sbz_realms.GeneratorCallback[]
@@ -181,8 +186,8 @@
 ---@field prefabs sbz_realms.PrefabDefinition[]?
 ---@field hud sbz_realms.HudEntry[]?
 ---@field conf sbz_realms.ConfDefinition[]? Extra entries appended after the built-in ones.
----@field set_wall string?
----@field set_floor string? Defaults to `set_wall`.
+---@field set_wall (string|sbz_realms.WallSpec)? Node name or spec for the walls.
+---@field set_floor (string|sbz_realms.WallSpec)? Defaults to `set_wall`.
 ---@field generate_area sbz_realms.GeneratorCallback? Runs after the wall, prefab and other generators.
 ---@field protect boolean? Create an `areas` protection over the room.
 ---@field protect_open boolean? Mark that area open.

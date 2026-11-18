@@ -171,11 +171,19 @@ local player_attached = player_api.player_attached
 
 -- Prevent knockback for attached players
 local old_calculate_knockback = core.calculate_knockback
----@diagnostic disable-next-line: duplicate-set-field
-function core.calculate_knockback(player, ...)
+---@param player PlayerRef
+---@param hitter ObjectRef
+---@param time_from_last_punch number
+---@param tool_capabilities ToolCapabilities
+---@param dir vector
+---@param distance number
+---@param damage int
+---@return number
+local function calculate_knockback(player, hitter, time_from_last_punch, tool_capabilities, dir, distance, damage)
     if player_attached[player:get_player_name()] then return 0 end
-    return old_calculate_knockback(player, ...)
+    return old_calculate_knockback(player, hitter, time_from_last_punch, tool_capabilities, dir, distance, damage)
 end
+core.calculate_knockback = calculate_knockback
 
 -- Check each player and apply animations
 ---@param _dtime number Passed through for mods that override this function.

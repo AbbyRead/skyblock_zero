@@ -2,23 +2,13 @@
 
 -- Engine API documented in lua_api.md that the stubs in third_party lack.
 
+---Scripting environment the code runs in. Set by the engine, undocumented in `lua_api.md`.
+---@type "game"|"client"|"mainmenu"|"emerge"|"async"|"async_game"
+INIT = "game"
+
 ---Maximum light level (14).
 ---@type integer
 core.LIGHT_MAX = 14
-
----Remove color and formatting escape sequences from `str`.
----@param str string
----@return string
-function core.strip_escapes(str) end
-
----@param path string
----@return boolean exists
-function core.path_exists(path) end
-
----Whether `ptype` is a param type that carries a color (`color`, `colorfacedir`, ...).
----@param ptype string
----@return boolean
-function core.is_colored_paramtype(ptype) end
 
 ---Defaults applied to every registered node.
 ---@type table<string, any>

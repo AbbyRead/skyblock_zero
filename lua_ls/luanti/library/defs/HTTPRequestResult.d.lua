@@ -30,3 +30,9 @@ HTTP status code
 Response body
 ]]
 ---@field  data string?
+--[[
+Error message. Only present if `not succeeded`.
+
+* @added 5.19.0
+]]
+---@field  error string?

@@ -2,6 +2,13 @@
 local assert, error, math, modlib, next, ipairs, pairs, setmetatable, string_char, table =
     assert, error, math, modlib, next, ipairs, pairs, setmetatable, string.char, table
 
+---glTF animation channel: keyframe list plus its output description.
+---@class modlib.b3d.Target
+---@field output_type string
+---@field b3d_field string
+---@field write_value fun(write_byte: function, value: any)
+---@field [integer] { frame: number, value: any }
+
 local mat4 = modlib.matrix4
 
 local read_int, read_single = modlib.binary.read_int, modlib.binary.read_single
@@ -875,6 +882,7 @@ do
             -- Keyframes?
             if node.keys then
                 -- Convert from a list of keyframes of three overrides to three lists of channels
+                ---@type table<string, modlib.b3d.Target>
                 local targets = {
                     translation = { output_type = "VEC3", b3d_field = "position", write_value = write_translation },
                     scale = { output_type = "VEC3", b3d_field = "scale", write_value = write_vector },
