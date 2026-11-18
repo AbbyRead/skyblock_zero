@@ -40,6 +40,20 @@ You should have received a copy of the GNU General Public License along with thi
 
 `textures/blast_furnace_power_port_sides.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
+`fissile_reactor_bottom.png` Copyright (C) 2026 AbbyRead. CC0 v1.0.
+
+`fissile_reactor_casing.png` Copyright (C) 2026 AbbyRead. CC0 v1.0.
+
+`fissile_reactor_controller.png` Copyright (C) 2026 AbbyRead. CC0 v1.0.
+
+`fissile_reactor_core.png` Copyright (C) 2026 AbbyRead. CC0 v1.0.
+
+`fissile_reactor_input.png` Copyright (C) 2026 AbbyRead. CC0 v1.0.
+
+`fissile_reactor_power_port.png` Copyright (C) 2026 AbbyRead. CC0 v1.0.
+
+`fissile_reactor_top.png` Copyright (C) 2026 AbbyRead. CC0 v1.0.
+
 `textures/large_liquid_storage_casing.png` grey square frame by TheEt1234.
 
 `textures/large_liquid_storage_casing_edge.png` blue square frame by TheEt1234.
