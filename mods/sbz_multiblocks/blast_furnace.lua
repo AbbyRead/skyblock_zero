@@ -299,7 +299,7 @@ core.register_node(
                         or (r[1] == inp3name and r[2] == inp1name and r[3] == inp2name)
                         or (r[1] == inp3name and r[2] == inp2name and r[3] == inp1name)
                     then
-                        out = ItemStack(recipe.output)
+                        out = ItemStack(recipe.output[1])
                         cost = {}
                         for k, v in pairs(recipe.items) do
                             cost[k] = ItemStack(v)

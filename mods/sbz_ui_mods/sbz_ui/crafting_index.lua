@@ -5,16 +5,15 @@ local INIT_DELAY_SECONDS = 0.01
 
 local internal = sbz_ui._crafting
 
----@param recipe UiCraftRecipe
+---@param recipe sbz_ui.CraftDef
 ---@return boolean
 local function is_recipe_craftable(recipe)
-    for _, itemname in pairs(recipe.items) do
-        local groups = string.find(itemname, GROUP_PREFIX)
-        if groups then
+    for _, spec in pairs(recipe.items) do
+        local itemname = ItemStack(spec):get_name()
+        if string.find(itemname, GROUP_PREFIX) then
             local items = sbz_ui.get_matching_items(itemname)
             if not next(items) then return false end
         else
-            itemname = ItemStack(itemname):get_name()
             local def = core.registered_items[itemname]
             if not def then return false end
             if (def.groups.not_in_craft_guide or 0) ~= 0 then return false end
@@ -41,8 +40,8 @@ local function register_normal_craft_recipes()
         for _, itemname in ipairs(all_names) do
             local recipes = core.get_all_craft_recipes(itemname)
             for _, recipe in ipairs(recipes or {}) do
-                -- Engine recipes carry the fields of `UiCraftRecipe` (see its `method` field).
-                local ui_recipe = recipe --[[@as UiCraftRecipe]]
+                -- Engine recipes carry the fields of `sbz_ui.CraftDef` (see its `method` field).
+                local ui_recipe = recipe --[[@as sbz_ui.CraftDef]]
                 if is_recipe_craftable(ui_recipe) then sbz_ui.register_craft(ui_recipe) end
             end
         end
@@ -55,7 +54,7 @@ local function register_fuel_recipes()
 
     local recipes = core.get_all_craft_recipes("")
     for i, recipe in ipairs(recipes or {}) do
-        sbz_ui.register_craft(recipe)
+        sbz_ui.register_craft(recipe --[[@as sbz_ui.CraftDef]])
     end
 end
 

@@ -39,30 +39,32 @@ function sbz_api.recipe.register_craft_type(def)
 end
 
 ---Register a craft. Takes effect on the next server step so crafts may precede their craft type.
----@param def sbz_api.Craft
+---@param def sbz_api.CraftDef
 function sbz_api.recipe.register_craft(def)
     -- Allow def.items to be passed as a single itemstring instead of a table of itemstrings
     if type(def.items) == "string" then def.items = { def.items } end
 
     -- I know I know its a HACK: - it allows for registering crafts for craft types which haven't loaded in yet
     core.after(0, function()
-        table.insert(reg_crafts, def)
-        sbz_ui.register_craft(def)
+        -- Normalizes `def` in place (`output` becomes `ItemStack[]`); `items` is a list by now
+        sbz_ui.register_craft(def --[[@as sbz_ui.CraftDef]])
+        local craft = def --[[@as sbz_api.Craft]]
+        table.insert(reg_crafts, craft)
 
-        local type = def.type
+        local type = craft.type
         local craft_def = reg_craft_types[type]
         assert(craft_def, type .. " is not a valid craft type")
 
-        table.insert(reg_crafts_by_type[type], def)
+        table.insert(reg_crafts_by_type[type], craft)
 
         if craft_def.single then
-            local item = ItemStack(def.items[1]) -- the only item
-            def.input_count = item:get_count()
-            def.input_name = item:get_name()
+            local item = ItemStack(craft.items[1]) -- the only item
+            craft.input_count = item:get_count()
+            craft.input_name = item:get_name()
 
             item:set_count(1)
             reg_crafts_by_type_single[type][item:get_name()] = reg_crafts_by_type_single[type][item:get_name()] or {}
-            table.insert(reg_crafts_by_type_single[type][item:get_name()], def)
+            table.insert(reg_crafts_by_type_single[type][item:get_name()], craft)
         end
     end)
 end
@@ -140,6 +142,7 @@ function sbz_api.recipe.resolve_craft(item_or_list, type, is_list)
 
     local list = item_or_list --[=[@as ItemStack[]]=]
     -- TODO: IF NEEDED: Optimize this
+    ---@param craft sbz_api.Craft
     local function inner_loop(craft)
         -- Need to compare list to craft.items
         -- Is this O(n^2): Yes, but ehh whatever i'm no leetcoder
@@ -161,7 +164,7 @@ function sbz_api.recipe.resolve_craft(item_or_list, type, is_list)
             if not matched then return end
         end
 
-        return ItemStack(craft.output), max_count, decremented
+        return ItemStack(craft.output[1]), max_count, decremented
     end
     local crafts = reg_crafts_by_type[type]
     for _, craft in ipairs(crafts) do

@@ -3,18 +3,29 @@
 ---Input item to replacement item pair, as in the engine's `replacements`.
 ---@alias CraftReplacement [Item.namelike, Item.name]
 
----A shaped/shapeless recipe as sbz_ui stores it internally, distinct from
----the engine's `CraftRecipe` union (`third_party/luanti_lsp_defs/library/defs/crafting/`),
----which can't be extended here since it's a discriminated alias, not a class.
----Passed to `sbz_ui.register_craft` with a looser shape (`output` may be a
----string, table, or ItemStack); once stored in `sbz_ui.crafts_for`, `output`
----has been normalized to `ItemStack[]`.
----@class UiCraftRecipe
+---Recipe as passed to `sbz_ui.register_craft`. `output` is loose here;
+---registration normalizes it in place into `UiCraftRecipe.output`, so the
+---same table must be read as `UiCraftRecipe` (or a subclass) afterwards.
+---@class sbz_ui.CraftDef
 ---@field type? string Custom types like "digging", "fuel", "shaped", etc.
 ---@field method? string Expected by engine output, removed during normalization
----@field output any string|table|ItemStack|ItemStack[] before normalization
+---@field output string|ItemStack|(string|ItemStack)[]
 ---@field replacements? CraftReplacement[]
----@field items string[] Input item/group specs
+---@field items (string|ItemStack)[] Input item/group specs (stacks carry count and metadata)
+---@field width? integer Shaped recipe width; `0`/`nil` implies shapeless
+---@field priority? number Higher priority recipes sort first
+---@field canonical? boolean Main way to get the output
+---@field [string] any Further keys read by the crafting UI (e.g. `ui_category`).
+
+---A recipe as sbz_ui stores it (`sbz_ui.crafts_for`), distinct from the
+---engine's `CraftRecipe` union, which can't be extended here since it's a
+---discriminated alias, not a class. Never an itemstring: read `output[1]`,
+---not `output`, when a single result is needed.
+---@class UiCraftRecipe
+---@field type? string Custom types like "digging", "fuel", "shaped", etc.
+---@field output sbz.ItemStackList Normalized by registration. May be empty.
+---@field replacements? CraftReplacement[]
+---@field items (string|ItemStack)[] Input item/group specs (stacks carry count and metadata)
 ---@field width integer|nil Shaped recipe width; `0`/`nil` implies shapeless
 ---@field priority number|nil Higher priority recipes sort first
 ---@field canonical boolean|nil Main way to get the output; sorts before `priority` in recipe lists

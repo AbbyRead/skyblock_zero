@@ -72,7 +72,7 @@ function sbz_ui.tag_canonical_craft(def)
     canonical_keys[craft_key(def.output, def.recipe or def.items)] = true
 end
 
----@param options UiCraftRecipe | table
+---@param options sbz_ui.CraftDef
 function sbz_ui.register_craft(options)
     if not options.output then return end
 
@@ -99,6 +99,8 @@ function sbz_ui.register_craft(options)
         }
     end
 
+    ---@type ItemStack[]
+    local stacks = {}
     do
         local outputs = options.output
         if type(outputs) == "string" then
@@ -110,31 +112,31 @@ function sbz_ui.register_craft(options)
         end
         assert(type(outputs) == "table", "Invalid 'output' field: " .. type(options.output))
 
-        options.output = {}
         for _, itemstack in
             ipairs(outputs --[=[@as (string|ItemStack)[]]=])
         do
             local stack = ItemStack(itemstack)
-            if not stack:is_empty() then table.insert(options.output, stack) end
+            if not stack:is_empty() then table.insert(stacks, stack) end
         end
     end
+    options.output = stacks
+    -- Normalized in place: the caller's table is now stored as-is
+    local recipe = options --[[@as UiCraftRecipe]]
 
-    if not options.canonical and canonical_keys[craft_key(options.output, options.items)] then
-        options.canonical = true
-    end
+    if not recipe.canonical and canonical_keys[craft_key(recipe.output, recipe.items)] then recipe.canonical = true end
 
-    local fake_output = #options.output > 0 and options.output or { ItemStack("") }
+    local fake_output = #recipe.output > 0 and recipe.output or { ItemStack("") }
 
     for _, itemstack in ipairs(fake_output) do
         local item_name = itemstack:get_name()
         if not sbz_ui.crafts_for.recipe[item_name] then sbz_ui.crafts_for.recipe[item_name] = {} end
-        table.insert(sbz_ui.crafts_for.recipe[item_name], options)
+        table.insert(sbz_ui.crafts_for.recipe[item_name], recipe)
     end
 
     for _, itemstack in ipairs(fake_output) do
         local item_name = itemstack:get_name()
         for _, callback in ipairs(sbz_ui.craft_registered_callbacks) do
-            callback(item_name, options)
+            callback(item_name, recipe)
         end
     end
 end

@@ -50,10 +50,20 @@ Additional fields specific to SBZ: original_pos, owner (player name, "" if none)
 ---@field uses_crafting_grid boolean? Forced to false for `single` types.
 ---@field single boolean? One input stack per craft, looked up by item name.
 
+---Craft as passed to `sbz_api.recipe.register_craft`.
+---@class sbz_api.CraftDef
+---@field type string Name of a registered `CraftType`.
+---@field output string|ItemStack|(string|ItemStack)[]
+---@field items string|(string|ItemStack)[] Inputs. A lone string is wrapped in a list on registration.
+---@field chance? number Used by random-output machines.
+---@field [string] any Further keys read by the unified inventory (e.g. `ui_category`).
+
+---Craft as stored in `sbz_api.recipe.registered_crafts*`. Registration normalizes
+---the `CraftDef` table in place, so `output` is no longer what was passed in.
 ---@class sbz_api.Craft
 ---@field type string Name of a registered `CraftType`.
----@field output string|ItemStack
----@field items (string|ItemStack)[] Inputs. A lone string is also accepted and wrapped in a list on registration.
+---@field output sbz.ItemStackList Normalized list; use `output[1]` for the main result.
+---@field items (string|ItemStack)[] Inputs.
 ---@field chance number? Used by random-output machines.
 ---@field input_count integer? Set on registration for `single` types.
 ---@field input_name string? Set on registration for `single` types.

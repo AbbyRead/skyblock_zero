@@ -15,13 +15,14 @@ local function _make_serializable(obj, seen)
         if seen[obj] then return 0 end
         seen[obj] = true
 
+        local copy = {}
         for key, value in pairs(obj) do
             local k = _make_serializable(key, seen)
             local v = _make_serializable(value, seen)
 
-            if k == nil or v == nil then obj[key] = nil end
+            if k ~= nil and v ~= nil then copy[k] = v end
         end
-        return obj
+        return copy
     else
         return nil
     end
