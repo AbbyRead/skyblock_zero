@@ -14,6 +14,8 @@
 
 ### Images and Textures
 
+`big_rough_spikes.png` Copyright (C) 2026 AbbyRead. CC0.
+
 `textures/brubble.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `textures/brubble_span.png` Copyright (C) 2026 AbbyRead. CC0.
@@ -38,7 +40,11 @@
 
 `textures/jagged_blob.png` Copyright (C) 2026 AbbyRead. CC0.
 
+`textures/sbz_spikes.png` Copyright (C) 2026 AbbyRead. CC0.
+
 `textures/sludge.png` Copyright (C) 2026 AbbyRead. CC0.
+
+`textures/spikes_8x8.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `textures/trash_orb.png` Copyright (C) 2026 AbbyRead. CC0.
 
@@ -51,3 +57,4 @@
 `textures/yalk.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `textures/zaclay.png` Copyright (C) 2025 ChefZander. CC BY-SA 4.0.
+
