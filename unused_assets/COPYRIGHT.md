@@ -24,6 +24,8 @@
 
 `textures/clay_flatter.png` Copyright (C) 2026 AbbyRead. CC0.
 
+`textures/corrugated_pipe_sprite_sheet.png` Copyright (C) 2026 AbbyRead. CC0.
+
 `textures/crunchy_blob.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `textures/demon_substrate_active.png` Copyright (C) 2026 AbbyRead. CC0.
