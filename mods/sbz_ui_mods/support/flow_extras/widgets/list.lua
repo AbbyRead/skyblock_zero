@@ -32,10 +32,10 @@ local function ThemableList(fields)
         bgimg = { bgimg }
     end
     local bgimg_idx = 1 + (fields.starting_item_index or 0)
-    return gui.Stack({
+    return gui.Stack {
         align_h = "center",
         align_v = "center",
-        flow_extras.Grid({
+        flow_extras.Grid {
             w = fields.w,
             h = fields.h,
             VBox = function(sub_fields)
@@ -51,12 +51,12 @@ local function ThemableList(fields)
                 local the_image = bgimg[bgimg_idx]
                 assert(type(the_image) ~= "nil", "must not be a nil image " .. bgimg_idx)
                 bgimg_idx = bgimg_idx + 1
-                return (type(the_image) == "boolean" and not the_image) and gui.Spacer({ w = 1, h = 1, expand = false })
-                    or gui.Image({ w = 1, h = 1, texture_name = the_image })
+                return (type(the_image) == "boolean" and not the_image) and gui.Spacer { w = 1, h = 1, expand = false }
+                    or gui.Image { w = 1, h = 1, texture_name = the_image }
             end,
-        }),
+        },
         gui.List(fields),
-    })
+    }
 end
 
 ---A themable list with remainder support.
@@ -79,7 +79,7 @@ function flow_extras.List(fields)
     local align_v = fields.align_v
     local spacing = fields.spacing
 
-    local main_list = ThemableList({
+    local main_list = ThemableList {
         inventory_location = inventory_location,
         list_name = list_name,
         w = w,
@@ -87,7 +87,7 @@ function flow_extras.List(fields)
         starting_item_index = starting_item_index,
         bgimg = bgimg,
         spacing = spacing,
-    })
+    }
 
     local has_remainder = remainder and remainder > 0
     local has_listring = #listring > 1
@@ -103,7 +103,7 @@ function flow_extras.List(fields)
         main_list,
     }
     if has_remainder then
-        local remainder_list = ThemableList({
+        local remainder_list = ThemableList {
             inventory_location = inventory_location,
             list_name = list_name,
             w = remainder_v and remainder or 1,
@@ -111,24 +111,24 @@ function flow_extras.List(fields)
             starting_item_index = (w * h) + (starting_item_index or 0),
             bgimg = bgimg,
             spacing = spacing,
-        })
+        }
         wrapper[#wrapper + 1] = (
             (not remainder_align) and remainder_list
-            or remainder_v and gui.HBox({
+            or remainder_v and gui.HBox {
                 align_h = remainder_align,
                 remainder_list,
-            })
-            or gui.VBox({
+            }
+            or gui.VBox {
                 align_v = remainder_align,
                 remainder_list,
-            })
+            }
         )
     end
     if has_listring then
-        wrapper[#wrapper + 1] = gui.Listring({
+        wrapper[#wrapper + 1] = gui.Listring {
             inventory_location = inventory_location,
             list_name = list_name,
-        })
+        }
     end
     for _, item in ipairs(listring) do
         wrapper[#wrapper + 1] = gui.Listring(item)

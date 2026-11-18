@@ -107,19 +107,19 @@ end
 
 sbz_ui.register_craft_type("fuel", {
     description = S("Burning"),
-    icon = pick_by_mod({
+    icon = pick_by_mod {
         ["sbz_bio"] = "burner.png",
-    }),
+    },
     width = SINGLE_SLOT_SIZE,
     height = SINGLE_SLOT_SIZE,
 })
 
 sbz_ui.register_craft_type("cooking", {
     description = S("Cooking"),
-    icon = pick_by_mod({
+    icon = pick_by_mod {
         -- Modifier is [verticalframe:<frame count>:<frame index, 0-based>
         ["sbz_chem"] = "hpef_front.png^[verticalframe:5:1",
-    }),
+    },
     width = SINGLE_SLOT_SIZE,
     height = SINGLE_SLOT_SIZE,
 })

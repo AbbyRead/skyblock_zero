@@ -17,7 +17,7 @@ else
     end
     function core.formspec_escape(text)
         if text then
-            for _, n in ipairs({ "\\", "]", "[", ";", "," }) do
+            for _, n in ipairs { "\\", "]", "[", ";", "," } do
                 text = text:gsub("%" .. n, "\\" .. n)
             end
         end

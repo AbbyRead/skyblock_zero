@@ -74,31 +74,31 @@ function gui.PaginatedVBox(def)
     page = pages[current_page] or {}
     page.h = h
 
-    return gui.VBox({
+    return gui.VBox {
         min_w = w or inner_w,
         gui.VBox(page),
-        gui.HBox({
-            gui.Button({
+        gui.HBox {
+            gui.Button {
                 label = "<",
                 on_event = function(_, ctx)
                     ctx.form[paginator_name] = max(current_page - 1, 1)
                     return true
                 end,
-            }),
-            gui.Label({
+            },
+            gui.Label {
                 label = S("Page @1 of @2", current_page, #pages),
                 align_h = "center",
                 expand = true,
-            }),
-            gui.Button({
+            },
+            gui.Button {
                 label = ">",
                 on_event = function(_, ctx)
                     ctx.form[paginator_name] = current_page + 1
                     return true
                 end,
-            }),
-        }),
-    })
+            },
+        },
+    }
 end
 
 function gui.ScrollableVBox(def)
@@ -132,12 +132,12 @@ function gui.ScrollableVBox(def)
     end
 
     local opts = {}
-    return gui.HBox({
+    return gui.HBox {
         align_h = align_h,
         align_v = align_v,
         expand = expand_box,
 
-        gui.ScrollContainer({
+        gui.ScrollContainer {
             expand = true,
             w = w or inner_w,
             h = h,
@@ -151,10 +151,10 @@ function gui.ScrollableVBox(def)
                 opts.max = max(inner_h - self.h + 0.05, 0) * 10
                 opts.thumbsize = (self.h / inner_h) * (inner_h - self.h) * 10
             end,
-        }),
-        gui.ScrollbarOptions({ opts = opts }),
+        },
+        gui.ScrollbarOptions { opts = opts },
         gui.Scrollbar(scrollbar),
-    })
+    }
 end
 
 function gui.Flow(def)

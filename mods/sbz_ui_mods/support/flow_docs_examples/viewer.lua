@@ -60,11 +60,11 @@ local function wrap_text(text, width, max_lines)
 end
 
 local function error_panel(message)
-    return gui.VBox({
+    return gui.VBox {
         min_w = 8,
-        gui.Label({ label = "This example could not be shown:" }),
-        gui.Label({ label = wrap_text(tostring(message), 60, 8) }),
-    })
+        gui.Label { label = "This example could not be shown:" },
+        gui.Label { label = wrap_text(tostring(message), 60, 8) },
+    }
 end
 
 -- Apply a formspec prepend set by an example, or restore the player's own.
@@ -124,11 +124,11 @@ local function step(delta)
 end
 
 local function arrow(name, label, x, on_event)
-    return gui.Container({
+    return gui.Container {
         w = 0,
         h = 0,
         align_v = "center",
-        gui.Button({
+        gui.Button {
             name = name,
             label = label,
             on_event = on_event,
@@ -137,8 +137,8 @@ local function arrow(name, label, x, on_event)
             w = BTN_SIZE,
             h = BTN_SIZE,
             style = { noclip = true },
-        }),
-    })
+        },
+    }
 end
 
 local function toggle_source()
@@ -154,27 +154,27 @@ local function caption(text, show_source, on_toggle)
         longest = math.max(longest, #line)
         count = count + 1
     end
-    return gui.Container({
+    return gui.Container {
         w = 0,
         h = 0,
         align_v = "end",
-        gui.Box({
+        gui.Box {
             x = -2,
             y = 1,
             w = 17,
             h = 1,
             color = "#000000B0",
             style = { noclip = true },
-        }),
-        gui.Label({
+        },
+        gui.Label {
             x = -1,
             y = 1.2,
             w = 15,
             h = 2,
             label = text,
             style = { noclip = true },
-        }),
-        gui.Button({
+        },
+        gui.Button {
             x = -3,
             y = -1,
             w = 1.2,
@@ -182,13 +182,13 @@ local function caption(text, show_source, on_toggle)
             label = show_source and "Demo" or "Code",
             on_event = on_toggle,
             style = { noclip = true },
-        }),
-    })
+        },
+    }
 end
 
 -- Wrap the example so it keeps its exact size, with controls outside it.
 local function frame(root, text, nav_enabled, show_source, on_toggle)
-    local outer = gui.HBox({ padding = 0, spacing = 0 })
+    local outer = gui.HBox { padding = 0, spacing = 0 }
     for _, key in ipairs(HOISTED) do
         outer[key] = root[key]
         root[key] = nil
@@ -216,16 +216,16 @@ viewer = flow.make_gui(function(player, ctx)
 
     local root
     if state.show_source then
-        root = gui.VBox({
-            gui.Label({ label = "Original Source: " .. example.file .. ":" .. example.line }),
-            gui.Textarea({
+        root = gui.VBox {
+            gui.Label { label = "Original Source: " .. example.file .. ":" .. example.line },
+            gui.Textarea {
                 w = 15,
                 h = 8,
                 name = "fde_source_code",
                 label = "",
                 default = example.code,
-            }),
-        })
+            },
+        }
         local text = ("%d/%d  %s\n%s:%d  [source view]"):format(
             state.index,
             #examples,

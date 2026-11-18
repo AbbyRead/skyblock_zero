@@ -10,7 +10,9 @@ local function split_by_space(s)
 end
 
 core.register_chatcommand("dev_abyss_state", {
-    description = S("Sets the abyss state for a player (none, trapped, free, nosafenet (nosafenet can cause issues becareful))"),
+    description = S(
+        "Sets the abyss state for a player (none, trapped, free, nosafenet (nosafenet can cause issues becareful))"
+    ),
     params = "<name> [free|trapped|nosafenet]",
 
     privs = { ["server"] = true },

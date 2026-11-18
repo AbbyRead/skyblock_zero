@@ -180,7 +180,7 @@ function sbz_realms.set_area_to_air(pos1, pos2)
 end
 
 local function nd(node)
-    if type(node) == "string" then node = { name = node, param2 = 240} end
+    if type(node) == "string" then node = { name = node, param2 = 240 } end
     return node
 end
 

@@ -2734,7 +2734,9 @@ package.preload["teal.check.relations"] = function(...)
                     if (not not a.is_method) ~= not not b.is_method then
                         return false,
                             {
-                                errors.new("different number of input arguments: method and non-method are not the same type"),
+                                errors.new(
+                                    "different number of input arguments: method and non-method are not the same type"
+                                ),
                             }
                     end
                     return false,
@@ -4980,10 +4982,12 @@ package.preload["teal.check.visitors"] = function(...)
                 local args = a_type(
                     node.exps,
                     "tuple",
-                    { tuple = {
-                        node.exps[2] and exptypes[2],
-                        node.exps[3] and exptypes[3],
-                    } }
+                    {
+                        tuple = {
+                            node.exps[2] and exptypes[2],
+                            node.exps[3] and exptypes[3],
+                        },
+                    }
                 )
                 local exp1type = self:resolve_for_call(exptypes[1], args, false)
 

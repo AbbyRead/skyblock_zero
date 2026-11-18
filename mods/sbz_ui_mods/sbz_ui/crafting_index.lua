@@ -97,11 +97,11 @@ local function register_unique_recipes(list, craft_type)
         end
         table.sort(items)
 
-        sbz_ui.register_craft({
+        sbz_ui.register_craft {
             type = craft_type,
             items = items,
             output = output,
-        })
+        }
     end
 end
 
@@ -159,12 +159,12 @@ local function register_dig_drops(name)
     if type(def.drop) == "string" then
         local dstack = ItemStack(def.drop)
         if not dstack:is_empty() and dstack:get_name() ~= name then
-            sbz_ui.register_craft({
+            sbz_ui.register_craft {
                 type = "digging",
                 items = { name },
                 output = def.drop,
                 width = SHAPELESS_CRAFT_WIDTH,
-            })
+            }
         end
     elseif type(def.drop) == "table" then
         local drop_guaranteed = {}
@@ -197,20 +197,20 @@ local function register_dig_drops(name)
             end
         end
         for itemstring, count in pairs(drop_guaranteed) do
-            sbz_ui.register_craft({
+            sbz_ui.register_craft {
                 type = "digging",
                 items = { name },
                 output = itemstring .. " " .. count,
                 width = SHAPELESS_CRAFT_WIDTH,
-            })
+            }
         end
         for itemstring, count in pairs(drop_maybe) do
-            sbz_ui.register_craft({
+            sbz_ui.register_craft {
                 type = "digging_chance",
                 items = { name },
                 output = itemstring .. " " .. count,
                 width = SHAPELESS_CRAFT_WIDTH,
-            })
+            }
         end
     end
 end

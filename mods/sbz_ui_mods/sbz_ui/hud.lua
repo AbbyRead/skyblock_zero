@@ -22,14 +22,14 @@ local function add_item_name_hud(player)
     end
 
     item_names[player_name] = {
-        hud = player:hud_add({
+        hud = player:hud_add {
             [core.has_feature("hud_def_type_field") and "type" or "hud_elem_type"] = "text",
             position = { x = 0.5, y = 1 },
             offset = off,
             alignment = { x = 0, y = -1 },
             number = HUD_COLOR_WHITE,
             text = "",
-        }),
+        },
         dtime = dlimit, -- Start already "expired" so no text shows until the item changes
         index = 1,
         itemname = "",

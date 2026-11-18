@@ -262,7 +262,9 @@ end
 
 local function safe_split(str, seperator, include_empty, max_splits, sep_is_pattern)
     if sep_is_pattern == true then
-        error("In string.split, the last argument (sep_is_pattern) must be false or nil due to sandboxing resource restrictions.")
+        error(
+            "In string.split, the last argument (sep_is_pattern) must be false or nil due to sandboxing resource restrictions."
+        )
     end
     return string.split(str, seperator, include_empty, max_splits, false)
 end

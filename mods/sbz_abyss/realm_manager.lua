@@ -128,16 +128,18 @@ function sbz_realms.register_realm(realm_type, data)
                                         local index = area:index(x, y, z)
 
                                         if param2_data[index] == 0 then
-                                            local node_name =
-                                                core.get_name_from_content_id(voxel_data[index])
+                                            local node_name = core.get_name_from_content_id(voxel_data[index])
                                             local def = core.registered_nodes[node_name]
 
-                                            if def and def.palette
+                                            if
+                                                def
+                                                and def.palette
                                                 and (
                                                     def.paramtype2 == "color"
                                                     or def.paramtype2 == "colorwallmounted"
                                                     or def.paramtype2 == "colorfacedir"
-                                                ) then
+                                                )
+                                            then
                                                 param2_data[index] = 240
                                                 changed = true
                                             end

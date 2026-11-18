@@ -279,12 +279,12 @@ local function snippet_builder(example, src, name)
         setfenv(chunk, make_snippet_env(player, ctx, calls))
         local ok, err = pcall(chunk)
         if not ok then calls[#calls + 1] = "Error: " .. tostring(err) end
-        return gui.VBox({
-            gui.Label({ label = "This snippet has no UI. Its code:" }),
-            gui.Label({ label = example.code }),
-            gui.Label({ label = "Calls recorded when it runs:" }),
-            gui.Label({ label = #calls > 0 and table.concat(calls, "\n") or "(none)" }),
-        })
+        return gui.VBox {
+            gui.Label { label = "This snippet has no UI. Its code:" },
+            gui.Label { label = example.code },
+            gui.Label { label = "Calls recorded when it runs:" },
+            gui.Label { label = #calls > 0 and table.concat(calls, "\n") or "(none)" },
+        }
     end
 end
 
@@ -322,10 +322,10 @@ function M.instantiate(example, player)
         if example.code:find("render_to_formspec_string", 1, true) then
             local inner = build
             build = function(player_obj, ctx)
-                return gui.VBox({
-                    gui.Label({ label = "This label belongs to the outer formspec" }),
+                return gui.VBox {
+                    gui.Label { label = "This label belongs to the outer formspec" },
                     inner(player_obj, ctx),
-                })
+                }
             end
         end
         return build, captured.ctx or start, extras

@@ -234,7 +234,7 @@ local function parse_elem(elem, custom_handlers)
         if good then
             return ast_elem, true
         else
-            return nil, 'Invalid element "' .. raw_unparse({ elem }) .. '": ' .. tostring(ast_elem)
+            return nil, 'Invalid element "' .. raw_unparse { elem } .. '": ' .. tostring(ast_elem)
         end
     end
 
@@ -252,7 +252,7 @@ local function parse_elem(elem, custom_handlers)
         if good then return ast_elem, custom_element end
     end
 
-    return nil, 'Invalid element "' .. raw_unparse({ elem }) .. '": ' .. tostring(ast_elem)
+    return nil, 'Invalid element "' .. raw_unparse { elem } .. '": ' .. tostring(ast_elem)
 end
 
 -- Parse a formspec string into a formspec AST. See API.md for an example.

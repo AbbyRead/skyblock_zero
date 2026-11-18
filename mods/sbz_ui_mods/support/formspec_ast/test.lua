@@ -484,7 +484,7 @@ it("can parse dropdown[]", function()
     local expected = "dropdown[0,0;1,2;test;abc,def,ghi,jkl;2;true]"
     assert.equals(
         expected,
-        assert(formspec_ast.ast_to_formspec({
+        assert(formspec_ast.ast_to_formspec {
             {
                 type = "dropdown",
                 x = 0,
@@ -496,11 +496,11 @@ it("can parse dropdown[]", function()
                 selected_idx = 2,
                 index_event = true,
             },
-        }))
+        })
     )
     assert.equals(
         expected,
-        assert(formspec_ast.ast_to_formspec({
+        assert(formspec_ast.ast_to_formspec {
             {
                 type = "dropdown",
                 x = 0,
@@ -512,7 +512,7 @@ it("can parse dropdown[]", function()
                 selected_idx = 2,
                 index_event = true,
             },
-        }))
+        })
     )
 end)
 
@@ -521,7 +521,7 @@ it("can unparse style with name", function()
     local expected = "style_type[test;abc=def]"
     assert.equals(
         expected,
-        assert(formspec_ast.ast_to_formspec({
+        assert(formspec_ast.ast_to_formspec {
             {
                 type = "style_type",
                 name = "test",
@@ -529,11 +529,11 @@ it("can unparse style with name", function()
                     abc = "def",
                 },
             },
-        }))
+        })
     )
     assert.equals(
         expected,
-        assert(formspec_ast.ast_to_formspec({
+        assert(formspec_ast.ast_to_formspec {
             {
                 type = "style_type",
                 selectors = {
@@ -543,7 +543,7 @@ it("can unparse style with name", function()
                     abc = "def",
                 },
             },
-        }))
+        })
     )
 end)
 

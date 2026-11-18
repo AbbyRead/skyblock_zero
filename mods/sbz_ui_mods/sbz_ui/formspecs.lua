@@ -92,13 +92,13 @@ function sbz_ui.icon_slot(player, def)
         align_h = "center",
         align_v = "center",
     })
-    stack[2] = gui.Image({
+    stack[2] = gui.Image {
         w = def.icon_size,
         h = def.icon_size,
         -- Overhang the slot without growing the stack
         padding = -(def.icon_size - 1) / 2,
         texture_name = sbz_ui.get_slot_icon_texture(player, def.icon),
-    })
+    }
     return gui.Stack(stack)
 end
 
@@ -117,14 +117,14 @@ end
 
 ---One flat color filling a Stack. An image rather than a box.
 local function stack_fill(color, inset)
-    return gui.Image({
+    return gui.Image {
         w = 0,
         h = 0,
         align_h = "fill",
         align_v = "fill",
         padding = inset,
         texture_name = sbz_ui.solid_texture(color),
-    })
+    }
 end
 
 --------------------------------------------------------------------------------
@@ -134,7 +134,7 @@ end
 ---@param label string
 ---@param widget table
 function sbz_ui.labeled(label, widget)
-    return gui.VBox({ spacing = 0, gui.Label({ label = label }), widget })
+    return gui.VBox { spacing = 0, gui.Label { label = label }, widget }
 end
 
 ---Field (`def` is a gui.Field definition) with a themed box behind it when the theme defines one
@@ -153,15 +153,15 @@ function sbz_ui.themed_field(player, def)
     local stack
     if outline then
         -- Opaque ring, then the fill inset by the outline width
-        stack = gui.Stack({
+        stack = gui.Stack {
             stack_fill(outline),
             stack_fill(fill or box_color, FIELD_OUTLINE),
             gui.Field(def),
-        })
+        }
     elseif fill then
-        stack = gui.Stack({ bgcolor = box_color, stack_fill(fill), gui.Field(def) })
+        stack = gui.Stack { bgcolor = box_color, stack_fill(fill), gui.Field(def) }
     else
-        stack = gui.Stack({ bgcolor = box_color, gui.Field(def) })
+        stack = gui.Stack { bgcolor = box_color, gui.Field(def) }
     end
     stack.expand, stack.align_h, stack.align_v = expand, align_h, align_v
     return stack
@@ -172,11 +172,11 @@ end
 ---@param player PlayerRef
 ---@param content table
 function sbz_ui.panel(player, content)
-    return gui.Stack({
+    return gui.Stack {
         bgcolor = sbz_ui.get_theme_color(player, "box"),
         padding = metrics.panel_pad,
         content,
-    })
+    }
 end
 
 ---Error banner overlay (see `sbz_ui.show_error`)
@@ -194,13 +194,13 @@ function sbz_ui.notice_banner(player, notice, max_w)
         text = core.hypertext_escape(plain),
     }, ("<center><style color=%s>%%s</style></center>"):format(NOTICE.color))
 
-    return gui.Stack({
+    return gui.Stack {
         align_h = "center",
         align_v = "top",
         padding = NOTICE.margin,
         -- The margin stays outside the tinted stack, as a container tints its own padding
-        gui.Stack({ bgcolor = NOTICE.bg, gui.VBox({ padding = NOTICE.pad, text }) }),
-    })
+        gui.Stack { bgcolor = NOTICE.bg, gui.VBox { padding = NOTICE.pad, text } },
+    }
 end
 
 ---Hypertext with the theme tags prepended
@@ -235,22 +235,22 @@ function sbz_ui.grid(widgets, cols, cell_size, opts)
     opts = opts or {}
     local spacing = opts.spacing or metrics.btn_gap
     local rows = math.max(opts.rows or 0, math.ceil(#widgets / cols))
-    if rows == 0 then return gui.Nil({}) end
+    if rows == 0 then return gui.Nil {} end
     local function spaced(constructor)
         return function(children)
             children.spacing = spacing
             return constructor(children)
         end
     end
-    return flow_extras.Grid({
+    return flow_extras.Grid {
         w = cols,
         h = rows,
         VBox = spaced(gui.VBox),
         HBox = spaced(gui.HBox),
         children_by_index = function(i)
-            return widgets[i] or gui.Spacer({ expand = false, min_w = cell_size, min_h = cell_size })
+            return widgets[i] or gui.Spacer { expand = false, min_w = cell_size, min_h = cell_size }
         end,
-    })
+    }
 end
 
 --------------------------------------------------------------------------------

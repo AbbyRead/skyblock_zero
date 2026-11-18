@@ -413,7 +413,7 @@ local warnings_mt = {
 }
 
 local sort_order = {}
-for i, key in ipairs({ "w", "h", "name", "align_h", "align_v", "padding", "spacing" }) do
+for i, key in ipairs { "w", "h", "name", "align_h", "align_v", "padding", "spacing" } do
     sort_order[key] = ("\1%02x"):format(i)
 end
 
@@ -447,7 +447,7 @@ inspector = flow.make_gui(function(player, ctx)
 
     if not ok then
         ictx.error = tree
-        tree = gui.Spacer({ inspector_type = "(error building GUI)" })
+        tree = gui.Spacer { inspector_type = "(error building GUI)" }
     end
 
     tree.padding = tree.padding or 0.3
@@ -478,18 +478,18 @@ inspector = flow.make_gui(function(player, ctx)
 
     -- HACK: Force flow to calculate the size of all elements
     local layout_ok, err = xpcall(function()
-        gui.Flow({ w = 999, tree })
+        gui.Flow { w = 999, tree }
     end, debug.traceback)
     if not layout_ok then
         ictx.error = err
         -- The inspector does not like a non-box element being the root
-        tree = gui.Stack({
+        tree = gui.Stack {
             min_h = 1,
-            gui.Label({
+            gui.Label {
                 label = S("Error when laying out GUI"),
                 align_h = "center",
-            }),
-        })
+            },
+        }
     end
 
     -- Show the error message after any warnings
@@ -497,9 +497,9 @@ inspector = flow.make_gui(function(player, ctx)
 
     if ictx.show_picker then
         -- Build an overlay
-        tree = gui.Stack({
+        tree = gui.Stack {
             tree,
-            gui.StyleType({
+            gui.StyleType {
                 selectors = { "button" },
                 props = {
                     border = false,
@@ -507,13 +507,13 @@ inspector = flow.make_gui(function(player, ctx)
                     bgimg_middle = 8,
                     bgimg_hovered = "flow_inspector_selection.png",
                 },
-            }),
-            gui.StyleType({
+            },
+            gui.StyleType {
                 selectors = { "button:hovered", "button:pressed" },
                 props = { bgimg = "flow_inspector_selection.png", border = false, bgimg_middle = 8 },
-            }),
+            },
             build_overlay(tree, elements, parents),
-        })
+        }
     elseif node and node.x and node.y and node.w and node.h and parents[node] then
         -- Show a border around the selected element
         -- The position and size are copied from the element in case it has
@@ -528,14 +528,14 @@ inspector = flow.make_gui(function(player, ctx)
         h = h + padding * 2 + padding_top
         node.x, node.y = padding, node.y - y
 
-        local stack = gui.Stack({
+        local stack = gui.Stack {
             x = x,
             y = y,
             w = w,
             h = h,
             expand = node.expand,
             bgcolor = "#030",
-            gui.Stack({
+            gui.Stack {
                 x = 0,
                 y = 0,
                 w = w,
@@ -543,7 +543,7 @@ inspector = flow.make_gui(function(player, ctx)
                 align_h = align_h,
                 align_v = align_v,
                 node,
-                gui.Image({
+                gui.Image {
                     x = 0,
                     y = 0,
                     w = 0,
@@ -552,8 +552,8 @@ inspector = flow.make_gui(function(player, ctx)
                     align_v = "fill",
                     texture_name = "flow_inspector_padding.png",
                     middle_x = 8,
-                }),
-                gui.Image({
+                },
+                gui.Image {
                     x = padding,
                     y = padding,
                     w = 0,
@@ -563,9 +563,9 @@ inspector = flow.make_gui(function(player, ctx)
                     align_v = "fill",
                     texture_name = "flow_inspector_selection.png",
                     middle_x = 8,
-                }),
-            }),
-        })
+                },
+            },
+        }
 
         parents[node][indexes[node]] = stack
     end
@@ -617,7 +617,7 @@ inspector = flow.make_gui(function(player, ctx)
 
     local win_info = core.get_player_window_information and core.get_player_window_information(name)
     local size = win_info and win_info.max_formspec_size or { x = 0, y = 0 }
-    return gui.HBox({
+    return gui.HBox {
         no_prepend = true,
         bg_fullscreen = true,
         spacing = 1,
@@ -626,15 +626,15 @@ inspector = flow.make_gui(function(player, ctx)
         min_h = size.y,
 
         -- Left side pane
-        gui.VBox({
+        gui.VBox {
             bgimg = "flow_inspector_bg.png",
             bgimg_middle = 32,
             padding = 0.3,
-            gui.Label({ label = S("Flow inspector") }),
-            gui.TableOptions({
+            gui.Label { label = S("Flow inspector") },
+            gui.TableOptions {
                 opts = { opendepth = 3 },
-            }),
-            gui.TableColumns({
+            },
+            gui.TableColumns {
                 tablecolumns = {
                     { type = "tree", opts = {} },
                     { type = "image", opts = id_to_icon },
@@ -643,77 +643,77 @@ inspector = flow.make_gui(function(player, ctx)
                     { type = "color", opts = {} },
                     { type = "text", opts = {} },
                 },
-            }),
-            gui.Table({
+            },
+            gui.Table {
                 w = 6,
                 h = 10,
                 expand = true,
                 cells = cells,
                 name = table_name,
-            }),
+            },
 
-            gui.Checkbox({
+            gui.Checkbox {
                 name = table_name .. "hide_right_pane",
                 label = S("Hide side pane"),
-            }),
-            gui.Button({
+            },
+            gui.Button {
                 label = ictx.show_picker and S("Cancel") or S("Pick element"),
                 on_event = function()
                     ictx.show_picker = not ictx.show_picker
                     return true
                 end,
-            }),
-        }),
+            },
+        },
 
         -- Reset tablecolumns
-        gui.TableColumns({
+        gui.TableColumns {
             tablecolumns = {
                 { type = "text", opts = {} },
             },
-        }),
+        },
 
         tree,
 
         -- Reset styles
-        gui.StyleType({
+        gui.StyleType {
             selectors = { "button", "button:hovered", "button:pressed" },
             props = { bgimg = "", border = "" },
-        }),
+        },
 
         -- Right side pane
-        ctx.form[table_name .. "hide_right_pane"] and gui.Nil({})
-            or gui.VBox({
+        ctx.form[table_name .. "hide_right_pane"] and gui.Nil {}
+            or gui.VBox {
                 bgimg = "flow_inspector_bg.png",
                 bgimg_middle = 32,
                 padding = 0.3,
-                gui.Tabheader({
+                gui.Tabheader {
                     w = 6,
                     h = 0.6,
                     name = tabheader_name,
                     captions = { S("Selected element"), S("Context") },
                     draw_border = false,
-                }),
-                gui.Textarea({
+                },
+                gui.Textarea {
                     w = 6,
                     h = 3,
                     expand = ictx.error == nil,
                     default = table.concat(selected_info, "\n"),
-                }),
-                gui.Label({ label = ictx.error and S("Error") or S("Warnings") }),
+                },
+                gui.Label { label = ictx.error and S("Error") or S("Warnings") },
                 -- `warnings` is converted with __tostring when rendered (see warnings_mt)
-                gui.Textarea({
+                gui.Textarea {
                     w = 6,
                     h = 3,
                     default = warnings --[[@as string]],
                     expand = ictx.error ~= nil,
-                }),
-                gui.Button({
+                },
+                gui.Button {
                     label = S("Hot reload"),
                     on_event = hot_reload,
-                }),
+                },
 
                 -- Only show debug button when running in terminal
-                in_terminal and gui.Button({
+                in_terminal and gui.Button {
                     label = S("Open debug shell"),
                     tooltip = S(
                         "The debug shell will be opened in Luanti's "
@@ -721,9 +721,9 @@ inspector = flow.make_gui(function(player, ctx)
                             .. "debug shell is exited."
                     ),
                     on_event = run_debug_shell,
-                }) or gui.Nil({}),
+                } or gui.Nil {},
 
-                gui.Button({
+                gui.Button {
                     label = ictx.confirm_disable and S("Click again to confirm") or S("Disable inspector"),
                     on_event = function(player)
                         if ictx.confirm_disable then
@@ -748,9 +748,9 @@ inspector = flow.make_gui(function(player, ctx)
                         end)
                         return true
                     end,
-                }),
-            }),
-    })
+                },
+            },
+    }
 end)
 
 local commonly_incorrect_types = { "name", "label", "default" }
@@ -828,7 +828,7 @@ end
 
 -- Monkey patch form:show to load the inspector if enabled
 local Form = getmetatable(inspector).__index
-for _, func in ipairs({ "show", "set_as_inventory_for" }) do
+for _, func in ipairs { "show", "set_as_inventory_for" } do
     local old_func = Form[func]
     Form[func] = function(self, player, ctx)
         if self ~= inspector and inspector_players[player:get_player_name()] then

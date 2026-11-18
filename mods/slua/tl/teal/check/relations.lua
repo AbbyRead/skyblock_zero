@@ -337,7 +337,9 @@ relations.eqtype_relations = {
                 if (not not a.is_method) ~= not not b.is_method then
                     return false,
                         {
-                            errors.new("different number of input arguments: method and non-method are not the same type"),
+                            errors.new(
+                                "different number of input arguments: method and non-method are not the same type"
+                            ),
                         }
                 end
                 return false,

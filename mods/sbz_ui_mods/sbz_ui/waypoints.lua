@@ -167,13 +167,13 @@ local function action_buttons(player, style, sel, waypoint)
 
     local buttons = {}
     for n, def in ipairs(list) do
-        buttons[n] = gui.ImageButton({
+        buttons[n] = gui.ImageButton {
             w = style.btn_size,
             h = style.btn_size,
             texture_name = def[1],
             tooltip = def[2],
             on_event = def[3],
-        })
+        }
     end
     return buttons
 end
@@ -189,9 +189,9 @@ sbz_ui.register_page("waypoints", {
         local temp = get_temp(player_name)[sel] or {}
         local default_name = S("Waypoint @1", sel)
 
-        local selectors = gui.VBox({ spacing = BTN_SPACING })
+        local selectors = gui.VBox { spacing = BTN_SPACING }
         for i = 1, COUNT do
-            selectors[i] = gui.ImageButton({
+            selectors[i] = gui.ImageButton {
                 w = style.btn_size,
                 h = style.btn_size,
                 texture_name = ((i == sel) and "ui_blue_icon_background.png^" or "") .. "ui_" .. i .. "_icon.png",
@@ -206,18 +206,18 @@ sbz_ui.register_page("waypoints", {
                     sbz_ui.play_click(p:get_player_name())
                     return true
                 end,
-            })
+            }
         end
 
-        local info = gui.VBox({
+        local info = gui.VBox {
             spacing = INFO_LABEL_SPACING,
             expand = true,
-            gui.Image({ w = 1, h = 1, texture_name = "waypoint_icon.png", align_h = "left" }),
-            gui.Label({ label = waypoint.active and S("Waypoint active") or S("Waypoint inactive") }),
-            gui.Label({ label = S("World position") .. ": " .. core.pos_to_string(waypoint.world_pos or vector.new()) }),
-            gui.Label({ label = S("Name") .. ": " .. (waypoint.name or default_name) }),
-            gui.Label({ label = S("HUD text color") .. ": " .. hud_colors[waypoint.color or 1][3] }),
-        })
+            gui.Image { w = 1, h = 1, texture_name = "waypoint_icon.png", align_h = "left" },
+            gui.Label { label = waypoint.active and S("Waypoint active") or S("Waypoint inactive") },
+            gui.Label { label = S("World position") .. ": " .. core.pos_to_string(waypoint.world_pos or vector.new()) },
+            gui.Label { label = S("Name") .. ": " .. (waypoint.name or default_name) },
+            gui.Label { label = S("HUD text color") .. ": " .. hud_colors[waypoint.color or 1][3] },
+        }
 
         local confirm_rename = edit_slot(sel, function(w, _, t, c)
             t[sel] = t[sel] or {}
@@ -225,37 +225,37 @@ sbz_ui.register_page("waypoints", {
             w.name = c.form.rename_box
         end, true)
 
-        local bottom = gui.VBox({ spacing = BTN_SPACING, align_h = "right" })
+        local bottom = gui.VBox { spacing = BTN_SPACING, align_h = "right" }
         if temp.edit then
-            bottom[#bottom + 1] = gui.HBox({
+            bottom[#bottom + 1] = gui.HBox {
                 spacing = BTN_SPACING,
-                gui.Field({
+                gui.Field {
                     name = "rename_box",
                     default = waypoint.name or default_name,
                     min_w = RENAME_FIELD_MIN_W,
                     h = style.btn_size,
                     on_key_enter = confirm_rename,
-                }),
-                gui.ImageButton({
+                },
+                gui.ImageButton {
                     w = style.btn_size,
                     h = style.btn_size,
                     texture_name = "sbz_checkmark.png",
                     tooltip = S("Finish editing"),
                     on_event = confirm_rename,
-                }),
-            })
+                },
+            }
         end
-        local actions = gui.HBox({ spacing = BTN_SPACING, align_h = "right" })
+        local actions = gui.HBox { spacing = BTN_SPACING, align_h = "right" }
         for _, button in ipairs(action_buttons(player, style, sel, waypoint)) do
             actions[#actions + 1] = button
         end
         bottom[#bottom + 1] = actions
 
-        return gui.VBox({
-            gui.Label({ label = S("Waypoints") }),
-            gui.HBox({ spacing = 0.4, selectors, info }),
+        return gui.VBox {
+            gui.Label { label = S("Waypoints") },
+            gui.HBox { spacing = 0.4, selectors, info },
             bottom,
-        }),
+        },
             { draw_inventory = not style.is_lite_mode }
     end,
 })

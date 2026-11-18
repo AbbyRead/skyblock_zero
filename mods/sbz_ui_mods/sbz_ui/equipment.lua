@@ -98,7 +98,7 @@ end
 ---@param player PlayerRef
 ---@return InvRef?
 local function get_equipment_inv(player)
-    return core.get_inventory({ type = "detached", name = inv_name(player) })
+    return core.get_inventory { type = "detached", name = inv_name(player) }
 end
 
 ---@param player PlayerRef
@@ -690,30 +690,30 @@ do -- Portable Storinator recipes scope
     local Rp = "sbz_bio:rope"
 
     local Storinator_Clutch = "sbz_ui:portable_storinator_1row"
-    core.register_craft({
+    core.register_craft {
         output = Storinator_Clutch,
         recipe = {
             { Rp },
             { Sr },
         },
-    })
+    }
 
     local Storinator_Backpack = "sbz_ui:portable_storinator_2row"
-    core.register_craft({
+    core.register_craft {
         output = Storinator_Backpack,
         recipe = {
             { Rp, Rp },
             { Sr, Sr },
         },
-    })
+    }
 
     local Storinator_Rucksack = "sbz_ui:portable_storinator_3row"
-    core.register_craft({
+    core.register_craft {
         output = Storinator_Rucksack,
         recipe = {
             { Rp, Sr, Sr },
             { Rp, Sr, Sr },
             { "", Sr, Sr },
         },
-    })
+    }
 end

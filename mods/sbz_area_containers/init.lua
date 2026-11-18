@@ -227,10 +227,10 @@ function sbz_area_containers.new_room(player_name, data)
         end
     end
     if room_exit_pos ~= nil then
-        core.set_node(vector.add(pos, room_exit_pos), { name = "sbz_area_containers:room_exit" , param2 = 240})
+        core.set_node(vector.add(pos, room_exit_pos), { name = "sbz_area_containers:room_exit", param2 = 240 })
     end
     if room_power_input_pos ~= nil then
-        core.set_node(vector.add(pos, room_power_input_pos), { name = "sbz_area_containers:power_input" , param2 = 240 })
+        core.set_node(vector.add(pos, room_power_input_pos), { name = "sbz_area_containers:power_input", param2 = 240 })
     end
     return id
 end

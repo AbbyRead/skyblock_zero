@@ -188,7 +188,9 @@ listring[current_player;main]listring[context;src]listring[current_player;main]l
             local outputs = {}
 
             for _, v in pairs(crafts) do
-                if not v.chance or math.random() <= v.chance / 100 then outputs[#outputs + 1] = ItemStack(v.output[1]) end
+                if not v.chance or math.random() <= v.chance / 100 then
+                    outputs[#outputs + 1] = ItemStack(v.output[1])
+                end
             end
 
             for k, v in ipairs(outputs) do

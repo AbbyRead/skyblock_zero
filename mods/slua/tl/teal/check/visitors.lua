@@ -942,10 +942,12 @@ visit_node.cbs = {
             local args = a_type(
                 node.exps,
                 "tuple",
-                { tuple = {
-                    node.exps[2] and exptypes[2],
-                    node.exps[3] and exptypes[3],
-                } }
+                {
+                    tuple = {
+                        node.exps[2] and exptypes[2],
+                        node.exps[3] and exptypes[3],
+                    },
+                }
             )
             local exp1type = self:resolve_for_call(exptypes[1], args, false)
 

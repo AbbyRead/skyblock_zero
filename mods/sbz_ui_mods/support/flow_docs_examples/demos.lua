@@ -7,54 +7,54 @@ local function sample(kind, name)
     if kind == "label" then
         return
     elseif kind == "button" then
-        return gui.Button({ name = name, label = name or "Button" })
+        return gui.Button { name = name, label = name or "Button" }
     elseif kind == "image_button" then
-        return gui.ImageButton({
+        return gui.ImageButton {
             name = name,
             w = 2,
             h = 1,
             texture_name = "air.png",
             label = "Image button",
-        })
+        }
     elseif kind == "field" then
-        return gui.Field({ name = name, label = "Field" })
+        return gui.Field { name = name, label = "Field" }
     elseif kind == "checkbox" then
-        return gui.Checkbox({ name = name, label = "Checkbox" })
+        return gui.Checkbox { name = name, label = "Checkbox" }
     elseif kind == "list" then
-        return gui.List({
+        return gui.List {
             inventory_location = "current_player",
             list_name = "main",
             w = 4,
             h = 1,
-        })
+        }
     elseif kind == "list_craft" then
-        return gui.List({
+        return gui.List {
             inventory_location = "current_player",
             list_name = "craft",
             w = 3,
             h = 1,
-        })
+        }
     elseif kind == "scrollbar" then
-        return gui.Scrollbar({
+        return gui.Scrollbar {
             name = "demo_scrollbar",
             orientation = "horizontal",
             w = 6,
             h = 0.6,
-        })
+        }
     elseif kind == "table2" then
-        return gui.Table({
+        return gui.Table {
             name = "demo_table",
             w = 6,
             h = 2,
             cells = { "Alice", "10", "Bob", "7", "Carol", "3" },
-        })
+        }
     elseif kind == "table1" then
-        return gui.Table({
+        return gui.Table {
             name = "demo_table",
             w = 6,
             h = 2,
             cells = { "Alice", "Bob", "Carol" },
-        })
+        }
     end
 end
 
@@ -154,7 +154,7 @@ function M.wrap(root)
     end
 
     local res = {}
-    for _, list in ipairs({ before, nodes, after }) do
+    for _, list in ipairs { before, nodes, after } do
         for _, node in ipairs(list) do
             res[#res + 1] = node
         end

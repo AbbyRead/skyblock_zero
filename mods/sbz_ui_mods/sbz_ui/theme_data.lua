@@ -271,7 +271,7 @@ local function theme_texts(theme)
 
     local button = theme.button or {}
     add("button.shared", button.shared)
-    for _, group in ipairs({ "states", "image_states" }) do
+    for _, group in ipairs { "states", "image_states" } do
         for state, fragment in pairs(button[group] or {}) do
             add(("button.%s.%s"):format(group, state), fragment)
         end
@@ -311,7 +311,7 @@ function sbz_ui.validate_theme(theme)
             if type(def.description) ~= "string" then problem("%s: description is missing", label) end
 
             local numeric = def.type == "int" or def.type == "float"
-            for _, bound in ipairs({ "min", "max" }) do
+            for _, bound in ipairs { "min", "max" } do
                 local value = def[bound]
                 if value ~= nil and not (numeric and type(value) == "number" and is_finite(value)) then
                     problem("%s: %s must be a finite number on an int/float setting", label, bound)
@@ -380,7 +380,7 @@ function sbz_ui.validate_theme(theme)
     for key, color in pairs(theme.colors or {}) do
         if not color_ok(color) then problem("colors.%s is not a color", tostring(key)) end
     end
-    for _, key in ipairs({ "background_color", "slot_icon_color" }) do
+    for _, key in ipairs { "background_color", "slot_icon_color" } do
         if theme[key] ~= nil and not color_ok(theme[key]) then problem("%s is not a color", key) end
     end
     if theme.box_border then
@@ -441,7 +441,7 @@ function sbz_ui.find_missing_theme_textures(theme)
     for _, pair in ipairs(theme_texts(theme)) do
         collect_textures(pair[2], found)
     end
-    for _, key in ipairs({ "list_bg_hotbar" }) do
+    for _, key in ipairs { "list_bg_hotbar" } do
         if type(theme[key]) == "string" then collect_textures(theme[key], found) end
     end
     local list_bg = theme.list_bg

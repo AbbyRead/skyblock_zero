@@ -61,33 +61,33 @@ end)
 ---(like the config sliders) would otherwise leak their range into later ones.
 ---@return table widget
 local function default_scrollbar_options()
-    return gui.ScrollbarOptions({
+    return gui.ScrollbarOptions {
         opts = { min = 0, max = 1000, smallstep = 10, largestep = 100, thumbsize = 1 },
-    })
+    }
 end
 
 ---@param name string
 ---@param color ColorString
 ---@return table widget
 local function swatch(name, color)
-    return gui.HBox({
-        gui.Image({ w = SWATCH_W, h = SWATCH_H, texture_name = sbz_ui.solid_texture(color) }),
-        gui.Label({ label = name .. " " .. tostring(color) }),
-    })
+    return gui.HBox {
+        gui.Image { w = SWATCH_W, h = SWATCH_H, texture_name = sbz_ui.solid_texture(color) },
+        gui.Label { label = name .. " " .. tostring(color) },
+    }
 end
 
 ---Children marked `expand = true` share the row's width equally.
 ---@param ... table
 ---@return table widget
 local function row(...)
-    return gui.HBox({ spacing = ROW_SPACING, ... })
+    return gui.HBox { spacing = ROW_SPACING, ... }
 end
 
 ---@param title string
 ---@param content table[]
 ---@return table widget
 local function section(title, content)
-    local box = gui.VBox({ spacing = ROW_SPACING, gui.Label({ label = title }) })
+    local box = gui.VBox { spacing = ROW_SPACING, gui.Label { label = title } }
     for _, widget in ipairs(content) do
         box[#box + 1] = widget
     end
@@ -112,9 +112,9 @@ local function info_section(player, theme)
 
     local protocol = sbz_ui.get_theme_config(player).protocol_version
     return section(S("Theme"), {
-        gui.Label({ label = S("@1 (id: @2)", theme.name, sbz_ui.get_theme_id(player)) }),
-        gui.Label({ label = S("Settings: @1", #values > 0 and table.concat(values, ", ") or S("none")) }),
-        gui.Label({ label = S("Client protocol version: @1", tostring(protocol)) }),
+        gui.Label { label = S("@1 (id: @2)", theme.name, sbz_ui.get_theme_id(player)) },
+        gui.Label { label = S("Settings: @1", #values > 0 and table.concat(values, ", ") or S("none")) },
+        gui.Label { label = S("Client protocol version: @1", tostring(protocol)) },
     })
 end
 
@@ -131,7 +131,7 @@ local function text_section(player, theme)
     lines[#lines + 1] = core.hypertext_escape(S("Escaped: <not a tag> and a \\ backslash"))
 
     return section(S("Text"), {
-        gui.Label({ label = S("Label") }),
+        gui.Label { label = S("Label") },
         sbz_ui.big_hypertext(player, { w = 1, h = 1.1, text = S("Heading (big_hypertext)") }),
         sbz_ui.hypertext(player, { w = 1, h = TEXT_H, text = table.concat(lines, "\n") }),
     })
@@ -150,39 +150,39 @@ local function input_section(player)
                 h = FIELD_H,
                 expand = true,
             }),
-            gui.Field({
+            gui.Field {
                 name = "preview_field",
                 label = S("Plain field"),
                 default = S("Sample text"),
                 w = 1,
                 h = FIELD_H,
                 expand = true,
-            })
+            }
         ),
         row(
-            gui.Pwdfield({ name = "preview_pwdfield", label = S("Password field"), w = 1, h = FIELD_H, expand = true }),
-            gui.Dropdown({
+            gui.Pwdfield { name = "preview_pwdfield", label = S("Password field"), w = 1, h = FIELD_H, expand = true },
+            gui.Dropdown {
                 name = "preview_dropdown",
                 items = { S("Option one"), S("Option two"), S("Option three") },
                 selected_idx = 1,
                 w = 1,
                 h = FIELD_H,
                 expand = true,
-            })
+            }
         ),
         row(
-            gui.Checkbox({ name = "preview_checked", label = S("Checked"), selected = true }),
-            gui.Checkbox({ name = "preview_unchecked", label = S("Unchecked"), selected = false })
+            gui.Checkbox { name = "preview_checked", label = S("Checked"), selected = true },
+            gui.Checkbox { name = "preview_unchecked", label = S("Unchecked"), selected = false }
         ),
         default_scrollbar_options(),
-        gui.Scrollbar({ name = "preview_scrollbar", orientation = "horizontal", w = 1, h = 0.5, value = 300 }),
-        gui.Textarea({
+        gui.Scrollbar { name = "preview_scrollbar", orientation = "horizontal", w = 1, h = 0.5, value = 300 },
+        gui.Textarea {
             name = "preview_textarea",
             label = S("Textarea"),
             default = S("Sample text"),
             w = 1,
             h = TEXTAREA_H,
-        }),
+        },
     })
 end
 
@@ -195,7 +195,7 @@ local function button_section(player, ctx)
 
     return section(S("Buttons"), {
         row(
-            gui.Button({
+            gui.Button {
                 label = S("Clicked @1 times", tostring(ctx.clicks or 0)),
                 w = 1,
                 h = BUTTON_H,
@@ -204,24 +204,24 @@ local function button_section(player, ctx)
                     c.clicks = (c.clicks or 0) + 1
                     return true
                 end),
-            }),
-            gui.Button({
+            },
+            gui.Button {
                 label = S("Selected style"),
                 w = 1,
                 h = BUTTON_H,
                 expand = true,
                 style = { bgcolor = pal.neutral_green },
-            })
+            }
         ),
         row(
-            gui.ButtonExit({ label = S("Exit button (closes)"), w = 1, h = BUTTON_H, expand = true }),
-            gui.ImageButton({
+            gui.ButtonExit { label = S("Exit button (closes)"), w = 1, h = BUTTON_H, expand = true },
+            gui.ImageButton {
                 name = "preview_image_button",
                 texture_name = sbz_ui.icons.trash,
                 w = BUTTON_H,
                 h = BUTTON_H,
-            }),
-            gui.ItemImageButton({ name = "preview_item_button", item_name = item, w = BUTTON_H, h = BUTTON_H })
+            },
+            gui.ItemImageButton { name = "preview_item_button", item_name = item, w = BUTTON_H, h = BUTTON_H }
         ),
     })
 end
@@ -256,11 +256,11 @@ local function slot_section(player, ctx)
                 })
             )
         ),
-        gui.Label({
+        gui.Label {
             label = S("Drag items from the list below onto the demo slots.")
                 .. "\n"
                 .. S("Accepted drops: @1", tostring(ctx.drops or 0)),
-        }),
+        },
         sbz_ui.list(player, {
             inventory_location = "current_player",
             list_name = "main",
@@ -276,15 +276,15 @@ local function list_section()
 
     return section(S("Table and text list"), {
         row(
-            gui.Table({ name = "preview_table", cells = rows, selected_idx = 2, w = 1, h = LIST_H, expand = true }),
-            gui.Textlist({
+            gui.Table { name = "preview_table", cells = rows, selected_idx = 2, w = 1, h = LIST_H, expand = true },
+            gui.Textlist {
                 name = "preview_textlist",
                 listelems = rows,
                 selected_idx = 2,
                 w = 1,
                 h = LIST_H,
                 expand = true,
-            })
+            }
         ),
     })
 end
@@ -292,22 +292,22 @@ end
 ---@param player PlayerRef
 ---@return table widget
 local function box_section(player)
-    local panel = sbz_ui.panel(player, gui.VBox({ min_h = 1.5, gui.Label({ label = S("Panel") }) }))
+    local panel = sbz_ui.panel(player, gui.VBox { min_h = 1.5, gui.Label { label = S("Panel") } })
     panel.expand = true
     return section(S("Panels and boxes"), {
         row(
             panel,
-            gui.Stack({
+            gui.Stack {
                 expand = true,
-                gui.Box({ w = 0, h = 0, color = "#ff00ff" }),
-                gui.Label({ label = S("Magenta box") }),
-            })
+                gui.Box { w = 0, h = 0, color = "#ff00ff" },
+                gui.Label { label = S("Magenta box") },
+            }
         ),
-        gui.Label({
+        gui.Label {
             label = S("If that box is not magenta,") .. "\n" .. S("the theme's box style overrides") .. "\n" .. S(
                 "explicit box colors."
             ),
-        }),
+        },
     })
 end
 
@@ -345,10 +345,10 @@ end
 function sbz_ui.theme_preview(player, ctx)
     local theme = sbz_ui.get_theme(player)
 
-    return gui.VBox({
+    return gui.VBox {
         spacing = 0,
         default_scrollbar_options(),
-        gui.ScrollableVBox({
+        gui.ScrollableVBox {
             name = "preview_body",
             w = 1,
             h = 1, -- Only a floor: the preview expands into its panel
@@ -362,6 +362,6 @@ function sbz_ui.theme_preview(player, ctx)
             list_section(),
             box_section(player),
             color_section(player),
-        }),
-    })
+        },
+    }
 end

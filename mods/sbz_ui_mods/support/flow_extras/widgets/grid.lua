@@ -14,7 +14,7 @@ local gui = flow.widgets
 function flow_extras.Grid(fields)
     local w = assert(fields.w, "requires a width")
     local h = assert(fields.h, "requires a height")
-    if w == 0 or h == 0 then return gui.Nil({}) end
+    if w == 0 or h == 0 then return gui.Nil {} end
     local vbox = fields.VBox or gui.VBox
     local hbox = fields.HBox or gui.HBox
     local get_child_by_index = fields.children_by_index or function(index)

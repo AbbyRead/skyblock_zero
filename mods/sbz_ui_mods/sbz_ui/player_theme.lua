@@ -506,17 +506,17 @@ function sbz_ui.prepend_from_theme(theme, config)
         end
 
         -- table[]/textlist[] styling piggybacks on the box colors above
-        prepend[#prepend + 1] = fs.tableoptions({
+        prepend[#prepend + 1] = fs.tableoptions {
             "border=false",
             "color=" .. (colors.button_text or colors.text or ""),
             "background=" .. colors.box,
-        })
+        }
 
         if colors.highlight_fg then
-            prepend[#prepend + 1] = fs.tableoptions({ "highlight_text=" .. colors.highlight_fg })
+            prepend[#prepend + 1] = fs.tableoptions { "highlight_text=" .. colors.highlight_fg }
         end
 
-        if colors.highlight_bg then prepend[#prepend + 1] = fs.tableoptions({ "highlight=" .. colors.highlight_bg }) end
+        if colors.highlight_bg then prepend[#prepend + 1] = fs.tableoptions { "highlight=" .. colors.highlight_bg } end
     end
 
     -- Last, so it can override anything above
@@ -549,7 +549,7 @@ function sbz_ui.get_theme_background(player)
     end
 
     -- Fall back to the default theme, then to the first theme that has a background
-    for _, id in ipairs({ sbz_ui.default_theme, unpack(sbz_ui.theme_order) }) do
+    for _, id in ipairs { sbz_ui.default_theme, unpack(sbz_ui.theme_order) } do
         local candidate = sbz_ui.theme_data[id]
 
         if candidate and candidate.background then
