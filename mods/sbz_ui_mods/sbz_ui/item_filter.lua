@@ -4,7 +4,7 @@ local GROUP_PREFIX_LEN = #GROUP_PREFIX
 
 ---Name part of an item's description: the short description, else the description's first line.
 ---Other mods append info lines to `description` (sbz_base), so the whole string is never "empty".
----@param def table
+---@param def ItemDef
 ---@return string
 local function item_title(def)
     local title = def.short_description
@@ -14,7 +14,7 @@ local function item_title(def)
 end
 
 ---Whether the name is more than whitespace and formatting/translation escapes.
----@param def table|nil
+---@param def ItemDef|nil
 ---@return boolean
 local function has_description(def)
     return def ~= nil and strip_escapes(item_title(def)):trim() ~= ""
@@ -68,7 +68,7 @@ local function build_filtered_items(player, ctx, filter)
         ctx.category = category
     end
 
-    ---@type fun(def: table): boolean
+    ---@type fun(def: ItemDef): boolean
     local function fgroupfilter(_)
         return true
     end
@@ -239,7 +239,7 @@ function sbz_ui.set_filter(player, ctx, text)
 end
 
 ---Whether an item definition should appear in the browser at all
----@param def table
+---@param def ItemDef
 ---@return boolean
 function sbz_ui.is_itemdef_listable(def)
     return (not def.groups.not_in_creative_inventory or def.groups.not_in_creative_inventory == 0)

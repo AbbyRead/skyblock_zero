@@ -1,7 +1,15 @@
 ---@meta crafting_store
 
----Input item to replacement item pair, as in the engine's `replacements`.
----@alias CraftReplacement [Item.namelike, Item.name]
+---Input item (name or group) to replacement item name pair, as in the engine's `replacements`.
+---@alias CraftReplacement [string, string]
+
+---Recipe `output` as engine recipes and `sbz_ui.register_craft` take it, before
+---normalization into `sbz.ItemStackList`.
+---@alias sbz_ui.OutputSpec string|ItemStack|sbz.ItemStackList|(string|ItemStack)[]
+
+---Recipe ingredients: an item or group name, or a list of these (rows of a shaped
+---recipe nest one level deeper). Stack strings (`"name 2"`) are allowed.
+---@alias sbz_ui.IngredientSpec string|sbz_ui.IngredientSpec[]
 
 ---Recipe as passed to `sbz_ui.register_craft`. `output` is loose here;
 ---registration normalizes it in place into `UiCraftRecipe.output`, so the
@@ -29,6 +37,7 @@
 ---@field width integer|nil Shaped recipe width; `0`/`nil` implies shapeless
 ---@field priority number|nil Higher priority recipes sort first
 ---@field canonical boolean|nil Main way to get the output; sorts before `priority` in recipe lists
+---@field time number|nil Cooking or burning time in seconds, set by newer engines
 
 ---Private state shared between the crafting_* files; not public API.
 ---@class sbz_ui.CraftingInternal

@@ -74,7 +74,7 @@ local function formula_symbol_count(description)
 end
 
 ---@param name string
----@param def table
+---@param def ItemDef
 local function gather_facts(name, def)
     local recipes = sbz_ui.crafts_for.recipe[name] or {}
     local derived = false
@@ -256,7 +256,7 @@ local function clear_placements(name)
 end
 
 ---@param name string
----@param def table
+---@param def ItemDef
 ---@return boolean uncategorized
 ---@return boolean weird_candidate
 local function categorize_item(name, def)

@@ -3,7 +3,7 @@ local GROUP_PREFIX = sbz_ui.GROUP_PREFIX
 local GROUP_PREFIX_LEN = string.len(GROUP_PREFIX)
 local DEFAULT_SORT_WEIGHT = 0
 
----@param def table|nil
+---@param def ItemDef|nil
 ---@param context "browser"|"recipe"
 ---@return number
 local function compute_item_sort_weight(def, context)

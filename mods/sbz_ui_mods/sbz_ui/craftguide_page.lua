@@ -222,7 +222,7 @@ local function centered_label(text, min_w)
 end
 
 ---Ingredient grid of a craft, right-aligned to the span of a full-size grid.
----@param craft table
+---@param craft UiCraftRecipe
 ---@param craft_type CraftTypeDef
 ---@param display_size { width: integer, height: integer, items: table }
 ---@return table|nil widget nil when the slots would be too small
@@ -279,7 +279,7 @@ local INVISIBLE = {
 
 ---Arrow with the craft type icon on top. The whole arrow and the icon both
 ---apply the craft type filter and show the craft type as tooltip.
----@param craft table
+---@param craft UiCraftRecipe
 ---@param craft_type CraftTypeDef
 ---@param label string Craft type description
 ---@return table widget
@@ -365,7 +365,7 @@ local function description_text(dir, item_name)
 end
 
 ---Craft type description, plus cooking time and the "Main recipe" mark where they apply.
----@param craft table
+---@param craft UiCraftRecipe
 ---@param craft_type CraftTypeDef
 ---@return string
 local function craft_type_label(craft, craft_type)

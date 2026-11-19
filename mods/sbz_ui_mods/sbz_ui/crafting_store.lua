@@ -30,7 +30,8 @@ sbz_ui.items_list = {}
 ---@type table<string, true>
 local canonical_keys = {}
 
----@param value any string|ItemStack|table of these, as in a recipe `output`
+---@param value sbz_ui.OutputSpec|nil
+---@param out string[]?
 ---@return string[]
 local function stack_strings(value, out)
     out = out or {}
@@ -39,12 +40,16 @@ local function stack_strings(value, out)
             stack_strings(v, out)
         end
     elseif value ~= nil and value ~= "" then
-        out[#out + 1] = ItemStack(value):to_string()
+        -- Only a string or ItemStack is left; LuaLS cannot drop the nominal `sbz.ItemStackList` via type().
+        out[#out + 1] = ItemStack(value --[[@as string|ItemStack]]):to_string()
     end
     return out
 end
 
----@param recipe any rows, flat list, or string; nesting is flattened
+---Item or group names of the ingredients; nesting is flattened.
+---@param recipe sbz_ui.IngredientSpec|nil
+---@param out string[]?
+---@return string[]
 local function ingredient_names(recipe, out)
     out = out or {}
     if type(recipe) == "table" then
@@ -57,6 +62,8 @@ local function ingredient_names(recipe, out)
     return out
 end
 
+---@param output sbz_ui.OutputSpec|nil
+---@param ingredients sbz_ui.IngredientSpec|nil
 ---@return string
 local function craft_key(output, ingredients)
     local outs, ins = stack_strings(output), ingredient_names(ingredients)
@@ -67,7 +74,7 @@ end
 
 ---Mark a recipe as canonical without editing its registration. `def` takes the same
 ---`output` and `recipe` (or `items`) fields as core.register_craft.
----@param def { output: any, recipe?: any, items?: any }
+---@param def { output?: sbz_ui.OutputSpec, recipe?: sbz_ui.IngredientSpec, items?: sbz_ui.IngredientSpec }
 function sbz_ui.tag_canonical_craft(def)
     canonical_keys[craft_key(def.output, def.recipe or def.items)] = true
 end

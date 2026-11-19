@@ -8,7 +8,7 @@ local SINGLE_SLOT_SIZE = 1
 -- here (e.g. for 2x2 crafting grids) rather than special-casing recipes.
 local DISPLAY_GRID_SIZES = { 2, 3 }
 
----@param item any
+---@param item string|ItemStack|nil
 ---@return boolean
 local function has_item(item)
     return item ~= nil and item ~= ""

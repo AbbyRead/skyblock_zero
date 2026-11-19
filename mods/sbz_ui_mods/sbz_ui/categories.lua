@@ -22,11 +22,11 @@ local DEFAULT_CATEGORY_INDEX = 100
 -- Shared helpers
 ---------------------------------------------------------------------------
 
----@param groups table<string, number>
+---@param groups table<string, number>|nil Item groups; the engine always fills them in for registered items.
 ---@param name string
 ---@return boolean
 function sbz_ui.has_group(groups, name)
-    return (groups[name] or 0) ~= 0
+    return groups ~= nil and (groups[name] or 0) ~= 0
 end
 
 ---@param value string|string[]|nil

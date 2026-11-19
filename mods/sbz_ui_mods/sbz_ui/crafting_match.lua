@@ -59,7 +59,7 @@ function sbz_ui.count_craft_positions(craft)
 end
 
 ---@param inv_items table<string, integer>
----@param craft_items table<string, any>
+---@param craft_items table<string, table<integer, boolean>> Craft grid positions per ingredient spec
 ---@return table<string, table<string, boolean>>
 function sbz_ui.find_usable_items(inv_items, craft_items)
     local result = {}
