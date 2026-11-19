@@ -42,6 +42,8 @@ You should have received a copy of the GNU General Public License along with thi
 
 `textures/battery.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
+`textures/block_frame_white.png` white square frame by F3mboyPhoenix.
+
 `textures/charged_field_residue.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
 `textures/creative_battery.png` blue square frame with dark fill by TheEt1234.
@@ -71,6 +73,9 @@ You should have received a copy of the GNU General Public License along with thi
 `textures/engraver.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/engraver_side.png` dark green square frame with green fill by TheEt1234.
+
+`textures/extractor.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
+	- Made from the original via pixel extrapolation
 
 `textures/fluid_capturer_bottom.png` blue square frame with white fill by TheEt1234.
 
