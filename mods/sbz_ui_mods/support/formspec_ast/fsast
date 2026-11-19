@@ -1,0 +1,413 @@
+#!/usr/bin/env lua
+-- Formspec <-> AST command line converter (stdin -> stdout).
+-- Run with --help for usage.
+
+local USAGE = [[
+Usage: fsast [-d DIR] [-f lua|json] <to-ast | to-fs>
+
+  to-ast   read a formspec string on stdin, write the AST on stdout
+  to-fs    read an AST on stdin, write the formspec string on stdout
+
+Options:
+  -f FMT   AST format: "lua" (default, a Lua table literal) or "json"
+  -d DIR   formspec_ast folder (default: $FORMSPEC_AST_PATH, else the folder
+           containing this script, else the current directory)
+  -h       show this help
+
+JSON mapping (with -f json): a Lua table with only array items becomes a JSON
+array. A table that also has named fields (the root, or a container) becomes a
+JSON object with its child elements under the "children" key.
+
+Examples:
+  echo 'size[5,2]label[0,0;Hello]' | ./fsast to-ast
+  echo 'size[5,2]label[0,0;Hello]' | ./fsast to-ast | ./fsast to-fs
+  ./fsast -f json to-ast < my_formspec.txt
+]]
+
+local function die(msg)
+    io.stderr:write("fsast: ", msg, "\n")
+    os.exit(1)
+end
+
+---------------------------------------------------------------------------
+-- Arguments
+---------------------------------------------------------------------------
+
+local dir, fmt, cmd = os.getenv("FORMSPEC_AST_PATH"), "lua", nil
+do
+    local i = 1
+    while i <= #arg do
+        local a = arg[i]
+        if a == "-h" or a == "--help" then
+            io.write(USAGE)
+            os.exit(0)
+        elseif a == "-d" or a == "-f" then
+            i = i + 1
+            if not arg[i] then die("option " .. a .. " needs a value") end
+            if a == "-d" then dir = arg[i] else fmt = arg[i] end
+        elseif a == "to-ast" or a == "to-fs" then
+            cmd = a
+        else
+            io.stderr:write(USAGE)
+            die("unknown argument: " .. a)
+        end
+        i = i + 1
+    end
+end
+if not cmd then
+    io.stderr:write(USAGE)
+    os.exit(1)
+end
+if fmt ~= "lua" and fmt ~= "json" then die('format must be "lua" or "json"') end
+
+local function exists(path)
+    local f = io.open(path, "r")
+    if f then f:close() end
+    return f ~= nil
+end
+
+if not dir or dir == "" then
+    local script_dir = (arg[0] or ""):match("^(.*)/[^/]*$") or "."
+    dir = exists(script_dir .. "/init.lua") and script_dir or "."
+end
+dir = dir:gsub("/+$", "")
+if dir == "" then dir = "/" end
+if not exists(dir .. "/init.lua") then
+    die("no init.lua in '" .. dir .. "' (use -d to point at formspec_ast)")
+end
+
+---------------------------------------------------------------------------
+-- Load formspec_ast
+---------------------------------------------------------------------------
+
+FORMSPEC_AST_PATH = dir
+dofile(dir .. "/init.lua")
+
+---------------------------------------------------------------------------
+-- Shared helpers
+---------------------------------------------------------------------------
+
+-- Split a table into its array length and sorted list of other keys.
+local function split_keys(t)
+    local n, names = #t, {}
+    for k in pairs(t) do
+        if type(k) == "string" then
+            names[#names + 1] = k
+        elseif not (type(k) == "number" and k >= 1 and k <= n and k % 1 == 0) then
+            error("unsupported table key: " .. tostring(k))
+        end
+    end
+    -- Put "type" first for readability
+    table.sort(names, function(a, b)
+        if a == "type" then return b ~= "type" end
+        if b == "type" then return false end
+        return a < b
+    end)
+    return n, names
+end
+
+local function is_scalar(v)
+    return type(v) ~= "table"
+end
+
+local function check_number(v)
+    if v ~= v or v == math.huge or v == -math.huge then
+        error("cannot encode number: " .. tostring(v))
+    end
+    return tostring(v)
+end
+
+local function escape_string(s, quote_style)
+    return '"' .. s:gsub('[%c"\\]', function(c)
+        if c == '"' then return '\\"' end
+        if c == "\\" then return "\\\\" end
+        if quote_style == "json" then
+            if c == "\n" then return "\\n" end
+            if c == "\r" then return "\\r" end
+            if c == "\t" then return "\\t" end
+            return string.format("\\u%04x", c:byte())
+        end
+        return string.format("\\%03d", c:byte())
+    end) .. '"'
+end
+
+---------------------------------------------------------------------------
+-- JSON encode
+---------------------------------------------------------------------------
+
+local function json_encode(v, indent)
+    indent = indent or ""
+    local ty = type(v)
+    if ty == "string" then return escape_string(v, "json") end
+    if ty == "number" then return check_number(v) end
+    if ty == "boolean" then return tostring(v) end
+    if ty ~= "table" then error("cannot encode type: " .. ty) end
+
+    local n, names = split_keys(v)
+    local inner = indent .. "  "
+    local parts = {}
+
+    if #names == 0 then
+        if n == 0 then return "[]" end
+        local all_scalar = true
+        for i = 1, n do
+            if not is_scalar(v[i]) then all_scalar = false break end
+        end
+        if all_scalar then
+            for i = 1, n do parts[i] = json_encode(v[i]) end
+            return "[" .. table.concat(parts, ", ") .. "]"
+        end
+        for i = 1, n do parts[i] = inner .. json_encode(v[i], inner) end
+        return "[\n" .. table.concat(parts, ",\n") .. "\n" .. indent .. "]"
+    end
+
+    for _, k in ipairs(names) do
+        if k == "children" then error('reserved key "children" in AST') end
+        parts[#parts + 1] = inner .. escape_string(k, "json") .. ": " .. json_encode(v[k], inner)
+    end
+    if n > 0 then
+        local kids = {}
+        for i = 1, n do kids[i] = v[i] end
+        parts[#parts + 1] = inner .. '"children": ' .. json_encode(kids, inner)
+    end
+    return "{\n" .. table.concat(parts, ",\n") .. "\n" .. indent .. "}"
+end
+
+---------------------------------------------------------------------------
+-- JSON decode
+---------------------------------------------------------------------------
+
+local function utf8_char(cp)
+    if cp < 0x80 then return string.char(cp) end
+    if cp < 0x800 then
+        return string.char(0xC0 + math.floor(cp / 0x40), 0x80 + cp % 0x40)
+    end
+    if cp < 0x10000 then
+        return string.char(
+            0xE0 + math.floor(cp / 0x1000),
+            0x80 + math.floor(cp / 0x40) % 0x40,
+            0x80 + cp % 0x40)
+    end
+    return string.char(
+        0xF0 + math.floor(cp / 0x40000),
+        0x80 + math.floor(cp / 0x1000) % 0x40,
+        0x80 + math.floor(cp / 0x40) % 0x40,
+        0x80 + cp % 0x40)
+end
+
+local function json_decode(src)
+    local pos = 1
+
+    local function fail(msg)
+        local line = 1
+        for _ in src:sub(1, pos - 1):gmatch("\n") do line = line + 1 end
+        error("JSON error (line " .. line .. "): " .. msg, 0)
+    end
+
+    local function skip()
+        pos = src:find("[^ \t\r\n]", pos) or #src + 1
+    end
+
+    local parse_value
+
+    local function parse_string()
+        pos = pos + 1 -- opening quote
+        local out = {}
+        while true do
+            local s, e = src:find('^[^"\\]+', pos)
+            if s then
+                out[#out + 1] = src:sub(s, e)
+                pos = e + 1
+            end
+            local c = src:sub(pos, pos)
+            if c == '"' then
+                pos = pos + 1
+                return table.concat(out)
+            elseif c == "\\" then
+                local esc = src:sub(pos + 1, pos + 1)
+                local simple = {
+                    ['"'] = '"', ["\\"] = "\\", ["/"] = "/", b = "\b",
+                    f = "\f", n = "\n", r = "\r", t = "\t",
+                }
+                if simple[esc] then
+                    out[#out + 1] = simple[esc]
+                    pos = pos + 2
+                elseif esc == "u" then
+                    local hex = src:match("^%x%x%x%x", pos + 2)
+                    if not hex then fail("bad \\u escape") end
+                    local cp = tonumber(hex, 16)
+                    pos = pos + 6
+                    -- Combine surrogate pairs
+                    if cp >= 0xD800 and cp < 0xDC00 then
+                        local lo = src:match("^\\u(%x%x%x%x)", pos)
+                        lo = lo and tonumber(lo, 16)
+                        if lo and lo >= 0xDC00 and lo < 0xE000 then
+                            cp = 0x10000 + (cp - 0xD800) * 0x400 + (lo - 0xDC00)
+                            pos = pos + 6
+                        end
+                    end
+                    out[#out + 1] = utf8_char(cp)
+                else
+                    fail("bad escape")
+                end
+            else
+                fail("unterminated string")
+            end
+        end
+    end
+
+    local function parse_array()
+        pos = pos + 1
+        local res = {}
+        skip()
+        if src:sub(pos, pos) == "]" then
+            pos = pos + 1
+            return res
+        end
+        while true do
+            res[#res + 1] = parse_value()
+            skip()
+            local c = src:sub(pos, pos)
+            pos = pos + 1
+            if c == "]" then return res end
+            if c ~= "," then pos = pos - 1 fail("expected ',' or ']'") end
+        end
+    end
+
+    local function parse_object()
+        pos = pos + 1
+        local res, kids = {}, nil
+        skip()
+        if src:sub(pos, pos) == "}" then
+            pos = pos + 1
+            return res
+        end
+        while true do
+            skip()
+            if src:sub(pos, pos) ~= '"' then fail("expected string key") end
+            local k = parse_string()
+            skip()
+            if src:sub(pos, pos) ~= ":" then fail("expected ':'") end
+            pos = pos + 1
+            local v = parse_value()
+            if k == "children" then kids = v else res[k] = v end
+            skip()
+            local c = src:sub(pos, pos)
+            pos = pos + 1
+            if c == "}" then break end
+            if c ~= "," then pos = pos - 1 fail("expected ',' or '}'") end
+        end
+        if kids then
+            if type(kids) ~= "table" then fail('"children" must be an array') end
+            for i, child in ipairs(kids) do res[i] = child end
+        end
+        return res
+    end
+
+    function parse_value()
+        skip()
+        local c = src:sub(pos, pos)
+        if c == "{" then return parse_object() end
+        if c == "[" then return parse_array() end
+        if c == '"' then return parse_string() end
+        local lit = src:match("^%-?%d+%.?%d*[eE]?[+-]?%d*", pos)
+        if lit and lit ~= "" then
+            local num = tonumber(lit)
+            if not num then fail("bad number") end
+            pos = pos + #lit
+            return num
+        end
+        for word, val in pairs({ ["true"] = true, ["false"] = false }) do
+            if src:sub(pos, pos + #word - 1) == word then
+                pos = pos + #word
+                return val
+            end
+        end
+        if src:sub(pos, pos + 3) == "null" then fail("null is not supported") end
+        fail("unexpected character")
+    end
+
+    local res = parse_value()
+    skip()
+    if pos <= #src then fail("trailing data") end
+    return res
+end
+
+---------------------------------------------------------------------------
+-- Lua table literal encode/decode
+---------------------------------------------------------------------------
+
+local lua_keywords = {}
+for w in ([[and break do else elseif end false for function goto if in local
+    nil not or repeat return then true until while]]):gmatch("%a+") do
+    lua_keywords[w] = true
+end
+
+local function lua_encode(v, indent)
+    indent = indent or ""
+    local ty = type(v)
+    if ty == "string" then return escape_string(v, "lua") end
+    if ty == "number" then return check_number(v) end
+    if ty == "boolean" then return tostring(v) end
+    if ty ~= "table" then error("cannot encode type: " .. ty) end
+
+    local n, names = split_keys(v)
+    if n == 0 and #names == 0 then return "{}" end
+    local inner = indent .. "    "
+    local parts = {}
+    for _, k in ipairs(names) do
+        local key = k
+        if not k:match("^[%a_][%w_]*$") or lua_keywords[k] then
+            key = "[" .. escape_string(k, "lua") .. "]"
+        end
+        parts[#parts + 1] = inner .. key .. " = " .. lua_encode(v[k], inner) .. ","
+    end
+    for i = 1, n do
+        parts[#parts + 1] = inner .. lua_encode(v[i], inner) .. ","
+    end
+    return "{\n" .. table.concat(parts, "\n") .. "\n" .. indent .. "}"
+end
+
+local function lua_decode(src)
+    local function compile(code)
+        if setfenv then
+            local f, err = loadstring(code, "=ast")
+            if f then setfenv(f, {}) end
+            return f, err
+        end
+        return load(code, "=ast", "t", {})
+    end
+    local f, err = compile("return " .. src)
+    if not f then
+        f, err = compile(src)
+        if not f then error(err, 0) end
+    end
+    local ok, res = pcall(f)
+    if not ok then error(res, 0) end
+    return res
+end
+
+---------------------------------------------------------------------------
+-- Main
+---------------------------------------------------------------------------
+
+local input = io.read("*a") or ""
+
+if cmd == "to-ast" then
+    local ok, tree, err = pcall(formspec_ast.formspec_to_ast, input)
+    if not ok then die("parse error: " .. tostring(tree)) end
+    if not tree then die("parse error: " .. tostring(err)) end
+    local enc = fmt == "lua" and lua_encode or json_encode
+    local ok2, out = pcall(enc, tree)
+    if not ok2 then die(tostring(out)) end
+    io.write(out, "\n")
+else
+    local dec = fmt == "lua" and lua_decode or json_decode
+    local ok, tree = pcall(dec, input)
+    if not ok then die(tostring(tree)) end
+    if type(tree) ~= "table" then die("AST must be a table/object") end
+    local ok2, fs, err = pcall(formspec_ast.ast_to_formspec, tree)
+    if not ok2 then die("unparse error: " .. tostring(fs)) end
+    if not fs then die("unparse error: " .. tostring(err)) end
+    io.write(fs, "\n")
+end

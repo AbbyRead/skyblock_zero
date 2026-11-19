@@ -96,6 +96,10 @@ Modifications by F3mboyPhoenix, 2026. CC BY-SA 4.0.
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
+`textures/matter_reconstructor_face.png` Copyright (C) 2026 AbbyRead. CC0 v1.0. Animated strip of 6 images.
+
+`textures/matter_reconstructor_side.png` Copyright (C) 2026 AbbyRead. CC0 v1.0.
+
 `textures/melter_front_off.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 `textures/melter_front_on.ase` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
