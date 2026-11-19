@@ -59,16 +59,20 @@ function sbz_api.add_tube_support(def)
     return def --just in case
 end
 
----Recursively merge `overwrites` into `original`.
----@param original table
+---Recursively merge `overwrites` into `original`. Tables taken from `overwrites` are
+---deep-copied, so `original` never shares sub-tables with it.
+---@generic T: table
+---@param original T
 ---@param overwrites table
----@return table original
+---@return T original
 local function overwrite(original, overwrites)
     for k, v in pairs(overwrites) do
-        if type(overwrites[k]) == "table" and type(original[k]) == "table" then
-            overwrite(original[k], overwrites[k])
+        if type(v) == "table" and type(original[k]) == "table" then
+            overwrite(original[k], v)
+        elseif type(v) == "table" then
+            original[k] = table.copy(v)
         else
-            original[k] = overwrites[k]
+            original[k] = v
         end
     end
     return original
@@ -143,10 +147,11 @@ function sbz_api.register_machine(name, def)
     core.register_node(name, def)
 end
 
----Register a node that generates power. `def.groups` is required.
+---Register a node that generates power. `def.action` is replaced by a wrapper.
 ---@param name string
----@param def NodeDef
+---@param def sbz_power.GeneratorDef
 function sbz_api.register_generator(name, def)
+    assert(def.groups, name .. ": generators need def.groups")
     def.groups.sbz_machine = 1
     def.groups.sbz_generator = 1
     def.groups.pipe_conducts = def.groups.pipe_conducts or 1
@@ -186,22 +191,29 @@ function sbz_api.register_generator(name, def)
     core.register_node(name, def)
 end
 
+---Registers both states from copies; the caller's tables are not modified.
+---@generic T: NodeDef
 ---@param name string
----@param def NodeDef
+---@param def T
 ---@param on_def NodeDef
 ---@param off_def NodeDef?
----@param func fun(name: string, def: NodeDef)
+---@param func fun(name: string, def: T)
 local function register_stateful_internal(name, def, on_def, off_def, func)
     local name_off = name .. "_off"
     local name_on = name .. "_on"
 
-    def.stateful = true
+    local function shared()
+        local copy = table.copy(def)
+        copy.stateful = true
+        return copy
+    end
 
-    on_def.groups = on_def.groups or {}
-    on_def.groups.not_in_creative_inventory = on_def.groups.not_in_creative_inventory or 1
-    on_def.drop = on_def.drop or name_off
-    func(name_on, overwrite(table.copy(def), on_def))
-    func(name_off, overwrite(table.copy(def), off_def or {}))
+    local on = table.copy(on_def)
+    on.groups = on.groups or {}
+    on.groups.not_in_creative_inventory = on.groups.not_in_creative_inventory or 1
+    on.drop = on.drop or name_off
+    func(name_on, overwrite(shared(), on))
+    func(name_off, overwrite(shared(), off_def or {}))
 
     core.register_alias(name, name_off)
 end
@@ -215,8 +227,9 @@ function sbz_api.register_stateful_machine(name, def, on_def, off_def)
     register_stateful_internal(name, def, on_def, off_def, sbz_api.register_machine)
 end
 
+---Like `register_stateful_machine` for generators. `def.groups` is required.
 ---@param name string
----@param def NodeDef
+---@param def sbz_power.GeneratorDef
 ---@param on_def NodeDef
 ---@param off_def NodeDef?
 function sbz_api.register_stateful_generator(name, def, on_def, off_def)

@@ -7,6 +7,9 @@
 ---@alias sbz_power.MachineAction fun(pos: vector, node: Node.get, meta: NodeMetaRef, supply: number, demand: number, dir: vector?): number?, boolean?
 
 ---Fields read by `sbz_api.register_machine`, `register_generator`, the switching station and the battery code.
+---`register_machine` and `register_generator` replace `action` with a wrapper of the same
+---signature, so the registered node's `action` is the wrapped one, not the one passed in.
+---`add_tube_support` instead wraps `after_place_node` and `after_dig_node`.
 ---@class NodeDef
 ---@field action sbz_power.MachineAction? Power step.
 ---@field power_needed number? Minimum supply needed to run; wraps `action` with a power check.
@@ -24,6 +27,10 @@
 ---@field battery_max number? Capacity of a plain battery.
 ---@field get_power? fun(pos: vector, name: string, meta: NodeMetaRef, current: number, supplied: number, dir: vector): number? Power stored in a special battery.
 ---@field set_power? fun(pos: vector, name: string, meta: NodeMetaRef, current: number, supplied: number, dir: vector) Store power in a battery.
+
+---Node definition of a generator: `groups` is required because the registration adds to it.
+---@class sbz_power.GeneratorDef: NodeDef
+---@field groups Groups.node
 
 ---One generator, machine or connector of a network: position, node name, direction it was reached from.
 ---@alias sbz_api.NetNode [vector, string, vector]
