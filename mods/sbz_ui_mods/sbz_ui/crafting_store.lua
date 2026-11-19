@@ -88,15 +88,16 @@ function sbz_ui.register_craft(options)
         )
     end
 
+    -- The engine reports shapeless recipes as type "normal" with width 0
     if options.type == "normal" and options.width == SHAPELESS_CRAFT_WIDTH then
-        options = {
-            type = "shapeless",
-            items = options.items,
-            output = options.output,
-            width = SHAPELESS_CRAFT_WIDTH,
-            priority = options.priority,
-            canonical = options.canonical,
-        }
+        ---@type sbz_ui.CraftDef
+        local shapeless = { output = options.output, items = options.items }
+        for key, value in pairs(options) do
+            shapeless[key] = value
+        end
+        shapeless.type = "shapeless"
+        shapeless.width = SHAPELESS_CRAFT_WIDTH
+        options = shapeless
     end
 
     ---@type ItemStack[]
@@ -120,7 +121,8 @@ function sbz_ui.register_craft(options)
         end
     end
     options.output = stacks
-    -- Normalized in place: the caller's table is now stored as-is
+    -- Stored as-is, so the caller's table is normalized in place; only the
+    -- shapeless conversion above stores a copy.
     local recipe = options --[[@as UiCraftRecipe]]
 
     if not recipe.canonical and canonical_keys[craft_key(recipe.output, recipe.items)] then recipe.canonical = true end

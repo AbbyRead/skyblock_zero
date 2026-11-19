@@ -199,11 +199,11 @@ local function craftguide_craft(player, ctx, amount)
     local craft = crafts[ctx.alternate_index]
     if not craft then return false end
     if not craft.width then
-        if not craft.output then
-            core.log("warning", "[sbz_ui] Craft has no output.")
-        else
-            core.log("warning", ("[sbz_ui] Craft for '%s' has no width."):format(craft.output))
+        local names = {}
+        for i, stack in ipairs(craft.output) do
+            names[i] = stack:to_string()
         end
+        core.log("warning", ("[sbz_ui] Craft for '%s' has no width."):format(table.concat(names, ", ")))
         return false
     end
     if craft.width > CRAFT_GRID_WIDTH then return false end

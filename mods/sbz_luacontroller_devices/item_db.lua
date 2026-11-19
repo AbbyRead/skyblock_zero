@@ -91,8 +91,8 @@ core.register_node("sbz_luacontroller_devices:item_database", {
 
             local key = cmd.type == "get_recipe" and "recipe" or "usage"
 
-            local recipes = sbz_ui.crafts_for[key][item]
-            recipes = make_serializable(recipes)
+            -- Unknown items have no list; send {} (table.copy(nil) errors in the reply)
+            local recipes = make_serializable(sbz_ui.crafts_for[key][item] or {})
 
             sbz_luacs.send_luacomm_message(from_pos, recipes, pos)
         end

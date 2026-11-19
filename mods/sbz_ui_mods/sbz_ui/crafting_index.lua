@@ -239,24 +239,33 @@ core.after(INIT_DELAY_SECONDS, function()
 
     local get_matching_spec_items = sbz_ui.get_matching_items
 
+    -- A recipe is listed under each of its output names; index its usage once.
+    ---@type table<UiCraftRecipe, table<string, true>>
+    local ingredients_of = {}
+
     for outputitemname, recipes in pairs(sbz_ui.crafts_for.recipe) do
         local new_recipe_list = {}
         for _, recipe in ipairs(recipes) do
-            local ingredient_items = {}
-            for _, spec in pairs(recipe.items) do
-                local specname = ItemStack(spec):get_name()
-                for item_name, _ in pairs(get_matching_spec_items(specname)) do
-                    ingredient_items[item_name] = true
+            local ingredient_items = ingredients_of[recipe]
+            if not ingredient_items then
+                ingredient_items = {}
+                ingredients_of[recipe] = ingredient_items
+                for _, spec in pairs(recipe.items) do
+                    local specname = ItemStack(spec):get_name()
+                    for item_name, _ in pairs(get_matching_spec_items(specname)) do
+                        ingredient_items[item_name] = true
+                    end
                 end
-            end
-            for name, _ in pairs(ingredient_items) do
-                if not sbz_ui.crafts_for.usage[name] then sbz_ui.crafts_for.usage[name] = {} end
-                table.insert(sbz_ui.crafts_for.usage[name], recipe)
+                for name, _ in pairs(ingredient_items) do
+                    if not sbz_ui.crafts_for.usage[name] then sbz_ui.crafts_for.usage[name] = {} end
+                    table.insert(sbz_ui.crafts_for.usage[name], recipe)
+                end
             end
 
             if next(ingredient_items) then table.insert(new_recipe_list, recipe) end
         end
-        sbz_ui.crafts_for.recipe[outputitemname] = new_recipe_list
+        -- Drop empty lists so get_recipe_list() is nil for items without recipes
+        sbz_ui.crafts_for.recipe[outputitemname] = next(new_recipe_list) and new_recipe_list or nil
     end
     internal.initialized = true
 

@@ -244,25 +244,40 @@ sbz_api.register_element = function(name, color, description, def, mod)
     end
 end
 
-core.after(0, function()
-    for k, v in pairs(sbz_api.unused_chem) do
-        local powder = v .. "_powder"
-        local ingot = v .. "_ingot"
-        if sbz_ui.get_recipe_list(powder) then
-            core.log(
-                "This chemical: "
-                    .. powder
-                    .. " is disabled, and shouldn't have any use.. right... but it has!!! \n details: "
-                    .. dump(sbz_ui.get_recipe_list(powder))
-            )
+---One line per recipe, e.g. `crushing: a 2, b -> c 4`.
+---@param recipes UiCraftRecipe[]
+---@return string
+local function describe_recipes(recipes)
+    local lines = {}
+    for i, recipe in ipairs(recipes) do
+        local inputs = {}
+        for slot = 1, table.maxn(recipe.items) do
+            local item = recipe.items[slot]
+            if item and item ~= "" then inputs[#inputs + 1] = ItemStack(item):to_string() end
         end
-        if sbz_ui.get_recipe_list(ingot) then
-            core.log(
-                "This chemical: "
-                    .. ingot
-                    .. " is disabled, and shouldn't have any use.. right... but it has!!! \n details: "
-                    .. dump(sbz_ui.get_recipe_list(ingot))
-            )
+        local outputs = {}
+        for j, stack in ipairs(recipe.output) do
+            outputs[j] = stack:to_string()
+        end
+        lines[i] = ("%s: %s -> %s"):format(recipe.type or "?", table.concat(inputs, ", "), table.concat(outputs, ", "))
+    end
+    return table.concat(lines, "\n")
+end
+
+-- Runs after sbz_ui imported the engine recipes and dropped empty recipe lists.
+sbz_ui.register_on_initialized(function()
+    for _, v in pairs(sbz_api.unused_chem) do
+        for _, suffix in ipairs({ "_powder", "_ingot" }) do
+            local name = v .. suffix
+            local recipes = sbz_ui.get_recipe_list(name)
+            if recipes then
+                core.log(
+                    "This chemical: "
+                        .. name
+                        .. " is disabled, and shouldn't have any use.. right... but it has!!! \n details: \n"
+                        .. describe_recipes(recipes)
+                )
+            end
         end
     end
 end)

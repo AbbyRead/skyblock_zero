@@ -63,9 +63,9 @@ Recipes from the engine's own registry are imported automatically. Use `sbz_ui.r
 
 Read recipe data through the functions below, not the internal tables. Lists are already sorted for display.
 
-- `sbz_ui.get_recipe_list(output)`: recipes producing an item
-- `sbz_ui.get_usage_list(item)`: recipes using an item as an ingredient
-- `sbz_ui.get_registered_outputs()`: names of all items with a recipe
+- `sbz_ui.get_recipe_list(output)`: recipes producing an item, or `nil` if it has none (never an empty list once initialized). As in unified_inventory's `get_recipe_list2`, `recipe.output` is a list of `ItemStack`s (possibly empty), never an itemstring
+- `sbz_ui.get_usage_list(item)`: recipes using an item as an ingredient, or `nil` if it has none. A recipe appears once per item, even if it has several outputs
+- `sbz_ui.get_registered_outputs()`: names of all items with at least one recipe
 
 Callbacks:
 
