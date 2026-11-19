@@ -1,0 +1,23 @@
+---@meta
+
+---Definition for `sbz_api.register_extractor`. Every `action_interval` seconds
+---an extractor rolls one drop and adds it to its output inventory.
+---@class sbz.ExtractorDef
+---@field description string Node description (translated).
+---@field creates string Primary item name. Required.
+---@field count? integer Primary drop count. Defaults to 1.
+---@field secondary? string Rare item name. If unset, only `creates` drops.
+---@field secondary_count? integer Rare drop count. Defaults to 1.
+---@field secondary_chance? number Chance (0 to 1) of the rare drop replacing the primary one. Defaults to 1/25. Ignored without `secondary`.
+---@field size? integer Output slots. Defaults to 1. The GUI shows up to 3 columns.
+---@field power? number Power needed per cycle. Defaults to 10.
+---@field interval? number Seconds between cycles. Defaults to 10.
+---@field color? string Frame color (e.g. "#854544").
+---@field texture? string Overlay texture. Defaults to "blank.png".
+---@field particle? string Particle texture. Defaults to "blank.png".
+---@field not_in_encyclopedia? integer Group value to hide from the encyclopedia.
+
+---@class sbz_api
+---Register an extractor machine. Errors on invalid `def`. The stack is added
+---whole or not at all: a drop that does not fully fit is lost for that cycle.
+---@field register_extractor fun(name: string, def: sbz.ExtractorDef, interval?: number, size?: integer) `interval`/`size` are legacy fallbacks; `def` fields win.
