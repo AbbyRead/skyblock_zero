@@ -42,7 +42,7 @@ You should have received a copy of the GNU General Public License along with thi
 
 `textures/battery.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
-`textures/block_frame_white.png` white square frame by F3mboyPhoenix.
+`textures/block_frame_white.png` white square frame by F3mboyPhoenix. CC0
 
 `textures/charged_field_residue.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
