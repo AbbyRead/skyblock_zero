@@ -50,7 +50,7 @@ listring[context;output]
     action = function(pos, node, meta, supply, demand)
         local inv = meta:get_inventory()
 
-        local out, count, decremented = sbz_api.recipe.resolve_craft(inv:get_stack("input", 1), "luanium_fuser", false)
+        local out, count, decremented = sbz_api.recipe.resolve_single_craft(inv:get_stack("input", 1), "luanium_fuser", false)
         if not out then
             meta:set_string("infotext", "Inactive")
             return 0

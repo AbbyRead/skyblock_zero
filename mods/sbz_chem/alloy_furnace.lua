@@ -65,10 +65,8 @@ listring[current_player;main]
         local power_needed = 10
         local inv = meta:get_inventory()
 
-        -- the good old solution:tm:
-        ---@type any, any, any
-        local out, count, decremented, _ = sbz_api.recipe.resolve_craft(inv:get_list("input") or {}, "alloying", true)
-        if out == nil then
+        local out, count, decremented = sbz_api.recipe.resolve_multi_craft(inv:get_list("input") or {}, "alloying")
+        if out == nil or decremented == nil then
             meta:set_string("infotext", "Inactive")
             return 0
         end

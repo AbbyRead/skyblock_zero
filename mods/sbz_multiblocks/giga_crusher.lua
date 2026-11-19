@@ -199,7 +199,7 @@ core.register_node(
             local input_stack = inventory:get_stack("input", 1)
             if input_stack:is_empty() then return false end
 
-            local out, count, decremented = sbz_api.recipe.resolve_craft(input_stack, "crushing", false)
+            local out, count, decremented = sbz_api.recipe.resolve_single_craft(input_stack, "crushing", false)
             if not out then return false end
             if not inventory:room_for_item("output", out) then return false end
 
@@ -207,7 +207,7 @@ core.register_node(
                 input_stack = inventory:get_stack("input", 1)
                 if input_stack:is_empty() then break end
 
-                out, count, decremented = sbz_api.recipe.resolve_craft(input_stack, "crushing", false)
+                out, count, decremented = sbz_api.recipe.resolve_single_craft(input_stack, "crushing", false)
                 if not out then break end
                 if not inventory:room_for_item("output", out) then break end
 

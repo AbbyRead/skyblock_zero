@@ -76,7 +76,7 @@ listring[context;dst]
 
             local src = inv:get_list("src") or {}
 
-            local out, count, decremented, index = sbz_api.recipe.resolve_craft(src, "compressing", true)
+            local out, count, decremented, index = sbz_api.recipe.resolve_single_craft(src, "compressing", true)
 
             if out == nil or not index then
                 meta:set_string("infotext", "Invalid/no recipe")

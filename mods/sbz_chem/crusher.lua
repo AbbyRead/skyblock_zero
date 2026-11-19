@@ -103,7 +103,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
         local inv = meta:get_inventory()
         local itemname = inv:get_stack("input", 1):get_name()
 
-        local out, count, decremented = sbz_api.recipe.resolve_craft(inv:get_stack("input", 1), "crushing", false)
+        local out, count, decremented = sbz_api.recipe.resolve_single_craft(inv:get_stack("input", 1), "crushing", false)
 
         if out == nil then
             meta:set_string("infotext", "Inactive")

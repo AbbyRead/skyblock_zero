@@ -134,7 +134,7 @@ listring[]
             end
 
             local out, count, decremented =
-                sbz_api.recipe.resolve_craft({ ItemStack(slot.name), inv:get_stack("src", 1) }, "infusing", false)
+                sbz_api.recipe.resolve_multi_craft({ ItemStack(slot.name), inv:get_stack("src", 1) }, "infusing")
             if out == nil or decremented == nil then
                 meta:set_string("infotext", "Invalid/no recipe")
                 return 0

@@ -105,7 +105,7 @@ listring[]
             meta:set_string("infotext", S("Not enough power"))
             return power_needed, false
         else
-            local out, count, decremented = sbz_api.recipe.resolve_craft(inv:get_stack("src", 1), "melting", false)
+            local out, count, decremented = sbz_api.recipe.resolve_single_craft(inv:get_stack("src", 1), "melting", false)
 
             if out == nil then
                 meta:set_string("infotext", "Invalid/no recipe")
@@ -236,7 +236,7 @@ listring[]
                 return 0
             end
 
-            local out, count, decremented = sbz_api.recipe.resolve_craft(ItemStack(slot.name), "cooling", false)
+            local out, count, decremented = sbz_api.recipe.resolve_single_craft(ItemStack(slot.name), "cooling", false)
 
             if out == nil then
                 meta:set_string("infotext", "Invalid/no recipe")

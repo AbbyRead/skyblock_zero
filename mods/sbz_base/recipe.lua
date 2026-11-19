@@ -142,46 +142,54 @@ function sbz_api.register_recycle_recipe(item_name)
     end
 end
 
---- Returns (stack, count, decremented)?, slot? in `single` recipe types
---- Decremented is simply the input items if recipe is not of type single
---- and decremented is only for one count, not multiple, if that makes sense
---- Count is how many times it can do the recipe
+---Resolve a `single` craft type: one input stack per craft.
+---Only `output[1]` is used; extra outputs are ignored (see `register_craft`).
 ---@param item_or_list string|ItemStack|ItemStack[] Items to craft from.
----@param type string Craft type name.
+---@param type string Name of a `single` craft type.
 ---@param is_list boolean? True when `item_or_list` is a list of stacks.
 ---@return ItemStack? output
----@return integer? count
----@return integer|table<integer, string>? decremented
----@return integer? slot
-function sbz_api.recipe.resolve_craft(item_or_list, type, is_list)
+---@return integer? count How many times the craft can run.
+---@return integer? consumed Input count of one craft.
+---@return integer? slot Index in the list; only set when `is_list` is true.
+function sbz_api.recipe.resolve_single_craft(item_or_list, type, is_list)
     local craft_def = reg_craft_types[type]
     assert(craft_def, type .. " is not a valid craft type")
+    assert(craft_def.single, type .. " is not a single craft type")
 
-    if is_list and craft_def.single then
+    if is_list then
         for slot, stack in
             pairs(item_or_list --[=[@as ItemStack[]]=])
         do
-            local name, count, decremented = sbz_api.recipe.resolve_craft(stack, type, false)
-            if name then return name, count, decremented, slot end
+            local output, count, consumed = sbz_api.recipe.resolve_single_craft(stack, type, false)
+            if output then return output, count, consumed, slot end
         end
         return
     end
 
-    if craft_def.single then
-        local item = ItemStack(item_or_list)
-        local name = item:get_name()
-        local count = item:get_count()
-        local crafts = reg_crafts_by_type_single[type][name]
-        if not crafts then return end
+    local item = ItemStack(item_or_list)
+    local name = item:get_name()
+    local count = item:get_count()
+    local crafts = reg_crafts_by_type_single[type][name]
+    if not crafts then return end
 
-        local craft = crafts[math.random(1, #crafts)]
-        local input_count = craft.input_count
-        if input_count > count then return end
-        local output = craft.output[1]
-        return ItemStack(output), math.floor(count / input_count), input_count
-    end
+    local craft = crafts[math.random(1, #crafts)]
+    local input_count = craft.input_count
+    if input_count > count then return end
+    return ItemStack(craft.output[1]), math.floor(count / input_count), input_count
+end
 
-    local list = item_or_list --[=[@as ItemStack[]]=]
+---Resolve a non-`single` craft type against a list of stacks.
+---Only `output[1]` is used; extra outputs are ignored (see `register_craft`).
+---@param list ItemStack[] Items to craft from.
+---@param type string Name of a non-`single` craft type.
+---@return ItemStack? output
+---@return integer? count How many times the craft can run.
+---@return table<integer, string|ItemStack>? decremented Ingredient to remove per list slot, for one craft.
+function sbz_api.recipe.resolve_multi_craft(list, type)
+    local craft_def = reg_craft_types[type]
+    assert(craft_def, type .. " is not a valid craft type")
+    assert(not craft_def.single, type .. " is a single craft type")
+
     -- TODO: IF NEEDED: Optimize this
     ---@param craft sbz_api.Craft
     local function inner_loop(craft)
@@ -207,11 +215,26 @@ function sbz_api.recipe.resolve_craft(item_or_list, type, is_list)
 
         return ItemStack(craft.output[1]), max_count, decremented
     end
-    local crafts = reg_crafts_by_type[type]
-    for _, craft in ipairs(crafts) do
-        local name, count, decremented = inner_loop(craft)
-        if name and count then return name, count, decremented end
+    for _, craft in ipairs(reg_crafts_by_type[type]) do
+        local output, count, decremented = inner_loop(craft)
+        if output and count then return output, count, decremented end
     end
+end
+
+---Dispatch to `resolve_single_craft` or `resolve_multi_craft` by craft type.
+---Prefer those: `decremented` is an integer for `single` types and a table otherwise.
+---@param item_or_list string|ItemStack|ItemStack[] Items to craft from.
+---@param type string Craft type name.
+---@param is_list boolean? True when `item_or_list` is a list of stacks.
+---@return ItemStack? output
+---@return integer? count
+---@return integer|table<integer, string|ItemStack>? decremented
+---@return integer? slot
+function sbz_api.recipe.resolve_craft(item_or_list, type, is_list)
+    local craft_def = reg_craft_types[type]
+    assert(craft_def, type .. " is not a valid craft type")
+    if craft_def.single then return sbz_api.recipe.resolve_single_craft(item_or_list, type, is_list) end
+    return sbz_api.recipe.resolve_multi_craft(item_or_list --[=[@as ItemStack[]]=], type)
 end
 
 --- Gives you the possible crafts

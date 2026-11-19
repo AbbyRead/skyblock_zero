@@ -85,7 +85,7 @@ listring[current_player;main]listring[context;input]listring[current_player;main
         local inv = meta:get_inventory()
 
         local out, count, decremented =
-            sbz_api.recipe.resolve_craft(inv:get_stack("input", 1), "decay_accelerating", false)
+            sbz_api.recipe.resolve_single_craft(inv:get_stack("input", 1), "decay_accelerating", false)
 
         if out == nil then
             meta:set_string("infotext", "Inactive")

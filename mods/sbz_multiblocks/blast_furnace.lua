@@ -278,7 +278,7 @@ core.register_node(
                 local inp1 = inventory:get_stack("src1", 1)
                 local inp2 = inventory:get_stack("src2", 1)
                 local count
-                out, count, cost = sbz_api.recipe.resolve_craft({ inp1, inp2 }, "alloying", true)
+                out, count, cost = sbz_api.recipe.resolve_multi_craft({ inp1, inp2 }, "alloying")
             elseif mode == "Blast" then
                 local inp1 = inventory:get_stack("src1", 1)
                 local inp2 = inventory:get_stack("src2", 1)
