@@ -6,7 +6,7 @@ local gui = flow.widgets
 -------------------------------------------------------------------------------
 
 local enable_craft_organize = core.settings:get_bool("sbz_ui_enable_craft_organize", true)
-local enable_craft_rotate = core.settings:get_bool("sbz_ui_enable_craft_rotate", false)
+local enable_craft_rotate = core.settings:get_bool("sbz_ui_enable_craft_rotate", true)
 local enable_craft_clear = core.settings:get_bool("sbz_ui_enable_craft_clear", true)
 local enable_craft_all = core.settings:get_bool("sbz_ui_enable_craft_all", true)
 

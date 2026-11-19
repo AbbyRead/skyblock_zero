@@ -48,6 +48,9 @@ sbz_ui_enable_craft_organize (enable template buttons) bool true
 sbz_ui_enable_craft_rotate (enable rotate buttons) bool true
 sbz_ui_enable_craft_clear (enable "clear" button) bool true
 
+# Show the Clear Inventory button to players in creative mode (or with the creative privilege)
+sbz_ui_enable_clear_inventory (enable "clear inventory" button) bool true
+
 # sbz_ui text field relevant to unified_inventory_plus additions
 # Disable the "craft all" feature if saturation (from the stamina mod) is below a given value.
 # Set to -1 always allow "craft all".

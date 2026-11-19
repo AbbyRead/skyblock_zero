@@ -12,7 +12,7 @@ local settings = {
         ),
     },
     hide_disabled_buttons = {
-        conf_value = core.settings:get_bool("sbz_ui_hide_disabled_buttons", false),
+        conf_value = core.settings:get_bool("sbz_ui_hide_disabled_buttons", true),
         title = S("Hide disabled buttons"),
         desc = S("If enabled, disabled buttons will be hidden instead of grayed out."),
     },

@@ -60,10 +60,13 @@ sbz_ui.register_button("misc_set_night", {
     end,
 })
 
+local enable_clear_inventory = core.settings:get_bool("sbz_ui_enable_clear_inventory", true)
+
+---Follow core.is_creative_enabled so the button matches the rest of the creative UI.
 ---@param player PlayerRef
 ---@return boolean
 function sbz_ui.can_clear_inventory(player)
-    return (core.check_player_privs(player:get_player_name(), { creative = true }))
+    return enable_clear_inventory and core.is_creative_enabled(player:get_player_name())
 end
 
 ---Empties the main inventory
