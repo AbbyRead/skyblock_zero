@@ -1,33 +1,69 @@
 local S = core.get_translator("sbz_ui")
 local gui = flow.widgets
 
-local COUNT = 5
+local SLOT_COUNT = 5
 
 local BTN_SPACING = sbz_ui.metrics.btn_gap
-local INFO_LABEL_SPACING = 0.1
+local RENAME_FIELD_MIN_W = 3.5
+local COORDS_MIN_W = 2.2
 
+local FLAG_SHEET = "flag_wave.png"
+local FLAG_FRAMES = 6
+local FLAG_FRAME_MS = 120
+local FLAG_INSET = 0.06 -- Match the button's inner image area
+
+---@param hex string ColorString, "#RRGGBB"
+---@param name string Translated name
+---@return sbz_ui.WaypointColor
+local function color(hex, name)
+    return { hex = hex, rgb = tonumber(hex:sub(2), 16), name = name }
+end
+
+-- A waypoint stores a 1-based index into this list
 local hud_colors = {
-    { "#FFFFFF", 0xFFFFFF, S("White") },
-    { "#DBBB00", 0xf1d32c, S("Yellow") },
-    { "#DD0000", 0xDD0000, S("Red") },
-    { "#2cf136", 0x2cf136, S("Green") },
-    { "#2c4df1", 0x2c4df1, S("Blue") },
+    color("#FFFFFF", S("White")),
+    color("#F77684", S("Red")),
+    color("#F77C52", S("Orange")),
+    color("#E48D2E", S("Amber")),
+    color("#C89E2E", S("Gold")),
+    color("#A9AC2E", S("Chartreuse")),
+    color("#6CBD2F", S("Lime")),
+    color("#35C082", S("Mint")),
+    color("#35BCAB", S("Teal")),
+    color("#34B8C8", S("Cyan")),
+    color("#33B2E7", S("Sky Blue")),
+    color("#68A7F6", S("Blue")),
+    color("#939BF6", S("Periwinkle")),
+    color("#B989F6", S("Violet")),
+    color("#F356F6", S("Magenta")),
+    color("#F76BB3", S("Pink")),
 }
 
-local waypoints_temp = {}
+-- Shared by the icon buttons that draw their own look
+local FLAT_BUTTON_STYLE = {
+    bgcolor = "#00000000", -- No button outline
+    bgcolor_hovered = "#00000000", -- No hover brightening
+    content_offset = 0, -- No movement when pressed
+}
 
----@param player_name string
----@return table temp Per-slot transient UI state of the player
-local function get_temp(player_name)
-    waypoints_temp[player_name] = waypoints_temp[player_name] or {}
-    return waypoints_temp[player_name]
+-- Session state, created on join and dropped on leave.
+-- Both are keyed by player name, then by slot index.
+---@type table<string, table<integer, HUDID>>
+local hud_ids = {}
+---@type table<string, table<integer, true>> Slots whose name is being edited
+local editing = {}
+
+---@param pos vector
+---@return string
+local function format_coords(pos)
+    return string.format("(%2d, %2d, %2d)", pos.x, pos.y, pos.z)
 end
 
 ---@param player PlayerRef
 ---@param waypoints WaypointsData
 local function set_waypoint_data(player, waypoints)
     local meta = player:get_meta()
-    if not next(waypoints.data or {}) then
+    if not next(waypoints.data) and not waypoints.display_pos then
         meta:set_string("ui_waypoints", "")
     else
         meta:set_string("ui_waypoints", core.write_json(waypoints))
@@ -45,218 +81,258 @@ local function get_waypoint_data(player)
     return waypoints
 end
 
+---Replace the slot's HUD element with one that matches its saved state.
 ---@param player PlayerRef
 ---@param waypoints WaypointsData
----@param temp table<integer, { edit: boolean|nil, hud: HUDID|nil }> Per-slot transient UI state, keyed by slot index
 ---@param i integer Waypoint slot index
-local function update_hud(player, waypoints, temp, i)
+local function refresh_hud(player, waypoints, i)
     local waypoint = waypoints.data[i]
     if not waypoint then return end
 
-    temp[i] = temp[i] or {}
-    local slot = temp[i]
+    local ids = hud_ids[player:get_player_name()]
+    if ids[i] then
+        player:hud_remove(ids[i])
+        ids[i] = nil
+    end
+    if not waypoint.active then return end
 
     local pos = waypoint.world_pos or vector.new()
     local name
-    if waypoint.display_pos then
-        name = core.pos_to_string(pos)
+    if waypoints.display_pos then
+        name = format_coords(pos)
         if waypoint.name then name = name .. ", " .. waypoint.name end
     else
         name = waypoint.name or S("Waypoint @1", i)
     end
 
-    if slot.hud then
-        player:hud_remove(slot.hud)
-        slot.hud = nil
+    ---@type HUDDef.waypoint
+    local hud_def = {
+        type = "waypoint",
+        number = hud_colors[waypoint.color or 1].rgb,
+        name = name,
+        text = "m",
+        world_pos = pos,
+    }
+    if not core.features.hud_def_type_field then
+        -- Older engines call the field `hud_elem_type`
+        hud_def.hud_elem_type = "waypoint"
+        hud_def.type = nil
     end
-    if waypoint.active then
-        ---@type HUDDef.waypoint
-        local hud_def = {
-            type = "waypoint",
-            number = hud_colors[waypoint.color or 1][2],
-            name = name,
-            text = "m",
-            world_pos = pos,
-        }
-        if not core.features.hud_def_type_field then
-            -- Older engines call the field `hud_elem_type`
-            hud_def.hud_elem_type = "waypoint"
-            hud_def.type = nil
-        end
-        slot.hud = player:hud_add(hud_def)
-    end
-end
-
----@param i integer Waypoint slot index
----@param change fun(waypoint: table, waypoints: WaypointsData, temp: table, ctx: PlayerUIState, player: PlayerRef) Mutates the slot
----@param hud boolean|nil Update the HUD element afterwards
----@return fun(player: PlayerRef, ctx: PlayerUIState): boolean on_event handler that saves the change and redraws
-local function edit_slot(i, change, hud)
-    return function(player, ctx)
-        local waypoints = get_waypoint_data(player)
-        local temp = get_temp(player:get_player_name())
-        local waypoint = waypoints.data[i] or {}
-        change(waypoint, waypoints, temp, ctx, player)
-        waypoints.data[i] = waypoint
-        set_waypoint_data(player, waypoints)
-        if hud then update_hud(player, waypoints, temp, i) end
-        sbz_ui.play_click(player:get_player_name())
-        return true
-    end
+    ids[i] = player:hud_add(hud_def)
 end
 
 ---@param player PlayerRef
+---@param waypoints WaypointsData
+local function refresh_all_huds(player, waypoints)
+    for i = 1, SLOT_COUNT do
+        refresh_hud(player, waypoints, i)
+    end
+end
+
+---Build an on_event handler that applies `change` to one slot, saves it,
+---refreshes its HUD element and redraws the page.
+---@param i integer Waypoint slot index
+---@param change fun(waypoint: WaypointDef, player: PlayerRef, ctx: PlayerUIState)
+---@return fun(player: PlayerRef, ctx: PlayerUIState): boolean
+local function modify_waypoint(i, change)
+    return sbz_ui.clicking(function(player, ctx)
+        local waypoints = get_waypoint_data(player)
+        local waypoint = waypoints.data[i] or {}
+        change(waypoint, player, ctx)
+        waypoints.data[i] = waypoint
+        set_waypoint_data(player, waypoints)
+        refresh_hud(player, waypoints, i)
+        return true
+    end)
+end
+
+local ICON_SIZE = 16 -- match waypoint_icon_pure_mask.png
+
+---@param active boolean|nil
+---@param hex string ColorString
+---@return string texture
+local function waypoint_icon(active, hex)
+    return "[fill:"
+        .. ICON_SIZE
+        .. "x"
+        .. ICON_SIZE
+        .. ":"
+        .. hex
+        .. "^[mask:waypoint_icon_compositing_mask.png"
+        .. "^"
+        .. (active and "waypoint_icon_overlay_bright.png" or "waypoint_icon_overlay_dark.png")
+end
+
+---A button whose flag waves while the waypoint is shown and coordinates are enabled.
 ---@param style PerPlayerStyle
----@param sel integer
----@param waypoint table
----@return table[] buttons Action buttons for the selected slot
-local function action_buttons(player, style, sel, waypoint)
-    local color_str = hud_colors[waypoint.color or 1][1]
-    local list = {
-        {
-            waypoint.active and "toggle_on.png" or "toggle_off.png",
-            waypoint.active and S("Hide waypoint") or S("Show waypoint"),
-            edit_slot(sel, function(w)
-                w.active = not w.active
-            end, true),
-        },
-        {
-            "pencil.png",
-            S("Edit waypoint name"),
-            edit_slot(sel, function(_, _, temp, ctx)
-                temp[sel] = temp[sel] or {}
-                temp[sel].edit = true
-                ctx.form.rename_box = nil
-            end),
-        },
-        {
-            "flag_wave.png^[verticalframe:6:0",
-            S("Set waypoint to current location"),
-            edit_slot(sel, function(w, _, _, _, p)
-                w.world_pos = vector.round(p:get_pos())
-            end, true),
-        },
-        {
-            waypoint.display_pos and "sbz_xyz.png" or "sbz_xyz.png^[hsl:0:0:-50",
-            waypoint.display_pos and S("Hide coordinates") or S("Show coordinates"),
-            edit_slot(sel, function(w)
-                w.display_pos = not w.display_pos
-            end, true),
-        },
-        {
-            "[fill:16x16:0,0:" .. color_str .. "^sbz_color_rotate.png",
-            S("Change color of waypoint display"),
-            edit_slot(sel, function(w)
-                w.color = ((w.color or 1) % #hud_colors) + 1
-            end, true),
-        },
+---@param i integer Waypoint slot index
+---@param active boolean|nil
+---@param display_pos boolean|nil
+---@return table widget
+local function flag_button(style, i, active, display_pos)
+    local size = style.btn_size
+    local first_frame = FLAG_SHEET .. "^[verticalframe:" .. FLAG_FRAMES .. ":0"
+    -- Hide the button's own image; the overlay below draws the flag
+    local hidden = first_frame .. "^[opacity:0"
+
+    local button = gui.ImageButton {
+        w = size,
+        h = size,
+        texture_name = hidden,
+        pressed_texture_name = hidden,
+        tooltip = S("Set waypoint to current location"),
+        on_event = modify_waypoint(i, function(waypoint, player)
+            waypoint.world_pos = vector.round(player:get_pos())
+        end),
     }
-    if core.get_player_privs(player:get_player_name()).teleport then
-        table.insert(list, {
-            "ui_teleport.png",
-            S("Teleport to waypoint"),
-            function(p)
-                local pos = (get_waypoint_data(p).data[sel] or {}).world_pos
+
+    local flag
+    if active and display_pos then
+        flag = gui.AnimatedImage {
+            w = size,
+            h = size,
+            padding = FLAG_INSET,
+            texture_name = FLAG_SHEET,
+            frame_count = FLAG_FRAMES,
+            frame_duration = FLAG_FRAME_MS,
+            frame_start = 1,
+        }
+    else
+        flag = gui.Image {
+            w = size,
+            h = size,
+            padding = FLAG_INSET,
+            texture_name = first_frame,
+        }
+    end
+
+    -- Images ignore clicks, so the button underneath still works
+    return gui.Stack { button, flag }
+end
+
+---One row per slot: flag, [teleport], coordinates, show/hide, color, name, edit.
+---@param player PlayerRef
+---@param style PerPlayerStyle
+---@param i integer Waypoint slot index
+---@param waypoint WaypointDef
+---@param is_editing boolean|nil
+---@param display_pos boolean|nil
+---@return table row
+local function waypoint_row(player, style, i, waypoint, is_editing, display_pos)
+    local size = style.btn_size
+    local hud_color = hud_colors[waypoint.color or 1]
+    local display_name = waypoint.name or S("Waypoint @1", i)
+    local can_teleport = core.get_player_privs(player:get_player_name()).teleport
+
+    local rename_field = "rename_box_" .. i
+    local confirm_rename = modify_waypoint(i, function(w, p, ctx)
+        editing[p:get_player_name()][i] = nil
+        w.name = ctx.form[rename_field]
+    end)
+
+    return gui.HBox {
+        spacing = BTN_SPACING,
+        align_v = "center",
+
+        flag_button(style, i, waypoint.active, display_pos),
+
+        can_teleport and gui.ImageButton {
+            w = size,
+            h = size,
+            texture_name = "ui_teleport.png",
+            tooltip = S("Teleport to waypoint"),
+            on_event = function(p)
+                local pos = (get_waypoint_data(p).data[i] or {}).world_pos
                 if not pos then return false end
                 core.sound_play("teleport", { to_player = p:get_player_name() })
                 p:set_pos(pos)
                 return false
             end,
-        })
-    end
+        } or gui.Nil {},
 
-    local buttons = {}
-    for n, def in ipairs(list) do
-        buttons[n] = gui.ImageButton {
-            w = style.btn_size,
-            h = style.btn_size,
-            texture_name = def[1],
-            tooltip = def[2],
-            on_event = def[3],
-        }
-    end
-    return buttons
+        gui.Label {
+            label = format_coords(waypoint.world_pos or vector.new()),
+            min_w = COORDS_MIN_W,
+        },
+
+        gui.ImageButton {
+            w = size,
+            h = size,
+            texture_name = waypoint.active and "toggle_on.png" or "toggle_off.png",
+            pressed_texture_name = "toggle_middle.png",
+            drawborder = false, -- No button-sized shade region
+            style = FLAT_BUTTON_STYLE,
+            on_event = modify_waypoint(i, function(w)
+                w.active = not w.active
+            end),
+        },
+
+        gui.ImageButton {
+            w = size,
+            h = size,
+            texture_name = waypoint_icon(waypoint.active, hud_color.hex),
+            tooltip = hud_color.name,
+            drawborder = false,
+            style = FLAT_BUTTON_STYLE,
+            on_event = modify_waypoint(i, function(w)
+                w.color = ((w.color or 1) % #hud_colors) + 1
+            end),
+        },
+
+        is_editing and gui.Field {
+            name = rename_field,
+            default = display_name,
+            min_w = RENAME_FIELD_MIN_W,
+            h = size,
+            expand = true,
+            on_key_enter = confirm_rename,
+        } or gui.Label {
+            label = display_name,
+            expand = true,
+            align_h = "left",
+        },
+
+        gui.ImageButton {
+            w = size,
+            h = size,
+            texture_name = is_editing and "sbz_checkmark.png" or "pencil.png",
+            tooltip = is_editing and S("Finish editing") or S("Edit waypoint name"),
+            on_event = is_editing and confirm_rename or sbz_ui.clicking(function(p, ctx)
+                editing[p:get_player_name()][i] = true
+                ctx.form[rename_field] = nil -- Start from the current name
+                return true
+            end),
+        },
+    }
 end
-
-local RENAME_FIELD_MIN_W = 3.5
 
 sbz_ui.register_page("waypoints", {
     build = function(player, ctx, style)
-        local player_name = player:get_player_name()
         local waypoints = get_waypoint_data(player)
-        local sel = waypoints.selected or 1
-        local waypoint = waypoints.data[sel] or {}
-        local temp = get_temp(player_name)[sel] or {}
-        local default_name = S("Waypoint @1", sel)
+        local slot_editing = editing[player:get_player_name()]
 
-        local selectors = gui.VBox { spacing = BTN_SPACING }
-        for i = 1, COUNT do
-            selectors[i] = gui.ImageButton {
-                w = style.btn_size,
-                h = style.btn_size,
-                texture_name = ((i == sel) and "ui_blue_icon_background.png^" or "") .. "ui_" .. i .. "_icon.png",
-                tooltip = S("Select Waypoint #@1", i),
-                on_event = function(p, c)
-                    if sel == i then return false end
-                    local data = get_waypoint_data(p)
-                    data.selected = i
-                    data.data[i] = data.data[i] or {} -- Empty data is not saved, selection included
-                    set_waypoint_data(p, data)
-                    c.form.rename_box = nil
-                    sbz_ui.play_click(p:get_player_name())
-                    return true
-                end,
-            }
+        local rows = gui.VBox { spacing = BTN_SPACING, expand = true }
+        for i = 1, SLOT_COUNT do
+            rows[i] = waypoint_row(player, style, i, waypoints.data[i] or {}, slot_editing[i], waypoints.display_pos)
         end
-
-        local info = gui.VBox {
-            spacing = INFO_LABEL_SPACING,
-            expand = true,
-            gui.Image { w = 1, h = 1, texture_name = "waypoint_icon.png", align_h = "left" },
-            gui.Label { label = waypoint.active and S("Waypoint active") or S("Waypoint inactive") },
-            gui.Label { label = S("World position") .. ": " .. core.pos_to_string(waypoint.world_pos or vector.new()) },
-            gui.Label { label = S("Name") .. ": " .. (waypoint.name or default_name) },
-            gui.Label { label = S("HUD text color") .. ": " .. hud_colors[waypoint.color or 1][3] },
-        }
-
-        local confirm_rename = edit_slot(sel, function(w, _, t, c)
-            t[sel] = t[sel] or {}
-            t[sel].edit = false
-            w.name = c.form.rename_box
-        end, true)
-
-        local bottom = gui.VBox { spacing = BTN_SPACING, align_h = "right" }
-        if temp.edit then
-            bottom[#bottom + 1] = gui.HBox {
-                spacing = BTN_SPACING,
-                gui.Field {
-                    name = "rename_box",
-                    default = waypoint.name or default_name,
-                    min_w = RENAME_FIELD_MIN_W,
-                    h = style.btn_size,
-                    on_key_enter = confirm_rename,
-                },
-                gui.ImageButton {
-                    w = style.btn_size,
-                    h = style.btn_size,
-                    texture_name = "sbz_checkmark.png",
-                    tooltip = S("Finish editing"),
-                    on_event = confirm_rename,
-                },
-            }
-        end
-        local actions = gui.HBox { spacing = BTN_SPACING, align_h = "right" }
-        for _, button in ipairs(action_buttons(player, style, sel, waypoint)) do
-            actions[#actions + 1] = button
-        end
-        bottom[#bottom + 1] = actions
 
         return gui.VBox {
             gui.Label { label = S("Waypoints") },
-            gui.HBox { spacing = 0.4, selectors, info },
-            bottom,
-        },
-            { draw_inventory = not style.is_lite_mode }
+            rows,
+            gui.Checkbox {
+                name = "show_coords",
+                label = S("Show Coordinates in HUD"),
+                selected = waypoints.display_pos or false,
+                align_h = "start",
+                on_event = sbz_ui.clicking(function(p, c)
+                    local data = get_waypoint_data(p)
+                    data.display_pos = c.form.show_coords and true or nil
+                    set_waypoint_data(p, data)
+                    refresh_all_huds(p, data)
+                    return true
+                end),
+            },
+        }
     end,
 })
 
@@ -264,14 +340,13 @@ sbz_ui.register_page("waypoints", {
 -- core.register_on_joinplayer has no way to request an earlier position.
 table.insert(core.registered_on_joinplayers, 1, function(player)
     local player_name = player:get_player_name()
-    local waypoints = get_waypoint_data(player)
-
-    waypoints_temp[player_name] = {}
-    for i = 1, COUNT do
-        update_hud(player, waypoints, waypoints_temp[player_name], i)
-    end
+    hud_ids[player_name] = {}
+    editing[player_name] = {}
+    refresh_all_huds(player, get_waypoint_data(player))
 end)
 
 core.register_on_leaveplayer(function(player)
-    waypoints_temp[player:get_player_name()] = nil
+    local player_name = player:get_player_name()
+    hud_ids[player_name] = nil
+    editing[player_name] = nil
 end)
