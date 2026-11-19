@@ -26,16 +26,23 @@ local reg_craft_types = sbz_api.recipe.registered_craft_types
 ---@param def sbz_api.CraftType
 function sbz_api.recipe.register_craft_type(def)
     assert(def.type, "It needs a name")
-    reg_craft_types[def.type] = def
+
+    -- Copy so the caller's table is not modified or given a metatable.
+    ---@type sbz_api.CraftType
+    local options = { type = def.type }
+    for key, value in pairs(def) do
+        options[key] = value
+    end
     if def.single then
         reg_crafts_by_type_single[def.type] = {}
-        def.width = 1
-        def.height = 1
-        def.uses_crafting_grid = false
+        options.width = 1
+        options.height = 1
+        options.uses_crafting_grid = false
     end
     reg_crafts_by_type[def.type] = {}
-    reg_craft_types[def.type] = def
-    sbz_ui.register_craft_type(def.type, def)
+
+    -- Safe: sbz_ui stores and returns `options`, which already has `type` and `single`.
+    reg_craft_types[def.type] = sbz_ui.register_craft_type(def.type, options) --[[@as sbz_api.RegisteredCraftType]]
 end
 
 ---Register a craft. Takes effect on the next server step so crafts may precede their craft type.

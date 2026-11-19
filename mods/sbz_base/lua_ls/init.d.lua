@@ -50,6 +50,11 @@ Additional fields specific to SBZ: original_pos, owner (player name, "" if none)
 ---@field uses_crafting_grid boolean? Forced to false for `single` types.
 ---@field single boolean? One input stack per craft, looked up by item name.
 
+---Craft type as stored: the input after `sbz_ui` filled in defaults. Not the table passed in.
+---@class sbz_api.RegisteredCraftType: CraftTypeDef
+---@field type string Unique name.
+---@field single boolean? One input stack per craft, looked up by item name.
+
 ---Craft as passed to `sbz_api.recipe.register_craft`.
 ---@class sbz_api.CraftDef
 ---@field type string Name of a registered `CraftType`.
@@ -70,7 +75,7 @@ Additional fields specific to SBZ: original_pos, owner (player name, "" if none)
 ---@field [string] any Further keys read by the unified inventory (e.g. `ui_category`).
 
 ---@class sbz_api.RecipeApi
----@field registered_craft_types table<string, sbz_api.CraftType>
+---@field registered_craft_types table<string, sbz_api.RegisteredCraftType>
 ---@field registered_crafts sbz_api.Craft[]
 ---@field registered_crafts_by_type_single table<string, table<string, sbz_api.Craft[]>> Type, then input item name.
 ---@field registered_crafts_by_type table<string, sbz_api.Craft[]>

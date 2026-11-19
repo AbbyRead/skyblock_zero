@@ -133,8 +133,10 @@ function sbz_ui.craft_type_defaults(name, options)
     return options --[[@as CraftTypeDef]]
 end
 
+---Stores `options` itself (with defaults via metatable), so extra fields are kept.
 ---@param name string
 ---@param options sbz_ui.CraftTypeOptions
+---@return CraftTypeDef def The stored definition.
 function sbz_ui.register_craft_type(name, options)
     local def = sbz_ui.craft_type_defaults(name, options)
     assert(type(def.description) == "string")
@@ -146,6 +148,8 @@ function sbz_ui.register_craft_type(name, options)
     sbz_ui.registered_craft_types[name] = def
 
     sbz_ui.registered_crafting_tools[name] = sbz_ui.registered_crafting_tools[name] or {}
+
+    return def
 end
 
 ---@param type_name string
