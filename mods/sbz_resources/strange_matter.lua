@@ -38,6 +38,17 @@ do -- Strange Blob recipe scope
     sbz_sub_blocks.register(Strange_Blob)
 end
 
+do -- Pebbles to Matter Dust Recipe (Using Strange Dust)
+    local Matter_Dust = "sbz_resources:matter_dust"
+    local SD = "sbz_resources:strange_dust"
+    local Pb = "sbz_resources:pebbles"
+    core.register_craft({
+        output = Matter_Dust .. " 4",
+        type = "shapeless",
+        recipe = { SD, SD, Pb, Pb },
+    })
+end
+
 -- its been a while since I got to use these
 -- - frog
 core.register_abm({
