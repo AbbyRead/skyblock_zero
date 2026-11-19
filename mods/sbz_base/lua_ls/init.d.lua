@@ -61,18 +61,19 @@ Additional fields specific to SBZ: original_pos, owner (player name, "" if none)
 ---@field output string|ItemStack|(string|ItemStack)[]
 ---@field items string|(string|ItemStack)[] Inputs. A lone string is wrapped in a list on registration.
 ---@field chance? number Used by random-output machines.
----@field [string] any Further keys read by the unified inventory (e.g. `ui_category`).
+---@field width? integer Ignored for `single` types.
+---@field height? integer Ignored for `single` types.
 
----Craft as stored in `sbz_api.recipe.registered_crafts*`. Registration normalizes
----the `CraftDef` table in place, so `output` is no longer what was passed in.
----@class sbz_api.Craft
+---Craft as stored in `sbz_api.recipe.registered_crafts*`: the `UiCraftRecipe` that
+---`sbz_ui.register_craft` returns. The passed `CraftDef` is normalized, so `output`
+---is no longer what was passed in.
+---Machines read only `output[1]`; registering several outputs logs a warning.
+---@class sbz_api.Craft: UiCraftRecipe
 ---@field type string Name of a registered `CraftType`.
----@field output sbz.ItemStackList Normalized list; use `output[1]` for the main result.
----@field items (string|ItemStack)[] Inputs.
+---@field output sbz.ItemStackList Normalized, never empty; use `output[1]` for the result.
 ---@field chance number? Used by random-output machines.
 ---@field input_count integer? Set on registration for `single` types.
 ---@field input_name string? Set on registration for `single` types.
----@field [string] any Further keys read by the unified inventory (e.g. `ui_category`).
 
 ---@class sbz_api.RecipeApi
 ---@field registered_craft_types table<string, sbz_api.RegisteredCraftType>

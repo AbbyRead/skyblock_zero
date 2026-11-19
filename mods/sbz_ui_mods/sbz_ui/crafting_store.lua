@@ -72,7 +72,9 @@ function sbz_ui.tag_canonical_craft(def)
     canonical_keys[craft_key(def.output, def.recipe or def.items)] = true
 end
 
+---Register a recipe. Normalizes `output` into an `ItemStack` list.
 ---@param options sbz_ui.CraftDef
+---@return UiCraftRecipe? recipe The stored recipe; nil when `options.output` is missing.
 function sbz_ui.register_craft(options)
     if not options.output then return end
 
@@ -141,6 +143,8 @@ function sbz_ui.register_craft(options)
             callback(item_name, recipe)
         end
     end
+
+    return recipe
 end
 
 --  Based on get_recipe_list2 from unified_inventory (requires table indexing)

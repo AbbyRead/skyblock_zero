@@ -45,17 +45,51 @@ function sbz_api.recipe.register_craft_type(def)
     reg_craft_types[def.type] = sbz_ui.register_craft_type(def.type, options) --[[@as sbz_api.RegisteredCraftType]]
 end
 
+---Non-empty stacks of a craft `output`, for validation before normalization.
+---@param output string|ItemStack|(string|ItemStack)[]|nil
+---@return ItemStack[]
+local function non_empty_stacks(output)
+    local list = type(output) == "table" and output or { output }
+    local stacks = {}
+    for _, entry in ipairs(list --[=[@as (string|ItemStack)[]]=]) do
+        local stack = ItemStack(entry)
+        if not stack:is_empty() then stacks[#stacks + 1] = stack end
+    end
+    return stacks
+end
+
 ---Register a craft. Takes effect on the next server step so crafts may precede their craft type.
+---Errors if the craft has no output. Machines only use `output[1]`, so a warning is logged
+---when there are more outputs.
 ---@param def sbz_api.CraftDef
 function sbz_api.recipe.register_craft(def)
     -- Allow def.items to be passed as a single itemstring instead of a table of itemstrings
     if type(def.items) == "string" then def.items = { def.items } end
 
+    local outputs = non_empty_stacks(def.output)
+    if #outputs == 0 then error(("[sbz_api] Craft of type '%s' has no output"):format(tostring(def.type)), 2) end
+    if #outputs > 1 then
+        local names = {}
+        for i, stack in ipairs(outputs) do
+            names[i] = stack:to_string()
+        end
+        core.log(
+            "warning",
+            ("[sbz_api] Craft of type '%s' has %d outputs (%s); machines only use the first."):format(
+                tostring(def.type),
+                #outputs,
+                table.concat(names, ", ")
+            )
+        )
+    end
+
     -- I know I know its a HACK: - it allows for registering crafts for craft types which haven't loaded in yet
     core.after(0, function()
-        -- Normalizes `def` in place (`output` becomes `ItemStack[]`); `items` is a list by now
-        sbz_ui.register_craft(def --[[@as sbz_ui.CraftDef]])
-        local craft = def --[[@as sbz_api.Craft]]
+        -- `output` becomes `ItemStack[]`; `items` is a list by now
+        local registered = sbz_ui.register_craft(def --[[@as sbz_ui.CraftDef]])
+        assert(registered, "output was validated above")
+        -- Adds the single-type fields below
+        local craft = registered --[[@as sbz_api.Craft]]
         table.insert(reg_crafts, craft)
 
         local type = craft.type
