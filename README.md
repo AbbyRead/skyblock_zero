@@ -7,13 +7,7 @@ Start from absolutely nothing in a skyblock world. Time is your resource. Get lo
 You can download it either from [ContentDB](https://content.luanti.org/packages/zanderdev/skyblock_zero/) (Release versions), or from this repository by first going into your `games` folder (wherever your Luanti games reside) and in the terminal using:
 
 ``` bash
-git clone https://codeberg.org/skyblock_zero/skyblock_zero.git --recurse-submodules
-```
-
-If you've already cloned it without using the `--recurse-submodules` option, you can just go into it and use the following command to download them:
-
-``` bash
-git submodule update --init --recursive
+git clone https://codeberg.org/skyblock_zero/skyblock_zero.git
 ```
 
 ## Playing
