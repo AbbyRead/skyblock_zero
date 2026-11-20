@@ -11,7 +11,7 @@ end
 
 core.register_chatcommand("dev_abyss_state", {
     description = S(
-        "Sets the abyss state for a player (none, trapped, free, nosafenet (nosafenet can cause issues becareful))"
+        "Sets the abyss state for a player (nil, trapped, free, nosafenet (nosafenet can cause issues becareful))"
     ),
     params = "<name> [free|trapped|nosafenet]",
 
@@ -20,17 +20,23 @@ core.register_chatcommand("dev_abyss_state", {
         local pt = split_by_space(param)
         local pn, un = pt[1], pt[2]
         if not pn then
-            core.chat_send_player(name, S("Usage: /dev_abyss_state <name> [free|trapped|nosafenet]"))
+            core.chat_send_player(name, S("Usage: /dev_abyss_state <name> [nil|free|trapped|nosafenet]"))
             return
         end
         if un == "trapped" or un == "free" or un == "nosafenet" then
             sbz_api.allow_players_in_abyss[pn] = { state = un }
             storage:set_string("_player_abyss_state" .. pn, un)
-        elseif un == nil then
+        elseif un == "nil" then
             sbz_api.allow_players_in_abyss[pn] = nil
             storage:set_string("_player_abyss_state" .. pn, "")
+        elseif un == nil then
+            if type(sbz_api.allow_players_in_abyss[pn]) == "table" then
+                core.chat_send_player(name, S("Player state: ") .. tostring(sbz_api.allow_players_in_abyss[pn].state))
+            else
+                core.chat_send_player(name, S("Player state: nil"))
+            end
         else
-            core.chat_send_player(name, S("Invalid state: '") .. un .. S("', use free, trapped, or nosafenet"))
+            core.chat_send_player(name, S("Invalid state: '") .. un .. S("', use nil, free, trapped, or nosafenet"))
         end
     end,
 })
