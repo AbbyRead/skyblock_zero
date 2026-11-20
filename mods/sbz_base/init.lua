@@ -121,6 +121,23 @@ sbz_api = {
         ["*builtin*"] = "Built In",
         ["sbz_matsci"] = "Skyblock: Zero Material Science",
     },
+    -- Safety net blockers are functions that can prevent a safety-net action.
+    -- Register blockers with register_safety_netblocker(func); each receives
+    -- player_name and pos. If any blocker returns false, activate_safetynet
+    -- returns false. If all blockers allow the action, it returns true.
+    safety_netblockers = {}, -- moved here due to mod load order issues
+    register_safety_netblocker = function(func)
+        table.insert(sbz_api.safety_netblockers, func)
+    end,
+    activate_safetynet = function(player_name, pos)
+        for _, func in ipairs(sbz_api.safety_netblockers) do
+            if func(player_name, pos) == false then
+                return false
+            end
+        end
+
+        return true
+    end,
 }
 
 if sbz_api.server_optimizations == "auto" then

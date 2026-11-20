@@ -771,6 +771,17 @@ end
 
 local storage = core.get_mod_storage()
 sbz_api.allow_players_in_abyss = {}
+function sbz_api.check_abyss_state(player_name)
+    local pstate = sbz_api.allow_players_in_abyss
+    local player_state
+    if type(pstate) == "table" and pstate[player_name] then
+        player_state = pstate[player_name].state
+    end
+    if player_state ~= "" and player_state ~= nil then
+        unlock_achievement(player_name, "qid_new_beginnings")
+    end
+    return player_state
+end
 
 --Timer managers
 

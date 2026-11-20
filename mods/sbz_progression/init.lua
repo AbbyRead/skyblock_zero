@@ -191,46 +191,48 @@ core.register_on_craft(function(itemstack, player, old_craft_grid, craft_inv)
     if achievement_name then unlock_achievement(player:get_player_name(), achievement_name) end
 end)
 
--- overridden by sbz_area_containers
-function sbz_api.activate_safetynet(player_name, pos)
+-- Safety net blockers register was moved to sbz_base init.lua due to mod load order issues
+
+--Enforece the disabled safetynet
+sbz_api.register_safety_netblocker(function(player_name, pos)
+    local player_state = sbz_api.check_abyss_state(player_name)
+    if player_state == "nosafenet" then return false end
     return true
-end
+end)
+
+--Allow non trapped players to be above the saftnet
+sbz_api.register_safety_netblocker(function(player_name, pos)
+    local safetynet_low = -300
+    local player_state = sbz_api.check_abyss_state(player_name)
+    if player_state ~= "trapped" and pos.y >= safetynet_low then return false end
+    return true
+end)
+
+--Allow non nil states to be in the abyss
+sbz_api.register_safety_netblocker(function(player_name, pos)
+    local player_state = sbz_api.check_abyss_state(player_name)
+    if (player_state == "trapped" or player_state == "free") and pos.y < -29000 then return false end
+    return true
+end)
 
 core.register_globalstep(function(dtime)
     for _, player in ipairs(core.get_connected_players()) do
         local pos = player:get_pos()
-        local safetynet_low = 0
-        if pos.y < safetynet_low - 100 then unlock_achievement(player:get_player_name(), "qid_emptiness") end
-        local pstate = sbz_api.allow_players_in_abyss
-        local player_state
-        if type(pstate) == "table" and pstate[player:get_player_name()] then
-            player_state = pstate[player:get_player_name()].state
-        end
-        if player_state ~= "" and player_state ~= nil then
-            unlock_achievement(player:get_player_name(), "qid_new_beginnings")
-        end
-        -- someone already down in the abyss must not end the loop for everyone after them
+        if sbz_api.activate_safetynet(player:get_player_name(), pos) then
+            sbz_api.displayDialogLine(player:get_player_name(), S("You fell off the platform."))
+            sbz_api.send_to_core(player)
 
-        if player_state ~= "nosafenet" then
-            local in_abyss = pos.y < -29000 and player_state ~= nil and player_state ~= ""
-            if (player_state == "trapped" or pos.y < safetynet_low - 300) and not in_abyss then
-                if sbz_api.activate_safetynet(player:get_player_name(), pos) then
-                    sbz_api.displayDialogLine(player:get_player_name(), S("You fell off the platform."))
-                    sbz_api.send_to_core(player)
+            -- Singularity Rune drop
+            if math.random(1, 50000) == 1 then -- 1/50k
+                local rune = ItemStack("sbz_runes:singularity_rune")
+                local inv = player:get_inventory()
+                local rune_leftover = inv:add_item("main", rune)
 
-                    -- Singularity Rune drop
-                    if math.random(1, 50000) == 1 then -- 1/50k
-                        local rune = ItemStack("sbz_runes:singularity_rune")
-                        local inv = player:get_inventory()
-                        local rune_leftover = inv:add_item("main", rune)
+                if not rune_leftover:is_empty() then core.add_item(pos, rune_leftover) end
 
-                        if not rune_leftover:is_empty() then core.add_item(pos, rune_leftover) end
-
-                        core.chat_send_all(
-                            S("⌠ Crazy Rare Drop: @1 just dropped a Singularity Rune! ⌡", player:get_player_name())
-                        )
-                    end
-                end
+                core.chat_send_all(
+                    S("⌠ Crazy Rare Drop: @1 just dropped a Singularity Rune! ⌡", player:get_player_name())
+                )
             end
         end
     end
