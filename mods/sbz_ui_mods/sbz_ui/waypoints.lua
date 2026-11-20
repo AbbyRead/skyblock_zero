@@ -332,7 +332,7 @@ sbz_ui.register_page("waypoints", {
                     return true
                 end),
             },
-        }
+        }, { draw_inventory = false }
     end,
 })
 
