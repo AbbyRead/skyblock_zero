@@ -1,4 +1,4 @@
--- Layout constants shared by the inventory shell, its pages and the settings screens.
+-- Layout constants and textures shared by the inventory shell and its pages.
 -- Sizes are in formspec units (1 = one item slot).
 
 ---@type sbz_ui.Metrics
@@ -31,3 +31,22 @@ sbz_ui.slot_pitch = metrics.slot_size
 sbz_ui.INV_COLS = metrics.inv_cols
 sbz_ui.INV_ROWS = metrics.inv_rows
 sbz_ui.BTN_SPACING = metrics.btn_gap
+
+-- Textures used by more than one file
+
+---@type sbz_ui.Icons
+local icons
+icons = {
+    prev = "ui_dir_icon.png^[transformFX",
+    next = "ui_dir_icon.png",
+    first = "ui_skip_icon.png^[transformFX",
+    last = "ui_skip_icon.png",
+    arrow = "ui_crafting_arrow.png",
+    trash = "ui_trash_icon.png",
+    dim_modifier = "^[hsl:0:-50:-50",
+    dimmed = function(texture, dimmed)
+        return dimmed and (texture .. icons.dim_modifier) or texture
+    end,
+}
+
+sbz_ui.icons = icons

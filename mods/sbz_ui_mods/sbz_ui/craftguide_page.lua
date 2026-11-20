@@ -213,14 +213,6 @@ local function craftguide_craft(player, ctx, amount)
     return true
 end
 
----Single-line monospace label, centered in the room it gets.
----@param text string
----@param min_w number|nil
----@return table widget
-local function centered_label(text, min_w)
-    return gui.Label { label = text, min_w = min_w, align_h = "center", style = { font = "mono" } }
-end
-
 ---Ingredient grid of a craft, right-aligned to the span of a full-size grid.
 ---@param craft UiCraftRecipe
 ---@param craft_type CraftTypeDef
@@ -321,8 +313,13 @@ local function alternate_controls(dir, alternate, alternates)
     end
 
     local at_start, at_end = alternate <= 1, alternate >= alternates
-    local position = centered_label(("%d/%d"):format(alternate, alternates), ALT_LABEL_MIN_W)
-    position.tooltip = S(recipe_text[dir], alternate, alternates)
+    local position = gui.Label {
+        label = ("%d/%d"):format(alternate, alternates),
+        tooltip = S(recipe_text[dir], alternate, alternates),
+        min_w = ALT_LABEL_MIN_W,
+        align_h = "center",
+        style = { font = "mono" },
+    }
 
     local row = gui.HBox { spacing = 0.05, align_h = "center", visible = alternates > 1 }
     local function nav_button(icon, dimmed, tooltip, target)
@@ -399,7 +396,7 @@ local function no_craft_row(dir, item_name)
         align_h = near,
         align_v = "center",
         gui.Image { w = SLOT_SIZE, h = SLOT_SIZE, align_h = "center", texture_name = "ui_no.png" },
-        centered_label(no_recipe_text[dir]),
+        gui.Label { label = no_recipe_text[dir], align_h = "center", style = { font = "mono" } },
     }
     local item_side = stack_button(SLOT_SIZE, ItemStack(item_name))
     item_side.align_h = dir == "usage" and "right" or "left"
@@ -440,13 +437,14 @@ local function build_body(player, ctx)
     ---@type flow.Node
     local give_widget = gui.Nil {}
     if has_give then
-        give_widget = sbz_ui.labeled(
-            S("Give me:"),
+        give_widget = gui.VBox {
+            spacing = 0,
+            gui.Label { label = S("Give me:") },
             amount_buttons(give_amounts(item_name), function(p, c, amount)
                 craftguide_giveme(p, c, amount)
                 return false
-            end)
-        )
+            end),
+        }
     end
 
     -- The rows above are as tall as their content; the description takes the rest
@@ -500,7 +498,7 @@ local function build_body(player, ctx)
                 return craftguide_craft(p, c, CRAFT_ALL)
             end),
         }
-        actions[#actions + 1] = sbz_ui.labeled(S("To craft grid:"), row)
+        actions[#actions + 1] = gui.VBox { spacing = 0, gui.Label { label = S("To craft grid:") }, row }
     end
     if has_give then actions[#actions + 1] = give_widget end
     if #actions > 0 then bottom[#bottom + 1] = actions end

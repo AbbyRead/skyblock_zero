@@ -1,6 +1,6 @@
-local fs = sbz_ui.fs
-
--- Definitions
+-- Resolves themes (see theme_data.lua) into per-player state and the raw
+-- formspec_prepend[] string. The prepend is plain formspec text, so it is built
+-- with string.format. API reference: https://api.luanti.org/formspec/
 
 local rotate_hue_colorstring = sbz_api.color.rotate_hue_colorstring
 
@@ -409,7 +409,7 @@ function sbz_ui.get_theme_box_border(player)
     return border and shallow_copy(border)
 end
 
--- Builds one style_type[] line per state that has a fragment.
+-- Add one style_type[] element per state that has a fragment.
 ---@param prepend string[]
 ---@param types string[]
 ---@param shared string
@@ -424,7 +424,7 @@ local function add_button_styles(prepend, types, shared, states, variables, them
             if fragment then
                 local style = shared .. substitute(fragment, variables, theme)
 
-                prepend[#prepend + 1] = fs.style_type(button_type .. state[2], style)
+                prepend[#prepend + 1] = ("style_type[%s;%s]"):format(button_type .. state[2], style)
             end
         end
     end
@@ -462,14 +462,16 @@ function sbz_ui.prepend_from_theme(theme, config)
         end
 
         -- The fragment starts with ";", which style_type does not want
-        prepend[#prepend + 1] = fs.style_type(types, (font:gsub("^;", "")))
+        prepend[#prepend + 1] = ("style_type[%s;%s]"):format(table.concat(types, ","), (font:gsub("^;", "")))
     end
 
     if theme.background then
         local image = substitute(theme.background.image, variables, theme)
+        local middle = theme.background.middle
+        if type(middle) == "table" then middle = table.concat(middle, ",") end
 
-        -- With auto_clip, x/y are offsets and w/h are ignored: the image covers the whole formspec
-        prepend[#prepend + 1] = fs.background9(0, 0, 0, 0, image, true, theme.background.middle)
+        -- With auto_clip (true), x/y are offsets and w/h are ignored: the image covers the whole formspec
+        prepend[#prepend + 1] = ("background9[0,0;0,0;%s;true%s]"):format(image, middle and ";" .. middle or "")
     end
 
     local hue = theme_hue(theme, config)
@@ -477,7 +479,8 @@ function sbz_ui.prepend_from_theme(theme, config)
     if theme.list_colors then
         local resolved = resolve_list_colors(theme, config)
 
-        prepend[#prepend + 1] = fs.listcolors(unpack(resolved))
+        -- 2, 3 or 5 colors: slot, slot hover, slot border, tooltip background, tooltip text
+        prepend[#prepend + 1] = ("listcolors[%s]"):format(table.concat(resolved, ";"))
         warn_if_list_bg_hidden(theme, resolved)
     else
         warn_if_list_bg_hidden(theme, nil)
@@ -485,38 +488,38 @@ function sbz_ui.prepend_from_theme(theme, config)
 
     if theme.background_color then
         local bg_color = rotate(resolve_color_value(theme.background_color, config), hue)
-        prepend[#prepend + 1] = fs.bgcolor(tostring(bg_color), true)
+        prepend[#prepend + 1] = ("bgcolor[%s;true]"):format(tostring(bg_color))
     end
 
     local colors = resolve_colors(theme, config)
 
-    if colors.text then prepend[#prepend + 1] = fs.style_type("*", "textcolor=" .. colors.text) end
+    if colors.text then prepend[#prepend + 1] = ("style_type[*;textcolor=%s]"):format(colors.text) end
 
     if colors.button_text then
-        prepend[#prepend + 1] = fs.style_type(BUTTONLIKE_TYPES, "textcolor=" .. colors.button_text)
+        prepend[#prepend + 1] =
+            ("style_type[%s;textcolor=%s]"):format(table.concat(BUTTONLIKE_TYPES, ","), colors.button_text)
     end
 
     if colors.box then
-        prepend[#prepend + 1] = fs.style_type("box", "colors=" .. colors.box)
+        prepend[#prepend + 1] = ("style_type[box;colors=%s]"):format(colors.box)
 
         local box_border = resolve_box_border(theme, config)
         if box_border then
             prepend[#prepend + 1] =
-                fs.style_type("box", { "bordercolors=" .. box_border.color, "borderwidths=" .. box_border.width })
+                ("style_type[box;bordercolors=%s;borderwidths=%s]"):format(box_border.color, box_border.width)
         end
 
         -- table[]/textlist[] styling piggybacks on the box colors above
-        prepend[#prepend + 1] = fs.tableoptions {
-            "border=false",
-            "color=" .. (colors.button_text or colors.text or ""),
-            "background=" .. colors.box,
-        }
+        prepend[#prepend + 1] = ("tableoptions[border=false;color=%s;background=%s]"):format(
+            colors.button_text or colors.text or "",
+            colors.box
+        )
 
         if colors.highlight_fg then
-            prepend[#prepend + 1] = fs.tableoptions { "highlight_text=" .. colors.highlight_fg }
+            prepend[#prepend + 1] = ("tableoptions[highlight_text=%s]"):format(colors.highlight_fg)
         end
 
-        if colors.highlight_bg then prepend[#prepend + 1] = fs.tableoptions { "highlight=" .. colors.highlight_bg } end
+        if colors.highlight_bg then prepend[#prepend + 1] = ("tableoptions[highlight=%s]"):format(colors.highlight_bg) end
     end
 
     -- Last, so it can override anything above

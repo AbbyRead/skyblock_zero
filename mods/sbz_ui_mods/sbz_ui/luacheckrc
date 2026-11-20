@@ -26,4 +26,4 @@ read_globals = {
 exclude_files = { "lua_ls/**" }
 
 -- Intentionally wraps the engine function.
-files["crafting_hook.lua"] = { ignore = { "122" } }
+files["crafting_store.lua"] = { ignore = { "122" } }

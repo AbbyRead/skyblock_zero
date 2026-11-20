@@ -215,9 +215,12 @@ local function register_dig_drops(name)
     end
 end
 
--- Deferred with core.after rather than core.register_on_mods_loaded so that
--- recipes registered by other mods' own on_mods_loaded callbacks are already in.
-core.after(INIT_DELAY_SECONDS, function()
+--------------------------------------------------------------------------------
+-- Startup steps
+--------------------------------------------------------------------------------
+
+---Collect the sorted names of every listable item.
+local function build_item_list()
     sbz_ui.items_list = {}
     for name, def in pairs(core.registered_items) do
         if sbz_ui.is_itemdef_listable(def) then table.insert(sbz_ui.items_list, name) end
@@ -225,11 +228,64 @@ core.after(INIT_DELAY_SECONDS, function()
 
     table.sort(sbz_ui.items_list)
     core.log("info", "[sbz_ui] Inventory size: " .. #sbz_ui.items_list)
+end
 
+---Fill `crafts_for.usage` (item -> recipes that use it) and drop recipes whose
+---ingredients match no item.
+local function build_usage_index()
+    -- A recipe is listed under each of its output names; index its usage once.
+    ---@type table<UiCraftRecipe, table<string, true>>
+    local ingredients_of = {}
+
+    for output_name, recipes in pairs(sbz_ui.crafts_for.recipe) do
+        local kept = {}
+        for _, recipe in ipairs(recipes) do
+            local ingredient_items = ingredients_of[recipe]
+            if not ingredient_items then
+                ingredient_items = {}
+                ingredients_of[recipe] = ingredient_items
+                for _, spec in pairs(recipe.items) do
+                    local spec_name = ItemStack(spec):get_name()
+                    for item_name in pairs(sbz_ui.get_matching_items(spec_name)) do
+                        ingredient_items[item_name] = true
+                    end
+                end
+                for item_name in pairs(ingredient_items) do
+                    if not sbz_ui.crafts_for.usage[item_name] then sbz_ui.crafts_for.usage[item_name] = {} end
+                    table.insert(sbz_ui.crafts_for.usage[item_name], recipe)
+                end
+            end
+
+            if next(ingredient_items) then table.insert(kept, recipe) end
+        end
+        -- Drop empty lists so get_recipe_list() is nil for items without recipes
+        sbz_ui.crafts_for.recipe[output_name] = next(kept) and kept or nil
+    end
+end
+
+---Remove category members that are no longer registered or listable.
+local function prune_category_items()
+    local removed = 0
+    for _, members in pairs(sbz_ui.registered_category_items) do
+        for item_name in pairs(members) do
+            local def = core.registered_items[item_name]
+            if not def or not sbz_ui.is_itemdef_listable(def) then
+                removed = removed + 1
+                members[item_name] = nil
+            end
+        end
+    end
+    if removed > 0 then core.log("info", "[sbz_ui] Removed " .. removed .. " items from the categories.") end
+end
+
+-- Deferred with core.after rather than core.register_on_mods_loaded so that
+-- recipes registered by other mods' own on_mods_loaded callbacks are already in.
+core.after(INIT_DELAY_SECONDS, function()
+    build_item_list()
     sbz_ui.init_matching_cache()
-
     internal.cache_item_sort_weights()
 
+    -- Gather recipes from the engine registry and from the world definitions
     register_normal_craft_recipes()
     register_fuel_recipes()
     register_mapgen_recipes()
@@ -237,58 +293,12 @@ core.after(INIT_DELAY_SECONDS, function()
         register_dig_drops(name)
     end
 
-    local get_matching_spec_items = sbz_ui.get_matching_items
-
-    -- A recipe is listed under each of its output names; index its usage once.
-    ---@type table<UiCraftRecipe, table<string, true>>
-    local ingredients_of = {}
-
-    for outputitemname, recipes in pairs(sbz_ui.crafts_for.recipe) do
-        local new_recipe_list = {}
-        for _, recipe in ipairs(recipes) do
-            local ingredient_items = ingredients_of[recipe]
-            if not ingredient_items then
-                ingredient_items = {}
-                ingredients_of[recipe] = ingredient_items
-                for _, spec in pairs(recipe.items) do
-                    local specname = ItemStack(spec):get_name()
-                    for item_name, _ in pairs(get_matching_spec_items(specname)) do
-                        ingredient_items[item_name] = true
-                    end
-                end
-                for name, _ in pairs(ingredient_items) do
-                    if not sbz_ui.crafts_for.usage[name] then sbz_ui.crafts_for.usage[name] = {} end
-                    table.insert(sbz_ui.crafts_for.usage[name], recipe)
-                end
-            end
-
-            if next(ingredient_items) then table.insert(new_recipe_list, recipe) end
-        end
-        -- Drop empty lists so get_recipe_list() is nil for items without recipes
-        sbz_ui.crafts_for.recipe[outputitemname] = next(new_recipe_list) and new_recipe_list or nil
-    end
+    build_usage_index()
     internal.initialized = true
-
     internal.sort_all_craft_arrays()
     build_craft_type_index()
 
-    local total_removed = 0
-    for cat_name, cat_def in pairs(sbz_ui.registered_category_items) do
-        for itemname, _ in pairs(cat_def) do
-            local idef = core.registered_items[itemname]
-            if not idef then
-                total_removed = total_removed + 1
-                cat_def[itemname] = nil
-            elseif not sbz_ui.is_itemdef_listable(idef) then
-                total_removed = total_removed + 1
-                cat_def[itemname] = nil
-            end
-        end
-    end
-    if total_removed > 0 then
-        core.log("info", "[sbz_ui] Removed " .. total_removed .. " items from the categories.")
-    end
-
+    prune_category_items()
     sbz_ui.build_category_sorted_lists()
 
     for _, callback in ipairs(sbz_ui.initialized_callbacks) do

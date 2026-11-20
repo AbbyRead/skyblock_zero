@@ -131,12 +131,6 @@ end
 -- UI Elements & Widgets
 --------------------------------------------------------------------------------
 
----@param label string
----@param widget table
-function sbz_ui.labeled(label, widget)
-    return gui.VBox { spacing = 0, gui.Label { label = label }, widget }
-end
-
 ---Field (`def` is a gui.Field definition) with a themed box behind it when the theme defines one
 ---@param player PlayerRef
 ---@param def table

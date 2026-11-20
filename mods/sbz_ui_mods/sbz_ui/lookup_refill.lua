@@ -15,16 +15,6 @@ local function is_safe_ui_item(itemname)
 end
 
 ---@param player PlayerRef
----@param itemname string
-local function lookup_item(player, itemname)
-    local ctx = sbz_ui.get_context(player)
-    ctx.item = ItemStack(itemname)
-    ctx.alternate_index = 1
-    sbz_ui.play_click(player:get_player_name())
-    sbz_ui.set_page(player, "craftguide")
-end
-
----@param player PlayerRef
 local function create_lookup_inv(player)
     local player_name = player:get_player_name()
     local inv = core.create_detached_inventory(player_name .. "_lookup_slot", {
@@ -40,7 +30,12 @@ local function create_lookup_inv(player)
 
             local name = stack:get_name()
             if is_safe_ui_item(name) then
-                lookup_item(user, name)
+                -- Open the craft guide on the dropped item
+                local ctx = sbz_ui.get_context(user)
+                ctx.item = ItemStack(name)
+                ctx.alternate_index = 1
+                sbz_ui.play_click(user:get_player_name())
+                sbz_ui.set_page(user, "craftguide")
             else
                 sbz_ui.set_page(user, "craft")
             end

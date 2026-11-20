@@ -1,4 +1,5 @@
--- Recipe store: shared constants, canonical tagging, register_craft, getters.
+-- Recipe store: shared constants, canonical tagging, register_craft, getters,
+-- and the core.register_craft hook that accepts `canonical = true`.
 local GROUP_PREFIX = "group:"
 local SHAPELESS_CRAFT_WIDTH = 0
 local DEFAULT_GRID_SIZE = 3
@@ -170,4 +171,19 @@ function sbz_ui.get_registered_outputs()
         table.insert(outputs, item_name)
     end
     return outputs
+end
+
+-- Hook into core.register_craft
+
+-- Let core.register_craft accept `canonical = true`; the engine never sees the field.
+local engine_register_craft = core.register_craft
+
+---@param def CraftingRecipeDef|{ canonical?: boolean }
+function core.register_craft(def)
+    if def.canonical then
+        sbz_ui.tag_canonical_craft(def)
+        def = table.copy(def)
+        def.canonical = nil
+    end
+    return engine_register_craft(def)
 end

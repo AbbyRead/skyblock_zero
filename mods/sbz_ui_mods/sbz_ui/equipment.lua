@@ -56,22 +56,10 @@ local function get_bag_id(stack)
     if id ~= "" then return id end
 end
 
----@param id string
----@return string
-local function bag_list(id)
-    return BAG_PREFIX .. id
-end
-
 ---@param listname string
 ---@return boolean
 local function is_bag_list(listname)
     return listname:sub(1, #BAG_PREFIX) == BAG_PREFIX
-end
-
----@param i integer
----@return string
-local function storinator_page(i)
-    return "storinator" .. i
 end
 
 ---@param listname string
@@ -89,6 +77,7 @@ local function each_slot(fn)
     end
 end
 
+---Name of the player's detached equipment inventory.
 ---@param player PlayerRef
 ---@return string
 local function inv_name(player)
@@ -141,7 +130,7 @@ end
 local function slot_bag_list(player, i)
     local stack = get_equipment_stack(player, i)
     local id = get_storage_slots(stack) and get_bag_id(stack)
-    return id and bag_list(id) or nil
+    return id and BAG_PREFIX .. id or nil
 end
 
 ---Runs an item hook; errors are logged so one bad item cannot break the
@@ -220,7 +209,7 @@ local function ensure_bag_id(equipment_inv, player_inv, i)
     if id and not taken[id] then return false end
     repeat
         id = string.format("%08x", math.random(0, 0x7fffffff))
-    until not taken[id] and player_inv:get_size(bag_list(id)) == 0
+    until not taken[id] and player_inv:get_size(BAG_PREFIX .. id) == 0
     stack:get_meta():set_string(BAG_KEY, id)
     equipment_inv:set_stack(slot_list(i), 1, stack)
     return true
@@ -272,7 +261,7 @@ local function pack_contents(player, stack)
     clear_packed(stack)
 
     local items, used = {}, 0
-    for i, item in ipairs(player:get_inventory():get_list(bag_list(id)) or {}) do
+    for i, item in ipairs(player:get_inventory():get_list(BAG_PREFIX .. id) or {}) do
         items[i] = item:is_empty() and "" or item:to_string()
         if not item:is_empty() then used = used + 1 end
     end
@@ -315,7 +304,7 @@ local function reconcile_slot(player, equipment_inv, i)
 
     changed = ensure_bag_id(equipment_inv, player_inv, i)
     stack = equipment_inv:get_stack(list, 1)
-    local contents = bag_list(assert(get_bag_id(stack)))
+    local contents = BAG_PREFIX .. assert(get_bag_id(stack))
     local slots = assert(def.capacity)
 
     local packed = read_packed(stack)
@@ -369,7 +358,7 @@ local function sweep_orphan_bags(player, equipment_inv)
     local used = {}
     each_slot(function(list)
         local id = get_bag_id(equipment_inv:get_stack(list, 1))
-        if id then used[bag_list(id)] = true end
+        if id then used[BAG_PREFIX .. id] = true end
     end)
     for name, items in pairs(player_inv:get_lists()) do
         if is_bag_list(name) and not used[name] then
@@ -419,7 +408,7 @@ function sbz_ui.collect_equipment(player)
             -- contents travel inside the item; too large to pack -> loose items below
             if pack_contents(player, stack) then
                 local id = get_bag_id(stack)
-                if id then player_inv:set_size(bag_list(id), 0) end
+                if id then player_inv:set_size(BAG_PREFIX .. id, 0) end
             end
             out[#out + 1] = stack
         end
@@ -482,7 +471,6 @@ sbz_ui.equipment = {
     SLOTS_PER_ROW = STORAGE_SLOTS_PER_ROW,
     BAG_PREFIX = BAG_PREFIX,
     slot_list = slot_list,
-    storinator_page = storinator_page,
     inv_name = inv_name,
     get_stack = get_equipment_stack,
     get_def = equipment_def,
@@ -541,7 +529,7 @@ core.register_on_joinplayer(function(player)
             local i = assert(slot_index(listname))
             local def = equipment_def(stack)
             local id = get_bag_id(stack)
-            if id then user:get_inventory():set_size(bag_list(id), 0) end
+            if id then user:get_inventory():set_size(BAG_PREFIX .. id, 0) end
             -- A swap may have put a new item here without an allow_put check.
             if not inv:get_stack(listname, 1):is_empty() then reconcile_slot(user, inv, i) end
             save_equipment_metadata(user, inv)
@@ -549,7 +537,7 @@ core.register_on_joinplayer(function(player)
                 call_hook(def, "on_unequip", user, stack, { list = listname, index = i, kind = def.kind })
             end
             local ctx = sbz_ui.get_context(user)
-            if ctx.page == storinator_page(i) then
+            if ctx.page == "storinator" .. i then
                 sbz_ui.set_page(user, "equipment")
             else
                 refresh_equipment_page(user)

@@ -18,17 +18,11 @@ local DEMO_LOOKUP = "lookup"
 local DEMO_TRASH = "trash"
 local LIST_COLOR_NAMES = { "slot", "slot hover", "slot border", "tooltip bg", "tooltip text" }
 
----@param player_name string
----@return string
-local function demo_inv_name(player_name)
-    return player_name .. "_theme_demo_slots"
-end
-
 -- Demo slots take no items for good: anything dropped on them comes straight back,
 -- so they only prove that drops reach the list under an icon.
 core.register_on_joinplayer(function(player)
     local player_name = player:get_player_name()
-    local inv = core.create_detached_inventory(demo_inv_name(player_name), {
+    local inv = core.create_detached_inventory(player_name .. "_theme_demo_slots", {
         allow_put = function(_, _, _, stack)
             return stack:get_count()
         end,
@@ -54,7 +48,7 @@ core.register_on_joinplayer(function(player)
 end)
 
 core.register_on_leaveplayer(function(player)
-    core.remove_detached_inventory(demo_inv_name(player:get_player_name()))
+    core.remove_detached_inventory(player:get_player_name() .. "_theme_demo_slots")
 end)
 
 ---Engine defaults. Scrollbar options persist across the form, so earlier scrollbars
@@ -74,13 +68,6 @@ local function swatch(name, color)
         gui.Image { w = SWATCH_W, h = SWATCH_H, texture_name = sbz_ui.solid_texture(color) },
         gui.Label { label = name .. " " .. tostring(color) },
     }
-end
-
----Children marked `expand = true` share the row's width equally.
----@param ... table
----@return table widget
-local function row(...)
-    return gui.HBox { spacing = ROW_SPACING, ... }
 end
 
 ---@param title string
@@ -141,7 +128,8 @@ end
 ---@return table widget
 local function input_section(player)
     return section(S("Inputs"), {
-        row(
+        gui.HBox {
+            spacing = ROW_SPACING,
             sbz_ui.themed_field(player, {
                 name = "preview_themed_field",
                 label = S("Themed field"),
@@ -158,8 +146,9 @@ local function input_section(player)
                 h = FIELD_H,
                 expand = true,
             }
-        ),
-        row(
+        },
+        gui.HBox {
+            spacing = ROW_SPACING,
             gui.Pwdfield { name = "preview_pwdfield", label = S("Password field"), w = 1, h = FIELD_H, expand = true },
             gui.Dropdown {
                 name = "preview_dropdown",
@@ -169,11 +158,12 @@ local function input_section(player)
                 h = FIELD_H,
                 expand = true,
             }
-        ),
-        row(
+        },
+        gui.HBox {
+            spacing = ROW_SPACING,
             gui.Checkbox { name = "preview_checked", label = S("Checked"), selected = true },
             gui.Checkbox { name = "preview_unchecked", label = S("Unchecked"), selected = false }
-        ),
+        },
         default_scrollbar_options(),
         gui.Scrollbar { name = "preview_scrollbar", orientation = "horizontal", w = 1, h = 0.5, value = 300 },
         gui.Textarea {
@@ -194,7 +184,8 @@ local function button_section(player, ctx)
     local item = (sbz_ui.items_list or {})[1] or "unknown"
 
     return section(S("Buttons"), {
-        row(
+        gui.HBox {
+            spacing = ROW_SPACING,
             gui.Button {
                 label = S("Clicked @1 times", tostring(ctx.clicks or 0)),
                 w = 1,
@@ -212,8 +203,9 @@ local function button_section(player, ctx)
                 expand = true,
                 style = { bgcolor = pal.neutral_green },
             }
-        ),
-        row(
+        },
+        gui.HBox {
+            spacing = ROW_SPACING,
             gui.ButtonExit { label = S("Exit button (closes)"), w = 1, h = BUTTON_H, expand = true },
             gui.ImageButton {
                 name = "preview_image_button",
@@ -222,7 +214,7 @@ local function button_section(player, ctx)
                 h = BUTTON_H,
             },
             gui.ItemImageButton { name = "preview_item_button", item_name = item, w = BUTTON_H, h = BUTTON_H }
-        ),
+        },
     })
 end
 
@@ -230,32 +222,35 @@ end
 ---@param ctx table
 ---@return table widget
 local function slot_section(player, ctx)
-    local demo = "detached:" .. demo_inv_name(player:get_player_name())
+    local demo = "detached:" .. player:get_player_name() .. "_theme_demo_slots"
     local metrics = sbz_ui.metrics
 
     return section(S("Slots"), {
-        row(
-            sbz_ui.labeled(
-                S("Lookup icon"),
+        gui.HBox {
+            spacing = ROW_SPACING,
+            gui.VBox {
+                spacing = 0,
+                gui.Label { label = S("Lookup icon") },
                 sbz_ui.icon_slot(player, {
                     tooltip = S("Demo slot: the item comes straight back."),
                     inventory_location = demo,
                     list_name = DEMO_LOOKUP,
                     icon = "sbz_lookup_slot_icon.png",
                     icon_size = LOOKUP_ICON_SIZE,
-                })
-            ),
-            sbz_ui.labeled(
-                S("Trash icon"),
+                }),
+            },
+            gui.VBox {
+                spacing = 0,
+                gui.Label { label = S("Trash icon") },
                 sbz_ui.icon_slot(player, {
                     tooltip = S("Demo slot: the item comes straight back."),
                     inventory_location = demo,
                     list_name = DEMO_TRASH,
                     icon = "ui_trash_slot_icon.png",
                     icon_size = metrics.slot_size,
-                })
-            )
-        ),
+                }),
+            }
+        },
         gui.Label {
             label = S("Drag items from the list below onto the demo slots.")
                 .. "\n"
@@ -275,7 +270,8 @@ local function list_section()
     local rows = { S("Row one"), S("Row two"), S("Row three"), S("Row four") }
 
     return section(S("Table and text list"), {
-        row(
+        gui.HBox {
+            spacing = ROW_SPACING,
             gui.Table { name = "preview_table", cells = rows, selected_idx = 2, w = 1, h = LIST_H, expand = true },
             gui.Textlist {
                 name = "preview_textlist",
@@ -285,7 +281,7 @@ local function list_section()
                 h = LIST_H,
                 expand = true,
             }
-        ),
+        },
     })
 end
 
@@ -295,14 +291,15 @@ local function box_section(player)
     local panel = sbz_ui.panel(player, gui.VBox { min_h = 1.5, gui.Label { label = S("Panel") } })
     panel.expand = true
     return section(S("Panels and boxes"), {
-        row(
+        gui.HBox {
+            spacing = ROW_SPACING,
             panel,
             gui.Stack {
                 expand = true,
                 gui.Box { w = 0, h = 0, color = "#ff00ff" },
                 gui.Label { label = S("Magenta box") },
             }
-        ),
+        },
         gui.Label {
             label = S("If that box is not magenta,") .. "\n" .. S("the theme's box style overrides") .. "\n" .. S(
                 "explicit box colors."

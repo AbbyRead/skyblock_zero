@@ -428,16 +428,9 @@ sbz_ui.register_button("craft", {
 
 sbz_ui.register_page("craft", {
     build = function(player, _, style)
-        local player_name = player:get_player_name()
-
-        local trash_slot_enabled = sbz_ui.trash_enabled
-            or core.is_creative_enabled(player_name)
-            or core.get_player_privs(player_name).give
-
-        local trash_slot = trash_slot_enabled and sbz_ui.trash_slot(player) or nil
-
-        local refill_slot_enabled = core.is_creative_enabled(player_name)
-        local refill_slot = refill_slot_enabled and build_refill_slot(player) or nil
+        -- Slots that only some players get
+        local trash_slot = sbz_ui.can_use_trash(player) and sbz_ui.trash_slot(player) or nil
+        local refill_slot = core.is_creative_enabled(player:get_player_name()) and build_refill_slot(player) or nil
 
         return gui.VBox {
             padding = 0,

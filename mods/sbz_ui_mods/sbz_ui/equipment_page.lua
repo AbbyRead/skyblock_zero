@@ -1,28 +1,17 @@
 local S = core.get_translator("sbz_ui")
 local gui = flow.widgets
 
--- Equipment pages (logic lives in equipment.lua, which must load first).
+-- Equipment pages. The logic lives in equipment.lua, which loads first and
+-- shares its helpers through `sbz_ui.equipment`.
 local eq = sbz_ui.equipment
-local EQUIPMENT_SLOTS = eq.SLOTS
-local STORAGE_SLOTS_PER_ROW = eq.SLOTS_PER_ROW
-local BAG_PREFIX = eq.BAG_PREFIX
-local slot_list = eq.slot_list
-local storinator_page = eq.storinator_page
-local inv_name = eq.inv_name
-local get_equipment_stack = eq.get_stack
-local equipment_def = eq.get_def
-local get_storage_slots = eq.get_storage_slots
-local is_disabled = eq.is_disabled
-local slot_bag_list = eq.slot_bag_list
-local toggle_slot = eq.toggle_slot
 
 ---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@param i integer
 ---@return boolean redraw
 local function open_storinator(player, ctx, i)
-    if not get_storage_slots(get_equipment_stack(player, i)) then return false end
-    sbz_ui.change_page(player, ctx, storinator_page(i))
+    if not eq.get_storage_slots(eq.get_stack(player, i)) then return false end
+    sbz_ui.change_page(player, ctx, "storinator" .. i)
     return true
 end
 
@@ -34,9 +23,9 @@ local SLOT_COLUMN_MIN_W = 1.9 -- So that Open, On, Off and Empty columns are abo
 ---@param i integer
 ---@return table widget
 local function slot_column(player, location, i)
-    local list = slot_list(i)
-    local stack = get_equipment_stack(player, i)
-    local def = equipment_def(stack)
+    local list = eq.slot_list(i)
+    local stack = eq.get_stack(player, i)
+    local def = eq.get_def(stack)
 
     local control
     if def and def.kind == "storage" then
@@ -47,12 +36,12 @@ local function slot_column(player, location, i)
             end),
         }
     elseif def and def.toggleable ~= false then
-        local off = is_disabled(stack)
+        local off = eq.is_disabled(stack)
         control = gui.Button {
             label = off and S("Off") or S("On"),
             tooltip = off and S("Turn on") or S("Turn off"),
             on_event = sbz_ui.clicking(function(p)
-                return toggle_slot(p, list)
+                return eq.toggle_slot(p, list)
             end),
         }
     else
@@ -84,10 +73,10 @@ end
 
 sbz_ui.register_page("equipment", {
     build = function(player)
-        local location = "detached:" .. inv_name(player)
+        local location = "detached:" .. eq.inv_name(player)
         local columns = gui.HBox { align_h = "center", spacing = 0.5, padding = 0.2 }
 
-        for i = 1, EQUIPMENT_SLOTS do
+        for i = 1, eq.SLOTS do
             columns[#columns + 1] = slot_column(player, location, i)
         end
 
@@ -99,33 +88,6 @@ sbz_ui.register_page("equipment", {
     end,
 })
 
----Buttons for switching between Portable Storinators, labelled with their fill level.
----@param player PlayerRef
----@return table widget
-local function storinator_switcher(player)
-    local inv = player:get_inventory()
-    local row = gui.HBox { spacing = 0.25 }
-
-    for i = 1, EQUIPMENT_SLOTS do
-        local stack = get_equipment_stack(player, i)
-        local def = stack:get_definition()
-
-        if get_storage_slots(stack) then
-            local contents = slot_bag_list(player, i)
-            local used, size = 0, 0
-
-            if contents then
-                size = inv:get_size(contents)
-                for si = 1, size do
-                    if not inv:get_stack(contents, si):is_empty() then used = used + 1 end
-                end
-            end
-        end
-    end
-
-    return row
-end
-
 ---The contents of a worn storage item: `full_rows` complete rows plus a partial last row of `last_row` slots.
 ---@param player PlayerRef
 ---@param contents string Inventory list name
@@ -136,7 +98,7 @@ local function storage_list(player, contents, full_rows, last_row)
     local fields = {
         inventory_location = "current_player",
         list_name = contents,
-        w = STORAGE_SLOTS_PER_ROW,
+        w = eq.SLOTS_PER_ROW,
         h = full_rows,
         remainder = last_row,
         remainder_v = true,
@@ -154,16 +116,17 @@ local function storage_list(player, contents, full_rows, last_row)
     return sbz_ui.list(player, fields)
 end
 
-for slot_i = 1, EQUIPMENT_SLOTS do
-    sbz_ui.register_page(storinator_page(slot_i), {
+-- One page per equipment slot, opened by the slot's Open button
+for slot_i = 1, eq.SLOTS do
+    sbz_ui.register_page("storinator" .. slot_i, {
         build = function(player, ctx, style)
-            local stack = get_equipment_stack(player, slot_i)
-            local slots = get_storage_slots(stack) or 0
+            local stack = eq.get_stack(player, slot_i)
+            local slots = eq.get_storage_slots(stack) or 0
 
             -- Whole rows as one list, the partial last row as the remainder below it.
-            local full_rows = math.floor(slots / STORAGE_SLOTS_PER_ROW)
-            local last_row = slots % STORAGE_SLOTS_PER_ROW
-            local contents = slot_bag_list(player, slot_i) or BAG_PREFIX .. "none"
+            local full_rows = math.floor(slots / eq.SLOTS_PER_ROW)
+            local last_row = slots % eq.SLOTS_PER_ROW
+            local contents = eq.slot_bag_list(player, slot_i) or eq.BAG_PREFIX .. "none"
 
             local close = gui.Button {
                 label = S("Close"),
@@ -183,12 +146,8 @@ for slot_i = 1, EQUIPMENT_SLOTS do
                 },
             }
 
-            -- The switcher and trash slot share the header row, and Close joins it when there is no room below.
-            if style.is_lite_mode then
-                header[#header + 1] = close
-            else
-                header[#header + 1] = storinator_switcher(player)
-            end
+            -- Close joins the header in lite mode, where there is no room for it beside the trash slot
+            if style.is_lite_mode then header[#header + 1] = close end
 
             local trash = gui.Nil {}
             if sbz_ui.can_use_trash(player) then trash = sbz_ui.trash_slot(player) end

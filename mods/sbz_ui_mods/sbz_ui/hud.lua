@@ -49,8 +49,6 @@ core.register_on_leaveplayer(function(player)
     item_names[player:get_player_name()] = nil
 end)
 
-local ui_get_setting = sbz_ui.get_setting
-
 -- Per-tick: fades out stale item-name text, and refreshes it whenever the
 -- wielded item or hotbar index changes.
 core.register_globalstep(function(dtime)
@@ -76,7 +74,7 @@ core.register_globalstep(function(dtime)
             data.index = index
             data.dtime = 0
 
-            local only_names = ui_get_setting(core.get_player_by_name(name), "only_names")
+            local only_names = sbz_ui.get_setting(player, "only_names")
             -- Short description: meta, itemdef, then first line of the description
             local desc = only_names and stack:get_short_description() or stack:get_description()
             desc = core.get_translated_string(data.lang_code, desc)

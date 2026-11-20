@@ -8,12 +8,6 @@ local SINGLE_SLOT_SIZE = 1
 -- here (e.g. for 2x2 crafting grids) rather than special-casing recipes.
 local DISPLAY_GRID_SIZES = { 2, 3 }
 
----@param item string|ItemStack|nil
----@return boolean
-local function has_item(item)
-    return item ~= nil and item ~= ""
-end
-
 ---Smallest display grid that holds a footprint; larger than all sizes means square.
 ---@param w integer
 ---@param h integer
@@ -34,7 +28,8 @@ local function shaped_display(craft)
     local width = math.max(1, craft.width or 1)
     local min_x, max_x, min_y, max_y
     for i = 1, table.maxn(craft.items) do
-        if has_item(craft.items[i]) then
+        local item = craft.items[i]
+        if item ~= nil and item ~= "" then
             local x, y = (i - 1) % width + 1, math.floor((i - 1) / width) + 1
             min_x, max_x = math.min(min_x or x, x), math.max(max_x or x, x)
             min_y, max_y = math.min(min_y or y, y), math.max(max_y or y, y)
@@ -49,7 +44,7 @@ local function shaped_display(craft)
     local cells = {}
     for i = 1, table.maxn(craft.items) do
         local item = craft.items[i]
-        if has_item(item) then
+        if item ~= nil and item ~= "" then
             local x, y = (i - 1) % width + 1, math.floor((i - 1) / width) + 1
             cells[(y - min_y) * size + (x - min_x) + 1] = item
         end
@@ -63,7 +58,8 @@ end
 local function shapeless_display(craft)
     local cells = {}
     for i = 1, table.maxn(craft.items) do
-        if has_item(craft.items[i]) then cells[#cells + 1] = craft.items[i] end
+        local item = craft.items[i]
+        if item ~= nil and item ~= "" then cells[#cells + 1] = item end
     end
 
     local side = 1
