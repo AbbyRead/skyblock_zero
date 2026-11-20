@@ -177,13 +177,14 @@ end
 
 -- Let core.register_craft accept `canonical = true`; the engine never sees the field.
 local engine_register_craft = core.register_craft
-
 ---@param def CraftingRecipeDef|{ canonical?: boolean }
-function core.register_craft(def)
+local function register_craft(def)
     if def.canonical then
+        -- canonical is only meaningful on recipes that have an output
         sbz_ui.tag_canonical_craft(def)
         def = table.copy(def)
         def.canonical = nil
     end
     return engine_register_craft(def)
 end
+core.register_craft = register_craft
