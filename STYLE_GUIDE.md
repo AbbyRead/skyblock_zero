@@ -1,8 +1,13 @@
 # Style Guide + General Help in Coding for Skyblock Zero
 
+COMPLETELY VOLUNTARY
+YOU DO NOT HAVE TO READ OR FOLLOW THIS TO GET A PR THROUGH
+
 ## Summary of Purpose
 
 This is both a style guide and an attempt at an intro (or at least a jumping off point) to coding in Luanti. We know you have options on projects to play around with and contribute toward, and we're glad you chose us! Now we'd like to try and proactively pay it back, if that makes any sense.
+
+Aside from that, this can be seen as a goal-setting doc for maintainers to aim for.  As the disclaimer at the top hints toward, this is not supposed to be seen as a barrier to entry.  That would honestly be completely antithetical to this trying to be an easy project to join in on.
 
 ### Basic Formatting
 
