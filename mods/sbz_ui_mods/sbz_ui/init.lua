@@ -11,18 +11,23 @@ unified_inventory = sbz_ui
 local files = {
     -- Foundation
     "metrics", -- Layout constants and shared icon textures
+    "craft_constants", -- Define recipe-spec, craft-grid and stack-limit constants
     "util", -- Text helpers, default palette, sounds, permission checks
+    "item_info", -- Read item names and listability from item definitions
 
     -- Themes
-    "theme_data", -- Register built-in UI themes
-    "player_theme", -- Resolve player themes into formspec prepends
+    "themes/validate", -- Check theme definitions and config input
+    "themes/registry", -- Register themes
+    "themes/builtin", -- Define the built-in themes
+    "themes/resolve", -- Resolve themes into colors and formspec prepends
+    "themes/state", -- Keep each player's theme state and apply it on join
 
     -- Shared widgets and registries
     "formspecs", -- Flow widgets used by several pages
     "registry", -- Register pages, buttons, craft types, callbacks
 
     -- Recipes
-    "crafting_store", -- Store recipes, constants and canonical tags
+    "crafting_store", -- Store recipes and canonical tags
     "crafting_sort", -- Weight items and order recipe lists
     "crafting_types", -- Register built-in craft types and display layouts
     "crafting_match", -- Match and move items for the crafting pages
@@ -38,15 +43,23 @@ local files = {
     "context", -- Track per-player UI state
     "settings", -- Load server/player settings and /ui_lite
     "item_filter", -- Filter item lists by search and category
-    "item_browser", -- Build the inventory window: browser column, tabs, shell
+    "item_click", -- Handle clicks on items in the browser grid
+    "browser_widgets", -- Build the item browser column and the tab strip
+    "compat", -- Silence the creative mod's own inventory formspec
+    "shell", -- Build the inventory window form
     "lookup_refill", -- Create lookup and refill slot inventories
 
     -- Pages
+    "craft_actions", -- Move items around the crafting grid
     "craft_page", -- Crafting grid page
-    "equipment", -- Equipment logic, storage gear and callbacks
+    "equipment/registry", -- Register equipment items and the page layer's listeners
+    "equipment/storage", -- Persist, pack and repair worn gear and its contents
+    "equipment/inventory", -- Worn-gear inventory callbacks and engine events
+    "equipment/items", -- Register the Portable Storinators and their recipes
     "equipment_page", -- Equipment and Storinator pages
     "craftguide_page", -- Recipe/usage guide page
-    "waypoints", -- HUD waypoints page
+    "waypoints/model", -- Save waypoints and show them on the HUD
+    "waypoints/page", -- Waypoints page
 
     -- Player settings window
     "player_settings", -- Settings window and its HUD/BGM screens

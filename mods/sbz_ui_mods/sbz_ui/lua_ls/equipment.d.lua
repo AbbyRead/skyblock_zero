@@ -31,4 +31,44 @@
 ---@field on_unequip fun(player: PlayerRef, stack: ItemStack, info: EquipmentInfo)|nil
 ---@field on_step fun(player: PlayerRef, stack: ItemStack, dtime: number)|nil Runs only for worn, switched-on items
 
+---Listener for `EquipmentInternals.register_on_changed`.
+---@alias EquipmentChangedListener fun(player: PlayerRef, emptied_slot: integer|"all"|nil)
+
+---Internals shared by the files in `equipment/` and `equipment_page.lua`; not public API and free to change.
+---Each file adds its own part: registry (definitions, listeners), storage (slot access, persistence), inventory (toggle).
+---@class EquipmentInternals
+---@field SLOTS integer Equipment slots per player
+---@field SLOTS_PER_ROW integer Slots in a full row of a storage item's contents
+---@field ALL_SLOTS "all" Passed to changed listeners when every slot was cleared
+---@field BAG_PREFIX string Name prefix of a storage item's contents list in the player's inventory
+---@field DISABLED_KEY string Stack meta key that marks a switched-off utility item
+---@field has_step_hooks boolean True once a registered item has `on_step`
+---@field get_def fun(stack: ItemStack): EquipmentDef? Definition of a worn item; unregistered `bagslots` items count as storage
+---@field get_storage_slots fun(stack: ItemStack): integer? Capacity, or nil if the stack is not a storage item
+---@field call_hook fun(def: EquipmentDef?, hook: string, player: PlayerRef, stack: ItemStack, info: EquipmentInfo|number) Runs an item hook; errors are logged
+---@field register_on_changed fun(listener: EquipmentChangedListener) Registers a function called after worn gear changed
+---@field notify_changed fun(player: PlayerRef, emptied_slot: integer|"all"|nil)
+---@field register_on_take_refused fun(listener: fun(player: PlayerRef, text: string)) Registers a function called when taking a worn item out was refused
+---@field notify_take_refused fun(player: PlayerRef, text: string)
+---@field slot_list fun(i: integer): string Name of slot `i`'s list in the equipment inventory
+---@field slot_index fun(listname: string): integer? Slot number, if `listname` is an equipment slot list
+---@field each_slot fun(fn: fun(list: string, i: integer))
+---@field inv_name fun(player: PlayerRef): string Name of the player's detached equipment inventory
+---@field get_inv fun(player: PlayerRef): InvRef?
+---@field get_stack fun(player: PlayerRef, i: integer): ItemStack
+---@field is_disabled fun(stack: ItemStack): boolean
+---@field is_bag_list fun(listname: string): boolean
+---@field get_bag_id fun(stack: ItemStack): string?
+---@field slot_bag_list fun(player: PlayerRef, i: integer): string? Contents list name of the storage item worn in slot `i`
+---@field apply_all fun(player: PlayerRef, hook: "on_equip"|"on_unequip", flag: string) Calls an equip/unequip hook for every worn, switched-on item
+---@field save_equipment_metadata fun(player: PlayerRef, equipment_inv: InvRef)
+---@field load_equipment_metadata fun(player: PlayerRef, equipment_inv: InvRef)
+---@field reconcile_slot fun(player: PlayerRef, equipment_inv: InvRef, i: integer): boolean True if the slot's stack was removed or modified
+---@field pack_contents fun(player: PlayerRef, stack: ItemStack): boolean False if the packed stack would be too large
+---@field toggle_slot fun(player: PlayerRef, list: string): boolean Switches a utility item on or off; true if a redraw is due
+
 ---@class sbz_ui
+---@field registered_equipment table<string, EquipmentDef> Declared equipment by item name
+---@field equipment EquipmentInternals Shared by the equipment files and `equipment_page.lua`; not public API
+---@field register_equipment fun(name: string, def: EquipmentDef) Declares an item as equipment. With `def.item` the item is registered as a tool as well; otherwise it must already be registered elsewhere. Storage items get the `bagslots` group so other code can read their capacity.
+---@field collect_equipment fun(player: PlayerRef): ItemStack[] Removes every worn item (running `on_unequip` with `removed`) and returns the stacks, each carrying its packed contents. For death handling and for other mods (bones, ...) that need the gear, which is invisible to code scanning the player's own inventory lists.

@@ -5,7 +5,7 @@
 sbz_ui combines Skyblock Zero original code with two hard forks. Each fork is independent of its upstream and is not kept in sync with it.
 
 - Hard fork of [unified_inventory](https://github.com/minetest-mods/unified_inventory), closest to upstream commit `57e8befb2b8c8cf9d94b34682066be1167bd1ebf`. Heavily modified: converted to the Flow API, trimmed to what Skyblock Zero needs.
-- Hard fork of [unified_inventory_plus](https://github.com/mt-mods/unified_inventory_plus), forked at commit `836ebf5a172e752d5f17865874f5b04d60da3319`. Merged in as the craft-grid buttons ("Craft All", pattern organize, rotate, clear). Code derived from it in `craft_page.lua` and `craftguide_page.lua` is marked with `[uip: ...]` comments.
+- Hard fork of [unified_inventory_plus](https://github.com/mt-mods/unified_inventory_plus), forked at commit `836ebf5a172e752d5f17865874f5b04d60da3319`. Merged in as the craft-grid buttons ("Craft All", pattern organize, rotate, clear). Code derived from it in `craft_actions.lua`, `craft_page.lua` and `craftguide_page.lua` is marked with `[uip: ...]` comments.
 
 ## Skyblock Zero Code
 
@@ -13,7 +13,7 @@ Copyright (C) 2025-2026 TheEt1234, AbbyRead, and Skyblock Zero contributors. GNU
 
 Original features prior to merging UI mods are the player settings and UI theme application. That was previously what `sbz_ui` and `sbz_player_settings` were for. But it became a butt pain to read through the UI code when it was all over the place like that. So those, along with `unified_inventory` and `unified_inventory_plus` are now just `sbz_ui`.
 
-`equipment.lua` is based off of `bags.lua` from `unified_inventory` but has since been modified and expanded.
+The files in `equipment/` are based off of `bags.lua` from `unified_inventory` but has since been modified and expanded.
 
 This new `sbz_ui` uses Flow in place of raw formspecs to build out UI elements in a way that is more dynamic, readable, debuggable, and less prone to error.
 

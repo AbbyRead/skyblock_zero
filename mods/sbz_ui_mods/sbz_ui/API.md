@@ -149,6 +149,6 @@ Worn gear lives in a per-player detached inventory with four single-item slots. 
 
 Hooks, all optional and run through `pcall` so one bad item cannot break the slots: `can_equip`, `on_equip`, `on_unequip`, and `on_step` (worn, switched-on items only). Hooks receive an `EquipmentInfo` table that says why they ran: joined, left, died, respawned, toggled, or removed.
 
-Code is split in two files: `equipment.lua` (registry, hooks, persistence, callbacks, items) and `equipment_page.lua` (Flow pages). The page file reads shared helpers from `sbz_ui.equipment`, which is internal and may change.
+The logic lives in `equipment/` (registry and hooks, storage and persistence, inventory callbacks, items) and the Flow pages in `equipment_page.lua`. `sbz_ui.equipment` holds helpers shared between those files; it is internal and may change.
 
 `sbz_ui.collect_equipment(player)` removes every worn item and returns the stacks, each with its contents packed into its meta. Use it for death handling. By default worn gear is kept on death; set `sbz_ui_drop_equipment_on_death` to drop it.

@@ -4,52 +4,6 @@ local GROUP_PREFIX = sbz_ui.GROUP_PREFIX
 local GROUP_PREFIX_LEN = #GROUP_PREFIX
 local TYPE_PREFIX = "type:"
 
---------------------------------------------------------------------------------
--- Item names and descriptions
---------------------------------------------------------------------------------
-
----Name part of an item's description: the short description, else the description's first line.
----Other mods append info lines to `description` (sbz_base), so the whole string is never "empty".
----@param def ItemDef
----@return string
-local function item_title(def)
-    local title = def.short_description
-    if type(title) == "string" then return title end
-    local desc = def.description
-    return type(desc) == "string" and desc:match("^[^\n]*") or ""
-end
-
----Whether the name is more than whitespace and formatting/translation escapes.
----@param def ItemDef|nil
----@return boolean
-local function has_description(def)
-    return def ~= nil and core.strip_escapes(item_title(def)):trim() ~= ""
-end
-
----Description shown for an item; items without a name show their ID (only listed in "All Items"),
----keeping any info lines other mods appended below the empty name.
----@param name string
----@return string
-function sbz_ui.get_item_description(name)
-    local def = core.registered_items[name]
-    if not def then return name end
-    local desc = type(def.description) == "string" and def.description or ""
-    if has_description(def) then return desc end
-    local first, rest = desc:match("^([^\n]*)\n(.*)$")
-    if rest and core.strip_escapes(first):trim() == "" and core.strip_escapes(rest):trim() ~= "" then
-        return name .. "\n" .. rest
-    end
-    return name
-end
-
----Whether an item definition should appear in the browser at all
----@param def ItemDef
----@return boolean
-function sbz_ui.is_itemdef_listable(def)
-    return (not def.groups.not_in_creative_inventory or def.groups.not_in_creative_inventory == 0)
-        and has_description(def)
-end
-
 ---Groups hidden by `hide_groups_ifempty`, each mapped to the one category that still shows it
 ---@type table<string, string>
 sbz_ui.hidden_group_home = { sub_block = "sub_blocks" }
@@ -172,7 +126,9 @@ local function sort_names(player_name, names, sort_az)
         local key = name
         if sort_az then
             local def = core.registered_items[name]
-            if has_description(def) then key = core.strip_escapes(core.get_translated_string(lang, def.description)) end
+            if sbz_ui.has_description(def) then
+                key = core.strip_escapes(core.get_translated_string(lang, def.description))
+            end
             key = key:lower()
         end
         entries[i] = { name = name, weight = weights[name] or 0, key = key }
@@ -222,7 +178,7 @@ local function build_filtered_items(player, ctx, filter)
     local candidates = {}
     for _, name in ipairs(source_list(category)) do
         -- Items without a description (shaped-variant aliases and the like) are only listed in "All Items"
-        local listable = category == "all" or has_description(core.registered_items[name])
+        local listable = category == "all" or sbz_ui.has_description(core.registered_items[name])
         if listable and (not hide_uncraftable or sbz_ui.get_recipe_list(name) ~= nil) and matches(name) then
             candidates[#candidates + 1] = name
         end

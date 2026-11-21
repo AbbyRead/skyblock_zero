@@ -11,3 +11,4 @@
 ---@field align_v flow.Align|nil
 
 ---@class sbz_ui
+---@field trash_slot fun(player: PlayerRef): table Trash slot with its label, for pages that place it themselves. Items dropped in it are destroyed.

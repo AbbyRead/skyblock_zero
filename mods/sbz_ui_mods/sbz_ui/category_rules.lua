@@ -372,6 +372,7 @@ local function validate_categorization_references()
     end
 end
 
+-- Registered before any other mod can, so later callbacks see finished categories.
 sbz_ui.register_on_initialized(function()
     validate_categorization_references()
     local uncategorized, weird_candidates = categorize_all()

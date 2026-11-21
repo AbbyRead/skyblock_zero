@@ -1,80 +1,10 @@
--- The inventory window: the registered page on the left, the item browser on the
--- right (categories, item grid, search) and the tab buttons along the bottom.
+-- Widgets of the item browser column (categories, item grid, status row, search
+-- controls) and the tab button strip, built from a layout style.
 
 local S = core.get_translator("sbz_ui")
 local gui = flow.widgets
-local GROUP_PREFIX = sbz_ui.GROUP_PREFIX
-local GROUP_PREFIX_LEN = #GROUP_PREFIX
 local metrics = sbz_ui.metrics
 local icons = sbz_ui.icons
-
---------------------------------------------------------------------------------
--- Layout styles
---------------------------------------------------------------------------------
-
--- Only leaf sizes live here: Flow works the window size out from them.
-local STYLES = {
-    full = {
-        is_lite_mode = false,
-        pagecols = 8,
-        pagerows = 9,
-        btn_size = 0.75,
-        tab_cols = 12,
-        tab_rows = 1,
-    },
-    lite = {
-        is_lite_mode = true,
-        -- 6 columns = the nav row (4 page buttons + 2 sort buttons), so the
-        -- grid, categories and tabs are as wide as the controls below
-        pagecols = 6,
-        pagerows = 6,
-        btn_size = 0.7, -- Note: not currently used
-        tab_cols = 6,
-        tab_rows = 2,
-    },
-}
-for _, style in pairs(STYLES) do
-    style.items_per_page = style.pagecols * style.pagerows
-end
-
----@param player PlayerLike
----@return PerPlayerStyle
-function sbz_ui.get_style(player)
-    return sbz_ui.get_setting(player, "lite") and STYLES.lite or STYLES.full
-end
-
--- Stop the creative mod from drawing its own inventory formspec
-local creative = rawget(_G, "creative") or rawget(_G, "creative_inventory")
-if creative then
-    function creative.set_creative_formspec(player, start_i, page_num)
-        return
-    end
-end
-
----Compute the minimum window size from metrics and style.
----@param style PerPlayerStyle
----@return { w: number, h: number }
-function sbz_ui.get_inventory_size(style)
-    if style.is_lite_mode then
-        return {
-            w = metrics.slots(metrics.inv_cols) + metrics.column_gap + metrics.slots(style.pagecols) - 2.9,
-            h = metrics.slots(style.pagerows)
-                + metrics.slots(style.tab_rows)
-                + metrics.gap
-                + (2 * metrics.panel_pad)
-                + 0.15,
-        }
-    else
-        return {
-            w = metrics.slots(metrics.inv_cols) + metrics.column_gap + metrics.slots(style.pagecols) - 2.6,
-            h = metrics.slots(style.pagerows) + (2 * metrics.panel_pad) + 0.3,
-        }
-    end
-end
-
---------------------------------------------------------------------------------
--- Tab buttons, categories, item grid and search controls
---------------------------------------------------------------------------------
 
 local UNSELECTED_SCALE = 0.8 -- Size of a category button that is not the active one
 
@@ -115,13 +45,7 @@ local function clear_inventory_button(player, style)
     }
 end
 
----Buttons such as Crafting Grid, Equipment, Recipe Viewer, etc., followed by Clear Inventory
----for players allowed to use it.
----@param player PlayerRef
----@param ctx PlayerUIState
----@param style PerPlayerStyle
----@return table widget
-local function tab_buttons(player, ctx, style)
+function sbz_ui.tab_buttons(player, ctx, style)
     local hide_disabled = sbz_ui.get_setting(player, "hide_disabled_buttons")
     local widgets = {}
     for _, def in ipairs(sbz_ui.buttons) do
@@ -159,12 +83,7 @@ local function tab_buttons(player, ctx, style)
     }
 end
 
----Categories refers to the craftguide's item category buttons section
----@param player PlayerRef
----@param ctx PlayerUIState
----@param style PerPlayerStyle
----@return table widget
-local function categories(player, ctx, style)
+function sbz_ui.category_panel(player, ctx, style)
     local cols = style.pagecols
     local category_list = sbz_ui.get_visible_categories(player)
     local count = #category_list
@@ -235,50 +154,7 @@ local function categories(player, ctx, style)
     return sbz_ui.panel(player, gui.VBox { spacing = metrics.btn_gap, header, row })
 end
 
----When clicking an item from the Item Grid, it may only list a recipe in non-creative mode
----If in creative mode, it lists a recipe if the recipe pane is active;
----otherwise, it gives a full stack of items to the player's inventory (if not full).
----@param player PlayerRef
----@param ctx PlayerUIState
----@param clicked_item string
----@return boolean
-function sbz_ui.on_item_click(player, ctx, clicked_item)
-    if clicked_item:sub(1, GROUP_PREFIX_LEN) == GROUP_PREFIX then
-        sbz_ui.set_filter(player, ctx, clicked_item)
-        return true
-    end
-
-    -- Ignore forged or stale item names
-    if clicked_item == "" or not (core.registered_items[clicked_item] or core.registered_aliases[clicked_item]) then
-        return false
-    end
-
-    local player_name = player:get_player_name()
-    local selected = ctx.item
-    if ctx.page == "craftguide" and selected and selected:get_name() == clicked_item then
-        ctx.craft_direction = ctx.craft_direction == "recipe" and "usage" or "recipe"
-    end
-
-    sbz_ui.play_click(player_name)
-    local creative = core.is_creative_enabled(player_name)
-    if not creative or ctx.page == "craftguide" then
-        ctx.item = ItemStack(clicked_item)
-        ctx.alternate_index = 1
-        sbz_ui.change_page(player, ctx, "craftguide")
-    else
-        local inv = player:get_inventory()
-        local stack = ItemStack(clicked_item)
-        stack:set_count(stack:get_stack_max())
-        if inv:room_for_item("main", stack) then inv:add_item("main", stack) end
-    end
-    return true
-end
-
----Item Grid refers to the items listed below the category buttons, and above the Search Controls
----@param ctx PlayerUIState
----@param style PerPlayerStyle
----@return table widget
-local function item_grid(ctx, style)
+function sbz_ui.item_grid(ctx, style)
     local size = style.btn_size
     local buttons = {}
     for i = ctx.index, ctx.index + style.items_per_page - 1 do
@@ -326,11 +202,7 @@ local function page_info(ctx, style)
 end
 
 ---Page number on the left and active filter on the right, above the item grid.
----The filter is shortened to keep the row within the grid width.
----@param ctx PlayerUIState
----@param style PerPlayerStyle
----@return table widget
-local function status_row(ctx, style)
+function sbz_ui.status_row(ctx, style)
     local width = metrics.span(style.pagecols, style.btn_size, metrics.btn_gap)
     local current, total = page_info(ctx, style)
     local lite = style.is_lite_mode
@@ -357,13 +229,7 @@ local function status_row(ctx, style)
     return row
 end
 
----Search Control buttons appear below the craftguide items list.
----In lite mode the tab buttons follow the navigation row.
----@param player PlayerRef
----@param ctx PlayerUIState
----@param style PerPlayerStyle
----@return table widget
-local function search_controls(player, ctx, style)
+function sbz_ui.search_controls(player, ctx, style)
     local size = style.btn_size
 
     local function button(image, tooltip, on_event)
@@ -441,117 +307,10 @@ local function search_controls(player, ctx, style)
     }
 
     if style.is_lite_mode then
-        local tabs = tab_buttons(player, ctx, style)
+        local tabs = sbz_ui.tab_buttons(player, ctx, style)
         tabs.align_h = "left" -- Same cell pitch as the nav row, so the columns line up
         below_items_list[#below_items_list + 1] = tabs
     end
 
     return gui.VBox(below_items_list)
 end
-
---------------------------------------------------------------------------------
--- Shell
---------------------------------------------------------------------------------
-
----Look up the page for `ctx.page`. An unknown page falls back to the default
----(and is corrected in `ctx`, so the warning is not repeated on every redraw).
----@param ctx PlayerUIState
----@return PageDef|nil
-local function resolve_page(ctx)
-    local page = sbz_ui.pages[ctx.page]
-    if page then return page end
-    core.log(
-        "warning",
-        "[sbz_ui] Unknown page '" .. tostring(ctx.page) .. "', falling back to '" .. sbz_ui.default .. "'"
-    )
-    page = sbz_ui.pages[sbz_ui.default]
-    if page then
-        ctx.page = sbz_ui.default
-        return page
-    end
-    core.log("error", "[sbz_ui] Default page '" .. sbz_ui.default .. "' is not registered")
-end
-
----Left column: the page body fills what the main inventory and the tab strip leave.
----@param player PlayerRef
----@param ctx PlayerUIState
----@param style PerPlayerStyle
----@param body table Page widget
----@param options { draw_inventory: boolean? }
----@return table widget
-local function page_column(player, ctx, style, body, options)
-    local with_inventory = options.draw_inventory ~= false
-    body.expand = true
-
-    local dock = gui.VBox { spacing = metrics.gap }
-    if with_inventory then
-        local inventory = sbz_ui.main_inventory(player)
-        inventory.align_h = "left"
-        dock[#dock + 1] = inventory
-    end
-    if not style.is_lite_mode then dock[#dock + 1] = tab_buttons(player, ctx, style) end
-
-    return gui.VBox {
-        spacing = metrics.gap,
-        min_w = metrics.page_w,
-        body,
-        #dock > 0 and dock or gui.Nil {},
-    }
-end
-
----Right column: categories on top, then the item grid with its status row, and the search
----controls (plus the tab strip in lite mode) at the bottom.
----@param player PlayerRef
----@param ctx PlayerUIState
----@param style PerPlayerStyle
----@return table widget
-local function browser_column(player, ctx, style)
-    local grid = item_grid(ctx, style)
-    grid.expand = true
-    local browse = gui.VBox {
-        spacing = metrics.btn_gap,
-        expand = true,
-        status_row(ctx, style),
-        grid,
-    }
-
-    local controls = search_controls(player, ctx, style)
-    controls.align_h = "center"
-
-    return gui.VBox {
-        spacing = metrics.btn_gap,
-        categories(player, ctx, style),
-        -- Rows below the category panel line up with the item grid, which is
-        -- narrower than the panel by the panel's padding
-        gui.VBox {
-            spacing = metrics.gap,
-            expand = true,
-            align_h = "center",
-            browse,
-            controls,
-        },
-    }
-end
-
----One Flow form for the whole inventory: the registered page's body on the
----left, the item browser on the right, and the tab buttons along the bottom.
----flow.make_gui runs the builder function again on every redraw; the context
----table (`PlayerUIState` here) is passed in and kept between redraws.
----@type flow.Form
-sbz_ui.form = flow.make_gui(function(player, flow_ctx)
-    local state = flow_ctx --[[@as PlayerUIState]]
-    local style = sbz_ui.get_style(player)
-    local page = resolve_page(state)
-    if not page then return gui.Nil {} end
-    local body, options = page.build(player, state, style)
-
-    local left = page_column(player, state, style, body, options or {})
-    -- Overlaid, so showing or hiding it never shifts the page
-    if state.notice then left = gui.Stack { left, sbz_ui.notice_banner(player, state.notice, metrics.page_w) } end
-
-    return gui.HBox {
-        spacing = metrics.column_gap,
-        left,
-        browser_column(player, state, style),
-    }
-end)

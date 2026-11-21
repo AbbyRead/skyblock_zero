@@ -102,6 +102,41 @@ function sbz_ui.icon_slot(player, def)
     return gui.Stack(stack)
 end
 
+-- Shared single-slot detached inventory: anything placed into it is deleted
+-- immediately and a sound plays, giving the "trash slot" UI its function.
+local trash = core.create_detached_inventory("trash", {
+    on_put = function(inv, listname, index, _, player)
+        inv:set_stack(listname, index, ItemStack(""))
+        if not player then return end
+        core.sound_play({ name = "trash_remix" }, { to_player = player:get_player_name(), gain = 0.5 }, true)
+    end,
+})
+trash:set_size("main", 1)
+
+function sbz_ui.trash_slot(player)
+    return gui.VBox {
+        spacing = 0.1,
+        padding = 0,
+        align_h = "start",
+        align_v = "end",
+
+        gui.Label {
+            label = S("Trash"),
+            align_h = "start",
+        },
+        sbz_ui.list(player, {
+            inventory_location = "detached:trash",
+            list_name = "main",
+            w = 1,
+            h = 1,
+            tooltip = S("Drop an item stack here to destroy it completely."),
+            bgimg = sbz_ui.get_slot_icon_texture(player, "ui_trash_slot_icon.png"),
+            align_h = "start",
+            align_v = "center",
+        }),
+    }
+end
+
 --------------------------------------------------------------------------------
 -- Textures & Backdrops
 --------------------------------------------------------------------------------
@@ -246,18 +281,3 @@ function sbz_ui.grid(widgets, cols, cell_size, opts)
         end,
     }
 end
-
---------------------------------------------------------------------------------
--- Background Detached Inventory Setup
---------------------------------------------------------------------------------
-
--- Shared single-slot detached inventory: anything placed into it is deleted
--- immediately and a sound plays, giving the "trash slot" UI its function.
-local trash = core.create_detached_inventory("trash", {
-    on_put = function(inv, listname, index, _, player)
-        inv:set_stack(listname, index, ItemStack(""))
-        if not player then return end
-        core.sound_play({ name = "trash_remix" }, { to_player = player:get_player_name(), gain = 0.5 }, true)
-    end,
-})
-trash:set_size("main", 1)

@@ -198,7 +198,7 @@ local last_selected = {}
 ---Flow form of the Player Settings screen
 ---@type flow.Form
 sbz_ui.settings_form = flow.make_gui(function(player, ctx)
-    local min = sbz_ui.get_inventory_size(sbz_ui.get_style(player))
+    local min = sbz_ui.window_min_size(sbz_ui.get_style(player))
     local pal = sbz_ui.get_theme(player).palette or sbz_ui.default_palette
     local selected = sbz_ui.settings_screens[1]
     for _, screen in ipairs(sbz_ui.settings_screens) do

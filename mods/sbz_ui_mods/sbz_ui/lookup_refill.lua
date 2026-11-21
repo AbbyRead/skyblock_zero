@@ -1,3 +1,6 @@
+local S = core.get_translator("sbz_ui")
+local gui = flow.widgets
+
 ---@type table<string, boolean>|nil
 local ui_items_set
 
@@ -69,6 +72,33 @@ local function create_refill_inv(player)
         end,
     }, player_name)
     inv:set_size("main", 1)
+end
+
+function sbz_ui.build_refill_slot(player)
+    local player_name = player:get_player_name() or ""
+
+    return gui.VBox {
+        spacing = 0.1,
+        padding = 0,
+        align_h = "start",
+        align_v = "end",
+
+        gui.Label {
+            label = S("Refill"),
+            w = 1,
+            align_h = "start",
+        },
+
+        gui.List {
+            align_h = "start",
+            align_v = "end",
+            w = 1,
+            h = 1,
+            inventory_location = "detached:" .. player_name .. "_refill_slot",
+            list_name = "main",
+        },
+        gui.Spacer {},
+    }
 end
 
 core.register_on_joinplayer(function(player)

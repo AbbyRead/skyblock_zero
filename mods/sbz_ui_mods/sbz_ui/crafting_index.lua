@@ -124,8 +124,6 @@ end
 ---Populates `sbz_ui.items_by_craft_type` from `sbz_ui.crafts_for`.
 local function build_craft_type_index()
     local by_type = {}
-    ---Item name set producible by each craft type
-    ---@type table<string, table<string, boolean>>|nil
     sbz_ui.items_by_craft_type = by_type
 
     local function index_item(type_name, item_name)
@@ -263,21 +261,6 @@ local function build_usage_index()
     end
 end
 
----Remove category members that are no longer registered or listable.
-local function prune_category_items()
-    local removed = 0
-    for _, members in pairs(sbz_ui.registered_category_items) do
-        for item_name in pairs(members) do
-            local def = core.registered_items[item_name]
-            if not def or not sbz_ui.is_itemdef_listable(def) then
-                removed = removed + 1
-                members[item_name] = nil
-            end
-        end
-    end
-    if removed > 0 then core.log("info", "[sbz_ui] Removed " .. removed .. " items from the categories.") end
-end
-
 -- Deferred with core.after rather than core.register_on_mods_loaded so that
 -- recipes registered by other mods' own on_mods_loaded callbacks are already in.
 core.after(INIT_DELAY_SECONDS, function()
@@ -297,9 +280,6 @@ core.after(INIT_DELAY_SECONDS, function()
     internal.initialized = true
     internal.sort_all_craft_arrays()
     build_craft_type_index()
-
-    prune_category_items()
-    sbz_ui.build_category_sorted_lists()
 
     for _, callback in ipairs(sbz_ui.initialized_callbacks) do
         callback()

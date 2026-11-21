@@ -1,24 +1,11 @@
--- Recipe store: shared constants, canonical tagging, register_craft, getters,
--- and the core.register_craft hook that accepts `canonical = true`.
-local GROUP_PREFIX = "group:"
+-- Recipe store: canonical tagging, register_craft, getters, and the
+-- core.register_craft hook that accepts `canonical = true`.
 local SHAPELESS_CRAFT_WIDTH = 0
-local DEFAULT_GRID_SIZE = 3
-local MATCH_ALL_AMOUNT = -1
 
 -- Private state shared between the crafting_* files; not public API.
 ---@type sbz_ui.CraftingInternal
 sbz_ui._crafting = { initialized = false }
 local internal = sbz_ui._crafting
-
--- Shared with craft_page.lua and craftguide_page.lua.
-sbz_ui.CRAFT_GRID_WIDTH = DEFAULT_GRID_SIZE -- Size of the player's "craft" list
-sbz_ui.CRAFT_GRID_HEIGHT = DEFAULT_GRID_SIZE
-sbz_ui.GROUP_PREFIX = GROUP_PREFIX -- Prefix of group ingredient specs, e.g. "group:wood"
-sbz_ui.MATCH_ALL_AMOUNT = MATCH_ALL_AMOUNT -- `amount` meaning "as many as possible"
--- Upper bound for give/craft amounts. No API exposes the engine default (99 per
--- the API docs), so read the same setting; the 256 fallback is SBZ's own value.
--- Per-item limits use ItemStack:get_stack_max() instead.
-sbz_ui.DEFAULT_STACK_MAX = tonumber(core.settings:get("default_stack_max")) or 256
 
 ---Recipes producing/consuming each item name
 ---@type { recipe: table<string, UiCraftRecipe[]>, usage: table<string, UiCraftRecipe[]> }

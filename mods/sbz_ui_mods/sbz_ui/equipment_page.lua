@@ -1,9 +1,27 @@
 local S = core.get_translator("sbz_ui")
 local gui = flow.widgets
 
--- Equipment pages. The logic lives in equipment.lua, which loads first and
+-- Equipment pages. The logic lives in equipment/*.lua, which loads first and
 -- shares its helpers through `sbz_ui.equipment`.
 local eq = sbz_ui.equipment
+
+-- The logic reports changes; this layer owns the page names and decides what to redraw.
+eq.register_on_changed(function(player, emptied_slot)
+    local ctx = sbz_ui.get_context(player)
+    if emptied_slot == eq.ALL_SLOTS then
+        if ctx.page == "equipment" or ctx.page:find("^storinator%d$") then sbz_ui.set_page(player, "equipment") end
+    elseif emptied_slot and ctx.page == "storinator" .. emptied_slot then
+        -- The storage item that page showed is gone
+        sbz_ui.set_page(player, "equipment")
+    elseif ctx.page == "equipment" then
+        sbz_ui.refresh(player)
+    end
+end)
+
+eq.register_on_take_refused(function(player, text)
+    sbz_ui.show_error(player, text)
+    sbz_ui.refresh(player)
+end)
 
 ---@param player PlayerRef
 ---@param ctx PlayerUIState
