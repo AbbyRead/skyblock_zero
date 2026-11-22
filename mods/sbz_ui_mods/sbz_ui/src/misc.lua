@@ -43,7 +43,7 @@ sbz_ui.register_button("misc_set_day", {
         core.chat_send_player(player_name, S("Time of day set to 6am"))
     end,
     condition = function(player)
-        return core.check_player_privs(player, { settime = true })
+        return (core.check_player_privs(player, { settime = true }))
     end,
 })
 
@@ -58,7 +58,7 @@ sbz_ui.register_button("misc_set_night", {
         core.chat_send_player(player_name, S("Time of day set to 9pm"))
     end,
     condition = function(player)
-        return core.check_player_privs(player, { settime = true })
+        return (core.check_player_privs(player, { settime = true }))
     end,
 })
 
