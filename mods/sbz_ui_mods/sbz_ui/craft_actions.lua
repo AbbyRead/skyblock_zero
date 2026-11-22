@@ -193,7 +193,6 @@ function craft_actions.rotate_clockwise(player)
     end
 
     player_inv:set_list("craft", rotated)
-    sbz_ui.play_click(player:get_player_name())
 end
 
 function craft_actions.clear(player)
@@ -210,7 +209,6 @@ function craft_actions.clear(player)
     end
 
     player_inv:set_list("craft", craft_list)
-    sbz_ui.play_click(player:get_player_name())
 end
 
 craft_actions.patterns = craft_patterns

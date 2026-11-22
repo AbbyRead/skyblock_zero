@@ -40,6 +40,12 @@ local function format_coords(pos)
     return string.format("(%2d, %2d, %2d)", pos.x, pos.y, pos.z)
 end
 
+---@param i integer Waypoint slot index
+---@return string
+local function default_name(i)
+    return S("Waypoint @1", i)
+end
+
 ---@param player PlayerRef
 ---@param waypoints WaypointsData
 local function set_waypoint_data(player, waypoints)
@@ -83,7 +89,7 @@ local function refresh_hud(player, waypoints, i)
         name = format_coords(pos)
         if waypoint.name then name = name .. ", " .. waypoint.name end
     else
-        name = waypoint.name or S("Waypoint @1", i)
+        name = waypoint.name or default_name(i)
     end
 
     ---@type HUDDef.waypoint
@@ -136,6 +142,7 @@ sbz_ui.waypoints = {
     SLOT_COUNT = SLOT_COUNT,
     hud_colors = hud_colors,
     format_coords = format_coords,
+    default_name = default_name,
     get_data = get_waypoint_data,
     update_slot = update_slot,
     set_display_pos = set_display_pos,

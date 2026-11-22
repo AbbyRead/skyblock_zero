@@ -152,3 +152,80 @@ Hooks, all optional and run through `pcall` so one bad item cannot break the slo
 The logic lives in `equipment/` (registry and hooks, storage and persistence, inventory callbacks, items) and the Flow pages in `equipment_page.lua`. `sbz_ui.equipment` holds helpers shared between those files; it is internal and may change.
 
 `sbz_ui.collect_equipment(player)` removes every worn item and returns the stacks, each with its contents packed into its meta. Use it for death handling. By default worn gear is kept on death; set `sbz_ui_drop_equipment_on_death` to drop it.
+
+## Themes
+
+A theme sets the look of every inventory and settings window: button images, background, slot colors and text colors. Players pick one in Player Settings, under Themes; the choice is stored in the player meta keys `theme_name` (the theme id) and `theme_config_<id>` (that theme's settings, serialized). A player whose theme is not registered gets `sbz_ui.default_theme` (`"space"`). Field lists of everything below are in `lua_ls/themes.d.lua` (`ThemeDef`, `ThemeSettingDef`, `ThemeConfig`).
+
+Register a theme with `sbz_ui.register_theme(id, def)` while your mod loads, from a mod that depends on `sbz_ui`. `id` must match `[%w_]+` and must stay the same for good, because it is saved in player data. It returns `false` and logs a warning if the id is taken, and raises an error for a malformed `id` or `def`. A flawed `def` is not fatal: `sbz_ui.validate_theme(def)` lists the schema problems, and they are logged as warnings. Themes show up in the Themes list in registration order (`sbz_ui.theme_order`).
+
+```lua
+sbz_ui.register_theme("mytheme", {
+    name = S("My Theme"),                 -- required, shown on the list button
+    description = S("Warm and dark."),    -- required, shown under the list
+    settings = {                          -- optional, see Settings
+        HUE = { type = "int", default = 0, min = -180, max = 180,
+                description = S("Hue Offset (in Degrees)"), role = "hue", widget = "slider" },
+        FONT = { type = "bool", default = false, description = S("Force mono font"),
+                 when_true = ";font=mono", when_false = "", role = "mono_font" },
+    },
+    button = {
+        shared = "bgimg_middle=10;padding=-7,-7@@FONT",
+        states = {
+            normal = ";bgimg=mytheme_button.png^[hsl:@@HUE",
+            hovered = ";bgimg=mytheme_button_hover.png^[hsl:@@HUE",
+        },
+    },
+    background = { image = "mytheme_bg.png^[hsl:@@HUE:0:5", middle = 16 },
+    background_color = "#00000050",
+    list_colors = { "#11111169", "#5A5A5A", "#242430", "#030d19", "#ede5ff" },
+    colors = {
+        text = "#ede5ff", button_text = "#fcf8ff", box = "#181721",
+        highlight_bg = "#382E4A", highlight_fg = "#d6c8ff", title = "#BC4A9B", mono = "#5DAF8D",
+    },
+    box_border = { color = "#403353", width = -2 },
+    slot_icon_color = "#c8bfe7",
+    hypertext_tags = { global = "text", big = "title", bigger = "title", mono = "mono" },
+})
+```
+
+Only `name` and `description` are required. The built-in themes in `themes/builtin.lua` are complete examples.
+
+### What a theme defines
+
+- `colors`: named colors. A value is a colorspec or `function(config)` returning one; the function gets the raw config (bool settings stay booleans). sbz_ui reads `text`, `button_text`, `box`, `field_bg`, `field_border` (optional, used by `sbz_ui.themed_field`), `highlight_bg`, `highlight_fg`, `title` and `mono`. Other keys are free for your own use and come back through `sbz_ui.get_theme_color`. Missing keys just skip that styling.
+- `list_colors`: the `listcolors[]` values: 2, 3 or 5 entries (slot background, slot hover, slot border, tooltip background, tooltip text).
+- `list_bg`: texture(s) drawn behind every inventory slot, a string or a list in slot order (it loops; `false` skips a slot). `list_bg_hotbar` replaces it for the main inventory slots on the hotbar. The engine draws the slot color over the texture, so `list_colors[1]` must be translucent or the texture is hidden (a warning is logged once).
+- `button`: `shared` is a `style_type[]` fragment applied to every state; each entry of `states` is appended to it for that state (`normal`, `hovered`, `focused`, `pressed`) and applied to `button` and `button_exit`. `image_states` does the same for `image_button` and `item_image_button` and falls back to `states`.
+- `background`: `image` and `middle` (a number or a table of `background9[]` middle values), drawn over the whole formspec. `background_color` is the `bgcolor[]` color.
+- `box_border`: border of `box[]` elements; a negative `width` is in pixels. It only applies when `colors.box` is set.
+- `slot_icon_color`: tint for the icons drawn over empty slots. Leave it out to keep the textures as they are.
+- `hypertext_tags`: maps the `global`, `big`, `bigger` and `mono` hypertext tags to keys of `colors`. Every key must exist in `colors`.
+- `custom_formspec`: a raw formspec fragment added last, so it can override anything above. `@@KEY` placeholders work in it.
+- `palette`: optional. Player Settings reads `neutral_green` from it to highlight selected buttons; without it `sbz_ui.default_palette` is used.
+
+All colors except `palette` are shifted by the theme's hue setting, if it has one (below). Textures are not: put `^[hsl:@@HUE` in the texture strings that should follow it.
+
+### Settings
+
+`settings` maps a name to a definition and gives the player options on the Themes screen, which builds its widgets from it. Names match `[%w_]+` and cannot be `raw`, `colors` or `protocol_version`. Each definition needs `type` (`"bool"`, `"int"`, `"float"` or `"string"`), `default` and `description`. Values are checked on every read; an invalid or missing saved value falls back to `default`.
+
+- `int` and `float` take `min` and `max`, and `widget = "slider"` (needs both) or `"field"`. `string` takes `max_length` (default `sbz_ui.DEFAULT_STRING_MAX_LENGTH`, 64) and does not allow control characters. `bool` is always a checkbox.
+- `role = "hue"` (int or float): the value is the number of degrees all of the theme's colors are rotated by. `role = "mono_font"` (bool, needs `when_true`): when true, that font fragment is applied to every text element and hypertext. Each role can be used once per theme. (Older themes with settings named `HUE` or `FONT` and no `role` still work but log a warning.)
+- `@@NAME` in `button.shared`, `button.states`, `button.image_states`, `background.image` and `custom_formspec` is replaced by the setting's value: numbers as they are, strings formspec-escaped, a bool with `when_true` by that fragment when true and by `when_false` (empty if unset) when false. A bool without `when_true` is written as `true` or `false`. A placeholder without a setting is left as written and logged once.
+
+### Textures
+
+Texture names in a theme must come from some loaded mod's `textures/` folder, not necessarily yours. Once all mods have loaded, the log lists the ones nobody provides (`sbz_ui.find_missing_theme_textures(def)` returns them as a sorted list). `blank.png`, `unknown_item.png` and `unknown_node.png` count as present.
+
+### Reading a player's theme
+
+- `sbz_ui.get_theme(player)` and `sbz_ui.get_theme_id(player)`: the theme in use and its id. `sbz_ui.theme_data[id]` and `sbz_ui.theme_order` are the registry.
+- `sbz_ui.get_theme_colors(player)`: the resolved colors (hue applied, functions called) as a private copy. `sbz_ui.get_theme_color(player, key)` returns one without copying. Use these to match your own UI to the player's theme.
+- `sbz_ui.get_theme_list_colors(player)` and `sbz_ui.get_theme_box_border(player)`: the resolved `list_colors` and `box_border`.
+- `sbz_ui.get_theme_config(player, raw_config)`: the player's setting values, validated. With `raw_config` true you get just the values; otherwise bool settings are already their fragments and `colors`, `raw` and `protocol_version` are added.
+- `sbz_ui.get_hypertext_prepend(player)`: the theme's tags for a standalone `hypertext[]`, which does not inherit the formspec prepend.
+- `sbz_ui.get_slot_icon_texture(player, texture)`: `texture` tinted with `slot_icon_color`.
+- `sbz_ui.prepend_from_theme(theme, config)` builds the `formspec_prepend[]` string for any theme and config.
+
+Results are cached per player and notice changes to the stored name and config on their own. If you change a registered theme table in place, call `sbz_ui.invalidate_theme_cache(player)` for the players concerned, then `sbz_ui.update_theme(player)` to send the new prepend and `sbz_ui.refresh(player)` to rebuild their inventory window, which bakes in some theme values when it is built.

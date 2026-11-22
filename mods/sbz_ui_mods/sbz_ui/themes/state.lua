@@ -2,12 +2,8 @@
 -- prepend on join. Resolving is in themes/resolve.lua.
 
 local resolve = sbz_ui.theme_resolve
-local parse_config = resolve.parse_config
-local expand_config = resolve.expand_config
-local resolve_colors = resolve.resolve_colors
-local resolve_list_colors = resolve.resolve_list_colors
-local resolve_box_border = resolve.resolve_box_border
-local resolve_slot_icon_color = resolve.resolve_slot_icon_color
+local build_snapshot = resolve.build_snapshot
+local config_from_saved = resolve.config_from_saved
 local substitute = resolve.substitute
 local build_hypertext_prepend = resolve.build_hypertext_prepend
 
@@ -70,20 +66,7 @@ local function snapshot(player)
         return snap
     end
 
-    local raw = parse_config(theme, config_raw)
-    local config = expand_config(theme, raw, protocol_version(player))
-    snap = {
-        theme = theme,
-        id = id,
-        name_raw = name_raw,
-        config_raw = config_raw,
-        raw = raw,
-        config = config,
-        colors = resolve_colors(theme, raw),
-        list_colors = resolve_list_colors(theme, raw),
-        box_border = resolve_box_border(theme, raw),
-        slot_icon_color = resolve_slot_icon_color(theme, raw) or false,
-    }
+    snap = build_snapshot(theme, id, name_raw, config_raw, protocol_version(player))
     snapshots[player_name] = snap
     return snap
 end
@@ -154,7 +137,7 @@ function sbz_ui.get_theme_background(player)
         if candidate and candidate.background then
             -- Substitute with the config of the theme the image belongs to
             local saved = player:get_meta():get_string("theme_config_" .. id)
-            local config = expand_config(candidate, parse_config(candidate, saved), protocol_version(player))
+            local config = config_from_saved(candidate, saved, protocol_version(player))
 
             return substitute(candidate.background.image, config, candidate)
         end

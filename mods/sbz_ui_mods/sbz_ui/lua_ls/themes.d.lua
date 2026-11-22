@@ -107,7 +107,7 @@
 ---@field box_border ThemeBoxBorder|nil
 ---@field hypertext_tags ThemeHypertextTags|nil
 ---@field custom_formspec string|nil Raw formspec fragment appended to this theme's prepend
----@field palette Palette|nil Reference palette exposed for other mods/UI; unused by the theme engine itself
+---@field palette Palette|nil Only `neutral_green` is read, to highlight selected buttons in Player Settings; `sbz_ui.default_palette` when nil
 
 ---Player-specific, merged theme settings; keys match the owning theme's `settings` table.
 ---A few extra fields are injected when read with raw_config=false (see get_theme_config).
@@ -139,12 +139,8 @@
 
 ---Helpers shared by `themes/resolve.lua` and `themes/state.lua`; not public API and free to change.
 ---@class ThemeResolveInternals
----@field parse_config fun(theme: ThemeDef, saved: string): ThemeConfig Keep only valid values of the theme's own settings
----@field expand_config fun(theme: ThemeDef, raw: ThemeConfig, protocol_version: integer): ThemeConfig Full form `get_theme_config` returns
----@field resolve_colors fun(theme: ThemeDef, config: ThemeConfig): table<string, ColorString>
----@field resolve_list_colors fun(theme: ThemeDef, config: ThemeConfig): string[]
----@field resolve_box_border fun(theme: ThemeDef, config: ThemeConfig): { width: number, color: string }|nil
----@field resolve_slot_icon_color fun(theme: ThemeDef, config: ThemeConfig): string|nil
+---@field build_snapshot fun(theme: ThemeDef, id: string, name_raw: string, config_raw: string, protocol_version: integer): ThemeSnapshot Resolve everything a player's theme state holds from the stored strings
+---@field config_from_saved fun(theme: ThemeDef, saved: string, protocol_version: integer): ThemeConfig Full config of a theme the player may not be using
 ---@field substitute fun(text: string, variables: table, theme: ThemeDef): string Replace `@@KEY` placeholders
 ---@field build_hypertext_prepend fun(theme: ThemeDef, config: ThemeConfig): string
 

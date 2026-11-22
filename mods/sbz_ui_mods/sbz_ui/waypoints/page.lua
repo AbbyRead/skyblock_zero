@@ -111,7 +111,7 @@ end
 local function waypoint_row(player, style, i, waypoint, is_editing, display_pos)
     local size = style.btn_size
     local hud_color = model.hud_colors[waypoint.color or 1]
-    local display_name = waypoint.name or S("Waypoint @1", i)
+    local display_name = waypoint.name or model.default_name(i)
     local can_teleport = core.get_player_privs(player:get_player_name()).teleport
 
     local rename_field = "rename_box_" .. i
@@ -224,8 +224,7 @@ sbz_ui.register_page("waypoints", {
     end,
 })
 
--- Inserted first, like the model's callback, so the state exists before any other join callback can build the page.
-table.insert(core.registered_on_joinplayers, 1, function(player)
+core.register_on_joinplayer(function(player)
     editing[player:get_player_name()] = {}
 end)
 

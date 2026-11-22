@@ -25,6 +25,7 @@
 ---@field SLOT_COUNT integer Waypoint slots per player
 ---@field hud_colors sbz_ui.WaypointColor[] A waypoint stores a 1-based index into this list
 ---@field format_coords fun(pos: vector): string
+---@field default_name fun(i: integer): string Label of a slot without a player-chosen name; shared by the HUD element and the page row
 ---@field get_data fun(player: PlayerRef): WaypointsData Read from the `ui_waypoints` meta key
 ---@field update_slot fun(player: PlayerRef, i: integer, change: fun(waypoint: WaypointDef)) Apply `change` to slot `i` (created if missing), save, and replace its HUD element
 ---@field set_display_pos fun(player: PlayerRef, enabled: boolean|nil) Save the coordinates setting and replace every HUD element

@@ -62,7 +62,11 @@ local function crafting_zone(player, style)
                 texture_name = "pattern_rotate.png",
                 on_event = sbz_ui.clicking(function(p)
                     local error_text = craft_actions.rotate_clockwise(p)
-                    if error_text then sbz_ui.show_error(p, error_text) end
+                    if not error_text then return end
+
+                    sbz_ui.show_error(p, error_text)
+                    -- show_error only stores the notice; the banner needs a redraw
+                    return true
                 end),
             }
         )

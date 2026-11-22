@@ -412,15 +412,43 @@ local function build_hypertext_prepend(theme, config)
     return result
 end
 
+---Resolve everything a player's theme state holds from the stored strings.
+---@param theme ThemeDef
+---@param id string
+---@param name_raw string
+---@param config_raw string
+---@param protocol_version integer
+---@return ThemeSnapshot
+local function build_snapshot(theme, id, name_raw, config_raw, protocol_version)
+    local raw = parse_config(theme, config_raw)
+    return {
+        theme = theme,
+        id = id,
+        name_raw = name_raw,
+        config_raw = config_raw,
+        raw = raw,
+        config = expand_config(theme, raw, protocol_version),
+        colors = resolve_colors(theme, raw),
+        list_colors = resolve_list_colors(theme, raw),
+        box_border = resolve_box_border(theme, raw),
+        slot_icon_color = resolve_slot_icon_color(theme, raw) or false,
+    }
+end
+
+-- Full config of a theme the player may not be using, from its saved string.
+---@param theme ThemeDef
+---@param saved string
+---@param protocol_version integer
+---@return ThemeConfig
+local function config_from_saved(theme, saved, protocol_version)
+    return expand_config(theme, parse_config(theme, saved), protocol_version)
+end
+
 -- Used by themes/state.lua
 ---@type ThemeResolveInternals
 sbz_ui.theme_resolve = {
-    parse_config = parse_config,
-    expand_config = expand_config,
-    resolve_colors = resolve_colors,
-    resolve_list_colors = resolve_list_colors,
-    resolve_box_border = resolve_box_border,
-    resolve_slot_icon_color = resolve_slot_icon_color,
+    build_snapshot = build_snapshot,
+    config_from_saved = config_from_saved,
     substitute = substitute,
     build_hypertext_prepend = build_hypertext_prepend,
 }
