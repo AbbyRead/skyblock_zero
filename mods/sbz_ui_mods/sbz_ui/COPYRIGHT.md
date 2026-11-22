@@ -73,6 +73,17 @@ Copies of the full license texts can be found in the game root's `docs/` directo
 
 You may find each of these inside `textures/` or a subfolder thereof.
 
+`core_icon.png` Copyright (C) AbbyRead. CC BY-SA 4.0. 
+Uses `the_core.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+
+`core_icon_hover.png` Copyright (C) AbbyRead. CC BY-SA 4.0. 
+Uses `the_core.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+Uses `teleport.svg` Copyright (C) Lorc. CC BY 3.0: https://game-icons.net/1x1/lorc/teleport.html
+
+`core_icon_pressed.png` Copyright (C) AbbyRead. CC BY-SA 4.0.
+Uses `the_core.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+Uses `teleport.svg` Copyright (C) Lorc. CC BY 3.0: https://game-icons.net/1x1/lorc/teleport.html
+
 `equipment_icon.png` Copyright (C) RealBadAngel. CC BY 4.0.
 
 `flag_wave.png` Copyright (C) 2026 AbbyRead. CC0. Hand-animated.
