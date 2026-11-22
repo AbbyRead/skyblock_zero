@@ -27,11 +27,11 @@ local files = {
     "registry", -- Register pages, buttons, craft types, callbacks
 
     -- Recipes
-    "crafting_store", -- Store recipes and canonical tags
-    "crafting_sort", -- Weight items and order recipe lists
-    "crafting_types", -- Register built-in craft types and display layouts
-    "crafting_match", -- Match and move items for the crafting pages
-    "crafting_index", -- Import engine recipes and build the usage index
+    "recipes/store", -- Store recipes and canonical tags
+    "recipes/sort", -- Weight items and order recipe lists
+    "recipes/types", -- Register built-in craft types and display layouts
+    "recipes/match", -- Match and move items for the crafting pages
+    "recipes/index", -- Import engine recipes and build the usage index
 
     -- Categories
     "categories", -- Define category registry and tagging API
@@ -56,7 +56,7 @@ local files = {
     "equipment/storage", -- Persist, pack and repair worn gear and its contents
     "equipment/inventory", -- Worn-gear inventory callbacks and engine events
     "equipment/items", -- Register the Portable Storinators and their recipes
-    "equipment_page", -- Equipment and Storinator pages
+    "equipment/page", -- Equipment and Storinator pages
     "craftguide_page", -- Recipe/usage guide page
     "waypoints/model", -- Save waypoints and show them on the HUD
     "waypoints/page", -- Waypoints page
@@ -73,5 +73,5 @@ local files = {
 }
 
 for _, file in ipairs(files) do
-    dofile(MP .. "/" .. file .. ".lua")
+    dofile(MP .. "/src/" .. file .. ".lua")
 end
