@@ -135,6 +135,8 @@ You may find each of these inside `textures/` or a subfolder thereof.
 
 `sbz_xyz.png` Copyright (C) 2026 AbbyRead. CC0.
 
+`teleport_icon.png` Copyright (C) 2026 AbbyRead. CC0.
+
 `theme_utilitarian_bg.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `toggle_middle.png` Copyright (C) 2026 AbbyRead. CC0. Hand-drawn.
