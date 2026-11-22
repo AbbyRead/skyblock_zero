@@ -96,7 +96,7 @@ For recipes you cannot edit, call `sbz_ui.tag_canonical_craft{ output = ..., rec
 
 ## Categories
 
-Categories organize the item browser. An item can be in several. The built-in set, in button order, is the list in `category_defs.lua`; a category's index is its position there unless it sets one. Creative Only and All Items are only shown in creative mode, and Uncategorized only while it has items. Hovering a category button shows its label and `description`.
+Categories organize the item browser. An item can be in several. The built-in set, in button order, is the list in `src/categories/defs.lua`; a category's index is its position there unless it sets one. Creative Only and All Items are only shown in creative mode, and Uncategorized only while it has items. Hovering a category button shows its label and `description`.
 
 ```lua
 sbz_ui.register_category("mycategory", {
@@ -126,7 +126,7 @@ A tag replaces the rules for that item, so list every category it should be in. 
 
 ### Automatic fallback
 
-Untagged items go through the ordered rules in `category_rules.lua`, which is the authoritative list; the first match wins. In short: drawer upgrades, sub-blocks, chemical formula in the description (one element symbol = Elements, several = Compounds), tubes and cables (powered tubes and pipes land in both), armor and registered equipment (Wearables), consumables (`eat` group, or a craftitem with `on_use` and no `tool_capabilities`; edible plants are also Flora), wieldable non-consumables (Tools), plants, storage (`storinator`, `drawer`, `smartshop_storage` or `bagslots` group, or "storinator" in the name), machine groups, craftitems (Parts), nodes. Use `ui_category` or a tag to override a consumable/tool guess. Weird is tag-only (non-mechanical, mysterious, high-sci-fi/fantasy items): it is never derived, so put `"weird"` in `ui_category` or a tag. At startup the log lists untagged items that look like Weird candidates (strange group or no recipe) as an audit aid.
+Untagged items go through the ordered rules in `src/categories/rules.lua`, which is the authoritative list; the first match wins. In short: drawer upgrades, sub-blocks, chemical formula in the description (one element symbol = Elements, several = Compounds), tubes and cables (powered tubes and pipes land in both), armor and registered equipment (Wearables), consumables (`eat` group, or a craftitem with `on_use` and no `tool_capabilities`; edible plants are also Flora), wieldable non-consumables (Tools), plants, storage (`storinator`, `drawer`, `smartshop_storage` or `bagslots` group, or "storinator" in the name), machine groups, craftitems (Parts), nodes. Use `ui_category` or a tag to override a consumable/tool guess. Weird is tag-only (non-mechanical, mysterious, high-sci-fi/fantasy items): it is never derived, so put `"weird"` in `ui_category` or a tag. At startup the log lists untagged items that look like Weird candidates (strange group or no recipe) as an audit aid.
 
 Items with an empty name (shaped-variant legacy nodes such as half, inner and outer stairs) are never listed, whatever tags or rules say, except in All Items, where the item ID is shown in place of the name (`sbz_ui.get_item_description(name)`). The name is the item's `short_description`, else the first line of its `description`: other mods (sbz_base) append info lines to `description`, so the whole string is never empty. A name of only whitespace or formatting/translation escapes counts as empty. All Items also ignores the `hide_groups_ifempty` setting.
 
@@ -149,9 +149,21 @@ Worn gear lives in a per-player detached inventory with four single-item slots. 
 
 Hooks, all optional and run through `pcall` so one bad item cannot break the slots: `can_equip`, `on_equip`, `on_unequip`, and `on_step` (worn, switched-on items only). Hooks receive an `EquipmentInfo` table that says why they ran: joined, left, died, respawned, toggled, or removed.
 
-The logic lives in `equipment/` (registry and hooks, storage and persistence, inventory callbacks, items) and the Flow pages in `equipment_page.lua`. `sbz_ui.equipment` holds helpers shared between those files; it is internal and may change.
+The logic lives in `src/equipment/` (registry and hooks, storage and persistence, inventory callbacks, items) and the Flow pages in `src/equipment/page.lua`. `sbz_ui.equipment` holds helpers shared between those files; it is internal and may change.
 
-`sbz_ui.collect_equipment(player)` removes every worn item and returns the stacks, each with its contents packed into its meta. Use it for death handling. By default worn gear is kept on death; set `sbz_ui_drop_equipment_on_death` to drop it.
+`sbz_ui.collect_equipment(player)` removes every worn item and returns the stacks, each with its contents packed into its meta. Use it for death handling. By default worn gear is kept on death; set `sbz_ui_drop_equipment_on_death` to drop it (see Server configuration).
+
+## Server configuration
+
+`sbz_ui.config` holds the server flags from `minetest.conf` as plain fields, read once at startup. A change to `minetest.conf` needs a restart. Treat the table as read-only. Fields and the setting each one comes from are in `lua_ls/config.d.lua`; the settings themselves are in `docs/SETTINGS.md`.
+
+- `enable_craft_organize`, `enable_craft_rotate`, `enable_craft_clear`, `enable_craft_all`: show the craft page buttons.
+- `enable_craftguide_craft`, `enable_craftguide_give`: show the craft and give buttons in the craft guide.
+- `enable_clear_inventory`: show the Clear Inventory button (creative players only).
+- `drop_equipment_on_death`: drop worn equipment where the player dies.
+- `max_item_name_length`: longest wielded item name on the HUD; 0 or less means no limit.
+
+`sbz_ui.trash_enabled` (`sbz_ui_trash`) says whether the trash slot is on for everyone. `sbz_ui.can_use_trash(player)` also allows creative players and players with the `give` privilege.
 
 ## Themes
 
@@ -189,7 +201,7 @@ sbz_ui.register_theme("mytheme", {
 })
 ```
 
-Only `name` and `description` are required. The built-in themes in `themes/builtin.lua` are complete examples.
+Only `name` and `description` are required. The built-in themes in `src/themes/builtin.lua` are complete examples.
 
 ### What a theme defines
 

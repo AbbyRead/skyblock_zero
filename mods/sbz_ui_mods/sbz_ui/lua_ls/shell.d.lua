@@ -1,6 +1,6 @@
 ---@meta shell
 
----Leaf sizes the inventory shell is built around; Flow works the window size out from them (`STYLES.full` / `STYLES.lite` in shell.lua).
+---Leaf sizes the inventory shell is built around; Flow works the window size out from them (`STYLES.full` / `STYLES.lite` in inventory/shell.lua).
 ---@class PerPlayerStyle
 ---@field is_lite_mode boolean
 ---@field pagecols integer Item grid columns

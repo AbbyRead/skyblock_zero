@@ -8,7 +8,7 @@ local HUD_BAR_MAX_ROWS = 2
 local item_names = {}
 local dlimit = 3 -- Seconds of inactivity before the text is cleared
 local hudbars_mod = core.get_modpath("hudbars")
-local max_length = tonumber(core.settings:get("sbz_ui_max_item_name_length")) or 80
+local max_length = sbz_ui.config.max_item_name_length
 
 -- (Re)creates the HUD text element for a player, positioning it above the
 -- hotbar with extra clearance if the hudbars mod adds its own bars there.

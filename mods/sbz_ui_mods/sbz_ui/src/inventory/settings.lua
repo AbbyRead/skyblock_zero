@@ -1,5 +1,3 @@
-sbz_ui.trash_enabled = core.settings:get_bool("sbz_ui_trash") ~= false
-
 local S = core.get_translator("sbz_ui")
 
 -- title/desc/values are display-only; conf_value and the keys are never translated
@@ -40,10 +38,6 @@ local settings = {
     },
 }
 
----Effective value: the player's stored choice, else the server default.
----@param player PlayerRef|string|nil Player or player name; nil gives the server default
----@param key string
----@return boolean|number|string|nil value nil only for an unknown key
 function sbz_ui.get_setting(player, key)
     local player_name = core.is_player(player) and (player --[[@as PlayerRef]]):get_player_name() or player
     assert(player_name == nil or type(player_name) == "string")
@@ -95,11 +89,6 @@ local function on_setting_changed(player_name, old, new)
     sbz_ui.refresh(player)
 end
 
----Stores a player's choice and redraws their inventory when the effective value changed.
----@param player PlayerRef
----@param key string
----@param value boolean|number|string
----@return boolean changed
 function sbz_ui.set_setting(player, key, value)
     assert(settings[key], "Unknown setting: " .. tostring(key))
     local player_name = player:get_player_name()

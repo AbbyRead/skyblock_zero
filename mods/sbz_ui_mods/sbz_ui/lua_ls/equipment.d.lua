@@ -34,7 +34,7 @@
 ---Listener for `EquipmentInternals.register_on_changed`.
 ---@alias EquipmentChangedListener fun(player: PlayerRef, emptied_slot: integer|"all"|nil)
 
----Internals shared by the files in `equipment/` and `equipment_page.lua`; not public API and free to change.
+---Internals shared by the files in `src/equipment/`; not public API and free to change.
 ---Each file adds its own part: registry (definitions, listeners), storage (slot access, persistence), inventory (toggle).
 ---@class EquipmentInternals
 ---@field SLOTS integer Equipment slots per player
@@ -69,6 +69,6 @@
 
 ---@class sbz_ui
 ---@field registered_equipment table<string, EquipmentDef> Declared equipment by item name
----@field equipment EquipmentInternals Shared by the equipment files and `equipment_page.lua`; not public API
+---@field equipment EquipmentInternals Shared by the equipment files (including `page.lua`); not public API
 ---@field register_equipment fun(name: string, def: EquipmentDef) Declares an item as equipment. With `def.item` the item is registered as a tool as well; otherwise it must already be registered elsewhere. Storage items get the `bagslots` group so other code can read their capacity.
 ---@field collect_equipment fun(player: PlayerRef): ItemStack[] Removes every worn item (running `on_unequip` with `removed`) and returns the stacks, each carrying its packed contents. For death handling and for other mods (bones, ...) that need the gear, which is invisible to code scanning the player's own inventory lists.

@@ -1,4 +1,4 @@
----@meta crafting_index
+---@meta recipes_index
 
 ---@class sbz_ui
 ---Item name set producible by each craft type; nil until the startup pipeline has run

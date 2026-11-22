@@ -84,6 +84,6 @@ local function sort_all_craft_arrays()
     end
 end
 
--- Called by crafting_index during deferred init.
+-- Called by recipes/index during deferred init.
 sbz_ui._crafting.cache_item_sort_weights = cache_item_sort_weights
 sbz_ui._crafting.sort_all_craft_arrays = sort_all_craft_arrays

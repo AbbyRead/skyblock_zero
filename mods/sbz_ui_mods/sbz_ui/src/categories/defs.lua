@@ -1,7 +1,7 @@
 local S = core.get_translator("sbz_ui")
 
 -- Order (which is also the button order), names and meanings follow the categorization rubric. Membership is decided by item tags
--- and rules (category_rules.lua), except "most" and "all", which item_filter.lua builds.
+-- and rules (categories/rules.lua), except "most" and "all", which inventory/item_filter.lua builds.
 -- `condition` decides per player whether the category button is shown at all.
 
 ---@param player PlayerRef

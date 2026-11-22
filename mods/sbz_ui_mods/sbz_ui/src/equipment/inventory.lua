@@ -50,7 +50,7 @@ local function toggle_slot(player, list)
 end
 
 -------------------------------------------------------------------------------
--- Internals shared with equipment_page.lua (not public API)
+-- Internals shared with equipment/page.lua (not public API)
 -------------------------------------------------------------------------------
 
 eq.toggle_slot = toggle_slot
@@ -142,12 +142,12 @@ core.register_on_leaveplayer(function(player)
 end)
 
 -- Death: effects are cleared and re-applied on respawn. Worn gear is kept
--- unless "sbz_ui_drop_equipment_on_death" is set, which drops it (and the
+-- unless config.drop_equipment_on_death is set, which drops it (and the
 -- storage contents) where the player died.
 core.register_on_dieplayer(function(player)
     local player_name = player:get_player_name()
     if dead[player_name] or not eq.get_inv(player) then return end
-    if core.settings:get_bool("sbz_ui_drop_equipment_on_death", false) then
+    if sbz_ui.config.drop_equipment_on_death then
         local pos = player:get_pos()
         ---@cast player PlayerRef
         for _, stack in ipairs(sbz_ui.collect_equipment(player)) do

@@ -5,9 +5,7 @@ local GROUP_PREFIX = sbz_ui.GROUP_PREFIX
 local CRAFT_GRID_WIDTH = sbz_ui.CRAFT_GRID_WIDTH -- The grid is square, so this is also its height
 local MAX_AMOUNT = sbz_ui.DEFAULT_STACK_MAX
 local CRAFT_ALL = sbz_ui.MATCH_ALL_AMOUNT -- Understood by sbz_ui.craftguide_match_craft as "as many as possible"
--- [uip: settings.lua] whether the craft guide shows its "To craft grid" and "Give me" actions
-local enable_guide_craft = core.settings:get_bool("sbz_ui_enable_craftguide_craft", true)
-local enable_guide_give = core.settings:get_bool("sbz_ui_enable_craftguide_give", false)
+local config = sbz_ui.config
 
 ---Give-me amounts for an item: 1, 10 and a full stack, skipping any above the item's stack max.
 ---@param item_name string
@@ -432,7 +430,7 @@ local function build_body(player, ctx)
     local alternate = ctx.alternate_index
     local craft = alternates > 0 and crafts[alternate] or nil
 
-    local has_give = enable_guide_give and sbz_ui.can_give(player)
+    local has_give = config.enable_craftguide_give and sbz_ui.can_give(player)
 
     ---@type flow.Node
     local give_widget = gui.Nil {}
@@ -489,7 +487,7 @@ local function build_body(player, ctx)
     local bottom = gui.VBox { spacing = 0.1 }
 
     local actions = gui.HBox { spacing = 0.4 }
-    if enable_guide_craft and craft_type.uses_crafting_grid and display_size.width <= CRAFT_GRID_WIDTH then
+    if config.enable_craftguide_craft and craft_type.uses_crafting_grid and display_size.width <= CRAFT_GRID_WIDTH then
         local row = amount_buttons(CRAFT_AMOUNTS, craftguide_craft)
         row[#row + 1] = gui.Button {
             min_w = AMOUNT_BTN_MIN_W,

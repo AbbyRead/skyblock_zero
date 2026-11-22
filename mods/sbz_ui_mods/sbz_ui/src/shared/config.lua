@@ -1,0 +1,20 @@
+-- Server flags from minetest.conf, read once at load (a change needs a restart).
+-- Keep defaults equal to docs/SETTINGS.md (tools/settings_doc_check.py compares the keys).
+--
+-- Not here: settings a player can override. inventory/settings.lua holds their server defaults.
+
+local DEFAULT_MAX_ITEM_NAME_LENGTH = 80
+
+sbz_ui.trash_enabled = core.settings:get_bool("sbz_ui_trash") ~= false
+
+sbz_ui.config = {
+    enable_craft_organize = core.settings:get_bool("sbz_ui_enable_craft_organize", true),
+    enable_craft_rotate = core.settings:get_bool("sbz_ui_enable_craft_rotate", true),
+    enable_craft_clear = core.settings:get_bool("sbz_ui_enable_craft_clear", true),
+    enable_craft_all = core.settings:get_bool("sbz_ui_enable_craft_all", true),
+    enable_craftguide_craft = core.settings:get_bool("sbz_ui_enable_craftguide_craft", true),
+    enable_craftguide_give = core.settings:get_bool("sbz_ui_enable_craftguide_give", false),
+    enable_clear_inventory = core.settings:get_bool("sbz_ui_enable_clear_inventory", true),
+    drop_equipment_on_death = core.settings:get_bool("sbz_ui_drop_equipment_on_death", false),
+    max_item_name_length = tonumber(core.settings:get("sbz_ui_max_item_name_length")) or DEFAULT_MAX_ITEM_NAME_LENGTH,
+}

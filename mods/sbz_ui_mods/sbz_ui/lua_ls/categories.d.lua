@@ -12,7 +12,7 @@
 
 ---A registered category's own stored fields (as kept in `sbz_ui.registered_categories`).
 ---`index` is only present once `sbz_ui.set_category_index` (or `register_category`'s
----`config.index`) has been called; until then `update_category_list` uses index 0 and sorts by name.
+---`config.index`) has been called; until then the category list uses index 100 and sorts by name.
 ---@class RegisteredCategoryDef
 ---@field symbol string
 ---@field label string
@@ -36,3 +36,40 @@
 ---@field sole boolean Whether `item` is the only matching item
 
 ---@class sbz_ui
+---Category definitions, keyed by name
+---@field registered_categories table<string, RegisteredCategoryDef>
+---Item name set belonging to each category
+---@field registered_category_items table<string, table<string, boolean>>
+---Categories in display/sort order
+---@field category_list CategoryListEntry[]
+---Sorted item name list per category
+---@field category_items_sorted table<string, string[]>
+---Manual item tags (item name -> categories), applied by the categorization rules
+---@field item_tags table<string, string[]>
+---@field as_list fun(value: string|string[]|nil): string[] A string becomes a one-item list, a table is returned as is, anything else gives an empty list.
+---Rebuilds every entry in `category_items_sorted`
+---@field build_category_sorted_lists fun()
+---@field set_category_symbol fun(category_name: string, symbol: string)
+---@field set_category_label fun(category_name: string, label: string)
+---@field set_category_description fun(category_name: string, description: string)
+---@field set_category_index fun(category_name: string, index: number)
+---@field register_category fun(category_name: string, config: CategoryDef|nil)
+---@field remove_category fun(category_name: string)
+---Categories the player's category bar shows, in order.
+---@field get_visible_categories fun(player: PlayerRef): table[]
+---@field is_category_visible fun(category_name: string, player: PlayerRef): boolean
+---Tag an item with one or more categories. Safe to call before the item is registered.
+---@field tag_item fun(name: string, categories: string|string[])
+---`sbz_ui.tag_items({ ["some_mod:item"] = { "tools", "weird" } })`. A tag replaces the
+---inferred categories for that item, so list every category the item should belong to.
+---@field tag_items fun(map: table<string, string|string[]>)
+---`sbz_ui.tag_category("machines", { "some_mod:item" })` tags many items with the same category.
+---@field tag_category fun(category: string, names: string[])
+---Before categorization runs this is a tag; afterwards it adds to the category directly.
+---@field add_category_items fun(category_name: string, items: string[])
+---@field add_category_item fun(category_name: string, item: string)
+---@field remove_category_item fun(category_name: string, item: string)
+---Every category containing `item`
+---@field find_categories fun(item: string): string[]
+---Returns an arbitrary one when the item is in several categories.
+---@field find_category fun(item: string): string|nil

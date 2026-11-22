@@ -5,15 +5,27 @@ local gui = flow.widgets
 -- shares its helpers through `sbz_ui.equipment`.
 local eq = sbz_ui.equipment
 
+local EQUIPMENT_PAGE = "equipment"
+local STORAGE_PAGE_PREFIX = "storinator"
+
+-- Storage page id by slot, and the slot by page id (nil for any other page)
+local storage_page_ids = {}
+local storage_page_slots = {}
+for slot = 1, eq.SLOTS do
+    storage_page_ids[slot] = STORAGE_PAGE_PREFIX .. slot
+    storage_page_slots[storage_page_ids[slot]] = slot
+end
+
 -- The logic reports changes; this layer owns the page names and decides what to redraw.
 eq.register_on_changed(function(player, emptied_slot)
     local ctx = sbz_ui.get_context(player)
+    local open_slot = storage_page_slots[ctx.page]
     if emptied_slot == eq.ALL_SLOTS then
-        if ctx.page == "equipment" or ctx.page:find("^storinator%d$") then sbz_ui.set_page(player, "equipment") end
-    elseif emptied_slot and ctx.page == "storinator" .. emptied_slot then
+        if ctx.page == EQUIPMENT_PAGE or open_slot then sbz_ui.set_page(player, EQUIPMENT_PAGE) end
+    elseif emptied_slot and open_slot == emptied_slot then
         -- The storage item that page showed is gone
-        sbz_ui.set_page(player, "equipment")
-    elseif ctx.page == "equipment" then
+        sbz_ui.set_page(player, EQUIPMENT_PAGE)
+    elseif ctx.page == EQUIPMENT_PAGE then
         sbz_ui.refresh(player)
     end
 end)
@@ -29,7 +41,7 @@ end)
 ---@return boolean redraw
 local function open_storinator(player, ctx, i)
     if not eq.get_storage_slots(eq.get_stack(player, i)) then return false end
-    sbz_ui.change_page(player, ctx, "storinator" .. i)
+    sbz_ui.change_page(player, ctx, storage_page_ids[i])
     return true
 end
 
@@ -89,7 +101,7 @@ local function slot_column(player, location, i)
     }
 end
 
-sbz_ui.register_page("equipment", {
+sbz_ui.register_page(EQUIPMENT_PAGE, {
     build = function(player)
         local location = "detached:" .. eq.inv_name(player)
         local columns = gui.HBox { align_h = "center", spacing = 0.5, padding = 0.2 }
@@ -136,7 +148,7 @@ end
 
 -- One page per equipment slot, opened by the slot's Open button
 for slot_i = 1, eq.SLOTS do
-    sbz_ui.register_page("storinator" .. slot_i, {
+    sbz_ui.register_page(storage_page_ids[slot_i], {
         build = function(player, ctx, style)
             local stack = eq.get_stack(player, slot_i)
             local slots = eq.get_storage_slots(stack) or 0
@@ -150,7 +162,7 @@ for slot_i = 1, eq.SLOTS do
                 label = S("Close"),
                 align_h = "center",
                 on_event = sbz_ui.clicking(function(p, c)
-                    sbz_ui.change_page(p, c, "equipment")
+                    sbz_ui.change_page(p, c, EQUIPMENT_PAGE)
                     return true
                 end),
             }

@@ -1,4 +1,4 @@
--- Reads display names and listability from item definitions; shared by the recipe and browser code.
+-- Reads display names, listability and group membership from item definitions; shared by the recipe and browser code.
 
 ---Name part of an item's description: the short description, else the description's first line.
 ---Other mods append info lines to `description` (sbz_base), so the whole string is never "empty".
@@ -31,4 +31,8 @@ end
 function sbz_ui.is_itemdef_listable(def)
     return (not def.groups.not_in_creative_inventory or def.groups.not_in_creative_inventory == 0)
         and sbz_ui.has_description(def)
+end
+
+function sbz_ui.has_group(groups, name)
+    return groups ~= nil and (groups[name] or 0) ~= 0
 end

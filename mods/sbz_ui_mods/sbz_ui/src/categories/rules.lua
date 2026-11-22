@@ -7,7 +7,7 @@
 --   3. the ordered RULES below; the first one that matches wins
 -- Always derived from facts, whatever the tags say: reciped, creative_only, chemicals.
 -- "weird" is never derived: only ui_category and tags put items there.
--- Computed lists: "most" and "all" (item_filter.lua) and "uncategorized" (leftovers).
+-- Computed lists: "most" and "all" (inventory/item_filter.lua) and "uncategorized" (leftovers).
 -- Use sbz_ui.explain_categories(name) or /uicat to see why an item landed where it did.
 
 local S = core.get_translator("sbz_ui")
@@ -363,7 +363,7 @@ local function validate_categorization_references()
         end
     end
 
-    -- Check category button symbols (from category_defs.lua)
+    -- Check category button symbols (from categories/defs.lua)
     for category_name, def in pairs(sbz_ui.registered_categories) do
         local symbol = def.symbol
         if symbol and symbol:find(":") and not core.registered_items[symbol] then

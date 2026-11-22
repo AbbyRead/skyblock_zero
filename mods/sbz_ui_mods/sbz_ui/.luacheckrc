@@ -16,7 +16,7 @@ read_globals = {
     "flow", "flow_extras", "sbz_api",
 
     -- Optional dependencies (guarded by get_modpath / global_exists)
-    "doors", "fakelib", "hb", "playersettings", "stamina", "update_hudbar_positions",
+    "doors", "fakelib", "hb", "playersettings", "update_hudbar_positions",
 
     -- Engine additions to the standard library
     string = { fields = { "split", "trim" } },

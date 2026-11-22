@@ -1,4 +1,4 @@
----@meta crafting_types
+---@meta recipes_types
 
 ---A single craft type's dynamic sizing override; overrides the static
 ---`width`/`height` on `CraftTypeDef` for a particular recipe.

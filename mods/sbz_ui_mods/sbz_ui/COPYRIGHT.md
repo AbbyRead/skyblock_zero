@@ -5,7 +5,7 @@
 sbz_ui combines Skyblock Zero original code with two hard forks. Each fork is independent of its upstream and is not kept in sync with it.
 
 - Hard fork of [unified_inventory](https://github.com/minetest-mods/unified_inventory), closest to upstream commit `57e8befb2b8c8cf9d94b34682066be1167bd1ebf`. Heavily modified: converted to the Flow API, trimmed to what Skyblock Zero needs.
-- Hard fork of [unified_inventory_plus](https://github.com/mt-mods/unified_inventory_plus), forked at commit `836ebf5a172e752d5f17865874f5b04d60da3319`. Merged in as the craft-grid buttons ("Craft All", pattern organize, rotate, clear). Code derived from it in `craft_actions.lua`, `craft_page.lua` and `craftguide_page.lua` is marked with `[uip: ...]` comments.
+- Hard fork of [unified_inventory_plus](https://github.com/mt-mods/unified_inventory_plus), forked at commit `836ebf5a172e752d5f17865874f5b04d60da3319`. Merged in as the craft-grid buttons ("Craft All", pattern organize, rotate, clear). Code derived from it in `crafting/actions.lua`, `crafting/page.lua` and `crafting/guide.lua` is marked with `[uip: ...]` comments.
 
 ## Skyblock Zero Code
 

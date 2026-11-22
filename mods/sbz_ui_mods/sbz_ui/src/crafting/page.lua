@@ -6,13 +6,7 @@ local craft_actions = sbz_ui.craft_actions
 -- Configuration
 -------------------------------------------------------------------------------
 
-local enable_craft_organize = core.settings:get_bool("sbz_ui_enable_craft_organize", true)
-local enable_craft_rotate = core.settings:get_bool("sbz_ui_enable_craft_rotate", true)
-local enable_craft_clear = core.settings:get_bool("sbz_ui_enable_craft_clear", true)
-local enable_craft_all = core.settings:get_bool("sbz_ui_enable_craft_all", true)
-
--- Stamina level needed for use of the Craft All button
-local craft_all_min_saturation = tonumber(core.settings:get("sbz_ui_craft_all_min_saturation")) or 1
+local config = sbz_ui.config
 
 -- Uniform width and height of the window across pages
 local width, height = sbz_ui.CRAFT_GRID_WIDTH, sbz_ui.CRAFT_GRID_HEIGHT
@@ -53,7 +47,7 @@ local function crafting_zone(player, style)
     local button_size = 0.8
     local buttons_rotate_clear = { spacing = 0.2, padding = 0.2 }
 
-    if enable_craft_rotate then
+    if config.enable_craft_rotate then
         table.insert(
             buttons_rotate_clear,
             gui.ImageButton {
@@ -72,7 +66,7 @@ local function crafting_zone(player, style)
         )
     end
 
-    if enable_craft_clear then
+    if config.enable_craft_clear then
         table.insert(
             buttons_rotate_clear,
             gui.ImageButton {
@@ -84,7 +78,7 @@ local function crafting_zone(player, style)
         )
     end
 
-    local arrow = enable_craft_all
+    local arrow = config.enable_craft_all
             and gui.Stack {
                 gui.Image {
                     w = 1,
@@ -172,7 +166,7 @@ sbz_ui.register_page("craft", {
                 label = S("Crafting"),
             },
 
-            enable_craft_organize and pattern_toolbar(style) or nil,
+            config.enable_craft_organize and pattern_toolbar(style) or nil,
 
             gui.VBox {
                 spacing = 0.1,

@@ -1,4 +1,4 @@
----@meta crafting_store
+---@meta recipes_store
 
 ---Input item (name or group) to replacement item name pair, as in the engine's `replacements`.
 ---@alias CraftReplacement [string, string]
@@ -42,8 +42,8 @@
 ---Private state shared between the crafting_* files; not public API.
 ---@class sbz_ui.CraftingInternal
 ---@field initialized boolean True once recipes are imported and indexed
----@field cache_item_sort_weights? fun() Set by crafting_sort.lua
----@field sort_all_craft_arrays? fun() Set by crafting_sort.lua
+---@field cache_item_sort_weights? fun() Set by recipes/sort.lua
+---@field sort_all_craft_arrays? fun() Set by recipes/sort.lua
 
 ---@class sbz_ui
 ---@field get_recipe_list fun(output: string): UiCraftRecipe[]|nil

@@ -2,6 +2,7 @@
 """Cross-reference sbz_ui.* symbols against init.lua load order.
 
 Usage: dependency_xref.py MOD_DIR
+Load order comes from MOD_DIR/init.lua; the files are read from MOD_DIR/src/.
 Reports uses of a symbol in a file that loads before every file defining it.
 Does not distinguish load-time from call-time uses; read each hit.
 """
@@ -12,6 +13,7 @@ from pathlib import Path
 mod = Path(sys.argv[1])
 init = (mod / "init.lua").read_text()
 order = re.findall(r'^\s*"([\w/]+)",', init, re.M)
+src = mod / "src"
 rank = {name: i for i, name in enumerate(order)}
 
 DEF = re.compile(r"^\s*sbz_ui\.(\w+)\s*=[^=]", re.M)
@@ -20,7 +22,7 @@ USE = re.compile(r"\bsbz_ui\.(\w+)")
 
 defs, uses = {}, {}
 for name in order:
-    text = (mod / (name + ".lua")).read_text()
+    text = (src / (name + ".lua")).read_text()
     text = re.sub(r"--.*", "", text)
     for m in list(DEF.finditer(text)) + list(DEF_FN.finditer(text)):
         defs.setdefault(m.group(1), set()).add(name)
