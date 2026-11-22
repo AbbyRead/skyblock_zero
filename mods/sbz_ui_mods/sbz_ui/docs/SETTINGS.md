@@ -18,7 +18,7 @@ Set these in `minetest.conf`. Unlisted defaults are as shown.
 | `sbz_ui_enable_clear_inventory` | `true` | Show the Clear Inventory button (creative mode or `creative` privilege only) |
 | `sbz_ui_enable_craft_all` | `true` | Show "Craft All" |
 | `sbz_ui_craft_all_min_saturation` | `1` | "Craft All" refuses to run at or below this saturation (needs `stamina`) |
-| `sbz_ui_enable_craftguide_craft` | `false` | Show the craft buttons in the crafting guide |
+| `sbz_ui_enable_craftguide_craft` | `true` | Show the craft buttons in the crafting guide |
 | `sbz_ui_enable_craftguide_give` | `false` | Show the give buttons in the crafting guide |
 | `sbz_ui_drop_equipment_on_death` | `false` | Drop worn equipment, with storage contents, where the player dies |
 

@@ -6,7 +6,7 @@ local CRAFT_GRID_WIDTH = sbz_ui.CRAFT_GRID_WIDTH -- The grid is square, so this 
 local MAX_AMOUNT = sbz_ui.DEFAULT_STACK_MAX
 local CRAFT_ALL = sbz_ui.MATCH_ALL_AMOUNT -- Understood by sbz_ui.craftguide_match_craft as "as many as possible"
 -- [uip: settings.lua] whether the craft guide shows its "To craft grid" and "Give me" actions
-local enable_guide_craft = core.settings:get_bool("sbz_ui_enable_craftguide_craft", false)
+local enable_guide_craft = core.settings:get_bool("sbz_ui_enable_craftguide_craft", true)
 local enable_guide_give = core.settings:get_bool("sbz_ui_enable_craftguide_give", false)
 
 ---Give-me amounts for an item: 1, 10 and a full stack, skipping any above the item's stack max.

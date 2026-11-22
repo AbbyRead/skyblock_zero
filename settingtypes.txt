@@ -64,5 +64,5 @@ sbz_ui_only_names (HUD item name: first line only) bool true
 sbz_ui_max_item_name_length (Max HUD item name length) int 80
 sbz_ui_drop_equipment_on_death (Drop worn equipment on death) bool false
 
-sbz_ui_enable_craftguide_craft (Enable send to craft grid buttons) bool false
+sbz_ui_enable_craftguide_craft (Enable send to craft grid buttons) bool true
 sbz_ui_enable_craftguide_give (Enable give to player buttons) bool false
