@@ -36,8 +36,6 @@ local achievement_table = {
     ["sbz_resources:matter_plate"] = "qid_matter_plates",
     ["sbz_resources:retaining_circuit"] = "qid_retaining_circuits",
     ["sbz_resources:storinator"] = "qid_storinators",
-    ["sbz_resources:rock"] = "qid_get_rocks",
-    ["sbz_resources:pebbles"] = "qid_pretty_pebbles",
     ["sbz_resources:stone"] = "qid_concrete_plan",
 
     ["sbz_resources:compressed_core_dust"] = "qid_compressed_core_dust",
@@ -261,6 +259,8 @@ core.register_chatcommand("dynamic_safetynet", {
 })--]]
 
 local achievement_in_inventory_table = {
+    ["sbz_resources:rock"] = "qid_get_rocks",
+    ["sbz_resources:pebbles"] = "qid_pretty_pebbles",
     ["sbz_chem:gold_powder"] = "qid_its_fake",
     ["sbz_chem:bronze_powder"] = "qid_bronze_age",
     ["sbz_chem:water_fluid_cell"] = "qid_liquid_water",

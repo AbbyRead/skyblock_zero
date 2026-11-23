@@ -296,7 +296,7 @@ TIP: With retaining circuits, you can craft **Storinators** to permanently store
 
 Requires: qid_antimatter, qid_circuitry
 
-## Get Your Rocks On
+## Get Rocks
 ### ID: qid_get_rocks
 
 ### Text
