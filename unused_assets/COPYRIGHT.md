@@ -68,6 +68,10 @@ The following assets may be found in textures/ or a subfolder thereof.
 
 `spikes_8x8.png` Copyright (C) 2026 AbbyRead. CC0.
 
+`sun_off.png` Copyright (C) 2026 AbbyRead. CC0.
+
+`sun_on.png` Copyright (C) 2026 AbbyRead. CC0.
+
 `trash_orb.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `trash_span.png` Copyright (C) 2026 AbbyRead. CC0.
