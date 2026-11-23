@@ -12,11 +12,11 @@ Requires:
 
 ### Text
 
-You can put in pebbles to get metals, it will also crush stones into 2 gravel each, and gravel to 2 sand each.
+You can put in stone to get gravel, gravel to get pebbles, pebbles to get metals, metals to get your crusher clogged up (not an intended step). It will also convert rock to pebbles and break apart many blobs into their base components.
 
 ### Meta
 
-Requires: qid_concrete_plan, qid_antimatter, qid_charged_field
+Requires: qid_compressor
 
 ## Secret: It's fake
 ### ID: qid_its_fake
@@ -82,14 +82,17 @@ Requires: qid_crusher, qid_simple_alloy_furnace
 
 ### Text
 
-Have you ever wanted to turn your metals into blocks? Now you can!  
+Compressors squeeze base matter into a new and wonderful stubstance called... rock!
+Try putting matter blobs in stacks of 4 into the compressor while it's powered. Who knows what will happen?! You! You'll get a rock!
+
+Have you ever wanted to turn your metals into blocks? Now you can.
 Craft this wonderful compressor, insert 9 powder, or 9 ingots, and watch as it makes blocks out of them.  
 
 Blocks made from metals cannot be dug with Matter Annihilators, you must use the robotic arm or the drill instead.
 
 ### Meta
 
-Requires: qid_crusher, qid_simple_alloy_furnace
+Requires: qid_a_bigger_platform
 
 ## Advanced Batteries
 ### ID: qid_advanced_batteries

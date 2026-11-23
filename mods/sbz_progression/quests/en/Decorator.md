@@ -9,19 +9,6 @@ An island with just machines will look very boring! Use the knowledge from the D
 
 Requires:
 
-## Compressed Core Dust
-### ID: qid_compressed_core_dust
-
-### Text
-
-As you keep expanding your space station, you might wonder: "What am I going to do with all this Core Dust?". The answer to that question is to...  
-  
-Compress it! Compressed Core Dust can be used as a building material.
-
-### Meta
-
-Requires: qid_a_bigger_platform
-
 ## More Antimatter
 ### ID: qid_more_antimatter
 

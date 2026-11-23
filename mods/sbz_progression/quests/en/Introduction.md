@@ -99,6 +99,17 @@ If you are unable to place a matter blob next to the core, try sneaking while pl
 
 Requires: qid_introduction
 
+## Compression Made Easy
+### ID: qid_compressed_core_dust
+
+### Text
+
+You know those multi-colored boogers you get randomly from hitting the core? That's called **core dust**. You can splay eight of those things out in a crafting grid to then squish together into a full blob that you can build with and walk on. You can even break it apart later if you want or use it as fuel once you get a generator. Play around with it; it's fun. Remember to wash your hands.
+
+### Meta
+
+Requires: qid_introduction
+
 ## Antimatter
 ### ID: qid_antimatter
 
@@ -285,19 +296,33 @@ TIP: With retaining circuits, you can craft **Storinators** to permanently store
 
 Requires: qid_antimatter, qid_circuitry
 
+## Get Your Rocks On
+### ID: qid_get_rocks
+
+### Text
+
+Now that we have a compressor, we can make rocks. A rock requires a stack of **four matter blobs** be placed in a sufficiently powered compressor, so **having at least 4 fast or advanced matter extractors is recommended**, as you will need a lot of matter dust to make matter blobs, to make rocks. Rocks are a premium commodity. Rocks tell the world that you are IMPORTANT!
+
+Rocks will also unlock a lot of decorative nodes to spice up your base or planetoid, as well as plenty of tech. It's all up to your imagination! Imaginaaaaation! ♪
+
+### Meta
+
+Requires: qid_a_bigger_platform, qid_compressor
+
 ## Pretty Pebbles
 ### ID: qid_pretty_pebbles
 
 ### Text
 
-We're making the jump from generic matter to stone now! Here is where building a space station gets fun!  
-  
-First, before we can make Stone nodes we will need Pebbles. They are quite difficult to make, requiring **three matter blobs**, so **having at least 4 advanced matter extractors is recommended**, as you will need a lot of pebbles.  
-Pebbles will unlock a lot of decorative nodes to spice up your island, as well as plenty of tech, and if you want you can even start building your own planet. It's all up to your imagination!
+What do you think gravel is made out of? It's made from **pebbles**, that's what! Get you some **pebbles**. How about you try out that fancy crusher you got on some of those rocks I see you have over there in that storinator.
+
+Actually, I can't see into the future, I'm just hoping you have some saved up, otherwise you need to go back a step and get some more rocks for this.
+
+Pebbles are also what you'll be processing through again into mineral powders to get smeltable metals out of, so it's not just decorative fluff. It's not just for a rural driveway or something. You gotta do it!
 
 ### Meta
 
-Requires: qid_a_bigger_platform
+Requires: qid_compressor, qid_crusher, qid_get_rocks
 
 ## Concrete Plan
 ### ID: qid_concrete_plan

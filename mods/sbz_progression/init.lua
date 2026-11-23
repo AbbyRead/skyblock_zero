@@ -36,6 +36,7 @@ local achievement_table = {
     ["sbz_resources:matter_plate"] = "qid_matter_plates",
     ["sbz_resources:retaining_circuit"] = "qid_retaining_circuits",
     ["sbz_resources:storinator"] = "qid_storinators",
+    ["sbz_resources:rock"] = "qid_get_rocks",
     ["sbz_resources:pebbles"] = "qid_pretty_pebbles",
     ["sbz_resources:stone"] = "qid_concrete_plan",
 
@@ -193,14 +194,14 @@ end)
 
 -- Safety net blockers register was moved to sbz_base init.lua due to mod load order issues
 
---Enforece the disabled safetynet
+--Enforce the disabled safenet
 sbz_api.register_safety_netblocker(function(player_name, pos)
     local player_state = sbz_api.check_abyss_state(player_name)
     if player_state == "nosafenet" then return false end
     return true
 end)
 
---Allow non trapped players to be above the saftnet
+--Allow non trapped players to be above the safenet
 sbz_api.register_safety_netblocker(function(player_name, pos)
     local safetynet_low = -300
     local player_state = sbz_api.check_abyss_state(player_name)
