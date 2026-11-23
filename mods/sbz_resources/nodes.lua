@@ -32,6 +32,24 @@ do -- Matter Blob recipe scope
     sbz_sub_blocks.register(Matter_Blob)
 end
 
+do -- Matter Blob (Alt.) recipe scope
+    local Matter_Blob = "sbz_resources:matter_blob"
+    sbz_api.recipe.register_craft({
+        type = "compressing",
+        output = Matter_Blob,
+        items = { "sbz_resources:matter_dust 8" },
+    })
+end
+
+do -- Antimatter Blob (Alt.) recipe scope
+    local Antimatter_Blob = "sbz_resources:antimatter_blob"
+    sbz_api.recipe.register_craft({
+        type = "compressing",
+        output = Antimatter_Blob,
+        items = { "sbz_resources:antimatter_dust 8" },
+    })
+end
+
 core.register_alias("sbz_resources:matter_stair", "sbz_resources:matter_blob_stair")
 core.register_alias("sbz_resources:matter_slab", "sbz_resources:matter_blob_slab")
 
