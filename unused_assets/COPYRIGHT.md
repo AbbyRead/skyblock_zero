@@ -54,6 +54,8 @@ The following assets may be found in textures/ or a subfolder thereof.
 
 `lithium_pillow.png` Copyright (C) 2026 AbbyRead. CC0.
 
+`marshmallow_sludge.png` Copyright (C) 2026 AbbyRead. CC0.
+
 `messenger_bean.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `safe_body.png` Copyright (C) 2026 AbbyRead. CC0.
