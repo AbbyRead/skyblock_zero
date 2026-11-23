@@ -19,11 +19,13 @@ rank = {name: i for i, name in enumerate(order)}
 DEF = re.compile(r"^\s*sbz_ui\.(\w+)\s*=[^=]", re.M)
 DEF_FN = re.compile(r"^\s*function\s+sbz_ui\.(\w+)", re.M)
 USE = re.compile(r"\bsbz_ui\.(\w+)")
+# Comments are dropped and string literals blanked, so names in text do not count as uses.
+TOKEN = re.compile(r"--\[\[.*?\]\]|--[^\n]*|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'", re.S)
 
 defs, uses = {}, {}
 for name in order:
     text = (src / (name + ".lua")).read_text()
-    text = re.sub(r"--.*", "", text)
+    text = TOKEN.sub(lambda m: "" if m.group().startswith("--") else '""', text)
     for m in list(DEF.finditer(text)) + list(DEF_FN.finditer(text)):
         defs.setdefault(m.group(1), set()).add(name)
     for m in USE.finditer(text):

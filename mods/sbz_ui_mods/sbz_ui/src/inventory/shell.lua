@@ -173,3 +173,22 @@ sbz_ui.form = flow.make_gui(function(player, flow_ctx)
         browser_column(player, state, style),
     }
 end)
+
+--------------------------------------------------------------------------------
+-- Redraw triggers
+--------------------------------------------------------------------------------
+
+-- Lite mode, hidden groups and the like change which items the browser lists.
+sbz_ui.register_on_setting_changed(function(player)
+    local ctx = sbz_ui.get_context(player)
+    sbz_ui.apply_filter(player, ctx.form.searchbox or "")
+    sbz_ui.refresh(player)
+end)
+
+-- Runs after all mods are loaded so every item is registered for the filter.
+core.register_on_mods_loaded(function()
+    core.register_on_joinplayer(function(player)
+        sbz_ui.apply_filter(player, "")
+        sbz_ui.refresh(player)
+    end)
+end)

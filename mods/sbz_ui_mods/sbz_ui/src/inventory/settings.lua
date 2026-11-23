@@ -77,6 +77,15 @@ function sbz_ui.get_setting(player, key)
     return value
 end
 
+---@type fun(player: PlayerRef)[]
+local changed_listeners = {}
+
+---Call `listener` after the effective value of any setting changed for an online player.
+---@param listener fun(player: PlayerRef)
+function sbz_ui.register_on_setting_changed(listener)
+    changed_listeners[#changed_listeners + 1] = listener
+end
+
 ---@param player_name string
 ---@param old any
 ---@param new any
@@ -84,9 +93,9 @@ local function on_setting_changed(player_name, old, new)
     if old == new then return end
     local player = core.get_player_by_name(player_name)
     if not player then return end
-    local ctx = sbz_ui.get_context(player)
-    sbz_ui.apply_filter(player, ctx.form.searchbox or "")
-    sbz_ui.refresh(player)
+    for _, listener in ipairs(changed_listeners) do
+        listener(player)
+    end
 end
 
 function sbz_ui.set_setting(player, key, value)

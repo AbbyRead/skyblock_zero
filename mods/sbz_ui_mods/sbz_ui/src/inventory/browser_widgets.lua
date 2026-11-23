@@ -70,6 +70,7 @@ function sbz_ui.tab_buttons(player, ctx, style)
             local image = resolve_field(def.image, player)
             if enabled then
                 widgets[#widgets + 1] = gui.ImageButton {
+                    name = def.style and def.name or nil,
                     w = style.btn_size,
                     h = style.btn_size,
                     style = def.style,

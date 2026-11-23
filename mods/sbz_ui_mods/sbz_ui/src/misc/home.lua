@@ -62,7 +62,7 @@ end
 -- Gated by the "home" priv; hidden in the lite UI.
 sbz_ui.register_button("home_gui_set", {
     image = "sbz_sethome_icon.png",
-    tooltip = S("Set home position"),
+    tooltip = S("Set Home Position"),
     hide_lite = true,
     action = function(player)
         local player_name = player:get_player_name()
@@ -80,7 +80,7 @@ sbz_ui.register_button("home_gui_set", {
 
 sbz_ui.register_button("home_gui_go", {
     image = "sbz_gohome_icon.png",
-    tooltip = S("Go home"),
+    tooltip = S("Go Home"),
     hide_lite = true,
     action = function(player)
         local player_name = player:get_player_name()

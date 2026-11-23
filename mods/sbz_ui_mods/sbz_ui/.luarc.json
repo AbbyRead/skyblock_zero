@@ -12,5 +12,25 @@
         "../../fakelib",
         "../../hudbars",
         "../../sbz_base"
+    ],
+    "diagnostics.globals": [
+        "core",
+        "vector",
+        "ItemStack",
+        "dump",
+        "dump2",
+
+        "flow",
+        "flow_extras",
+        "sbz_api",
+
+        "doors",
+        "fakelib",
+        "hb",
+        "playersettings",
+        "update_hudbar_positions",
+
+        "sbz_ui",
+        "unified_inventory"
     ]
 }

@@ -35,6 +35,9 @@ local files = {
     "recipes/match", -- Match and move items for the crafting pages
     "recipes/index", -- Import engine recipes and build the usage index
 
+    -- Equipment registry (categories/rules reads it; the other equipment files load with the pages)
+    "equipment/registry", -- Register equipment items and the page layer's listeners
+
     -- Categories
     "categories/registry", -- Define category registry and tagging API
     "categories/defs", -- List built-in categories
@@ -53,7 +56,6 @@ local files = {
     -- Pages
     "crafting/actions", -- Move items around the crafting grid
     "crafting/page", -- Crafting grid page
-    "equipment/registry", -- Register equipment items and the page layer's listeners
     "equipment/storage", -- Persist, pack and repair worn gear and its contents
     "equipment/inventory", -- Worn-gear inventory callbacks and engine events
     "equipment/items", -- Register the Portable Storinators and their recipes

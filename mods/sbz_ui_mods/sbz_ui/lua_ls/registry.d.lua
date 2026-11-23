@@ -25,6 +25,7 @@
 ---@field noclip? boolean Draw outside the form.
 ---@field drawborder? boolean Draw the button border.
 ---@field pressed_texture_name? string Texture name while pressed.
+--- Inline flow style; state entries (`sel`) must cover `$focused` combinations too, or the theme's :focused style wins
 
 ---@class sbz_ui
 ---@field default string Name of the page shown to a player on join

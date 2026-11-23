@@ -94,14 +94,6 @@ function sbz_ui.set_page(player, page)
     sbz_ui.refresh(player)
 end
 
--- Runs after all mods are loaded so every item is registered for the filter.
-core.register_on_mods_loaded(function()
-    core.register_on_joinplayer(function(player)
-        sbz_ui.apply_filter(player, "")
-        sbz_ui.refresh(player)
-    end)
-end)
-
 core.register_on_leaveplayer(function(player)
     contexts[player:get_player_name()] = nil
 end)

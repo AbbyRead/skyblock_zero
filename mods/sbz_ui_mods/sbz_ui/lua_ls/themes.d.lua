@@ -67,7 +67,7 @@
 ---@field focused string|nil
 ---@field pressed string|nil
 
----@class Themeflow.Widget.ImageButton
+---@class ThemeButtonDef
 ---@field shared string Style fragment shared by every state; supports `@@KEY` substitution
 ---@field states ThemeButtonStateFragments Fragments for button/button_exit elements
 ---@field image_states ThemeButtonStateFragments|nil Fragments for image_button/item_image_button; falls back to `states`
@@ -96,7 +96,7 @@
 ---@field is_default boolean|nil Informational; `sbz_ui.default_theme` decides which theme is the fallback
 ---@field hue_shiftable boolean|nil Deprecated: use `role = "hue"` on the setting. Makes a setting named "HUE" rotate colors
 ---@field settings table<string, ThemeSettingDef>|nil
----@field button Themeflow.Widget.ImageButton|nil
+---@field button ThemeButtonDef|nil
 ---@field background ThemeBackgroundDef|nil
 ---@field background_color ThemeColorValue|nil
 ---@field list_bg string|(string|false)[]|nil Slot background texture(s) drawn behind every list, in slot order (looping; `false` skips a slot). nil = no background. Needs a translucent `list_colors[1]` (a warning is logged once otherwise)

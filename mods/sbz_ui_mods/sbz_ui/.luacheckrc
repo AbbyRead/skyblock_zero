@@ -5,8 +5,8 @@ max_line_length = false
 -- Callbacks have fixed signatures, so unused arguments are expected.
 unused_args = false
 
--- Written by this mod only.
-globals = { "sbz_ui" }
+-- Written by this mod only (init.lua); unified_inventory is a compat alias.
+globals = { "sbz_ui", "unified_inventory" }
 
 read_globals = {
     -- Engine
@@ -32,3 +32,6 @@ exclude_files = {
 files["lua_ls/**"] = {
     ignore = { "." },
 }
+
+-- Intentionally wraps the engine function.
+files["src/recipes/store.lua"] = { ignore = { "122" } }
