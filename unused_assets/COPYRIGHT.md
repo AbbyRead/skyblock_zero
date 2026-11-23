@@ -10,65 +10,75 @@
 
 ### Sound Effects and Audio
 
-`sounds/example.ogg` Copyright (C) YEAR CreatorName. LICENSE.
+The following assets may be found in sounds/ or a subfolder thereof.
+
+`example.ogg` Copyright (C) YEAR CreatorName. LICENSE.
 
 ### Images and Textures
 
-`textures/big_rough_spikes.png` Copyright (C) 2026 AbbyRead. CC0.
+The following assets may be found in textures/ or a subfolder thereof.
 
-`textures/brubble.png` Copyright (C) 2026 AbbyRead. CC0.
+`big_rough_spikes.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/brubble_span.png` Copyright (C) 2026 AbbyRead. CC0.
+`brubble.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/charble.png` Copyright (C) 2026 AbbyRead. CC0.
+`brubble_span.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/clay_flatter.png` Copyright (C) 2026 AbbyRead. CC0.
+`charble.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/corrugated_pipe_sprite_sheet.png` Copyright (C) 2026 AbbyRead. CC0.
+`clay_flatter.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/crunchy_blob.png` Copyright (C) 2026 AbbyRead. CC0.
+`corrugated_pipe_sprite_sheet.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/demon_substrate_active.png` Copyright (C) 2026 AbbyRead. CC0.
+`cosmic_waffle.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/demon_substrate_passive.png` Copyright (C) 2026 AbbyRead. CC0.
+`crunchy_blob.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/etclay.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`demon_substrate_active.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/fleshy_blob.png` Copyright (C) 2026 AbbyRead. CC0.
+`demon_substrate_passive.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/giga_jute_span.png` Copyright (C) 2026 AbbyRead. CC0.
+`etclay.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/glass_orb.png` Copyright (C) 2026 AbbyRead. CC0.
+`fleshy_blob.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/goopy_blob.png` Copyright (C) 2026 AbbyRead. CC0.
+`giga_jute_span.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/jagged_blob.png` Copyright (C) 2026 AbbyRead. CC0.
+`glass_orb.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/jute.png` Copyright (C) 2026 AbbyRead. CC0.
+`goopy_blob.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/safe_body.png` Copyright (C) 2026 AbbyRead. CC0.
+`jagged_blob.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/safe_front.png` Copyright (C) 2026 AbbyRead. CC0.
+`jute.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/sbz_spikes.png` Copyright (C) 2026 AbbyRead. CC0.
+`lithium_pillow.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/sludge.png` Copyright (C) 2026 AbbyRead. CC0.
+`messenger_bean.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/spikes_8x8.png` Copyright (C) 2026 AbbyRead. CC0.
+`safe_body.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/trash_orb.png` Copyright (C) 2026 AbbyRead. CC0.
+`safe_front.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/trash_span.png` Copyright (C) 2026 AbbyRead. CC0.
+`sbz_spikes.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/vents_side_angular.png` Copyright (C) 2026 AbbyRead. CC0.
+`sludge.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/vents_side_outward.png` Copyright (C) 2026 AbbyRead. CC0.
+`spikes_8x8.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/void_element.png` Copyright (C) 2026 AbbyRead. CC0.
+`trash_orb.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/vortex_orb.png` Copyright (C) 2026 AbbyRead. CC0.
+`trash_span.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/yalk.png` Copyright (C) 2026 AbbyRead. CC0.
+`vents_side_angular.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`textures/zaclay.png` Copyright (C) 2025 ChefZander. CC BY-SA 4.0.
+`vents_side_outward.png` Copyright (C) 2026 AbbyRead. CC0.
+
+`void_element.png` Copyright (C) 2026 AbbyRead. CC0.
+
+`vortex_orb.png` Copyright (C) 2026 AbbyRead. CC0.
+
+`yalk.png` Copyright (C) 2026 AbbyRead. CC0.
+
+`zaclay.png` Copyright (C) 2025 ChefZander. CC BY-SA 4.0.
 
