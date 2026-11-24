@@ -1,9 +1,22 @@
--- Composition root. Loads the modules in dependency order, installs the engine adapters, and
--- wires the layers together. Feature modules do not use this file as a service locator: anything
--- that crosses a layer boundary at runtime is connected below.
---
--- Layers (dependencies point down): presentation -> application -> domain -> foundation,
--- with engine integration (src/engine) installed here. See sbz_ui_architecture.dot.
+--[[
+The init.lua file of sbz_ui is the composition root where the mod comes together. It
+loads each module in dependency order, installs the engine adapters, and wires the layers
+together. Feature modules do not treat this file as a service locator. Anything that
+crosses a layer boundary at runtime is connected further down so the relationships stay
+clear and easy to follow.
+
+The sbz_ui codebase is organized into layers where dependencies point downward:
+presentation (screens, tabs, widgets, and player-facing views) -> application
+(coordinators that drive actions and screen refreshes) -> domain (core game rules and
+data for recipes, categories, equipment, and waypoints) -> foundation (shared helpers,
+layout metrics, config, and per-player session state), with engine integration
+(src/engine) installed right here. Take a look at sbz_ui_architecture.dot for the full
+map. 
+
+Just a heads-up, if you can't already tell, this init.lua has a bunch of comments erring
+on the side of verbose.  Its a big mod, and I want this to be a safe and clear jumping off
+point for newcomers.  Let me know if you have a better way of doing it.  -- Abby
+]]
 
 -- Path to this mod's own files, used by the dofile() calls below
 local MP = core.get_modpath("sbz_ui")
@@ -93,8 +106,9 @@ local files = {
     "misc/hud", -- Show wielded item name HUD
 }
 
--- Wiring that must happen right after a module loads, before the next file relies on it.
--- Each step runs once, with the module's return value.
+-- Immediate setup hooks for modules that need to activate right after loading,
+-- before the next files in the list run.  Each entry receives the table returned
+-- by its module's dofile() call via the step(module) invoke below.
 local after_load = {
     ["engine/craft_hook"] = function(craft_hook)
         craft_hook.install(sbz_ui.tag_canonical_craft)
@@ -104,6 +118,8 @@ local after_load = {
     end,
 }
 
+-- Load every module in order and keep its returned table local to init.lua
+-- so private wiring functions stay off sbz_ui and out of reach after startup.
 local modules = {}
 for _, file in ipairs(files) do
     local module = dofile(MP .. "/src/" .. file .. ".lua")
@@ -114,10 +130,17 @@ end
 
 -- Cross-layer wiring ----------------------------------------------------------------------
 
--- Application -> presentation: the controller asks the shell to redraw.
+-- Earlier files already attached their public functions to the shared `sbz_ui` table as they
+-- loaded.  Now init.lua shoves those functions into the modules that need them, so that
+-- lower layers can trigger UI updates without depending directly on the higher-level UI files.
+
+-- Application -> presentation: pass the shell's redraw function (`sbz_ui.refresh`,
+-- registered when `inventory/shell` loaded) into the controller so it can trigger redraws.
 modules["inventory/controller"].wire(sbz_ui.refresh)
 
--- The settings window returns to the inventory without knowing the shell.
+-- Settings -> presentation: pass a callback that opens the main inventory form
+-- (`sbz_ui.form`, also created by `inventory/shell`) so the settings window can return
+-- to it without importing the shell.
 modules["player_settings/window"].wire {
     show_inventory = function(player)
         sbz_ui.form:show(player, sbz_ui.get_context(player))
@@ -129,9 +152,11 @@ modules["engine/join_order"].register_first(sbz_ui.waypoints.setup_player)
 
 -- Startup ---------------------------------------------------------------------------------
 
--- Phases run in this order once the other mods' recipes are registered; initialized callbacks
--- from other mods follow. The equipment registry is filled at load time, so it is complete
--- before the category phase reads it.
+-- Once all mods have finished registering their items and recipes, run sbz_ui's own
+-- setup in strict order before letting external mods run their initialization callbacks:
+--   1. `recipes`: Gather all game recipes into a searchable index.
+--   2. `categories`: Sort items into UI tabs (depends on recipes and the equipment list
+--      that was populated while files were loading above).
 modules["bootstrap/lifecycle"].set_phases {
     { name = "recipes", run = sbz_ui.build_recipe_index },
     {

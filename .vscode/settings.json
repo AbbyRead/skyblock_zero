@@ -21,4 +21,5 @@
         "osdateparam",
         "reconstructor"
     ],
+    "reflow.preferredLineLength": 90,
 }

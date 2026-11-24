@@ -31,18 +31,18 @@ core.register_privilege("ui_full", {
 
 -- Fullbright toggle backed by fullbright.lua.
 local function can_use_fullbright(player)
-    local fullbright = skyblock_zero_fullbright
+    local fullbright = sbz_ui.fullbright
     return fullbright and fullbright.is_available(player) or false
 end
 
 local function is_fullbright_on(player)
-    local fullbright = skyblock_zero_fullbright
+    local fullbright = sbz_ui.fullbright
     return fullbright ~= nil and fullbright.is_enabled(player)
 end
 
 local function toggle_fullbright(player)
     local player_name = player:get_player_name()
-    local fullbright = skyblock_zero_fullbright
+    local fullbright = sbz_ui.fullbright
 
     if not fullbright then
         core.chat_send_player(player_name, S("Fullbright is unavailable."))

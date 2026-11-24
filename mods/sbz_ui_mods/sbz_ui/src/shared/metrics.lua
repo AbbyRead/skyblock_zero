@@ -16,21 +16,15 @@ metrics = {
     span = function(count, size, gap)
         return count * (size + gap) - gap
     end,
-    slots = function(count)
+    slots_span = function(count)
         return metrics.span(count, 1, metrics.slot_gap)
     end,
 }
 
 -- The page column is as wide as the main inventory
-metrics.page_w = metrics.slots(metrics.inv_cols)
+metrics.page_w = metrics.slots_span(metrics.inv_cols)
 
 sbz_ui.metrics = metrics
-
--- Aliases for callers written before the metrics table existed
-sbz_ui.slot_pitch = metrics.slot_size
-sbz_ui.INV_COLS = metrics.inv_cols
-sbz_ui.INV_ROWS = metrics.inv_rows
-sbz_ui.BTN_SPACING = metrics.btn_gap
 
 -- Textures used by more than one file
 

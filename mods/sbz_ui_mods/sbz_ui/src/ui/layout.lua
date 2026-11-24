@@ -48,23 +48,23 @@ local MIN_SIZE_ADJUSTMENT = {
 function sbz_ui.window_min_size(style)
     if style.is_lite_mode then
         return {
-            w = metrics.slots(metrics.inv_cols)
+            w = metrics.slots_span(metrics.inv_cols)
                 + metrics.column_gap
-                + metrics.slots(style.pagecols)
+                + metrics.slots_span(style.pagecols)
                 - MIN_SIZE_ADJUSTMENT.lite.width,
-            h = metrics.slots(style.pagerows)
-                + metrics.slots(style.tab_rows)
+            h = metrics.slots_span(style.pagerows)
+                + metrics.slots_span(style.tab_rows)
                 + metrics.gap
                 + (2 * metrics.panel_pad)
                 + MIN_SIZE_ADJUSTMENT.lite.height,
         }
     else
         return {
-            w = metrics.slots(metrics.inv_cols)
+            w = metrics.slots_span(metrics.inv_cols)
                 + metrics.column_gap
-                + metrics.slots(style.pagecols)
+                + metrics.slots_span(style.pagecols)
                 - MIN_SIZE_ADJUSTMENT.full.width,
-            h = metrics.slots(style.pagerows) + (2 * metrics.panel_pad) + MIN_SIZE_ADJUSTMENT.full.height,
+            h = metrics.slots_span(style.pagerows) + (2 * metrics.panel_pad) + MIN_SIZE_ADJUSTMENT.full.height,
         }
     end
 end

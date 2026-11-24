@@ -59,13 +59,12 @@ function sbz_ui.go_home(player)
     return false
 end
 
--- Gated by the "home" priv; hidden in the lite UI.
 sbz_ui.register_button("home_pos_set", {
     order = sbz_ui.button_order.home_pos_set,
     texture_name = "sbz_sethome_icon.png",
     tooltip = S("Set Home Position"),
-    hide_lite = true,
     on_event = function(player)
+        if not sbz_ui.can_use_home_buttons(player) then return end
         local player_name = player:get_player_name()
         sbz_ui.set_home(player, player:get_pos())
         local home = sbz_ui.home_pos[player_name]
@@ -74,21 +73,17 @@ sbz_ui.register_button("home_pos_set", {
             core.chat_send_player(player_name, S("Home position set to: @1", core.pos_to_string(home)))
         end
     end,
-    condition = function(player)
-        return select(1, core.check_player_privs(player:get_player_name(), { home = true }))
-    end,
+    condition = sbz_ui.can_use_home_buttons,
 })
 
 sbz_ui.register_button("home_pos_go", {
     order = sbz_ui.button_order.home_pos_go,
     texture_name = "sbz_gohome_icon.png",
     tooltip = S("Go Home"),
-    hide_lite = true,
     on_event = function(player)
+        if not sbz_ui.can_use_home_buttons(player) then return end
         local player_name = player:get_player_name()
         if sbz_ui.go_home(player) then core.sound_play("teleport", { to_player = player_name }) end
     end,
-    condition = function(player)
-        return select(1, core.check_player_privs(player:get_player_name(), { home = true }))
-    end,
+    condition = sbz_ui.can_use_home_buttons,
 })

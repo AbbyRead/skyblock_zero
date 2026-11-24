@@ -79,7 +79,7 @@ end
 
 function sbz_ui.can_use_trash(player)
     local name = player:get_player_name()
-    return sbz_ui.trash_enabled or core.is_creative_enabled(name) or core.get_player_privs(name).give == true
+    return sbz_ui.config.enable_trash_slot or core.is_creative_enabled(name) or core.get_player_privs(name).give == true
 end
 
 function sbz_ui.can_clear_inventory(player)
@@ -91,4 +91,13 @@ function sbz_ui.clear_inventory(player)
     player:get_inventory():set_list("main", {})
     core.chat_send_player(player_name, S("Inventory cleared!"))
     core.sound_play("trash_all_remix", { to_player = player_name, gain = 0.5 })
+end
+
+function sbz_ui.can_use_home_buttons(player)
+    if not player then return false end
+    if not sbz_ui.config.enable_home_set_go_buttons then return false end
+    if sbz_ui.config.require_creative_home_set_go then
+        return core.is_creative_enabled(player:get_player_name())
+    end
+    return true
 end

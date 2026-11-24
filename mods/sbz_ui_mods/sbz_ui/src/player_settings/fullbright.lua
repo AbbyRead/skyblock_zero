@@ -133,12 +133,11 @@ local function set_fullbright_enabled(player, enabled)
     return apply_fullbright(player, enabled == true)
 end
 
-local fullbright_api = skyblock_zero_fullbright or {}
-skyblock_zero_fullbright = fullbright_api
+sbz_ui.fullbright = {}
 
-fullbright_api.is_available = is_fullbright_available
-fullbright_api.is_enabled = is_fullbright_enabled
-fullbright_api.set_enabled = set_fullbright_enabled
+sbz_ui.fullbright.is_available = is_fullbright_available
+sbz_ui.fullbright.is_enabled = is_fullbright_enabled
+sbz_ui.fullbright.set_enabled = set_fullbright_enabled
 
 -- Reapply saved state when joining.
 core.register_on_joinplayer(function(player)

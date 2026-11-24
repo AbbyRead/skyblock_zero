@@ -160,10 +160,9 @@ The logic lives in `src/equipment/` (registry and hooks, storage and persistence
 - `enable_craft_organize`, `enable_craft_rotate`, `enable_craft_clear`, `enable_craft_all`: show the craft page buttons.
 - `enable_craftguide_craft`, `enable_craftguide_give`: show the craft and give buttons in the craft guide.
 - `enable_clear_inventory`: show the Clear Inventory button (creative players only).
+- `enable_trash_slot`: show the trash slot for you to drop item stacks into.
 - `drop_equipment_on_death`: drop worn equipment where the player dies.
 - `max_item_name_length`: longest wielded item name on the HUD; 0 or less means no limit.
-
-`sbz_ui.trash_enabled` (`sbz_ui_trash`) says whether the trash slot is on for everyone. `sbz_ui.can_use_trash(player)` also allows creative players and players with the `give` privilege.
 
 ## Themes
 
