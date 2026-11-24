@@ -20,6 +20,8 @@ Set these in `minetest.conf`. Unlisted defaults are as shown. The server reads t
 | `sbz_ui_enable_craftguide_craft` | `true` | Show the craft buttons in the crafting guide |
 | `sbz_ui_enable_craftguide_give` | `false` | Show the give buttons in the crafting guide |
 | `sbz_ui_drop_equipment_on_death` | `false` | Drop worn equipment, with storage contents, where the player dies |
+| `sbz_ui_fullbright_enabled` | `true` | Allow the Fullbright toggle (button and `/fullbright`) at all; `false` disables it for everyone |
+| `sbz_ui_fullbright_require_server_or_creative` | `true` | Only allow Fullbright in creative mode or with the `server` privilege (no effect while `sbz_ui_fullbright_enabled` is `false`) |
 
 Lite mode, hidden disabled buttons, hidden uncraftable items, and the automatically hidden groups (default `sub_block`) can also be set per player. The per-player value wins over the server value.
 
@@ -27,4 +29,5 @@ Lite mode, hidden disabled buttons, hidden uncraftable items, and the automatica
 
 - `/ui_lite [on|off]`: toggle lite mode for yourself
 - `creative`: use the creative inventory
+- `server`: use Fullbright without creative mode, if `sbz_ui_fullbright_require_server_or_creative` is enabled
 - `ui_full`: force the full layout when lite mode is the server default

@@ -16,5 +16,7 @@ sbz_ui.config = {
     enable_craftguide_give = core.settings:get_bool("sbz_ui_enable_craftguide_give", false),
     enable_clear_inventory = core.settings:get_bool("sbz_ui_enable_clear_inventory", true),
     drop_equipment_on_death = core.settings:get_bool("sbz_ui_drop_equipment_on_death", false),
+    fullbright_enabled = core.settings:get_bool("sbz_ui_fullbright_enabled", true),
+    fullbright_require_server_or_creative = core.settings:get_bool("sbz_ui_fullbright_require_server_or_creative", true),
     max_item_name_length = tonumber(core.settings:get("sbz_ui_max_item_name_length")) or DEFAULT_MAX_ITEM_NAME_LENGTH,
 }

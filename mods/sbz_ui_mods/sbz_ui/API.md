@@ -25,7 +25,7 @@ sbz_ui.register_page("mypage", {
 - Change pages with `sbz_ui.change_page` inside an `on_event` handler that returns true, or `sbz_ui.set_page` anywhere else. Wrap handlers in `sbz_ui.clicking` to play the click sound.
 - `sbz_ui.override_page(name, fields)` merges fields into a registered page.
 
-Tab buttons are registered with `sbz_ui.register_button(name, def)`. A click opens the page with the same name, unless `def.action` is set, in which case that function runs instead. `def.condition` hides the button when it returns false, and `hide_lite` hides it in lite mode unless the player has the `ui_full` privilege. `sbz_ui.override_button` works like `override_page`.
+Tab buttons are registered with `sbz_ui.register_button(name, def)`. A click opens the page with the same name, unless `def.action` is set, in which case that function runs instead. `def.image` and `def.tooltip` may be functions of the player, for buttons that show a state, and an `action` that returns true redraws the window. `def.condition` hides the button when it returns false, and `hide_lite` hides it in lite mode unless the player has the `ui_full` privilege. `sbz_ui.override_button` works like `override_page`.
 
 Player Settings tabs are registered with `sbz_ui.register_player_settings_screen(def, pos)`. Their `build` function returns the screen body. The returned widget fills the screen panel: use `expand = true` on what should take the spare room. The window follows the player's lite mode setting.
 

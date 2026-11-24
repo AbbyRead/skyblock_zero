@@ -146,6 +146,10 @@ Uses `teleport.svg` Copyright (C) Lorc. CC BY 3.0: https://game-icons.net/1x1/lo
 
 `sbz_xyz.png` Copyright (C) 2026 AbbyRead. CC0.
 
+`sun_off.png` Copyright (C) 2026 AbbyRead. CC0.
+
+`sun_on.png` Copyright (C) 2026 AbbyRead. CC0.
+
 `teleport_icon.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `theme_utilitarian_bg.png` Copyright (C) 2026 AbbyRead. CC0.

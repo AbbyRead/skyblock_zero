@@ -21,12 +21,21 @@ local function check_page(what, def, complete)
     assert(def.on_leave == nil or type(def.on_leave) == "function", what .. ": on_leave must be a function or nil")
 end
 
----Assert the fields present in a button def. `image` and `tooltip` are only required when `complete`.
+---Assert the fields present in a button def. `image` and `tooltip` (string or function) are only required when
+---`complete`.
 local function check_button(what, def, complete)
     assert(type(def) == "table", what .. ": def must be a table")
-    if complete or def.image ~= nil then assert(type(def.image) == "string", what .. ": image must be a string") end
+    if complete or def.image ~= nil then
+        assert(
+            type(def.image) == "string" or type(def.image) == "function",
+            what .. ": image must be a string or function"
+        )
+    end
     if complete or def.tooltip ~= nil then
-        assert(type(def.tooltip) == "string", what .. ": tooltip must be a string")
+        assert(
+            type(def.tooltip) == "string" or type(def.tooltip) == "function",
+            what .. ": tooltip must be a string or function"
+        )
     end
     assert(def.hide_lite == nil or type(def.hide_lite) == "boolean", what .. ": hide_lite must be a boolean or nil")
     assert(def.action == nil or type(def.action) == "function", what .. ": action must be a function or nil")

@@ -23,8 +23,7 @@ local function on_tab_click(player, ctx, def)
     if def.action then
         -- Not a page change; still counts as a transition (clears the notice)
         sbz_ui.change_page(player, ctx, ctx.page)
-        def.action(player)
-        return false
+        return def.action(player) == true
     end
     sbz_ui.change_page(player, ctx, def.name)
     return true
@@ -45,18 +44,28 @@ local function clear_inventory_button(player, style)
     }
 end
 
+---Resolve a button field that is either a value or a function of the player.
+---@param value string|fun(player: PlayerRef): string
+---@param player PlayerRef
+---@return string
+local function resolve_field(value, player)
+    if type(value) == "function" then return value(player) end
+    return value
+end
+
 function sbz_ui.tab_buttons(player, ctx, style)
     local hide_disabled = sbz_ui.get_setting(player, "hide_disabled_buttons")
     local widgets = {}
     for _, def in ipairs(sbz_ui.buttons) do
         if not (style.is_lite_mode and def.hide_lite) then
             local enabled = def.condition == nil or def.condition(player)
+            local image = resolve_field(def.image, player)
             if enabled then
                 widgets[#widgets + 1] = gui.ImageButton {
                     w = style.btn_size,
                     h = style.btn_size,
-                    texture_name = def.image,
-                    tooltip = def.tooltip,
+                    texture_name = image,
+                    tooltip = resolve_field(def.tooltip, player),
                     on_event = function(p, c)
                         return on_tab_click(p, c --[[@as PlayerUIState]], def)
                     end,
@@ -65,7 +74,7 @@ function sbz_ui.tab_buttons(player, ctx, style)
                 widgets[#widgets + 1] = gui.Image {
                     w = style.btn_size,
                     h = style.btn_size,
-                    texture_name = def.image .. "^[colorize:#808080:alpha",
+                    texture_name = image .. "^[colorize:#808080:alpha",
                 }
             end
         end

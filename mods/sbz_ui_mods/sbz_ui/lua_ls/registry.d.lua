@@ -12,10 +12,10 @@
 
 ---@class ButtonDef
 ---@field name? string
----@field image string
----@field tooltip string
+---@field image string|fun(player: PlayerRef): string
+---@field tooltip string|fun(player: PlayerRef): string
 ---@field hide_lite boolean|nil Hide this button when the lite UI variant is configured
----@field action? fun(player: PlayerRef) Runs instead of opening the page of the same name
+---@field action? fun(player: PlayerRef): boolean? Runs instead of opening the page of the same name; return true to redraw
 ---@field condition? fun(player: PlayerRef): boolean
 
 ---@class sbz_ui

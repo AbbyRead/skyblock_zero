@@ -1,3 +1,4 @@
+---@return string
 local S = core.get_translator("sbz_ui")
 
 -- Privileges
@@ -27,39 +28,48 @@ core.register_privilege("ui_full", {
 -- Tab buttons that run an action instead of opening a page.
 -- The craft, craftguide and home buttons are registered next to their pages.
 
--- Ticks of a 24000-tick day
-local TIME_DAY = 6000
-local TIME_NIGHT = 21000
-local TIME_MAX = 24000
+-- Fullbright toggle backed by fullbright.lua.
+local function can_use_fullbright(player)
+    local fullbright = skyblock_zero_fullbright
+    return fullbright and fullbright.is_available(player) or false
+end
 
-sbz_ui.register_button("misc_set_day", {
-    image = "ui_sun_icon.png",
-    tooltip = S("Set time to day"),
-    hide_lite = true,
-    action = function(player)
-        local player_name = player:get_player_name()
-        core.sound_play("ui_morning", { to_player = player_name })
-        core.set_timeofday(TIME_DAY / TIME_MAX)
-        core.chat_send_player(player_name, S("Time of day set to 6am"))
-    end,
-    condition = function(player)
-        return (core.check_player_privs(player, { settime = true }))
-    end,
-})
+local function is_fullbright_on(player)
+    local fullbright = skyblock_zero_fullbright
+    return fullbright ~= nil and fullbright.is_enabled(player)
+end
 
-sbz_ui.register_button("misc_set_night", {
-    image = "ui_moon_icon.png",
-    tooltip = S("Set time to night"),
-    hide_lite = true,
-    action = function(player)
-        local player_name = player:get_player_name()
-        core.sound_play("ui_owl", { to_player = player_name })
-        core.set_timeofday(TIME_NIGHT / TIME_MAX)
-        core.chat_send_player(player_name, S("Time of day set to 9pm"))
+local function toggle_fullbright(player)
+    local player_name = player:get_player_name()
+    local fullbright = skyblock_zero_fullbright
+
+    if not fullbright then
+        core.chat_send_player(player_name, S("Fullbright is unavailable."))
+        return false
+    end
+
+    local enabled = not fullbright.is_enabled(player)
+    local success, reason = fullbright.set_enabled(player, enabled)
+
+    if success then
+        core.chat_send_player(player_name, S("Fullbright: @1", enabled and "ON" or "OFF"))
+    else
+        core.chat_send_player(player_name, S("Fullbright unavailable: @1", tostring(reason)))
+    end
+
+    -- Redraw so the icon matches the new state
+    return true
+end
+
+sbz_ui.register_button("misc_fullbright", {
+    image = function(player)
+        return is_fullbright_on(player) and "sun_on.png" or "sun_off.png"
     end,
-    condition = function(player)
-        return (core.check_player_privs(player, { settime = true }))
+    tooltip = function(player)
+        return is_fullbright_on(player) and S("Fullbright: ON") or S("Fullbright: OFF")
     end,
+    action = toggle_fullbright,
+    condition = can_use_fullbright,
 })
 
 sbz_ui.register_button("settings", {

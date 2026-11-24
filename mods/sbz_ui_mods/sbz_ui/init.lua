@@ -66,6 +66,7 @@ local files = {
     "player_settings/window", -- Settings window and its HUD/BGM screens
     "player_settings/theme_preview", -- Render live theme preview
     "player_settings/themes_tab", -- Themes settings screen
+    "player_settings/fullbright", -- Fullbright lighting toggle
 
     -- Everything else
     "misc/home", -- Store home position and add home buttons

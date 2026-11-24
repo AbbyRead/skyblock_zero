@@ -13,7 +13,7 @@
 - Home: set a home position and teleport back to it
 - Trash slot: deletes a stack of items dropped into it
 - Lookup slot: opens the crafting guide recipes of the item dropped into it
-- Day and night buttons: universal lighting toggle
+- Fullbright button: toggles universal lighting, in full and lite layouts (creative mode or `server` privilege by default)
 - Lite mode: a compact inventory layout, also available as `/ui_lite`
 - Player Settings screen: HUD and inventory options, background music volume, and themes
 - Player UI themes, with customization and a live preview beside the theme list
