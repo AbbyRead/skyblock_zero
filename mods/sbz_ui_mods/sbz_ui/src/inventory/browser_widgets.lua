@@ -56,7 +56,15 @@ end
 function sbz_ui.tab_buttons(player, ctx, style)
     local hide_disabled = sbz_ui.get_setting(player, "hide_disabled_buttons")
     local widgets = {}
-    for _, def in ipairs(sbz_ui.buttons) do
+
+    local buttons = table.copy(sbz_ui.buttons)
+    table.sort(buttons, function(a, b)
+        if a.name == "to_core" then return false end
+        if b.name == "to_core" then return true end
+        return false
+    end)
+
+    for _, def in ipairs(buttons) do
         if not (style.is_lite_mode and def.hide_lite) then
             local enabled = def.condition == nil or def.condition(player)
             local image = resolve_field(def.image, player)
@@ -64,6 +72,9 @@ function sbz_ui.tab_buttons(player, ctx, style)
                 widgets[#widgets + 1] = gui.ImageButton {
                     w = style.btn_size,
                     h = style.btn_size,
+                    style = def.style,
+                    pressed_texture_name = def.pressed_texture_name,
+                    drawborder = def.drawborder,
                     texture_name = image,
                     tooltip = resolve_field(def.tooltip, player),
                     on_event = function(p, c)

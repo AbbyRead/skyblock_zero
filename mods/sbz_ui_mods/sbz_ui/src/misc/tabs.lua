@@ -90,3 +90,19 @@ sbz_ui.register_button("waypoints", {
     image = "waypoint_icon.png",
     tooltip = S("Waypoints"),
 })
+
+sbz_ui.register_button("to_core", {
+    image = "blank.png",
+    pressed_texture_name = "core_icon_press.png",
+    tooltip = S("Teleport to Core"),
+    drawborder = false, -- No button-sized shade region
+    style = {
+        bgimg = "core_icon.png",
+        bgimg_hovered = "core_icon_hover.png",
+        content_offset = 0, -- No movement when pressed
+    },
+    action = function(player)
+        if not player then return end
+        sbz_api.send_to_core(player)
+    end,
+})
