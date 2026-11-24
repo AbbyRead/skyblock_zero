@@ -372,14 +372,16 @@ local function validate_categorization_references()
     end
 end
 
--- Registered before any other mod can, so later callbacks see finished categories.
-sbz_ui.register_on_initialized(function()
+---Tag and sort every registered item. Run once by the bootstrap `categories` phase, after the
+---recipe phase and with `sbz_ui.registered_equipment` already populated; before any
+---`register_on_initialized` callback.
+function sbz_ui.build_categories()
     validate_categorization_references()
     local uncategorized, weird_candidates = categorize_all()
     sbz_ui.build_category_sorted_lists()
     sbz_ui.categories_initialized = true
     log_report(uncategorized, weird_candidates)
-end)
+end
 
 ---@param name string
 ---@return { category: string, source: string }[]

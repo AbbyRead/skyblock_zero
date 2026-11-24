@@ -1,6 +1,17 @@
 local S = core.get_translator("sbz_ui")
 local gui = flow.widgets
 
+local window = {}
+
+---Set by the composition root: reopens the inventory, which this window must not know about.
+---@type fun(player: PlayerRef)|nil
+local show_inventory
+
+---@param opts { show_inventory: fun(player: PlayerRef) }
+function window.wire(opts)
+    show_inventory = opts.show_inventory
+end
+
 local ROW_SPACING = 0.5
 local SIDEBAR_BTN_MIN_W = 3
 local CLOSE_BTN_SIZE = 0.6
@@ -193,7 +204,10 @@ sbz_ui.register_player_settings_screen { display_name = S("BGM volume"), name = 
 
 -- Shell: sidebar with one button per screen, selected screen on the right
 
-local last_selected = {}
+---@type fun(player: PlayerRef|string): { selected: string|nil } Last viewed screen, kept until leave
+local window_session_of = sbz_ui.player_store.register("player_settings.window", function()
+    return {}
+end)
 
 ---Flow form of the Player Settings screen
 ---@type flow.Form
@@ -217,7 +231,7 @@ sbz_ui.settings_form = flow.make_gui(function(player, ctx)
                 if c.selected == screen.name then return false end
                 sbz_ui.play_click(p:get_player_name())
                 c.selected = screen.name
-                last_selected[p:get_player_name()] = screen.name
+                window_session_of(p).selected = screen.name
                 return true
             end,
         }
@@ -238,7 +252,7 @@ sbz_ui.settings_form = flow.make_gui(function(player, ctx)
         align_v = "top",
         tooltip = S("Back to inventory"),
         on_event = sbz_ui.clicking(function(p)
-            sbz_ui.form:show(p, sbz_ui.get_context(p))
+            if show_inventory then show_inventory(p) end
             return false
         end),
     }
@@ -254,15 +268,23 @@ sbz_ui.settings_form = flow.make_gui(function(player, ctx)
     }
 end)
 
+---Redraw the settings window of one player, if it is open. Handed to screens through the window context.
+---@param player_name string
+local function request_redraw(player_name)
+    sbz_ui.settings_form:update_where(function(p)
+        return p:get_player_name() == player_name
+    end)
+end
+
 ---Opens the settings form on the last viewed screen
 ---@param player PlayerRef
 function sbz_ui.show_settings_formspec(player)
-    sbz_ui.settings_form:show(player, { selected = last_selected[player:get_player_name()] })
+    sbz_ui.settings_form:show(player, {
+        selected = window_session_of(player).selected,
+        -- Lets children ask for a redraw without knowing the form (see theme_preview)
+        request_redraw = request_redraw,
+    })
 end
-
-core.register_on_leaveplayer(function(player)
-    last_selected[player:get_player_name()] = nil
-end)
 
 -- Re-apply persisted HUD settings whenever the player (re)joins
 core.register_on_joinplayer(function(player)
@@ -271,7 +293,7 @@ core.register_on_joinplayer(function(player)
     if size > 0 then player:hud_set_hotbar_itemcount(size) end
 
     local zoom = pm:get_float("zoom_fov")
-    if zoom > 0 then player:set_properties { zoom_proven = zoom, zoom_fov = zoom } end
+    if zoom > 0 then player:set_properties { zoom_fov = zoom } end
 
     local rows = pm:get_int("hotbar_rows")
     if rows > 0 then
@@ -283,3 +305,5 @@ core.register_on_joinplayer(function(player)
         end)
     end
 end)
+
+return window

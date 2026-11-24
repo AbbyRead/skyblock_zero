@@ -1,6 +1,6 @@
 ---@meta context
 
----Per-player UI state; one per player, created on first `get_context` and dropped on leave.
+---Per-player UI state; one per player, created on first `get_context` and dropped on leave by the player store.
 ---It is also the flow context of `sbz_ui.form`, so `on_event` handlers receive this table
 ---typed as `flow.Context`; cast it where a handler passes it on.
 ---@class PlayerUIState

@@ -18,9 +18,11 @@ local FLAT_BUTTON_STYLE = {
     content_offset = 0, -- No movement when pressed
 }
 
--- Session state, created on join and dropped on leave.
----@type table<string, table<integer, true>> Player name -> slots whose name is being edited
-local editing = {}
+-- Session state: slots whose name is being edited, dropped on leave by the player store.
+---@type fun(player: PlayerRef|string): table<integer, true>
+local editing_of = sbz_ui.player_store.register("waypoints.editing", function()
+    return {}
+end)
 
 ---Build an on_event handler that applies `change` to one slot, saves it,
 ---refreshes its HUD element and redraws the page.
@@ -94,12 +96,12 @@ end
 local function waypoint_row(player, style, i, waypoint, is_editing, display_pos)
     local size = style.btn_size
     local hud_color = model.hud_colors[waypoint.color or 1]
-    local display_name = waypoint.name or model.default_name(i)
+    local display_name = waypoint.name or S("Waypoint @1", i)
     local can_teleport = core.get_player_privs(player:get_player_name()).teleport
 
     local rename_field = "rename_box_" .. i
     local confirm_rename = modify_waypoint(i, function(w, p, ctx)
-        editing[p:get_player_name()][i] = nil
+        editing_of(p)[i] = nil
         w.name = ctx.form[rename_field]
     end)
 
@@ -171,7 +173,7 @@ local function waypoint_row(player, style, i, waypoint, is_editing, display_pos)
             texture_name = is_editing and "sbz_checkmark.png" or "pencil.png",
             tooltip = is_editing and S("Finish editing") or S("Edit waypoint name"),
             on_event = is_editing and confirm_rename or sbz_ui.clicking(function(p, ctx)
-                editing[p:get_player_name()][i] = true
+                editing_of(p)[i] = true
                 ctx.form[rename_field] = nil -- Start from the current name
                 return true
             end),
@@ -182,7 +184,7 @@ end
 sbz_ui.register_page("waypoints", {
     build = function(player, ctx, style)
         local waypoints = model.get_data(player)
-        local slot_editing = editing[player:get_player_name()]
+        local slot_editing = editing_of(player)
 
         local rows = gui.VBox { spacing = BTN_SPACING, expand = true }
         for i = 1, model.SLOT_COUNT do
@@ -206,11 +208,3 @@ sbz_ui.register_page("waypoints", {
         return body, { draw_inventory = false }
     end,
 })
-
-core.register_on_joinplayer(function(player)
-    editing[player:get_player_name()] = {}
-end)
-
-core.register_on_leaveplayer(function(player)
-    editing[player:get_player_name()] = nil
-end)

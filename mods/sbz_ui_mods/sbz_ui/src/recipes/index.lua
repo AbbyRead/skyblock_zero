@@ -1,7 +1,6 @@
 -- Recipe import pipeline: engine recipes, fuel, mapgen, dig drops, usage index.
 local GROUP_PREFIX = sbz_ui.GROUP_PREFIX
 local SHAPELESS_CRAFT_WIDTH = 0
-local INIT_DELAY_SECONDS = 0.01
 
 local internal = sbz_ui._crafting
 
@@ -261,9 +260,9 @@ local function build_usage_index()
     end
 end
 
--- Deferred with core.after rather than core.register_on_mods_loaded so that
--- recipes registered by other mods' own on_mods_loaded callbacks are already in.
-core.after(INIT_DELAY_SECONDS, function()
+---Import and index every recipe. Run once by the bootstrap `recipes` phase, after all mods
+---registered their recipes.
+function sbz_ui.build_recipe_index()
     build_item_list()
     sbz_ui.init_matching_cache()
     internal.cache_item_sort_weights()
@@ -280,8 +279,4 @@ core.after(INIT_DELAY_SECONDS, function()
     internal.initialized = true
     internal.sort_all_craft_arrays()
     build_craft_type_index()
-
-    for _, callback in ipairs(sbz_ui.initialized_callbacks) do
-        callback()
-    end
-end)
+end

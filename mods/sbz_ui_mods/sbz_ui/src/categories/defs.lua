@@ -4,11 +4,6 @@ local S = core.get_translator("sbz_ui")
 -- and rules (categories/rules.lua), except "most" and "all", which inventory/item_filter.lua builds.
 -- `condition` decides per player whether the category button is shown at all.
 
----@param player PlayerRef
-local function in_creative(player)
-    return core.is_creative_enabled(player:get_player_name())
-end
-
 local defs = {
     {
         name = "most",
@@ -124,14 +119,18 @@ local defs = {
         symbol = "sbz_power:real_creative_battery",
         label = S("Creative Only"),
         description = S("Items Meant for Creative Mode or Admins"),
-        condition = in_creative,
+        condition = function(player)
+            return core.is_creative_enabled(player:get_player_name())
+        end,
     },
     {
         name = "all",
         symbol = "sbz_resources:the_core",
         label = S("All Items"),
         description = S("Every Registered Item, Including Hidden Ones"),
-        condition = in_creative,
+        condition = function(player)
+            return core.is_creative_enabled(player:get_player_name())
+        end,
     },
     {
         name = "uncategorized",

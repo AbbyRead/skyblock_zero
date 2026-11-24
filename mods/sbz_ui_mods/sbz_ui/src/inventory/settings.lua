@@ -77,24 +77,32 @@ function sbz_ui.get_setting(player, key)
     return value
 end
 
----@type fun(player: PlayerRef)[]
-local changed_listeners = {}
+-- Lives here, not in ui/layout.lua, so the layout module needs nothing from the settings layer.
+function sbz_ui.get_style(player)
+    return sbz_ui.get_layout_style(sbz_ui.get_setting(player, "lite") == true)
+end
 
----Call `listener` after the effective value of any setting changed for an online player.
----@param listener fun(player: PlayerRef)
+---@type fun(player: PlayerRef, key: string, old: any, new: any)[]
+local change_listeners = {}
+
+---Subscribe to changes of a player's setting; called for connected players when the value
+---actually changed, whether it was set by `set_setting` or by the playersettings mod.
+---@param listener fun(player: PlayerRef, key: string, old: any, new: any)
 function sbz_ui.register_on_setting_changed(listener)
-    changed_listeners[#changed_listeners + 1] = listener
+    assert(type(listener) == "function")
+    table.insert(change_listeners, listener)
 end
 
 ---@param player_name string
+---@param key string
 ---@param old any
 ---@param new any
-local function on_setting_changed(player_name, old, new)
+local function on_setting_changed(player_name, key, old, new)
     if old == new then return end
     local player = core.get_player_by_name(player_name)
     if not player then return end
-    for _, listener in ipairs(changed_listeners) do
-        listener(player)
+    for _, listener in ipairs(change_listeners) do
+        listener(player, key, old, new)
     end
 end
 
@@ -106,7 +114,7 @@ function sbz_ui.set_setting(player, key, value)
     player:get_meta():set_string("sbz_ui:" .. key, tostring(value))
     local new = sbz_ui.get_setting(player, key)
 
-    on_setting_changed(player_name, old, new)
+    on_setting_changed(player_name, key, old, new)
     return old ~= new
 end
 
@@ -142,7 +150,9 @@ local function register_playersettings()
             shortdesc = S("Unified Inventory: @1", def.title),
             longdesc = def.desc,
             default = def.conf_value,
-            afterchange = on_setting_changed,
+            afterchange = function(player_name, old, new)
+                on_setting_changed(player_name, key, old, new)
+            end,
             values = def.values,
         })
     end

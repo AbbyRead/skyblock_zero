@@ -3,9 +3,12 @@
 local S = core.get_translator("sbz_ui")
 local eq = sbz_ui.equipment
 
----Players between death and respawn, whose effects are already cleared.
----@type table<string, boolean>
-local dead = {}
+---Per-player session state. `dead` is true between death and respawn, when the worn gear's
+---effects are already cleared.
+---@type fun(player: PlayerRef|string): { dead: boolean }
+local session_of = sbz_ui.player_store.register("equipment.session", function()
+    return { dead = false }
+end)
 
 ---Whether a slot takes the item: it must be equipment and its `can_equip` must agree.
 ---@param player PlayerRef
@@ -131,13 +134,12 @@ core.register_on_joinplayer(function(player)
     }, player_name)
 
     eq.load_equipment_metadata(player, equipment_inv)
-    dead[player_name] = nil
+    session_of(player_name).dead = false
     eq.apply_all(player, "on_equip", "joined")
 end)
 
 core.register_on_leaveplayer(function(player)
-    if not dead[player:get_player_name()] then eq.apply_all(player, "on_unequip", "left") end
-    dead[player:get_player_name()] = nil
+    if not session_of(player).dead then eq.apply_all(player, "on_unequip", "left") end
     core.remove_detached_inventory(eq.inv_name(player))
 end)
 
@@ -146,7 +148,8 @@ end)
 -- storage contents) where the player died.
 core.register_on_dieplayer(function(player)
     local player_name = player:get_player_name()
-    if dead[player_name] or not eq.get_inv(player) then return end
+    local session = session_of(player_name)
+    if session.dead or not eq.get_inv(player) then return end
     if sbz_ui.config.drop_equipment_on_death then
         local pos = player:get_pos()
         ---@cast player PlayerRef
@@ -156,13 +159,14 @@ core.register_on_dieplayer(function(player)
     else
         eq.apply_all(player, "on_unequip", "died")
     end
-    dead[player_name] = true
+    session.dead = true
 end)
 
 core.register_on_respawnplayer(function(player)
     local player_name = player:get_player_name()
-    if not dead[player_name] then return end
-    dead[player_name] = nil
+    local session = session_of(player_name)
+    if not session.dead then return end
+    session.dead = false
     eq.apply_all(player, "on_equip", "respawned")
 end)
 
@@ -170,7 +174,7 @@ end)
 core.register_globalstep(function(dtime)
     if not eq.has_step_hooks then return end
     for _, player in ipairs(core.get_connected_players()) do
-        local inv = not dead[player:get_player_name()] and eq.get_inv(player)
+        local inv = not session_of(player).dead and eq.get_inv(player)
         if inv then
             eq.each_slot(function(list)
                 local stack = inv:get_stack(list, 1)

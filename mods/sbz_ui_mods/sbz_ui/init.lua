@@ -1,3 +1,10 @@
+-- Composition root. Loads the modules in dependency order, installs the engine adapters, and
+-- wires the layers together. Feature modules do not use this file as a service locator: anything
+-- that crosses a layer boundary at runtime is connected below.
+--
+-- Layers (dependencies point down): presentation -> application -> domain -> foundation,
+-- with engine integration (src/engine) installed here. See sbz_ui_architecture.dot.
+
 -- Path to this mod's own files, used by the dofile() calls below
 local MP = core.get_modpath("sbz_ui")
 
@@ -15,6 +22,10 @@ local files = {
     "shared/config", -- Read server flags from minetest.conf
     "shared/util", -- Text helpers, default palette, sounds, permission checks
     "shared/item_info", -- Read item names and listability from item definitions
+    "shared/player_store", -- Namespaced per-player session state (cleared once on leave)
+
+    -- Bootstrap
+    "bootstrap/lifecycle", -- Ordered initialization phases and the ready state
 
     -- Themes
     "themes/validate", -- Check theme definitions and config input
@@ -23,34 +34,39 @@ local files = {
     "themes/resolve", -- Resolve themes into colors and formspec prepends
     "themes/state", -- Keep each player's theme state and apply it on join
 
-    -- Shared widgets and registries
-    "shared/formspecs", -- Flow widgets used by several pages
-    "shared/registry", -- Register pages, buttons, craft types, callbacks
+    -- Presentation registries and shared widgets
+    "ui/formspecs", -- Flow widgets used by several pages
+    "ui/registry", -- Register pages, buttons and settings screens
+    "ui/layout", -- Full/lite style and minimum window size, shared by both windows
 
-    -- Recipes
+    -- Recipes (domain)
+    "recipes/registry", -- Register craft types, crafting tools and craft listeners
     "recipes/store", -- Store recipes and canonical tags
+    "engine/craft_hook", -- Let core.register_craft accept `canonical = true` (needs the store)
     "recipes/group_items", -- Resolve group: ingredients to items
     "recipes/sort", -- Weight items and order recipe lists
     "recipes/types", -- Register built-in craft types and display layouts
     "recipes/match", -- Match and move items for the crafting pages
     "recipes/index", -- Import engine recipes and build the usage index
 
-    -- Equipment registry (categories/rules reads it; the other equipment files load with the pages)
+    -- Equipment registry (categories/rules reads it at initialization; the other equipment
+    -- files load with the pages)
     "equipment/registry", -- Register equipment items and the page layer's listeners
 
-    -- Categories
+    -- Categories (domain)
     "categories/registry", -- Define category registry and tagging API
     "categories/defs", -- List built-in categories
     "categories/rules", -- Assign items to categories by rules
 
     -- Inventory window
-    "inventory/context", -- Track per-player UI state
-    "inventory/settings", -- Load server/player settings and /ui_lite
+    "inventory/context", -- Track per-player UI state and page transitions
+    "inventory/settings", -- Load server/player settings, /ui_lite, change listeners
     "inventory/item_filter", -- Filter item lists by search and category
+    "inventory/controller", -- Coordinate filtering, notices and redraws (application layer)
     "inventory/item_click", -- Handle clicks on items in the browser grid
     "inventory/browser_widgets", -- Build the item browser column and the tab strip
-    "inventory/compat", -- Silence the creative mod's own inventory formspec
-    "inventory/shell", -- Build the inventory window form
+    "engine/creative_compat", -- Silence the creative mod's own inventory formspec
+    "inventory/shell", -- Build the inventory form; owns `form` and `refresh`
     "inventory/lookup_refill", -- Create lookup and refill slot inventories
 
     -- Pages
@@ -62,6 +78,7 @@ local files = {
     "equipment/page", -- Equipment and Storinator pages
     "crafting/guide", -- Recipe/usage guide page
     "waypoints/model", -- Save waypoints and show them on the HUD
+    "engine/join_order", -- Run a join callback before all others
     "waypoints/page", -- Waypoints page
 
     -- Player settings window
@@ -76,6 +93,56 @@ local files = {
     "misc/hud", -- Show wielded item name HUD
 }
 
+-- Wiring that must happen right after a module loads, before the next file relies on it.
+-- Each step runs once, with the module's return value.
+local after_load = {
+    ["engine/craft_hook"] = function(craft_hook)
+        craft_hook.install(sbz_ui.tag_canonical_craft)
+    end,
+    ["engine/creative_compat"] = function(creative_compat)
+        creative_compat.install()
+    end,
+}
+
+local modules = {}
 for _, file in ipairs(files) do
-    dofile(MP .. "/src/" .. file .. ".lua")
+    local module = dofile(MP .. "/src/" .. file .. ".lua")
+    modules[file] = module
+    local step = after_load[file]
+    if step then step(module) end
 end
+
+-- Cross-layer wiring ----------------------------------------------------------------------
+
+-- Application -> presentation: the controller asks the shell to redraw.
+modules["inventory/controller"].wire(sbz_ui.refresh)
+
+-- The settings window returns to the inventory without knowing the shell.
+modules["player_settings/window"].wire {
+    show_inventory = function(player)
+        sbz_ui.form:show(player, sbz_ui.get_context(player))
+    end,
+}
+
+-- Engine: the waypoint HUD must exist before any other join callback runs.
+modules["engine/join_order"].register_first(sbz_ui.waypoints.setup_player)
+
+-- Startup ---------------------------------------------------------------------------------
+
+-- Phases run in this order once the other mods' recipes are registered; initialized callbacks
+-- from other mods follow. The equipment registry is filled at load time, so it is complete
+-- before the category phase reads it.
+modules["bootstrap/lifecycle"].set_phases {
+    { name = "recipes", run = sbz_ui.build_recipe_index },
+    {
+        name = "categories",
+        run = function()
+            assert(sbz_ui.registered_equipment, "sbz_ui: equipment registry must load before categories")
+            sbz_ui.build_categories()
+        end,
+    },
+}
+modules["bootstrap/lifecycle"].schedule_initialize()
+
+-- Last: feature leave callbacks above still see their session state when they run.
+modules["shared/player_store"].install_leave_cleanup()

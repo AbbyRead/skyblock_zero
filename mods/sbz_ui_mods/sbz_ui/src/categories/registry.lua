@@ -20,10 +20,6 @@ function sbz_ui.as_list(value)
     return {}
 end
 
-local function warn_bad_item(item)
-    core.log("warning", "[sbz_ui] Cannot register category item: " .. dump(item))
-end
-
 ---------------------------------------------------------------------------
 -- Category registry
 ---------------------------------------------------------------------------
@@ -186,7 +182,7 @@ function sbz_ui.add_category_items(category_name, items)
     local item_set = sbz_ui.registered_category_items[category_name]
     for _, item in ipairs(items) do
         if type(item) ~= "string" then
-            warn_bad_item(item)
+            core.log("warning", "[sbz_ui] Cannot register category item: " .. dump(item))
         elseif direct then
             item_set[item] = true
         else

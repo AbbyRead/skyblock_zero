@@ -1,5 +1,5 @@
--- Recipe store: canonical tagging, register_craft, getters, and the
--- core.register_craft hook that accepts `canonical = true`.
+-- Recipe store: canonical tagging, register_craft and getters. The engine hook that lets
+-- core.register_craft accept `canonical = true` lives in engine/craft_hook.lua.
 local SHAPELESS_CRAFT_WIDTH = 0
 
 -- Private state shared between the crafting_* files; not public API.
@@ -62,7 +62,7 @@ end
 
 ---Mark a recipe as canonical without editing its registration. `def` takes the same
 ---`output` and `recipe` (or `items`) fields as core.register_craft.
----@param def { output?: sbz_ui.OutputSpec, recipe?: sbz_ui.IngredientSpec, items?: sbz_ui.IngredientSpec }
+---@param def sbz_ui.CanonicalCraftKey
 function sbz_ui.tag_canonical_craft(def)
     canonical_keys[craft_key(def.output, def.recipe or def.items)] = true
 end
@@ -159,19 +159,3 @@ function sbz_ui.get_registered_outputs()
     end
     return outputs
 end
-
--- Hook into core.register_craft
-
--- Let core.register_craft accept `canonical = true`; the engine never sees the field.
-local engine_register_craft = core.register_craft
----@param def CraftingRecipeDef|{ canonical?: boolean }
-local function register_craft(def)
-    if def.canonical then
-        -- canonical is only meaningful on recipes that have an output
-        sbz_ui.tag_canonical_craft(def)
-        def = table.copy(def)
-        def.canonical = nil
-    end
-    return engine_register_craft(def)
-end
-core.register_craft = register_craft

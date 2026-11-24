@@ -25,7 +25,7 @@ sbz_ui.register_page("mypage", {
 - Change pages with `sbz_ui.change_page` inside an `on_event` handler that returns true, or `sbz_ui.set_page` anywhere else. Wrap handlers in `sbz_ui.clicking` to play the click sound.
 - `sbz_ui.override_page(name, fields)` merges fields into a registered page.
 
-Tab buttons are registered with `sbz_ui.register_button(name, def)`. A click opens the page with the same name, unless `def.action` is set, in which case that function runs instead. `def.image` and `def.tooltip` may be functions of the player, for buttons that show a state, and an `action` that returns true redraws the window. `def.condition` hides the button when it returns false, and `hide_lite` hides it in lite mode unless the player has the `ui_full` privilege. `sbz_ui.override_button` works like `override_page`.
+Tab buttons are registered with `sbz_ui.register_button(name, def)`. `def` is a `gui.ImageButton` definition (`texture_name`, `tooltip`, `on_event`, `style`, `drawborder`, `pressed_texture_name`, ...); the tab strip sets `w` and `h`. A click opens the page with the same name, unless `def.on_event(player, ctx)` is set, in which case that function runs instead and returns true to redraw the window. `texture_name` and `tooltip` may be functions of the player, for buttons that show a state. Three fields are not Flow's: `condition` hides the button when it returns false (it is greyed out instead when the player has "hide disabled buttons" off), `hide_lite` hides it in lite mode unless the player has the `ui_full` privilege, and `order` is a number that places it in the strip (ascending; buttons with equal `order` keep registration order; default `sbz_ui.button_order.default`, 100). `sbz_ui.button_order` lists the keys of the built-in buttons (`craft` 10 ... `waypoints` 80; the Teleport to Core button is always last), so a mod can place its button relative to them, for example `order = sbz_ui.button_order.craftguide + 1`. `sbz_ui.override_button` works like `override_page`; passing `order` moves the button. The old `image` and `action` fields are now `texture_name` and `on_event`; registering with the old names raises an error.
 
 Player Settings tabs are registered with `sbz_ui.register_player_settings_screen(def, pos)`. Their `build` function returns the screen body. The returned widget fills the screen panel: use `expand = true` on what should take the spare room. The window follows the player's lite mode setting.
 
@@ -70,7 +70,7 @@ Read recipe data through the functions below, not the internal tables. Lists are
 Callbacks:
 
 - `sbz_ui.register_on_craft_registered(fn(item_name, craft))` runs each time a craft is registered, before any ingredient checks. It also runs for recipes purged later.
-- `sbz_ui.register_on_initialized(fn())` runs once, a short `core.after` delay after startup, when every mod has loaded and the recipe and category data is built.
+- `sbz_ui.register_on_initialized(fn())` runs once, a short `core.after` delay after startup, when every mod has loaded and the recipe and category data is built. Startup runs as ordered phases (recipes, then categories) and these callbacks run last. A callback registered after startup finished is not run.
 
 ## Sorting
 
@@ -134,7 +134,7 @@ Sub-blocks are hidden from every category by the `hide_groups_ifempty` setting w
 
 Uncategorized lists anything no tag or rule placed, and the server log warns with the names at startup. Anything there is a gap to fix with a tag or rule.
 
-Categorization runs once in `sbz_ui.register_on_initialized`, after all mods registered their items. Before categorization runs, `add_category_item(s)` is the same as `tag_item`; after it, the item is added to the category directly. Prefer `ui_category` or `tag_item`.
+Categorization runs once during startup initialization (the category phase, before any `sbz_ui.register_on_initialized` callback), after all mods registered their items. Before categorization runs, `add_category_item(s)` is the same as `tag_item`; after it, the item is added to the category directly. Prefer `ui_category` or `tag_item`.
 
 Debugging: `/uicat [item]` (defaults to the wielded item) or `sbz_ui.explain_categories(name)` lists each category and what put the item there.
 

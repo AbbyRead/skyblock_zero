@@ -58,8 +58,9 @@ local function description_panel(player, text)
     return panel
 end
 
-sbz_ui.register_button("craftguide", {
-    image = "ui_craftguide_icon.png",
+sbz_ui.register_button("recipe_view", {
+    order = sbz_ui.button_order.recipe_view,
+    texture_name = "ui_craftguide_icon.png",
     tooltip = S("Crafting Guide"),
 })
 
@@ -167,8 +168,32 @@ local function amount_buttons(amounts, on_press)
     return row
 end
 
----@param player PlayerRef
+---Alternate index to use for a list of `count` crafts: a stale index left from another item
+---counts as the first. Pure; the builder and the handlers all read the index through it.
 ---@param ctx PlayerUIState
+---@param count integer
+---@return integer
+local function effective_alternate(ctx, count)
+    return ctx.alternate_index > count and 1 or ctx.alternate_index
+end
+
+---The selected item as the shown craft outputs it (keeps metadata such as wear), else as selected.
+---@param ctx PlayerUIState
+---@return ItemStack|nil
+local function shown_item(ctx)
+    local selected = ctx.item
+    if not selected then return nil end
+    local item_name = selected:get_name()
+    local crafts = sbz_ui.crafts_for[ctx.craft_direction][item_name]
+    local craft = crafts and crafts[effective_alternate(ctx, #crafts)]
+    if craft then
+        for _, output in ipairs(craft.output) do
+            if output:get_name() == item_name then return output end
+        end
+    end
+    return selected
+end
+
 ---@param amount integer
 local function craftguide_giveme(player, ctx, amount)
     local player_name = player:get_player_name()
@@ -176,9 +201,10 @@ local function craftguide_giveme(player, ctx, amount)
         core.log("action", "[sbz_ui] Denied give action to player " .. player_name)
         return
     end
-    if not ctx.item then return end
+    local item = shown_item(ctx)
+    if not item then return end
 
-    local to_give = ItemStack(ctx.item)
+    local to_give = ItemStack(item)
     if amount < 1 or amount > to_give:get_stack_max() then return end
     to_give:set_count(amount)
     player:get_inventory():add_item("main", to_give)
@@ -194,7 +220,7 @@ local function craftguide_craft(player, ctx, amount)
 
     local crafts = sbz_ui.crafts_for[ctx.craft_direction][ctx.item:get_name()] or {}
     -- Act on the alternative currently shown
-    local craft = crafts[ctx.alternate_index]
+    local craft = crafts[effective_alternate(ctx, #crafts)]
     if not craft then return false end
     if not craft.width then
         local names = {}
@@ -304,7 +330,7 @@ local function alternate_controls(dir, alternate, alternates)
     -- Clamp to the valid range; redraw only when the index changed
     local function set_index(player, ctx, target)
         local new = math.max(1, math.min(alternates, target))
-        if new == ctx.alternate_index then return false end
+        if new == alternate then return false end
         sbz_ui.play_click(player:get_player_name())
         ctx.alternate_index = new
         return true
@@ -334,12 +360,12 @@ local function alternate_controls(dir, alternate, alternates)
     row[1] = nav_button(sbz_ui.icons.first, at_start, first_alt_text[dir], function()
         return 1
     end)
-    row[2] = nav_button(sbz_ui.icons.prev, at_start, prev_alt_text[dir], function(c)
-        return c.alternate_index - 1
+    row[2] = nav_button(sbz_ui.icons.prev, at_start, prev_alt_text[dir], function()
+        return alternate - 1
     end)
     row[3] = position
-    row[4] = nav_button(sbz_ui.icons.next, at_end, next_alt_text[dir], function(c)
-        return c.alternate_index + 1
+    row[4] = nav_button(sbz_ui.icons.next, at_end, next_alt_text[dir], function()
+        return alternate + 1
     end)
     row[5] = nav_button(sbz_ui.icons.last, at_end, last_alt_text[dir], function()
         return alternates
@@ -425,9 +451,7 @@ local function build_body(player, ctx)
     local dir = ctx.craft_direction
     local crafts = sbz_ui.crafts_for[dir][item_name]
     local alternates = crafts and #crafts or 0
-    -- Reset a stale index left over from another item
-    if ctx.alternate_index > alternates then ctx.alternate_index = 1 end
-    local alternate = ctx.alternate_index
+    local alternate = effective_alternate(ctx, alternates)
     local craft = alternates > 0 and crafts[alternate] or nil
 
     local has_give = config.enable_craftguide_give and sbz_ui.can_give(player)
@@ -461,8 +485,6 @@ local function build_body(player, ctx)
     local outputs = {}
     for i, output in ipairs(craft.output) do
         outputs[i] = stack_button(SLOT_SIZE, output)
-        -- Keep metadata (e.g. wear) of the shown output on the selected item
-        if output:get_name() == item_name then ctx.item = output end
     end
 
     local results = gui.VBox {

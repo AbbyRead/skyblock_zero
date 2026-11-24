@@ -31,7 +31,11 @@ local craft_patterns = {
 -- Actions
 -------------------------------------------------------------------------------
 
+-- Craft All simulates the grid in a scratch inventory, which needs the optional fakelib mod
+craft_actions.craft_all_available = rawget(_G, "fakelib") ~= nil
+
 function craft_actions.craft_all(player)
+    if not craft_actions.craft_all_available then return false end
     local player_inv = player:get_inventory()
     local craft_list = player_inv:get_list("craft")
     local main_list = player_inv:get_list("main")

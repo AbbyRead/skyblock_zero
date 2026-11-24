@@ -249,7 +249,7 @@ armor.register_piecetype({ -- boots
 -- NOW the inventory!
 
 sbz_ui.register_button("sbz_armor", {
-    image = "armor_icon.png",
+    texture_name = "armor_icon.png",
     tooltip = S("Armor"),
 })
 

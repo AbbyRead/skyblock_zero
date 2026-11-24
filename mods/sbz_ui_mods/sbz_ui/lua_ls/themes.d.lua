@@ -152,7 +152,6 @@
 ---@field validate_theme fun(theme: ThemeDef): string[] Schema problems of a theme (empty when well formed); also logged at load for registered themes
 ---@field find_missing_theme_textures fun(theme: ThemeDef): string[]|nil Sorted texture names the theme uses that no loaded mod provides; nil when the engine cannot list textures
 ---@field register_theme fun(id: string, def: ThemeDef): boolean Add a theme: sets `def.id`, appends it to `theme_order` and logs schema and missing-texture problems (never fatal). Returns false when `id` is already registered; errors on a malformed `id` or `def`. Call during load
----@field get_theme_name fun(player: PlayerRef): string Raw stored theme name; "" when unset (use `get_theme_id` for the theme actually in use)
 ---@field get_theme_id fun(player: PlayerRef): string Registered id of the theme in use: the stored name, or `default_theme` when unset or no longer registered
 ---@field get_theme fun(player: PlayerRef): ThemeDef Chosen theme, or the default when unset or no longer registered
 ---@field invalidate_theme_cache fun(player: PlayerRef) Drop the cached theme state of a player. Needed only after changing a theme table in place; stored theme name/config changes are detected on their own and leaving players are cleared automatically

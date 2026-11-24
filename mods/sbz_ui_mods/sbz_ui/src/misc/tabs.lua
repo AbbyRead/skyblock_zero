@@ -25,8 +25,9 @@ core.register_privilege("ui_full", {
     end,
 })
 
--- Tab buttons that run an action instead of opening a page.
--- The craft, craftguide and home buttons are registered next to their pages.
+-- Tab buttons that run an action instead of opening a page, plus the equipment and waypoints
+-- buttons. The craft, craftguide and home buttons are registered next to their pages.
+-- Strip order comes from `order` (see sbz_ui.button_order), not from load order.
 
 -- Fullbright toggle backed by fullbright.lua.
 local function can_use_fullbright(player)
@@ -61,38 +62,50 @@ local function toggle_fullbright(player)
     return true
 end
 
-sbz_ui.register_button("misc_fullbright", {
-    image = function(player)
+sbz_ui.register_button("fullbright", {
+    order = sbz_ui.button_order.fullbright,
+    texture_name = function(player)
         return is_fullbright_on(player) and "sun_on.png" or "sun_off.png"
     end,
     tooltip = function(player)
         return is_fullbright_on(player) and S("Fullbright: ON") or S("Fullbright: OFF")
     end,
-    action = toggle_fullbright,
+    on_event = toggle_fullbright,
     condition = can_use_fullbright,
 })
 
+sbz_ui.register_button("clear_inventory", {
+    order = sbz_ui.button_order.clear_inventory,
+    texture_name = sbz_ui.icons.trash,
+    tooltip = S("Clear Inventory"),
+    on_event = sbz_ui.clear_inventory,
+    condition = sbz_ui.can_clear_inventory,
+})
+
 sbz_ui.register_button("settings", {
-    image = "icon_settings.png",
+    order = sbz_ui.button_order.player_settings,
+    texture_name = "icon_settings.png",
     tooltip = S("Player Settings"),
-    action = function(player)
+    on_event = function(player)
         sbz_ui.show_settings_formspec(player)
     end,
 })
 
--- Least-used tabs go last
 sbz_ui.register_button("equipment", {
-    image = "equipment_icon.png",
+    order = sbz_ui.button_order.equipment,
+    texture_name = "equipment_icon.png",
     tooltip = S("Equipment"),
 })
 
 sbz_ui.register_button("waypoints", {
-    image = "waypoint_icon.png",
+    order = sbz_ui.button_order.waypoints,
+    texture_name = "waypoint_icon.png",
     tooltip = S("Waypoints"),
 })
 
 sbz_ui.register_button("to_core", {
-    image = "blank.png",
+    order = sbz_ui.button_order.to_core,
+    texture_name = "blank.png",
     tooltip = S("Teleport to Core"),
     drawborder = false,
     style = {
@@ -106,7 +119,7 @@ sbz_ui.register_button("to_core", {
         { sel = "$focused+hovered", bgimg = "core_icon_hover.png" },
         { sel = "$focused+pressed", bgimg = "core_icon_press.png" },
     },
-    action = function(player)
+    on_event = function(player)
         if not player then return end
         sbz_api.send_to_core(player)
     end,

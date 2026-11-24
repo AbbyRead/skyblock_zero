@@ -8,40 +8,26 @@ local icons = sbz_ui.icons
 
 local UNSELECTED_SCALE = 0.8 -- Size of a category button that is not the active one
 
----Clicking a tab button either displays the corresponding page or invokes an effect or state.
+---Clicking a tab button either displays the corresponding page or runs the def's `on_event`.
 ---@param player PlayerRef
 ---@param ctx PlayerUIState
 ---@param def ButtonDef
 ---@return boolean redraw
 local function on_tab_click(player, ctx, def)
     local player_name = player:get_player_name()
+    -- The client can send a button that was drawn disabled
     if def.condition and not def.condition(player) then
         sbz_ui.show_error(player, S("Action disallowed. Preconditions not met."))
         return true
     end
     sbz_ui.play_click(player_name)
-    if def.action then
+    if def.on_event then
         -- Not a page change; still counts as a transition (clears the notice)
         sbz_ui.change_page(player, ctx, ctx.page)
-        return def.action(player) == true
+        return def.on_event(player, ctx) == true
     end
     sbz_ui.change_page(player, ctx, def.name)
     return true
-end
-
----Clear Inventory button for players allowed to use it, sized like a tab button.
----@param player PlayerRef
----@param style PerPlayerStyle
----@return table|nil widget nil when the player cannot clear their inventory
-local function clear_inventory_button(player, style)
-    if not sbz_ui.can_clear_inventory(player) then return nil end
-    return gui.ImageButton {
-        w = style.btn_size,
-        h = style.btn_size,
-        texture_name = icons.trash,
-        tooltip = S("Clear inventory"),
-        on_event = sbz_ui.clear_inventory,
-    }
 end
 
 ---Resolve a button field that is either a value or a function of the player.
@@ -53,46 +39,38 @@ local function resolve_field(value, player)
     return value
 end
 
+-- Fields of a button def that are not gui.ImageButton fields
+local REGISTRY_FIELDS = { condition = true, hide_lite = true, on_event = true, order = true }
+
 function sbz_ui.tab_buttons(player, ctx, style)
     local hide_disabled = sbz_ui.get_setting(player, "hide_disabled_buttons")
     local widgets = {}
 
-    local buttons = table.copy(sbz_ui.buttons)
-    table.sort(buttons, function(a, b)
-        if a.name == "to_core" then return false end
-        if b.name == "to_core" then return true end
-        return false
-    end)
-
-    for _, def in ipairs(buttons) do
+    for _, def in ipairs(sbz_ui.buttons) do
         if not (style.is_lite_mode and def.hide_lite) then
-            local enabled = def.condition == nil or def.condition(player)
-            local image = resolve_field(def.image, player)
-            if enabled then
-                widgets[#widgets + 1] = gui.ImageButton {
-                    name = def.style and def.name or nil,
-                    w = style.btn_size,
-                    h = style.btn_size,
-                    style = def.style,
-                    pressed_texture_name = def.pressed_texture_name,
-                    drawborder = def.drawborder,
-                    texture_name = image,
-                    tooltip = resolve_field(def.tooltip, player),
-                    on_event = function(p, c)
-                        return on_tab_click(p, c --[[@as PlayerUIState]], def)
-                    end,
-                }
+            local texture = resolve_field(def.texture_name, player)
+            if def.condition == nil or def.condition(player) then
+                local button = table.copy(def)
+                for field in pairs(REGISTRY_FIELDS) do
+                    button[field] = nil
+                end
+                button.name = def.style and def.name or nil -- Only a styled button needs its name
+                button.w, button.h = style.btn_size, style.btn_size
+                button.texture_name = texture
+                button.tooltip = resolve_field(def.tooltip, player)
+                button.on_event = function(p, c)
+                    return on_tab_click(p, c --[[@as PlayerUIState]], def)
+                end
+                widgets[#widgets + 1] = gui.ImageButton(button)
             elseif not hide_disabled then
                 widgets[#widgets + 1] = gui.Image {
                     w = style.btn_size,
                     h = style.btn_size,
-                    texture_name = image .. "^[colorize:#808080:alpha",
+                    texture_name = texture .. "^[colorize:#808080:alpha",
                 }
             end
         end
     end
-
-    widgets[#widgets + 1] = clear_inventory_button(player, style)
 
     local strip = sbz_ui.grid(widgets, style.tab_cols, style.btn_size)
     local rows = math.ceil(#widgets / style.tab_cols)
@@ -253,10 +231,6 @@ end
 function sbz_ui.search_controls(player, ctx, style)
     local size = style.btn_size
 
-    local function button(image, tooltip, on_event)
-        return gui.ImageButton { w = size, h = size, texture_name = image, tooltip = tooltip, on_event = on_event }
-    end
-
     local function submit(p, c)
         local text = c.form.searchbox or ""
         if text == c.filter then return false end
@@ -279,12 +253,18 @@ function sbz_ui.search_controls(player, ctx, style)
 
     local function sort_button(image, tooltip, az)
         local active = (ctx.sort_az and true or false) == az
-        return button(icons.dimmed(image, not active), tooltip, function(p, c)
-            c.sort_az = az
-            sbz_ui.play_click(p:get_player_name())
-            sbz_ui.apply_filter(p, c.filter or "")
-            return true
-        end)
+        return gui.ImageButton {
+            w = size,
+            h = size,
+            texture_name = icons.dimmed(image, not active),
+            tooltip = tooltip,
+            on_event = function(p, c)
+                c.sort_az = az
+                sbz_ui.play_click(p:get_player_name())
+                sbz_ui.apply_filter(p, c.filter or "")
+                return true
+            end,
+        }
     end
 
     -- The field takes whatever width the two buttons beside it leave
@@ -297,21 +277,57 @@ function sbz_ui.search_controls(player, ctx, style)
             enter_after_edit = true,
             on_key_enter = submit,
         }),
-        button("ui_search_icon.png", S("Search"), submit),
-        button("ui_reset_icon.png", S("Reset search and display everything"), function(p, c)
-            if c.filter == "" then return false end
-            sbz_ui.play_click(p:get_player_name())
-            sbz_ui.apply_filter(p, "")
-            c.form.searchbox = ""
-            return true
-        end),
+        gui.ImageButton {
+            w = size,
+            h = size,
+            texture_name = "ui_search_icon.png",
+            tooltip = S("Search"),
+            on_event = submit,
+        },
+        gui.ImageButton {
+            w = size,
+            h = size,
+            texture_name = "ui_reset_icon.png",
+            tooltip = S("Reset search and display everything"),
+            on_event = function(p, c)
+                if c.filter == "" then return false end
+                sbz_ui.play_click(p:get_player_name())
+                sbz_ui.apply_filter(p, "")
+                c.form.searchbox = ""
+                return true
+            end,
+        },
     }
     local nav_row = gui.HBox {
         spacing = metrics.btn_gap,
-        button(icons.first, S("First page"), go_to_page(nil, 1)),
-        button(icons.prev, S("Back one page"), go_to_page(-1)),
-        button(icons.next, S("Forward one page"), go_to_page(1)),
-        button(icons.last, S("Last page"), go_to_page(nil, total_pages)),
+        gui.ImageButton {
+            w = size,
+            h = size,
+            texture_name = icons.first,
+            tooltip = S("First page"),
+            on_event = go_to_page(nil, 1),
+        },
+        gui.ImageButton {
+            w = size,
+            h = size,
+            texture_name = icons.prev,
+            tooltip = S("Back one page"),
+            on_event = go_to_page(-1),
+        },
+        gui.ImageButton {
+            w = size,
+            h = size,
+            texture_name = icons.next,
+            tooltip = S("Forward one page"),
+            on_event = go_to_page(1),
+        },
+        gui.ImageButton {
+            w = size,
+            h = size,
+            texture_name = icons.last,
+            tooltip = S("Last page"),
+            on_event = go_to_page(nil, total_pages),
+        },
     }
 
     local sort_az = sort_button("sbz_az_sort_icon.png", S("Sort by Name, A-Z"), true)

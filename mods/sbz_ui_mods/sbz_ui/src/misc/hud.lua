@@ -5,7 +5,10 @@ local HUD_BAR_MAX_ROWS = 2
 
 -- Floating "wielded item name" HUD text shown above the hotbar, which fades
 -- out a few seconds after the wielded item stops changing.
-local item_names = {}
+---@type fun(player: PlayerRef|string): table Wield-name HUD state; `hud` is nil until added
+local item_names_of = sbz_ui.player_store.register("hud.item_names", function()
+    return {}
+end)
 local dlimit = 3 -- Seconds of inactivity before the text is cleared
 local hudbars_mod = core.get_modpath("hudbars")
 local max_length = sbz_ui.config.max_item_name_length
@@ -21,20 +24,19 @@ local function add_item_name_hud(player)
         off.y = off.y - HUD_ROW_HEIGHT
     end
 
-    item_names[player_name] = {
-        hud = player:hud_add {
-            [core.has_feature("hud_def_type_field") and "type" or "hud_elem_type"] = "text",
-            position = { x = 0.5, y = 1 },
-            offset = off,
-            alignment = { x = 0, y = -1 },
-            number = HUD_COLOR_WHITE,
-            text = "",
-        },
-        dtime = dlimit, -- Start already "expired" so no text shows until the item changes
-        index = 1,
-        itemname = "",
-        lang_code = core.get_player_information(player_name).lang_code,
+    local data = item_names_of(player)
+    data.hud = player:hud_add {
+        [core.has_feature("hud_def_type_field") and "type" or "hud_elem_type"] = "text",
+        position = { x = 0.5, y = 1 },
+        offset = off,
+        alignment = { x = 0, y = -1 },
+        number = HUD_COLOR_WHITE,
+        text = "",
     }
+    data.dtime = dlimit -- Start already "expired" so no text shows until the item changes
+    data.index = 1
+    data.itemname = ""
+    data.lang_code = core.get_player_information(player_name).lang_code
 end
 
 core.register_on_joinplayer(function(player)
@@ -45,20 +47,12 @@ core.register_on_joinplayer(function(player)
     end)
 end)
 
-core.register_on_leaveplayer(function(player)
-    item_names[player:get_player_name()] = nil
-end)
-
 -- Per-tick: fades out stale item-name text, and refreshes it whenever the
 -- wielded item or hotbar index changes.
 core.register_globalstep(function(dtime)
     for _, player in pairs(core.get_connected_players()) do
-        local name = player:get_player_name()
-        local data = item_names[name]
-        if not data or not data.hud then
-            add_item_name_hud(player)
-            data = item_names[name]
-        end
+        local data = item_names_of(player)
+        if not data.hud then add_item_name_hud(player) end
 
         local index = player:get_wield_index()
         local stack = player:get_wielded_item()

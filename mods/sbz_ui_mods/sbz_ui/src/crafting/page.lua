@@ -78,7 +78,7 @@ local function crafting_zone(player, style)
         )
     end
 
-    local arrow = config.enable_craft_all
+    local arrow = config.enable_craft_all and craft_actions.craft_all_available
             and gui.Stack {
                 gui.Image {
                     w = 1,
@@ -148,8 +148,9 @@ end
 -------------------------------------------------------------------------------
 
 -- "To Crafting Grid" button
-sbz_ui.register_button("craft", {
-    image = "ui_craft_icon.png",
+sbz_ui.register_button("crafting_grid", {
+    order = sbz_ui.button_order.crafting_grid,
+    texture_name = "ui_craft_icon.png",
     tooltip = S("Crafting Grid"),
 })
 

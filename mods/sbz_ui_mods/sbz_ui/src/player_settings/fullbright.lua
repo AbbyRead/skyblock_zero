@@ -70,10 +70,6 @@ local function has_creative(player)
     return result
 end
 
-local function has_server_priv(player)
-    return core.check_player_privs(player:get_player_name(), { server = true })
-end
-
 -- Needs the master switch; then creative or the server priv unless that gate is off.
 local function is_fullbright_available(player)
     local config = sbz_ui.config
@@ -82,7 +78,7 @@ local function is_fullbright_available(player)
 
     if not config.fullbright_require_server_or_creative then return true end
 
-    return has_creative(player) or has_server_priv(player)
+    return has_creative(player) or core.check_player_privs(player:get_player_name(), { server = true })
 end
 
 local UNAVAILABLE_MESSAGE = "Fullbright is not available to you."

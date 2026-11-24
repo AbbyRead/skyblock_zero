@@ -11,6 +11,13 @@
 ---recipe nest one level deeper). Stack strings (`"name 2"`) are allowed.
 ---@alias sbz_ui.IngredientSpec string|sbz_ui.IngredientSpec[]
 
+---The fields that identify a recipe when tagging it as canonical: the output and the ingredients
+---(`items` is the alias of `recipe`).
+---@class sbz_ui.CanonicalCraftKey
+---@field output? sbz_ui.OutputSpec
+---@field recipe? sbz_ui.IngredientSpec
+---@field items? sbz_ui.IngredientSpec
+
 ---Recipe as passed to `sbz_ui.register_craft`. `output` is loose here;
 ---registration normalizes it in place into `UiCraftRecipe.output`, so the
 ---same table must be read as `UiCraftRecipe` (or a subclass) afterwards.

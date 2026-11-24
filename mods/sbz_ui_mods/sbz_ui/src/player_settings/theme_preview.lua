@@ -18,6 +18,13 @@ local DEMO_LOOKUP = "lookup"
 local DEMO_TRASH = "trash"
 local LIST_COLOR_NAMES = { "slot", "slot hover", "slot border", "tooltip bg", "tooltip text" }
 
+-- The window that builds the preview hands it a redraw request (through its ctx); the preview
+-- stores what a drop must do here, so it never has to find its parent window.
+---@type fun(player: PlayerRef|string): { on_drop: fun()|nil }
+local demo_of = sbz_ui.player_store.register("theme_preview.demo", function()
+    return {}
+end)
+
 -- Demo slots take no items for good: anything dropped on them comes straight back,
 -- so they only prove that drops reach the list under an icon.
 core.register_on_joinplayer(function(player)
@@ -36,11 +43,8 @@ core.register_on_joinplayer(function(player)
             local leftover = user:get_inventory():add_item("main", stack)
             if not leftover:is_empty() then core.item_drop(leftover, user, user:get_pos()) end
 
-            sbz_ui.settings_form:update_where(function(p, ctx)
-                if p:get_player_name() ~= user:get_player_name() then return false end
-                ctx.drops = (ctx.drops or 0) + 1
-                return true
-            end)
+            local on_drop = demo_of(user).on_drop
+            if on_drop then on_drop() end
         end,
     }, player_name)
     inv:set_size(DEMO_LOOKUP, 1)
@@ -222,8 +226,14 @@ end
 ---@param ctx table
 ---@return table widget
 local function slot_section(player, ctx)
-    local demo = "detached:" .. player:get_player_name() .. "_theme_demo_slots"
+    local player_name = player:get_player_name()
+    local demo = "detached:" .. player_name .. "_theme_demo_slots"
     local metrics = sbz_ui.metrics
+
+    demo_of(player).on_drop = function()
+        ctx.drops = (ctx.drops or 0) + 1
+        if ctx.request_redraw then ctx.request_redraw(player_name) end
+    end
 
     return section(S("Slots"), {
         gui.HBox {
@@ -337,7 +347,7 @@ end
 ---embedded in a form that is redrawn whenever the theme or its config changes.
 ---The preview takes whatever room its parent gives it (mark the parent `expand = true`).
 ---@param player PlayerRef
----@param ctx table Context of the embedding form (holds the click and drop counters)
+---@param ctx table Context of the embedding form: the click and drop counters, and `request_redraw(player_name)` from the window
 ---@return table widget
 function sbz_ui.theme_preview(player, ctx)
     local theme = sbz_ui.get_theme(player)

@@ -48,21 +48,16 @@ local function waypoint_icon(active, hex)
         .. (active and "waypoint_icon_overlay_bright.png" or "waypoint_icon_overlay_dark.png")
 end
 
--- Session state, created on join and dropped on leave.
--- Each waypoint slot now tracks both its text and icon HUD IDs.
----@type table<string, table<integer, { text: HUDID?, icon: HUDID? }>>
-local hud_ids = {}
+-- Session state: HUD element ids by slot index, dropped on leave by the player store.
+---@type fun(player: PlayerRef|string): table<integer, { text: HUDID?, icon: HUDID? }>
+local hud_ids_of = sbz_ui.player_store.register("waypoints.hud_ids", function()
+    return {}
+end)
 
 ---@param pos vector
 ---@return string
 local function format_coords(pos)
     return string.format("(%2d, %2d, %2d)", pos.x, pos.y, pos.z)
-end
-
----@param i integer Waypoint slot index
----@return string
-local function default_name(i)
-    return S("Waypoint @1", i)
 end
 
 ---@param player PlayerRef
@@ -109,7 +104,7 @@ local function refresh_hud(player, waypoints, i)
     local waypoint = waypoints.data[i]
     if not waypoint then return end
 
-    local ids = hud_ids[player:get_player_name()]
+    local ids = hud_ids_of(player)
 
     -- Remove the previous text and icon elements.
     local old_ids = ids[i]
@@ -128,7 +123,7 @@ local function refresh_hud(player, waypoints, i)
         name = format_coords(pos)
         if waypoint.name then name = name .. ", " .. waypoint.name end
     else
-        name = waypoint.name or default_name(i)
+        name = waypoint.name or S("Waypoint @1", i)
     end
 
     ---@type HUDDef.waypoint
@@ -187,24 +182,20 @@ local function set_display_pos(player, enabled)
     refresh_all_huds(player, data)
 end
 
+---Create the HUD elements of a joining player. The engine adapter (engine/join_order.lua) runs
+---this before any other join callback, wired by init.lua.
+---@param player PlayerRef
+local function setup_player(player)
+    refresh_all_huds(player, get_waypoint_data(player))
+end
+
 sbz_ui.waypoints = {
     SLOT_COUNT = SLOT_COUNT,
     hud_colors = hud_colors,
     icon = waypoint_icon,
     format_coords = format_coords,
-    default_name = default_name,
     get_data = get_waypoint_data,
     update_slot = update_slot,
     set_display_pos = set_display_pos,
+    setup_player = setup_player,
 }
-
--- Inserted first so the HUD elements exist before other join callbacks run;
--- core.register_on_joinplayer has no way to request an earlier position.
-table.insert(core.registered_on_joinplayers, 1, function(player)
-    hud_ids[player:get_player_name()] = {}
-    refresh_all_huds(player, get_waypoint_data(player))
-end)
-
-core.register_on_leaveplayer(function(player)
-    hud_ids[player:get_player_name()] = nil
-end)

@@ -7,12 +7,8 @@ local config_from_saved = resolve.config_from_saved
 local substitute = resolve.substitute
 local build_hypertext_prepend = resolve.build_hypertext_prepend
 
-function sbz_ui.get_theme_name(player)
-    return player:get_meta():get_string("theme_name")
-end
-
 function sbz_ui.get_theme_id(player)
-    local name = sbz_ui.get_theme_name(player)
+    local name = player:get_meta():get_string("theme_name")
 
     if sbz_ui.theme_data[name] then return name end
 
@@ -23,27 +19,25 @@ function sbz_ui.get_theme(player)
     return sbz_ui.theme_data[sbz_ui.get_theme_id(player)]
 end
 
--- Protocol versions never change during a session
----@type table<string, integer>
-local protocol_versions = {}
+-- Per-player cache: the client protocol version (never changes during a session) and the
+-- resolved theme state (see ThemeSnapshot in lua_ls/themes.d.lua).
+---@type fun(player: PlayerRef|string): { protocol_version: integer|nil, snapshot: ThemeSnapshot|nil }
+local cache_of = sbz_ui.player_store.register("themes.cache", function()
+    return {}
+end)
 
 ---@param player PlayerRef
 ---@return integer
 local function protocol_version(player)
-    local player_name = player:get_player_name()
-    local cached = protocol_versions[player_name]
-    if cached then return cached end
+    local cache = cache_of(player)
+    if cache.protocol_version then return cache.protocol_version end
 
-    local info = core.get_player_information(player_name)
+    local info = core.get_player_information(player:get_player_name())
     if not info then return 0 end
 
-    protocol_versions[player_name] = info.protocol_version or 0
-    return protocol_versions[player_name]
+    cache.protocol_version = info.protocol_version or 0
+    return cache.protocol_version
 end
-
--- Per-player cache of resolved theme state (see ThemeSnapshot in lua_ls/themes.d.lua)
----@type table<string, ThemeSnapshot>
-local snapshots = {}
 
 ---@param player PlayerRef
 ---@return ThemeSnapshot
@@ -54,8 +48,8 @@ local function snapshot(player)
     local theme = sbz_ui.theme_data[id]
     local config_raw = meta:get_string("theme_config_" .. id)
 
-    local player_name = player:get_player_name()
-    local snap = snapshots[player_name]
+    local cache = cache_of(player)
+    local snap = cache.snapshot
     if
         snap
         and snap.theme == theme
@@ -67,19 +61,15 @@ local function snapshot(player)
     end
 
     snap = build_snapshot(theme, id, name_raw, config_raw, protocol_version(player))
-    snapshots[player_name] = snap
+    cache.snapshot = snap
     return snap
 end
 
 function sbz_ui.invalidate_theme_cache(player)
-    local player_name = player:get_player_name()
-    snapshots[player_name] = nil
-    protocol_versions[player_name] = nil
+    local cache = cache_of(player)
+    cache.snapshot = nil
+    cache.protocol_version = nil
 end
-
-core.register_on_leaveplayer(function(player)
-    sbz_ui.invalidate_theme_cache(player)
-end)
 
 ---@param t table
 ---@return table

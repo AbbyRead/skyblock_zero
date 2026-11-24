@@ -60,11 +60,12 @@ function sbz_ui.go_home(player)
 end
 
 -- Gated by the "home" priv; hidden in the lite UI.
-sbz_ui.register_button("home_gui_set", {
-    image = "sbz_sethome_icon.png",
+sbz_ui.register_button("home_pos_set", {
+    order = sbz_ui.button_order.home_pos_set,
+    texture_name = "sbz_sethome_icon.png",
     tooltip = S("Set Home Position"),
     hide_lite = true,
-    action = function(player)
+    on_event = function(player)
         local player_name = player:get_player_name()
         sbz_ui.set_home(player, player:get_pos())
         local home = sbz_ui.home_pos[player_name]
@@ -78,11 +79,12 @@ sbz_ui.register_button("home_gui_set", {
     end,
 })
 
-sbz_ui.register_button("home_gui_go", {
-    image = "sbz_gohome_icon.png",
+sbz_ui.register_button("home_pos_go", {
+    order = sbz_ui.button_order.home_pos_go,
+    texture_name = "sbz_gohome_icon.png",
     tooltip = S("Go Home"),
     hide_lite = true,
-    action = function(player)
+    on_event = function(player)
         local player_name = player:get_player_name()
         if sbz_ui.go_home(player) then core.sound_play("teleport", { to_player = player_name }) end
     end,

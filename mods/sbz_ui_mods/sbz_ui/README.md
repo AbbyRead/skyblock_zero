@@ -6,8 +6,8 @@ See [docs/UPSTREAM.md](docs/UPSTREAM.md) for how the optional mods are used.
 
 ## Dependencies
 
-- Required: `formspec_ast`, `flow`, `flow_extras`
-- Optional: `flow_inspector`
+- Required: `sbz_base`, `flow`, `flow_extras`
+- Optional: `creative`, `hudbars`, `fakelib` (Craft All is hidden without it)
 
 ## Usage
 
@@ -23,7 +23,7 @@ sbz_ui.register_page("mypage", {
 })
 
 sbz_ui.register_button("mypage", {
-    image = "mymod_button.png",
+    texture_name = "mymod_button.png",
     tooltip = "My page",
 })
 ```
@@ -31,6 +31,7 @@ sbz_ui.register_button("mypage", {
 ## Documentation
 
 - [API.md](API.md): pages, buttons, crafts, sorting, categories, equipment
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): layers, the layer check, accepted engine integration points
 - [docs/FEATURES.md](docs/FEATURES.md): what the UI offers
 - [docs/SETTINGS.md](docs/SETTINGS.md): server settings and chat commands
 - [docs/UPSTREAM.md](docs/UPSTREAM.md): origin of the code and why it was merged
