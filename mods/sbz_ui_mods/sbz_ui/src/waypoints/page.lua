@@ -36,23 +36,6 @@ local function modify_waypoint(i, change)
     end)
 end
 
-local ICON_SIZE = 16 -- match waypoint_icon_pure_mask.png
-
----@param active boolean|nil
----@param hex string ColorString
----@return string texture
-local function waypoint_icon(active, hex)
-    return "[fill:"
-        .. ICON_SIZE
-        .. "x"
-        .. ICON_SIZE
-        .. ":"
-        .. hex
-        .. "^[mask:waypoint_icon_compositing_mask.png"
-        .. "^"
-        .. (active and "waypoint_icon_overlay_bright.png" or "waypoint_icon_overlay_dark.png")
-end
-
 ---A button whose flag waves while the waypoint is shown and coordinates are enabled.
 ---@param style PerPlayerStyle
 ---@param i integer Waypoint slot index
@@ -160,7 +143,7 @@ local function waypoint_row(player, style, i, waypoint, is_editing, display_pos)
         gui.ImageButton {
             w = size,
             h = size,
-            texture_name = waypoint_icon(waypoint.active, hud_color.hex),
+            texture_name = model.icon(waypoint.active, hud_color.hex),
             tooltip = hud_color.name,
             drawborder = false,
             style = FLAT_BUTTON_STYLE,

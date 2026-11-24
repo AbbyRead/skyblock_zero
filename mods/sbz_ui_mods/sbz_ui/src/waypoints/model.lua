@@ -1,6 +1,10 @@
 local S = core.get_translator("sbz_ui")
 
 local SLOT_COUNT = 5
+local ICON_SIZE = 16 -- match waypoint_icon_pure_mask.png
+
+-- The image is shifted upward so it appears above the waypoint text.
+local WAYPOINT_ICON_OFFSET = { x = 0, y = -40 }
 
 ---@param hex string ColorString, "#RRGGBB"
 ---@param name string Translated name
@@ -29,9 +33,24 @@ local hud_colors = {
     color("#F76BB3", S("Pink")),
 }
 
+---@param active boolean|nil
+---@param hex string ColorString
+---@return string texture
+local function waypoint_icon(active, hex)
+    return "[fill:"
+        .. ICON_SIZE
+        .. "x"
+        .. ICON_SIZE
+        .. ":"
+        .. hex
+        .. "^[mask:waypoint_icon_compositing_mask.png"
+        .. "^"
+        .. (active and "waypoint_icon_overlay_bright.png" or "waypoint_icon_overlay_dark.png")
+end
+
 -- Session state, created on join and dropped on leave.
--- Keyed by player name, then by slot index.
----@type table<string, table<integer, HUDID>>
+-- Each waypoint slot now tracks both its text and icon HUD IDs.
+---@type table<string, table<integer, { text: HUDID?, icon: HUDID? }>>
 local hud_ids = {}
 
 ---@param pos vector
@@ -68,7 +87,21 @@ local function get_waypoint_data(player)
     return waypoints
 end
 
----Replace the slot's HUD element with one that matches its saved state.
+---Add a HUD element, handling older engine field naming.
+---@param player PlayerRef
+---@param hud_def table
+---@return HUDID?
+local function add_hud_element(player, hud_def)
+    if not core.features.hud_def_type_field then
+        -- Older engines call the field `hud_elem_type`
+        hud_def.hud_elem_type = hud_def.type
+        hud_def.type = nil
+    end
+
+    return player:hud_add(hud_def)
+end
+
+---Replace the slot's HUD elements with ones that match its saved state.
 ---@param player PlayerRef
 ---@param waypoints WaypointsData
 ---@param i integer Waypoint slot index
@@ -77,13 +110,19 @@ local function refresh_hud(player, waypoints, i)
     if not waypoint then return end
 
     local ids = hud_ids[player:get_player_name()]
-    if ids[i] then
-        player:hud_remove(ids[i])
+
+    -- Remove the previous text and icon elements.
+    local old_ids = ids[i]
+    if old_ids then
+        if old_ids.text then player:hud_remove(old_ids.text) end
+        if old_ids.icon then player:hud_remove(old_ids.icon) end
         ids[i] = nil
     end
+
     if not waypoint.active then return end
 
     local pos = waypoint.world_pos or vector.new()
+    local hud_color = hud_colors[waypoint.color or 1]
     local name
     if waypoints.display_pos then
         name = format_coords(pos)
@@ -95,17 +134,27 @@ local function refresh_hud(player, waypoints, i)
     ---@type HUDDef.waypoint
     local hud_def = {
         type = "waypoint",
-        number = hud_colors[waypoint.color or 1].rgb,
+        number = hud_color.rgb,
         name = name,
         text = "m",
         world_pos = pos,
     }
-    if not core.features.hud_def_type_field then
-        -- Older engines call the field `hud_elem_type`
-        hud_def.hud_elem_type = "waypoint"
-        hud_def.type = nil
-    end
-    ids[i] = player:hud_add(hud_def)
+
+    ---@type HUDDef.image_waypoint
+    local icon_def = {
+        type = "image_waypoint",
+        name = "Waypoint Icon",
+        text = waypoint_icon(true, hud_color.hex),
+        world_pos = pos,
+        scale = { x = 2.5, y = 2.5 },
+        offset = WAYPOINT_ICON_OFFSET,
+    }
+
+    -- Add both elements and track their IDs.
+    ids[i] = {
+        text = add_hud_element(player, hud_def),
+        icon = add_hud_element(player, icon_def),
+    }
 end
 
 ---@param player PlayerRef
@@ -116,7 +165,7 @@ local function refresh_all_huds(player, waypoints)
     end
 end
 
----Apply `change` to one slot, save it and replace its HUD element.
+---Apply `change` to one slot, save it and replace its HUD elements.
 ---@param player PlayerRef
 ---@param i integer Waypoint slot index
 ---@param change fun(waypoint: WaypointDef)
@@ -141,6 +190,7 @@ end
 sbz_ui.waypoints = {
     SLOT_COUNT = SLOT_COUNT,
     hud_colors = hud_colors,
+    icon = waypoint_icon,
     format_coords = format_coords,
     default_name = default_name,
     get_data = get_waypoint_data,
