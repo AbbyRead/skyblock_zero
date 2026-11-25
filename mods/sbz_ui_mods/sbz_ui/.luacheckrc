@@ -16,7 +16,7 @@ read_globals = {
     "flow", "flow_extras", "sbz_api",
 
     -- Optional dependencies (guarded by get_modpath / global_exists)
-    "doors", "fakelib", "hb", "playersettings", "update_hudbar_positions",
+    "doors", "fakelib", "hb", "playersettings", "update_hudbar_positions", "creative",
 
     -- Engine additions to the standard library
     string = { fields = { "split", "trim" } },
@@ -34,4 +34,11 @@ files["lua_ls/**"] = {
 }
 
 -- Intentionally wraps the engine function.
-files["src/recipes/store.lua"] = { ignore = { "122" } }
+files["src/engine/craft_hook.lua"] = { ignore = { "122" } }
+
+-- Specs: busted globals plus the helper's loader.
+files["spec/**"] = {
+    std = "+busted",
+    globals = { "sbz_env", "sbz_ui", "core", "ItemStack", "vector", "flow", "flow_extras", "sbz_api" },
+    max_line_length = false,
+}

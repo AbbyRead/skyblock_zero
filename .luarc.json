@@ -6,6 +6,7 @@
     "workspace.checkThirdParty": "Disable",
     "workspace.ignoreDir": [
         "mods/sbz_ui_mods/support/flow/test.lua",
+        "mods/sbz_ui_mods/sbz_ui/spec/",
         "mods/slua/tl/"
     ],
     "workspace.library": [

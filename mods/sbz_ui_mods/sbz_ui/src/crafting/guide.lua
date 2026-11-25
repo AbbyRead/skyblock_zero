@@ -285,14 +285,6 @@ local function ingredient_grid(craft, craft_type, display_size)
     }
 end
 
----Invisible button style: no background in any state.
-local INVISIBLE = {
-    bgimg = "",
-    bgimg_pressed = "",
-    border = false,
-    { sel = "$hovered, $pressed, $focused", bgimg = "" },
-}
-
 ---Arrow with the craft type icon on top. The whole arrow and the icon both
 ---apply the craft type filter and show the craft type as tooltip.
 ---@param craft UiCraftRecipe

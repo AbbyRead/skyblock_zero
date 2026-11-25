@@ -39,19 +39,6 @@ function sbz_ui.list(player, fields)
     return widget
 end
 
--- Equivalent inline of sbz_ui.list:
---[[
-return flow_extras.List({
-    inventory_location = "detached:" .. player_name .. "_lookup_slot",
-    list_name = "main",
-    w = 1,
-    h = 1,
-    bgimg = false,
-    align_h = "end",
-    align_v = "end",
-})
-]]
-
 ---Main inventory list; with a theme `list_bg_hotbar`, the first N slots (N = the hotbar size) get that texture
 ---@param player PlayerRef
 function sbz_ui.main_inventory(player)

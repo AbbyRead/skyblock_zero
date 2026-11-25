@@ -11,7 +11,7 @@ presentation (screens, tabs, widgets, and player-facing views) -> application
 data for recipes, categories, equipment, and waypoints) -> foundation (shared helpers,
 layout metrics, config, and per-player session state), with engine integration
 (src/engine) installed right here. Take a look at sbz_ui_architecture.dot for the full
-map. 
+map.
 
 Just a heads-up, if you can't already tell, this init.lua has a bunch of comments erring
 on the side of verbose.  Its a big mod, and I want this to be a safe and clear jumping off

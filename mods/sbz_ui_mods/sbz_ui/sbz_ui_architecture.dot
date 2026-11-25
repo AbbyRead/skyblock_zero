@@ -1,0 +1,235 @@
+// sbz_ui module architecture (layered view).
+// Render: dot -Tsvg sbz_ui_architecture.dot -o sbz_ui_architecture.svg
+//
+// Consumers are at the top, foundations at the bottom.
+// Label "NN name": dofile order in init.lua, then line count.
+// Only browser_widgets and registry were refreshed for the tab-button change (session 15);
+// the rest still shows the session 14 tree and needs regenerating.
+// Fill: green = focused, yellow = mixed concerns, orange = hot spot.
+// Dashed red edge = dependency pointing up or across layers (a smell).
+// Routine edges are omitted: every page file also uses registry, formspecs,
+// util and metrics, eight files read craft_constants, five read config, and registers itself through registry.
+
+digraph sbz_ui {
+    compound = true;
+    rankdir = TB;
+    newrank = true;
+    nodesep = 0.3;
+    ranksep = 0.8;
+    fontname = "Helvetica";
+    labelloc = "t";
+    label = "sbz_ui: module architecture";
+    fontsize = 16;
+    node [shape = box, style = "filled,rounded", fontname = "Helvetica", fontsize = 10, fillcolor = "#d8f0d8", color = "#555555"];
+    edge [color = "#777777", arrowsize = 0.6, fontname = "Helvetica", fontsize = 8];
+
+    // ---- Top: consumers ----
+    subgraph cluster_pages {
+        label = "Pages: register_page + register_button";
+        style = "rounded"; color = "#2a4a9a"; fontsize = 11;
+        craft_actions [label = "31 crafting/actions\n214\nCraft All, organize, rotate,\nclear (no Flow)"];
+        craft_page [label = "32 crafting/page\n196\npage + buttons"];
+        craftguide_page [label = "37 crafting/guide\n524", fillcolor = "#fff3b0"];
+        equipment_page [label = "36 equipment/page\n210"];
+        waypoints_page [label = "39 waypoints/page\n233\npage + rename state"];
+        home [label = "43 misc/home\n92\nflat-file persistence"];
+        misc [label = "44 misc/tabs\n82\nprivs + tab buttons"];
+    }
+
+    subgraph cluster_settings_win {
+        label = "Player Settings window (second Flow form)";
+        style = "rounded"; color = "#8a6a2a"; fontsize = 11;
+        player_settings [label = "40 player_settings/window\n285\nshell + HUD tab + BGM tab", fillcolor = "#fff3b0"];
+        theme_preview [label = "41 player_settings/theme_preview\n364"];
+        player_theme_settings [label = "42 player_settings/themes_tab\n240"];
+    }
+
+    subgraph cluster_equipment {
+        label = "Equipment (no Flow; sbz_ui.equipment is the shared internal table)";
+        style = "rounded"; color = "#6a4a9a"; fontsize = 11;
+        eq_registry [label = "19 equipment/registry\n101\nregister_equipment, hooks,\nlisteners"];
+        eq_storage [label = "33 equipment/storage\n366\nslot access, ids, packing,\nrepair, persistence"];
+        eq_inventory [label = "34 equipment/inventory\n209\ndetached inv + engine callbacks,\ntoggle"];
+        eq_items [label = "35 equipment/items\n66\nthree storinators, recipes"];
+    }
+    subgraph cluster_waypoints {
+        label = "Waypoints (no Flow; sbz_ui.waypoints is the shared internal table)";
+        style = "rounded"; color = "#6a4a9a"; fontsize = 11;
+        waypoints_model [label = "38 waypoints/model\n160\nmeta, HUD elements,\njoin/leave", fillcolor = "#fff3b0"];
+    }
+    hud [label = "45 misc/hud\n86\nwield-name HUD", fillcolor = "#fff3b0"];
+
+    // ---- Middle: inventory window shell ----
+    subgraph cluster_shell {
+        label = "Inventory window shell (sbz_ui.form)";
+        style = "rounded"; color = "#2a6a6a"; fontsize = 11;
+        shell [label = "29 inventory/shell\n175\nstyles, window size, page + browser\ncolumns, sbz_ui.form"];
+        browser_widgets [label = "27 inventory/browser_widgets\n377\ntab strip (gui.ImageButton from defs),\ncategories, grid, status row,\nsearch controls"];
+        compat [label = "28 inventory/compat\n9\ncreative mod no-op"];
+        context [label = "23 inventory/context\n107\nPlayerUIState, change_page,\nshow_error, refresh"];
+        settings [label = "24 inventory/settings\n142\nper-player settings, /ui_lite", fillcolor = "#fff3b0"];
+        item_filter [label = "25 inventory/item_filter\n226\nsearch matchers, sort", fillcolor = "#fff3b0"];
+        item_click [label = "26 inventory/item_click\n36\nitem grid click handler"];
+        lookup_refill [label = "30 inventory/lookup_refill\n113\nlookup/refill inventories + refill slot"];
+    }
+
+    // ---- Lower: data layers with no UI ----
+    subgraph cluster_recipes {
+        label = "Recipe layer";
+        style = "rounded"; color = "#9a6a4a"; fontsize = 11;
+        crafting_index [label = "18 recipes/index\n287\nstartup pipeline (core.after)", fillcolor = "#fff3b0"];
+        crafting_store [label = "13 recipes/store\n177\nconstants + store + canonical\n+ core.register_craft patch", fillcolor = "#fff3b0"];
+        crafting_match [label = "17 recipes/match\n256"];
+        crafting_sort [label = "15 recipes/sort\n89"];
+        crafting_types [label = "16 recipes/types\n149"];
+        group_items [label = "14 recipes/group_items\n121"];
+    }
+
+    subgraph cluster_cats {
+        label = "Category layer";
+        style = "rounded"; color = "#9a4a6a"; fontsize = 11;
+        categories [label = "20 categories/registry\n220"];
+        category_rules [label = "22 categories/rules\n408"];
+        category_defs [label = "21 categories/defs\n151"];
+    }
+
+    // ---- Bottom: shared infrastructure ----
+    subgraph cluster_shared {
+        label = "Shared infrastructure";
+        style = "rounded"; color = "#4a7a9a"; fontsize = 11;
+        formspecs [label = "11 shared/formspecs\n283\nlist, panel, grid, hypertext,\ntrash slot + detached inv", fillcolor = "#fff3b0"];
+        registry [label = "12 shared/registry\n189\npages, tab buttons (ImageButton defs),\ncraft types, settings tabs, callbacks"];
+        util [label = "04 shared/util\n94"];
+        item_info [label = "05 shared/item_info\n38\nitem names, listability"];
+        metrics [label = "01 shared/metrics\n52"];
+        craft_constants [label = "02 shared/craft_constants\n12\nGROUP_PREFIX, CRAFT_GRID_*,\nMATCH_ALL_AMOUNT, DEFAULT_STACK_MAX"];
+        config [label = "03 shared/config\n20\nserver flags from minetest.conf:\nsbz_ui.config, trash_enabled"];
+        theme_state [label = "10 themes/state\n204\nname + config meta, snapshot cache,\ngetters, update, migrate, join"];
+        theme_resolve [label = "09 themes/resolve\n454\ncolors, hue, @@KEY, prepend,\nhypertext tags"];
+        theme_builtin [label = "08 themes/builtin\n182\nfour built-in themes (data)"];
+        theme_registry [label = "07 themes/registry\n50\ntheme_data, order, register_theme"];
+        theme_validate [label = "06 themes/validate\n251\nschema + input checks, texture audit"];
+    }
+
+    // ---- External ----
+    subgraph cluster_ext {
+        label = "External";
+        style = "dashed"; color = "#999999"; fontsize = 11;
+        node [fillcolor = "#f4f4f4", style = "filled"];
+        flow [label = "flow + flow_extras\nmake_gui, widgets, List, Grid"];
+        sbz_base [label = "sbz_base / sbz_api\ncolor, clamp, bgm_handles"];
+        engine [label = "Luanti engine\ndetached inventories, player meta,\nHUD, core.register_craft"];
+        other_mods [label = "other SBZ mods\nitem names, theme textures,\nicon_settings.png"];
+    }
+
+    init [label = "init.lua\ndofile() x45, order matters", fillcolor = "#e8e8e8"];
+
+    // ---- Rank hints (layers, top to bottom) ----
+    { rank = same; init; }
+    { rank = same; craft_page; craftguide_page; equipment_page; waypoints_page; player_settings; home; misc; hud; }
+    { rank = same; shell; theme_preview; player_theme_settings; }
+    { rank = same; context; settings; item_filter; item_click; lookup_refill; }
+    { rank = same; crafting_index; category_rules; category_defs; eq_inventory; eq_items; }
+    { rank = same; waypoints_model; crafting_store; crafting_match; crafting_sort; crafting_types; group_items; categories; eq_storage; }
+    { rank = same; eq_registry; formspecs; registry; theme_state; theme_resolve; util; item_info; metrics; craft_constants; config; }
+    { rank = same; theme_registry; theme_validate; theme_builtin; }
+    { rank = same; flow; sbz_base; engine; other_mods; }
+
+    init -> craft_page [style = invis];
+    craft_page -> shell [style = invis];
+    browser_widgets -> context [style = invis];
+    context -> crafting_index [style = invis];
+    crafting_index -> crafting_store [style = invis];
+    crafting_store -> formspecs [style = invis];
+    formspecs -> theme_validate [style = invis];
+    theme_validate -> flow [style = invis];
+
+    // ---- Shared infrastructure ----
+    theme_state -> theme_resolve;
+    theme_state -> theme_registry [label = "theme_data,\ndefault_theme"];
+    theme_resolve -> theme_validate [label = "validate_theme_\nconfig_input"];
+    theme_registry -> theme_validate [label = "validate_theme"];
+    theme_builtin -> theme_registry [label = "register_theme"];
+    formspecs -> theme_state [label = "theme colors"];
+
+    // ---- Real structure (solid) ----
+    shell -> browser_widgets [label = "tab_buttons, category_panel,\nitem_grid, status_row,\nsearch_controls"];
+    browser_widgets -> context;
+    browser_widgets -> item_filter;
+    browser_widgets -> item_click;
+    item_click -> item_filter [label = "set_filter"];
+    item_click -> context [label = "change_page"];
+    craftguide_page -> item_click [label = "on_item_click"];
+    shell -> settings;
+    browser_widgets -> settings;
+    browser_widgets -> categories [label = "visible categories"];
+    shell -> flow [penwidth = 1.6, color = "#2a4a9a", label = "flow.make_gui"];
+    item_filter -> crafting_store [label = "crafts_for"];
+    item_filter -> categories [label = "sorted lists"];
+    item_filter -> crafting_sort [label = "weights"];
+    lookup_refill -> context;
+    craftguide_page -> crafting_match;
+    craftguide_page -> group_items;
+    craftguide_page -> crafting_store;
+    craft_page -> context;
+    craft_page -> lookup_refill [label = "build_refill_slot"];
+    craft_page -> craft_actions [label = "craft_actions.*"];
+    craft_actions -> util [label = "play_click"];
+    waypoints_page -> waypoints_model [label = "sbz_ui.waypoints\n(internal table)"];
+    equipment_page -> eq_registry [label = "sbz_ui.equipment\n(internal table)"];
+    equipment_page -> eq_storage;
+    equipment_page -> eq_inventory [label = "toggle_slot"];
+    eq_storage -> eq_registry [label = "get_def, call_hook"];
+    eq_inventory -> eq_storage;
+    eq_inventory -> eq_registry;
+    eq_items -> eq_registry [label = "register_equipment"];
+    player_settings -> settings;
+    player_settings -> flow [penwidth = 1.6, color = "#8a6a2a", label = "flow.make_gui #2"];
+    player_settings -> sbz_base;
+    theme_preview -> theme_state;
+    player_theme_settings -> theme_preview;
+    player_theme_settings -> theme_validate [label = "validate"];
+    theme_resolve -> sbz_base;
+    misc -> player_settings [label = "show_settings_formspec"];
+    hud -> settings;
+    crafting_index -> crafting_store;
+    crafting_index -> item_info [label = "is_itemdef_listable"];
+    item_filter -> item_info [label = "has_description"];
+    browser_widgets -> item_info [label = "get_item_description"];
+    craftguide_page -> item_info [label = "get_item_description"];
+    crafting_index -> group_items;
+    crafting_match -> crafting_store;
+    crafting_sort -> crafting_store;
+    group_items -> crafting_store;
+    group_items -> categories;
+    crafting_types -> registry;
+    category_rules -> categories;
+    category_defs -> categories;
+    category_rules -> eq_registry [label = "registered_equipment"];
+    eq_inventory -> engine [style = dashed];
+    lookup_refill -> engine [style = dashed];
+    compat -> engine [style = dashed];
+
+    // ---- Smells (dashed red) ----
+    context -> shell [color = "#cc2222", style = dashed, label = "sbz_ui.form"];
+    context -> item_filter [color = "#cc2222", style = dashed, label = "apply_filter\non join"];
+    settings -> item_filter [color = "#cc2222", style = dashed, label = "apply_filter\non change"];
+    player_settings -> shell [color = "#cc2222", style = dashed, label = "get_style,\nwindow_min_size"];
+    theme_preview -> player_settings [color = "#cc2222", style = dashed, label = "settings_form\n:update_where"];
+    crafting_store -> engine [color = "#cc2222", style = dashed, label = "wraps\ncore.register_craft"];
+    waypoints_model -> engine [color = "#cc2222", style = dashed, label = "inserts into\nregistered_on_joinplayers\n(first)"];
+    category_defs -> other_mods [color = "#cc2222", style = dashed, label = "19 hard-coded\nitem names"];
+    theme_builtin -> other_mods [color = "#cc2222", style = dashed, label = "textures not\nin this mod"];
+
+    // ---- Legend ----
+    subgraph cluster_legend {
+        label = "Legend";
+        style = "dashed"; color = "#999999"; fontsize = 10;
+        node [fontsize = 9, width = 1.5];
+        l1 [label = "focused file", fillcolor = "#d8f0d8"];
+        l2 [label = "mixed concerns", fillcolor = "#fff3b0"];
+        l3 [label = "hot spot", fillcolor = "#ffd9a0"];
+        l1 -> l2 [label = "uses", style = solid];
+        l2 -> l3 [label = "cross-layer or cyclic", color = "#cc2222", style = dashed];
+    }
+}

@@ -1,0 +1,9 @@
+-- Run from the mod root: `busted`
+return {
+    _all = {
+        helper = "spec/helper.lua",
+        pattern = "_spec",
+        ROOT = { "spec" },
+        verbose = true,
+    },
+}
