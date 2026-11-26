@@ -1,6 +1,42 @@
 -- sbz_api.sounds is gone.  Replace with sbz_audio wherever used.
 sbz_audio = {}
 
+---@param sound_name string Name of the registered sound to play.
+---@param play_params? table Extra parameters passed to core.sound_play (e.g. object, pos, max_hear_distance).
+---@param spec_params? table Extra sound spec fields (gain, gain_min, gain_max, fade, pitch_min, pitch_max).
+function sbz_audio.sound_play_natural(sound_name, play_params, spec_params)
+    if not sound_name or sound_name == "" then
+        return
+    end
+
+    play_params = play_params or {}
+    spec_params = spec_params or {}
+
+    local pitch_min = spec_params.pitch_min or 90
+    local pitch_max = spec_params.pitch_max or 110
+    local sound_pitch = math.random(pitch_min, pitch_max) / 100
+
+    local base_gain = spec_params.gain or 0.5
+    local gain_min = spec_params.gain_min or 80 -- percent of base_gain
+    local gain_max = spec_params.gain_max or 120 -- percent of base_gain
+    local sound_gain = base_gain * (math.random(gain_min, gain_max) / 100)
+
+    local spec = {
+        name = sound_name,
+        gain = sound_gain,
+        pitch = sound_pitch,
+        fade = spec_params.fade or 3.0,
+    }
+
+    local params = {
+        object = play_params.object,
+        pos = play_params.pos,
+        max_hear_distance = play_params.max_hear_distance or 8,
+    }
+
+    return core.sound_play(spec, params)
+end
+
 -- Use as a template (include fade if needed on any)
 function sbz_audio.blank()
     local sounds = {
