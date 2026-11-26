@@ -1,5 +1,30 @@
 local S = core.get_translator("sbz_abyss")
 
+local last_hit_time = {}
+
+local function play_varied_hit(pos, player, sound_name, base_gain, max_hear_distance)
+    local key = (player and player:is_player() and player:get_player_name() or "world")
+        .. ":" .. core.pos_to_string(pos)
+    local now = core.get_us_time() / 1e6
+    if last_hit_time[key] and (now - last_hit_time[key]) < 0.12 then
+        return
+    end
+    last_hit_time[key] = now
+
+    sbz_audio.sound_play_natural(
+        sound_name,
+        { pos = pos, max_hear_distance = max_hear_distance or 4 },
+        {
+            gain = base_gain or 0.5,
+            gain_min = 75,
+            gain_max = 125,
+            pitch_min = 85,
+            pitch_max = 115,
+            fade = 0.0,
+        }
+    )
+end
+
 local function abyssal_core_interact(pos, node, puncher, itemstack, pointed_thing)
     if not pointed_thing then --this is on_punch instead, which doesn't use itemstack
         pointed_thing = itemstack
@@ -16,10 +41,7 @@ local function abyssal_core_interact(pos, node, puncher, itemstack, pointed_thin
     if not puncher:is_player() then return end
     if puncher:is_player() then unlock_achievement(puncher:get_player_name(), "qid_abyssal_core") end
 
-    core.sound_play(
-        { name = "mix_weird_hit", gain = 0.5, pitch = math.random(50, 100) / 100 },
-        { pos = pos, max_hear_distance = 4 }
-    )
+    play_varied_hit(pos, puncher, "mix_weird_hit", 0.5, 4)
     if multi and multi ~= 0 then n = multi end
 
     local drops = {}
@@ -54,7 +76,7 @@ local action = function(pos, _, puncher)
     local tool_name = itemstack:get_name()
     local can_extract_from_emitter = core.get_item_group(tool_name, "core_drop_multi") > 0
     if can_extract_from_emitter then
-        core.sound_play({ name = "mix_rubber_hit_noisy_gassy" }, { pos = pos, max_hear_distance = 4 })
+        play_varied_hit(pos, puncher, "mix_rubber_hit_noisy_gassy", 0.5, 4)
     else
         core.sound_play({ name = "foley_annoying_honk", gain = 0.8, pitch = 0.9 }, { pos = pos, max_hear_distance = 4 })
         if puncher.is_fake_player then return end
