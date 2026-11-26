@@ -125,13 +125,44 @@ local function make_itemstack(env)
     local data = setmetatable({}, { __mode = "k" })
     local methods = {}
 
-    local function new(count_name, count, wear)
+    -- Metadata is written as `"\1key\2value\3..."` like the engine, so it survives
+    -- to_string() and ItemStack(str).
+    local function encode_meta(meta)
+        local keys = {}
+        for key in pairs(meta) do
+            keys[#keys + 1] = key
+        end
+        table.sort(keys)
+        local parts = {}
+        for _, key in ipairs(keys) do
+            parts[#parts + 1] = "\1" .. key .. "\2" .. meta[key] .. "\3"
+        end
+        return table.concat(parts)
+    end
+
+    local function decode_meta(text)
+        local meta = {}
+        for key, value in text:gmatch("\1([^\2]*)\2([^\3]*)\3") do
+            meta[key] = value
+        end
+        return meta
+    end
+
+    local function quote(text)
+        return '"' .. text:gsub("[\\\"]", "\\%0") .. '"'
+    end
+
+    local function unquote(text)
+        return (text:sub(2, -2):gsub("\\(.)", "%1"))
+    end
+
+    local function new(name, count, wear, meta)
         local proxy = newproxy(true)
         getmetatable(proxy).__index = methods
         getmetatable(proxy).__tostring = function(self)
             return methods.to_string(self)
         end
-        data[proxy] = { name = count_name or "", count = count or 0, wear = wear or 0, meta = {} }
+        data[proxy] = { name = name or "", count = count or 0, wear = wear or 0, meta = meta or {} }
         if data[proxy].name == "" then data[proxy].count = 0 end
         return proxy
     end
@@ -140,14 +171,13 @@ local function make_itemstack(env)
         if arg == nil then return new() end
         if type(arg) == "userdata" then
             local d = data[arg]
-            local copy = new(d.name, d.count, d.wear)
-            data[copy].meta = table.copy(d.meta)
-            return copy
+            return new(d.name, d.count, d.wear, table.copy(d.meta))
         end
         if type(arg) == "table" then return new(arg.name, arg.count or 1, arg.wear) end
-        local name, count, wear = tostring(arg):match("^(%S+)%s*(%d*)%s*(%d*)$")
+        local name, count, wear, rest = tostring(arg):match('^(%S+)%s*(%d*)%s*(%d*)%s*(.-)$')
         if not name then return new() end
-        return new(name, count ~= "" and tonumber(count) or 1, tonumber(wear))
+        local meta = rest:sub(1, 1) == '"' and decode_meta(unquote(rest)) or nil
+        return new(name, count ~= "" and tonumber(count) or 1, tonumber(wear), meta)
     end
 
     function methods.get_name(self)
@@ -156,6 +186,9 @@ local function make_itemstack(env)
     function methods.get_meta(self)
         local fields = data[self].meta
         return {
+            get = function(_, key)
+                return fields[key]
+            end,
             get_string = function(_, key)
                 return fields[key] or ""
             end,
@@ -170,6 +203,10 @@ local function make_itemstack(env)
     function methods.get_wear(self)
         return data[self].wear
     end
+    function methods.set_wear(self, wear)
+        data[self].wear = wear
+        return true
+    end
     function methods.is_empty(self)
         return data[self].name == "" or data[self].count <= 0
     end
@@ -178,19 +215,39 @@ local function make_itemstack(env)
         if count <= 0 then data[self].name = "" end
         return true
     end
+    function methods.set_name(self, name)
+        data[self].name = name
+        return true
+    end
     function methods.clear(self)
-        data[self].name, data[self].count = "", 0
+        data[self].name, data[self].count, data[self].wear, data[self].meta = "", 0, 0, {}
     end
     function methods.to_string(self)
         local d = data[self]
         if d.name == "" or d.count <= 0 then return "" end
+        local meta = encode_meta(d.meta)
         local s = d.name
-        if d.count ~= 1 or d.wear ~= 0 then s = s .. " " .. d.count end
-        if d.wear ~= 0 then s = s .. " " .. d.wear end
+        if d.count ~= 1 or d.wear ~= 0 or meta ~= "" then s = s .. " " .. d.count end
+        if d.wear ~= 0 or meta ~= "" then s = s .. " " .. d.wear end
+        if meta ~= "" then s = s .. " " .. quote(meta) end
         return s
     end
     function methods.get_definition(self)
         return env.core.registered_items[data[self].name] or {}
+    end
+    function methods.get_description(self)
+        local d = data[self]
+        local custom = d.meta.description
+        if custom then return custom end
+        local def = env.core.registered_items[d.name]
+        return def and def.description or d.name
+    end
+    function methods.get_short_description(self)
+        local d = data[self]
+        if d.meta.short_description then return d.meta.short_description end
+        local def = env.core.registered_items[d.name]
+        if def and def.short_description then return def.short_description end
+        return methods.get_description(self):match("^[^\n]*")
     end
     function methods.get_stack_max(self)
         local def = env.core.registered_items[data[self].name]
@@ -201,7 +258,7 @@ local function make_itemstack(env)
     end
     function methods.take_item(self, n)
         n = math.min(n or 1, data[self].count)
-        local taken = new(data[self].name, n, data[self].wear)
+        local taken = new(data[self].name, n, data[self].wear, table.copy(data[self].meta))
         methods.set_count(self, data[self].count - n)
         return taken
     end
@@ -210,6 +267,7 @@ local function make_itemstack(env)
         if methods.is_empty(other) then return other end
         if methods.is_empty(self) then
             data[self].name, data[self].wear = data[other].name, data[other].wear
+            data[self].meta = table.copy(data[other].meta)
             data[self].count = 0
         elseif data[self].name ~= data[other].name then
             return other
@@ -217,14 +275,15 @@ local function make_itemstack(env)
         local room = methods.get_stack_max(self) - data[self].count
         local moved = math.min(room, data[other].count)
         data[self].count = data[self].count + moved
-        return new(data[other].name, data[other].count - moved, data[other].wear)
+        return new(data[other].name, data[other].count - moved, data[other].wear, table.copy(data[other].meta))
     end
     function methods.item_fits(self, other)
         local left = methods.add_item(parse(self), other)
         return methods.is_empty(left)
     end
     function methods.peek_item(self, n)
-        return new(data[self].name, math.min(n or 1, data[self].count), data[self].wear)
+        local d = data[self]
+        return new(d.name, math.min(n or 1, d.count), d.wear, table.copy(d.meta))
     end
     function methods.to_table(self)
         if methods.is_empty(self) then return nil end
@@ -380,12 +439,15 @@ local function make_meta()
     function meta:set_int(key, value)
         values[key] = tostring(value)
     end
+    function meta:set_float(key, value)
+        values[key] = tostring(value)
+    end
     return meta
 end
 
 ---@param env table
 ---@param name string
----@param opts? { privs?: table, creative?: boolean, pos?: table, protocol_version?: integer }
+---@param opts? { privs?: table, creative?: boolean, pos?: table, protocol_version?: integer, lang_code?: string }
 local function make_player(env, name, opts)
     opts = opts or {}
     local player = {
@@ -395,13 +457,19 @@ local function make_player(env, name, opts)
         _inv = make_inventory(env),
         _wielded = env.ItemStack(),
         huds = {},
+        hud_changes = {},
         next_hud_id = 1,
         formspec_prepend = nil,
         lighting = nil,
+        _hotbar = 8,
+        _wield_index = 1,
+        _properties = { zoom_fov = 0 },
+        _lang = opts.lang_code or "",
     }
     player._inv:set_size("main", 32)
     player._inv:set_size("craft", 9)
     player._inv:set_width("craft", 3)
+    player._inv:set_size("craftpreview", 1)
 
     function player:get_player_name()
         return self._name
@@ -436,7 +504,10 @@ local function make_player(env, name, opts)
     function player:hud_remove(id)
         self.huds[id] = nil
     end
-    function player:hud_change() end
+    function player:hud_change(id, stat, value)
+        self.hud_changes[#self.hud_changes + 1] = { id = id, stat = stat, value = value }
+        if self.huds[id] then self.huds[id][stat] = value end
+    end
     function player:set_formspec_prepend(text)
         self.formspec_prepend = text
     end
@@ -447,10 +518,22 @@ local function make_player(env, name, opts)
         self.lighting = def
     end
     function player:get_wield_index()
-        return 1
+        return self._wield_index
     end
-    function player:hud_set_hotbar_itemcount() end
-    function player:set_properties() end
+    function player:hud_get_hotbar_itemcount()
+        return self._hotbar
+    end
+    function player:hud_set_hotbar_itemcount(count)
+        self._hotbar = count
+    end
+    function player:get_properties()
+        return table.copy(self._properties)
+    end
+    function player:set_properties(props)
+        for k, v in pairs(props) do
+            self._properties[k] = v
+        end
+    end
     return player
 end
 
@@ -498,7 +581,7 @@ local function normalize_craft(def)
     elseif kind == "shapeless" then
         return { type = "normal", width = 0, output = def.output, items = table.copy(def.recipe) }
     elseif kind == "cooking" then
-        return { type = "cooking", width = 3, output = def.output, items = { def.recipe } }
+        return { type = "cooking", width = 3, output = def.output, items = { def.recipe }, cooktime = def.cooktime }
     end
     return nil
 end
@@ -552,7 +635,7 @@ end
 ---------------------------------------------------------------------------
 
 ---Replace every engine global with a fresh mock and return the handle that specs use.
----@param opts? { settings?: table<string, any>, mods?: table<string, string>, creative?: boolean }
+---@param opts? { settings?: table<string, any>, mods?: table<string, string>, creative?: boolean, features?: table<string, boolean>, globals?: table|fun(env: table): table, worldpath?: string }
 ---@return table env
 function M.install(opts)
     opts = opts or {}
@@ -606,6 +689,13 @@ function M.install(opts)
         settings = settings,
     }
     env.core = core
+    env.hue_calls = {}
+    function env.rotate_hue(color)
+        return color
+    end
+    for k, v in pairs(opts.features or {}) do
+        core.features[k] = v
+    end
 
     function core.log(level, text)
         env.logs[#env.logs + 1] = { level = level, text = text }
@@ -644,14 +734,41 @@ function M.install(opts)
     function core.encode_base64(s)
         return s
     end
+    core.decode_base64 = core.encode_base64
+    -- Identity: specs only need the round trip, not real deflate
+    function core.compress(s)
+        return s
+    end
+    core.decompress = core.compress
+    function core.get_modnames()
+        local names = {}
+        for name in pairs(opts.mods or {}) do
+            names[#names + 1] = name
+        end
+        table.sort(names)
+        return names
+    end
+    function core.get_dir_list(path, is_dir)
+        local ok, lfs = pcall(require, "lfs")
+        local out = {}
+        if not ok or lfs.attributes(path, "mode") ~= "directory" then return out end
+        for entry in lfs.dir(path) do
+            if entry ~= "." and entry ~= ".." then
+                local mode = lfs.attributes(path .. "/" .. entry, "mode")
+                if is_dir == nil or (mode == "directory") == is_dir then out[#out + 1] = entry end
+            end
+        end
+        table.sort(out)
+        return out
+    end
     function core.get_worldpath()
         return opts.worldpath or "/tmp/sbz_ui_spec_world"
     end
     function core.get_modpath(name)
         return (opts.mods or {})[name]
     end
-    function core.has_feature()
-        return false
+    function core.has_feature(name)
+        return core.features[name] == true
     end
 
     -- Time and lifecycle
@@ -667,13 +784,18 @@ function M.install(opts)
     function core.register_on_leaveplayer(fn)
         table.insert(core.registered_on_leaveplayers, fn)
     end
-    for _, name in ipairs {
-        "register_on_respawnplayer",
-        "register_on_dieplayer",
-        "register_globalstep",
-        "register_allow_player_inventory_action",
+    -- Callbacks specs may fire through env.die / env.respawn / env.step / env.allow_inventory_action
+    for register, registry in pairs {
+        register_on_respawnplayer = "registered_on_respawnplayers",
+        register_on_dieplayer = "registered_on_dieplayers",
+        register_globalstep = "registered_globalsteps",
+        register_allow_player_inventory_action = "registered_allow_player_inventory_actions",
+        register_on_craft = "registered_on_crafts",
     } do
-        core[name] = function() end
+        core[registry] = core[registry] or {}
+        core[register] = function(fn)
+            table.insert(core[registry], fn)
+        end
     end
     function core.register_chatcommand(name, def)
         core.registered_chatcommands[name] = def
@@ -713,7 +835,7 @@ function M.install(opts)
     function core.get_player_information(name)
         local player = env.players[name]
         if not player then return nil end
-        return { protocol_version = player._protocol or 50, lang_code = "" }
+        return { protocol_version = player._protocol or 50, lang_code = player._lang }
     end
     env.privs = {}
     env.creative_players = {}
@@ -726,7 +848,9 @@ function M.install(opts)
         env.sounds[#env.sounds + 1] = type(spec) == "table" and spec.name or spec
     end
     core.sound_fade = function() end
-    function core.item_drop()
+    env.drops = {}
+    function core.item_drop(stack, dropper, pos)
+        env.drops[#env.drops + 1] = { stack = env.ItemStack(stack), dropper = dropper, pos = pos }
         return nil
     end
 
@@ -773,7 +897,9 @@ function M.install(opts)
     core.register_node = register("node", core.registered_nodes)
     core.register_craftitem = register("craft", core.registered_craftitems)
     core.register_tool = register("tool", core.registered_tools)
+    env.craft_defs = {}
     function core.register_craft(def)
+        env.craft_defs[#env.craft_defs + 1] = def -- as the engine received it
         local normal = normalize_craft(def)
         if normal then env.engine_crafts[#env.engine_crafts + 1] = normal end
     end
@@ -787,8 +913,103 @@ function M.install(opts)
         end
         return out
     end
-    function core.get_craft_result()
-        return { item = env.ItemStack() }, { items = {} }
+    ---Does an ingredient spec (item name or "group:a,b") accept an item name?
+    local function spec_matches(spec, name)
+        if name == "" then return false end
+        if spec:sub(1, 6) ~= "group:" then return spec == name end
+        local def = core.registered_items[name]
+        if not def then return false end
+        for group in spec:sub(7):gmatch("[^,]+") do
+            if (def.groups[group] or 0) == 0 then return false end
+        end
+        return true
+    end
+
+    ---Bounding box of the non-empty cells of a width-wide list (1-based, inclusive)
+    local function bounds(width, cells, last)
+        local x0, x1, y0, y1
+        for i = 1, last do
+            if cells[i] and cells[i] ~= "" then
+                local x, y = (i - 1) % width + 1, math.floor((i - 1) / width) + 1
+                x0, x1 = math.min(x0 or x, x), math.max(x1 or x, x)
+                y0, y1 = math.min(y0 or y, y), math.max(y1 or y, y)
+            end
+        end
+        return x0, x1, y0, y1
+    end
+
+    local function shaped_matches(craft, names, width)
+        local rx0, rx1, ry0, ry1 = bounds(craft.width, craft.items, table.maxn(craft.items))
+        local ix0, ix1, iy0, iy1 = bounds(width, names, #names)
+        if not rx0 or not ix0 then return false end
+        if rx1 - rx0 ~= ix1 - ix0 or ry1 - ry0 ~= iy1 - iy0 then return false end
+        for dy = 0, ry1 - ry0 do
+            for dx = 0, rx1 - rx0 do
+                local spec = craft.items[(ry0 - 1 + dy) * craft.width + rx0 + dx]
+                local name = names[(iy0 - 1 + dy) * width + ix0 + dx] or ""
+                if (spec or "") == "" then
+                    if name ~= "" then return false end
+                elseif not spec_matches(spec, name) then
+                    return false
+                end
+            end
+        end
+        return true
+    end
+
+    local function shapeless_matches(craft, names)
+        local present = {}
+        for _, name in ipairs(names) do
+            if name ~= "" then present[#present + 1] = name end
+        end
+        local specs = {}
+        for _, spec in pairs(craft.items) do
+            specs[#specs + 1] = spec
+        end
+        if #present ~= #specs then return false end
+        local used = {}
+        for _, spec in ipairs(specs) do
+            local found
+            for i, name in ipairs(present) do
+                if not used[i] and spec_matches(spec, name) then
+                    found = i
+                    break
+                end
+            end
+            if not found then return false end
+            used[found] = true
+        end
+        return true
+    end
+
+    ---Real shaped, shapeless and cooking matching over `env.engine_crafts`; returns the
+    ---output and the input with one of each used item removed, like the engine.
+    function core.get_craft_result(input)
+        local stacks, names = {}, {}
+        for i, stack in ipairs(input.items) do
+            stacks[i] = env.ItemStack(stack)
+            names[i] = stacks[i]:is_empty() and "" or stacks[i]:get_name()
+        end
+        for _, craft in ipairs(env.engine_crafts) do
+            local hit
+            if input.method == "cooking" and craft.type == "cooking" then
+                hit = names[1] == craft.items[1]
+            elseif input.method == "normal" and craft.type == "normal" then
+                if craft.width == 0 then
+                    hit = shapeless_matches(craft, names)
+                else
+                    hit = shaped_matches(craft, names, input.width)
+                end
+            end
+            if hit then
+                for _, stack in ipairs(stacks) do
+                    if not stack:is_empty() then stack:take_item(1) end
+                end
+                return { item = env.ItemStack(craft.output), time = craft.cooktime or 0, replacements = {} },
+                    { items = stacks }
+            end
+        end
+        return { item = env.ItemStack(), time = 0, replacements = {} }, { items = stacks }
     end
     function core.get_node_drops(name)
         return { name }
@@ -814,6 +1035,33 @@ function M.install(opts)
             fn(player)
         end
         env.players[player:get_player_name()] = nil
+    end
+    function env.new_inventory()
+        return make_inventory(env)
+    end
+    function env.die(player)
+        for _, fn in ipairs(core.registered_on_dieplayers) do
+            fn(player)
+        end
+    end
+    function env.respawn(player)
+        for _, fn in ipairs(core.registered_on_respawnplayers) do
+            fn(player)
+        end
+    end
+    function env.step(dtime)
+        for _, fn in ipairs(core.registered_globalsteps) do
+            fn(dtime)
+        end
+    end
+    ---Runs the allow_player_inventory_action callbacks; the smallest answer wins, like the engine.
+    function env.allow_inventory_action(player, action, inventory, info)
+        local result = info.count or (info.stack and info.stack:get_count()) or 99
+        for _, fn in ipairs(core.registered_allow_player_inventory_actions) do
+            local answer = fn(player, action, inventory, info)
+            if answer ~= nil and answer < result then result = answer end
+        end
+        return result
     end
     function env.run_after()
         local guard = 0
@@ -853,8 +1101,10 @@ function M.install(opts)
             return math.max(lo, math.min(hi, v))
         end,
         color = {
-            rotate_hue_colorstring = function(color)
-                return color
+            -- Records calls; `env.rotate_hue` (default: identity) decides the result
+            rotate_hue_colorstring = function(color, hue)
+                env.hue_calls[#env.hue_calls + 1] = { color = color, hue = hue }
+                return env.rotate_hue(color, hue)
             end,
         },
         bgm_handles = {},
@@ -865,6 +1115,15 @@ function M.install(opts)
     _G.playersettings = nil
     _G.hb = nil
     _G.fakelib = nil
+    _G.update_hudbar_positions = nil
+
+    -- Optional-mod globals must exist before init.lua runs (some are read at load time).
+    -- `opts.globals` is a table, or a function(env) returning one.
+    local extra = opts.globals
+    if type(extra) == "function" then extra = extra(env) end
+    for k, v in pairs(extra or {}) do
+        _G[k] = v
+    end
 
     return env
 end

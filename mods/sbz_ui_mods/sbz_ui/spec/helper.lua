@@ -14,10 +14,14 @@ package.path = MOD_ROOT .. "/spec/?.lua;" .. package.path
 local engine = require("support.engine")
 
 local sbz_env = {}
+sbz_env.root = MOD_ROOT
+
+-- Widget-tree helpers: sbz_env.widgets.first(tree, { type = "Button", label = "Open" })
+sbz_env.widgets = require("support.widgets")
 
 ---Fresh engine mock plus the real mod. Register items and crafts afterwards, then call
 ---`env.initialize()` to run the startup phases.
----@param opts? { settings?: table<string, any>, mods?: table<string, string>, creative?: boolean }
+---@param opts? { settings?: table<string, any>, mods?: table<string, string>, creative?: boolean, features?: table<string, boolean>, globals?: table|fun(env: table): table }
 ---@return table env
 function sbz_env.load(opts)
     opts = opts or {}

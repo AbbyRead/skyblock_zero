@@ -351,7 +351,6 @@ core.sound_play = sound_play
 local handles = {}
 
 sbz_api.bgm_handles = handles
-
 core.register_chatcommand("bgm_volume", {
     description = S("Adjusts volume of background music"),
     params = "[volume, 0 to 100%]",
