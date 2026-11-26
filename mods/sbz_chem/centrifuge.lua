@@ -178,13 +178,21 @@ listring[current_player;main]listring[context;src]listring[current_player;main]l
             meta:set_string("infotext", "Working...")
 
             local src = inv:get_list("src") or {}
-            local crafts, success, slot = sbz_api.recipe.resolve_craft_raw_single(src, "centrifuging", true)
+            local input_stack = ItemStack(src[1])
+            local lookup_stack = input_stack
+            local consume_count = 1
+
+            if input_stack:get_name() == "sbz_resources:pebbles" and input_stack:get_count() >= 8 then
+                lookup_stack = ItemStack("sbz_resources:gravel")
+                consume_count = 8
+            end
+
+            local crafts, success = sbz_api.recipe.resolve_craft_raw_single(lookup_stack, "centrifuging", false)
             if not success then
                 meta:set_string("infotext", "Invalid/no recipe")
                 return 0
             end
 
-            local decremented_input = ItemStack(src[1])
             local outputs = {}
 
             for _, v in pairs(crafts) do
@@ -196,7 +204,6 @@ listring[current_player;main]listring[context;src]listring[current_player;main]l
             for k, v in ipairs(outputs) do
                 if not inv:room_for_item("dst", v) then
                     meta:set_string("infotext", "Full")
-                    -- undo
                     for kk, vv in ipairs(outputs) do
                         if kk >= k then break end
                         inv:remove_item("dst", vv)
@@ -207,8 +214,28 @@ listring[current_player;main]listring[context;src]listring[current_player;main]l
                 end
             end
 
-            decremented_input:take_item(1)
-            inv:set_stack("src", 1, decremented_input)
+            local dst = inv:get_list("dst") or {}
+            for i, stack in ipairs(dst) do
+                if stack:get_name() == "sbz_resources:pebbles" and stack:get_count() >= stack:get_stack_max() then
+                    local full_stacks = math.floor(stack:get_count() / stack:get_stack_max())
+                    local pebbles_to_convert = full_stacks * stack:get_stack_max()
+                    local gravel_gain = full_stacks * (stack:get_stack_max() / 8)
+                    local gravel_stack = ItemStack("sbz_resources:gravel " .. tostring(gravel_gain))
+
+                    local test_stack = ItemStack(stack)
+                    test_stack:take_item(pebbles_to_convert)
+                    inv:set_stack("dst", i, test_stack)
+
+                    if inv:room_for_item("dst", gravel_stack) then
+                        inv:add_item("dst", gravel_stack)
+                    else
+                        inv:set_stack("dst", i, stack)
+                    end
+                end
+            end
+
+            input_stack:take_item(consume_count)
+            inv:set_stack("src", 1, input_stack)
             core.sound_play({ name = "mix_machine_spin_muffled", gain = 0.8 }, {
                 pos = pos,
                 max_hear_distance = 6.0,
