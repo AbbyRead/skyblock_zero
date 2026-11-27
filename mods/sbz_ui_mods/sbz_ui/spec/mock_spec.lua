@@ -31,6 +31,33 @@ describe("engine mock", function()
         end)
     end)
 
+    describe("inventory lists", function()
+        it("removes a list, and its width, when the size is set to 0", function()
+            local env = sbz_env.load()
+            local inv = env.new_inventory()
+            inv:set_size("craft", 9)
+            inv:set_width("craft", 3)
+
+            inv:set_size("craft", 0)
+
+            assert.is_nil(inv:get_list("craft"))
+            assert.equal(0, inv:get_size("craft"))
+            assert.equal(0, inv:get_width("craft"))
+        end)
+
+        it("keeps the stacks that still fit when a list shrinks", function()
+            local env = sbz_env.load()
+            local inv = env.new_inventory()
+            inv:set_size("main", 4)
+            inv:set_stack("main", 2, "default:stone 3")
+
+            inv:set_size("main", 2)
+
+            assert.equal(2, inv:get_size("main"))
+            assert.equal("default:stone 3", inv:get_stack("main", 2):to_string())
+        end)
+    end)
+
     describe("get_craft_result", function()
         before_each(function()
             for _, name in ipairs { "a", "b", "out" } do

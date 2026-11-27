@@ -309,7 +309,13 @@ local function make_inventory(env)
         return lists[name]
     end
 
+    local widths = {}
     function inv:set_size(name, size)
+        -- Like the engine, size 0 removes the list (and its width)
+        if size <= 0 then
+            lists[name], widths[name] = nil, nil
+            return true
+        end
         local list = lists[name] or {}
         for i = #list + 1, size do
             list[i] = env.ItemStack()
@@ -323,7 +329,6 @@ local function make_inventory(env)
     function inv:get_size(name)
         return lists[name] and #lists[name] or 0
     end
-    local widths = {}
     function inv:set_width(name, width)
         widths[name] = width
     end
