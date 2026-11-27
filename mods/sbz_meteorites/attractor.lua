@@ -1,83 +1,105 @@
 local S = core.get_translator("sbz_meteorites")
+local config = sbz_meteorites.config.attractor
 
-local elapsed = 0
+local ATTRACTOR = "sbz_meteorites:gravitational_attractor"
+local REPULSOR = "sbz_meteorites:gravitational_repulsor"
+local ENTITY = "sbz_meteorites:gravitational_attractor_entity"
+local EFFECT_ID = "sbz_meteorite:attracted"
 
 playereffects.register_effect_type("attracted", "Attracted", "fx_attracted.png", {
     "speed",
     "gravity",
 }, function(player)
     unlock_achievement(player:get_player_name(), "qid_secret_attracted")
-    player_monoids.gravity:add_change(player, 0, "sbz_meteorite:attracted")
-    player_monoids.speed:add_change(player, 0, "sbz_meteorite:attracted")
-end, function(fx, player)
-    player_monoids.gravity:del_change(player, "sbz_meteorite:attracted")
-    player_monoids.speed:del_change(player, "sbz_meteorite:attracted")
+    player_monoids.gravity:add_change(player, 0, EFFECT_ID)
+    player_monoids.speed:add_change(player, 0, EFFECT_ID)
+end, function(_, player)
+    player_monoids.gravity:del_change(player, EFFECT_ID)
+    player_monoids.speed:del_change(player, EFFECT_ID)
 end, false, true)
 
-local function attract_meteorites(pos, dtime, t)
-    elapsed = elapsed + dtime
+---@param from vector
+---@param to vector
+---@return vector
+local function get_attraction(from, to)
+    local dir = to - from
+    local length = vector.length(dir)
+    if length == 0 then return vector.zero() end
 
-    local function inner_loop(obj)
-        if
-            not (
-                (obj:is_player() and obj:get_wielded_item())
-                or (obj:get_luaentity() and obj:get_luaentity().name == "sbz_meteorites:meteorite")
-                or (obj:get_luaentity() and obj:get_luaentity().typename == "meteorite")
-            )
-        then
-            return
-        end
-
-        local magnitude = 256
-        if obj:is_player() then
-            if not playereffects.has_effect_type(obj:get_player_name(), "immune") then
-                local wielded_item = obj:get_wielded_item()
-                if wielded_item:is_empty() then return end
-
-                magnitude = (wielded_item:get_definition().groups or {}).attraction
-                if not magnitude then return end
-                magnitude = magnitude * wielded_item:get_count()
-                playereffects.apply_effect_type("attracted", 2, obj)
-            else
-                return
-            end
-        end
-        obj:add_velocity(t * dtime * sbz_api.get_attraction(obj:get_pos(), pos) * magnitude)
-        if elapsed > 1 then
-            core.add_particlespawner({
-                time = 1,
-                amount = math.floor(vector.distance(pos, obj:get_pos()) / 2),
-                exptime = 2,
-                size = { min = 2, max = 4 },
-                drag = 3,
-                pos = { min = pos, max = obj:get_pos() },
-                texture = "meteorite_trail_emitter.png"
-                    .. (t < 0 and "^[colorize:#ffcccc:alpha" or "^[colorize:#888888:alpha"),
-                animation = { type = "vertical_frames", aspect_width = 4, aspect_height = 4, length = -1 },
-                glow = 7,
-                attract = {
-                    kind = "line",
-                    origin = vector.zero(),
-                    origin_attached = obj,
-                    direction = pos - obj:get_pos(),
-                    strength = 3,
-                    die_on_contact = false,
-                },
-            })
-        end
-    end
-    for _, obj in ipairs(core.get_objects_inside_radius(pos, 200)) do
-        inner_loop(obj)
-    end
-    if elapsed > 1 then elapsed = 0 end
+    return vector.normalize(dir) * length ^ -2
 end
 
-sbz_api.attract_meteorites = attract_meteorites
+---@param obj ObjectRef
+---@return number? magnitude Nil if the object is unaffected.
+local function get_magnitude(obj)
+    if obj:is_player() then
+        if playereffects.has_effect_type(obj:get_player_name(), "immune") then return nil end
 
----@class sbz.AttractorEntity: Entity
----@field type 1|-1 `1` attracts, `-1` repels.
+        local wielded = obj:get_wielded_item()
+        if wielded:is_empty() then return nil end
 
-core.register_entity("sbz_meteorites:gravitational_attractor_entity", {
+        local attraction = (wielded:get_definition().groups or {}).attraction
+        if not attraction then return nil end
+
+        playereffects.apply_effect_type("attracted", config.effect_duration, obj)
+        return attraction * wielded:get_count()
+    end
+
+    if sbz_meteorites.get_meteorite(obj) then return config.default_magnitude end
+end
+
+---@param pos vector Attractor position.
+---@param obj ObjectRef Attracted object.
+---@param sign 1|-1
+local function spawn_attraction_particles(pos, obj, sign)
+    local obj_pos = obj:get_pos()
+
+    core.add_particlespawner({
+        time = 1,
+        amount = math.floor(vector.distance(pos, obj_pos) / 2),
+        exptime = 2,
+        size = { min = 2, max = 4 },
+        drag = 3,
+        pos = { min = pos, max = obj_pos },
+        texture = "meteorite_trail_emitter.png"
+            .. (sign < 0 and "^[colorize:#ffcccc:alpha" or "^[colorize:#888888:alpha"),
+        animation = { type = "vertical_frames", aspect_width = 4, aspect_height = 4, length = -1 },
+        glow = 7,
+        attract = {
+            kind = "line",
+            origin = vector.zero(),
+            origin_attached = obj,
+            direction = pos - obj_pos,
+            strength = 3,
+            die_on_contact = false,
+        },
+    })
+end
+
+---@param pos vector Attractor position.
+---@param dtime number
+---@param sign 1|-1
+---@param show_particles? boolean
+local function attract(pos, dtime, sign, show_particles)
+    for _, obj in ipairs(core.get_objects_inside_radius(pos, config.radius)) do
+        local magnitude = get_magnitude(obj)
+
+        if magnitude then
+            obj:add_velocity(sign * dtime * get_attraction(obj:get_pos(), pos) * magnitude)
+            if show_particles then spawn_attraction_particles(pos, obj, sign) end
+        end
+    end
+end
+
+sbz_meteorites.get_attraction = get_attraction
+sbz_meteorites.attract = attract
+
+---@deprecated
+sbz_api.get_attraction = get_attraction -- backward compatibility alias
+---@deprecated
+sbz_api.attract_meteorites = attract -- backward compatibility alias
+
+core.register_entity(ENTITY, {
     initial_properties = {
         visual = "cube",
         visual_size = { x = 0.5, y = 0.5 },
@@ -86,99 +108,109 @@ core.register_entity("sbz_meteorites:gravitational_attractor_entity", {
         physical = false,
         pointable = false,
     },
+
     ---@param self sbz.AttractorEntity
     on_activate = function(self)
-        local node = core.get_node(vector.round(self.object:get_pos())).name
-        self.object:set_armor_groups({ no_move = 1 }) -- meteorite explosions => gets knocked back and dies
-        if node == "sbz_meteorites:gravitational_attractor" then
+        local node_name = core.get_node(vector.round(self.object:get_pos())).name
+
+        -- Meteorite explosions would otherwise knock it back and kill it.
+        self.object:set_armor_groups({ no_move = 1 })
+
+        if node_name == ATTRACTOR then
             self.type = 1
-        elseif node == "sbz_meteorites:gravitational_repulsor" then
+        elseif node_name == REPULSOR then
             self.type = -1
         else
             self.object:remove()
             return
         end
-        local t = self.type < 0 and "neutronium.png^[invert:rgb" or "neutronium.png"
-        self.object:set_properties({ textures = { t, t, t, t, t, t } })
+
+        local texture = self.type < 0 and "neutronium.png^[invert:rgb" or "neutronium.png"
+        self.object:set_properties({ textures = { texture, texture, texture, texture, texture, texture } })
         self.object:set_rotation(vector.new(math.random() * 2, math.random(), math.random() * 2) * math.pi)
+        self.particle_timer = 0
     end,
+
     ---@param self sbz.AttractorEntity
     on_step = function(self, dtime)
         local pos = self.object:get_pos()
-        local node = core.get_node(vector.round(pos)).name
-        if node ~= "sbz_meteorites:gravitational_attractor" and node ~= "sbz_meteorites:gravitational_repulsor" then
+        local node_name = core.get_node(vector.round(pos)).name
+
+        if node_name ~= ATTRACTOR and node_name ~= REPULSOR then
             self.object:remove()
+            return
         end
-        attract_meteorites(pos, dtime, self.type)
+
+        self.particle_timer = (self.particle_timer or 0) + dtime
+        local show_particles = self.particle_timer > config.particle_interval
+        if show_particles then self.particle_timer = 0 end
+
+        attract(pos, dtime, self.type, show_particles)
     end,
 })
 
-core.register_node("sbz_meteorites:gravitational_attractor", {
-    ui_category = "machines",
-    description = S("Gravitational Attractor"),
-    drawtype = "glasslike",
-    tiles = { "gravitational_attractor.png" },
-    inventory_image = "gravitational_attractor.png^(([combine:32x32:8,8=neutronium.png)^[resize:16x16)",
-    wield_image = "gravitational_attractor.png^(([combine:32x32:8,8=neutronium.png)^[resize:16x16)",
-    paramtype = "light",
-    sunlight_propagates = true,
-    light_source = 7,
-    groups = { gravity = 100, matter = 1, cracky = 3, charged = 1, attraction = 512 },
-    on_construct = function(pos)
-        core.add_entity(pos, "sbz_meteorites:gravitational_attractor_entity")
-    end,
-    sounds = sbz_audio.glass(),
-})
+---@param name string
+---@param description string
+---@param texture string
+---@param invert boolean
+---@param groups table<string, number>
+local function register_field_node(name, description, texture, invert, groups)
+    local image = texture
+        .. "^(([combine:32x32:8,8=neutronium.png)"
+        .. (invert and "^[invert:rgb" or "")
+        .. "^[resize:16x16)"
 
-do -- Gravitational Attractor recipe scope
-    local Gravitational_Attractor = "sbz_meteorites:gravitational_attractor"
+    core.register_node(name, {
+        ui_category = "machines",
+        description = description,
+        drawtype = "glasslike",
+        tiles = { texture },
+        inventory_image = image,
+        wield_image = image,
+        paramtype = "light",
+        sunlight_propagates = true,
+        light_source = 7,
+        groups = groups,
+        on_construct = function(pos)
+            core.add_entity(pos, ENTITY)
+        end,
+        sounds = sbz_audio.glass(),
+    })
+end
+
+register_field_node(
+    ATTRACTOR,
+    S("Gravitational Attractor"),
+    "gravitational_attractor.png",
+    false,
+    { gravity = 100, matter = 1, cracky = 3, charged = 1, attraction = 512 }
+)
+
+register_field_node(
+    REPULSOR,
+    S("Gravitational Repulsor"),
+    "gravitational_repulsor.png",
+    true,
+    { antigravity = 1, antimatter = 1, cracky = 3, charged = 1, attraction = -512 }
+)
+
+do -- Gravitational Attractor and Repulsor recipes
     local MB = "sbz_resources:matter_blob"
+    local AB = "sbz_resources:antimatter_blob"
     local Ne = "sbz_meteorites:neutronium"
+    local AN = "sbz_meteorites:antineutronium"
+
     core.register_craft({
-        output = Gravitational_Attractor,
+        output = ATTRACTOR,
         recipe = {
             { MB, "", MB },
             { "", Ne, "" },
             { MB, "", MB },
         },
     })
-end
 
-core.register_node("sbz_meteorites:gravitational_repulsor", {
-    ui_category = "machines",
-    description = S("Gravitational Repulsor"),
-    drawtype = "glasslike",
-    tiles = { "gravitational_repulsor.png" },
-    inventory_image = "gravitational_repulsor.png^(([combine:32x32:8,8=neutronium.png)^[invert:rgb^[resize:16x16)",
-    wield_image = "gravitational_repulsor.png^(([combine:32x32:8,8=neutronium.png)^[invert:rgb^[resize:16x16)",
-    paramtype = "light",
-    sunlight_propagates = true,
-    light_source = 7,
-    groups = { antigravity = 1, antimatter = 1, cracky = 3, charged = 1, attraction = -512 },
-    on_construct = function(pos)
-        core.add_entity(pos, "sbz_meteorites:gravitational_attractor_entity")
-    end,
-    sounds = sbz_audio.glass(),
-})
-
-mesecon.register_on_mvps_move(function(moved)
-    for i = 1, #moved do
-        local moved_node = moved[i]
-        if
-            moved_node.name == "sbz_meteorites:gravitational_repulsor"
-            or moved_node.name == "sbz_meteorites:gravitational_attractor"
-        then
-            core.registered_nodes[moved_node.name].on_construct(moved_node.pos)
-        end
-    end
-end)
-
-do -- Gravitational Repulsor recipe scope
-    local Gravitational_Repulsor = "sbz_meteorites:gravitational_repulsor"
-    local AB = "sbz_resources:antimatter_blob"
-    local AN = "sbz_meteorites:antineutronium"
     core.register_craft({
-        output = Gravitational_Repulsor,
+        output = REPULSOR,
         recipe = {
             { AB, "", AB },
             { "", AN, "" },
@@ -187,29 +219,32 @@ do -- Gravitational Repulsor recipe scope
     })
 end
 
-function sbz_api.get_attraction(pos1, pos2)
-    local dir = pos2 - pos1
-    local length = vector.length(dir)
-    return vector.normalize(dir) * (length ~= 0 and (length ^ -2) or 0)
-end
+-- Re-create the entity of a moved node.
+mesecon.register_on_mvps_move(function(moved)
+    for _, moved_node in ipairs(moved) do
+        if moved_node.name == REPULSOR or moved_node.name == ATTRACTOR then
+            core.registered_nodes[moved_node.name].on_construct(moved_node.pos)
+        end
+    end
+end)
 
--- If for whatever reason the repulsors/attractors entities disappeared:
+-- Restore entities that disappeared.
 core.register_lbm({
     label = S("Restore entities of meteorite repulsors/attractors"),
     name = "sbz_meteorites:restore_attractors_repulsors",
-    nodenames = { "sbz_meteorites:gravitational_attractor", "sbz_meteorites:gravitational_repulsor" },
+    nodenames = { ATTRACTOR, REPULSOR },
     run_at_every_load = true,
-    action = function(pos, node, dtime_s)
+    action = function(pos)
         local _ = sbz_api.get_or_load_node(pos)
-        local entities = core.get_objects_inside_radius(pos, 0.5)
-        if #entities == 0 then
-            core.add_entity(pos, "sbz_meteorites:gravitational_attractor_entity")
-        elseif #entities > 1 then
-            for _, v in ipairs(entities) do
-                local luaentity = v:get_luaentity()
-                if luaentity and luaentity.name == "sbz_meteorites:gravitational_attractor_entity" then v:remove() end
-            end
-            core.add_entity(pos, "sbz_meteorites:gravitational_attractor_entity")
+        local objects = core.get_objects_inside_radius(pos, 0.5)
+
+        if #objects == 1 then return end
+
+        for _, obj in ipairs(objects) do
+            local entity = obj:get_luaentity()
+            if entity and entity.name == ENTITY then obj:remove() end
         end
+
+        core.add_entity(pos, ENTITY)
     end,
 })

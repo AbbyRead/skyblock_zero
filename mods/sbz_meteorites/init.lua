@@ -1,93 +1,18 @@
-local S = core.get_translator("sbz_meteorites")
-
-local y_min = -300
-local function spawn_meteorite(pos)
-    if not pos then
-        local players = core.get_connected_players()
-        if #players == 0 then return end
-        -- one random player per meteorite, looping over everyone only ever used the last player's position
-        local player_pos = players[math.random(#players)]:get_pos()
-        for _ = 0, 256 do
-            local relative_pos = vector.new(math.random(-100, 100), math.random(-100, 100), math.random(-100, 100))
-            local try_pos = player_pos + relative_pos
-            if
-                vector.length(relative_pos) > 80
-                and vector.length(relative_pos) < 100
-                and core.get_node(try_pos).name == "air"
-                and try_pos.y > y_min
-            then
-                pos = try_pos
-                break
-            end
-        end
-    end
-
-    if pos then return core.add_entity(pos, "sbz_meteorites:meteorite") end
-end
-
-core.register_chatcommand("spawn_meteorite", {
-    params = '([<x> <y> <z>] | ["here"]) [number]',
-    description = S("Attempts to spawn a meteorite somewhere."),
-    privs = { give = true },
-    func = function(name, param)
-        local split = string.split(param, " ", false)
-        local num_of_meteorites = 1
-        local pos = nil
-        -- do not read below
-        if type(tonumber(split[1])) == "number" and type(tonumber(split[2])) ~= "number" then
-            num_of_meteorites = math.max(1, tonumber(split[1]))
-        elseif split[1] == "here" and core.get_player_by_name(name) then
-            pos = core.get_player_by_name(name):get_pos()
-            if tonumber(split[2]) ~= nil then num_of_meteorites = math.max(1, tonumber(split[2])) end
-        else
-            local x, y, z = tonumber(split[1]), tonumber(split[2]), tonumber(split[3])
-            if x ~= nil and y ~= nil and z ~= nil then
-                pos = vector.new(x, y, z)
-                if tonumber(split[4]) ~= nil then num_of_meteorites = math.max(1, tonumber(split[4])) end
-            end
-        end
-        local meteorite
-        for _ = 1, num_of_meteorites do
-            meteorite = spawn_meteorite(pos)
-        end
-        if not meteorite then
-            core.chat_send_player(name, S("Failed to spawn meteorite."))
-            return
-        end
-        local mpos = vector.round(meteorite:get_pos())
-        if num_of_meteorites == 1 then
-            core.chat_send_player(name, S("Spawned meteorite at ") .. mpos.x .. " " .. mpos.y .. " " .. mpos.z .. ".")
-        else
-            core.chat_send_player(name, S("Spawned meteorites."))
-        end
-    end,
-})
-
-local storage = core.get_mod_storage()
-local time_since = storage:get_float("time_since_last_spawn")
-
-local function meteorite_globalstep(dtime)
-    time_since = time_since + dtime
-    if time_since > 120 then
-        time_since = 0
-        if math.random() < 0.25 then spawn_meteorite() end
-        --        for _, obj in ipairs(core.object_refs) do
-        --            if obj and obj:get_luaentity() and obj:get_luaentity().name == "sbz_meteorites:gravitational_attractor_entity" and math.random() < 0.2 then
-        --                spawns = spawns + obj:get_luaentity().type
-        --            end
-        --        end
-        -- the above is a horrible idea that should never had entered production
-    end
-    storage:set_float("time_since_last_spawn", time_since)
-end
-
-core.register_globalstep(meteorite_globalstep)
+sbz_meteorites = {}
 
 local modpath = core.get_modpath("sbz_meteorites")
 
-dofile(modpath .. "/meteorite.lua")
-dofile(modpath .. "/nodes.lua")
-dofile(modpath .. "/attractor.lua")
-dofile(modpath .. "/waypoints.lua")
-dofile(modpath .. "/visualiser.lua")
-dofile(modpath .. "/meteorite_maker.lua")
+-- Order matters for registration to and use of the global table: sbz_meteorites
+dofile(modpath .. "/config.lua") -- Set general attributes of meteorites
+dofile(modpath .. "/meteorite_types.lua") -- Assign meteorite types by material
+dofile(modpath .. "/explosion.lua") -- Dictate explosion behavior
+dofile(modpath .. "/entity.lua") -- Register entity definitions
+dofile(modpath .. "/player_collision.lua") -- Handle player collision with entity
+dofile(modpath .. "/commands.lua") -- Admin/Debug commands (/spawn_meteorite <type>)
+dofile(modpath .. "/objects.lua") -- Identify meteorite entities
+dofile(modpath .. "/spawning.lua") -- Natural meteorite spawning
+dofile(modpath .. "/nodes.lua") -- Meteoric nodes, neutronium and decay
+dofile(modpath .. "/waypoints.lua") -- Waypoint HUD shown by the radar
+dofile(modpath .. "/attractor.lua") -- Gravitational attractors/repulsors
+dofile(modpath .. "/visualiser.lua") -- Meteorite radar
+dofile(modpath .. "/meteorite_maker.lua") -- Meteorite maker machine

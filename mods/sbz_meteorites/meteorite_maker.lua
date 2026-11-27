@@ -1,55 +1,55 @@
 local S = core.get_translator("sbz_meteorites")
+local config = sbz_meteorites.config.maker
 
--- each meteorite should require something like 1 000 matter blobs
+local EMERGING = "sbz_meteorites:emerging_meteorite"
 
-local meteorite_recipes = {
-    {
+-- Each meteorite should require something like 1 000 matter blobs.
+---@type table<string, sbz_meteorites.MakerRecipe>
+local recipes = {
+    matter_blob = {
         type = "matter_blob",
         requires = {
-            -- my reasoning
-            -- iron and nickel are very dense
-            -- 1 chemical, would be, in a very ideal scenario: 3 matter blobs
+            -- Iron and nickel are very dense: 1 chemical is ~3 matter blobs.
             "sbz_chem:iron_ingot 50", -- 150 matter blobs
             "sbz_chem:nickel_ingot 50", -- 150 matter blobs
             "sbz_resources:matter_blob 800", -- 8 stacks
-            -- around 1000 matter blobs
         },
     },
-    {
+    emitter = {
         type = "emitter",
         requires = {
-            -- now... my reasoning
-            -- I decided that emittrium should be a lot denser than matter blobs
-            -- so like, 1 emittrium = 3 matter blobs
-            -- emitter meteorites are by far THE FASTEST to manufacture
+            -- Emittrium is denser than matter blobs: 1 emittrium is ~3 matter blobs.
+            -- Emitter meteorites are by far the fastest to manufacture.
             "sbz_resources:raw_emittrium 200",
             "sbz_resources:matter_blob 200",
         },
     },
-    {
+    antimatter_blob = {
         type = "antimatter_blob",
         requires = {
-            "sbz_resources:antimatter_blob 1000", -- 1:1 with matter blobs        }
+            "sbz_resources:antimatter_blob 1000", -- 1:1 with matter blobs
         },
     },
 }
 
-local recipes = {}
+local type_buttons = {
+    type_matter = "matter_blob",
+    type_antimatter = "antimatter_blob",
+    type_emitter = "emitter",
+}
 
-for k, v in pairs(meteorite_recipes) do
-    recipes[v.type] = v
+---@param dir vector Unit vector.
+---@return vector, vector
+local function get_perpendiculars(dir)
+    local axis = math.abs(dir.y) < 0.99 and vector.new(0, 1, 0) or vector.new(1, 0, 0)
+    local perp = vector.normalize(vector.cross(dir, axis))
+    return perp, vector.cross(dir, perp)
 end
 
-local max_items_to_throw_per_second = 30
-
-local function get_perpendiculars(dir)
-    local perp
-    if math.abs(dir.y) < 0.99 then
-        perp = vector.normalize(vector.cross(dir, { x = 0, y = 1, z = 0 }))
-    else
-        perp = vector.normalize(vector.cross(dir, { x = 1, y = 0, z = 0 }))
-    end
-    return perp, vector.cross(dir, perp)
+---@param param2 integer
+---@return vector Direction the maker faces.
+local function get_facing(param2)
+    return -core.wallmounted_to_dir(param2)
 end
 
 ---@param meta MetaDataRef
@@ -58,15 +58,17 @@ local function get_counts(meta)
     return core.deserialize(meta:get_string("counts")) --[[@as sbz_meteorites.Counts?]] or {}
 end
 
----@param counts sbz_meteorites.Counts?
-local function get_meteorite_maker_formspec(pos, meta, counts)
+---@param meta MetaDataRef
+---@param counts? sbz_meteorites.Counts
+---@return string
+local function get_formspec(meta, counts)
     local discard_button = ""
     local choose_type = ""
+
     if meta:get_string("type") ~= "" then
         discard_button = "button[0.4,0.4;3.6,1;discard;Discard]"
     else
-        choose_type = choose_type
-            .. [[
+        choose_type = [[
         container[0.2,0.2]
             box[0,0;6,3.4;#111111]
             button[0.2,0.2;3.6,1;type_matter;Matter]
@@ -78,32 +80,31 @@ local function get_meteorite_maker_formspec(pos, meta, counts)
 
     local counts_display = ""
 
-    -- peak code right here
     if counts and next(counts) ~= nil then
-        counts_display = [[
+        local names = {}
+        for name in pairs(counts) do
+            names[#names + 1] = name
+        end
+        table.sort(names)
+
+        local labels = {}
+        local y = 0.2
+        for _, name in ipairs(names) do
+            local item_def = assert(core.registered_items[name], name)
+            local count = counts[name]
+            local description = item_def.short_description or item_def.description
+            local text = string.format("%s: %s/%s", description, count.current, count.max)
+
+            y = y + 0.5
+            labels[#labels + 1] = ("label[0.2,%s;%s]"):format(y, core.formspec_escape(text))
+        end
+
+        counts_display = ([[
             container[0.4,1.6]
                 box[0,0;4,3.4;#111111]
                 %s
             container_end[]
-        ]]
-        local fs = {}
-
-        local y = 0.2
-        local counts_arr = {}
-        for k, v in pairs(counts) do
-            counts_arr[#counts_arr + 1] = k
-        end
-        table.sort(counts_arr)
-        for k, v in pairs(counts_arr) do
-            k = v
-            v = counts[v]
-            if core.registered_items[k] == nil then error(dump(k)) end -- it's a dev-time error I guess you could say
-            local desc = core.registered_items[k].short_description or core.registered_items[k].description
-            local text = string.format("%s: %s/%s", desc, v.current, v.max)
-            y = y + 0.5
-            fs[#fs + 1] = ("label[0.2,%s;%s]"):format(y, text)
-        end
-        counts_display = string.format(counts_display, table.concat(fs))
+        ]]):format(table.concat(labels))
     end
 
     return ([[
@@ -120,18 +121,108 @@ container_end[]
 ]]):format(choose_type, discard_button, counts_display)
 end
 
-local power_consume = 800
-local power_consume_when_holding_meteorite = 80
+---Find the emerging meteorite that belongs to a maker.
+---@param origin vector Maker position.
+---@param center vector Search center.
+---@param radius number
+---@return ObjectRef?
+local function find_emerging_meteorite(origin, center, radius)
+    local hash = core.hash_node_position(origin)
 
----@class sbz.EmergingMeteorite.static
----@field type string
----@field origin vector
+    for _, obj in ipairs(core.get_objects_inside_radius(center, radius)) do
+        local entity = obj:get_luaentity() --[[@as sbz.EmergingMeteorite?]]
 
----@class sbz.EmergingMeteorite: Entity
----@field type string Meteorite type, also the texture prefix.
----@field origin vector Where it was launched from.
+        if
+            entity
+            and entity.name == EMERGING
+            and entity.origin
+            and core.hash_node_position(entity.origin) == hash
+        then
+            return obj
+        end
+    end
+end
 
-core.register_entity("sbz_meteorites:emerging_meteorite", {
+---@param origin vector
+---@param center vector
+---@param radius number
+local function remove_emerging_meteorite(origin, center, radius)
+    local obj = find_emerging_meteorite(origin, center, radius)
+    if obj then obj:remove() end
+end
+
+---@param stack ItemStack
+---@return ItemStack[]
+local function split_stack(stack)
+    local max = stack:get_stack_max()
+    if stack:get_count() <= max then return { stack } end
+
+    local result = {}
+    local full_stacks = math.floor(stack:get_count() / max)
+    local rest = stack:take_item(stack:get_count() - full_stacks * max)
+
+    if not rest:is_empty() then result[1] = rest end
+
+    for _ = 1, full_stacks do
+        result[#result + 1] = stack:take_item(max)
+    end
+
+    return result
+end
+
+---@param pos vector
+---@param meta MetaDataRef
+---@param param2 integer
+local function cancel_meteorite(pos, meta, param2)
+    local dir = get_facing(param2)
+    local center_pos = pos + dir * 4
+
+    for item, count in pairs(get_counts(meta)) do
+        for _, stack in ipairs(split_stack(ItemStack(item .. " " .. count.current))) do
+            core.item_drop(stack, fakelib.create_player({ name = "", direction = dir }), center_pos)
+        end
+    end
+
+    meta:set_string("type", "")
+    meta:set_string("counts", core.serialize({}))
+    meta:set_string("infotext", "")
+
+    remove_emerging_meteorite(pos, center_pos, 1)
+end
+
+---Check that the space in front of the maker is free.
+---@param pos vector
+---@param dir vector
+---@return boolean
+local function has_space(pos, dir)
+    local perp1, perp2 = get_perpendiculars(dir)
+
+    for dist = 2, 4 do
+        local center = pos + dir * dist
+
+        for _, offset in ipairs({ vector.zero(), perp1, -perp1, perp2, -perp2 }) do
+            local def = core.registered_nodes[core.get_node(center + offset).name]
+            if not def or not def.buildable_to then return false end
+        end
+    end
+
+    return true
+end
+
+---@param pos vector
+---@param center_pos vector
+---@param meteorite_type string
+---@return ObjectRef?
+local function get_or_create_emerging_meteorite(pos, center_pos, meteorite_type)
+    return find_emerging_meteorite(pos, center_pos, 1)
+        or core.add_entity(
+            center_pos,
+            EMERGING,
+            core.serialize({ origin = pos, type = meteorite_type } --[[@as sbz.EmergingMeteorite.Static]])
+        )
+end
+
+core.register_entity(EMERGING, {
     initial_properties = {
         visual = "cube",
         visual_size = { x = 0.5, y = 0.5 },
@@ -140,11 +231,13 @@ core.register_entity("sbz_meteorites:emerging_meteorite", {
         physical = false,
         static_save = false,
     },
-    ---@param self sbz.EmergingMeteorite
-    on_activate = function(self, staticdata, dtime)
-        self.object:set_rotation(vector.new(math.random() * 2, math.random(), math.random() * 2) * math.pi)
-        local data = core.deserialize(staticdata) --[[@as sbz.EmergingMeteorite.static]]
 
+    ---@param self sbz.EmergingMeteorite
+    ---@param staticdata string
+    on_activate = function(self, staticdata)
+        self.object:set_rotation(vector.new(math.random() * 2, math.random(), math.random() * 2) * math.pi)
+
+        local data = core.deserialize(staticdata) --[[@as sbz.EmergingMeteorite.Static]]
         self.type = data.type
         self.origin = data.origin
 
@@ -152,247 +245,138 @@ core.register_entity("sbz_meteorites:emerging_meteorite", {
         self.object:set_properties({ textures = { texture, texture, texture, texture, texture, texture } })
         self.object:set_armor_groups({ no_move = 1, matter = 100 })
     end,
+
     ---@param self sbz.EmergingMeteorite
     on_punch = function(self)
         self.object:remove()
     end,
 })
 
-local function split_stack_to_correct_items(stack)
-    local result = {}
-    if stack:get_count() <= stack:get_stack_max() then
-        result[#result + 1] = stack
-    else
-        local count = stack:get_count()
-        local max = stack:get_stack_max()
-        local stacks_that_have_max = math.floor(count / max)
-        local rest = count - (stacks_that_have_max * max)
-        result[#result + 1] = stack:take_item(rest)
-        for i = 1, stacks_that_have_max do
-            result[#result + 1] = stack:take_item(max)
-        end
-    end
-    return result
-end
+local off_tiles = {
+    "meteorite_maker_top.png",
+    "meteorite_maker_bottom.png",
+    "meteorite_maker_off_side.png",
+    "meteorite_maker_off_side.png",
+    "meteorite_maker_off_side.png",
+    "meteorite_maker_off_side.png",
+}
 
-local function cancel_meteorite(pos, meta, param2)
-    local dir = -core.wallmounted_to_dir(param2)
-    local center_pos = pos + dir * 4
-    local counts = get_counts(meta)
-    for item, v in pairs(counts) do
-        local items = split_stack_to_correct_items(ItemStack(item .. " " .. v.current))
-        for k, v in pairs(items) do
-            core.item_drop(v, fakelib.create_player({ name = "", direction = dir }), center_pos)
-        end
-    end
-    meta:set_string("type", "")
-    meta:set_string("counts", core.serialize({}))
-    meta:set_string("infotext", "")
-    local entities = core.get_objects_inside_radius(center_pos, 1)
-    for k, v in pairs(entities) do
-        local luaentity = v:get_luaentity() --[[@as sbz.EmergingMeteorite?]]
-        if
-            luaentity
-            and luaentity.name == "sbz_meteorites:emerging_meteorite"
-            and luaentity.origin
-            and core.hash_node_position(luaentity.origin) == core.hash_node_position(pos)
-        then
-            v:remove()
-            break
-        end
-    end
-end
+local on_side = { name = "meteorite_maker_on_side.png", animation = { type = "vertical_frames", length = 1 } }
 
 sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
-    tiles = {
-        "meteorite_maker_top.png",
-        "meteorite_maker_bottom.png",
-        "meteorite_maker_off_side.png",
-        "meteorite_maker_off_side.png",
-        "meteorite_maker_off_side.png",
-        "meteorite_maker_off_side.png",
-    },
+    tiles = off_tiles,
     paramtype2 = "wallmounted",
-    on_rotate = function(pos, node, user, mode, new_param2)
-        if node.param2 ~= new_param2 and core.get_meta(pos):get_string("type") ~= "" then
-            local old_center = pos + -core.wallmounted_to_dir(node.param2) * 4
-            local entities = core.get_objects_inside_radius(old_center, 1)
-            for k, v in pairs(entities) do
-                local le = v:get_luaentity() --[[@as sbz.EmergingMeteorite?]]
-                if
-                    le
-                    and le.name == "sbz_meteorites:emerging_meteorite"
-                    and le.origin
-                    and core.hash_node_position(le.origin) == core.hash_node_position(pos)
-                then
-                    v:remove()
-                    break
-                end
-            end
-        end
-        node.param2 = new_param2
-        core.swap_node(pos, node)
-        pipeworks.scan_for_tube_objects(pos)
-        return true
-    end,
     groups = { matter = 1 },
     light_source = 0,
     description = S("Meteorite Maker"),
     sounds = sbz_audio.machine(),
     info_extra = S("Makes meteorites"),
+    autostate = true,
+    output_inv = "main",
+    input_inv = "main",
 
-    on_destruct = function(pos)
-        local meta = core.get_meta(pos)
-        if meta:get_string("type") ~= "" then
-            local counts = get_counts(meta)
-            for item, c in pairs(counts) do
-                local items = split_stack_to_correct_items(ItemStack(item .. " " .. c.current))
-                for k, v in pairs(items) do
-                    core.add_item(pos, v)
-                end
-            end
-            local entities = core.get_objects_inside_radius(pos, 10)
-            for k, v in pairs(entities) do
-                local le = v:get_luaentity() --[[@as sbz.EmergingMeteorite?]]
-                if
-                    le
-                    and le.name == "sbz_meteorites:emerging_meteorite"
-                    and le.origin
-                    and core.hash_node_position(le.origin) == core.hash_node_position(pos)
-                then
-                    v:remove()
-                    break
-                end
-            end
+    on_rotate = function(pos, node, _, _, new_param2)
+        if node.param2 ~= new_param2 and core.get_meta(pos):get_string("type") ~= "" then
+            remove_emerging_meteorite(pos, pos + get_facing(node.param2) * 4, 1)
         end
+
+        node.param2 = new_param2
+        core.swap_node(pos, node)
+        pipeworks.scan_for_tube_objects(pos)
+        return true
     end,
 
     on_construct = function(pos)
         local meta = core.get_meta(pos)
-        local inventory = meta:get_inventory()
-        inventory:set_size("main", 32)
+        meta:get_inventory():set_size("main", 32)
         meta:set_string("type", "")
-        meta:set_string("formspec", get_meteorite_maker_formspec(pos, meta))
+        meta:set_string("formspec", get_formspec(meta))
         meta:set_string("counts", core.serialize({}))
     end,
-    autostate = true,
-    action = function(pos, node, meta, supply, demand, dir)
-        local type = meta:get_string("type")
-        if type == "" then
-            meta:set_string("infotext", "Idle")
+
+    on_destruct = function(pos)
+        local meta = core.get_meta(pos)
+        if meta:get_string("type") == "" then return end
+
+        for item, count in pairs(get_counts(meta)) do
+            for _, stack in ipairs(split_stack(ItemStack(item .. " " .. count.current))) do
+                core.add_item(pos, stack)
+            end
+        end
+
+        remove_emerging_meteorite(pos, pos, 10)
+    end,
+
+    action = function(pos, node, meta, supply, demand)
+        local meteorite_type = meta:get_string("type")
+        if meteorite_type == "" then
+            meta:set_string("infotext", S("Idle"))
             return 0
         end
 
-        -- verify and check for power
+        local dir = get_facing(node.param2)
 
-        local dir = -core.wallmounted_to_dir(core.get_node(pos).param2)
-        local perp1, perp2 = get_perpendiculars(dir)
-        local positions = {}
-        for dist = 2, 4 do
-            local center = dir * dist
-            table.insert(positions, center)
-            table.insert(positions, center + perp1)
-            table.insert(positions, center - perp1)
-            table.insert(positions, center + perp2)
-            table.insert(positions, center - perp2)
+        if not has_space(pos, dir) then
+            meta:set_string("infotext", S("Can't summon/feed meteorite, it needs some space."))
+            return 0
         end
 
-        for k, v in ipairs(positions) do
-            local def = core.registered_nodes[core.get_node(pos + v).name]
-            if not def or not def.buildable_to then
-                meta:set_string("infotext", "Can't summon/feed meteorite, it needs some space.")
-                return 0
-            end
-        end
-
-        if supply < demand + power_consume then
+        if supply < demand + config.power then
             meta:set_string("infotext", S("Not enough power"))
-            return power_consume
+            return config.power
         end
-
-        -- find the emerging meteorite, if not create it
 
         local center_pos = pos + dir * 4
+        local emerging = get_or_create_emerging_meteorite(pos, center_pos, meteorite_type)
 
-        local entities = core.get_objects_inside_radius(center_pos, 1)
-        local our_meteorite = nil
-
-        for k, v in pairs(entities) do
-            local luaentity = v:get_luaentity() --[[@as sbz.EmergingMeteorite?]]
-            if luaentity and luaentity.name == "sbz_meteorites:emerging_meteorite" then
-                if luaentity.origin and core.hash_node_position(luaentity.origin) == core.hash_node_position(pos) then
-                    our_meteorite = v
-                    break
-                end
-            end
-        end
-
-        if our_meteorite == nil then
-            our_meteorite = core.add_entity(
-                center_pos,
-                "sbz_meteorites:emerging_meteorite",
-                core.serialize({
-                    origin = pos,
-                    type = meta:get_string("type"),
-                })
-            )
-            if our_meteorite == nil then
-                meta:set_string("infotext", S("Failed to spawn meteorite"))
-                return 0
-            end
+        if not emerging then
+            meta:set_string("infotext", S("Failed to spawn meteorite"))
+            return 0
         end
 
         local counts = get_counts(meta)
 
         local sum_max = 0
         local sum_current = 0
-        for k, v in pairs(counts) do
-            sum_current = sum_current + v.current
-            sum_max = sum_max + v.max
+        for _, count in pairs(counts) do
+            sum_current = sum_current + count.current
+            sum_max = sum_max + count.max
         end
 
-        -- min: 0.5, max: 2
-        -- edit: nah, screw that min = 0.5, I will just make it math.min to 0.1
-        local size_to_apply = math.max(0.3, (sum_current / sum_max) * 2)
-        our_meteorite:set_properties({
-            visual_size = {
-                x = size_to_apply,
-                y = size_to_apply,
-                z = size_to_apply,
-            },
-        })
+        local progress = sum_max > 0 and sum_current / sum_max or 0
+        local size = math.max(config.min_size, progress * config.max_size)
+        emerging:set_properties({ visual_size = { x = size, y = size, z = size } })
 
-        if size_to_apply == 2 then -- full
-            our_meteorite:remove()
-            local m = core.add_entity(center_pos, "sbz_meteorites:meteorite", meta:get_string("type"))
-            for k, v in pairs(counts) do
-                v.current = 0
+        if size >= config.max_size then
+            emerging:remove()
+            core.add_entity(center_pos, "sbz_meteorites:meteorite", meteorite_type)
+
+            for _, count in pairs(counts) do
+                count.current = 0
             end
 
             meta:set_string("counts", core.serialize(counts))
             meta:set_string("infotext", S("Spawned the meteorite"))
-            return power_consume
+            return config.power
         end
 
-        -- and supply to counts
+        -- Move items from the inventory into the counts.
         local inv = meta:get_inventory()
-        local mittps = max_items_to_throw_per_second
         local added_any_items = false
-        for k, v in pairs(counts) do
-            for i = 1, mittps do
-                if inv:contains_item("main", k .. " 1") and v.current < v.max then
-                    inv:remove_item("main", k .. " 1")
-                    v.current = v.current + 1
-                    added_any_items = true
-                else
-                    break
-                end
+
+        for item, count in pairs(counts) do
+            for _ = 1, config.items_per_second do
+                if count.current >= count.max or not inv:contains_item("main", item .. " 1") then break end
+
+                inv:remove_item("main", item .. " 1")
+                count.current = count.current + 1
+                added_any_items = true
             end
         end
 
         meta:set_string("counts", core.serialize(counts))
-        meta:set_string("formspec", get_meteorite_maker_formspec(pos, meta, counts))
-        meta:set_string("infotext", "Working")
+        meta:set_string("formspec", get_formspec(meta, counts))
+        meta:set_string("infotext", S("Working"))
 
         core.add_particlespawner({
             pos = pos,
@@ -408,74 +392,56 @@ sbz_api.register_stateful_machine("sbz_meteorites:meteorite_maker", {
             amount = 20,
             glow = 14,
             acc = dir,
-            radius = {
-                min = 0.5,
-                max = 0.9,
-                bias = 1,
-            },
+            radius = { min = 0.5, max = 0.9, bias = 1 },
         })
 
-        return added_any_items and power_consume or power_consume_when_holding_meteorite
+        return added_any_items and config.power or config.power_holding
     end,
-    on_receive_fields = function(pos, formname, fields, sender)
-        local meta = core.get_meta(pos)
-        local inv = meta:get_inventory()
-        local type = meta:get_string("type")
 
-        if type == "" then
-            if fields.type_matter then
-                meta:set_string("type", "matter_blob")
-            elseif fields.type_antimatter then
-                meta:set_string("type", "antimatter_blob")
-            elseif fields.type_emitter then
-                meta:set_string("type", "emitter")
+    on_receive_fields = function(pos, _, fields)
+        local meta = core.get_meta(pos)
+
+        if meta:get_string("type") == "" then
+            for button, meteorite_type in pairs(type_buttons) do
+                if fields[button] then meta:set_string("type", meteorite_type) end
             end
 
-            local c = {}
             local recipe = recipes[meta:get_string("type")]
 
-            if recipe ~= nil then
-                for k, v in pairs(recipe.requires) do
-                    local stack = ItemStack(v)
-                    c[stack:get_name()] = {
-                        current = 0,
-                        max = stack:get_count(),
-                    }
+            if recipe then
+                ---@type sbz_meteorites.Counts
+                local counts = {}
+
+                for _, item_string in ipairs(recipe.requires) do
+                    local stack = ItemStack(item_string)
+                    counts[stack:get_name()] = { current = 0, max = stack:get_count() }
                 end
-                meta:set_string("counts", core.serialize(c))
+
+                meta:set_string("counts", core.serialize(counts))
             end
-        else
-            if fields.discard then cancel_meteorite(pos, meta, core.get_node(pos).param2) end
+        elseif fields.discard then
+            cancel_meteorite(pos, meta, core.get_node(pos).param2)
         end
 
-        meta:set_string("formspec", get_meteorite_maker_formspec(pos, meta, get_counts(meta)))
+        meta:set_string("formspec", get_formspec(meta, get_counts(meta)))
     end,
-    output_inv = "main",
-    input_inv = "main",
 }, {
     light_source = 14,
-    tiles = {
-        "meteorite_maker_top.png",
-        "meteorite_maker_bottom.png",
-        { name = "meteorite_maker_on_side.png", animation = { type = "vertical_frames", length = 1 } },
-        { name = "meteorite_maker_on_side.png", animation = { type = "vertical_frames", length = 1 } },
-        { name = "meteorite_maker_on_side.png", animation = { type = "vertical_frames", length = 1 } },
-        { name = "meteorite_maker_on_side.png", animation = { type = "vertical_frames", length = 1 } },
-    },
+    tiles = { off_tiles[1], off_tiles[2], on_side, on_side, on_side, on_side },
 })
 
 mesecon.register_mvps_stopper("sbz_meteorites:meteorite_maker_off")
 mesecon.register_mvps_stopper("sbz_meteorites:meteorite_maker_on")
 
-do -- Meteorite Maker recipe scope
-    local Meteorite_Maker = "sbz_meteorites:meteorite_maker"
+do -- Meteorite Maker recipe
     local RA = "sbz_resources:robotic_arm"
     local EC = "sbz_resources:emittrium_circuit"
     local Ne = "sbz_meteorites:neutronium"
     local Au = "pipeworks:autocrafter"
     local St = "sbz_resources:storinator"
+
     core.register_craft({
-        output = Meteorite_Maker,
+        output = "sbz_meteorites:meteorite_maker",
         recipe = {
             { RA, EC, RA },
             { Ne, Ne, Ne },
