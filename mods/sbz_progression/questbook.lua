@@ -51,6 +51,8 @@ local function localized_requires(requires, lang)
     return titles
 end
 
+local playing_chime_for = {}
+
 function unlock_achievement(player_name, achievement_id)
     local player = core.get_player_by_name(player_name)
     if not player then return end
@@ -68,7 +70,15 @@ function unlock_achievement(player_name, achievement_id)
         core.chat_send_player(player_name, S("Quest Completed: @1!", display_title))
 
         local pos = player:get_pos()
-        core.sound_play( "thing_do", { gain = 0.2, to_player = player_name } )
+
+        if not playing_chime_for.player_name then
+            playing_chime_for.player_name = true
+            core.sound_play( "thing_do", { gain = 0.2, to_player = player_name } )
+            core.after(1, function()
+                playing_chime_for.player_name = false
+            end)
+        end
+
         core.add_particlespawner({
             amount = 50,
             time = 1,
