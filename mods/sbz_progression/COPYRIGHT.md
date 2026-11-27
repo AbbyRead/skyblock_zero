@@ -43,3 +43,6 @@ You should have received a copy of the GNU General Public License along with thi
 `sounds/questbook.ogg` is "Page Turn" by redagee. CC0. https://freesound.org/s/737004/.
 
 `sounds/dialogue.ogg` Copyright (C) 2024 ChefZander. CC BY 3.0. Derivative of "5.wav" Copyright (C) 2010 steveygos93. CC BY 3.0. https://freesound.org/s/103585/.
+
+`sounds/do_thing.ogg` Copyright (C) 2026 AbbyRead. CC0 v1.0.
+A modified version of [Positive Sound](https://opengameart.org/content/positive-sound) by [EZduzziteh](https://opengameart.org/users/ezduzziteh) CC0. I removed certain parts, stretched and squashed sections, pitch shifted differently, and low-pass-filtered it.

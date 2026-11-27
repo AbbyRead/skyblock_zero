@@ -68,6 +68,7 @@ function unlock_achievement(player_name, achievement_id)
         core.chat_send_player(player_name, S("Quest Completed: @1!", display_title))
 
         local pos = player:get_pos()
+        core.sound_play( "thing_do", { gain = 0.2, to_player = player_name } )
         core.add_particlespawner({
             amount = 50,
             time = 1,
