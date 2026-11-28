@@ -238,15 +238,18 @@ describe("categories", function()
             assert.is_truthy(reasons_of("zz:water").compounds)
         end)
 
-        -- API.md says the formula alone decides Elements/Compounds; rules.lua also demands the
-        -- chem_element group. This follows the documentation.
-        it("classifies by formula alone, as API.md documents (no chem_element group needed)", function()
+        -- The group guards against descriptions that merely end in a parenthesized capital,
+        -- such as "Thing (A)"; API.md documents the requirement.
+        it("ignores a formula on items outside the chem_element group", function()
             core.register_craftitem("zz:fe", { description = "Iron Ingot (Fe)" })
             core.register_craftitem("zz:salt", { description = "Salt (NaCl)" })
+            core.register_craftitem("zz:thing", { description = "Thing (A)" })
             env.initialize()
 
-            assert.is_truthy(reasons_of("zz:fe").elements)
-            assert.is_truthy(reasons_of("zz:salt").compounds)
+            for _, name in ipairs { "zz:fe", "zz:salt", "zz:thing" } do
+                assert.is_nil(reasons_of(name).elements, name)
+                assert.is_nil(reasons_of(name).compounds, name)
+            end
         end)
 
         it("lets sub-blocks and drawer upgrades win over a formula", function()

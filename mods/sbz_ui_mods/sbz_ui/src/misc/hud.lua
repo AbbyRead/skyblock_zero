@@ -60,7 +60,7 @@ core.register_globalstep(function(dtime)
 
         if data.hud and data.dtime < dlimit then
             data.dtime = data.dtime + dtime
-            if data.dtime > dlimit then player:hud_change(data.hud, "text", "") end
+            if data.dtime >= dlimit then player:hud_change(data.hud, "text", "") end
         end
 
         if data.hud and (itemname ~= data.itemname or index ~= data.index) then

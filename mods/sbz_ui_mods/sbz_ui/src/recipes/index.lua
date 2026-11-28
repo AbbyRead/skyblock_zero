@@ -260,9 +260,34 @@ local function build_usage_index()
     end
 end
 
----Import and index every recipe. Run once by the bootstrap `recipes` phase, after all mods
----registered their recipes.
-function sbz_ui.build_recipe_index()
+---Copy `source` (name -> list) into `target`, replacing its contents in place so that
+---other holders of `target` keep seeing it.
+---@param target table<string, UiCraftRecipe[]>
+---@param source table<string, UiCraftRecipe[]>
+local function restore_lists(target, source)
+    for key in pairs(target) do
+        target[key] = nil
+    end
+    for key, list in pairs(source) do
+        target[key] = list
+    end
+end
+
+---@param lists table<string, UiCraftRecipe[]>
+---@return table<string, UiCraftRecipe[]>
+local function copy_lists(lists)
+    local copy = {}
+    for key, list in pairs(lists) do
+        local items = {}
+        for i, recipe in ipairs(list) do
+            items[i] = recipe
+        end
+        copy[key] = items
+    end
+    return copy
+end
+
+local function import_all_recipes()
     build_item_list()
     sbz_ui.init_matching_cache()
     internal.cache_item_sort_weights()
@@ -279,4 +304,18 @@ function sbz_ui.build_recipe_index()
     internal.initialized = true
     internal.sort_all_craft_arrays()
     build_craft_type_index()
+end
+
+---Import and index every recipe. Run once by the bootstrap `recipes` phase, after all mods
+---registered their recipes. On error the recipe store is rolled back to what it held before
+---the call (recipes other mods registered earlier stay), so the phase can be retried.
+function sbz_ui.build_recipe_index()
+    local recipes_before = copy_lists(sbz_ui.crafts_for.recipe)
+    local usage_before = copy_lists(sbz_ui.crafts_for.usage)
+    local ok, err = pcall(import_all_recipes)
+    if ok then return end
+    restore_lists(sbz_ui.crafts_for.recipe, recipes_before)
+    restore_lists(sbz_ui.crafts_for.usage, usage_before)
+    internal.initialized = false
+    error(err, 0)
 end

@@ -19,6 +19,8 @@ Set these in `minetest.conf`. Unlisted defaults are as shown. The server reads t
 | `sbz_ui_enable_craftguide_craft` | `true` | Show the craft buttons in the crafting guide |
 | `sbz_ui_enable_craftguide_give` | `false` | Show the give buttons in the crafting guide |
 | `sbz_ui_enable_trash_slot` | `true` | Show the trash slot in the crafting grid screen |
+| `sbz_ui_enable_home_set_go_buttons` | `false` | Show the Set Home and Go Home buttons |
+| `sbz_ui_require_creative_home_set_go` | `false` | Only show the home buttons in creative mode (no effect while `sbz_ui_enable_home_set_go_buttons` is `false`) |
 | `sbz_ui_drop_equipment_on_death` | `false` | Drop worn equipment, with storage contents, where the player dies |
 | `sbz_ui_fullbright_enabled` | `true` | Allow the Fullbright toggle (button and `/fullbright`) at all; `false` disables it for everyone |
 | `sbz_ui_fullbright_require_server_or_creative` | `true` | Only allow Fullbright in creative mode or with the `server` privilege (no effect while `sbz_ui_fullbright_enabled` is `false`) |

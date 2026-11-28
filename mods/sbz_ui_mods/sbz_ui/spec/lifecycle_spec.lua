@@ -113,7 +113,6 @@ describe("startup lifecycle", function()
         assert.is_false(sbz_ui.categories_initialized)
     end)
 
-    -- Suspected defect: `running` is never reset when a phase throws.
     it("can be retried after a phase failed", function()
         core.register_craftitem("zz:a", { description = "A" })
         core.register_craftitem("zz:out", { description = "Out" })
@@ -128,5 +127,166 @@ describe("startup lifecycle", function()
         sbz_ui.initialize()
 
         assert.is_true(sbz_ui.is_ready())
+    end)
+
+    describe("retrying after a failure", function()
+        local function register_simple_craft()
+            core.register_craftitem("zz:a", { description = "A" })
+            core.register_craftitem("zz:out", { description = "Out" })
+            core.register_craft { output = "zz:out", recipe = { { "zz:a" } } }
+        end
+
+        it("keeps raising while the failure persists, then succeeds once it is gone", function()
+            register_simple_craft()
+            local fail = true
+            sbz_ui.register_on_craft_registered(function()
+                if fail then error("boom") end
+            end)
+
+            assert.has_error(sbz_ui.initialize)
+            assert.has_error(sbz_ui.initialize)
+            assert.is_false(sbz_ui.is_ready())
+            fail = false
+            sbz_ui.initialize()
+
+            assert.is_true(sbz_ui.is_ready())
+            assert.is_true(sbz_ui.categories_initialized)
+        end)
+
+        it("does not duplicate recipes registered by the failed attempt", function()
+            register_simple_craft()
+            local fail = true
+            sbz_ui.register_on_craft_registered(function()
+                if fail then error("boom") end
+            end)
+            pcall(sbz_ui.initialize)
+            fail = false
+
+            sbz_ui.initialize()
+
+            assert.equal(1, #sbz_ui.get_recipe_list("zz:out"))
+            assert.equal(1, #sbz_ui.get_usage_list("zz:a"))
+        end)
+
+        it("keeps recipes other mods registered before initialization", function()
+            register_simple_craft()
+            local early = sbz_ui.register_craft {
+                type = "custom",
+                output = "zz:out",
+                items = { "zz:a" },
+            }
+            local fail = true
+            sbz_ui.register_on_craft_registered(function(_, recipe)
+                if fail and recipe ~= early then error("boom") end
+            end)
+            pcall(sbz_ui.initialize)
+            assert.is_false(sbz_ui._crafting.initialized)
+            fail = false
+
+            sbz_ui.initialize()
+
+            local count = 0
+            for _, recipe in ipairs(sbz_ui.get_recipe_list("zz:out")) do
+                if recipe == early then count = count + 1 end
+            end
+            assert.equal(1, count)
+            assert.equal(2, #sbz_ui.get_recipe_list("zz:out"))
+        end)
+
+        it("rolls back the usage index when building it fails midway", function()
+            core.register_craftitem("zz:a", { description = "A" })
+            core.register_craftitem("zz:b", { description = "B" })
+            core.register_craftitem("zz:out1", { description = "Out 1" })
+            core.register_craftitem("zz:out2", { description = "Out 2" })
+            core.register_craft { output = "zz:out1", recipe = { { "zz:a" } } }
+            core.register_craft { output = "zz:out2", recipe = { { "zz:b" } } }
+            local real = sbz_ui.get_matching_items
+            local fail = true
+            -- Fail on the second recipe the index builder looks at, once the first has been indexed
+            sbz_ui.get_matching_items = function(...)
+                if fail and next(sbz_ui.crafts_for.usage) ~= nil then error("boom") end
+                return real(...)
+            end
+
+            assert.has_error(sbz_ui.initialize)
+            assert.is_nil(next(sbz_ui.crafts_for.usage))
+            fail = false
+            sbz_ui.initialize()
+
+            assert.equal(1, #sbz_ui.get_usage_list("zz:a"))
+            assert.equal(1, #sbz_ui.get_usage_list("zz:b"))
+        end)
+
+        it("marks recipes as not imported when a late step of the import fails", function()
+            register_simple_craft()
+            local real = sbz_ui._crafting.sort_all_craft_arrays
+            local fail = true
+            sbz_ui._crafting.sort_all_craft_arrays = function(...)
+                if fail then error("boom") end
+                return real(...)
+            end
+
+            assert.has_error(sbz_ui.initialize)
+            assert.is_false(sbz_ui._crafting.initialized)
+            fail = false
+            sbz_ui.initialize()
+
+            assert.is_true(sbz_ui._crafting.initialized)
+            assert.equal(1, #sbz_ui.get_recipe_list("zz:out"))
+        end)
+
+        it("resumes at the failing initialized callback without rerunning earlier ones", function()
+            local runs = { 0, 0, 0 }
+            local fail = true
+            sbz_ui.register_on_initialized(function()
+                runs[1] = runs[1] + 1
+            end)
+            sbz_ui.register_on_initialized(function()
+                runs[2] = runs[2] + 1
+                if fail then error("boom") end
+            end)
+            sbz_ui.register_on_initialized(function()
+                runs[3] = runs[3] + 1
+            end)
+
+            assert.has_error(sbz_ui.initialize)
+            assert.same({ 1, 1, 0 }, runs)
+            assert.is_false(sbz_ui.is_ready())
+            fail = false
+            sbz_ui.initialize()
+
+            assert.same({ 1, 2, 1 }, runs)
+            assert.is_true(sbz_ui.is_ready())
+        end)
+
+        it("does not rerun phases that completed", function()
+            register_simple_craft()
+            local imported = 0
+            sbz_ui.register_on_craft_registered(function()
+                imported = imported + 1
+            end)
+            local fail = true
+            sbz_ui.register_on_initialized(function()
+                if fail then error("boom") end
+            end)
+            pcall(sbz_ui.initialize)
+            local imported_first = imported
+            fail = false
+
+            sbz_ui.initialize()
+
+            assert.equal(imported_first, imported)
+        end)
+
+        it("passes the original error message through", function()
+            sbz_ui.register_on_initialized(function()
+                error("specific failure", 0)
+            end)
+
+            local ok, err = pcall(sbz_ui.initialize)
+
+            assert.is_false(ok)
+            assert.equal("specific failure", err)
+        end)
     end)
 end)

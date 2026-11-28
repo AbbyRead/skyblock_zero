@@ -44,6 +44,10 @@ function sbz_ui.get_setting(player, key)
     assert(type(key) == "string")
 
     local def = settings[key]
+    if not def then
+        core.log("warning", ("[sbz_ui] Setting '%s' not found"):format(key))
+        return nil
+    end
     local value
 
     if player_name then

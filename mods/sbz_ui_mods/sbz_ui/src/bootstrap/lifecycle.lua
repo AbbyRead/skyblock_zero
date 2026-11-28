@@ -14,6 +14,9 @@ local phases = {}
 local initialized_callbacks = {}
 local running = false
 local ready = false
+-- Progress survives a failed run so a retry resumes where it stopped.
+local next_phase = 1
+local next_callback = 1
 
 ---Run once after recipes and categories finish building; ignored after that.
 ---@param callback fun()
@@ -42,17 +45,26 @@ function lifecycle.set_phases(list)
     end
 end
 
----Build recipe and category data. Safe to call more than once.
+local function run_remaining()
+    while next_phase <= #phases do
+        phases[next_phase].run()
+        next_phase = next_phase + 1
+    end
+    while next_callback <= #initialized_callbacks do
+        initialized_callbacks[next_callback]()
+        next_callback = next_callback + 1
+    end
+end
+
+---Build recipe and category data. Safe to call more than once. If a phase or callback raises,
+---the error propagates and a later call resumes at the step that failed (a phase must undo
+---its own partial work before raising).
 function sbz_ui.initialize()
     if ready or running then return end
     running = true
-    for _, phase in ipairs(phases) do
-        phase.run()
-    end
-    for _, callback in ipairs(initialized_callbacks) do
-        callback()
-    end
+    local ok, err = pcall(run_remaining)
     running = false
+    if not ok then error(err, 0) end
     ready = true
 end
 
