@@ -1,19 +1,48 @@
 # Features
 
 - Item browser with categories, search, and A-Z or item ID sorting
-- Crafting guide with recipes and usages for every item
-  - Can copy a recipe into the crafting grid
+  - Search matches item names and descriptions; `group:` lists items in the named groups (all must match), `type:` lists what a craft type produces
+  - Category strip that scrolls when there are more categories than fit
+  - In creative mode, clicking an item gives a full stack
+- Crafting guide with recipes and usages for every listed item
+  - Recipes that use unknown or `not_in_craft_guide` ingredients are left out
+  - Also shows digging drops and mapgen recipes (ores and simple decorations)
+  - Can copy a recipe into the crafting grid (1, 10, or as many sets as possible)
+  - Give buttons (1, 10, full stack): off by default; with the server setting on, shown to players with the `give` privilege or in creative mode
   - Special recipe types (e.g., `crushing`)
-- Craft-grid helper buttons, merged in from Unified Inventory Plus
-  - Craft All: A dedicated button to output all at once from a crafting grid
-  - Pattern buttons: spread one item type across the grid in pre-configured patterns
+- Craft-grid helper buttons, merged in from Unified Inventory Plus; each can be turned off by a server setting
+  - Craft All: A dedicated button to output all at once from a crafting grid (needs the `fakelib` mod)
+  - Pattern buttons: spread one item type across the 3x3 grid in pre-configured patterns
+  - Rotate: turn the 3x3 grid 90 degrees clockwise
   - Clear: return the grid's contents to the main inventory
 - Equipment: four slots for Portable Storinators (8, 16, or 24 slots each) and utility gear
+  - Worn storage keeps its contents; a Storinator cannot be placed inside another bag's contents
+  - Utility gear can be switched on and off
+  - Gear is kept on death by default; a server setting drops it instead
 - Waypoints: five HUD waypoints per player
+  - 16 colors, renaming, show/hide, and optional coordinates in the HUD text
+  - The teleport button needs the `teleport` privilege
 - Home: set a home position and teleport back to it
+  - Hidden by default; a server setting enables it, and can limit it to creative players
 - Trash slot: deletes a stack of items dropped into it
+  - Available to everyone by default; a server setting can limit it to creative or `give` players
 - Lookup slot: opens the crafting guide recipes of the item dropped into it
-- Fullbright button: toggles universal lighting, in full and lite layouts (creative mode or `server` privilege by default)
+- Refill slot: for creative players; refills a dropped stack to its maximum and repairs mechanical wear
+- Tab strip buttons
+  - Fullbright: toggles universal lighting, in full and lite layouts (creative mode or `server` privilege by default; needs a 5.18.0 or newer client); also available as `/fullbright`
+  - Clear inventory: empties the main inventory (creative players only; can be turned off)
+  - Settings: opens the Player Settings screen
+  - To core: sends the player to the core
 - Lite mode: a compact inventory layout, also available as `/ui_lite`
+  - Follows the server default; a player's own choice wins, and the `ui_full` privilege forces the full layout
+- Wielded item name HUD: shows the wielded item's name above the hotbar and fades it after 3 seconds
+  - Shows the first description line, or the whole description if the player turns off `only_names`
+  - Long names are cut at `sbz_ui_max_item_name_length` (default 80; 0 or less for no limit)
 - Player Settings screen: HUD and inventory options, background music volume, and themes
+  - HUD: hotbar size (1 to 32), damage/breath bar rows, zoom, autohide HP, and the lite mode checkbox
+  - Background music: volume from 0 to 100
+  - Other mods can add tabs
 - Player UI themes, with customization and a live preview beside the theme list
+  - Each theme's settings can be reset to its defaults
+- Privileges: `creative` and `ui_full`
+- Extensible: other mods can register pages, tab buttons, categories, craft types, and themes (see API.md)
