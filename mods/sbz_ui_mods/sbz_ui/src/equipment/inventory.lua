@@ -21,6 +21,12 @@ local function slot_accepts(player, listname, stack)
     if not def or not i then return false end
     if def.can_equip then
         local ok, res = pcall(def.can_equip, player, stack, { list = listname, index = i, kind = def.kind })
+        if not ok then
+            core.log(
+                "error",
+                ("[sbz_ui] equipment hook can_equip failed for %s in %s: %s"):format(stack:get_name(), listname, tostring(res))
+            )
+        end
         return ok and res ~= false
     end
     return true

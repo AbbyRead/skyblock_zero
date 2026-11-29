@@ -110,10 +110,10 @@ describe("item click", function()
             assert.equal(1, ctx.alternate_index)
         end)
 
-        it("accepts an alias and keeps the alias name", function()
+        it("accepts an alias and selects the real item", function()
             assert.is_true(sbz_ui.on_item_click(player, ctx, "zz:rock"))
 
-            assert.equal("zz:rock", ctx.item:get_name())
+            assert.equal("zz:stone", ctx.item:get_name())
             assert.equal("craftguide", ctx.page)
         end)
 
@@ -153,11 +153,10 @@ describe("item click", function()
             assert.equal(1, held("zz:pick"))
         end)
 
-        it("gives an alias under the clicked name and leaves resolving it to the engine", function()
-            -- The mock ItemStack does not resolve aliases
+        it("gives the real item when an alias is clicked", function()
             assert.is_true(sbz_ui.on_item_click(player, ctx, "zz:rock"))
 
-            assert.is_true(held("zz:rock") > 0)
+            assert.is_true(held("zz:stone") > 0)
         end)
 
         it("plays a click", function()
@@ -223,10 +222,21 @@ describe("item click", function()
             assert.equal("zz:pick", ctx.item:get_name())
         end)
 
-        it("does not flip for an alias of the selected item", function()
+        it("flips like the real name when the selected item is clicked by alias", function()
+            sbz_ui.on_item_click(player, ctx, "zz:rock")
+            assert.equal("usage", ctx.craft_direction)
+
+            sbz_ui.on_item_click(player, ctx, "zz:rock")
+            assert.equal("recipe", ctx.craft_direction)
+        end)
+
+        it("does not flip for an alias of another item", function()
+            ctx.item = ItemStack("zz:pick")
+
             sbz_ui.on_item_click(player, ctx, "zz:rock")
 
             assert.equal("recipe", ctx.craft_direction)
+            assert.equal("zz:stone", ctx.item:get_name())
         end)
 
         it("does not flip when nothing is selected", function()

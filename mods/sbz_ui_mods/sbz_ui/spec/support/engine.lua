@@ -180,8 +180,10 @@ local function make_itemstack(env)
         return new(name, count ~= "" and tonumber(count) or 1, tonumber(wear), meta)
     end
 
+    ---Aliases resolve to the real name, as in the engine
     function methods.get_name(self)
-        return data[self].name
+        local name = data[self].name
+        return env.core.registered_aliases[name] or name
     end
     function methods.get_meta(self)
         local fields = data[self].meta
@@ -582,9 +584,15 @@ local function normalize_craft(def)
                 if row[x] and row[x] ~= "" then items[(y - 1) * width + x] = row[x] end
             end
         end
-        return { type = "normal", width = width, output = def.output, items = items }
+        return { type = "normal", width = width, output = def.output, items = items, replacements = def.replacements }
     elseif kind == "shapeless" then
-        return { type = "normal", width = 0, output = def.output, items = table.copy(def.recipe) }
+        return {
+            type = "normal",
+            width = 0,
+            output = def.output,
+            items = table.copy(def.recipe),
+            replacements = def.replacements,
+        }
     elseif kind == "cooking" then
         return { type = "cooking", width = 3, output = def.output, items = { def.recipe }, cooktime = def.cooktime }
     end
@@ -735,7 +743,17 @@ function M.install(opts)
     end
     core.deserialize = deserialize
     core.write_json = core.serialize
-    core.parse_json = deserialize
+    ---Like the engine: a failure logs an error unless `return_error`, which returns `nil, err`.
+    function core.parse_json(str, _, return_error)
+        local chunk = type(str) == "string" and loadstring(str)
+        if chunk then
+            setfenv(chunk, {})
+            local ok, value = pcall(chunk)
+            if ok then return value end
+        end
+        if return_error then return nil, "invalid json" end
+        env.logs[#env.logs + 1] = { level = "error", text = "Failed to parse json data" }
+    end
     function core.encode_base64(s)
         return s
     end
@@ -905,7 +923,23 @@ function M.install(opts)
     env.craft_defs = {}
     function core.register_craft(def)
         env.craft_defs[#env.craft_defs + 1] = def -- as the engine received it
-        local normal = normalize_craft(def)
+
+        -- Like the engine, store real names for alias outputs and ingredients
+        local function resolve(spec)
+            if type(spec) == "table" then
+                local out = {}
+                for key, value in pairs(spec) do
+                    out[key] = resolve(value)
+                end
+                return out
+            end
+            local name, rest = tostring(spec):match("^(%S*)(.*)$")
+            return (core.registered_aliases[name] or name) .. rest
+        end
+        local resolved = table.copy(def)
+        resolved.output = resolve(def.output)
+        if def.type ~= "cooking" or type(def.recipe) == "string" then resolved.recipe = resolve(def.recipe) end
+        local normal = normalize_craft(resolved)
         if normal then env.engine_crafts[#env.engine_crafts + 1] = normal end
     end
     function core.get_all_craft_recipes(name)
@@ -1007,10 +1041,17 @@ function M.install(opts)
                 end
             end
             if hit then
-                for _, stack in ipairs(stacks) do
-                    if not stack:is_empty() then stack:take_item(1) end
+                -- One replacement per used cell named in a pair; returned, never applied to the input
+                local replacements = {}
+                for i, stack in ipairs(stacks) do
+                    if not stack:is_empty() then
+                        for _, pair in ipairs(craft.replacements or {}) do
+                            if pair[1] == names[i] then replacements[#replacements + 1] = env.ItemStack(pair[2]) end
+                        end
+                        stack:take_item(1)
+                    end
                 end
-                return { item = env.ItemStack(craft.output), time = craft.cooktime or 0, replacements = {} },
+                return { item = env.ItemStack(craft.output), time = craft.cooktime or 0, replacements = replacements },
                     { items = stacks }
             end
         end

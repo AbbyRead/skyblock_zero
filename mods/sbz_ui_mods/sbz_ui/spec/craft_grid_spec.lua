@@ -394,6 +394,73 @@ describe("craft grid helpers", function()
                 assert.same({ { "zz:out", 3 }, { "zz:out", 2 } }, seen)
             end)
 
+            describe("with replacements", function()
+                before_each(function()
+                    core.register_craftitem("zz:bucket", { description = "Zz bucket" })
+                    core.register_craftitem("zz:filled", { description = "Zz filled" })
+                    core.register_craft {
+                        output = "zz:filled",
+                        type = "shapeless",
+                        recipe = { "zz:bucket", "zz:a" },
+                        replacements = { { "zz:bucket", "zz:bucket" } },
+                    }
+                    inv:set_stack("craft", 1, "zz:bucket 5")
+                    inv:set_stack("craft", 2, "zz:a 5")
+                    inv:set_stack("craftpreview", 1, "zz:filled")
+                end)
+
+                local function total(name)
+                    local sum = 0
+                    for _, list in ipairs { "main", "craft" } do
+                        for _, stack in ipairs(inv:get_list(list)) do
+                            if stack:get_name() == name then sum = sum + stack:get_count() end
+                        end
+                    end
+                    return sum
+                end
+
+                it("returns every replacement instead of destroying it", function()
+                    sbz_ui.craft_actions.craft_all(player)
+
+                    assert.equal(5, total("zz:filled"))
+                    assert.equal(5, total("zz:bucket"))
+                    assert.equal(0, total("zz:a"))
+                end)
+
+                it("keeps replacements in the grid when they stack there", function()
+                    sbz_ui.craft_actions.craft_all(player)
+
+                    assert.equal("zz:bucket 5", inv:get_stack("craft", 1):to_string())
+                end)
+
+                it("puts a replacement in the inventory when its cell is taken", function()
+                    inv:set_stack("craft", 1, "zz:a 5")
+                    inv:set_stack("craft", 2, "zz:bucket 5")
+                    inv:set_stack("craft", 3, "")
+
+                    sbz_ui.craft_actions.craft_all(player)
+
+                    assert.equal(5, total("zz:bucket"))
+                    assert.equal(5, total("zz:filled"))
+                end)
+
+                it("rolls the craft back when a replacement does not fit", function()
+                    local max = ItemStack("zz:a"):get_stack_max()
+                    for slot = 1, inv:get_size("main") do
+                        inv:set_stack("main", slot, "zz:out " .. ItemStack("zz:out"):get_stack_max())
+                    end
+                    inv:set_stack("main", 1, "")
+                    inv:set_stack("craft", 1, "zz:bucket " .. max)
+                    inv:set_stack("craft", 2, "zz:a " .. max)
+                    inv:set_stack("craft", 3, "zz:bucket 1")
+
+                    sbz_ui.craft_actions.craft_all(player)
+
+                    assert.equal(max + 1, total("zz:bucket"))
+                    assert.equal(max, total("zz:a") + total("zz:filled"))
+                end)
+            end)
+
             it("lets an on_craft callback replace the output", function()
                 core.register_on_craft(function()
                     return ItemStack("zz:b")

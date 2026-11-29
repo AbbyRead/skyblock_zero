@@ -472,6 +472,19 @@ describe("recipe index", function()
             assert.equal(1, seen)
         end)
 
+        it("does not see engine recipes that the import skips for an unlisted ingredient", function()
+            local seen = {}
+            sbz_ui.register_on_craft_registered(function(name)
+                seen[name] = true
+            end)
+            core.register_craft { type = "shapeless", output = "zz:out", recipe = { "zz:a", "zz:unregistered" } }
+            core.register_craft { type = "shapeless", output = "zz:c", recipe = { "zz:a" } }
+            env.initialize()
+
+            assert.is_nil(seen["zz:out"])
+            assert.is_true(seen["zz:c"])
+        end)
+
         it("rejects a non-function", function()
             assert.has_error(function()
                 sbz_ui.register_on_craft_registered("nope")
@@ -549,15 +562,23 @@ describe("recipe index", function()
     end)
 
     describe("aliases", function()
-        it("imports the engine recipes of an alias of a listable item", function()
+        it("indexes a recipe registered under an alias by the real names", function()
             core.registered_aliases["zz:old_plank"] = "zz:plank"
-            core.register_craft { type = "shapeless", output = "zz:old_plank", recipe = { "zz:log" } }
+            core.registered_aliases["zz:old_log"] = "zz:log"
+            core.register_craft { type = "shapeless", output = "zz:old_plank", recipe = { "zz:old_log" } }
             env.initialize()
 
-            local recipes = sbz_ui.get_recipe_list("zz:old_plank")
-            assert.is_not_nil(recipes)
-            assert.equal(1, #recipes)
-            assert.is_not_nil(sbz_ui.get_usage_list("zz:log"))
+            assert.equal(1, #sbz_ui.get_recipe_list("zz:plank"))
+            assert.equal(1, #sbz_ui.get_usage_list("zz:log"))
+            assert.is_nil(sbz_ui.get_recipe_list("zz:old_plank"))
+        end)
+
+        it("does not duplicate a recipe for an item that has aliases", function()
+            core.registered_aliases["zz:old_plank"] = "zz:plank"
+            core.register_craft { type = "shapeless", output = "zz:plank", recipe = { "zz:log" } }
+            env.initialize()
+
+            assert.equal(1, #sbz_ui.get_recipe_list("zz:plank"))
         end)
 
         it("ignores aliases of items that are not listable", function()

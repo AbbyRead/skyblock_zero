@@ -440,6 +440,32 @@ describe("equipment", function()
             assert.is_false(put(1, "zz:jet"))
         end)
 
+        it("logs the error when can_equip raises", function()
+            sbz_ui.register_equipment("zz:jet", (recorder { can_equip = function() error("kaboom") end }))
+
+            put(1, "zz:jet")
+
+            assert.matches("kaboom", env.log_matches("error", "can_equip failed"))
+        end)
+
+        it("names the item and the list in the can_equip error", function()
+            sbz_ui.register_equipment("zz:jet", (recorder { can_equip = function() error("kaboom") end }))
+
+            put(1, "zz:jet")
+
+            local text = env.log_matches("error", "can_equip failed")
+            assert.matches("zz:jet", text, 1, true)
+            assert.matches("equipment1", text, 1, true)
+        end)
+
+        it("logs nothing when can_equip refuses without raising", function()
+            sbz_ui.register_equipment("zz:jet", (recorder { can_equip = function() return false end }))
+
+            put(1, "zz:jet")
+
+            assert.is_nil(env.log_matches("error", "can_equip failed"))
+        end)
+
         it("lets can_equip refuse single slots, for puts and for moves", function()
             sbz_ui.register_equipment(
                 "zz:jet",

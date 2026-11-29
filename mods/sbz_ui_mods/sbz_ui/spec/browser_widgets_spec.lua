@@ -643,6 +643,20 @@ describe("browser widgets", function()
                 end)
             end
 
+            it("cuts a long multibyte filter between characters", function()
+                -- An odd and an even number of leading bytes, so a byte cut cannot be right by luck
+                for _, lead in ipairs { "", "a" } do
+                    ctx.filter = lead .. string.rep("\195\169", 200) -- e-acute
+
+                    local _, filter = labels(full)
+                    local text = filter.label:sub(#"Filter: " + 1, -4)
+
+                    assert.equal("...", filter.label:sub(-3))
+                    assert.is_true(#text > 0)
+                    assert.equal(lead .. string.rep("\195\169", (#text - #lead) / 2), text)
+                end
+            end)
+
             it("keeps a short filter whole", function()
                 ctx.filter = "abc"
 
@@ -842,6 +856,19 @@ describe("browser widgets", function()
                 assert.is_false(nav("Last page"))
                 assert.equal(per * 2 + 1, ctx.index)
                 assert.equal(before, #env.sounds)
+            end)
+
+            it("reads the page when clicked, not when drawn", function()
+                local tree = controls()
+                ctx.index = per + 1 -- another click moved to page 2 after this drawing
+
+                W.click(by_tooltip(tree, "Forward one page"), player, ctx)
+                assert.equal(per * 2 + 1, ctx.index)
+
+                ctx.items = item_names(3) -- the list shrank to one page
+                ctx.index = 1
+                assert.is_false(W.click(by_tooltip(tree, "Last page"), player, ctx))
+                assert.equal(1, ctx.index)
             end)
 
             it("plays a click only when the page changes", function()

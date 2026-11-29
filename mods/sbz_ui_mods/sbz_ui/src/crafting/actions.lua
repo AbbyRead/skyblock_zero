@@ -72,6 +72,7 @@ function craft_actions.craft_all(player)
         for index, stack in ipairs(craft_list) do
             old_craft_list[index] = ItemStack(stack)
         end
+        local old_main_list = assert(temporary_inv:get_list("main"))
 
         temporary_inv:set_list("craft", decrement.items)
 
@@ -80,10 +81,19 @@ function craft_actions.craft_all(player)
         end
 
         -- Preserve any leftover returned by add_item.
-        local leftover = temporary_inv:add_item("main", output.item)
-        if not leftover:is_empty() then
-            -- Do not consume another recipe if the output cannot fit.
+        local fits = temporary_inv:add_item("main", output.item):is_empty()
+
+        -- Replacements go back to the grid first (the engine does the same), then to main.
+        for _, replacement in ipairs(output.replacements or {}) do
+            if not fits then break end
+            local rest = temporary_inv:add_item("craft", replacement)
+            if not rest:is_empty() then fits = temporary_inv:add_item("main", rest):is_empty() end
+        end
+
+        if not fits then
+            -- Do not consume another recipe if the result cannot fit.
             temporary_inv:set_list("craft", old_craft_list)
+            temporary_inv:set_list("main", old_main_list)
             break
         end
 

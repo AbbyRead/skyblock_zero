@@ -16,7 +16,9 @@ function sbz_ui.on_item_click(player, ctx, clicked_item)
 
     local player_name = player:get_player_name()
     local selected = ctx.item
-    if ctx.page == "craftguide" and selected and selected:get_name() == clicked_item then
+    -- ItemStack resolves aliases, so compare real names
+    local clicked_name = ItemStack(clicked_item):get_name()
+    if ctx.page == "craftguide" and selected and selected:get_name() == clicked_name then
         ctx.craft_direction = ctx.craft_direction == "recipe" and "usage" or "recipe"
     end
 

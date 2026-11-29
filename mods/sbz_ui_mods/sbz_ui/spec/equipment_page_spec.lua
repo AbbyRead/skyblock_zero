@@ -175,6 +175,13 @@ describe("equipment pages", function()
             assert.equal(1, #W.query(column(1), { type = "List" }))
         end)
 
+        it("does not say Empty under a slot that holds an unknown item", function()
+            core.register_tool("zz:pick", { description = "Pick" })
+            inv():set_stack("equipment1", 1, "zz:pick")
+
+            assert.is_false(W.has_label(column(1), "Empty"))
+        end)
+
         it("builds every slot independently", function()
             put(1, "sbz_ui:portable_storinator_1row")
             put(3, "zz:jet")

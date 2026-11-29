@@ -42,6 +42,19 @@ describe("crafting guide: copy recipe to grid", function()
         assert.is_true(inv:contains_item("main", "zz:a 4"))
     end)
 
+    it("reports how many sets were moved", function()
+        core.register_craft { output = "zz:out", recipe = { { "zz:a", "zz:b" } } }
+        local recipe = out_recipe()
+        local inv = player:get_inventory()
+
+        assert.equal(0, sbz_ui.craftguide_match_craft(player, "main", "craft", recipe, 1))
+
+        inv:add_item("main", "zz:a 7")
+        inv:add_item("main", "zz:b 3")
+        assert.equal(1, sbz_ui.craftguide_match_craft(player, "main", "craft", recipe, 1))
+        assert.equal(3, sbz_ui.craftguide_match_craft(player, "main", "craft", recipe, 10))
+    end)
+
     describe("matching", function()
         local inv
 
@@ -590,16 +603,38 @@ describe("crafting guide: copy recipe to grid", function()
                 assert.equal("zz:c", inv:get_stack("craft", 1):get_name())
             end)
 
-            -- Defect 5 candidate: the page switches even when nothing matched, leaving the
-            -- player on an empty grid. Pinned as current behavior; decide whether to change it.
-            it("open the crafting page even when nothing could be moved", function()
+            it("stay on the guide and show an error when nothing could be moved", function()
                 env.initialize()
                 local tree, ctx = show("zz:out")
+                ctx.page = "craftguide"
 
                 assert.is_true(sbz_env.widgets.click(amount_button(tree, "1"), player, ctx))
 
-                assert.equal("craft", ctx.page)
+                assert.equal("craftguide", ctx.page)
+                assert.equal("Missing ingredients.", ctx.notice)
                 assert.is_true(player:get_inventory():get_stack("craft", 1):is_empty())
+            end)
+
+            it("keep the grid untouched when nothing could be moved", function()
+                env.initialize()
+                local inv = player:get_inventory()
+                inv:set_stack("craft", 1, "zz:c 2")
+                local tree, ctx = show("zz:out")
+
+                sbz_env.widgets.click(amount_button(tree, "All"), player, ctx)
+
+                assert.equal("zz:c 2", inv:get_stack("craft", 1):to_string())
+            end)
+
+            it("show no error when ingredients were moved", function()
+                env.initialize()
+                player:get_inventory():add_item("main", "zz:a 1")
+                player:get_inventory():add_item("main", "zz:b 1")
+                local tree, ctx = show("zz:out")
+
+                sbz_env.widgets.click(amount_button(tree, "1"), player, ctx)
+
+                assert.is_nil(ctx.notice)
             end)
         end)
 

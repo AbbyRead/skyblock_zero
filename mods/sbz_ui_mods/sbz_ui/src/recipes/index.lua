@@ -22,27 +22,14 @@ local function is_recipe_craftable(recipe)
 end
 
 ---Registers every engine craft recipe (`core.get_all_craft_recipes`) for each
----listable item and its aliases, skipping ones with non-listable ingredients.
+---listable item, skipping ones with non-listable ingredients. The engine stores
+---recipes under real names, so aliases need no lookup of their own.
 local function register_normal_craft_recipes()
-    local rev_aliases = {}
-    for original, newname in pairs(core.registered_aliases) do
-        if not rev_aliases[newname] then rev_aliases[newname] = {} end
-        table.insert(rev_aliases[newname], original)
-    end
-
     for _, name in ipairs(sbz_ui.items_list) do
-        local all_names = {}
-        for i, alias in ipairs(rev_aliases[name] or {}) do
-            all_names[i] = alias
-        end
-        table.insert(all_names, name)
-        for _, itemname in ipairs(all_names) do
-            local recipes = core.get_all_craft_recipes(itemname)
-            for _, recipe in ipairs(recipes or {}) do
-                -- Engine recipes carry the fields of `sbz_ui.CraftDef` (see its `method` field).
-                local ui_recipe = recipe --[[@as sbz_ui.CraftDef]]
-                if is_recipe_craftable(ui_recipe) then sbz_ui.register_craft(ui_recipe) end
-            end
+        for _, recipe in ipairs(core.get_all_craft_recipes(name) or {}) do
+            -- Engine recipes carry the fields of `sbz_ui.CraftDef` (see its `method` field).
+            local ui_recipe = recipe --[[@as sbz_ui.CraftDef]]
+            if is_recipe_craftable(ui_recipe) then sbz_ui.register_craft(ui_recipe) end
         end
     end
 end

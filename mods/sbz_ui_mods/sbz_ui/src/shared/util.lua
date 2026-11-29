@@ -9,6 +9,31 @@ function sbz_ui.plain_text(player, text)
     return core.strip_escapes(text)
 end
 
+---Length in UTF-8 characters. Continuation bytes (10xxxxxx) do not start one.
+---@param text string
+---@return integer
+function sbz_ui.text_length(text)
+    local _, continuation = text:gsub("[\128-\191]", "")
+    return #text - continuation
+end
+
+---First `count` UTF-8 characters of `text`, never cutting a character in half.
+---@param text string
+---@param count integer
+---@return string
+function sbz_ui.text_prefix(text, count)
+    if count <= 0 then return "" end
+    local seen = 0
+    for pos = 1, #text do
+        local byte = text:byte(pos)
+        if byte < 0x80 or byte >= 0xC0 then
+            seen = seen + 1
+            if seen > count then return text:sub(1, pos - 1) end
+        end
+    end
+    return text
+end
+
 sbz_ui.default_palette = {
     dark0 = "#1d1d1d",
     dark1 = "#3c3c3c",

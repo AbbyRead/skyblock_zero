@@ -73,7 +73,9 @@ core.register_globalstep(function(dtime)
             local desc = only_names and stack:get_short_description() or stack:get_description()
             desc = core.get_translated_string(data.lang_code, desc)
             desc = core.strip_colors(desc)
-            if max_length > 0 and #desc > max_length then desc = desc:sub(1, max_length) .. " [...]" end
+            if max_length > 0 and sbz_ui.text_length(desc) > max_length then
+                desc = sbz_ui.text_prefix(desc, max_length) .. " [...]"
+            end
             player:hud_change(data.hud, "text", desc)
         end
     end

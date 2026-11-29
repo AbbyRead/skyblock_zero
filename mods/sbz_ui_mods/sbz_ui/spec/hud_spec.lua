@@ -305,6 +305,13 @@ describe("wielded item name HUD", function()
             assert.equal(string.rep("a", 80) .. " [...]", with_limit(nil, string.rep("a", 81)))
         end)
 
+        it("counts characters and never cuts a multibyte character in half", function()
+            local name = "\195\169\195\169\195\169\195\169\195\169\195\169" -- 6 x e-acute, 12 bytes
+
+            assert.equal(name, with_limit(6, name))
+            assert.equal("\195\169\195\169\195\169 [...]", with_limit(3, name))
+        end)
+
         it("never cuts when the limit is 0 or negative", function()
             local long = string.rep("a", 300)
             assert.equal(long, with_limit(0, long))

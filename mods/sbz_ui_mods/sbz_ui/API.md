@@ -69,7 +69,7 @@ Read recipe data through the functions below, not the internal tables. Lists are
 
 Callbacks:
 
-- `sbz_ui.register_on_craft_registered(fn(item_name, craft))` runs each time a craft is registered, before any ingredient checks. It also runs for recipes purged later.
+- `sbz_ui.register_on_craft_registered(fn(item_name, craft))` runs each time a craft is registered, before the usage index checks ingredients, so it also runs for recipes purged there later. Engine recipes that the import skips because an ingredient is unknown or hidden (`not_in_craft_guide`) are never registered and never reach it. If the recipes phase fails and is retried, it rolls back and runs again, so callbacks can see the same recipe twice and must be idempotent.
 - `sbz_ui.register_on_initialized(fn())` runs once, a short `core.after` delay after startup, when every mod has loaded and the recipe and category data is built. Startup runs as ordered phases (recipes, then categories) and these callbacks run last. A callback registered after startup finished is not run.
 
 ## Sorting

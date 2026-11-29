@@ -78,7 +78,7 @@ local function slot_column(player, location, i)
         control = gui.Label {
             align_h = "center",
             w = 1.1,
-            label = def and "" or S("Empty"),
+            label = stack:is_empty() and S("Empty") or "",
         }
     end
 

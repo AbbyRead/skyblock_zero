@@ -108,6 +108,38 @@ describe("util", function()
         end)
     end)
 
+    describe("UTF-8 text helpers", function()
+        local E_ACUTE = "\195\169" -- 2 bytes
+        local EURO = "\226\130\172" -- 3 bytes
+        local WOK = "\240\159\141\179" -- 4 bytes
+
+        it("counts characters, not bytes", function()
+            assert.equal(0, sbz_ui.text_length(""))
+            assert.equal(5, sbz_ui.text_length("Abcde"))
+            assert.equal(4, sbz_ui.text_length("a" .. E_ACUTE .. EURO .. WOK))
+        end)
+
+        it("takes a prefix of whole characters", function()
+            local text = "a" .. E_ACUTE .. EURO .. WOK .. "z"
+
+            assert.equal("", sbz_ui.text_prefix(text, 0))
+            assert.equal("a", sbz_ui.text_prefix(text, 1))
+            assert.equal("a" .. E_ACUTE, sbz_ui.text_prefix(text, 2))
+            assert.equal("a" .. E_ACUTE .. EURO, sbz_ui.text_prefix(text, 3))
+            assert.equal("a" .. E_ACUTE .. EURO .. WOK, sbz_ui.text_prefix(text, 4))
+        end)
+
+        it("returns the whole text when the prefix is not shorter", function()
+            assert.equal("abc", sbz_ui.text_prefix("abc", 3))
+            assert.equal("abc", sbz_ui.text_prefix("abc", 10))
+            assert.equal("", sbz_ui.text_prefix("", 3))
+        end)
+
+        it("treats a negative count as empty", function()
+            assert.equal("", sbz_ui.text_prefix("abc", -2))
+        end)
+    end)
+
     describe("sounds", function()
         it("play the click, page turn and error sounds", function()
             sbz_ui.play_click("alice")

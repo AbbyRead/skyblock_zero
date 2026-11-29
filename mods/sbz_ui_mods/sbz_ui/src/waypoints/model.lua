@@ -71,15 +71,57 @@ local function set_waypoint_data(player, waypoints)
     end
 end
 
+---@param pos any
+---@return boolean
+local function is_position(pos)
+    return type(pos) == "table" and type(pos.x) == "number" and type(pos.y) == "number" and type(pos.z) == "number"
+end
+
+---Last unreadable metadata string warned about, per player name
+---@type table<string, string>
+local reported_unreadable = {}
+
+---Parse silently (the engine logs 3 lines per failure) and warn once per bad string.
+---@param player PlayerRef
+---@param raw string|nil
+---@return any
+local function parse_saved(player, raw)
+    if not raw then return nil end
+    local parsed, err = core.parse_json(raw, nil, true)
+    local name = player:get_player_name()
+    if parsed == nil and err then
+        if reported_unreadable[name] ~= raw then
+            reported_unreadable[name] = raw
+            core.log("warning", ("[sbz_ui] Ignoring unreadable waypoints of %s: %s"):format(name, err))
+        end
+    else
+        reported_unreadable[name] = nil
+    end
+    return parsed
+end
+
+---Load the saved waypoints. Hand-edited or damaged metadata is repaired in memory
+---(not saved until the next change) because a bad value would crash the join callback.
 ---@param player PlayerRef
 ---@return WaypointsData
 local function get_waypoint_data(player)
     local raw = player:get_meta():get("ui_waypoints")
-    ---@type WaypointsData
-    local waypoints = raw and core.parse_json(raw) --[[@as WaypointsData?]] or {}
-    waypoints.data = waypoints.data or {}
+    local waypoints = parse_saved(player, raw)
+    if type(waypoints) ~= "table" then waypoints = {} end
+    if type(waypoints.data) ~= "table" then waypoints.data = {} end
 
-    return waypoints
+    for i = 1, SLOT_COUNT do
+        local waypoint = waypoints.data[i]
+        if type(waypoint) ~= "table" then
+            waypoints.data[i] = nil
+        else
+            if not hud_colors[waypoint.color] then waypoint.color = nil end
+            if not is_position(waypoint.world_pos) then waypoint.world_pos = nil end
+            if type(waypoint.name) ~= "string" then waypoint.name = nil end
+        end
+    end
+
+    return waypoints --[[@as WaypointsData]]
 end
 
 ---Add a HUD element, handling older engine field naming.

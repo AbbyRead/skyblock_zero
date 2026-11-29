@@ -10,7 +10,7 @@ Set these in `minetest.conf`. Unlisted defaults are as shown. The server reads t
 | `sbz_ui_hide_disabled_buttons` | `true` | Hide disabled buttons instead of graying them out |
 | `sbz_ui_hide_uncraftable_items` | `false` | Hide items with no known recipe from the "Most Everything" category (no effect in creative mode) |
 | `sbz_ui_only_names` | `true` | Show only the first line of the wielded item name on the HUD |
-| `sbz_ui_max_item_name_length` | `80` | Longest wielded item name shown on the HUD |
+| `sbz_ui_max_item_name_length` | `80` | Longest wielded item name shown on the HUD, in characters |
 | `sbz_ui_enable_craft_organize` | `true` | Show the pattern buttons |
 | `sbz_ui_enable_craft_rotate` | `true` | Show the rotate buttons |
 | `sbz_ui_enable_craft_clear` | `true` | Show the crafting grid clear button |

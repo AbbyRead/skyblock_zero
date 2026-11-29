@@ -232,7 +232,11 @@ local function craftguide_craft(player, ctx, amount)
     end
     if craft.width > CRAFT_GRID_WIDTH then return false end
 
-    sbz_ui.craftguide_match_craft(player, "main", "craft", craft, amount)
+    if sbz_ui.craftguide_match_craft(player, "main", "craft", craft, amount) < 1 then
+        sbz_ui.show_error(player, S("Missing ingredients."))
+        return true
+    end
+
     sbz_ui.change_page(player, ctx, "craft")
     return true
 end

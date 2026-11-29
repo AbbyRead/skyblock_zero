@@ -217,7 +217,7 @@ function sbz_ui.status_row(ctx, style)
         local room = math.floor((width - page_chars * CHAR_WIDTH - STATUS_GAP) / CHAR_WIDTH)
         room = math.max(1, room - (lite and 0 or FILTER_PREFIX_CHARS))
         local text = ctx.filter
-        if #text > room then text = text:sub(1, math.max(1, room - 3)) .. "..." end
+        if sbz_ui.text_length(text) > room then text = sbz_ui.text_prefix(text, math.max(1, room - 3)) .. "..." end
         row[#row + 1] = gui.Label {
             label = lite and text or S("Filter") .. ": " .. text,
             tooltip = S("Filter") .. ": " .. ctx.filter,
@@ -239,10 +239,10 @@ function sbz_ui.search_controls(player, ctx, style)
         return true
     end
 
-    local current_page, total_pages = page_info(ctx, style)
-
     local function go_to_page(delta, absolute)
         return function(p, c)
+            -- Read the page at click time: the click may come from an older drawing
+            local current_page, total_pages = page_info(c, style)
             local target = math.max(1, math.min(total_pages, absolute or (current_page + delta)))
             if target == current_page then return false end
             sbz_ui.play_click(p:get_player_name())
@@ -326,7 +326,7 @@ function sbz_ui.search_controls(player, ctx, style)
             h = size,
             texture_name = icons.last,
             tooltip = S("Last page"),
-            on_event = go_to_page(nil, total_pages),
+            on_event = go_to_page(nil, math.huge), -- Clamped to the last page
         },
     }
 

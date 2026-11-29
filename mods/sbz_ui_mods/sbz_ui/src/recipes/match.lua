@@ -241,6 +241,7 @@ end
 ---@param dst_list string
 ---@param craft UiCraftRecipe
 ---@param amount integer
+---@return integer placed Sets moved to `dst_list`; 0 when the inventory lacks an ingredient
 function sbz_ui.craftguide_match_craft(player, src_list, dst_list, craft, amount)
     local inv = player:get_inventory()
 
@@ -248,9 +249,10 @@ function sbz_ui.craftguide_match_craft(player, src_list, dst_list, craft, amount
     local positions = sbz_ui.count_craft_positions(craft)
     local match_table, match_count = sbz_ui.match_items(counts, positions)
 
-    if not match_table or not match_count then return end
+    if not match_table or not match_count or match_count < 1 then return 0 end
 
     if amount == MATCH_ALL_AMOUNT or match_count < amount then amount = match_count end
 
     sbz_ui.move_match(player, src_list, dst_list, match_table, amount)
+    return amount
 end

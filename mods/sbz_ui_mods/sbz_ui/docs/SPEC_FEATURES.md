@@ -4,23 +4,23 @@
 
 This is what the mod does, as described by its busted specs. Every line is the name of a test, so the list is accurate as long as the suite passes. Regenerate it with `python3 tools/spec_features.py`.
 
-- 35 spec files, 1167 tests, none pending
+- 35 spec files, 1200 tests, none pending
 - Lines tagged *(generated)* come from loops; `{expr}` marks a value filled in when the suite runs
 
 ## Contents
 
-- [Browser widgets](#browser-widgets) (78)
+- [Browser widgets](#browser-widgets) (80)
 - [Categories](#categories) (61)
-- [Craft grid helpers](#craft-grid-helpers) (43)
-- [Crafting guide: copy recipe to grid](#crafting-guide-copy-recipe-to-grid) (48)
+- [Craft grid helpers](#craft-grid-helpers) (47)
+- [Crafting guide: copy recipe to grid](#crafting-guide-copy-recipe-to-grid) (51)
 - [Engine integration](#engine-integration) (11)
-- [Equipment](#equipment) (106)
-- [Equipment pages](#equipment-pages) (58)
+- [Equipment](#equipment) (109)
+- [Equipment pages](#equipment-pages) (59)
 - [Fullbright](#fullbright) (38)
 - [Home](#home) (20)
 - [Inventory window](#inventory-window) (14)
 - [Item browser](#item-browser) (40)
-- [Item click](#item-click) (23)
+- [Item click](#item-click) (24)
 - [Item info](#item-info) (12)
 - [Layout](#layout) (6)
 - [Lite mode](#lite-mode) (11)
@@ -30,7 +30,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 - [Player settings](#player-settings) (15)
 - [Player settings screen](#player-settings-screen) (54)
 - [Player store](#player-store) (10)
-- [Recipe index](#recipe-index) (49)
+- [Recipe index](#recipe-index) (51)
 - [Server configuration](#server-configuration) (10)
 - [settings_doc_check tool](#settings_doc_check-tool) (19)
 - [Shared widgets](#shared-widgets) (36)
@@ -40,14 +40,14 @@ This is what the mod does, as described by its busted specs. Every line is the n
 - [Themes](#themes) (65)
 - [Themes tab](#themes-tab) (68)
 - [Trash slot](#trash-slot) (9)
-- [Util](#util) (17)
-- [Waypoints](#waypoints) (43)
-- [Wielded item name HUD](#wielded-item-name-hud) (32)
+- [Util](#util) (21)
+- [Waypoints](#waypoints) (55)
+- [Wielded item name HUD](#wielded-item-name-hud) (33)
 - [Engine mock](#engine-mock) (8)
 
 ## Browser widgets
 
-*Source: `spec/browser_widgets_spec.lua`, 78 tests.*
+*Source: `spec/browser_widgets_spec.lua`, 80 tests.*
 
 > Widgets of the item browser column (inventory/browser_widgets.lua): the tab strip's layout, category panel, item grid, status row and search controls.
 
@@ -118,6 +118,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
   - Drops the prefix in lite mode
   - Tooltips the full filter
   - Shortens a long filter with an ellipsis in {style_name} mode *(generated)*
+  - Cuts a long multibyte filter between characters
   - Keeps a short filter whole
   - Gives lite mode more room than the full prefix would leave
   - Keeps the truncated text inside the width of the grid
@@ -141,6 +142,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
   - Goes forward and back one page at a time
   - Jumps to the first and last page
   - Does nothing, silently, past either end
+  - Reads the page when clicked, not when drawn
   - Plays a click only when the page changes
   - Works from an index in the middle of a page
   - Stays on the only page when everything fits
@@ -257,7 +259,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 ## Craft grid helpers
 
-*Source: `spec/craft_grid_spec.lua`, 43 tests.*
+*Source: `spec/craft_grid_spec.lua`, 47 tests.*
 
 > Craft-grid helper buttons (docs/FEATURES.md): pattern, rotate, clear, Craft All.
 
@@ -311,6 +313,11 @@ This is what the mod does, as described by its busted specs. Every line is the n
   - Stops when the output does not fit in the inventory
   - Does not add part of an output that only partly fits
   - Runs on_craft callbacks for each craft with the original grid
+  - **With replacements**
+    - Returns every replacement instead of destroying it
+    - Keeps replacements in the grid when they stack there
+    - Puts a replacement in the inventory when its cell is taken
+    - Rolls the craft back when a replacement does not fit
   - Lets an on_craft callback replace the output
 
 ### Buttons
@@ -326,12 +333,13 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 ## Crafting guide: copy recipe to grid
 
-*Source: `spec/crafting_guide_spec.lua`, 48 tests.*
+*Source: `spec/crafting_guide_spec.lua`, 51 tests.*
 
 > Copying a guide recipe into the craft grid (docs/FEATURES.md "Crafting guide").
 
 - Maps a shaped recipe onto positions of the 3x3 grid
 - Moves matching items from the inventory into the grid
+- Reports how many sets were moved
 
 ### Matching
 
@@ -382,7 +390,9 @@ This is what the mod does, as described by its busted specs. Every line is the n
   - Move the ingredients into the grid and open the crafting page
   - All moves as many sets as possible
   - Act on the alternative currently shown
-  - Open the crafting page even when nothing could be moved
+  - Stay on the guide and show an error when nothing could be moved
+  - Keep the grid untouched when nothing could be moved
+  - Show no error when ingredients were moved
 - **Give buttons**
   - Are hidden by default, even for a player who may give
   - Are shown with the setting on and the give privilege
@@ -420,7 +430,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 ## Equipment
 
-*Source: `spec/equipment_spec.lua`, 106 tests.*
+*Source: `spec/equipment_spec.lua`, 109 tests.*
 
 > Equipment: four slots for Portable Storinators and utility gear (API.md "Equipment").
 
@@ -466,6 +476,9 @@ This is what the mod does, as described by its busted specs. Every line is the n
 - Refuses an item when can_equip returns false
 - Accepts an item when can_equip returns nothing
 - Refuses an item whose can_equip raises
+- Logs the error when can_equip raises
+- Names the item and the list in the can_equip error
+- Logs nothing when can_equip refuses without raising
 - Lets can_equip refuse single slots, for puts and for moves
 - Checks the item that a swap sends back, too
 - Refuses moves onto the same slot and onto non-slot lists
@@ -565,7 +578,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 ## Equipment pages
 
-*Source: `spec/equipment_page_spec.lua`, 58 tests.*
+*Source: `spec/equipment_page_spec.lua`, 59 tests.*
 
 > Equipment pages: the slot row, Open/On/Off buttons, per-slot storage pages and redraws (src/equipment/page.lua; API.md "Equipment").
 
@@ -586,6 +599,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 - Gives a switched-off utility item an Off button that offers to turn it on
 - Gives a utility item that cannot be toggled neither a button nor the Empty label
 - Gives an item the page does not know as equipment no button
+- Does not say Empty under a slot that holds an unknown item
 - Builds every slot independently
 
 ### The Open button
@@ -845,7 +859,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 ## Item click
 
-*Source: `spec/item_click_spec.lua`, 23 tests.*
+*Source: `spec/item_click_spec.lua`, 24 tests.*
 
 > Clicking an item in the browser grid or the craft guide (inventory/item_click.lua).
 
@@ -864,7 +878,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 - Opens the craft guide on the clicked item
 - Restarts at the first alternate recipe
-- Accepts an alias and keeps the alias name
+- Accepts an alias and selects the real item
 - Does not give the item
 - Clears a stale notice through the page change
 
@@ -872,7 +886,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 - Gives a full stack and stays on the page
 - Sizes the stack by the item's stack_max
-- Gives an alias under the clicked name and leaves resolving it to the engine
+- Gives the real item when an alias is clicked
 - Plays a click
 - Gives nothing when the inventory has no room, but still reports a click
 - Gives nothing when the whole stack would fit only in part
@@ -882,7 +896,8 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 - Flips between recipes and usages when the selected item is clicked again
 - Keeps the direction when another item is clicked
-- Does not flip for an alias of the selected item
+- Flips like the real name when the selected item is clicked by alias
+- Does not flip for an alias of another item
 - Does not flip when nothing is selected
 - Resets the alternate recipe even when flipping
 - Does not flip the direction on other pages
@@ -1219,7 +1234,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 ## Recipe index
 
-*Source: `spec/recipes_spec.lua`, 49 tests.*
+*Source: `spec/recipes_spec.lua`, 51 tests.*
 
 > Recipe index behind the crafting guide (API.md "Crafts" and "Sorting").
 
@@ -1284,6 +1299,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 - Runs for every registered craft, once per output
 - Also fires for recipes the usage index purges later
+- Does not see engine recipes that the import skips for an unlisted ingredient
 - Rejects a non-function
 
 ### sbz_ui.tag_canonical_craft
@@ -1303,7 +1319,8 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 ### Aliases
 
-- Imports the engine recipes of an alias of a listable item
+- Indexes a recipe registered under an alias by the real names
+- Does not duplicate a recipe for an item that has aliases
 - Ignores aliases of items that are not listable
 
 ## Server configuration
@@ -1861,7 +1878,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 ## Util
 
-*Source: `spec/util_spec.lua`, 17 tests.*
+*Source: `spec/util_spec.lua`, 21 tests.*
 
 > Small shared helpers: permissions, text, sounds and the default palette (shared/util.lua).
 
@@ -1890,6 +1907,13 @@ This is what the mod does, as described by its busted specs. Every line is the n
 - Strips escape sequences
 - Passes plain text through
 
+### UTF-8 text helpers
+
+- Counts characters, not bytes
+- Takes a prefix of whole characters
+- Returns the whole text when the prefix is not shorter
+- Treats a negative count as empty
+
 ### Sounds
 
 - Play the click, page turn and error sounds
@@ -1902,7 +1926,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 ## Waypoints
 
-*Source: `spec/waypoints_spec.lua`, 43 tests.*
+*Source: `spec/waypoints_spec.lua`, 55 tests.*
 
 > Waypoints: five HUD waypoints per player (docs/FEATURES.md).
 
@@ -1938,6 +1962,21 @@ This is what the mod does, as described by its busted specs. Every line is the n
 - Writes nothing to the player meta while there is no data and no display_pos
 - round-trips slots and display_pos through the meta
 
+### Damaged saved data
+
+- Shows white for a color index that does not exist
+- Keeps a valid color
+- Ignores a position that is not three numbers
+- Keeps a valid position
+- Ignores a name that is not text
+- Drops a slot that is not a table and keeps the others
+- Starts empty when the saved data is not a table at all
+- Starts empty when the saved data cannot be read
+- Reports unreadable saved data once, not on every read
+- Reports again when the unreadable data changes
+- Starts empty when the slot list is not a table
+- Is repaired in memory only until the next change
+
 ### Joining and leaving
 
 - Recreates the HUD elements of every active slot on join
@@ -1972,7 +2011,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 ## Wielded item name HUD
 
-*Source: `spec/hud_spec.lua`, 32 tests.*
+*Source: `spec/hud_spec.lua`, 33 tests.*
 
 > Wielded item name HUD: text above the hotbar that fades after a few seconds (src/misc/hud.lua).
 
@@ -2010,6 +2049,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 - Cuts a longer name and marks the cut
 - Measures the name after colors are stripped
 - Defaults to 80 characters
+- Counts characters and never cuts a multibyte character in half
 - Never cuts when the limit is 0 or negative
 
 ### Fading

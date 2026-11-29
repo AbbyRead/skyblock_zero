@@ -263,6 +263,143 @@ describe("waypoints", function()
         end)
     end)
 
+    describe("damaged saved data", function()
+        ---Store a value as a hand edit or an older version could have left it.
+        ---(The mock keeps metadata through core.write_json like the mod does.)
+        local function join_with(value)
+            player:get_meta():set_string("ui_waypoints", core.write_json(value))
+            player.huds = {}
+            env.join(player)
+        end
+
+        ---One active slot 1 with `fields` on top.
+        local function slot(fields)
+            fields.active = true
+            return { data = { [1] = fields } }
+        end
+
+        local POS = { x = 1, y = 2, z = 3 }
+
+        it("shows white for a color index that does not exist", function()
+            for _, bad in ipairs { 0, 17, -1, 1.5, "red", {}, true } do
+                join_with(slot { color = bad, world_pos = POS })
+
+                assert.equal(0xFFFFFF, hud_of_type("waypoint").number, tostring(bad))
+                assert.is_nil(waypoints.get_data(player).data[1].color, tostring(bad))
+            end
+        end)
+
+        it("keeps a valid color", function()
+            join_with(slot { color = 3, world_pos = POS })
+
+            assert.equal(3, waypoints.get_data(player).data[1].color)
+            assert.equal(0xF77C52, hud_of_type("waypoint").number)
+        end)
+
+        it("ignores a position that is not three numbers", function()
+            for _, bad in ipairs { "home", 5, { x = 1 }, { x = 1, y = "2", z = 3 }, {} } do
+                join_with(slot { world_pos = bad })
+
+                assert.is_nil(waypoints.get_data(player).data[1].world_pos, tostring(bad))
+                assert.same({ x = 0, y = 0, z = 0 }, hud_of_type("waypoint").world_pos, tostring(bad))
+            end
+        end)
+
+        it("keeps a valid position", function()
+            join_with(slot { world_pos = { x = 4, y = 5, z = 6 } })
+
+            assert.same({ x = 4, y = 5, z = 6 }, waypoints.get_data(player).data[1].world_pos)
+        end)
+
+        it("ignores a name that is not text", function()
+            for _, bad in ipairs { 5, true, {} } do
+                join_with(slot { name = bad })
+
+                assert.is_nil(waypoints.get_data(player).data[1].name, tostring(bad))
+                assert.equal("Waypoint 1", hud_of_type("waypoint").name, tostring(bad))
+            end
+        end)
+
+        it("drops a slot that is not a table and keeps the others", function()
+            join_with { data = { [1] = "junk", [2] = { active = true, name = "Base" } } }
+
+            local data = waypoints.get_data(player).data
+            assert.is_nil(data[1])
+            assert.equal("Base", data[2].name)
+        end)
+
+        it("starts empty when the saved data is not a table at all", function()
+            for _, bad in ipairs { 5, "text", true } do
+                join_with(bad)
+
+                assert.same({}, waypoints.get_data(player).data, tostring(bad))
+                assert.equal(0, hud_count(), tostring(bad))
+            end
+        end)
+
+        it("starts empty when the saved data cannot be read", function()
+            player:get_meta():set_string("ui_waypoints", "not json")
+            player.huds = {}
+            env.join(player)
+
+            assert.same({}, waypoints.get_data(player).data)
+        end)
+
+        it("reports unreadable saved data once, not on every read", function()
+            player:get_meta():set_string("ui_waypoints", "{not json[")
+            env.logs = {}
+            local function engine_errors()
+                local n = 0
+                for _, entry in ipairs(env.logs) do
+                    if entry.level == "error" then n = n + 1 end
+                end
+                return n
+            end
+
+            for _ = 1, 3 do
+                assert.same({}, waypoints.get_data(player).data)
+            end
+
+            assert.equal(0, engine_errors())
+            local warnings = 0
+            for _, entry in ipairs(env.logs) do
+                if entry.level == "warning" and entry.text:find("waypoint", 1, true) then warnings = warnings + 1 end
+            end
+            assert.equal(1, warnings)
+        end)
+
+        it("reports again when the unreadable data changes", function()
+            player:get_meta():set_string("ui_waypoints", "{not json[")
+            waypoints.get_data(player)
+            env.logs = {}
+
+            player:get_meta():set_string("ui_waypoints", "[also bad")
+            waypoints.get_data(player)
+
+            assert.equal(1, #env.logs)
+        end)
+
+        it("starts empty when the slot list is not a table", function()
+            join_with { data = 5, display_pos = true }
+
+            local data = waypoints.get_data(player)
+            assert.same({}, data.data)
+            assert.is_true(data.display_pos)
+        end)
+
+        it("is repaired in memory only until the next change", function()
+            player:get_meta():set_string("ui_waypoints", core.write_json { data = { [1] = { color = 99 } } })
+
+            assert.is_nil(waypoints.get_data(player).data[1].color)
+            assert.matches("99", player:get_meta():get("ui_waypoints"))
+
+            waypoints.update_slot(player, 1, function(w)
+                w.name = "Fixed"
+            end)
+            assert.is_nil(player:get_meta():get("ui_waypoints"):match("99"))
+        end)
+    end)
+
     describe("joining and leaving", function()
         it("recreates the HUD elements of every active slot on join", function()
             show(1)
