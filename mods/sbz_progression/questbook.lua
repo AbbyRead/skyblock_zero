@@ -51,7 +51,155 @@ local function localized_requires(requires, lang)
     return titles
 end
 
-local playing_chime_for = {}
+-- Achievement particle effect
+local function spurt_particles(player)
+    if not player then return end
+
+    local pos = player:get_pos()
+    if not pos then return end
+
+    core.add_particlespawner({
+        amount = 50,
+        time = 1,
+        minpos = { x = pos.x - 0.5, y = pos.y - 0.5, z = pos.z - 0.5 },
+        maxpos = { x = pos.x + 0.5, y = pos.y + 0.5, z = pos.z + 0.5 },
+        minvel = { x = -5, y = -5, z = -5 },
+        maxvel = { x = 5, y = 5, z = 5 },
+        minacc = { x = 0, y = 0, z = 0 },
+        maxacc = { x = 0, y = 0, z = 0 },
+        minexptime = 15,
+        maxexptime = 25,
+        minsize = 0.5,
+        maxsize = 1.0,
+        collisiondetection = false,
+        vertical = false,
+        texture = "organic_particle.png",
+        glow = 10,
+    })
+end
+
+-- Local achievement audio/particle stagger queues
+local achievement_queues = {}
+
+-- Currently playing achievement sounds, tracked per player
+local active_achievement_sounds = {}
+
+-- Audio overlap settings
+local SOUND_FADE_STEP = 4
+local ACHIEVEMENT_SOUND_DURATION = 1
+
+-- Recalculate the volume of active achievement sounds for a player
+local function update_achievement_sound_gains(player_name, now)
+    local voices = active_achievement_sounds[player_name] or {}
+
+    -- Remove sounds that should have finished
+    for i = #voices, 1, -1 do
+        if voices[i].ends_at <= now then table.remove(voices, i) end
+    end
+
+    local count = #voices
+
+    -- Adjust the volume of every remaining sound
+    for _, voice in ipairs(voices) do
+        local target = voice.base_gain / math.sqrt(count)
+
+        if math.abs(target - voice.current_gain) > 0.001 then
+            local step = target > voice.current_gain and SOUND_FADE_STEP or -SOUND_FADE_STEP
+
+            pcall(core.sound_fade, voice.handle, step, target)
+            voice.current_gain = target
+        end
+    end
+
+    active_achievement_sounds[player_name] = count > 0 and voices or nil
+
+    return voices
+end
+
+local function stagger_achievement_effect(player_name, sound, params, interval)
+    params = params or {}
+    interval = interval or 0.125
+
+    assert(type(interval) == "number" and interval >= 0, "interval must be a non-negative number")
+
+    local now = core.get_us_time()
+    local queue = achievement_queues[player_name]
+
+    if not queue then
+        queue = {
+            next_at = now,
+            generation = 0,
+        }
+        achievement_queues[player_name] = queue
+    end
+
+    -- Reserve the next playback slot
+    local play_at = math.max(now, queue.next_at)
+    queue.next_at = play_at + interval * 1000000
+
+    queue.generation = queue.generation + 1
+    local generation = queue.generation
+
+    local delay = (play_at - now) / 1000000
+
+    core.after(delay, function()
+        -- Update existing sounds before starting the new one
+        local now = core.get_us_time()
+        local voices = update_achievement_sound_gains(player_name, now)
+
+        local base_gain = params.gain or 1
+        local overlap_count = #voices + 1
+
+        -- Copy the sound parameters so the original table remains unchanged
+        local sound_params = {}
+        for k, v in pairs(params) do
+            sound_params[k] = v
+        end
+
+        -- Scale the new sound's volume according to the overlap count
+        sound_params.gain = base_gain / math.sqrt(overlap_count)
+
+        local ok, handle = pcall(core.sound_play, sound, sound_params)
+
+        if not ok then
+            core.log("error", "[achievements] sound playback: " .. tostring(handle))
+        else
+            -- Track the new sound if Luanti returned a sound handle
+            if handle then
+                local pitch = params.pitch or 1
+                local duration = ACHIEVEMENT_SOUND_DURATION / pitch
+
+                table.insert(voices, {
+                    handle = handle,
+                    base_gain = base_gain,
+                    current_gain = sound_params.gain,
+                    ends_at = now + duration * 1000000,
+                })
+
+                active_achievement_sounds[player_name] = voices
+
+                -- Update the volume of all overlapping sounds
+                update_achievement_sound_gains(player_name, now)
+
+                -- Restore remaining sounds when this one should finish
+                core.after(duration, function()
+                    update_achievement_sound_gains(player_name, core.get_us_time())
+                end)
+            end
+
+            -- Play particles alongside the sound
+            local player = core.get_player_by_name(player_name)
+            if player then spurt_particles(player) end
+        end
+
+        -- Clean up the queue after its final scheduled playback
+        if achievement_queues[player_name] == queue and queue.generation == generation then
+            achievement_queues[player_name] = nil
+        end
+    end)
+
+    return delay
+end
 
 function unlock_achievement(player_name, achievement_id)
     local player = core.get_player_by_name(player_name)
@@ -69,34 +217,10 @@ function unlock_achievement(player_name, achievement_id)
         local display_title = quest and localized(quest, "title", lang) or achievement_id
         core.chat_send_player(player_name, S("Quest Completed: @1!", display_title))
 
-        local pos = player:get_pos()
-
-        if not playing_chime_for.player_name then
-            playing_chime_for.player_name = true
-            core.sound_play( "thing_do", { gain = 0.2, to_player = player_name } )
-            core.after(1, function()
-                playing_chime_for.player_name = false
-            end)
-        end
-
-        core.add_particlespawner({
-            amount = 50,
-            time = 1,
-            minpos = { x = pos.x - 0.5, y = pos.y - 0.5, z = pos.z - 0.5 },
-            maxpos = { x = pos.x + 0.5, y = pos.y + 0.5, z = pos.z + 0.5 },
-            minvel = { x = -5, y = -5, z = -5 },
-            maxvel = { x = 5, y = 5, z = 5 },
-            minacc = { x = 0, y = 0, z = 0 },
-            maxacc = { x = 0, y = 0, z = 0 },
-            minexptime = 15,
-            maxexptime = 25,
-            minsize = 0.5,
-            maxsize = 1.0,
-            collisiondetection = false,
-            vertical = false,
-            texture = "organic_particle.png",
-            glow = 10,
-        })
+        stagger_achievement_effect(player_name, "thing_do", {
+            gain = 0.2,
+            to_player = player_name,
+        }, 0.01)
     end
 end
 
