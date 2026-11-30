@@ -56,7 +56,7 @@ core.register_on_mods_loaded(function()
         if v.type == "node" and not explody then
             new_desc[#new_desc + 1] = S("Immune to explosions.")
         elseif v.type == "node" and explody == 1 then
-            new_desc[#new_desc + 1] = S("Immune to meteorite explosions. (But not stronger ones)")
+            new_desc[#new_desc + 1] = S("Immune to asteroid explosions. (But not stronger ones)")
         end
 
         if v.info_extra then

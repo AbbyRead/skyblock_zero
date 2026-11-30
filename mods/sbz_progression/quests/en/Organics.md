@@ -68,7 +68,7 @@ Also, you can use the airtight power cable to deliver power to the Switching Sta
   
 To complete this quest, place a Habitat Regulator inside your habitat.  
   
-**Tip: make the habitat walls out of solid nodes (Emittrium Glass is one of the cheapest), and airlocks, do not use things like stairs, or Meteorite Radars in the construction of your habitat. At most, use things that look like solid-full cubes. Also make sure that the Habitat Regulator isn't inside the wall, but inside the room you built.**
+**Tip: make the habitat walls out of solid nodes (Emittrium Glass is one of the cheapest), and airlocks, do not use things like stairs, or Asteroid Radars in the construction of your habitat. At most, use things that look like solid-full cubes. Also make sure that the Habitat Regulator isn't inside the wall, but inside the room you built.**
 
 ### Meta
 

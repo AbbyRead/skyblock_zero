@@ -20,7 +20,7 @@ msgid "¤ Meteoric Rune\n"
 msgstr ""
 
 #: mods/sbz_runes/init.lua:6
-msgid "Cosmetic: Surrounds you with meteorite particles."
+msgid "Cosmetic: Surrounds you with asteroid particles."
 msgstr ""
 
 #: mods/sbz_runes/init.lua:13

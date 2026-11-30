@@ -327,7 +327,7 @@ if false then -- annoying as hell
                 glow = 10,
             })
             core.remove_node(pos)
-            -- copied from sbz_meteorites
+            -- copied from sbz_asteroids
             for _ = 1, 100 do
                 local raycast = core.raycast(pos, pos + vector.random_direction() * 8, false)
                 local wear = 0

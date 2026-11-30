@@ -95,7 +95,7 @@ for armor_type, armor_name in pairs(armor_types_to_names) do
             strange = 100,
         },
         8000,
-        "sbz_meteorites:neutronium"
+        "sbz_asteroids:neutronium"
     )
 
     make_armor(armor_type, armor_name, "sbz_armor:antineutronium_", "Antineutronium ", "#c2ccd1^[invert:rgb", {
@@ -103,7 +103,7 @@ for armor_type, armor_name in pairs(armor_types_to_names) do
         antimatter = 90,
         light = 99,
         strange = 100,
-    }, 8000, "sbz_meteorites:antineutronium")
+    }, 8000, "sbz_asteroids:antineutronium")
 
     -- phlogiston armor
 

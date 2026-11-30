@@ -20,7 +20,7 @@ dofile(mp .. "/item_db.lua")
 dofile(mp .. "/builder.lua")
 dofile(mp .. "/memory_controller.lua")
 dofile(mp .. "/gpu/gpu.lua")
-dofile(mp .. "/meteorite_attractor.lua")
+dofile(mp .. "/asteroid_attractor.lua")
 if http then assert(loadfile(mp .. "/nic.lua"))(http) end
 dofile(mp .. "/message_bus.lua")
 dofile(mp .. "/hologram_projector.lua")

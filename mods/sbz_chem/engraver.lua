@@ -109,7 +109,7 @@ do -- Engraver recipe scope
     local LW = "sbz_resources:laser_weapon"
     local EC = "sbz_resources:emittrium_circuit"
     local St = "sbz_resources:storinator"
-    local Ne = "sbz_meteorites:neutronium"
+    local Ne = "sbz_asteroids:neutronium"
     core.register_craft({
         output = Engraver,
         recipe = {

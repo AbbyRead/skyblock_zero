@@ -239,7 +239,7 @@ do -- Jetpack recipe scope
     local EC = "sbz_resources:emittrium_circuit"
     local Ba = "sbz_power:battery"
     local AW = "sbz_resources:angels_wing"
-    local Ne = "sbz_meteorites:neutronium"
+    local Ne = "sbz_asteroids:neutronium"
     core.register_craft({
         output = Jetpack,
         recipe = {

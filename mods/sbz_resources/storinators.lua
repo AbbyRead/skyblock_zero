@@ -290,7 +290,7 @@ register_storinator("neutronium", {
     allow_renaming = true,
     renaming_formspec = "field_enter_after_edit[rename;true]field[0.2,6.7;5,0.6;rename;Name of storinator;${infotext}]button[5.2,6.7;3,0.5;sort;Sort by name]",
     groups = { matter = 1 },
-    material = "sbz_meteorites:neutronium",
+    material = "sbz_asteroids:neutronium",
 })
 
 do -- Storinator recipe scope

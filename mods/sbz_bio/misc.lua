@@ -127,7 +127,7 @@ do -- Neutron Emitter Off recipe scope
     local Neutron_Emitter_Off = "sbz_bio:neutron_emitter_off"
     local EC = "sbz_resources:emittrium_circuit"
     local Py = "sbz_bio:pyrograss"
-    local Ne = "sbz_meteorites:neutronium"
+    local Ne = "sbz_asteroids:neutronium"
     core.register_craft({
         output = Neutron_Emitter_Off,
         recipe = {

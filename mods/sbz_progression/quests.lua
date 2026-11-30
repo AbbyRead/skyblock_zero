@@ -13,7 +13,7 @@ local quest_files = {
     "Emittrium",
     "Chemistry",
     "Storage",
-    "Meteorites",
+    "Asteroids",
     "Organics",
     "Decorator",
     "Pipeworks_and_fluid_transport",
@@ -190,6 +190,9 @@ core.log("verbose", "Loading quests from markdown took: " .. ((core.get_us_time(
 -- removed once all live players have been migrated.
 -- ============================================================
 local legacy_key_map = {
+    ["qid_ql_meteorites"] = "qid_ql_asteroids",
+    ["qid_meteorites"] = "qid_asteroids",
+    ["qid_meteorite_maker"] = "qid_asteroid_maker",
     ["Introduction"] = "qid_introduction",
     ["A bigger platform"] = "qid_a_bigger_platform",
     ["Matter Stairs"] = "qid_matter_stairs",
@@ -226,7 +229,7 @@ local legacy_key_map = {
     ["Infinite Storinators"] = "qid_infinite_storinators",
     ["Crusher"] = "qid_crusher",
     ["Simple Alloy Furnace"] = "qid_simple_alloy_furnace",
-    ["Meteorites"] = "qid_meteorites",
+    ["Asteroids"] = "qid_asteroids",
     ["Neutronium"] = "qid_neutronium",
     ["Bear Arms"] = "qid_bear_arms",
     ["Automatic Filter-Injectors"] = "qid_automatic_filter_injectors",
@@ -275,7 +278,7 @@ local legacy_key_map = {
     ["Antiblocks"] = "qid_antiblocks",
     ["Jetpack"] = "qid_jetpack",
     ["Electric Drill"] = "qid_electric_drill",
-    ["Meteorite Maker"] = "qid_meteorite_maker",
+    ["Asteroid Maker"] = "qid_asteroid_maker",
     ["Strange Blob Cleaner"] = "qid_strange_blob_cleaner",
     ["Fertilized Dirt"] = "qid_fertilized_dirt",
     ["Laser"] = "qid_laser",

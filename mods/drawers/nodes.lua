@@ -74,7 +74,7 @@ drawers.register_drawer_upgrade("drawers:neutronium_upgrade", { -- neutronium is
     description = upgrade_desc(S("Neutronium"), 32),
     inventory_image = "drawers_upgrade_neutronium.png",
     groups = { drawer_upgrade = 3100 },
-    recipe_item = "sbz_meteorites:neutronium",
+    recipe_item = "sbz_asteroids:neutronium",
 })
 
 drawers.register_drawer_upgrade("drawers:infinite_upgrade", {

@@ -504,8 +504,8 @@ core.register_craftitem("sbz_resources:gravitational_lens", {
 do -- Gravitational Lens recipe scope
     local Gravitational_Lens = "sbz_resources:gravitational_lens"
     local EG = "sbz_resources:emittrium_glass"
-    local GA = "sbz_meteorites:gravitational_attractor"
-    local GR = "sbz_meteorites:gravitational_repulsor"
+    local GA = "sbz_asteroids:gravitational_attractor"
+    local GR = "sbz_asteroids:gravitational_repulsor"
     core.register_craft({
         output = Gravitational_Lens,
         recipe = {

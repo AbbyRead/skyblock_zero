@@ -30,7 +30,7 @@ core.register_node("sbz_matsci:superheated_neutronium", {
 core.register_craft({
     type = "cooking",
     output = "sbz_matsci:superheated_neutronium",
-    recipe = "sbz_meteorites:neutronium",
+    recipe = "sbz_asteroids:neutronium",
 })
 
 core.register_node("sbz_matsci:compressed_dust", {

@@ -301,7 +301,7 @@ sbz_api.register_leaves(
 
 do -- Colorium Sapling recipe scope
     local Colorium_Sapling = "sbz_bio:colorium_sapling"
-    local Ne = "sbz_meteorites:neutronium"
+    local Ne = "sbz_asteroids:neutronium"
     local CD = "sbz_resources:core_dust"
     core.register_craft({
         output = Colorium_Sapling,

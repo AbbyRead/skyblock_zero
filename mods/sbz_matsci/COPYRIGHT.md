@@ -26,7 +26,7 @@ You should have received a copy of the GNU General Public License along with thi
 `textures/double_compressed_dust.png`
 `textures/triple_compressed_dust.png` by ChefZander CC BY-SA 4.0. Derivative of sbz_resources:dust
 
-`textures/superheated_neutronium.png` by ChefZander CC BY-SA 4.0. Derivative of sbz_meteorites:neutronium
+`textures/superheated_neutronium.png` by ChefZander CC BY-SA 4.0. Derivative of sbz_asteroids:neutronium
 
 `textures/rough_glimmerstone.png`
 `textures/glimmerstone_bricks.png` https://luke100000.itch.io/textures CC0.

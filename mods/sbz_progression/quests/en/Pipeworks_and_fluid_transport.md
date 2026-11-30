@@ -216,7 +216,7 @@ Requires: qid_tubes
 
 ### Text
 
-Do you want to automatically shoot down meteorites or even shoot down players? The automatic turret will help with that. It is similar to the node breaker but does not dig nodes. Equip it with a laser to get started. But be warned: near spawn, the turret's range gets decreased by 80%. If you insert a tool that requires power, for example lasers, it will try to charge the laser, resulting in more power usage.
+Do you want to automatically shoot down asteroids or even shoot down players? The automatic turret will help with that. It is similar to the node breaker but does not dig nodes. Equip it with a laser to get started. But be warned: near spawn, the turret's range gets decreased by 80%. If you insert a tool that requires power, for example lasers, it will try to charge the laser, resulting in more power usage.
 
 ### Meta
 
@@ -306,7 +306,7 @@ By default, the Filter Injector does nothing to the Pattern Storinator.
 When the Pattern Storinator is full (storage matches the pattern), it will allow using Filter Injectors but disallow inputting items into the Pattern Storinator.  
 Once it's empty, you will be able to insert into it again, and filter injectors will stop working on it.
   
-The Pattern Storinator can be used in machines like the Meteorite Maker, where your flow rate of emittrium and matter blobs might otherwise cause clogging.
+The Pattern Storinator can be used in machines like the Asteroid Maker, where your flow rate of emittrium and matter blobs might otherwise cause clogging.
 
 ### Meta
 

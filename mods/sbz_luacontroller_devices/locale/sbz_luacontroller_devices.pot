@@ -112,19 +112,19 @@ msgstr ""
 msgid "Can't fit data in memory controller."
 msgstr ""
 
-#: mods/sbz_luacontroller_devices/meteorite_attractor.lua:6
-msgid "Luanium Meteorite Attractor"
+#: mods/sbz_luacontroller_devices/asteroid_attractor.lua:6
+msgid "Luanium Asteroid Attractor"
 msgstr ""
 
-#: mods/sbz_luacontroller_devices/meteorite_attractor.lua:7
+#: mods/sbz_luacontroller_devices/asteroid_attractor.lua:7
 msgid "At this point it might as well be a black hole..."
 msgstr ""
 
-#: mods/sbz_luacontroller_devices/meteorite_attractor.lua:37
+#: mods/sbz_luacontroller_devices/asteroid_attractor.lua:37
 msgid "Working, power use: "
 msgstr ""
 
-#: mods/sbz_luacontroller_devices/meteorite_attractor.lua:40
+#: mods/sbz_luacontroller_devices/asteroid_attractor.lua:40
 msgid "Not enough power"
 msgstr ""
 

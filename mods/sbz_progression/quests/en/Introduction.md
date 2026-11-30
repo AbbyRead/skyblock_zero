@@ -345,7 +345,7 @@ Requires: qid_pretty_pebbles
 The questbook isn't meant to be explored linearly. You should do quests in whichever order you like.
 If you have inventory issues, the storage questline is within your reach.
 If you want to explore more machines, check out the emittrium and chemistry questline.
-You should also check out the meteorites questline, if you don't, you might wish that you saw it sooner.
+You should also check out the asteroids questline, if you don't, you might wish that you saw it sooner.
 If you are a decorator, there is a questline for you too.
 If you want to actually automate (you know, the fun part), see the pipeworks questline. Do that as soon as you can.
 

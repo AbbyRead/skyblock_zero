@@ -725,7 +725,7 @@ do -- Autocrafter recipe scope
     local RA = "sbz_resources:robotic_arm"
     local EC = "sbz_resources:emittrium_circuit"
     local TA = "sbz_chem:titanium_alloy_ingot"
-    local Ne = "sbz_meteorites:neutronium"
+    local Ne = "sbz_asteroids:neutronium"
     core.register_craft({
         output = Autocrafter,
         recipe = {

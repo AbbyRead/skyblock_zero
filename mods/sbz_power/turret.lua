@@ -36,14 +36,14 @@ size[8.2,7]
 tooltip[target_players;Targets all players, excluding you, and if the area is protected, then it excludes all the people
 that can access that area]
 checkbox[0.2,0.5;target_players;Target \"enemy\" players;%s]
-checkbox[0.2,1;target_meteorites;Target meteorites;%s]
+checkbox[0.2,1;target_asteroids;Target asteroids;%s]
 style_type[list;spacing=.2;size=.8]
 list[context;main;3.6,1.4;8,4;]
 list[current_player;main;0.2,2.6;8,4;]
 listring[]
 ]]):format(
             meta:get_int("target_players") == 1 and "true" or "false",
-            meta:get_int("target_meteorites") == 1 and "true" or "false"
+            meta:get_int("target_asteroids") == 1 and "true" or "false"
         )
     )
 end
@@ -100,7 +100,7 @@ sbz_api.register_machine("sbz_power:turret", {
 
         local actual_range = range
         if sbz_api.is_in_spawn_zone(pos) then actual_range = 0.2 * actual_range end
-        local targets_meteorites = meta:get_int("target_meteorites") == 1
+        local targets_asteroids = meta:get_int("target_asteroids") == 1
         local targets_players = meta:get_int("target_players") == 1
         local target_list = {}
 
@@ -118,10 +118,10 @@ sbz_api.register_machine("sbz_power:turret", {
                 end
             else
                 local is_luaentity = obj:get_luaentity()
-                if targets_meteorites then
+                if targets_asteroids then
                     if
                         is_luaentity
-                        and obj:get_luaentity().name == "sbz_meteorites:meteorite"
+                        and obj:get_luaentity().name == "sbz_asteroids:asteroid"
                         and sbz_api.line_of_sight(pos, obj:get_pos())
                     then
                         target_list[#target_list + 1] = obj
@@ -185,8 +185,8 @@ sbz_api.register_machine("sbz_power:turret", {
         local meta = core.get_meta(pos)
         if fields.target_players then
             meta:set_int("target_players", fields.target_players == "true" and 1 or 0)
-        elseif fields.target_meteorites then
-            meta:set_int("target_meteorites", fields.target_meteorites == "true" and 1 or 0)
+        elseif fields.target_asteroids then
+            meta:set_int("target_asteroids", fields.target_asteroids == "true" and 1 or 0)
         end
         set_turret_formspec(meta)
     end,
@@ -241,7 +241,7 @@ do -- Turret recipe scope
     local No = "pipeworks:nodebreaker"
     local MB = "sbz_resources:matter_blob"
     local PC = "sbz_resources:prediction_circuit"
-    local An = "sbz_meteorites:antineutronium"
+    local An = "sbz_asteroids:antineutronium"
     core.register_craft({
         output = Turret,
         recipe = {

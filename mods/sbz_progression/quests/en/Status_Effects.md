@@ -16,11 +16,11 @@ Requires:
 
 ### Text
 
-This effect is applied to you when you are holding a node with gravitational properties in your hand near meteorite attractors/repulsors. The attraction is slower when you have more items in the stack that you are holding.
+This effect is applied to you when you are holding a node with gravitational properties in your hand near asteroid attractors/repulsors. The attraction is slower when you have more items in the stack that you are holding.
 During this effect, you can't move yourself, and you experience zero gravity.
 But you can still jump, and other knockback sources like explosions can still move you, and jetpacks move you too.
 
-And yes, you can go into orbit around the meteorite attractor; it just takes some practice.
+And yes, you can go into orbit around the asteroid attractor; it just takes some practice.
 
 ### Meta
 

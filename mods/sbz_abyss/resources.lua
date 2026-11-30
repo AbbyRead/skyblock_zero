@@ -66,7 +66,7 @@ core.register_craftitem("sbz_abyss:mysterious_orb", {
 
 do -- Mysterious Orb recipe scope
     local Mysterious_Orb = "sbz_abyss:mysterious_orb"
-    local GR = "sbz_meteorites:gravitational_repulsor"
+    local GR = "sbz_asteroids:gravitational_repulsor"
     local FF = "sbz_resources:refined_firmament"
     local DO = "sbz_planets:dwarf_orb"
     local WC = "sbz_resources:warp_crystal"

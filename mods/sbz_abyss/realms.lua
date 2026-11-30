@@ -302,14 +302,14 @@ sbz_realms.register_realm("sbz_abyss_gravity_well", {
             },
             ore = {
                 {
-                    ore = "sbz_meteorites:neutronium",
+                    ore = "sbz_asteroids:neutronium",
                     clust_scarcity = 12 ^ 3,
                     clust_num_ores = 5,
                     clust_size = 3,
                     wherein = "sbz_abyss:deep_stone",
                 },
                 {
-                    ore = "sbz_meteorites:antineutronium",
+                    ore = "sbz_asteroids:antineutronium",
                     clust_scarcity = 12 ^ 3,
                     clust_num_ores = 5,
                     clust_size = 3,

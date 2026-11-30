@@ -8,7 +8,7 @@ local power_per_1_use = 50
 core.register_tool("sbz_resources:laser_weapon", {
     description = S("Laser"),
     info_extra = core.colorize("#ffff00", S("Ability: Fire (Left-Click)"))
-        .. S(" Fire a laserbeam which destroys meteorites and damages players."),
+        .. S(" Fire a laserbeam which destroys asteroids and damages players."),
     inventory_image = "laser_pointer.png",
     groups = { disable_repair = 1, power_tool = 1 },
     wear_represents = "power",
@@ -36,10 +36,10 @@ core.register_tool("sbz_resources:laser_weapon", {
                 local pointed = ray:next()
                 if pointed and pointed.type == "object" then
                     local ref = pointed.ref
-                    local luaentity = ref:get_luaentity() --[[@as sbz.Meteorite?]]
-                    if luaentity and luaentity.name == "sbz_meteorites:meteorite" then
+                    local luaentity = ref:get_luaentity() --[[@as sbz.Asteroid?]]
+                    if luaentity and luaentity.name == "sbz_asteroids:asteroid" then
                         core.after(0.1, function()
-                            if ref and ref:is_valid() then sbz_api.meteorite_explode(ref:get_pos(), luaentity.type) end
+                            if ref and ref:is_valid() then sbz_api.asteroid_explode(ref:get_pos(), luaentity.type) end
                         end)
                     end
                     if ref:is_player() then

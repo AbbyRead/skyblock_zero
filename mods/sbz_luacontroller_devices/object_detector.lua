@@ -89,7 +89,7 @@ core.register_node("sbz_luacontroller_devices:object_detector", {
 do
     local Object_Detector = "sbz_luacontroller_devices:object_detector"
     local Lu = "sbz_resources:luanium"
-    local MR = "sbz_meteorites:meteorite_radar"
+    local MR = "sbz_asteroids:asteroid_radar"
     core.register_craft({
         output = Object_Detector,
         recipe = {

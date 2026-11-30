@@ -16,7 +16,7 @@ core.register_craftitem("sbz_planets:dwarf_orb", {
 do -- Dwarf Orb multiply recipe scope
     local Dwarf_Orb = "sbz_planets:dwarf_orb"
     local amount = 16
-    local Ne = "sbz_meteorites:neutronium"
+    local Ne = "sbz_asteroids:neutronium"
     local Ro = "sbz_resources:rock"
     local Dw = Dwarf_Orb
     core.register_craft({

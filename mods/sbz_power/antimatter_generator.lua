@@ -343,7 +343,7 @@ do -- Antimatter Generator recipe scope
     local Antimatter_Generator = "sbz_power:antimatter_generator"
     local RM = "sbz_resources:reinforced_matter"
     local MD = "sbz_resources:matter_dust"
-    local Ne = "sbz_meteorites:neutronium"
+    local Ne = "sbz_asteroids:neutronium"
     local AD = "sbz_resources:antimatter_dust"
     core.register_craft({
         output = Antimatter_Generator,

@@ -16,7 +16,7 @@ Requires:
 ### Text
 
 Reactor Shells are needed for crafting the emittrium reactor parts and for construction of the emittrium reactor.  
-You can also use them as a nice decorative block that won't explode to meteorites.
+You can also use them as a nice decorative block that won't explode to asteroids.
 
 ### Meta
 
@@ -28,7 +28,7 @@ Requires: qid_obtain_emittrium
 ### Text
 
 Reactor Glass is needed in crafting recipes and can optionally be used as a replacement for the reactor shell in the construction of the emittrium reactor.  
-You can also use it as a nice decorative block that won't explode to meteorites.
+You can also use it as a nice decorative block that won't explode to asteroids.
 
 ### Meta
 

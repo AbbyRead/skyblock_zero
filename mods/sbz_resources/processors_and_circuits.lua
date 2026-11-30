@@ -79,7 +79,7 @@ do -- Phlogiston Circuit recipe scope
     })
 end
 
--- used in meteorite radars and weapons
+-- used in asteroid radars and weapons
 core.register_craftitem("sbz_resources:prediction_circuit", {
     description = S("Prediction Circuit"),
     inventory_image = "prediction_circuit.png",

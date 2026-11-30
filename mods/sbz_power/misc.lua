@@ -127,7 +127,7 @@ listring[]"
 do -- Item Vacuum recipe scope
     local Item_Vacuum = "sbz_power:item_vacuum"
     local BT = "pipeworks:tube_1" -- ("Basic Tube" in-game)
-    local Ne = "sbz_meteorites:neutronium"
+    local Ne = "sbz_asteroids:neutronium"
     local RC = "sbz_resources:retaining_circuit"
     core.register_craft({
         output = Item_Vacuum,

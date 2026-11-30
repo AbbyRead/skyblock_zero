@@ -161,7 +161,7 @@ sbz_api.register_stateful("sbz_power:reactor_core", {
 do -- Reactor Core recipe scope
     local Reactor_Core = "sbz_power:reactor_core"
     local RS = "sbz_power:reactor_shell"
-    local Ne = "sbz_meteorites:neutronium"
+    local Ne = "sbz_asteroids:neutronium"
     core.register_craft({
         output = Reactor_Core,
         recipe = {

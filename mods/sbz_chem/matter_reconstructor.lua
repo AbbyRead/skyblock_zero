@@ -221,9 +221,9 @@ sbz_api.register_stateful_machine("sbz_chem:matter_reconstructor", {
 do -- Matter Reconstructor recipe scope
     local Matter_Reconstructor = "sbz_chem:matter_reconstructor"
     local Ph = "sbz_resources:phlogiston"
-    local An = "sbz_meteorites:antineutronium"
+    local An = "sbz_asteroids:antineutronium"
     local RM = "sbz_resources:reinforced_matter"
-    local Ne = "sbz_meteorites:neutronium"
+    local Ne = "sbz_asteroids:neutronium"
     local DO = "sbz_planets:dwarf_orb_ore"
     local TB = "sbz_chem:titanium_block"
     core.register_craft({

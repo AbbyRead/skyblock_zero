@@ -138,7 +138,7 @@ do -- Decay Accel Off recipe scope
     local TC = "sbz_chem:thorium_crystal"
     local RM = "sbz_resources:reinforced_matter"
     local PC = "sbz_resources:phlogiston_circuit"
-    local Ne = "sbz_meteorites:neutronium"
+    local Ne = "sbz_asteroids:neutronium"
     core.register_craft({
         output = Decay_Accel,
         recipe = {

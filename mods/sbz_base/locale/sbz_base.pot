@@ -109,7 +109,7 @@ msgid "Immune to explosions."
 msgstr ""
 
 #: mods/sbz_base/override_descriptions.lua:59
-msgid "Immune to meteorite explosions. (But not stronger ones)"
+msgid "Immune to asteroid explosions. (But not stronger ones)"
 msgstr ""
 
 #: mods/sbz_base/override_descriptions.lua:73

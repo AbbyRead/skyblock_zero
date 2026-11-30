@@ -4,7 +4,7 @@ core.register_craftitem("sbz_runes:meteoric_rune", {
     ui_category = "weird",
     description = S("¤ Meteoric Rune\n") .. core.colorize(
         "#00FFFF",
-        S("Cosmetic: Surrounds you with meteorite particles.")
+        S("Cosmetic: Surrounds you with asteroid particles.")
     ) .. "\n" .. core.colorize("#BF00FF", "1/100k chance when breaking Meteoric Matter."),
     inventory_image = "meteoric_rune.png",
     stack_max = 1,
@@ -83,7 +83,7 @@ core.register_globalstep(function(dtime)
                 collisiondetection = false,
                 vertical = false,
                 glow = 14,
-                texture = "meteorite_trail_matter_blob.png",
+                texture = "asteroid_trail_matter_blob.png",
                 animation = {
                     type = "vertical_frames",
                     aspect_width = 4,
@@ -105,7 +105,7 @@ core.register_globalstep(function(dtime)
                 collisiondetection = false,
                 vertical = false,
                 glow = 14,
-                texture = "meteorite_trail_matter_blob.png",
+                texture = "asteroid_trail_matter_blob.png",
                 animation = {
                     type = "vertical_frames",
                     aspect_width = 4,

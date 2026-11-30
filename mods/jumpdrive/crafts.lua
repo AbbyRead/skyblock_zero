@@ -3,7 +3,7 @@ do -- Engine recipe scope
     local Ba = "jumpdrive:backbone"
     local VA = "sbz_power:very_advanced_battery"
     local WD = "jumpdrive:warp_device"
-    local Ne = "sbz_meteorites:neutronium"
+    local Ne = "sbz_asteroids:neutronium"
     local AG = "sbz_power:antimatter_generator"
     core.register_craft({
         output = Engine,

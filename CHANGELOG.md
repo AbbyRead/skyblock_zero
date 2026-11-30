@@ -4,7 +4,7 @@
 
 * **Made screwdriver rotation much more intuitive** (@AbbyRead) in PR #155 - `33164a50`
 * **Added support for modders to add custom music via sbz_api** (@AbbyRead) in PR #151 - `5491fa8d`
-* **Added modding support for meteorites and the settings screen** (@f3mboy-phoenix) in PR #153 - `03608743`
+* **Added modding support for asteroids and the settings screen** (@f3mboy-phoenix) in PR #153 - `03608743`
 * **Exposed instatube insert/can_insert on public API** (@f3mboy-phoenix) in PR #150 - `2fab7f6a`
 * **Added reinforcement paste and crushed dwarf orb** (@f3mboy-phoenix) in PR #150 - `21f18db5`
 * **Added reinforced emittrium glass node and recipe** (@f3mboy-phoenix) in PR #150 - `7d357323`
@@ -44,7 +44,7 @@
 * **Documented the Gamer Processing Unit** (@frogTheSecond) in PR #148 - `bfcbf1e7`
 * **Fixed a bug and merged changes** (@frogTheSecond) - `dae26293`
 * **Fixed background formspec element in theming** (@f3mboy-phoenix) in PR #153 - `384a8c56`
-* **Disabled colorium powder meteorite** (@AbbyRead) - `89f401c9`
+* **Disabled colorium powder asteroid** (@AbbyRead) - `89f401c9`
 * **Optimized switching station performance with batteries** (@JaneJuice) in PR #154 - `af56cb94`
 * **Created an sbz_tools modpack to house orphan tool item mods** (@AbbyRead) - `779c3fff`
 * **Removed unneeded aliases from screwdriver** (@AbbyRead) in PR #155 - `e08ea594`
@@ -96,7 +96,7 @@
 - **Made snowballs throwable** (@JaneJuice) in PR #86 - `cd560d65`
 - **Made snowballs click switches** (@JaneJuice) - `f1e6ddbc`
 - **Made drawers rotatable in any direction** (@The4codeblocks) in PR #77 - `86bfb637`
-- **Added rotation support to meteorite maker** (@JaneJuice) in PR #89 - `e5db3cfd`
+- **Added rotation support to asteroid maker** (@JaneJuice) in PR #89 - `e5db3cfd`
 - **Made fluid capturer "wallmounted" to allow rotation** (@The4codeblocks) in PR #85 - `d6646620`
 - **Use all of the extended palette colors now** (@AbbyRead) in PR #83 - `ae828359`
 - **Fixed extended palette index for area container walls** (@AbbyRead) in PR #127 - `aaf614c9`
@@ -118,7 +118,7 @@
 
 ### Fixes & Improvements
 
-- **Improved meteorite collision** (@The4codeblocks) in PR #91 - `f4ebe1e7`
+- **Improved asteroid collision** (@The4codeblocks) in PR #91 - `f4ebe1e7`
 - **Improved screen inverter potion texture** (@AbbyRead) in PR #115 - `5382aec3`
 - **Improved fluid cell textures** (@AbbyRead) in PR #115 - `fd3862c3`
 - **Improved firework texture** (@AbbyRead) in PR #115 - `3f68d7c5`
@@ -223,15 +223,15 @@
 ### The main stuff
 
 - Large Liquid Storage - another multiblock, you won't guess what it does
-- Fixed meteorite attractor entities sometimes just multiplying
+- Fixed asteroid attractor entities sometimes just multiplying
 - Added a gruvbox theme
 - Optimized pattern storinators
 - **Removed epidermis** due to it being buggy
 - Added manual crafters, you can learn more in questbook
 - Added hotbar switching, see questbook's `General Info` quest
 - Stamina and HP will get automatically hidden when full.
-- Made meteorite nodes expire after 3 hours (from 1 hour)
-- Made meteorite nodes drop a lot more stuff
+- Made asteroid nodes expire after 3 hours (from 1 hour)
+- Made asteroid nodes drop a lot more stuff
 - Made CNC machines support automation, *you can now automate stairs :D*
 - Split up the completionist questline, made a `Secrets` questline
 - Made screen inverter potions work in certain colorium planets
@@ -282,8 +282,8 @@
 - Fixed a bug with instatubes that made them behave really strangely, when a server restarted
 - Added the height limit for emitters back
 - Added a command that removes all pipeworks tube entities
-- Fixed bugs about meteorite spawning (they could previously only spawn near spawn)
-- Buffed the spawn rate on multiplayer (For each person, a meteorite will spawn)
+- Fixed bugs about asteroid spawning (they could previously only spawn near spawn)
+- Buffed the spawn rate on multiplayer (For each person, a asteroid will spawn)
 - Fixed instatubes not "internally connecting" when machines are placed near them
 - Fixed wielders (punchers/node breakers/deployers) making a big amount of entities in certain situations
 - Fixed instatube quest being always visible
@@ -325,7 +325,7 @@
 - Fixed a bug where filter injectors didn't work with one way tubes
 - Added one direction tube
     - A tube that accepts items from all directions, but sends them to only one direction
-- Fixed meteorite sounds being heard by everyone
+- Fixed asteroid sounds being heard by everyone
 - ***BREAKING*** (for multiplayer, for logic nerds): made formspec screens "public"
     - If you have a formspec screen that you don't want the public accessing, please check the `clicker` field
 - Fixed logic components not sending info to luacontroller after jump
@@ -361,7 +361,7 @@
 - Nerfed how much CO₂ colorium tree trunks and colorium tree leaves make when burning
 - Made node breakers, deployers, punchers, turrets give power to items that require it
 - Fixed pat.* library
-- Fixed bug with meteorite sounds being able to be heard by anyone
+- Fixed bug with asteroid sounds being able to be heard by anyone
 - Corrected Antimatter Blob quest's misinformation
 - Added memory controller
 - Made hologram projectors be able to animate models
@@ -375,7 +375,7 @@
 # Release 31
 
 - Make the data disk description more accurate - they can only hold 20 kilobytes, not 1 megabyte
-- Re-worked how meteorite attractors/repulsors attract players when holding neutronium - You now no longer can move yourself, and experience zero gravity
+- Re-worked how asteroid attractors/repulsors attract players when holding neutronium - You now no longer can move yourself, and experience zero gravity
     - This allows for making orbits if you are skilled
 - Added the turret
 - For luacontrollers (_G refers to the global environment)

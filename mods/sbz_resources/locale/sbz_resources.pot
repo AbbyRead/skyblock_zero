@@ -173,7 +173,7 @@ msgid "Ability: Fire (Left-Click)"
 msgstr ""
 
 #: mods/sbz_resources/laser.lua:11
-msgid " Fire a laserbeam which destroys meteorites and damages players."
+msgid " Fire a laserbeam which destroys asteroids and damages players."
 msgstr ""
 
 #: mods/sbz_resources/luac_craftitems.lua:4

@@ -96,9 +96,9 @@ listring[]
 do -- Phlogiston Fuser primary recipe scope
     local Phlogiston_Fuser = "sbz_power:phlogiston_fuser_off"
     local VA = "sbz_power:very_advanced_battery"
-    local Ne = "sbz_meteorites:neutronium"
+    local Ne = "sbz_asteroids:neutronium"
     local CG = "sbz_chem:crystal_grower"
-    local An = "sbz_meteorites:antineutronium"
+    local An = "sbz_asteroids:antineutronium"
     core.register_craft({
         output = Phlogiston_Fuser,
         recipe = {

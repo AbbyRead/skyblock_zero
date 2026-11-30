@@ -150,9 +150,9 @@ listring[context;dst]
 do -- Crystal Grower recipe scope
     local Crystal_Grower = "sbz_chem:crystal_grower"
     local St = "sbz_resources:stone"
-    local An = "sbz_meteorites:antineutronium"
+    local An = "sbz_asteroids:antineutronium"
     local RM = "sbz_resources:reinforced_matter"
-    local Ne = "sbz_meteorites:neutronium"
+    local Ne = "sbz_asteroids:neutronium"
     local TB = "sbz_chem:titanium_block"
     core.register_craft({
         output = Crystal_Grower,
