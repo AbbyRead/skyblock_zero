@@ -9,3 +9,15 @@ Authors of the stairs mod source code: Originally by Kahrl <kahrl@gmx.net> (LGPL
 We appreciate having used the stairs code for so long, but strncat needed to pare it down, and I (AbbyRead) needed to expand on it in just about every way to implement all possible 2x2x2 shapes instead of just the original four stair types. And that alone took a lot of extra code as well as modifications of existing code. I've since added many more features on top of that, and it just got to the point that it made more sense to have this mod be its own thing and to ditch the stairs name in favor of something more accurate to the expanded purpose. Much love to the stairs mod authors, but this is different now.
 
 See `COPYRIGHT.md` for license information.
+
+## Documentation
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): module map, load order, the octant/merge model, placement and rotation pipelines, and a checklist for adding shapes.
+- [docs/API.md](docs/API.md): `sbz_sub_blocks.register` options, `place_shape_direct`, public tables, submodule reference, groups, and recipes.
+
+## Quick Start
+
+```lua
+-- Register the full node, then derive its 21 shapes.
+sbz_sub_blocks.register("cool_mod:some_block")
+```
