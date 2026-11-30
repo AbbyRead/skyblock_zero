@@ -12,7 +12,7 @@ core.after(4, function()
             buildable_to_nodes[id] = true
         end
     end
-    core.log("action", "[jumpdrive] collected " .. count .. " nodes that are buildable_to")
+    core.log("verbose", "[jumpdrive] collected " .. count .. " nodes that are buildable_to")
 end)
 
 jumpdrive.is_area_empty = function(pos1, pos2)

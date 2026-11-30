@@ -37,7 +37,7 @@ function M.reload()
     for _, block in ipairs(docs.load(flow_path, docs_dir)) do
         examples[#examples + 1] = loader.prepare(block)
     end
-    core.log("action", ("[flow_docs_examples] %d examples loaded from %s"):format(#examples, docs_dir))
+    core.log("verbose", ("[flow_docs_examples] %d examples loaded from %s"):format(#examples, docs_dir))
 end
 
 function M.count()

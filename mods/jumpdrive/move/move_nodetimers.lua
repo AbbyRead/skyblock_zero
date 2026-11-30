@@ -4,7 +4,7 @@ core.after(4, function()
     for _, node in pairs(core.registered_nodes) do
         if node.on_timer then table.insert(node_names_with_timer, node.name) end
     end
-    core.log("action", "[jumpdrive] collected " .. #node_names_with_timer .. " items with node timers")
+    core.log("verbose", "[jumpdrive] collected " .. #node_names_with_timer .. " items with node timers")
 end)
 
 -- invoked from move.lua

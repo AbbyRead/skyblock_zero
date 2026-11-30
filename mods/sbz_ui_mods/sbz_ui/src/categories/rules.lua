@@ -327,7 +327,7 @@ local function log_report(uncategorized, weird_candidates)
         if list and entry.name ~= "most" and entry.name ~= "all" then parts[#parts + 1] = entry.name .. "=" .. #list end
     end
     core.log(
-        "action",
+        "verbose",
         "[sbz_ui] Category sizes: "
             .. table.concat(parts, " ")
             .. " most="
@@ -346,7 +346,7 @@ local function log_report(uncategorized, weird_candidates)
     end
     if #weird_candidates > 0 then
         core.log(
-            "action",
+            "verbose",
             ("[sbz_ui] %d untagged item(s) may be Weird (strange group or no recipe); tag the ones that are: %s"):format(
                 #weird_candidates,
                 table.concat(weird_candidates, ", ")
