@@ -44,7 +44,7 @@ describe("item click", function()
         it("does not open the craft guide", function()
             sbz_ui.on_item_click(player, ctx, "group:zzgroup")
 
-            assert.not_equal("craftguide", ctx.page)
+            assert.not_equal("recipe_page", ctx.page)
             assert.is_nil(ctx.item)
         end)
     end)
@@ -96,7 +96,7 @@ describe("item click", function()
 
             assert.is_true(sbz_ui.on_item_click(player, ctx, "zz:stone"))
 
-            assert.equal("craftguide", ctx.page)
+            assert.equal("recipe_page", ctx.page)
             assert.equal("zz:stone", ctx.item:get_name())
             assert.equal(before + 1, #env.sounds)
             assert.equal("foley_click_generic", env.sounds[before + 1])
@@ -114,7 +114,7 @@ describe("item click", function()
             assert.is_true(sbz_ui.on_item_click(player, ctx, "zz:rock"))
 
             assert.equal("zz:stone", ctx.item:get_name())
-            assert.equal("craftguide", ctx.page)
+            assert.equal("recipe_page", ctx.page)
         end)
 
         it("does not give the item", function()
@@ -192,7 +192,7 @@ describe("item click", function()
         end)
 
         it("selects instead of giving while the craft guide is open", function()
-            ctx.page = "craftguide"
+            ctx.page = "recipe_page"
 
             assert.is_true(sbz_ui.on_item_click(player, ctx, "zz:stone"))
 
@@ -203,7 +203,7 @@ describe("item click", function()
 
     describe("in the craft guide", function()
         before_each(function()
-            ctx.page = "craftguide"
+            ctx.page = "recipe_page"
             ctx.item = ItemStack("zz:stone")
         end)
 

@@ -38,9 +38,9 @@ local function create_lookup_inv(player)
                 ctx.item = ItemStack(name)
                 ctx.alternate_index = 1
                 sbz_ui.play_click(user:get_player_name())
-                sbz_ui.set_page(user, "craftguide")
+                sbz_ui.set_page(user, "recipe_page")
             else
-                sbz_ui.set_page(user, "craft")
+                sbz_ui.set_page(user, "crafting_grid")
             end
         end,
     }, player_name)

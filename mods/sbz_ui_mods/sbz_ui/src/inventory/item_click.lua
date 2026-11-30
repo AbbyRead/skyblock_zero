@@ -18,16 +18,16 @@ function sbz_ui.on_item_click(player, ctx, clicked_item)
     local selected = ctx.item
     -- ItemStack resolves aliases, so compare real names
     local clicked_name = ItemStack(clicked_item):get_name()
-    if ctx.page == "craftguide" and selected and selected:get_name() == clicked_name then
+    if ctx.page == "recipe_page" and selected and selected:get_name() == clicked_name then
         ctx.craft_direction = ctx.craft_direction == "recipe" and "usage" or "recipe"
     end
 
     sbz_ui.play_click(player_name)
     local creative = core.is_creative_enabled(player_name)
-    if not creative or ctx.page == "craftguide" then
+    if not creative or ctx.page == "recipe_page" then
         ctx.item = ItemStack(clicked_item)
         ctx.alternate_index = 1
-        sbz_ui.change_page(player, ctx, "craftguide")
+        sbz_ui.change_page(player, ctx, "recipe_page")
     else
         local inv = player:get_inventory()
         local stack = ItemStack(clicked_item)

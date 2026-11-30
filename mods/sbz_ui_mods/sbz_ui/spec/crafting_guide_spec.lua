@@ -252,7 +252,7 @@ describe("crafting guide: copy recipe to grid", function()
         ---Widget tree of the guide page showing `item`.
         local function show(item, direction, alternate)
             local ctx = sbz_ui.get_context(player)
-            ctx.page = "craftguide"
+            ctx.page = "recipe_page"
             ctx.item = item and ItemStack(item) or nil
             ctx.craft_direction = direction or "recipe"
             ctx.alternate_index = alternate or 1
@@ -502,7 +502,7 @@ describe("crafting guide: copy recipe to grid", function()
                 assert.is_true(sbz_env.widgets.click(button, player, ctx))
 
                 assert.equal("zz:a", ctx.item:get_name())
-                assert.equal("craftguide", ctx.page)
+                assert.equal("recipe_page", ctx.page)
             end)
         end)
 
@@ -606,11 +606,11 @@ describe("crafting guide: copy recipe to grid", function()
             it("stay on the guide and show an error when nothing could be moved", function()
                 env.initialize()
                 local tree, ctx = show("zz:out")
-                ctx.page = "craftguide"
+                ctx.page = "recipe_page"
 
                 assert.is_true(sbz_env.widgets.click(amount_button(tree, "1"), player, ctx))
 
-                assert.equal("craftguide", ctx.page)
+                assert.equal("recipe_page", ctx.page)
                 assert.equal("Missing ingredients.", ctx.notice)
                 assert.is_true(player:get_inventory():get_stack("craft", 1):is_empty())
             end)

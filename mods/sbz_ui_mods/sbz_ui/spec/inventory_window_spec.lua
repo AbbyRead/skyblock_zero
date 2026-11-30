@@ -11,7 +11,7 @@ describe("inventory window", function()
     end)
 
     it("builds every built-in page without errors", function()
-        for _, page in ipairs { "craft", "craftguide", "equipment", "waypoints" } do
+        for _, page in ipairs { "craft", "recipe_page", "equipment", "waypoints" } do
             local ctx = sbz_ui.get_context(player)
             ctx.page = page
             assert.has_no.errors(function()
@@ -31,7 +31,7 @@ describe("inventory window", function()
     it("builds every built-in page in lite layout too", function()
         sbz_ui.set_setting(player, "lite", true)
 
-        for _, page in ipairs { "craft", "craftguide", "equipment", "waypoints" } do
+        for _, page in ipairs { "craft", "recipe_page", "equipment", "waypoints" } do
             local ctx = sbz_ui.get_context(player)
             ctx.page = page
             assert.has_no.errors(function()
@@ -76,16 +76,16 @@ describe("inventory window", function()
 
     describe("page changes", function()
         it("set_page switches the page and redraws", function()
-            sbz_ui.set_page(player, "craftguide")
+            sbz_ui.set_page(player, "recipe_page")
 
-            assert.equal("craftguide", sbz_ui.get_context(player).page)
+            assert.equal("recipe_page", sbz_ui.get_context(player).page)
             assert.equal(1, env.inventory_redraws)
         end)
 
         it("change_page switches the page without redrawing", function()
-            sbz_ui.change_page(player, sbz_ui.get_context(player), "craftguide")
+            sbz_ui.change_page(player, sbz_ui.get_context(player), "recipe_page")
 
-            assert.equal("craftguide", sbz_ui.get_context(player).page)
+            assert.equal("recipe_page", sbz_ui.get_context(player).page)
             assert.is_nil(env.inventory_redraws)
         end)
     end)
@@ -138,7 +138,7 @@ describe("inventory window", function()
 
         it("does not touch a notice that a page change already cleared", function()
             sbz_ui.show_error(player, "Something broke")
-            sbz_ui.change_page(player, ctx, "craftguide")
+            sbz_ui.change_page(player, ctx, "recipe_page")
 
             env.run_after()
 

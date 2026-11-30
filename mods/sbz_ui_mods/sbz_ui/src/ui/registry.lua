@@ -13,7 +13,7 @@ sbz_ui.default = "craft"
 ---`default` is the key of a button registered without `order`.
 sbz_ui.button_order = {
     crafting_grid = 10,
-    recipe_view = 20,
+    recipe_page = 20,
     home_pos_set = 30,
     home_pos_go = 40,
     fullbright = 50,

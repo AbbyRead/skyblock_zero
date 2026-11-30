@@ -58,8 +58,8 @@ local function description_panel(player, text)
     return panel
 end
 
-sbz_ui.register_button("recipe_view", {
-    order = sbz_ui.button_order.recipe_view,
+sbz_ui.register_button("recipe_page", {
+    order = sbz_ui.button_order.recipe_page,
     texture_name = "ui_craftguide_icon.png",
     tooltip = S("Crafting Guide"),
 })
@@ -237,7 +237,7 @@ local function craftguide_craft(player, ctx, amount)
         return true
     end
 
-    sbz_ui.change_page(player, ctx, "craft")
+    sbz_ui.change_page(player, ctx, "crafting_grid")
     return true
 end
 
@@ -534,7 +534,7 @@ local function build_body(player, ctx)
     }
 end
 
-sbz_ui.register_page("craftguide", {
+sbz_ui.register_page("recipe_page", {
     build = function(player, ctx)
         -- The description takes the space the inventory would
         return build_body(player, ctx), { draw_inventory = false }

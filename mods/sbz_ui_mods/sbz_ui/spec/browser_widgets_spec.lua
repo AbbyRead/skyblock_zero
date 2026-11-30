@@ -492,7 +492,7 @@ describe("browser widgets", function()
 
             assert.is_true(W.click(list[2], player, ctx))
 
-            assert.equal("craftguide", ctx.page)
+            assert.equal("recipe_page", ctx.page)
             assert.equal("zz:item002", ctx.item:get_name())
         end)
 

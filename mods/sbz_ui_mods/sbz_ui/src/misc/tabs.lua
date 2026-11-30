@@ -26,7 +26,7 @@ core.register_privilege("ui_full", {
 })
 
 -- Tab buttons that run an action instead of opening a page, plus the equipment and waypoints
--- buttons. The craft, craftguide and home buttons are registered next to their pages.
+-- buttons. The craft, recipe_page and home buttons are registered next to their pages.
 -- Strip order comes from `order` (see sbz_ui.button_order), not from load order.
 
 -- Fullbright toggle backed by fullbright.lua.

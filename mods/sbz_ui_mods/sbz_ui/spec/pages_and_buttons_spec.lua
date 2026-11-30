@@ -209,8 +209,8 @@ describe("pages and buttons", function()
             local names = button_names()
             local idx = function(n) return table.indexof(names, n) end
 
-            assert.is_true(idx("crafting_grid") < idx("recipe_view"))
-            assert.is_true(idx("recipe_view") < idx("fullbright"))
+            assert.is_true(idx("crafting_grid") < idx("recipe_page"))
+            assert.is_true(idx("recipe_page") < idx("fullbright"))
             assert.is_true(idx("fullbright") < idx("settings"))
             assert.is_true(idx("settings") < idx("equipment"))
             assert.is_true(idx("equipment") < idx("waypoints"))
@@ -306,9 +306,9 @@ describe("pages and buttons", function()
             ctx.page = "pg_vanished"
 
             assert.has_no.errors(function()
-                sbz_ui.change_page(player, ctx, "craftguide")
+                sbz_ui.change_page(player, ctx, "recipe_page")
             end)
-            assert.equal("craftguide", ctx.page)
+            assert.equal("recipe_page", ctx.page)
         end)
     end)
 

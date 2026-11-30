@@ -21,14 +21,14 @@ describe("lookup slot", function()
         drop("zz:known 3")
 
         local ctx = sbz_ui.get_context(player)
-        assert.equal("craftguide", ctx.page)
+        assert.equal("recipe_page", ctx.page)
         assert.equal("zz:known", ctx.item:get_name())
         assert.is_true(inv:get_stack("main", 1):is_empty())
         assert.is_true(player:get_inventory():contains_item("main", "zz:known 3"))
     end)
 
     it("falls back to the craft page for an unlisted item", function()
-        sbz_ui.get_context(player).page = "craftguide"
+        sbz_ui.get_context(player).page = "recipe_page"
 
         drop("zz:hidden")
 
@@ -46,7 +46,7 @@ describe("lookup slot", function()
     end)
 
     it("does not open the guide for an unregistered item", function()
-        sbz_ui.get_context(player).page = "craftguide"
+        sbz_ui.get_context(player).page = "recipe_page"
 
         drop("zz:missing")
 
