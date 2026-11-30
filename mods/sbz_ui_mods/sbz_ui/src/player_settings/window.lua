@@ -199,8 +199,86 @@ local function bgm_screen(player, ctx)
     }
 end
 
-sbz_ui.register_player_settings_screen { display_name = S("HUD/Inventory"), name = "hud", build = hud_screen }
-sbz_ui.register_player_settings_screen { display_name = S("BGM volume"), name = "bgm", build = bgm_screen }
+-- Chat message settings
+
+local CHAT_MESSAGE_MODES = {
+    { value = "default", label = S("Default") },
+    { value = "show_always", label = S("Always") },
+    { value = "show_never", label = S("Never") },
+}
+
+---Build a row with three selectable options.
+---@param player PlayerRef
+---@param title string
+---@param meta_key string
+local function chat_message_mode_row(player, title, meta_key)
+    local current = player:get_meta():get_string(meta_key)
+    if current == "" then current = "default" end
+
+    local pal = sbz_ui.get_theme(player).palette or sbz_ui.default_palette
+    local buttons = {
+        spacing = ROW_SPACING,
+    }
+
+    for _, mode in ipairs(CHAT_MESSAGE_MODES) do
+        -- Capture this iteration's value for the event callback.
+        local mode_value = mode.value
+        buttons[#buttons + 1] = gui.Button {
+            label = mode.label,
+            min_w = 2.5,
+            style = current == mode_value and { bgcolor = pal.neutral_green } or nil,
+
+            on_event = function(p)
+                p:get_meta():set_string(meta_key, mode_value == "default" and "" or mode_value)
+
+                sbz_ui.play_click(p:get_player_name())
+                return true
+            end,
+        }
+    end
+
+    return gui.VBox {
+        spacing = 0,
+        sbz_ui.hypertext(player, { w = 1, h = 0.7, text = title }, "<b>%s</b>"),
+        gui.HBox(buttons),
+    }
+end
+
+---@param player PlayerRef
+---@param ctx table
+local function login_messages_screen(player, ctx)
+    local children = {
+        spacing = ROW_SPACING,
+    }
+
+    -- Version message
+    children[#children + 1] = chat_message_mode_row(player, S("Show Game Version"), "sbz_chat_version_mode")
+    children[#children + 1] = gui.Spacer { h = 0.01 }
+
+    -- Individual Messages
+    for _, reminder in ipairs(sbz_api.chat_message_reminders) do
+        children[#children + 1] = chat_message_mode_row(player, reminder.label, "sbz_chat_reminder_" .. reminder.key)
+        children[#children + 1] = gui.Spacer { h = 0.01 }
+    end
+
+    return gui.VBox(children)
+end
+
+sbz_ui.register_player_settings_screen {
+    display_name = S("HUD/Inventory"),
+    name = "hud",
+    build = hud_screen,
+}
+sbz_ui.register_player_settings_screen {
+    display_name = S("BGM volume"),
+    name = "bgm",
+    build = bgm_screen,
+}
+sbz_ui.register_player_settings_screen {
+    display_name = S("Login Messages"),
+    name = "login_messages",
+    build = login_messages_screen,
+}
 
 -- Shell: sidebar with one button per screen, selected screen on the right
 

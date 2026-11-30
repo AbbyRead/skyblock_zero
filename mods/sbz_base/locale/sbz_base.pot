@@ -52,15 +52,15 @@ msgid "Set the background volume to @1."
 msgstr ""
 
 #: mods/sbz_base/init.lua:336
-msgid "‼ reminder: If you fall off, use /core to teleport back to the core."
+msgid "If you fall off, you use the in-menu button to return to the Core. (@1 also works.)"
 msgstr ""
 
 #: mods/sbz_base/init.lua:337
-msgid "‼ reminder: If you lose your Quest Book, use /qb to get it back."
+msgid "If lose your Quest Book, use @1 to get it back."
 msgstr ""
 
 #: mods/sbz_base/init.lua:340
-msgid "!! If you have any suggestions/bug reports to Skyblock Zero, see @1"
+msgid "@1 for website URLs, Discord, source code, friendship, etc."
 msgstr ""
 
 #: mods/sbz_base/init.lua:394

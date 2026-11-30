@@ -131,9 +131,7 @@ sbz_api = {
     end,
     activate_safetynet = function(player_name, pos)
         for _, func in ipairs(sbz_api.safety_netblockers) do
-            if func(player_name, pos) == false then
-                return false
-            end
+            if func(player_name, pos) == false then return false end
         end
 
         return true
@@ -408,18 +406,98 @@ sbz_api.reset_skybox = function(player)
         visible = false,
     })
 end
+
+sbz_api.chat_message_hooks = {
+    version = {},
+    reminders = {},
+}
+
+---Register a hook for version or reminder chat messages.
+---@param kind "version"|"reminders"
+---@param callback fun(player: PlayerRef, reminder: table?): "show_always"|"show_never"|nil
+function sbz_api.register_chat_message_hook(kind, callback)
+    assert(sbz_api.chat_message_hooks[kind], "Invalid chat message hook: " .. tostring(kind))
+    assert(type(callback) == "function", "Callback must be a function")
+
+    table.insert(sbz_api.chat_message_hooks[kind], callback)
+end
+
+---Get the first valid display override registered for a message.
+local function get_chat_message_mode(kind, player, reminder)
+    for _, callback in ipairs(sbz_api.chat_message_hooks[kind]) do
+        local result = callback(player, reminder)
+
+        if result == "show_always" or result == "show_never" then return result end
+    end
+end
+
+local reminders = {
+    {
+        key = "core_reminder_shown",
+        label = S("How to Teleport to the Core"),
+        max = 5,
+        message = S("You can always use the in-menu button to teleport back to the Core (but @1 also works).", "/core"),
+    },
+    {
+        key = "qb_reminder_shown",
+        label = S("How to Retrieve Quest Book"),
+        max = 25,
+        message = S("If lose your Quest Book, use @1 to get it back.", "/qb"),
+    },
+    {
+        key = "community_reminder_shown",
+        label = S("Links and Community Info"),
+        max = 125,
+        message = S("@1 for website URLs, Discord, source code, friendship, etc.", "/community"),
+    },
+}
+
+sbz_api.chat_message_reminders = reminders
+
+-- Player version-message preference
+sbz_api.register_chat_message_hook("version", function(player)
+    local mode = player:get_meta():get_string("sbz_chat_version_mode")
+
+    if mode == "show_always" or mode == "show_never" then
+        return mode
+    end
+end)
+
+-- Player reminder preferences
+sbz_api.register_chat_message_hook("reminders", function(player, reminder)
+    if not reminder then return end
+
+    local mode = player:get_meta():get_string(
+        "sbz_chat_reminder_" .. reminder.key
+    )
+
+    if mode == "show_always" or mode == "show_never" then
+        return mode
+    end
+end)
+
 core.register_on_joinplayer(function(player)
     local player_name = player:get_player_name()
-    -- send welcome messages
+    local meta = player:get_meta()
 
-    if sbz_api.welcome_messages then
+    -- Toggleable Version Message
+    local version_mode = get_chat_message_mode("version", player)
+
+    if version_mode == "show_always" or (version_mode ~= "show_never" and sbz_api.welcome_messages) then
         core.chat_send_player(player_name, sbz_api.get_simple_version_string())
-        core.chat_send_player(player_name, S("‼ reminder: If you fall off, use /core to teleport back to the core."))
-        core.chat_send_player(player_name, S("‼ reminder: If lose your Quest Book, use /qb to get it back."))
-        core.chat_send_player(
-            player_name,
-            "!! If you have any suggestions/bug reports to Skyblock Zero, see /community"
-        )
+    end
+
+    -- Toggleable Reminders (or default max showings as listed)
+    for _, reminder in ipairs(reminders) do
+        local join_count = meta:get_int(reminder.key)
+        local mode = get_chat_message_mode("reminders", player, reminder)
+
+        local should_show = mode == "show_always"
+            or (mode ~= "show_never" and sbz_api.welcome_messages and join_count < reminder.max)
+
+        if should_show then core.chat_send_player(player_name, reminder.message) end
+
+        if sbz_api.welcome_messages then meta:set_int(reminder.key, join_count + 1) end
     end
 
     -- play bgm
