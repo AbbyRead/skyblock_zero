@@ -5,9 +5,7 @@ sbz_audio = {}
 ---@param play_params? table Extra parameters passed to core.sound_play (e.g. object, pos, max_hear_distance).
 ---@param spec_params? table Extra sound spec fields (gain, gain_min, gain_max, fade, pitch_min, pitch_max).
 function sbz_audio.sound_play_natural(sound_name, play_params, spec_params)
-    if not sound_name or sound_name == "" then
-        return
-    end
+    if not sound_name or sound_name == "" then return end
 
     play_params = play_params or {}
     spec_params = spec_params or {}
@@ -35,6 +33,149 @@ function sbz_audio.sound_play_natural(sound_name, play_params, spec_params)
     }
 
     return core.sound_play(spec, params)
+end
+
+---@type table<sbz_audio.QueueKey, sbz_audio.StaggerQueue>
+local stagger_queues = {}
+
+---@type table
+local all_listeners = {}
+
+-- Active sounds tracked per queue key.
+local active_staggered_sounds = {}
+
+-- Audio overlap settings.
+local SOUND_FADE_STEP = 4
+local DEFAULT_SOUND_DURATION = 1
+
+-- Recalculate the gain of active sounds for a queue.
+local function update_staggered_sound_gains(queue_key, now)
+    local voices = active_staggered_sounds[queue_key] or {}
+
+    -- Remove sounds that should have finished.
+    for i = #voices, 1, -1 do
+        if voices[i].ends_at <= now then
+            table.remove(voices, i)
+        end
+    end
+
+    local count = #voices
+
+    -- Adjust the volume of every remaining sound.
+    for _, voice in ipairs(voices) do
+        local target = voice.base_gain / math.sqrt(count)
+
+        if math.abs(target - voice.current_gain) > 0.001 then
+            local step = target > voice.current_gain
+                and SOUND_FADE_STEP
+                or -SOUND_FADE_STEP
+
+            pcall(core.sound_fade, voice.handle, step, target)
+            voice.current_gain = target
+        end
+    end
+
+    active_staggered_sounds[queue_key] = count > 0 and voices or nil
+
+    return voices
+end
+
+---Schedule a sound with staggered playback.
+---<br>
+---Sounds sharing a queue key are played sequentially,
+---with the specified interval between their start times.
+---Overlapping sounds sharing a queue key have their gains
+---scaled according to the square root of the overlap count.
+---
+---@param sound string
+---@param params table|nil
+---@param interval number|nil
+---@param queue_key sbz_audio.QueueKey|nil
+---@param ephemeral boolean|nil
+---@param sound_duration number|nil Expected sound duration in seconds; defaults to 1.
+function sbz_audio.sound_stagger(sound, params, interval, queue_key, ephemeral, sound_duration)
+    params = params or {}
+    interval = interval or 0.1
+    sound_duration = sound_duration or DEFAULT_SOUND_DURATION
+
+    assert(type(interval) == "number" and interval >= 0, "interval must be a non-negative number")
+    assert(type(sound_duration) == "number" and sound_duration > 0, "sound_duration must be a positive number")
+
+    -- Default to a separate queue for each player.
+    -- Sounds without a to_player share one global queue.
+    if queue_key == nil then queue_key = params.to_player or all_listeners end
+
+    local now = core.get_us_time()
+    local queue = stagger_queues[queue_key]
+
+    if not queue then
+        queue = {
+            next_at = now,
+            generation = 0,
+        }
+        stagger_queues[queue_key] = queue
+    end
+
+    -- Reserve the next available playback slot.
+    local play_at = math.max(now, queue.next_at)
+    queue.next_at = play_at + interval * 1000000
+
+    queue.generation = queue.generation + 1
+    local generation = queue.generation
+
+    local delay = (play_at - now) / 1000000
+
+    core.after(delay, function()
+        local now = core.get_us_time()
+
+        -- Update existing sounds before starting the new one.
+        local voices = update_staggered_sound_gains(queue_key, now)
+
+        local base_gain = params.gain or 1
+        local overlap_count = #voices + 1
+
+        -- Copy the parameters so the caller's table remains unchanged.
+        local sound_params = {}
+        for k, v in pairs(params) do
+            sound_params[k] = v
+        end
+
+        -- Scale the new sound's gain according to the overlap count.
+        sound_params.gain = base_gain / math.sqrt(overlap_count)
+
+        local ok, handle = pcall(core.sound_play, sound, sound_params, ephemeral)
+
+        if not ok then
+            core.log("error", "[sbz_audio] sound_stagger: " .. tostring(handle))
+        elseif handle then
+            local pitch = params.pitch or 1
+            local duration = sound_duration / pitch
+
+            table.insert(voices, {
+                handle = handle,
+                base_gain = base_gain,
+                current_gain = sound_params.gain,
+                ends_at = now + duration * 1000000,
+            })
+
+            active_staggered_sounds[queue_key] = voices
+
+            -- Update the volume of all overlapping sounds.
+            update_staggered_sound_gains(queue_key, now)
+
+            -- Restore remaining sounds when this one should finish.
+            core.after(duration, function()
+                update_staggered_sound_gains(queue_key, core.get_us_time())
+            end)
+        end
+
+        -- Remove the queue once its last scheduled sound has played.
+        if stagger_queues[queue_key] == queue and queue.generation == generation then
+            stagger_queues[queue_key] = nil
+        end
+    end)
+
+    return delay
 end
 
 -- Use as a template (include fade if needed on any)
