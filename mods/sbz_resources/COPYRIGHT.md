@@ -115,6 +115,10 @@ You should have received a copy of the GNU General Public License along with thi
 
 `textures/firework.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0. Redone 2026 by AbbyRead. CC BY-SA 4.0.
 
+`textures/flashlight.png` Copyright (C) 2026 F3mboyPhoenix. CC0.
+
+`textures/flashlight_off.png` Copyright (C) 2026 F3mboyPhoenix. CC0.
+
 `textures/flowing_water.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/flowing_water.png` Copyright (C) 2024-2025 TheEt1234. CC BY-SA 4.0.
