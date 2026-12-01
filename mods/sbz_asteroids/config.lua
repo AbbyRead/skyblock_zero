@@ -165,6 +165,8 @@ sbz_asteroids.config = {
         -- Visual size of the emerging asteroid.
         min_size = 0.3,
         max_size = 2,
+        -- Speed of a finished asteroid along the maker's facing. 0 = stationary.
+        launch_speed = 0,
     },
 
     decay = {

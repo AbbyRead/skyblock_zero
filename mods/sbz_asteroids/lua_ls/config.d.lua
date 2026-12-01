@@ -140,6 +140,7 @@ sbz_asteroids = {}
 ---@field items_per_second integer
 ---@field min_size number
 ---@field max_size number
+---@field launch_speed number
 
 ---@class sbz_asteroids.Config.Decay
 ---@field lifetime number

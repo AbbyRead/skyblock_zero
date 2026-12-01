@@ -331,7 +331,8 @@ Decaying nodes get `placed_at` in node meta and disappear after
 
 - Power: `maker.power` (800) while active, `maker.power_holding` (80) while
   waiting for items.
-- The finished asteroid is stationary.
+- The finished asteroids can launch along the maker's facing at
+  `maker.launch_speed` (default disabled though: 0). Set it to 1.5 to match the speed of a natural spawn.
 - Related data types:
 
 ```lua
@@ -467,6 +468,7 @@ that this mod copies into locals or entity definitions while loading (marked
 | `maker`           | `power`, `power_holding`     | 800 / 80                       | Power use |
 |                   | `items_per_second`           | 30                             | Max items moved per ingredient per tick |
 |                   | `min_size`, `max_size`       | 0.3 / 2                        | Preview scale range |
+|                   | `launch_speed`               | 1.5                            | Speed of a finished asteroid along the maker's facing |
 | `decay`           | `lifetime`                   | 10800                          | Seconds until meteoric nodes vanish |
 |                   | `interval`, `chance`         | 60 / 6                         | ABM settings |
 

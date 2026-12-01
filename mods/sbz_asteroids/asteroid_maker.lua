@@ -349,7 +349,9 @@ sbz_api.register_stateful_machine("sbz_asteroids:asteroid_maker", {
 
         if size >= config.max_size then
             emerging:remove()
-            core.add_entity(center_pos, "sbz_asteroids:asteroid", asteroid_type)
+
+            local asteroid = core.add_entity(center_pos, "sbz_asteroids:asteroid", asteroid_type)
+            if asteroid then asteroid:set_velocity(dir * config.launch_speed) end
 
             for _, count in pairs(counts) do
                 count.current = 0

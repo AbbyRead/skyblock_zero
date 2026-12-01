@@ -385,8 +385,9 @@ Workflow:
    `items_per_second` (30) of each ingredient from the inventory into
    `counts`.
 3. When the size reaches `max_size`, the preview is removed, a real asteroid
-   is created with the type as staticdata and `counts` reset. The new asteroid
-   is **stationary** until gravity fields or a pull move it.
+   is created with the type as staticdata and `counts` reset. The maker then
+   sets its velocity to the facing direction times `maker.launch_speed`, since
+   the staticdata path assigns none.
 4. Power use is `maker.power` (800) while taking items or finishing, and
    `power_holding` (80) while waiting for items.
 5. Discard drops all stored items in front of the machine and removes the
@@ -520,8 +521,6 @@ Open items, numbered as originally observed. Fixed items are listed at the end.
    command strings. Strings such as "Idle", "Working" and the command
    messages are missing, and the maker formspec labels (Matter, Antimatter,
    Emitter, Discard) are plain literals.
-9. **Maker asteroids do not move** until a field acts on them, since the
-   staticdata path never assigns velocity.
 
 Fixed:
 
@@ -538,5 +537,8 @@ Fixed:
 7. Registering a type name twice no longer doubles its spawn weight.
 8. Malformed coordinates in `/spawn_asteroid` now report "Expected three
    coordinates".
+9. Maker asteroids now launch along the maker's facing at
+   `maker.launch_speed` (default 1.5) instead of sitting still. Set it to 0
+   for the old stationary behavior.
 10. `check_node` no longer takes the unused `decelmul` argument. Its
     signature is now `check_node(pos, explosionpos)`.
