@@ -305,6 +305,8 @@ Decaying nodes get `placed_at` in node meta and disappear after
 | `sbz_meteorites:meteorite`                     | Legacy name, same definition                 |
 | `sbz_asteroids:gravitational_attractor_entity` | Per-node field driver. `type` is `1` or `-1` |
 | `sbz_asteroids:emerging_asteroid`              | Maker preview. Fields `type`, `origin`. Not saved |
+| `sbz_meteorites:gravitational_attractor_entity`| Legacy name. Replaced by the current entity on activation |
+| `sbz_meteorites:emerging_meteorite`            | Legacy name. Removed on activation |
 
 ### Machines
 

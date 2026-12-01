@@ -478,6 +478,9 @@ The mod was renamed from `sbz_meteorites`; the compatibility layer is:
 
 - `core.register_alias` calls at the top of `init.lua`.
 - The entity is registered under `:sbz_meteorites:meteorite` as well.
+- `sbz_meteorites:gravitational_attractor_entity` and
+  `sbz_meteorites:emerging_meteorite` are registered as stubs that replace or
+  remove themselves on activation.
 - `sbz_asteroids.get_asteroid` also accepts entities named
   `sbz_meteorites:meteorite` or tagged `typename == "asteroid"`.
 - Deprecated `sbz_api` functions that forward to the new `sbz_asteroids`

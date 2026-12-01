@@ -1,4 +1,4 @@
-# SBZ_METEORITES MOD TRANSLATION TEMPLATE
+# SBZ_ASTEROIDS MOD TRANSLATION TEMPLATE
 # Copyright (C) 2026 chefzander, Skyblock Zero translations team
 # This file is distributed under the same license as the Skyblock: Zero package.
 # <Your Name> [Contact Info], <YEAR>

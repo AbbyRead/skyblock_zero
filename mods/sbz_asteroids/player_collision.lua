@@ -5,7 +5,7 @@ local function asteroid_player_collision()
         for obj in core.objects_inside_radius(ref:get_pos(), sbz_asteroids.config.player_collision.radius) do
             local lt = obj:get_luaentity()
 
-            if lt and lt.name == "sbz_asteroids:asteroid" then
+            if lt and (lt.name == "sbz_asteroids:asteroid" or lt.name == "sbz_meteorites:meteorite") then
                 ---@cast lt sbz.Asteroid
                 lt:explode()
             end

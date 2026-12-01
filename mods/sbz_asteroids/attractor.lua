@@ -4,7 +4,7 @@ local config = sbz_asteroids.config.attractor
 local ATTRACTOR = "sbz_asteroids:gravitational_attractor"
 local REPULSOR = "sbz_asteroids:gravitational_repulsor"
 local ENTITY = "sbz_asteroids:gravitational_attractor_entity"
-local EFFECT_ID = "sbz_asteroid:attracted"
+local EFFECT_ID = "sbz_asteroids:attracted"
 
 playereffects.register_effect_type("attracted", "Attracted", "fx_attracted.png", {
     "speed",
@@ -146,6 +146,28 @@ core.register_entity(ENTITY, {
         if show_particles then self.particle_timer = 0 end
 
         attract(pos, dtime, self.type, show_particles)
+    end,
+})
+
+-- Replace objects saved under the pre-rename name with current ones.
+core.register_entity(":sbz_meteorites:gravitational_attractor_entity", {
+    initial_properties = { physical = false, pointable = false, static_save = false },
+
+    on_activate = function(self)
+        local pos = vector.round(self.object:get_pos())
+        self.object:remove()
+
+        core.after(0, function()
+            local node_name = core.get_node(pos).name
+            if node_name ~= ATTRACTOR and node_name ~= REPULSOR then return end
+
+            for _, obj in ipairs(core.get_objects_inside_radius(pos, 0.5)) do
+                local entity = obj:get_luaentity()
+                if entity and entity.name == ENTITY then return end
+            end
+
+            core.add_entity(pos, ENTITY)
+        end)
     end,
 })
 

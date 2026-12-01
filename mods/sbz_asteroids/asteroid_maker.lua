@@ -252,6 +252,15 @@ core.register_entity(EMERGING, {
     end,
 })
 
+-- Discard previews saved under the pre-rename name. The maker recreates them.
+core.register_entity(":sbz_meteorites:emerging_meteorite", {
+    initial_properties = { physical = false, pointable = false, static_save = false },
+
+    on_activate = function(self)
+        self.object:remove()
+    end,
+})
+
 local off_tiles = {
     "asteroid_maker_top.png",
     "asteroid_maker_bottom.png",
