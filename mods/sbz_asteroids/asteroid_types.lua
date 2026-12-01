@@ -47,8 +47,12 @@ function M.register(name, definition)
     )
     assert(definition[1], "Cannot register asteroid type: missing outer material")
 
+    -- Re-registering replaces the definition but keeps a single spawn entry.
+    if not asteroid_types[name] then
+        table.insert(asteroid_type_names, name)
+    end
+
     asteroid_types[name] = definition
-    table.insert(asteroid_type_names, name)
 end
 
 function M.random(pos)

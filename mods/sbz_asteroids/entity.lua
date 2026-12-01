@@ -145,6 +145,12 @@ local asteroid_def = {
         if core.get_item_group(nodename, "asteroid_clip") == 0 then
             local def = core.registered_nodes[nodename]
 
+            -- Unknown nodes are solid, like in the engine.
+            if not def then
+                self:explode(explosionpos)
+                return true
+            end
+
             if (def.liquidtype ~= "none") or def.liquid_move_physics then
                 self:decelerate(
                     (def.move_resistance or def.liquid_viscosity)
