@@ -228,7 +228,7 @@ Persisted state is the `type` string only (`get_staticdata`).
 |-------------------------------------------|---------------------------------------------------------------------|
 | `explode(pos?)`                           | Explode at `pos` (default: current position, rounded), play the explosion sound, remove the entity |
 | `decelerate(dvel)`                        | Reduce speed by `dvel` along the current velocity; stops fully if speed <= `dvel` |
-| `check_node(pos, decelmul, explosionpos?)`| Test one node, slow in liquids, explode on a solid. Returns true if it exploded. `decelmul` is currently unused. Internal, called from `on_step` |
+| `check_node(pos, explosionpos?)`          | Test one node, slow in liquids, explode on a solid. Returns true if it exploded. Internal, called from `on_step` |
 | `show_waypoint()`                         | Show a HUD waypoint for `config.waypoint.remove_after` seconds, call again to keep it alive |
 
 Collision classification of a node (first match wins):

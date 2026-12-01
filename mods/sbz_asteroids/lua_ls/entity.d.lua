@@ -7,5 +7,5 @@
 ---@field time_since number Seconds since the waypoint was last shown.
 ---@field explode fun(self: sbz.Asteroid, pos?: vector)
 ---@field decelerate fun(self: sbz.Asteroid, dvel: number)
----@field check_node fun(self: sbz.Asteroid, pos: vector, decelmul: number, explosionpos?: vector): boolean
+---@field check_node fun(self: sbz.Asteroid, pos: vector, explosionpos?: vector): boolean
 ---@field show_waypoint fun(self: sbz.Asteroid) Show the waypoint for a few seconds.

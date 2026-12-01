@@ -70,7 +70,11 @@ end
 sbz_api.register_machine("sbz_asteroids:asteroid_radar", {
     disallow_pipeworks = true,
     description = S("Asteroid Radar"),
-    info_extra = S("Detects if asteroids are nearby. Uses 10Cj if there aren't, uses 40Cj if there are."),
+    info_extra = S(
+        "Detects if asteroids are nearby. Uses @1Cj if there aren't, uses @2Cj if there are.",
+        config.idle_power,
+        config.alert_power
+    ),
     drawtype = "mesh",
     paramtype = "light",
     mesh = "asteroid_radar.obj",

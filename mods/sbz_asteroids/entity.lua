@@ -137,7 +137,7 @@ local asteroid_def = {
     end,
 
     ---@param self sbz.Asteroid
-    check_node = function(self, pos, decelmul, explosionpos)
+    check_node = function(self, pos, explosionpos)
         local nodename = core.get_node(pos).name
 
         if nodename == "ignore" or nodename == "air" then return false end
@@ -182,7 +182,7 @@ local asteroid_def = {
         for x = -check_radius, check_radius do
             for y = -check_radius, check_radius do
                 for z = -check_radius, check_radius do
-                    if self:check_node(pos:offset(x, y, z), 1) then return end
+                    if self:check_node(pos:offset(x, y, z)) then return end
                 end
             end
         end
@@ -192,7 +192,7 @@ local asteroid_def = {
 
         for pointed in raycast do
             if pointed.type == "node" then
-                if self:check_node(pointed.under, dpos:length(), pointed.above) then return end
+                if self:check_node(pointed.under, pointed.above) then return end
             end
         end
 

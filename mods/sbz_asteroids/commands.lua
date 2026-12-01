@@ -86,7 +86,6 @@ local function parse_params(param)
         index = index + 1
     elseif target_arg ~= nil and args[index + 1] ~= nil then
         local x, y, z = tonumber(target_arg), tonumber(args[index + 1]), tonumber(args[index + 2])
-        if not (x and y and z) then return end
         if not (is_finite(x) and is_finite(y) and is_finite(z)) then
             return nil, S("Expected three coordinates: <x> <y> <z>.")
         end

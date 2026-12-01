@@ -31,8 +31,12 @@ Feature groups:
 Declared in `mod.conf`:
 
 ```
-depends = sbz_base, sbz_resources, sbz_power, sbz_chem, areas, fakelib, playereffects
+depends = sbz_base, sbz_resources, sbz_power, sbz_chem, fakelib, playereffects
+optional_depends = sbz_runes
 ```
+
+Protection works through `core.is_protected`, so `areas` (or any other
+protection mod) is not a hard dependency.
 
 Also used at runtime without being listed in `depends`:
 
@@ -50,7 +54,7 @@ Also used at runtime without being listed in `depends`:
 | `unlock_achievement`              | Secret achievement `qid_secret_attracted`        |
 | `mesecon`, `pipeworks`            | Piston handling, maker tube support              |
 | `fakelib`                         | Fake player used to drop items in the maker      |
-| `sbz_runes:meteoric_rune`         | Rare drop (item name only)                       |
+| `sbz_runes:meteoric_rune`         | Rare drop (item name only, optional dependency)  |
 
 ## 3. Files and load order
 
@@ -229,7 +233,7 @@ list entry.
 - `on_step`: collision, trail particles, waypoint timeout (section 4).
 - `explode(pos?)`: runs the explosion rounded to node coordinates, plays the
   explosion sound, removes the entity.
-- `check_node(pos, decelmul, explosionpos)`: classifies one node. Returns
+- `check_node(pos, explosionpos)`: classifies one node. Returns
   true after exploding. Rules, in order:
   1. `ignore` and `air` never collide.
   2. Nodes in group `asteroid_clip` always collide.
@@ -511,20 +515,11 @@ Positive values are pulled toward attractors, negative values are pushed.
 
 Open items, numbered as originally observed. Fixed items are listed at the end.
 
-2. **`check_node` has an unused argument.** Its `decelmul` argument is unused.
-   It is kept so positional callers do not break.
 4. **Translation template is stale.** `locale/sbz_asteroids.pot` still
    references `init.lua` line numbers, a `SBZ_METEORITES` header and old
    command strings. Strings such as "Idle", "Working" and the command
    messages are missing, and the maker formspec labels (Matter, Antimatter,
    Emitter, Discard) are plain literals.
-5. **Hardcoded power text.** The radar's `info_extra` string states 10Cj and
-   40Cj instead of reading `config.radar`.
-6. **Dependencies.** `areas` is not referenced directly (protection works
-   through `core.is_protected`). `sbz_runes` is used for the rune drop but is
-   not in `depends`.
-8. **Command parse errors.** Non-numeric coordinates make `parse_params`
-   return no message, so the player sees a bare failure.
 9. **Maker asteroids do not move** until a field acts on them, since the
    staticdata path never assigns velocity.
 
@@ -537,4 +532,11 @@ Fixed:
    the attractor LBM recreates the entities from their nodes.
 2. `check_node` no longer errors on unregistered nodes (they collide).
 3. `lua_ls/attractor.d.lua` now lists `show_particles` on `attract`.
+5. The radar's `info_extra` now reads `config.radar` for its power numbers.
+6. `areas` was dropped from `depends` and `sbz_runes` added as an
+   `optional_depends`.
 7. Registering a type name twice no longer doubles its spawn weight.
+8. Malformed coordinates in `/spawn_asteroid` now report "Expected three
+   coordinates".
+10. `check_node` no longer takes the unused `decelmul` argument. Its
+    signature is now `check_node(pos, explosionpos)`.
