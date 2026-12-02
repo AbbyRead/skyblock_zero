@@ -84,12 +84,23 @@ sbz_ui.register_button("clear_inventory", {
 
 sbz_ui.register_button("settings", {
     order = sbz_ui.button_order.player_settings,
-    texture_name = "icon_settings.png",
+    texture_name = "settings_icon.png^[opacity:200",
     tooltip = S("Player Settings"),
     on_event = function(player)
         sbz_ui.show_settings_formspec(player)
     end,
 })
+-- TODO: Get this sort of theme-based colorization to work
+-- core.register_on_joinplayer(function(player)
+--     local theme = sbz_ui.get_theme(player)
+--     local button_color = theme.colors.button_color
+--     sbz_ui.register_button("settings", {
+--         order = sbz_ui.button_order.player_settings,
+--         texture_name = "settings_icon.png^[multiply:" .. button_color,
+--         tooltip = S("Player Settings"),
+--         on_event = sbz_ui.show_settings_formspec(player),
+--     })
+-- end)
 
 sbz_ui.register_button("equipment", {
     order = sbz_ui.button_order.equipment,

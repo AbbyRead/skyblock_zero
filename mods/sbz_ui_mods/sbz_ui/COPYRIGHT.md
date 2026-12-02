@@ -146,6 +146,8 @@ Uses `teleport_icon.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `sbz_xyz.png` Copyright (C) 2026 AbbyRead. CC0.
 
+`settings_icon.png` Copyright (C) 2026 AbbyRead. CC0.
+
 `sun_off.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `sun_on.png` Copyright (C) 2026 AbbyRead. CC0.

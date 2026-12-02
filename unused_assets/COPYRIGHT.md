@@ -40,6 +40,9 @@ The following assets may be found in textures/ or a subfolder thereof.
 
 `etclay.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
+`fat_crosshair.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+Was labeled `icon_settings.png` previously.
+
 `fleshy_blob.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `giga_jute_span.png` Copyright (C) 2026 AbbyRead. CC0.
@@ -47,17 +50,6 @@ The following assets may be found in textures/ or a subfolder thereof.
 `glass_orb.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `goopy_blob.png` Copyright (C) 2026 AbbyRead. CC0.
-
-`iso_core_icon.png` Copyright (C) AbbyRead. CC BY-SA 4.0. 
-Uses `the_core.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
-
-`iso_core_icon_hover.png` Copyright (C) AbbyRead. CC BY-SA 4.0. 
-Uses `the_core.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
-Uses `teleport.svg` Copyright (C) Lorc. CC BY 3.0: https://game-icons.net/1x1/lorc/teleport.html
-
-`iso_core_icon_pressed.png` Copyright (C) AbbyRead. CC BY-SA 4.0.
-Uses `the_core.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
-Uses `teleport.svg` Copyright (C) Lorc. CC BY 3.0: https://game-icons.net/1x1/lorc/teleport.html
 
 `jagged_blob.png` Copyright (C) 2026 AbbyRead. CC0.
 

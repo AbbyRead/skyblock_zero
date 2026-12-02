@@ -31,8 +31,6 @@ You should have received a copy of the GNU General Public License along with thi
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0
 - Copyright (C) 2025 Aredon. CC BY-SA 4.0
 
-`textures/icon_settings.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
-
 `textures/theme_gruvbox_*.png` simple boxy UI theme textures by TheEt1234.
 
 `textures/theme_space_*.png` simple boxy UI theme textures by TheEt1234.
