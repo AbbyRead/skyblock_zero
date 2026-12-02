@@ -9,7 +9,7 @@ local FLAGS = {
     { key = "sbz_ui_enable_craft_clear", field = "enable_craft_clear", default = true },
     { key = "sbz_ui_enable_craft_all", field = "enable_craft_all", default = true },
     { key = "sbz_ui_enable_craftguide_craft", field = "enable_craftguide_craft", default = true },
-    { key = "sbz_ui_enable_craftguide_give", field = "enable_craftguide_give", default = false },
+    { key = "sbz_ui_enable_craftguide_give", field = "enable_craftguide_give", default = true },
     { key = "sbz_ui_enable_clear_inventory", field = "enable_clear_inventory", default = true },
     { key = "sbz_ui_enable_trash_slot", field = "enable_trash_slot", default = true },
     { key = "sbz_ui_drop_equipment_on_death", field = "drop_equipment_on_death", default = false },
@@ -27,7 +27,7 @@ describe("server configuration", function()
         assert.is_true(config.enable_trash_slot)
         assert.is_true(config.enable_craft_all)
         assert.is_true(config.enable_craft_organize)
-        assert.is_false(config.enable_craftguide_give)
+        assert.is_true(config.enable_craftguide_give)
         assert.is_false(config.drop_equipment_on_death)
         assert.equal(80, config.max_item_name_length)
     end)
@@ -37,7 +37,7 @@ describe("server configuration", function()
             settings = {
                 sbz_ui_enable_trash_slot = false,
                 sbz_ui_enable_craft_all = false,
-                sbz_ui_enable_craftguide_give = true,
+                sbz_ui_enable_craftguide_give = false,
                 sbz_ui_max_item_name_length = 12,
             },
         }
@@ -45,7 +45,7 @@ describe("server configuration", function()
 
         assert.is_false(config.enable_trash_slot)
         assert.is_false(config.enable_craft_all)
-        assert.is_true(config.enable_craftguide_give)
+        assert.is_false(config.enable_craftguide_give)
         assert.equal(12, config.max_item_name_length)
     end)
 

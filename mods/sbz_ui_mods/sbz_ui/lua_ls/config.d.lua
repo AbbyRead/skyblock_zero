@@ -7,7 +7,7 @@
 ---@field enable_craft_clear boolean Show the grid clear button (`sbz_ui_enable_craft_clear`, default true)
 ---@field enable_craft_all boolean Show "Craft All" (`sbz_ui_enable_craft_all`, default true)
 ---@field enable_craftguide_craft boolean Show the craft buttons in the craft guide (`sbz_ui_enable_craftguide_craft`, default true)
----@field enable_craftguide_give boolean Show the give buttons in the craft guide (`sbz_ui_enable_craftguide_give`, default false)
+---@field enable_craftguide_give boolean Show the give buttons in the craft guide (`sbz_ui_enable_craftguide_give`, default true)
 ---@field enable_clear_inventory boolean Show the Clear Inventory button (`sbz_ui_enable_clear_inventory`, default true)
 ---@field enable_trash_slot boolean Show the trash slot (`sbz_ui_enable_trash_slot`, default true)
 ---@field drop_equipment_on_death boolean Drop worn equipment with its storage contents where the player dies (`sbz_ui_drop_equipment_on_death`, default false)

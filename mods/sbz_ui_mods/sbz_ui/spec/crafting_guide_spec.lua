@@ -654,8 +654,13 @@ describe("crafting guide: copy recipe to grid", function()
                 env.initialize()
             end
 
-            it("are hidden by default, even for a player who may give", function()
+            it("are shown by default for a player who may give", function()
                 reload({}, { privs = { give = true } })
+                assert.is_true(sbz_env.widgets.has_label(show("zz:out"), "Give me:"))
+            end)
+
+            it("are hidden with the setting off, even for a player who may give", function()
+                reload({ sbz_ui_enable_craftguide_give = false }, { privs = { give = true } })
                 assert.is_false(sbz_env.widgets.has_label(show("zz:out"), "Give me:"))
             end)
 

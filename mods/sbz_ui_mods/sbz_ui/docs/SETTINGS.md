@@ -17,7 +17,7 @@ Set these in `minetest.conf`. Unlisted defaults are as shown. The server reads t
 | `sbz_ui_enable_clear_inventory` | `true` | Show the Clear Inventory button (creative mode or `creative` privilege only) |
 | `sbz_ui_enable_craft_all` | `true` | Show "Craft All" |
 | `sbz_ui_enable_craftguide_craft` | `true` | Show the craft buttons in the crafting guide |
-| `sbz_ui_enable_craftguide_give` | `false` | Show the give buttons in the crafting guide |
+| `sbz_ui_enable_craftguide_give` | `true` | Show the give buttons in the crafting guide |
 | `sbz_ui_enable_trash_slot` | `true` | Show the trash slot in the crafting grid screen |
 | `sbz_ui_enable_home_set_go_buttons` | `false` | Show the Set Home and Go Home buttons |
 | `sbz_ui_require_creative_home_set_go` | `false` | Only show the home buttons in creative mode (no effect while `sbz_ui_enable_home_set_go_buttons` is `false`) |
