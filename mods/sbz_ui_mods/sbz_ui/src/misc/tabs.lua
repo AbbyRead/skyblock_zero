@@ -105,20 +105,10 @@ sbz_ui.register_button("waypoints", {
 
 sbz_ui.register_button("to_core", {
     order = sbz_ui.button_order.to_core,
-    texture_name = "blank.png",
     tooltip = S("Teleport to Core"),
     drawborder = false,
-    style = {
-        bgimg = "core_icon.png",
-        content_offset = 0, -- No movement when pressed
-        -- Clicking focuses the button, and the theme's :focused style would
-        -- replace bgimg, so every focus combination needs its own images
-        { sel = "$hovered", bgimg = "core_icon_hover.png" },
-        { sel = "$pressed", bgimg = "core_icon_press.png" },
-        { sel = "$focused", bgimg = "core_icon.png" },
-        { sel = "$focused+hovered", bgimg = "core_icon_hover.png" },
-        { sel = "$focused+pressed", bgimg = "core_icon_press.png" },
-    },
+    texture_name = "core_icon.png",
+    pressed_texture_name = "core_icon_pressed.png",
     on_event = function(player)
         if not player then return end
         sbz_api.send_to_core(player)
