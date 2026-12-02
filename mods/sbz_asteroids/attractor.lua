@@ -258,13 +258,18 @@ core.register_lbm({
     run_at_every_load = true,
     action = function(pos)
         local _ = sbz_api.get_or_load_node(pos)
-        local objects = core.get_objects_inside_radius(pos, 0.5)
 
-        if #objects == 1 then return end
-
-        for _, obj in ipairs(objects) do
+        ---@type ObjectRef[]
+        local existing = {}
+        for _, obj in ipairs(core.get_objects_inside_radius(pos, 0.5)) do
             local entity = obj:get_luaentity()
-            if entity and entity.name == ENTITY then obj:remove() end
+            if entity and entity.name == ENTITY then existing[#existing + 1] = obj end
+        end
+
+        if #existing == 1 then return end
+
+        for _, obj in ipairs(existing) do
+            obj:remove()
         end
 
         core.add_entity(pos, ENTITY)
