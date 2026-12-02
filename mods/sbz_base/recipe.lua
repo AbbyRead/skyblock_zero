@@ -51,7 +51,9 @@ end
 local function non_empty_stacks(output)
     local list = type(output) == "table" and output or { output }
     local stacks = {}
-    for _, entry in ipairs(list --[=[@as (string|ItemStack)[]]=]) do
+    for _, entry in
+        ipairs(list --[=[@as (string|ItemStack)[]]=])
+    do
         local stack = ItemStack(entry)
         if not stack:is_empty() then stacks[#stacks + 1] = stack end
     end
@@ -110,35 +112,80 @@ function sbz_api.recipe.register_craft(def)
     end)
 end
 
--- Back-crafting called "recycle" here because it may need to be lossy, depending on the initial recipe
----@param item_name string Item with `recycle_into` (and optionally `recycle_type`) set.
-function sbz_api.register_recycle_recipe(item_name)
-    local item = ItemStack(item_name)
-    local def = item:get_definition()
-    if def == nil then
-        core.log(
-            "warning",
-            "sbz_api.register_recycle_recipe could not get a definition from ItemStack(" .. item_name .. ")."
-        )
-        return
+-- Back-crafting called "recycle" here because it may need to be lossy,
+-- depending on the initial recipe.
+---@class sbz_api.RecycleRecipeDef
+---@field recycle_into string
+---@field recycle_type string|string[]|nil
+
+---@param item_names string|string[] Item name or list of item names.
+---@param recycle_defs sbz_api.RecycleRecipeDef|sbz_api.RecycleRecipeDef[]|nil Optional custom recycle definitions.
+function sbz_api.register_recycle_recipe(item_names, recycle_defs)
+    local function register_one(item_name)
+        if type(item_name) ~= "string" then
+            core.log("warning", "Invalid item name passed to sbz_api.register_recycle_recipe.")
+            return
+        end
+
+        local item = ItemStack(item_name)
+        local def = item:get_definition()
+
+        if def == nil then
+            core.log(
+                "warning",
+                "sbz_api.register_recycle_recipe could not get a definition from ItemStack(" .. item_name .. ")."
+            )
+            return
+        end
+
+        -- Fall back to the item's registered definition.
+        local recipes = recycle_defs
+        if recipes == nil then
+            recipes = {
+                recycle_into = def.recycle_into,
+                recycle_type = def.recycle_type,
+            }
+        end
+
+        -- Allow a single definition or a list of definitions.
+        if recipes.recycle_into then recipes = { recipes } end
+
+        for _, recipe_def in ipairs(recipes) do
+            local output = recipe_def.recycle_into
+
+            if not output or output == "" then
+                core.log("error", "Invalid recycle recipe for " .. item_name .. ": missing recycle_into.")
+            else
+                local recycle_types = recipe_def.recycle_type or "normal"
+                if type(recycle_types) == "string" then recycle_types = { recycle_types } end
+
+                for _, recycle_type in ipairs(recycle_types) do
+                    if recycle_type == "normal" or recycle_type == "regular" then
+                        core.register_craft({
+                            output = output,
+                            type = "shapeless",
+                            recipe = { def.name },
+                        })
+                    else
+                        sbz_api.recipe.register_craft({
+                            type = recycle_type,
+                            output = output,
+                            items = { def.name },
+                        })
+                    end
+                end
+            end
+        end
     end
-    if def.recycle_into ~= nil and def.recycle_into ~= "" then
-        if not def.recycle_type or def.recycle_type == "normal" or def.recycle_type == "regular" then
-            core.register_craft({
-                output = def.recycle_into,
-                type = "shapeless",
-                recipe = { def.name },
-            })
-        else
-            sbz_api.recipe.register_craft({
-                type = def.recycle_type,
-                output = def.recycle_into,
-                items = { def.name },
-            })
+
+    if type(item_names) == "string" then
+        register_one(item_names)
+    elseif type(item_names) == "table" then
+        for _, item_name in ipairs(item_names) do
+            register_one(item_name)
         end
     else
-        core.log("error", "Invalid attempt to register back-crafting recipe: " .. item_name)
-        core.log("action", dump(def))
+        core.log("warning", "sbz_api.register_recycle_recipe expects an item name or a table of item names.")
     end
 end
 
