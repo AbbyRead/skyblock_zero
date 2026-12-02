@@ -148,7 +148,7 @@ end
 -------------------------------------------------------------------------------
 
 -- "To Crafting Grid" button
-sbz_ui.register_button("crafting_grid", {
+sbz_ui.register_button("craft", {
     order = sbz_ui.button_order.crafting_grid,
     texture_name = "ui_craft_icon.png",
     tooltip = S("Crafting Grid"),
