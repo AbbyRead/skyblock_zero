@@ -88,7 +88,7 @@ end
 
 local function get_smelter_controller_formspec(pos)
     local meta = core.get_meta(pos)
-    if meta:get_string("power_port") == "" then
+    if not sbz_api.multiblocks.get_link(pos, meta, "power_port") then
         local fs = [[
 formspec_version[7]
 size[8,6]
@@ -123,7 +123,7 @@ end
 
 local function get_reactor_controller_formspec(pos)
     local meta = core.get_meta(pos)
-    if meta:get_string("power_port") == "" then
+    if not sbz_api.multiblocks.get_link(pos, meta, "power_port") then
         local fs = [[
 formspec_version[7]
 size[8,6]
@@ -144,7 +144,7 @@ label[0.5,2.5;It needs 1 power port, 1 fluid input and a core in the center.]
     end
 
     local salt_count = 0
-    local fluid_input = vector.from_string(meta:get_string("fluid_input"))
+    local fluid_input = sbz_api.multiblocks.get_link(pos, meta, "fluid_input")
     if fluid_input then
         local lqinv = core.deserialize(core.get_meta(fluid_input):get_string("liquid_inv"))
         if lqinv and lqinv[1] then salt_count = lqinv[1].count or 0 end
@@ -290,7 +290,7 @@ core.register_node(
         end,
         on_receive_fields = function(pos, _, fields, sender)
             local meta = core.get_meta(pos)
-            if meta:get_string("power_port") ~= "" then return end
+            if sbz_api.multiblocks.get_link(pos, meta, "power_port") then return end
 
             if fields.show_ghosts then
                 local default_expiration = 8
@@ -320,8 +320,8 @@ core.register_node(
                         sbz_api.multiblocks.break_multiblock(pos, schem)
                     else
                         meta:set_string("errmsg", "")
-                        meta:set_string("power_port", vector.to_string(result.power_port))
-                        meta:set_string("fluid_output", vector.to_string(fluid_output))
+                        sbz_api.multiblocks.set_link(pos, meta, "power_port", result.power_port)
+                        sbz_api.multiblocks.set_link(pos, meta, "fluid_output", fluid_output)
                         meta:set_string("infotext", S("Fissile salt smelter ready."))
                     end
                 end
@@ -330,7 +330,7 @@ core.register_node(
             meta:set_string("formspec", get_smelter_controller_formspec(pos))
         end,
         power_port_action = function(pos, meta)
-            local fluid_output = vector.from_string(meta:get_string("fluid_output"))
+            local fluid_output = sbz_api.multiblocks.get_link(pos, meta, "fluid_output")
             if not fluid_output then
                 meta:set_string("infotext", S("Not linked to a fluid output port."))
                 return false
@@ -392,8 +392,8 @@ core.register_node(
             return true
         end,
         on_multiblock_break = function(pos, meta)
-            meta:set_string("power_port", "")
-            meta:set_string("fluid_output", "")
+            sbz_api.multiblocks.set_link(pos, meta, "power_port", nil)
+            sbz_api.multiblocks.set_link(pos, meta, "fluid_output", nil)
             meta:set_string("formspec", get_smelter_controller_formspec(pos))
         end,
         get_schematic = make_smelter_schem,
@@ -448,7 +448,7 @@ sbz_api.register_machine(
         },
         light_source = 7,
         action = function(pos, node, meta, supply, demand)
-            local controller_pos = vector.from_string(meta:get_string("controller_pos"))
+            local controller_pos = sbz_api.multiblocks.get_controller(pos, meta)
             local controller_node
             if controller_pos then controller_node = sbz_api.get_node_force(controller_pos) end
             if controller_pos and controller_node and (controller_node or {}).name == SMELTER_CONTROLLER then
@@ -507,7 +507,7 @@ core.register_node(
             can_insert = function(pos, node, stack, direction)
                 if not SMELTER_INPUT_NAMES[stack:get_name()] then return false end
                 local meta = core.get_meta(pos)
-                local controller_pos = vector.from_string(meta:get_string("controller_pos"))
+                local controller_pos = sbz_api.multiblocks.get_controller(pos, meta)
                 if not controller_pos then return false end
                 local inv = core.get_meta(controller_pos):get_inventory()
                 for i = 1, 3 do
@@ -521,7 +521,7 @@ core.register_node(
             insert_object = function(pos, node, stack, direction)
                 if not SMELTER_INPUT_NAMES[stack:get_name()] then return stack end
                 local meta = core.get_meta(pos)
-                local controller_pos = vector.from_string(meta:get_string("controller_pos"))
+                local controller_pos = sbz_api.multiblocks.get_controller(pos, meta)
                 if not controller_pos then return stack end
                 local inv = core.get_meta(controller_pos):get_inventory()
                 for i = 1, 3 do
@@ -622,7 +622,7 @@ core.register_node(
         end,
         on_receive_fields = function(pos, _, fields, sender)
             local meta = core.get_meta(pos)
-            if meta:get_string("power_port") ~= "" then return end
+            if sbz_api.multiblocks.get_link(pos, meta, "power_port") then return end
 
             if fields.show_ghosts then
                 local default_expiration = 8
@@ -652,8 +652,8 @@ core.register_node(
                         sbz_api.multiblocks.break_multiblock(pos, schem)
                     else
                         meta:set_string("errmsg", "")
-                        meta:set_string("power_port", vector.to_string(result.power_port))
-                        meta:set_string("fluid_input", vector.to_string(fluid_input))
+                        sbz_api.multiblocks.set_link(pos, meta, "power_port", result.power_port)
+                        sbz_api.multiblocks.set_link(pos, meta, "fluid_input", fluid_input)
                         meta:set_string("infotext", S("Fissile salt reactor ready."))
                     end
                 end
@@ -662,7 +662,7 @@ core.register_node(
             meta:set_string("formspec", get_reactor_controller_formspec(pos))
         end,
         generate_power = function(pos, meta)
-            local fluid_input = vector.from_string(meta:get_string("fluid_input"))
+            local fluid_input = sbz_api.multiblocks.get_link(pos, meta, "fluid_input")
             if not fluid_input then
                 set_reactor_core_active(pos, false)
                 meta:set_string("infotext", S("Not linked to a fluid input port."))
@@ -704,8 +704,8 @@ core.register_node(
         end,
         on_multiblock_break = function(pos, meta)
             set_reactor_core_active(pos, false)
-            meta:set_string("power_port", "")
-            meta:set_string("fluid_input", "")
+            sbz_api.multiblocks.set_link(pos, meta, "power_port", nil)
+            sbz_api.multiblocks.set_link(pos, meta, "fluid_input", nil)
             meta:set_string("formspec", get_reactor_controller_formspec(pos))
         end,
         get_schematic = make_reactor_schem,
@@ -784,11 +784,11 @@ core.register_abm({
     chance = 1,
     action = function(pos, node)
         local meta = core.get_meta(pos)
-        local controller_pos = vector.from_string(meta:get_string("controller_pos"))
+        local controller_pos = sbz_api.multiblocks.get_controller(pos, meta)
         local is_running = false
         if controller_pos and core.get_node(controller_pos).name == REACTOR_CONTROLLER then
             local controller_meta = core.get_meta(controller_pos)
-            local power_port = vector.from_string(controller_meta:get_string("power_port"))
+            local power_port = sbz_api.multiblocks.get_link(controller_pos, controller_meta, "power_port")
             local forced_off = power_port and core.get_meta(power_port):get_int("force_off") == 1
             local last_active = controller_meta:get_int("last_active")
             is_running = not forced_off and last_active > 0 and (os.time() - last_active) <= 15
@@ -854,7 +854,7 @@ core.register_node(
             end
             meta:set_string("formspec", sbz_api.liquid_storage_fs(slot.count, lqinv.max_count_in_each_stack))
 
-            local controller_pos = vector.from_string(meta:get_string("controller_pos"))
+            local controller_pos = sbz_api.multiblocks.get_controller(pos, meta)
             if controller_pos then refresh_reactor_formspec(controller_pos) end
         end,
         after_dig_node = sbz_api.multiblocks.after_dig,
@@ -891,7 +891,7 @@ sbz_api.register_generator(
             meta:set_int("power_generated", 0)
         end,
         action = function(pos, node, meta, supply, demand)
-            local controller_pos = vector.from_string(meta:get_string("controller_pos"))
+            local controller_pos = sbz_api.multiblocks.get_controller(pos, meta)
             local controller_node
             if controller_pos then controller_node = sbz_api.get_node_force(controller_pos) end
             if controller_pos and controller_node and (controller_node or {}).name == REACTOR_CONTROLLER then

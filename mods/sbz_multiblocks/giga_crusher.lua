@@ -9,7 +9,7 @@ local cached_schems = {}
 
 local function get_crusher_controller_formspec(pos)
     local meta = core.get_meta(pos)
-    local is_multiblock = vector.from_string(meta:get_string("power_port"))
+    local is_multiblock = sbz_api.multiblocks.get_link(pos, meta, "power_port")
     if not is_multiblock then
         local fs = string.format(
             [[
@@ -149,7 +149,7 @@ core.register_node(
         end,
         on_receive_fields = function(pos, _, fields, sender)
             local meta = core.get_meta(pos)
-            local is_multiblock = vector.from_string(meta:get_string("power_port")) ~= nil
+            local is_multiblock = sbz_api.multiblocks.get_link(pos, meta, "power_port") ~= nil
             if not is_multiblock then
                 if fields.num_of_motor_rows then
                     local scrollbar_event = core.explode_scrollbar_event(fields.num_of_motor_rows)
@@ -181,9 +181,9 @@ core.register_node(
                         meta:set_string("errmsg", result.errmsg)
                     else
                         meta:set_string("errmsg", "")
-                        meta:set_string("power_port", vector.to_string(result.power_port))
+                        sbz_api.multiblocks.set_link(pos, meta, "power_port", result.power_port)
                         if result.item_output then
-                            meta:set_string("item_output", vector.to_string(result.item_output))
+                            sbz_api.multiblocks.set_link(pos, meta, "item_output", result.item_output)
                         end
                     end
                 end
@@ -230,10 +230,10 @@ core.register_node(
             end
 
             -- dump to item output
-            local item_output = vector.from_string(meta:get_string("item_output"))
+            local item_output = sbz_api.multiblocks.get_link(pos, meta, "item_output")
             if item_output then
                 local node = sbz_api.get_node_force(item_output)
-                if node then
+                if node and core.get_item_group(node.name, "multiblock_item_output") > 0 then
                     local list = inventory:get_list("output")
                     for _, stack in pairs(list) do
                         local dir = -core.facedir_to_dir(node.param2)
@@ -253,8 +253,8 @@ core.register_node(
             return stack:get_count()
         end,
         on_multiblock_break = function(pos, meta)
-            meta:set_string("power_port", "") -- this makes it aware that it should be off
-            meta:set_string("item_output", "")
+            sbz_api.multiblocks.set_link(pos, meta, "power_port", nil) -- this makes it aware that it should be off
+            sbz_api.multiblocks.set_link(pos, meta, "item_output", nil)
             meta:set_string("formspec", get_crusher_controller_formspec(pos))
         end,
         get_schematic = make_schem,
@@ -336,7 +336,7 @@ sbz_api.register_machine(
         },
         light_source = 3,
         action = function(pos, node, meta, supply, demand, dir)
-            local controller_pos = vector.from_string(meta:get_string("controller_pos"))
+            local controller_pos = sbz_api.multiblocks.get_controller(pos, meta)
             local controller_node
             if controller_pos then controller_node = sbz_api.get_node_force(controller_pos) end
             if
@@ -414,7 +414,7 @@ core.register_node(
             connect_sides = { front = 1 },
             can_insert = function(pos, node, stack, direction)
                 local meta = core.get_meta(pos)
-                local controller_pos = vector.from_string(meta:get_string("controller_pos"))
+                local controller_pos = sbz_api.multiblocks.get_controller(pos, meta)
                 if not controller_pos then
                     return false
                 else
@@ -431,7 +431,7 @@ core.register_node(
             insert_object = function(pos, node, stack, direction)
                 -- returns leftover
                 local meta = core.get_meta(pos)
-                local controller_pos = vector.from_string(meta:get_string("controller_pos"))
+                local controller_pos = sbz_api.multiblocks.get_controller(pos, meta)
                 if not controller_pos then
                     return stack
                 else

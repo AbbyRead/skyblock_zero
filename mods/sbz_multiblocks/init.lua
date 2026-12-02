@@ -52,6 +52,79 @@ function multiblocks.rotate_schematic(schem, dir)
     return schem
 end
 
+-- Links between the nodes of a multiblock are stored as offsets from the node
+-- holding them (<key>_offset), not as positions, so a multiblock moved together
+-- with its meta (camps) keeps working. Links saved as positions (<key>) are
+-- converted when first read, if they still point at the right kind of node.
+local link_groups = {
+    controller_pos = "multiblock_controller",
+    controller_positions = "multiblock_controller",
+    power_port = "multiblock_power_port",
+    item_output = "multiblock_item_output",
+    fluid_input = "fluid_pipe_stores",
+    fluid_output = "fluid_pipe_stores",
+}
+
+-- meta can be a NodeMetaRef or the table from after_dig_node
+local function meta_get(meta, key)
+    if type(meta) == "table" then return (meta.fields or {})[key] or "" end
+    return meta:get_string(key)
+end
+
+local function is_group(target, group)
+    local node = sbz_api.get_node_force(target)
+    return node ~= nil and core.get_item_group(node.name, group) > 0
+end
+
+function multiblocks.set_link(pos, meta, key, target)
+    meta:set_string(key, "")
+    meta:set_string(key .. "_offset", target and vector.to_string(vector.subtract(target, pos)) or "")
+end
+
+function multiblocks.get_link(pos, meta, key)
+    local offset = vector.from_string(meta_get(meta, key .. "_offset"))
+    if offset then return vector.add(pos, offset) end
+    local target = vector.from_string(meta_get(meta, key))
+    if not target then return end
+    if not is_group(target, link_groups[key]) then target = nil end
+    if type(meta) ~= "table" then multiblocks.set_link(pos, meta, key, target) end
+    return target
+end
+
+-- controllers sharing a wallsharing node
+function multiblocks.set_links(pos, meta, key, targets)
+    local offsets = {}
+    for _, target in ipairs(targets) do
+        offsets[#offsets + 1] = vector.subtract(target, pos)
+    end
+    meta:set_string(key, "")
+    meta:set_string(key .. "_offset", core.serialize(offsets))
+end
+
+function multiblocks.get_links(pos, meta, key)
+    local offsets = core.deserialize(meta_get(meta, key .. "_offset"))
+    local targets = {}
+    if offsets then
+        for _, offset in ipairs(offsets) do
+            targets[#targets + 1] = vector.add(pos, offset)
+        end
+        return targets
+    end
+    local legacy = core.deserialize(meta_get(meta, key))
+    if not legacy then return targets end
+    for _, target in ipairs(legacy) do
+        if is_group(target, link_groups[key]) then targets[#targets + 1] = vector.new(target) end
+    end
+    if type(meta) ~= "table" then multiblocks.set_links(pos, meta, key, targets) end
+    return targets
+end
+
+-- the controller a part belongs to, if it is still there
+function multiblocks.get_controller(pos, meta)
+    local target = multiblocks.get_link(pos, meta, "controller_pos")
+    if target and is_group(target, "multiblock_controller") then return target end
+end
+
 local uh = core.get_position_from_hash
 local h = core.hash_node_position
 function multiblocks.form_multiblock(pos, schem)
@@ -119,8 +192,8 @@ function multiblocks.form_multiblock(pos, schem)
         -- if it can't wallshare check if its occupied
         if core.get_item_group(node.name, "wallsharing") ~= 1 then
             local meta = core.get_meta(ipos)
-            local controller_pos = vector.from_string(meta:get_string("controller_pos"))
-            if controller_pos and core.hash_node_position(controller_pos) ~= core.hash_node_position(ipos) then
+            local controller_pos = multiblocks.get_controller(ipos, meta)
+            if controller_pos and core.hash_node_position(controller_pos) ~= core.hash_node_position(pos) then
                 return {
                     success = false,
                     errmsg = S("Cannot wallshare with ")
@@ -154,12 +227,15 @@ function multiblocks.form_multiblock(pos, schem)
         local node = sbz_api.get_node_force(ipos) or {}
         local meta = core.get_meta(ipos)
         if core.get_item_group(node.name, "wallsharing") == 1 then
-            local controller_positions = core.deserialize(meta:get_string("controller_positions")) --[[@as vector[]?]]
-                or {}
-            controller_positions[#controller_positions + 1] = pos
-            meta:set_string("controller_positions", core.serialize(controller_positions))
+            local controller_positions = multiblocks.get_links(ipos, meta, "controller_positions")
+            local linked = false
+            for _, v in ipairs(controller_positions) do
+                if h(v) == h(pos) then linked = true end
+            end
+            if not linked then controller_positions[#controller_positions + 1] = pos end
+            multiblocks.set_links(ipos, meta, "controller_positions", controller_positions)
         else
-            meta:set_string("controller_pos", vector.to_string(pos))
+            multiblocks.set_link(ipos, meta, "controller_pos", pos)
         end
     end
     return returns
@@ -171,15 +247,16 @@ function multiblocks.break_multiblock(pos, schem)
         local node = sbz_api.get_node_force(ipos) or {}
         local meta = core.get_meta(ipos)
         if core.get_item_group(node.name, "wallsharing") == 1 then
-            local controller_positions = core.deserialize(meta:get_string("controller_positions")) --[[@as vector[]?]]
-                or {}
-            for k, v in ipairs(controller_positions) do
-                if h(v) == h(pos) then table.remove(controller_positions, k) end
+            local controller_positions = multiblocks.get_links(ipos, meta, "controller_positions")
+            for k = #controller_positions, 1, -1 do
+                if h(controller_positions[k]) == h(pos) then table.remove(controller_positions, k) end
             end
-            meta:set_string("controller_positions", core.serialize(controller_positions))
+            multiblocks.set_links(ipos, meta, "controller_positions", controller_positions)
         else
-            local controller_pos = vector.from_string(meta:get_string("controller_pos"))
-            if controller_pos and vector.equals(controller_pos, pos) then meta:set_string("controller_pos", "") end
+            local controller_pos = multiblocks.get_link(ipos, meta, "controller_pos")
+            if controller_pos and vector.equals(controller_pos, pos) then
+                multiblocks.set_link(ipos, meta, "controller_pos", nil)
+            end
         end
         -- if core.get_item_group(node.name, "multiblock_controller") == 1 then
         --     core.registered_nodes[node.name].on_multiblock_break(pos, meta)
@@ -188,9 +265,9 @@ function multiblocks.break_multiblock(pos, schem)
 end
 
 function multiblocks.after_dig(pos, oldnode, oldmeta, digger)
-    local controller_positions = core.deserialize(oldmeta.fields.controller_positions or "") --[[@as vector[]?]]
-    local controller_pos = vector.from_string(oldmeta.fields.controller_pos or "")
-    if controller_positions then
+    local controller_positions = multiblocks.get_links(pos, oldmeta, "controller_positions")
+    local controller_pos = multiblocks.get_link(pos, oldmeta, "controller_pos")
+    if #controller_positions > 0 then
         for _, cpos in pairs(controller_positions) do
             local cnode = sbz_api.get_node_force(cpos)
 
@@ -222,11 +299,10 @@ function multiblocks.after_dig_controller(name)
     end
 end
 
-local _ = nil
-function multiblocks.before_movenode(from_pos, to_pos)
-    local meta = core.get_meta(from_pos)
-    multiblocks.after_dig(_, _, meta:to_table(), _)
-end
+-- Links are stored as offsets, so a multiblock moved together with its meta
+-- (camps) keeps working. Breaking it here would wipe the links on every part,
+-- so a move deliberately leaves them alone.
+function multiblocks.before_movenode(from_pos, to_pos) end
 
 local mp = core.get_modpath(core.get_current_modname())
 
