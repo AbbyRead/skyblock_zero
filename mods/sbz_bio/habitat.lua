@@ -175,10 +175,10 @@ mesecon.register_on_mvps_move(function(moved_nodes)
             old_node.root.changes[#old_node.root.changes + 1] = moved_node.oldpos
         end
         if habitat_roots[holdpos] then sbz_api.assemble_habitat_tree(moved_node.oldpos, true) end
-        local new_node = habitat_nodes[hash(moved_node.newpos)]
+        local new_node = habitat_nodes[hash(moved_node.pos)]
         if new_node and not new_node.changed then
             new_node.changed = true
-            new_node.root.changes[#old_node.root.changes + 1] = moved_node.newpos
+            new_node.root.changes[#old_node.root.changes + 1] = moved_node.pos
         end
     end
 end)
