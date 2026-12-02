@@ -12,7 +12,7 @@ core.register_node(
             core.sound_play("step", { pos = pos, gain = 1.0 })
         end,
         recycle_into = "sbz_resources:matter_dust 8",
-        recycle_type = "crushing",
+        recycle_type = { "normal", "crushing" },
     })
 )
 
@@ -86,7 +86,7 @@ core.register_node(
         end,
         recycle_into = "sbz_resources:matter_dust 2",
         -- 2 blobs = 8 platforms; 1/4 blobs per platform; 1 blob = 8 dust; 8 dust / 4 = 2
-        recycle_type = "crushing", -- to match the blob's crushing requirement
+        recycle_type = { "normal", "crushing" },
     })
 )
 
@@ -129,7 +129,7 @@ core.register_node(
             core.sound_play("invertedstep", { pos = pos, gain = 1.0 })
         end,
         recycle_into = "sbz_resources:antimatter_dust 8",
-        recycle_type = "crushing",
+        recycle_type = { "normal", "crushing" },
     })
 )
 
@@ -187,7 +187,7 @@ core.register_node(
         end,
         recycle_into = "sbz_resources:antimatter_dust 2",
         -- 2 blobs = 8 platforms; 1/4 blobs per platform; 1 blob = 8 dust; 8 dust / 4 = 2
-        recycle_type = "crushing", -- to match the blob's crushing requirement
+        recycle_type = { "normal", "crushing" },
     })
 )
 

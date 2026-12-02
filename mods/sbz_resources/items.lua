@@ -5,7 +5,7 @@ core.register_craftitem("sbz_resources:matter_plate", {
     inventory_image = "matter_plate.png",
     stack_max = 256,
     recycle_into = "sbz_resources:matter_dust 2", -- 8 dust / 4 plates
-    recycle_type = "crushing",
+    recycle_type = { "normal", "crushing" },
 })
 
 do -- Matter Plate recipe scope
@@ -26,16 +26,18 @@ core.register_craftitem("sbz_resources:antimatter_plate", {
     inventory_image = "antimatter_plate.png",
     stack_max = 256,
     recycle_into = "sbz_resources:antimatter_dust 2", -- 8 dust / 4 plates
-    recycle_type = "crushing",
+    recycle_type = { "normal", "crushing" }
 })
 
 do -- Antimatter Plate recipe scope
     local Antimatter_Plate = "sbz_resources:antimatter_plate"
     local AB = "sbz_resources:antimatter_blob"
     core.register_craft({
-        type = "shapeless",
-        output = Antimatter_Plate .. " 4",
-        recipe = { AB },
+        output = Antimatter_Plate .. " 16",
+        recipe = {
+            { AB, AB },
+            { AB, AB },
+        }
     })
     sbz_api.register_recycle_recipe(Antimatter_Plate)
 end
@@ -274,12 +276,12 @@ core.register_craftitem("sbz_resources:reinforcement_paste", {
 
 do -- Reinforcement Paste recipe scope
     local Reinforcement_Paste = "sbz_resources:reinforcement_paste"
-    local CDO = "sbz_resources:crushed_dwarf_orb"
+    local CO = "sbz_resources:crushed_dwarf_orb"
     local SD = "sbz_resources:strange_dust"
 
     core.register_craft({
         output = Reinforcement_Paste,
         type = "shapeless",
-        recipe = { CDO, SD },
+        recipe = { CO, SD },
     })
 end
