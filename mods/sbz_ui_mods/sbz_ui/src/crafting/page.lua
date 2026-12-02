@@ -154,7 +154,7 @@ sbz_ui.register_button("crafting_grid", {
     tooltip = S("Crafting Grid"),
 })
 
-sbz_ui.register_page("craft", {
+sbz_ui.register_page("crafting_grid", {
     build = function(player, _, style)
         -- Slots that only some players get
         local trash_slot = sbz_ui.can_use_trash(player) and sbz_ui.trash_slot(player) or nil

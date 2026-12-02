@@ -7,7 +7,7 @@ sbz_ui.pages = {}
 ---Tab buttons in display order (ascending `order`; equal orders keep registration order)
 ---@type ButtonDef[]
 sbz_ui.buttons = {}
-sbz_ui.default = "craft"
+sbz_ui.default = "crafting_grid"
 
 ---Sort key of the built-in tab buttons. The gaps leave room for other mods' buttons, and
 ---`default` is the key of a button registered without `order`.
