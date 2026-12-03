@@ -48,8 +48,11 @@ end
 
 ---@param param2 integer
 ---@return vector Direction the maker faces.
-local function get_facing(param2)
-    return -core.wallmounted_to_dir(param2)
+local function get_facing(param2, pos)
+    if param2 == nil and pos then
+        param2 = core.get_node(pos).param2
+    end
+    return -core.wallmounted_to_dir(param2 or 0)
 end
 
 ---@param meta MetaDataRef
@@ -174,7 +177,7 @@ end
 ---@param meta MetaDataRef
 ---@param param2 integer
 local function cancel_asteroid(pos, meta, param2)
-    local dir = get_facing(param2)
+    local dir = get_facing(param2, pos)
     local center_pos = pos + dir * 4
 
     for item, count in pairs(get_counts(meta)) do
@@ -286,7 +289,7 @@ sbz_api.register_stateful_machine("sbz_asteroids:asteroid_maker", {
 
     on_rotate = function(pos, node, _, _, new_param2)
         if node.param2 ~= new_param2 and core.get_meta(pos):get_string("type") ~= "" then
-            remove_emerging_asteroid(pos, pos + get_facing(node.param2) * 4, 1)
+            remove_emerging_asteroid(pos, pos + get_facing(node.param2, pos) * 4, 1)
         end
 
         node.param2 = new_param2
@@ -323,7 +326,7 @@ sbz_api.register_stateful_machine("sbz_asteroids:asteroid_maker", {
             return 0
         end
 
-        local dir = get_facing(node.param2)
+        local dir = get_facing(node.param2, pos)
 
         if not has_space(pos, dir) then
             meta:set_string("infotext", S("Can't summon/feed asteroid, it needs some space."))
