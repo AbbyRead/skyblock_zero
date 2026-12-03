@@ -35,10 +35,10 @@ core.register_entity(node_visuals.DISPLAY_ENTITY, {
     on_activate = function(self, staticdata)
         self.object:set_armor_groups({ immortal = 1 })
         local data = core.deserialize(staticdata) --[[@as node_visuals.StaticData?]]
-        if not data then return end
+        if not data or not data.parent_pos or not data.rotation then return end
 
         self.parent_pos = data.parent_pos
-        self.object:set_rotation(data.rotation)
+        if data.rotation then self.object:set_rotation(data.rotation) end
         if data.item_name then self:set_item(data.item_name, data.size or { x = 0.5, y = 0.5 }) end
     end,
 
