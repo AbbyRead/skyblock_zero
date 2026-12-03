@@ -38,7 +38,7 @@ core.register_entity(node_visuals.DISPLAY_ENTITY, {
         if not data or not data.parent_pos or not data.rotation then return end
 
         self.parent_pos = data.parent_pos
-        if data.rotation then self.object:set_rotation(data.rotation) end
+        if type(data.rotation) == "table" and data.rotation.x and data.rotation.y and data.rotation.z then self.object:set_rotation(data.rotation) end
         if data.item_name then self:set_item(data.item_name, data.size or { x = 0.5, y = 0.5 }) end
     end,
 
