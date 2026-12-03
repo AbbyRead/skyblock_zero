@@ -2,6 +2,8 @@
 
 Styles change how elements look: their colors, images, fonts, and so on. A style is a set of properties such as `bgcolor = "red"`, and which properties exist depends on the type of element. All of them are listed in the [property reference](#property-reference) below.
 
+Flow does not draw anything itself. It writes Luanti `style[]` and `style_type[]` elements into the formspec, in front of the element they belong to, and Luanti applies them to the elements that come after them. Styles do not cascade: a style on a container does not reach its children. For the details, see the [Styling Reference](styling-reference.md).
+
 You can style a single element with the `style` field (the [inline syntax](#inline-syntax)), or style many elements at once with the [`gui.Style`](functional-elements.md#guistyle) and [`gui.StyleType`](functional-elements.md#guistyletype) elements (see [Separate Style Elements](#separate-style-elements)).
 
 Which one to use:
@@ -38,7 +40,9 @@ gui.Button {
 
 ![Screenshot](images/sbz/078_styling_inline-syntax.png)
 
-Properties directly inside `style` always apply. A `sel` entry only applies in the listed [states](#states), and `$` stands for the element itself (so `"$hovered+pressed"` is `"button:hovered+pressed"` for an unnamed button). Separate states with a comma to match *any* of them, or join them with `+` to require *all* of them. Every comma-separated entry needs its own `$`, or it is skipped with a logged warning.
+Properties directly inside `style` always apply. Each entry in the list part of the table is a *substyle*: it has a `sel` and its own properties, which only apply in the listed [states](#states). You can mix properties and any number of substyles in one table, and every substyle needs a `sel`.
+
+`$` in `sel` stands for the element itself, so `"$hovered+pressed"` becomes `"button:hovered+pressed"` for an unnamed button. Separate entries with a comma to match *any* of them, or join states with `+` (no spaces) to require *all* of them. Every comma-separated entry needs its own `$`, or it is skipped with a logged warning. See [Named and Unnamed Elements](#named-and-unnamed-elements) for how the selector is built.
 
 If you need to style multiple elements, you can reuse the `style` table:
 
@@ -57,7 +61,7 @@ end)
 ![Screenshot](images/sbz/079_styling_inline-syntax-2.png)
 
 !!! warning "Styling an unnamed element can undo other styles"
-    Luanti can only style unnamed elements by their type, so flow applies the style to every element of that type and then resets those properties to their defaults straight after the element. This also undoes any earlier `gui.StyleType` for the same properties, for every element of that type that comes after. Give the element a `name` to avoid this.
+    Luanti can only style unnamed elements by their type, so flow applies the style to every element of that type and then resets those properties to their defaults straight after the element. This also undoes any earlier `gui.StyleType` for the same properties, for every element of that type that comes after. Give the element a `name` to avoid this (an element with `on_event` and no `name` already counts as named, see [Named and Unnamed Elements](#named-and-unnamed-elements)).
 
 In this form, button A is blue because of the `gui.StyleType`, button B is red, and button C is not blue: the style on B reset `bgcolor` for every button after it. Button D has a `name`, so its style is applied to it alone and nothing is reset:
 
@@ -135,15 +139,33 @@ end)
 
 ![Screenshot](images/sbz/082_styling_selectors-and-states.png)
 
+### Named and Unnamed Elements
+
+How flow builds the selector depends on whether the element has a `name`:
+
+| Element | Written as | Resets afterwards? |
+| --- | --- | --- |
+| Has a `name`, such as `"play"` | `style[play;...]`, and `sel = "$hovered"` gives `play:hovered` | No |
+| No `name` | `style_type[button;...]`, and `sel = "$hovered"` gives `button:hovered` | Yes |
+
+The same rules apply to `gui.Style` (names) and `gui.StyleType` (types) when you write them yourself. Some things to know:
+
+- An element with `on_event` and no `name` is given an automatic name, so it counts as named.
+- Luanti looks up some elements by something other than their `name`, so a named style never reaches them: `gui.Label`, `gui.Vertlabel`, `gui.Box`, `gui.List`, and `gui.ItemImage` (no name at all) and `gui.Image` (the texture name). Leave `name` off these when using the inline `style`, or use `gui.StyleType`.
+- A style on a container such as `gui.VBox` does nothing. Style the children.
+- A [stretched label](functional-elements.md#guilabel) (`expand` or `align_h` of `"fill"` or `"center"`) is drawn as an `image_button`, and its style is applied to that button instead, so `gui.StyleType { selectors = { "label" } }` does not affect it.
+
 ### States
 
-Every element has the `default` state, which is the same as not giving any state. Buttons (`gui.Button`, `gui.ButtonExit`, `gui.ImageButton`, `gui.ItemImageButton`) also have these states:
+Every element has the `default` state, which is the same as not giving any state. Only buttons (`gui.Button`, `gui.ButtonExit`, `gui.ButtonURL`, `gui.ButtonUrlExit`, `gui.ImageButton`, `gui.ImageButtonExit`, `gui.ItemImageButton`) also have these states. A state on any other element is accepted and never used:
 
 | State     | Active when                                |
 | --------- | ------------------------------------------ |
 | `focused` | The button has keyboard focus              |
 | `hovered` | The mouse is over the button               |
 | `pressed` | The button is being pressed                |
+
+These are the only states Luanti knows. Others such as `disabled` are skipped, and so is a state written with spaces (`"$hovered + pressed"`).
 
 ### Element Types
 
@@ -154,16 +176,18 @@ These are the types that can be styled. A type that "inherits" from another also
 | `animated_image`    | `gui.AnimatedImage`    | `image`       |
 | `box`               | `gui.Box`              |               |
 | `button`            | `gui.Button`           |               |
-| `button_url`        | `gui.ButtonURL`        | Not valid, style by `name` |
+| `button_url`        | `gui.ButtonURL`        | `button`      |
+| `button_url_exit`   | `gui.ButtonUrlExit`    | `button`      |
 | `button_exit`       | `gui.ButtonExit`       | `button`      |
 | `checkbox`          | `gui.Checkbox`         |               |
 | `dropdown`          | `gui.Dropdown`         |               |
 | `field`             | `gui.Field`            |               |
 | `image`             | `gui.Image`            |               |
 | `image_button`      | `gui.ImageButton`      |               |
-| `image_button_exit` | `gui.ImageButtonExit`  | Not valid, style by `name` |
+| `image_button_exit` | `gui.ImageButtonExit`  |               |
 | `item_image`        | `gui.ItemImage`        | Only supports `noclip` |
-| `item_image_button` | `gui.ItemImageButton`  |               |
+| `hypertext`         | `gui.Hypertext`        | Only supports `sound` |
+| `item_image_button` | `gui.ItemImageButton`  | `image_button` |
 | `label`             | `gui.Label`            |               |
 | `list`              | `gui.List`             |               |
 | `model`             | `gui.Model`            |               |
@@ -177,8 +201,8 @@ These are the types that can be styled. A type that "inherits" from another also
 
 Luanti also lists `hypertip`, but flow has no element for it, see [Unsupported Features](not-supported.md#missing-elements). The `item_image` type only supports `noclip` (see [Other Elements](#other-elements)).
 
-!!! warning "`gui.StyleType` does not work for some types"
-    Types marked "Not valid" are not in Luanti's list of types, so a `gui.StyleType` for them does nothing: give those elements a `name` and style them with `gui.Style` or the inline syntax.
+!!! note "URL and exit buttons"
+    Luanti's own list of types does not include `button_url`, `button_url_exit`, or `image_button_exit`. Judging from its source, it matches a `gui.StyleType` on these types anyway (and `button_url` and `button_url_exit` also use the `button` styles), but this has not been tried in a running game. Style them by `name` if you need to be sure.
 
 ## Property Reference
 
@@ -188,7 +212,7 @@ Colors are described in [Common Aspects](common-aspects.md#colors), and textures
 
 | Property | Description |
 | -------- | ----------- |
-| `noclip` | Boolean. Set to `true` to let the element be drawn outside the area of the form. Default `false`. |
+| `noclip` | Boolean. Set to `true` to let the element be drawn outside the area of the form. Default `false` (`true` for `gui.Tabheader`). Has no effect on `gui.Hypertext` or containers. |
 
 ### Text Properties
 
@@ -264,8 +288,8 @@ For `gui.Box`. These properties only take effect when the box has no `color` of 
 
 | Property | Description |
 | -------------- | ----------- |
-| `colors` | Color of the corners of the box. Default `black`. |
-| `bordercolors` | Color of the borders of the box. Default `black`. |
+| `colors` | Color of the corners of the box. Default transparent. |
+| `bordercolors` | Color of the borders of the box. Default transparent. |
 | `borderwidths` | Width of the borders in pixels, as a whole number. A negative width puts the border inside the box, a positive width puts it outside the box, and `0` draws no border. Default `0`. |
 
 ### Models
@@ -292,3 +316,8 @@ Luanti 5.18 (formspec version 12) added an `editable` property for `gui.Checkbox
 | `gui.Tabheader` | `sound`: A sound to play when a different tab is selected. `textcolor`: Color of the tab text, default white. |
 | `gui.Table`, `gui.Textlist` | `font` and `font_size`. The colors of a table are set with [`gui.TableOptions`](functional-elements.md#guitableoptions). |
 | `gui.Image`, `gui.AnimatedImage`, `gui.ItemImage`, `gui.Scrollbar` | Only `noclip`. |
+| `gui.Hypertext` | Only `sound`. The background and border properties Luanti lists for hypertext belong to `hypertip`, which flow does not have. |
+
+## More Details
+
+[Styling Reference](styling-reference.md) describes how flow turns the `style` field into formspec elements, exactly how `sel` is parsed, what Luanti does with the result, and a few quirks (including known bugs) that are not worth knowing for everyday use.

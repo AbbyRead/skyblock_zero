@@ -80,6 +80,7 @@ nav:
               - Inventory: inventory.md
               - HUDs: huds.md
               - Styling: styling.md
+              - Styling Reference: styling-reference.md
       - Other Features:
               - Experimental: experimental.md
               - Advanced: advanced.md
