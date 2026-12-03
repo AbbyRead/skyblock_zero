@@ -19,13 +19,6 @@ local function give_amounts(item_name)
 end
 local CRAFT_AMOUNTS = { 1, 10 } -- Followed by an "All" button
 
----Whether the player may give themselves items: needs the "give" priv.
----@param player PlayerRef
----@return boolean
-local function can_give_items(player)
-    return core.check_player_privs(player, { give = true })
-end
-
 -- Visual tuning, in formspec units.
 local SLOT_SIZE = 1.0 -- Result, "no recipe" and full-size grid slots
 local SLOT_GAP = 0.1 -- Between ingredient slots
@@ -204,7 +197,7 @@ end
 ---@param amount integer
 local function craftguide_giveme(player, ctx, amount)
     local player_name = player:get_player_name()
-    if not can_give_items(player) then
+    if not sbz_ui.can_give(player) then
         core.log("action", "[sbz_ui] Denied give action to player " .. player_name)
         return
     end
@@ -457,7 +450,7 @@ local function build_body(player, ctx)
     local alternate = effective_alternate(ctx, alternates)
     local craft = alternates > 0 and crafts[alternate] or nil
 
-    local has_give = can_give_items(player)
+    local has_give = config.enable_craftguide_give and sbz_ui.can_give(player)
 
     ---@type flow.Node
     local give_widget = gui.Nil {}
