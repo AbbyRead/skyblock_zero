@@ -1226,6 +1226,7 @@ core.register_node(
 )
 
 dofile(core.get_modpath("sbz_instatube") .. "/recipes.lua")
+dofile(core.get_modpath("sbz_instatube") .. "/switch.lua")
 
 core.register_on_mods_loaded(function()
     for name, def in pairs(core.registered_nodes) do

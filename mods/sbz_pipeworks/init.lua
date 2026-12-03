@@ -26,6 +26,7 @@ dofile(pipeworks.modpath .. "/tube_register.lua")
 
 dofile(pipeworks.modpath .. "/filter_injector.lua")
 dofile(pipeworks.modpath .. "/basic_tubes.lua")
+dofile(pipeworks.modpath .. "/tube_switch.lua")
 dofile(pipeworks.modpath .. "/basic_blocks.lua")
 
 dofile(pipeworks.modpath .. "/wielder.lua")

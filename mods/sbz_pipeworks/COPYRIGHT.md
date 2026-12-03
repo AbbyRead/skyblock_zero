@@ -93,4 +93,10 @@ You should have received a copy of the GNU Lesser General Public License along w
 
 `textures/pipeworks_square_fx.png` is a white square with transparent background by TheEt1234.
 
+`textures/pipeworks_switch_end.png` Copyright (C) 2026 F3mboyPhoenix. CC0.
+
+`textures/pipeworks_switch_off.png` Copyright (C) 2026 F3mboyPhoenix. CC0.
+
+`textures/pipeworks_switch_on.png` Copyright (C) 2026 F3mboyPhoenix. CC0.
+
 `textures/trashcan.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
