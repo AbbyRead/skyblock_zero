@@ -61,10 +61,6 @@ Was labeled `icon_settings.png` previously.
 
 `messenger_bean.png` Copyright (C) 2026 AbbyRead. CC0.
 
-`safe_body.png` Copyright (C) 2026 AbbyRead. CC0.
-
-`safe_front.png` Copyright (C) 2026 AbbyRead. CC0.
-
 `sbz_spikes.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `sludge.png` Copyright (C) 2026 AbbyRead. CC0.
@@ -74,10 +70,6 @@ Was labeled `icon_settings.png` previously.
 `trash_orb.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `trash_span.png` Copyright (C) 2026 AbbyRead. CC0.
-
-`vents_side_angular.png` Copyright (C) 2026 AbbyRead. CC0.
-
-`vents_side_outward.png` Copyright (C) 2026 AbbyRead. CC0.
 
 `void_element.png` Copyright (C) 2026 AbbyRead. CC0.
 
