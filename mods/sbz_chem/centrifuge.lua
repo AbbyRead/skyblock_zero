@@ -1,5 +1,10 @@
 local S = core.get_translator("sbz_chem")
 
+ -- See this mod's api.lua for the implementation of these.
+local PEBBLES_PER_GRAVEL = _sbz_chem.PEBBLES_PER_GRAVEL
+local GRAVEL_OF_PEBBLES = _sbz_chem.GRAVEL_OF_PEBBLES
+local try_consolidate_pebbles = _sbz_chem.try_consolidate_pebbles
+
 sbz_api.recipe.register_craft_type({
     type = "centrifuging",
     description = S("Separating"),
@@ -164,11 +169,6 @@ for _, chance in ipairs({
 end
 local POWER_NEEDED = 16
 
-local PEBBLE_TO_GRAVEL = {
-    ["sbz_resources:pebbles"] = "sbz_resources:gravel",
-    ["sbz_resources:enhanced_pebbles"] = "sbz_resources:enhanced_gravel",
-}
-
 local function build_formspec()
     return formspec_ast.ast_to_formspec({
         formspec_version = 7,
@@ -186,8 +186,8 @@ local function build_formspec()
 end
 
 local function resolve_centrifuge_input(input_stack)
-    local gravel_name = PEBBLE_TO_GRAVEL[input_stack:get_name()]
-    if gravel_name and input_stack:get_count() >= 8 then return ItemStack(gravel_name), 8 end
+    local gravel_name = GRAVEL_OF_PEBBLES[input_stack:get_name()]
+    if gravel_name and input_stack:get_count() >= PEBBLES_PER_GRAVEL then return ItemStack(gravel_name), PEBBLES_PER_GRAVEL end
     return input_stack, 1
 end
 
@@ -214,30 +214,6 @@ local function try_add_all(inv, list_name, stacks)
     return true
 end
 
-local function compact_pebbles(inv)
-    local dst = inv:get_list("dst") or {}
-    for i, stack in ipairs(dst) do
-        local gravel_name = PEBBLE_TO_GRAVEL[stack:get_name()]
-        local max_stack = stack:get_stack_max()
-        if gravel_name and stack:get_count() >= max_stack then
-            local full_stacks = math.floor(stack:get_count() / max_stack)
-            local pebbles_to_convert = full_stacks * max_stack
-            local gravel_gain = full_stacks * (max_stack / 8)
-            local gravel_stack = ItemStack(gravel_name .. " " .. tostring(gravel_gain))
-
-            local remainder = ItemStack(stack)
-            remainder:take_item(pebbles_to_convert)
-            inv:set_stack("dst", i, remainder)
-
-            if inv:room_for_item("dst", gravel_stack) then
-                inv:add_item("dst", gravel_stack)
-            else
-                inv:set_stack("dst", i, stack)
-            end
-        end
-    end
-end
-
 local function centrifuge_action(pos, _, meta, supply, demand)
     if demand + POWER_NEEDED > supply then
         meta:set_string("infotext", S("Not enough power"))
@@ -262,7 +238,7 @@ local function centrifuge_action(pos, _, meta, supply, demand)
     end
 
     meta:set_string("infotext", "Working...")
-    compact_pebbles(inv)
+    try_consolidate_pebbles(inv)
 
     input_stack:take_item(consume_count)
     inv:set_stack("src", 1, input_stack)

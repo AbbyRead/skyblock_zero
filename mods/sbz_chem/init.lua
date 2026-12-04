@@ -1,5 +1,8 @@
 local modpath = core.get_modpath("sbz_chem")
 
+_sbz_chem = {} -- Mod-local API functions and tables
+
+dofile(modpath .. "/api.lua")
 dofile(modpath .. "/fluids.lua")
 dofile(modpath .. "/elements.lua")
 dofile(modpath .. "/radiation.lua")
@@ -19,3 +22,5 @@ dofile(modpath .. "/melter_cooler.lua")
 dofile(modpath .. "/infuser.lua")
 dofile(modpath .. "/liquid_salts.lua")
 dofile(modpath .. "/matter_reconstructor.lua")
+
+_sbz_chem = nil
