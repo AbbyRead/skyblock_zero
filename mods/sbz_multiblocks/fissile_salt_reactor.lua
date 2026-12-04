@@ -500,12 +500,12 @@ core.register_node(
         paramtype = "light",
         paramtype2 = "colorfacedir",
         tiles = {
-            "fissile_reactor_top.png",
-            "fissile_reactor_bottom.png",
-            "fissile_reactor_casing.png",
-            "fissile_reactor_casing.png",
-            "fissile_reactor_casing.png",
-            "fissile_reactor_casing.png^item_input_overlay.png",
+            "safe_body.png",
+            "safe_body.png",
+            "safe_body.png",
+            "vents_side_angular.png",
+            "safe_body.png",
+            "safe_front.png^item_input_overlay.png",
         },
         light_source = 3,
         tube = {
