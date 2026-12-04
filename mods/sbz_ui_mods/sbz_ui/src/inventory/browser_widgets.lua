@@ -72,21 +72,12 @@ function sbz_ui.tab_buttons(player, ctx, style)
         end
     end
 
-    local strip = sbz_ui.grid(widgets, style.tab_cols, style.btn_size)
-    local rows = math.ceil(#widgets / style.tab_cols)
-    if rows <= style.tab_rows then return strip end
-    return gui.ScrollableVBox {
-        name = "tabbtnscroll",
-        h = metrics.span(style.tab_rows, style.btn_size, metrics.btn_gap),
-        strip,
-    }
+    -- No scrolling: extra rows make the strip, and so the window, taller
+    return sbz_ui.grid(widgets, style.tab_cols, style.btn_size)
 end
 
 function sbz_ui.category_panel(player, ctx, style)
-    local cols = style.pagecols
     local category_list = sbz_ui.get_visible_categories(player)
-    local count = #category_list
-    local scroll = count > cols and math.min(ctx.category_scroll, count - cols) or 0
 
     -- Smaller than a tab button, centered in the same footprint
     local function inset_button(image, scale, def)
@@ -102,55 +93,37 @@ function sbz_ui.category_panel(player, ctx, style)
         return gui.ImageButton(def)
     end
 
-    local row = gui.HBox { spacing = metrics.btn_gap }
-    for index, category in ipairs(category_list) do
-        local column = index - scroll
-        if column > 0 and column <= cols then
-            local tooltip = category.label
-            if category.description ~= "" then tooltip = tooltip .. "\n" .. category.description end
-            local button_name = "category_" .. category.name
-            row[#row + 1] = inset_button(category.symbol, ctx.category == category.name and 1 or UNSELECTED_SCALE, {
-                name = button_name,
-                on_event = function(p, c)
-                    if c.category == category.name then return false end
-                    sbz_ui.play_click(p:get_player_name())
-                    c.category = category.name
-                    sbz_ui.apply_filter(p, c.form.searchbox or "")
-                    return true
-                end,
-            })
-            -- Not the `tooltip` parameter: that is emitted before the button, and an item button
-            -- then replaces it with its item's description when Luanti parses the button. A
-            -- gui.Tooltip placed after the button wins. It is invisible and takes no space.
-            row[#row + 1] = gui.Tooltip { gui_element_name = button_name, tooltip_text = tooltip }
-        end
-    end
-
-    local function scroll_button(image, step, tooltip, visible)
-        return inset_button(image, UNSELECTED_SCALE, {
-            tooltip = tooltip,
-            visible = visible,
+    -- No scrolling: like the tab strip, extra categories wrap onto more rows, so the panel
+    -- (and the window) gets taller instead
+    local cells = {}
+    for _, category in ipairs(category_list) do
+        local tooltip = category.label
+        if category.description ~= "" then tooltip = tooltip .. "\n" .. category.description end
+        local button_name = "category_" .. category.name
+        local button = inset_button(category.symbol, ctx.category == category.name and 1 or UNSELECTED_SCALE, {
+            name = button_name,
             on_event = function(p, c)
-                local new = math.max(0, math.min(count - cols, c.category_scroll + step))
-                local changed = new ~= c.category_scroll
-                c.category_scroll = new
-                if changed then sbz_ui.play_click(p:get_player_name()) end
-                return changed
+                if c.category == category.name then return false end
+                sbz_ui.play_click(p:get_player_name())
+                c.category = category.name
+                sbz_ui.apply_filter(p, c.form.searchbox or "")
+                return true
             end,
         })
+        -- Not the `tooltip` parameter: that is emitted before the button, and an item button
+        -- then replaces it with its item's description when Luanti parses the button. A
+        -- gui.Tooltip placed after the button wins. It is invisible and takes no space, so
+        -- the pair shares one grid cell.
+        cells[#cells + 1] = gui.Stack {
+            button,
+            gui.Tooltip { gui_element_name = button_name, tooltip_text = tooltip },
+        }
     end
 
-    -- The label takes the slack. Unusable arrows are hidden, not removed, so they keep their space.
-    local header = gui.HBox {
-        spacing = metrics.btn_gap,
-        gui.Label { label = S("Category:"), expand = true, align_h = "left" },
-    }
-    if count > cols then
-        header[#header + 1] = scroll_button(icons.prev, -1, S("Scroll categories left"), scroll > 0)
-        header[#header + 1] = scroll_button(icons.next, 1, S("Scroll categories right"), count - scroll > cols)
-    end
+    local header = gui.Label { label = S("Category:"), align_h = "left" }
+    local grid = sbz_ui.grid(cells, style.pagecols, style.btn_size)
 
-    return sbz_ui.panel(player, gui.VBox { spacing = metrics.btn_gap, header, row })
+    return sbz_ui.panel(player, gui.VBox { spacing = metrics.btn_gap, header, grid })
 end
 
 function sbz_ui.item_grid(ctx, style)

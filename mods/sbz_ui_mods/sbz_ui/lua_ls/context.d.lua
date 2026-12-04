@@ -10,7 +10,6 @@
 ---@field items string[]
 ---@field filter string
 ---@field category string
----@field category_scroll integer
 ---@field sort_az boolean|nil
 ---@field item ItemStack|nil
 ---@field alternate_index integer

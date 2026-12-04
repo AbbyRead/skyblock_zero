@@ -12,7 +12,6 @@ local function new_context(player_name)
         items = {},
         filter = "",
         category = "most",
-        category_scroll = 0,
         alternate_index = 1,
         craft_direction = "recipe",
         form = {},

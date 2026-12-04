@@ -4,15 +4,15 @@
 
 This is what the mod does, as described by its busted specs. Every line is the name of a test, so the list is accurate as long as the suite passes. Regenerate it with `python3 tools/spec_features.py`.
 
-- 35 spec files, 1200 tests, none pending
+- 35 spec files, 1195 tests, none pending
 - Lines tagged *(generated)* come from loops; `{expr}` marks a value filled in when the suite runs
 
 ## Contents
 
-- [Browser widgets](#browser-widgets) (80)
+- [Browser widgets](#browser-widgets) (74)
 - [Categories](#categories) (61)
 - [Craft grid helpers](#craft-grid-helpers) (47)
-- [Crafting guide: copy recipe to grid](#crafting-guide-copy-recipe-to-grid) (51)
+- [Crafting guide: copy recipe to grid](#crafting-guide-copy-recipe-to-grid) (52)
 - [Engine integration](#engine-integration) (11)
 - [Equipment](#equipment) (109)
 - [Equipment pages](#equipment-pages) (59)
@@ -47,7 +47,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 ## Browser widgets
 
-*Source: `spec/browser_widgets_spec.lua`, 80 tests.*
+*Source: `spec/browser_widgets_spec.lua`, 74 tests.*
 
 > Widgets of the item browser column (inventory/browser_widgets.lua): the tab strip's layout, category panel, item grid, status row and search controls.
 
@@ -65,7 +65,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
   - Draws one named button per visible category, in category order
   - Has no scroll arrows
   - Tooltips each button with its label, and the description when there is one
-  - Places each tooltip right after its button
+  - Pairs each button with its tooltip in one grid cell
   - Draws the selected category full size and the others smaller and centered
   - Shows a texture symbol as an image button
   - Shows an item symbol as an item button
@@ -76,16 +76,10 @@ This is what the mod does, as described by its busted specs. Every line is the n
     - Filters with an empty string when the search box was never used
     - Does nothing for the category that is already selected
 - **With more categories than columns**
-  - Shows only as many categories as there are columns
-  - Shows fewer columns in lite mode
-  - Starts the window at the scroll offset
-  - Clamps a scroll offset past the end so the last categories stay in view
-  - Hides the left arrow at the start and the right arrow at the end
-  - Keeps the hidden arrows in the layout so the others do not shift
-  - Scrolls one step per arrow click and plays a click
-  - Stays put, silently, at either end
-  - Clamps a stale oversized offset when scrolling back
-  - Draws the arrows with the previous and next icons
+  - Shows every category, in order, with no scrolling
+  - Wraps onto extra rows instead of scrolling
+  - Wraps by the lite style's column count in lite mode
+  - Has no scroll arrows
 - Shows an empty row when no category is visible
 
 ### Item grid
@@ -333,7 +327,7 @@ This is what the mod does, as described by its busted specs. Every line is the n
 
 ## Crafting guide: copy recipe to grid
 
-*Source: `spec/crafting_guide_spec.lua`, 51 tests.*
+*Source: `spec/crafting_guide_spec.lua`, 52 tests.*
 
 > Copying a guide recipe into the craft grid (docs/FEATURES.md "Crafting guide").
 
@@ -394,7 +388,8 @@ This is what the mod does, as described by its busted specs. Every line is the n
   - Keep the grid untouched when nothing could be moved
   - Show no error when ingredients were moved
 - **Give buttons**
-  - Are hidden by default, even for a player who may give
+  - Are shown by default for a player who may give
+  - Are hidden with the setting off, even for a player who may give
   - Are shown with the setting on and the give privilege
   - Are shown with the setting on for a creative player
   - Are hidden with the setting on but no permission

@@ -2,7 +2,7 @@
 
 - Item browser with categories, search, and A-Z or item ID sorting
   - Search matches item names and descriptions; `group:` lists items in the named groups (all must match), `type:` lists what a craft type produces
-  - Category strip that scrolls when there are more categories than fit
+  - Category buttons wrap onto extra rows when there are more categories than fit
   - In creative mode, clicking an item gives a full stack
 - Crafting guide with recipes and usages for every listed item
   - Recipes that use unknown or `not_in_craft_guide` ingredients are left out

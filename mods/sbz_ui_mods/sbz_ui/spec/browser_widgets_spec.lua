@@ -158,18 +158,16 @@ describe("browser widgets", function()
                 assert.equal("gamma", gamma.tooltip_text) -- label defaults to the name
             end)
 
-            it("places each tooltip right after its button", function()
-                local row = assert(W.find(panel(), function(node)
-                    return node.type == "HBox" and type(node[1]) == "table" and node[1].name == "category_alpha"
+            it("pairs each button with its tooltip in one grid cell", function()
+                local cell = assert(W.find(panel(), function(node)
+                    return node.type == "Stack" and type(node[1]) == "table" and node[1].name == "category_alpha"
                 end))
                 local kinds = {}
-                for i = 1, table.maxn(row) do
-                    kinds[#kinds + 1] = row[i].type
+                for i = 1, table.maxn(cell) do
+                    kinds[#kinds + 1] = cell[i].type
                 end
 
-                assert.same({
-                    "ImageButton", "Tooltip", "ImageButton", "Tooltip", "ImageButton", "Tooltip",
-                }, kinds)
+                assert.same({ "ImageButton", "Tooltip" }, kinds)
             end)
 
             it("draws the selected category full size and the others smaller and centered", function()
@@ -284,104 +282,30 @@ describe("browser widgets", function()
                 return out
             end
 
-            local function left_arrow(tree)
-                return by_tooltip(tree, "Scroll categories left")
-            end
-
-            local function right_arrow(tree)
-                return by_tooltip(tree, "Scroll categories right")
-            end
-
-            it("shows only as many categories as there are columns", function()
-                local list = shown(panel())
-
-                assert.equal(full.pagecols, #list)
-                assert.equal("cat01", list[1])
+            it("shows every category, in order, with no scrolling", function()
+                assert.same(names, shown(panel()))
+                assert.same(names, shown(panel(lite)))
             end)
 
-            it("shows fewer columns in lite mode", function()
-                assert.equal(lite.pagecols, #shown(panel(lite)))
+            it("wraps onto extra rows instead of scrolling", function()
+                local grid = assert(first(panel(), { type = "Grid" }))
+
+                assert.equal(full.pagecols, grid.w)
+                assert.equal(math.ceil(#names / full.pagecols), grid.h)
             end)
 
-            it("starts the window at the scroll offset", function()
-                ctx.category_scroll = 3
+            it("wraps by the lite style's column count in lite mode", function()
+                local grid = assert(first(panel(lite), { type = "Grid" }))
 
-                local list = shown(panel())
-
-                assert.equal("cat04", list[1])
-                assert.equal(full.pagecols, #list)
+                assert.equal(lite.pagecols, grid.w)
+                assert.equal(math.ceil(#names / lite.pagecols), grid.h)
             end)
 
-            it("clamps a scroll offset past the end so the last categories stay in view", function()
-                ctx.category_scroll = 50
-
-                local list = shown(panel())
-
-                assert.equal(full.pagecols, #list)
-                assert.equal(names[#names], list[#list])
-            end)
-
-            it("hides the left arrow at the start and the right arrow at the end", function()
-                ctx.category_scroll = 0
-                local tree = panel()
-                assert.is_false(left_arrow(tree).visible)
-                assert.is_true(right_arrow(tree).visible)
-
-                ctx.category_scroll = #names - full.pagecols
-                tree = panel()
-                assert.is_true(left_arrow(tree).visible)
-                assert.is_false(right_arrow(tree).visible)
-
-                ctx.category_scroll = 2
-                tree = panel()
-                assert.is_true(left_arrow(tree).visible)
-                assert.is_true(right_arrow(tree).visible)
-            end)
-
-            it("keeps the hidden arrows in the layout so the others do not shift", function()
+            it("has no scroll arrows", function()
                 local tree = panel()
 
-                assert.is_table(left_arrow(tree))
-                assert.equal(left_arrow(tree).w, right_arrow(tree).w)
-            end)
-
-            it("scrolls one step per arrow click and plays a click", function()
-                local before = #env.sounds
-
-                assert.is_true(W.click(right_arrow(panel()), player, ctx))
-                assert.equal(1, ctx.category_scroll)
-                assert.equal(before + 1, #env.sounds)
-
-                assert.is_true(W.click(left_arrow(panel()), player, ctx))
-                assert.equal(0, ctx.category_scroll)
-            end)
-
-            it("stays put, silently, at either end", function()
-                local before = #env.sounds
-
-                assert.is_false(W.click(left_arrow(panel()), player, ctx))
-                assert.equal(0, ctx.category_scroll)
-
-                ctx.category_scroll = #names - full.pagecols
-                assert.is_false(W.click(right_arrow(panel()), player, ctx))
-                assert.equal(#names - full.pagecols, ctx.category_scroll)
-                assert.equal(before, #env.sounds)
-            end)
-
-            it("clamps a stale oversized offset when scrolling back", function()
-                ctx.category_scroll = 50
-                local left = left_arrow(panel())
-
-                W.click(left, player, ctx)
-
-                assert.equal(#names - full.pagecols, ctx.category_scroll)
-            end)
-
-            it("draws the arrows with the previous and next icons", function()
-                local tree = panel()
-
-                assert.equal(sbz_ui.icons.prev, left_arrow(tree).texture_name)
-                assert.equal(sbz_ui.icons.next, right_arrow(tree).texture_name)
+                assert.is_nil(first(tree, { tooltip = "Scroll categories left" }))
+                assert.is_nil(first(tree, { tooltip = "Scroll categories right" }))
             end)
         end)
 
