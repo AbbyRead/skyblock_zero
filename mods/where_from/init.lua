@@ -4,7 +4,7 @@ core.register_on_mods_loaded(function()
     for name, def in pairs(core.registered_items) do
         local mod = def.mod_origin
         if def.description and def.description ~= "" and mod and mod ~= "??" then
-            local display_name = sbz_api.modname[mod]
+            local display_name = def.where_from or sbz_api.modname[mod]
             core.override_item(name, {
                 description = def.description .. "\n" .. core.colorize(BLUE, display_name),
             })
