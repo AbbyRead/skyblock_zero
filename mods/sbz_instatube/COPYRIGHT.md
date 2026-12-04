@@ -31,21 +31,21 @@ You should have received a copy of the GNU General Public License along with thi
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 - Copyright (C) 2026 F3mboyPhoenix CC BY-SA 4.0
-	- texture a copy of sbz_bower/switch_end.png
+	- texture a copy of sbz_power/switch_end.png
 
 `textures/instatube_switch_off.png`
 
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 - Copyright (C) 2026 F3mboyPhoenix CC BY-SA 4.0 
-	- texture a copy of sbz_bower/switch_off.png
+	- texture a copy of sbz_power/switch_off.png
 
 `textures/instatube_switch_on.png`
 
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 - Copyright (C) 2026 F3mboyPhoenix CC BY-SA 4.0 
-	- texture a copy of sbz_bower/switch_on.png
+	- texture a copy of sbz_power/switch_on.png
 
 `textures/low_priority_instatube.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 

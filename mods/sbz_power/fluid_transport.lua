@@ -801,6 +801,120 @@ local function remove_all_nets_around(pos)
     end, true)
 end
 
+-- Fluid Switch
+-- A connector-shaped fluid pipe: punch it to cut or restore the fluid network
+-- running through it. Placed wallmounted like the instatube switch.
+--
+--   ON  = a normal fluid pipe (conducts, so networks flow through it)
+--   OFF = still in fluid_pipe_connects (neighbouring pipes stay visually attached,
+--         pumps can still "see" it) but not sbz_fluid_conducts, so network
+--         assembly dead-ends here and nothing can be pushed through it.
+do
+    local FLUID_SWITCH_ON = "sbz_power:fluid_switch_on"
+    local FLUID_SWITCH_OFF = "sbz_power:fluid_switch_off"
+
+    -- cached networks are keyed by position, so drop them whenever the switch changes
+    -- (swap_node doesn't fire on_construct/on_destruct)
+    local function fluid_switch_toggle(pos, node, puncher, new_name)
+        local pname = puncher and puncher:get_player_name() or ""
+        if core.is_protected(pos, pname) then
+            core.record_protection_violation(pos, pname)
+            return
+        end
+        node.name = new_name -- param2 kept, so rotation survives
+        core.swap_node(pos, node)
+        remove_all_nets_around(pos)
+        core.sound_play(
+            { name = "foley_switch_toggle", pitch = (new_name == FLUID_SWITCH_ON) and 1.0 or 0.7 },
+            { pos = pos },
+            true
+        )
+    end
+
+    local function fluid_switch_after_change(pos) remove_all_nets_around(pos) end
+
+    -- same rod as the instatube switch / sbz_power connector
+    local node_box = {
+        type = "fixed",
+        fixed = { { -0.25, -0.5, -0.25, 0.25, 0.5, 0.25 } },
+    }
+
+    core.register_node(FLUID_SWITCH_ON, {
+        description = S("Fluid Switch"),
+        info_extra = S("Punch to disable. Acts as a normal fluid pipe while on."),
+        sounds = sbz_audio.glass(),
+        drawtype = "nodebox",
+        paramtype = "light",
+        paramtype2 = "wallmounted",
+        sunlight_propagates = true,
+        light_source = 5,
+        node_box = node_box,
+        tiles = {
+			"fluid_switch_end.png",
+			"fluid_switch_end.png",
+			"fluid_switch_on.png",
+			"fluid_switch_on.png",
+			"fluid_switch_on.png",
+			"fluid_switch_on.png",
+		},
+        use_texture_alpha = "clip",
+        groups = {
+            matter = 1,
+            cracky = 3,
+            fluid_pipe_connects = 1,
+            ui_fluid = 1,
+            sbz_fluid_conducts = 1,
+            not_in_creative_inventory = 1,
+        },
+        drop = FLUID_SWITCH_OFF,
+        on_punch = function(pos, node, puncher) fluid_switch_toggle(pos, node, puncher, FLUID_SWITCH_OFF) end,
+        on_rightclick = function(pos, node, clicker) fluid_switch_toggle(pos, node, clicker, FLUID_SWITCH_OFF) end,
+        after_place_node = fluid_switch_after_change,
+        after_dig_node = fluid_switch_after_change,
+    })
+
+    core.register_node(FLUID_SWITCH_OFF, {
+        description = S("Fluid Switch"),
+        info_extra = S("Punch to enable. Cuts the fluid network while off."),
+        sounds = sbz_audio.glass(),
+        drawtype = "nodebox",
+        paramtype = "light",
+        paramtype2 = "wallmounted",
+        sunlight_propagates = true,
+        light_source = 3,
+        node_box = node_box,
+        tiles = {
+			"fluid_switch_end.png",
+			"fluid_switch_end.png",
+			"fluid_switch_off.png",
+			"fluid_switch_off.png",
+			"fluid_switch_off.png",
+			"fluid_switch_off.png",
+		},
+        use_texture_alpha = "clip",
+        groups = {
+            matter = 1,
+            cracky = 3,
+            -- fluid_pipe_connects keeps neighbouring pipes drawn as attached;
+            -- without sbz_fluid_conducts network assembly dead-ends here
+            fluid_pipe_connects = 1,
+            ui_fluid = 1,
+        },
+        on_punch = function(pos, node, puncher) fluid_switch_toggle(pos, node, puncher, FLUID_SWITCH_ON) end,
+        on_rightclick = function(pos, node, clicker) fluid_switch_toggle(pos, node, clicker, FLUID_SWITCH_ON) end,
+        after_place_node = fluid_switch_after_change,
+        after_dig_node = fluid_switch_after_change,
+    })
+
+    do -- Fluid Switch recipe scope
+        core.register_craft({
+            output = FLUID_SWITCH_OFF,
+            type = "shapeless",
+            recipe = { "sbz_power:fluid_pipe", "sbz_resources:emittrium_circuit" },
+        })
+    end
+end
+
 core.register_on_mods_loaded(function()
     for name, def in pairs(core.registered_nodes) do
         if core.get_item_group(name, "fluid_pipe_connects") > 0 then

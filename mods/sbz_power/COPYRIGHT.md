@@ -89,6 +89,27 @@ You should have received a copy of the GNU General Public License along with thi
 
 `textures/fluid_pipe.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
+`textures/fluid_switch_end.png`
+
+- Copyright (C) 2024 theidealist. CC BY-SA 4.0.
+- Copyright (C) 2025 Aredron. CC BY-SA 4.0.
+- Copyright (C) 2026 F3mboyPhoenix CC BY-SA 4.0
+	- texture a copy of sbz_power/switch_end.png
+
+`textures/fluid_switch_off.png`
+
+- Copyright (C) 2024 theidealist. CC BY-SA 4.0.
+- Copyright (C) 2025 Aredron. CC BY-SA 4.0.
+- Copyright (C) 2026 F3mboyPhoenix CC BY-SA 4.0 
+	- texture a copy of sbz_power/switch_off.png
+
+`textures/fluid_switch_on.png`
+
+- Copyright (C) 2024 theidealist. CC BY-SA 4.0.
+- Copyright (C) 2025 Aredron. CC BY-SA 4.0.
+- Copyright (C) 2026 F3mboyPhoenix CC BY-SA 4.0 
+	- texture a copy of sbz_power/switch_on.png
+	
 `textures/fluid_tank_side.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
 `textures/fluid_tank_top.png` blue square frame with white fill by TheEt1234.
