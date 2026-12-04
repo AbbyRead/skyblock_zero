@@ -26,11 +26,6 @@ function drawers.gen_info_text(basename, count, factor, stack_max)
     end
 end
 
--- Kept for API compatibility; the logic lives in node_visuals.
-function drawers.get_inv_image(name)
-    return node_visuals.get_inventory_image(name)
-end
-
 function drawers.update_drawer_upgrades(pos)
     local node = core.get_node(pos)
     local ndef = core.registered_nodes[node.name]
@@ -57,13 +52,9 @@ function drawers.update_drawer_upgrades(pos)
     -- calculate stack_max factor for a single drawer
     stackMaxFactor = stackMaxFactor / drawerType
 
-    -- set the new stack max factor in all visuals
-    local drawer_visuals = drawers.drawer_visuals[core.hash_node_position(pos)]
-    if not drawer_visuals then return end
-
-    for _, visual in pairs(drawer_visuals) do
-        visual:setStackMaxFactor(stackMaxFactor)
-    end
+    local slots = drawers.slots
+    if not slots.type(pos) then return end
+    slots.set_stack_max_factor(pos, stackMaxFactor)
 end
 
 -- Helper mostly for randomizing position of drops around the node when it's dug

@@ -16,6 +16,7 @@
         "love.filesystem.load": "loadfile"
     },
     "diagnostics.globals": [
-        "lfs"
+        "lfs",
+        "files"
     ]
 }

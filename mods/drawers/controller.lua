@@ -87,7 +87,8 @@ local function add_drawer_to_inventory(controllerInventory, pos)
 end
 
 -- optimized in sbz
--- the original function literally put a FLAME in the flame graph like legit https://discord.com/channels/1274459478712123423/1311060385507442829/1366433551054143589
+-- the original function literally put a FLAME in the flame graph like legit
+-- https://discord.com/channels/1274459478712123423/1311060385507442829/1366433551054143589
 
 local h = core.hash_node_position
 local drawer_networks = {}
@@ -180,7 +181,6 @@ end
 local function controller_insert_to_drawers(pos, stack)
     -- Initialize metadata
     local meta = core.get_meta(pos)
-    local inv = meta:get_inventory()
 
     local drawer_net_index = controller_get_drawer_index(pos, stack:get_name())
 
@@ -192,12 +192,12 @@ local function controller_insert_to_drawers(pos, stack)
         local content = drawers.drawer_get_content(drawer_pos, visualid)
 
         -- If the the item in the drawer is the same as the one we are trying to
-        -- store, the drawer is not full, and the drawer entity is loaded, we
+        -- store, the drawer is not full, and the drawer is loaded, we
         -- will put the items in the drawer
         if
             content.name == stack:get_name()
             and content.count < content.maxCount
-            and drawers.drawer_visuals[core.hash_node_position(drawer_pos)]
+            and drawers.slots.type(drawer_pos)
         then
             return drawers.drawer_insert_object(drawer_pos, stack, visualid)
         end
@@ -206,9 +206,9 @@ local function controller_insert_to_drawers(pos, stack)
         local visualid = drawer_net_index["empty"]["visualid"]
         local content = drawers.drawer_get_content(drawer_pos, visualid)
 
-        -- If the drawer is still empty and the drawer entity is loaded, we will
+        -- If the drawer is still empty and the drawer is loaded, we will
         -- put the items in the drawer
-        if content.name == "" and drawers.drawer_visuals[core.hash_node_position(drawer_pos)] then
+        if content.name == "" and drawers.slots.type(drawer_pos) then
             local leftover = drawers.drawer_insert_object(drawer_pos, stack, visualid)
 
             -- Add the item to the drawers table index and set the empty one to nil
@@ -225,7 +225,7 @@ local function controller_insert_to_drawers(pos, stack)
     return stack
 end
 
-local function controller_can_dig(pos, player)
+local function controller_can_dig(pos)
     local meta = core.get_meta(pos)
     local inv = meta:get_inventory()
     return inv:is_empty("src")
@@ -247,7 +247,7 @@ local function controller_on_blast(pos)
     return drops
 end
 
-local function controller_allow_metadata_inventory_put(pos, listname, index, stack, player)
+local function controller_allow_metadata_inventory_put(pos, listname, _index, stack, player)
     if (player and core.is_protected(pos, player:get_player_name())) or listname ~= "src" then return 0 end
 
     local drawer_net_index = controller_get_drawer_index(pos, stack:get_name())
@@ -271,19 +271,19 @@ local function controller_allow_metadata_inventory_put(pos, listname, index, sta
     return 0
 end
 
-local function controller_allow_metadata_inventory_move(pos, from_list, from_index, to_list, to_index, count, player)
+local function controller_allow_metadata_inventory_move(pos, from_list, from_index, to_list, to_index, _count, player)
     local meta = core.get_meta(pos)
     local inv = meta:get_inventory()
     local stack = inv:get_stack(from_list, from_index)
     return controller_allow_metadata_inventory_put(pos, to_list, to_index, stack, player)
 end
 
-local function controller_allow_metadata_inventory_take(pos, listname, index, stack, player)
+local function controller_allow_metadata_inventory_take(pos, _listname, _index, stack, player)
     if core.is_protected(pos, player:get_player_name()) then return 0 end
     return stack:get_count()
 end
 
-local function controller_on_metadata_inventory_put(pos, listname, index, stack, player)
+local function controller_on_metadata_inventory_put(pos, listname)
     if listname ~= "src" then return end
 
     local inv = core.get_meta(pos):get_inventory()
@@ -293,7 +293,7 @@ local function controller_on_metadata_inventory_put(pos, listname, index, stack,
     inv:set_stack("src", 1, leftover)
 end
 
-local function controller_on_luacomm_receive(pos, msg, from_pos)
+local function controller_on_luacomm_receive(pos, msg)
     if msg and type(msg) ~= "string" and type(msg) ~= "table" then return end
 
     local item = ItemStack(msg)
@@ -308,7 +308,7 @@ local function controller_on_luacomm_receive(pos, msg, from_pos)
     if taken_stack then pipeworks.tube_inject_item(pos, pos, dir, taken_stack:to_string()) end
 end
 
-local function controller_on_receive_fields(pos, formname, fields, sender)
+local function controller_on_receive_fields(pos, _formname, _fields, sender)
     if core.is_protected(pos, sender:get_player_name()) then return end
 end
 
@@ -356,11 +356,11 @@ local function register_controller()
     def.groups.tubedevice_receiver = 1
 
     def.tube = {}
-    def.tube.insert_object = function(pos, node, stack, tubedir)
+    def.tube.insert_object = function(pos, _node, stack)
         return controller_insert_to_drawers(pos, stack)
     end
 
-    def.tube.can_insert = function(pos, node, stack, tubedir)
+    def.tube.can_insert = function(pos, _node, stack)
         return controller_allow_metadata_inventory_put(pos, "src", nil, stack, nil) > 0
     end
 

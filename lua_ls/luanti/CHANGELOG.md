@@ -20,6 +20,7 @@ at that commit instead of `5.14.0`.
 ### Fixed
 - `core.strip_escape` renamed to `core.strip_escapes`.
 - `core.add_particlespawner` deprecated overload no longer reports `missing-return`.
+- `NodeDef.on_destruct` takes a required `pos`; the engine always passes it.
 
 ### Not covered
 - `vector2.*` and `vector2.metatable`.

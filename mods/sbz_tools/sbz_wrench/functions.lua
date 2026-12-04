@@ -223,11 +223,6 @@ function wrench.restore_node(pos, player, stack, pointed)
             timer:set(data.timer.timeout, data.timer.elapsed)
         end
     end
-    if def.groups and (def.groups.drawer or 0) > 0 then drawers.respawn_visuals(pos) end
-    --[[
-	if def.after_place_node then
-		def.after_place_node(pos, player, stack, pointed)
-	end
-	]]
+    -- Visuals refresh in node_visuals' after_place_node, which runs after this.
     return true
 end

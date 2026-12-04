@@ -579,7 +579,7 @@ Node constructor; called after adding the node.
 Node destructor; called before removing the node.
 `pos`: node position.
 ]]
----@alias NodeDef.on_destruct fun(pos:ivec?)
+---@alias NodeDef.on_destruct fun(pos:ivec)
 
 --[[
 Node destructor; called after removing the node.

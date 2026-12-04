@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: mods/drawers/api.lua:91 mods/drawers/visuals.lua:555
+#: mods/drawers/api.lua:61 mods/drawers/slots.lua:103
 msgid "Empty"
 msgstr ""
 

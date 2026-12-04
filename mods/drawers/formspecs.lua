@@ -33,7 +33,6 @@ function drawers.upgrades_gui_pane()
 
     -- Space between components
     local separation_spacing = 0.5
-    local relational_spacing = 0.25 -- was used to separate hotbar visually
 
     -- Upgrade arrow image overlays
     local upgrades = 5
@@ -60,7 +59,7 @@ function drawers.upgrades_gui_pane()
     local inv_remaining_rows = math.ceil(remaining_slots / slots_per_row)
 
     -- Derived Values
-    local inv_remaining_y = hotbar_y + hotbar_rows -- + relational_spacing
+    local inv_remaining_y = hotbar_y + hotbar_rows -- (no extra gap below the hotbar)
     local inv_remaining_i = hotbar_slots
 
     -- API, regarding Formspec's `list` element:
@@ -73,7 +72,6 @@ function drawers.upgrades_gui_pane()
     y = hotbar_y -- (supplied as a param for some reason)
     w = slots_per_row -- (`list` takes w as column count)
     h = hotbar_rows -- (`list` takes h as row count)
-    local i = 0
 
     -- Hotbar Formspec
     local fs_hotbar = string.format("list[%s;%s;%.2f,%.2f;%d,%d;]", inventory_location, list_name, x, y, w, h)
@@ -81,7 +79,7 @@ function drawers.upgrades_gui_pane()
     -- Remaining Inventory Formspec
     y = inv_remaining_y
     h = inv_remaining_rows
-    i = inv_remaining_i
+    local i = inv_remaining_i
     local fs_remaining = string.format("list[%s;%s;%.2f,%.2f;%d,%d;%d]", inventory_location, list_name, x, y, w, h, i)
 
     return fs_version .. fs_upgrade_arrows .. fs_hotbar .. fs_remaining

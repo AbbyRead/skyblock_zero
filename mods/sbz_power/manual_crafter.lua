@@ -158,26 +158,6 @@ local function craft(user, meta)
     end
 end
 
----@type node_visuals.Opts
-local VISUAL_OPTS = {
-    offset = { x = 0, y = 0, z = 0.51 },
-    size = { x = 0.6, y = 0.6 },
-}
-
--- Sync the front-face display with the configured output.
----@param pos vector
-local function update_visual(pos)
-    local inv = core.get_meta(pos):get_inventory()
-    local output = inv:get_stack("configure_craft_output", 1)
-    node_visuals.set_visual(pos, output:get_name(), VISUAL_OPTS)
-end
-
----@param pos vector
-local function respawn_visual(pos)
-    node_visuals.remove_visuals(pos)
-    update_visual(pos)
-end
-
 -- Legacy entity from before node_visuals; removes itself on load.
 core.register_entity("sbz_power:manual_crafter_visual", {
     on_activate = function(self)
@@ -216,7 +196,6 @@ local manual_crafter_def = {
             ]]
         )
     end,
-    on_rotate = node_visuals.on_rotate(respawn_visual),
     groups = { matter = 2 },
     on_punch = function(pos, _, puncher, _, _)
         craft(puncher, core.get_meta(pos))
@@ -229,7 +208,7 @@ local manual_crafter_def = {
 
     on_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
         validate_craft(pos)
-        update_visual(pos)
+        node_visuals.refresh(pos)
     end,
 
     allow_metadata_inventory_put = function(pos, listname, index, stack, player)
@@ -244,7 +223,7 @@ local manual_crafter_def = {
             end
         end
 
-        update_visual(pos)
+        node_visuals.refresh(pos)
 
         return 0
     end,
@@ -270,25 +249,21 @@ local manual_crafter_def = {
             end
         end
 
-        update_visual(pos)
+        node_visuals.refresh(pos)
 
         return 0
-    end,
-
-    on_destruct = function(pos)
-        node_visuals.remove_visuals(pos)
     end,
 }
 
 core.register_node("sbz_power:manual_crafter", manual_crafter_def)
 
--- Restore missing or duplicated displays.
-core.register_lbm({
-    label = "Restore manual crafter visuals",
-    name = "sbz_power:restore_manual_crafter_visual",
-    nodenames = { "sbz_power:manual_crafter" },
-    run_at_every_load = true,
-    action = update_visual,
+node_visuals.register("sbz_power:manual_crafter", {
+    layout = { size = { x = 0.6, y = 0.6 } },
+    items = function(pos)
+        local name = core.get_meta(pos):get_inventory():get_stack("configure_craft_output", 1):get_name()
+        if name == "" then return {} end
+        return { name }
+    end,
 })
 
 do -- Manual Crafter recipe scope

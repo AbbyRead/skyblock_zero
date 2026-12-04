@@ -1,3 +1,4 @@
+AABB
 aareas
 AARRGGBB
 abmdef
@@ -383,7 +384,9 @@ diskonly
 displayitem
 dkjson
 dlimit
+dlist
 DLUAJIT
+dobj
 dodgerblue
 dodrio
 doesn't
@@ -696,6 +699,7 @@ hitbox
 hitpixel
 HJOFSIDF
 hnext
+hobj
 holamundo
 hollowcube
 holoemitter
@@ -967,6 +971,7 @@ Lonelyhood
 longdesc
 longstring
 lookdir
+Lorc
 lowpart
 LPAREN
 lpha
@@ -1108,6 +1113,7 @@ mgvalleys
 microblocks
 midnightblue
 millihours
+Miłosz
 minacc
 minarg
 Mindustry
@@ -1132,7 +1138,6 @@ missingmodule
 mistyrose
 mithril
 mittps
-Miłosz
 mkdocs
 MLBS
 MLZS
@@ -1253,6 +1258,7 @@ newtype
 nexps
 nextc
 nfargs
+nhobj
 nicename
 nihilo
 nilfn
@@ -1265,6 +1271,7 @@ noalpha
 noaltitude
 nobiomeblend
 nobiomes
+nobj
 nocave
 nocaverns
 nocaves
@@ -1304,6 +1311,8 @@ noflat
 nofloatlands
 noforce
 nohills
+nohoo
+nohook
 nohumid
 nointeraction
 Noisehag
@@ -1334,6 +1343,8 @@ nopuff
 Nore
 noridges
 norivers
+norot
+nosaf
 nosnowbiomes
 notbig
 noteblock
@@ -1349,6 +1360,7 @@ Novatux
 noverbose
 nparams
 nplaced
+npobj
 npos
 nrets
 nsew
@@ -1395,6 +1407,7 @@ optipng
 orangered
 orignode
 ormspec
+osdat
 osdate
 otherkey
 othermodname
@@ -1476,6 +1489,7 @@ pmeta
 pmin
 pname
 pnode
+pobj
 poikilos
 pointabilities
 pointability
@@ -1566,6 +1580,7 @@ rebeccapurple
 recentchooser
 reciped
 recognised
+recon
 rects
 redagee
 redef
@@ -1573,6 +1588,7 @@ redviolet
 regen
 registerfunc
 regnodes
+regs
 reinf
 relm
 relog
@@ -1646,6 +1662,10 @@ schemdata
 schems
 schur
 scigola
+sclis
+sclist
+scob
+scobj
 screensize
 scrollablevbox
 scrollbaroptions
@@ -1790,6 +1810,7 @@ stealthnodes
 steelblue
 STELLUA
 stemfruit
+Stéphane
 stepheight
 stepnode
 steveygos
@@ -1811,7 +1832,6 @@ stujones
 stuttery
 stylua
 stype
-Stéphane
 subfolders
 Subfolders
 subkey
@@ -1829,13 +1849,13 @@ subtrie
 subtries
 subtyping
 succ
+Südkreuz
 sunrisebg
 sval
 svgrepo
 Swissalp
 syms
 Sytrus
-Südkreuz
 tabbar
 tabbtnscroll
 tabheader

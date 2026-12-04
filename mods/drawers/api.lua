@@ -1,4 +1,5 @@
 local S = core.get_translator("drawers")
+local slots = drawers.slots
 
 do -- Drawer node box scope
     -- Full node = 1.0, center = (0,0,0), edges = ±0.5
@@ -66,24 +67,11 @@ function drawers.drawer_on_construct(pos)
         meta:set_int("stack_max_factor" .. slot_suffix, stack_max_factor)
     end
 
-    -- spawn all visuals
-    drawers.spawn_visuals(pos)
-
     -- create drawer upgrade inventory
     meta:get_inventory():set_size("upgrades", 5)
 
     -- set the formspec
     meta:set_string("formspec", drawers.drawer_formspec)
-end
-
--- destruct drawer
-function drawers.drawer_on_destruct(pos)
-    drawers.remove_visuals(pos)
-
-    -- clean up visual cache
-    if drawers.drawer_visuals[core.hash_node_position(pos)] then
-        drawers.drawer_visuals[core.hash_node_position(pos)] = nil
-    end
 end
 
 function drawers.drawer_on_dig(pos, node, player)
@@ -134,7 +122,7 @@ function drawers.drawer_on_dig(pos, node, player)
     core.node_dig(pos, node, player)
 end
 
-function drawers.drawer_allow_metadata_inventory_put(pos, listname, index, stack, player)
+function drawers.drawer_allow_metadata_inventory_put(pos, listname, _index, stack, player)
     if core.is_protected(pos, player:get_player_name()) then
         core.record_protection_violation(pos, player:get_player_name())
         return 0
@@ -145,77 +133,88 @@ function drawers.drawer_allow_metadata_inventory_put(pos, listname, index, stack
     return 1
 end
 
-function drawers.add_drawer_upgrade(pos, listname, index, stack, player)
+function drawers.add_drawer_upgrade(pos, listname)
     -- only do anything if adding to upgrades
     if listname ~= "upgrades" then return end
 
     drawers.update_drawer_upgrades(pos)
+    node_visuals.refresh(pos)
 end
 
-function drawers.remove_drawer_upgrade(pos, listname, index, stack, player)
+function drawers.remove_drawer_upgrade(pos, listname)
     -- only do anything if adding to upgrades
     if listname ~= "upgrades" then return end
 
     drawers.update_drawer_upgrades(pos)
+    node_visuals.refresh(pos)
 end
 
 -- Insert an incoming stack into a specific slot of a drawer
 function drawers.drawer_insert_object(pos, stack, visualid)
-    local visual = drawers.get_visual(pos, visualid)
-    if not visual then return stack end
+    if not slots.type(pos) then return stack end
 
-    return visual:try_insert_stack(stack, true)
+    local leftover, inserted = slots.try_insert(pos, slots.slot_of(visualid), stack, true)
+    if inserted > 0 then node_visuals.refresh(pos) end
+    return leftover
 end
 
 -- Insert an incoming stack into a drawer and uses all slots
-function drawers.drawer_insert_object_from_tube(pos, node, stack, direction)
-    local drawer_visuals = drawers.drawer_visuals[core.hash_node_position(pos)]
-    if not drawer_visuals then return stack end
+function drawers.drawer_insert_object_from_tube(pos, _node, stack)
+    if not slots.type(pos) then return stack end
+
+    local leftover = stack
+    local total = 0
+    local inserted
 
     -- first try to insert in the correct slot (if there are already items)
-    local leftover = stack
-    for _, visual in pairs(drawer_visuals) do
-        if visual.itemName == stack:get_name() then leftover = visual:try_insert_stack(leftover, true) end
+    for slot in slots.each(pos) do
+        if slots.read(pos, slot).name == stack:get_name() then
+            leftover, inserted = slots.try_insert(pos, slot, leftover, true)
+            total = total + inserted
+        end
     end
 
     -- if there's still something left, also use other slots
     if leftover:get_count() > 0 then
-        for _, visual in pairs(drawer_visuals) do
-            leftover = visual:try_insert_stack(leftover, true)
+        for slot in slots.each(pos) do
+            leftover, inserted = slots.try_insert(pos, slot, leftover, true)
+            total = total + inserted
         end
     end
+
+    if total > 0 then node_visuals.refresh(pos) end
     return leftover
 end
 
 -- Return how much (count) of a stack can be inserted to a drawer slot
 function drawers.drawer_can_insert_stack(pos, stack, visualid)
-    local visual = drawers.get_visual(pos, visualid)
-    if not visual then return 0 end
+    if not slots.type(pos) then return 0 end
 
-    return visual:can_insert_stack(stack)
+    return slots.can_insert(pos, slots.slot_of(visualid), stack)
 end
 
 -- Return whether a stack can be (partially) inserted to any slot of a drawer
-function drawers.drawer_can_insert_stack_from_tube(pos, node, stack, direction)
-    local drawer_visuals = drawers.drawer_visuals[core.hash_node_position(pos)]
-    if not drawer_visuals then return false end
+function drawers.drawer_can_insert_stack_from_tube(pos, _node, stack)
+    if not slots.type(pos) then return false end
 
-    for _, visual in pairs(drawer_visuals) do
-        if visual:can_insert_stack(stack) > 0 then return true end
+    for slot in slots.each(pos) do
+        if slots.can_insert(pos, slot, stack) > 0 then return true end
     end
     return false
 end
 
 function drawers.drawer_take_item(pos, itemstack)
-    local drawer_visuals = drawers.drawer_visuals[core.hash_node_position(pos)]
-
-    if not drawer_visuals then return ItemStack("") end
+    if not slots.type(pos) then return ItemStack("") end
 
     -- check for max count
     if itemstack:get_count() > itemstack:get_stack_max() then itemstack:set_count(itemstack:get_stack_max()) end
 
-    for _, visual in pairs(drawer_visuals) do
-        if visual.itemName == itemstack:get_name() then return visual:take_items(itemstack:get_count()) end
+    for slot in slots.each(pos) do
+        if slots.read(pos, slot).name == itemstack:get_name() then
+            local taken = slots.take_items(pos, slot, itemstack:get_count())
+            node_visuals.refresh(pos)
+            return taken
+        end
     end
 
     return ItemStack()
@@ -247,14 +246,11 @@ function drawers.register_drawer(name, def)
 
     -- events
     def.on_construct = drawers.drawer_on_construct
-    def.on_destruct = drawers.drawer_on_destruct
     def.on_dig = drawers.drawer_on_dig
     def.allow_metadata_inventory_put = drawers.drawer_allow_metadata_inventory_put
     def.allow_metadata_inventory_take = drawers.drawer_allow_metadata_inventory_put
     def.on_metadata_inventory_put = drawers.add_drawer_upgrade
     def.on_metadata_inventory_take = drawers.remove_drawer_upgrade
-
-    def.on_rotate = node_visuals.on_rotate(drawers.respawn_visuals)
 
     if core.get_modpath("pipeworks") and pipeworks then
         def.groups.tubedevice = 1
@@ -271,7 +267,7 @@ function drawers.register_drawer(name, def)
             top = 1,
             bottom = 1,
         }
-        def.after_place_node = function(pos, placer, itemstack, pointed_thing)
+        def.after_place_node = function(pos)
             pipeworks.after_place(pos)
             local node = core.get_node(pos)
             sbz_api.collect_dropped_items(pos, function(stack)
@@ -280,15 +276,13 @@ function drawers.register_drawer(name, def)
         end
         def.after_dig_node = pipeworks.after_dig
 
-        def.tube.return_input_invref = function(pos, node, dir, owner)
-            local inv = core.get_meta(pos):get_inventory() -- fakelib.create_inventory() -- fakelib is weird so I wont use it here
-            local vis = drawers.drawer_visuals[core.hash_node_position(pos)]
-            if not vis then return false end
-            for i = 1, 4 do
-                local this_vis = vis[i]
-                if not this_vis then break end
-
-                local content = drawers.drawer_get_content(pos, this_vis.visualId)
+        def.tube.return_input_invref = function(pos)
+            -- fakelib.create_inventory() -- fakelib is weird so I wont use it here
+            local inv = core.get_meta(pos):get_inventory()
+            local n = slots.type(pos)
+            if not n then return false end
+            for i = 1, n do
+                local content = drawers.drawer_get_content(pos, slots.suffix(pos, i))
                 local stack = ItemStack({
                     name = content.name,
                     count = math.min(content.count, ItemStack(content.name):get_stack_max()),
@@ -302,10 +296,7 @@ function drawers.register_drawer(name, def)
             return inv
         end
         def.tube.after_filter = function(pos, inv)
-            local vis = drawers.drawer_visuals[core.hash_node_position(pos)]
-            for i = 1, 4 do
-                local this_vis = vis[i]
-                if not this_vis then break end
+            for i = 1, (slots.type(pos) or 0) do
                 local stack = inv:get_stack("slot" .. i, 1)
                 local old_stack = inv:get_stack("old_slot" .. i, 1)
                 local diff = old_stack:get_count() - stack:get_count()
@@ -324,7 +315,7 @@ function drawers.register_drawer(name, def)
     end
     def.on_movenode = function(_, to_pos)
         core.after(0.1, function()
-            drawers.spawn_visuals(to_pos)
+            node_visuals.refresh(to_pos)
         end)
     end
     if drawers.enable_1x1 then
@@ -336,6 +327,7 @@ function drawers.register_drawer(name, def)
         def1.tiles4 = nil
         def1.groups.drawer = 1
         core.register_node(name .. "1", def1)
+        drawers.register_visuals(name .. "1")
         core.register_alias(name, name .. "1") -- 1x1 drawer is the default one
     end
 
@@ -349,6 +341,7 @@ function drawers.register_drawer(name, def)
         def2.tiles4 = nil
         def2.groups.drawer = 2
         core.register_node(name .. "2", def2)
+        drawers.register_visuals(name .. "2")
     end
 
     if drawers.enable_2x2 then
@@ -361,6 +354,7 @@ function drawers.register_drawer(name, def)
         def4.tiles4 = nil
         def4.groups.drawer = 4
         core.register_node(name .. "4", def4)
+        drawers.register_visuals(name .. "4")
     end
 
     -- Drawer recipes scope
@@ -425,26 +419,26 @@ function drawers.register_connector(name, def)
             bottom = 1,
         }
 
-        def.tube.insert_object = function(pos, node, stack, vel, owner)
+        def.tube.insert_object = function(pos, _node, stack)
             -- Walk all 6 neighbors looking for connected drawers
             local leftover = stack
             for _, ofs in ipairs(neighbor_node_offsets) do
                 local neighbor_pos = vector.add(pos, ofs)
                 local neighbor_node = core.get_node(neighbor_pos)
                 if core.get_item_group(neighbor_node.name, "drawer") > 0 then
-                    leftover = drawers.drawer_insert_object_from_tube(neighbor_pos, neighbor_node, leftover, vel)
+                    leftover = drawers.drawer_insert_object_from_tube(neighbor_pos, neighbor_node, leftover)
                     if leftover:get_count() == 0 then break end
                 end
             end
             return leftover
         end
 
-        def.tube.can_insert = function(pos, node, stack, direction)
+        def.tube.can_insert = function(pos, _node, stack)
             for _, ofs in ipairs(neighbor_node_offsets) do
                 local neighbor_pos = vector.add(pos, ofs)
                 local neighbor_node = core.get_node(neighbor_pos)
                 if core.get_item_group(neighbor_node.name, "drawer") > 0 then
-                    if drawers.drawer_can_insert_stack_from_tube(neighbor_pos, neighbor_node, stack, direction) then
+                    if drawers.drawer_can_insert_stack_from_tube(neighbor_pos, neighbor_node, stack) then
                         return true
                     end
                 end
@@ -522,8 +516,14 @@ core.register_chatcommand("drawers_fix", {
 
         local pos_list = core.find_nodes_in_area(pos1, pos2, { "group:drawer" })
 
+        -- remove leftover pre-node_visuals entities
+        for _, obj in ipairs(core.get_objects_in_area(pos1, pos2)) do
+            local ent = obj:get_luaentity()
+            if ent and ent.name == "drawers:visual" then obj:remove() end
+        end
+
         for _, pos in ipairs(pos_list) do
-            drawers.respawn_visuals(pos)
+            node_visuals.refresh(pos)
         end
 
         local t2 = sbz_api.clock_ms()
