@@ -126,7 +126,7 @@ local function get_reactor_controller_formspec(pos)
     if not sbz_api.multiblocks.get_link(pos, meta, "power_port") then
         local fs = [[
 formspec_version[7]
-size[8,6]
+size[14,6]
 button[0.5,0.5;3,1;form_multiblock;Form Multiblock]
 button[4.5,0.5;3,1;show_ghosts;Show Build Plan]
 label[0.5,2;Build a 3x3x3 fissile salt reactor.]
@@ -150,7 +150,7 @@ label[0.5,2.5;It needs 1 power port, 1 fluid input and a core in the center.]
         if lqinv and lqinv[1] then salt_count = lqinv[1].count or 0 end
     end
 
-    return "formspec_version[7]size[8,6]"
+    return "formspec_version[7]size[14,6]"
         .. sbz_api.bar(
             salt_count,
             REACTOR_INPUT_STORAGE,
