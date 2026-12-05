@@ -5,13 +5,11 @@ local laser_range = 300
 local max_wear = 50
 local power_per_1_use = 50
 
-core.register_tool("sbz_resources:laser_weapon", {
+sbz_api.drill.register_power_tool("sbz_resources:laser_weapon", {
     description = S("Laser"),
     info_extra = core.colorize("#ffff00", S("Ability: Fire (Left-Click)"))
         .. S(" Fire a laserbeam which destroys asteroids and damages players."),
     inventory_image = "laser_pointer.png",
-    groups = { disable_repair = 1, power_tool = 1 },
-    wear_represents = "power",
     on_use = function(stack, player, original_pointed)
         if stack:get_wear() < 65535 then
             stack:set_wear(math.min(65535, stack:get_wear() + (65535 / max_wear)))
@@ -76,14 +74,10 @@ core.register_tool("sbz_resources:laser_weapon", {
 
         return stack
     end,
-    on_place = sbz_api.on_place_recharge((max_wear / 65535) * power_per_1_use),
-    powertool_charge = sbz_api.powertool_charge((max_wear / 65535) * power_per_1_use),
-    charge_per_use = power_per_1_use,
     power_per_1_use = power_per_1_use,
     wield_scale = { x = 1, y = 1, z = 2.5 },
     wield_image = "laser_wield.png",
-    wear_color = { color_stops = { [0] = "lime" } },
-})
+}, { max_wear = max_wear, power_per_use = power_per_1_use })
 
 do -- Laser recipe scope
     local Laser = "sbz_resources:laser_weapon"

@@ -98,18 +98,13 @@ local strange_cleaner_radius = 5
 local power_per_1_use = 10
 local max_wear = power_per_1_use * 200
 
-core.register_tool("sbz_resources:strange_cleaner", {
+sbz_api.drill.register_power_tool("sbz_resources:strange_cleaner", {
     description = S("Strange Blob Cleaner"),
     info_extra = {
         S("Restores what was.... done.... by strange blobs."),
         S('"Place" it into a battery to charge.'),
     },
     inventory_image = "strange_cleaner.png",
-    groups = { disable_repair = 1, power_tool = 1 },
-    on_place = sbz_api.on_place_recharge((max_wear / 65535) * power_per_1_use),
-    powertool_charge = sbz_api.powertool_charge((max_wear / 65535) * power_per_1_use),
-    wear_represents = "power",
-    charge_per_use = power_per_1_use,
     charge_in_wielders = false,
     on_use = function(stack, user, pointed)
         -- boilerplate
@@ -157,7 +152,7 @@ core.register_tool("sbz_resources:strange_cleaner", {
         end
         return stack
     end,
-})
+}, { max_wear = max_wear, power_per_use = power_per_1_use })
 
 do -- Strange Cleaner recipe scope
     local Strange_Cleaner = "sbz_resources:strange_cleaner"

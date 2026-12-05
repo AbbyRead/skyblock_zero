@@ -1,6 +1,6 @@
 local S, PS = core.get_translator(core.get_current_modname())
 
-local index_adjustment = 1
+local drill = sbz_api.drill
 
 core.register_craftitem("sbz_resources:matter_annihilator", {
     description = S("Matter Annihilator"),
@@ -12,23 +12,11 @@ core.register_craftitem("sbz_resources:matter_annihilator", {
         damage_groups = { matter = 2 },
         max_drop_level = 1,
         groupcaps = {
-            matter = (function()
-                local fastest_time = 1
-                local slowest_time = 3
-                local times = {}
-                for block_type = 1, 3 do
-                    times[block_type] = fastest_time * -(block_type - index_adjustment) + slowest_time
-                end
-                return { times = times, uses = 10, maxlevel = 1 }
-            end)(),
+            matter = { times = drill.times(1, 3), uses = 10, maxlevel = 1 },
         },
     },
 
-    sound = {
-        breaks = { name = "mix_small_poof", gain = 1.0, pitch = 1.0 },
-        punch_use = { name = "mix_tool_hit_wump", gain = 0.4, pitch = 1.0, fade = 5.0 },
-        punch_use_air = { name = "mix_short_fwip", gain = 0.2, pitch = 1.5 },
-    },
+    sound = drill.manual_sounds(0.2, 1.5),
 })
 
 -- Craft guide icon for the group; without this it shows the alphabetically first member (the dwarf orb)
@@ -59,23 +47,11 @@ core.register_craftitem("sbz_resources:antimatter_annihilator", {
         damage_groups = { antimatter = 2 },
         max_drop_level = 1,
         groupcaps = {
-            antimatter = (function()
-                local fastest_time = 1
-                local slowest_time = 3
-                local times = {}
-                for block_type = 1, 3 do
-                    times[block_type] = fastest_time * -(block_type - index_adjustment) + slowest_time
-                end
-                return { times = times, uses = 10, maxlevel = 1 }
-            end)(),
+            antimatter = { times = drill.times(1, 3), uses = 10, maxlevel = 1 },
         },
     },
 
-    sound = {
-        breaks = { name = "mix_small_poof", gain = 1.0, pitch = 1.0 },
-        punch_use = { name = "mix_tool_hit_wump", gain = 0.4, pitch = 1.0, fade = 5.0 },
-        punch_use_air = { name = "mix_short_fwip", gain = 0.2, pitch = 0.7 },
-    },
+    sound = drill.manual_sounds(0.2, 0.7),
 })
 
 do -- Antimatter Annihilator recipe scope
@@ -102,23 +78,11 @@ core.register_craftitem("sbz_resources:robotic_arm", {
         damage_groups = { matter = 1, antimatter = 1 },
         max_drop_level = 1,
         groupcaps = {
-            matter = (function()
-                local fastest_time = 0.5
-                local slowest_time = 1.5
-                local times = {}
-                for block_type = 1, 3 do
-                    times[block_type] = fastest_time * -(block_type - index_adjustment) + slowest_time
-                end
-                return { times = times, uses = 60, leveldiff = 2, maxlevel = 2 }
-            end)(),
+            matter = { times = drill.times(0.5, 1.5), uses = 60, leveldiff = 2, maxlevel = 2 },
         },
     },
 
-    sound = {
-        breaks = { name = "mix_small_poof", gain = 1.0, pitch = 1.0 },
-        punch_use = { name = "mix_tool_hit_wump", gain = 0.4, pitch = 1.0, fade = 5.0 },
-        punch_use_air = { name = "mix_short_fwip", gain = 0.3, pitch = 0.8 },
-    },
+    sound = drill.manual_sounds(0.3, 0.8),
 })
 
 do -- Robotic Arm recipe scope
@@ -140,13 +104,7 @@ end
 local drill_max_wear = 500
 local drill_power_per_1_use = 10
 
-local fastest_time = 0.25
-local slowest_time = 0.75
-
-local drill_times = {}
-for block_type = 1, 3 do
-    drill_times[block_type] = fastest_time * -(block_type - index_adjustment) + slowest_time
-end
+local drill_times = drill.times(0.25, 0.75)
 
 local tool_caps = {
     full_punch_interval = 0.25,
@@ -159,18 +117,16 @@ local tool_caps = {
     groupcaps = {
         matter = {
             times = drill_times,
-            --uses = 30,
             maxlevel = 4,
         },
         antimatter = {
             times = drill_times,
-            --uses = 30,
             maxlevel = 4,
         },
     },
 }
 
-core.register_tool("sbz_resources:drill", {
+drill.register_drill("sbz_resources:drill", {
     description = S("Electric Drill"),
     inventory_image = "drill.png",
     info_extra = {
@@ -178,34 +134,14 @@ core.register_tool("sbz_resources:drill", {
         PS("@1 use", "@1 uses", drill_max_wear, tostring(drill_max_wear)),
         S('"Place" it on a battery to re-charge it.'),
     },
-    groups = { core_drop_multi = 4, disable_repair = 1, power_tool = 1 },
+    groups = { core_drop_multi = 4 },
     tool_capabilities = tool_caps,
-    after_use = function(stack, user, node, digparams)
-        -- add_wear_by_uses destroys the tool once it passes 65535, and one use is ~131 wear,
-        -- so checking for >= 65500 beforehand missed most of the time. Clamp instead, an empty drill is kept.
-        local wear = math.min(stack:get_wear() + math.ceil(65535 / drill_max_wear), 65500)
-        stack:set_wear(wear)
-        if wear >= 65500 then stack:get_meta():set_tool_capabilities({}) end
-        return stack
-    end,
-    on_place = sbz_api.on_place_recharge(
-        (drill_max_wear / 65535) * drill_power_per_1_use,
-        function(stack, user, pointed)
-            if stack:get_wear() < 65530 then stack:get_meta():set_tool_capabilities(nil) end
-        end
-    ),
-    powertool_charge = sbz_api.powertool_charge((drill_max_wear / 65535) * drill_power_per_1_use),
-    charge_per_use = drill_power_per_1_use,
-    wear_represents = "power",
-
-    wear_color = { color_stops = { [0] = "lime" } },
-
     sound = {
         breaks = { name = "mix_small_poof", gain = 1.0, pitch = 1.0 },
         punch_use = { name = "foley_drill_bang_short", gain = 0.5, pitch = 1.0, fade = 8.0 },
         punch_use_air = { name = "foley_drill_motor_burp", gain = 0.4, pitch = 1.0 },
     },
-})
+}, { max_wear = drill_max_wear, power_per_use = drill_power_per_1_use })
 
 do -- Drill recipe scope
     local Drill = "sbz_resources:drill"

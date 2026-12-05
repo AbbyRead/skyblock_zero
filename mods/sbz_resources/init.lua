@@ -1,6 +1,8 @@
 local modpath = core.get_modpath("sbz_resources")
 
 -- dofiles
+dofile(modpath .. "/emitter_api.lua")
+dofile(modpath .. "/tool_api.lua")
 dofile(modpath .. "/basic_resources.lua")
 dofile(modpath .. "/emitters.lua")
 dofile(modpath .. "/nodes.lua")
