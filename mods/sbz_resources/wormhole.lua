@@ -645,9 +645,10 @@ sbz_api.recipe.register_craft({
 --------------------------------------------------------------------------------
 -- Inventory wormholes (sbz_ui)
 --
--- Every wormhole in the player's main inventory gets a tab button that activates
--- it (the tooltip is just its name). One extra "Wormhole Settings" tab button opens
--- a page listing all wormholes in the inventory. Clicking a row opens that wormhole's
+-- Every wormhole in the player's main inventory or in a worn (equipped) bag gets a tab
+-- button that activates it (the tooltip is just its name), unless its button was
+-- disabled in the editor. One extra "Wormhole Settings" tab button opens
+-- a page listing all wormholes carried. Clicking a row opens that wormhole's
 -- editor: rename, lock, change the linked coordinates, and, by clicking any item or
 -- node in the item browser on the side, use that item's texture as the button icon.
 --
@@ -669,6 +670,7 @@ core.register_on_mods_loaded(function()
     local MAX_TEXTURE_LENGTH = 400
     local COORD_LIMIT = 31000
     local PAGE = "wormhole_settings"
+    local HIDE_META = "hide_button"
 
     local function wormhole_name(stack)
         local name = stack:get_meta():get_string("custom_name")
@@ -690,23 +692,59 @@ core.register_on_mods_loaded(function()
         return stack:get_meta():get_string("locked") == "true"
     end
 
+    ---Whether the wormhole's inventory tab button is switched off
+    local function is_button_hidden(stack)
+        return stack:get_meta():get_string(HIDE_META) == "true"
+    end
+
     local function button_texture(stack)
         local texture = stack and stack:get_meta():get_string(TEXTURE_META) or ""
         return texture ~= "" and texture or DEFAULT_TEXTURE
     end
 
-    ---All wormholes in the main inventory as { slot, stack }, in slot order
-    local function list_wormholes(player)
+    ---Contents lists of the storage items worn in the equipment slots, as { list, key }
+    local function worn_bag_lists(player)
         local result = {}
-        for slot, stack in ipairs(player:get_inventory():get_list("main") or {}) do
-            if stack:get_name() == WORMHOLE then
-                result[#result + 1] = { slot = slot, stack = stack }
+        local eq = sbz_ui.equipment
+        if not (eq and eq.SLOTS and eq.slot_bag_list and eq.get_inv) or not eq.get_inv(player) then
+            return result
+        end
+        for i = 1, eq.SLOTS do
+            local list = eq.slot_bag_list(player, i)
+            if list then
+                result[#result + 1] = { list = list, key = "bag" .. i }
             end
         end
         return result
     end
 
-    -- `slot` is the inventory slot of the wormhole being edited (nil: show the list)
+    ---All wormholes in the main inventory and in worn bags, as
+    ---{ list, slot, key, stack } (main inventory first, then bags by equipment slot)
+    local function list_wormholes(player)
+        local inv = player:get_inventory()
+        local result = {}
+
+        local function scan(list, key)
+            for slot, stack in ipairs(inv:get_list(list) or {}) do
+                if stack:get_name() == WORMHOLE then
+                    result[#result + 1] = {
+                        list = list,
+                        slot = slot,
+                        key = key .. "_" .. slot,
+                        stack = stack,
+                    }
+                end
+            end
+        end
+
+        scan("main", "main")
+        for _, bag in ipairs(worn_bag_lists(player)) do
+            scan(bag.list, bag.key)
+        end
+        return result
+    end
+
+    -- `list` and `slot` locate the wormhole being edited (nil: show the list)
     local state_of = sbz_ui.player_store.register("wormhole.settings", function()
         return {}
     end)
@@ -714,10 +752,11 @@ core.register_on_mods_loaded(function()
     ---The wormhole being edited, or nil (clearing the selection) when it moved or was dropped
     local function selected_wormhole(player)
         local state = state_of(player)
-        if state.slot then
-            local stack = player:get_inventory():get_stack("main", state.slot)
-            if stack:get_name() == WORMHOLE then return state.slot, stack end
+        if state.slot and state.list then
+            local stack = player:get_inventory():get_stack(state.list, state.slot)
+            if stack:get_name() == WORMHOLE then return state.list, state.slot, stack end
             state.slot = nil
+            state.list = nil
         end
     end
 
@@ -727,13 +766,14 @@ core.register_on_mods_loaded(function()
         for _, key in ipairs(FORM_FIELDS) do ctx.form[key] = nil end
         ctx.form.wormhole_locked = nil
         ctx.form.wormhole_punch = nil
+        ctx.form.wormhole_hide = nil
     end
 
     ---Apply `change(item_meta, stack)` to the selected wormhole and store it.
     ---`change` may return an error string, in which case nothing is stored.
     local function edit_selected(player, change)
         local state = state_of(player)
-        local index, stack = selected_wormhole(player)
+        local list, index, stack = selected_wormhole(player)
         if not stack then
             state.status = S("That wormhole is no longer in your inventory.")
             return false
@@ -747,7 +787,7 @@ core.register_on_mods_loaded(function()
         end
 
         update_description(item_meta)
-        player:get_inventory():set_stack("main", index, stack)
+        player:get_inventory():set_stack(list, index, stack)
         return true
     end
 
@@ -818,10 +858,11 @@ core.register_on_mods_loaded(function()
 
     -- Settings page ---------------------------------------------------------
 
-    local function open_wormhole(slot)
+    local function open_wormhole(entry)
         return sbz_ui.clicking(function(player, ctx)
             local state = state_of(player)
-            state.slot = slot
+            state.list = entry.list
+            state.slot = entry.slot
             state.status = nil
             clear_form(ctx)
             return true
@@ -830,6 +871,7 @@ core.register_on_mods_loaded(function()
 
     local function close_wormhole_editor(player, ctx)
         local state = state_of(player)
+        state.list = nil
         state.slot = nil
         state.status = nil
         clear_form(ctx)
@@ -891,7 +933,7 @@ core.register_on_mods_loaded(function()
         local size = style.btn_size
         local stack = entry.stack
         local tpos = target_of(stack)
-        local open = open_wormhole(entry.slot)
+        local open = open_wormhole(entry)
 
         return gui.HBox {
             spacing = sbz_ui.metrics.btn_gap,
@@ -916,8 +958,11 @@ core.register_on_mods_loaded(function()
                 align_h = "left",
             },
             gui.Label {
-                label = is_locked(stack) and S("Locked") or "",
-                min_w = 1.2,
+                label = (is_locked(stack) and is_button_hidden(stack)) and (S("Locked") .. ", " .. S("Button off"))
+                    or is_locked(stack) and S("Locked")
+                    or is_button_hidden(stack) and S("Button off")
+                    or "",
+                min_w = 2.4,
                 align_h = "left",
             },
         }
@@ -958,6 +1003,7 @@ core.register_on_mods_loaded(function()
         local state = state_of(player)
         local size = style.btn_size
         local tpos = target_of(stack) or {}
+        local where = state.list == "main" and S("Main inventory") or S("Equipped bag")
         local function field_default(key, fallback)
             return ctx.form[key] ~= nil and ctx.form[key] or fallback
         end
@@ -985,6 +1031,7 @@ core.register_on_mods_loaded(function()
                 gui.Image { w = size, h = size, texture_name = button_texture(stack) },
                 gui.Label { label = wormhole_name(stack), expand = true, align_h = "left" },
             },
+            gui.Label { label = S("Location: @1", where), align_h = "left" },
             sbz_ui.themed_field(player, {
                 name = "wormhole_name",
                 label = S("Name"),
@@ -1020,6 +1067,19 @@ core.register_on_mods_loaded(function()
                     local enabled = c.form.wormhole_punch and true or false
                     edit_selected(p, function(item_meta)
                         item_meta:set_string("use_punch", enabled and "true" or "")
+                    end)
+                    return true
+                end),
+            },
+            gui.Checkbox {
+                name = "wormhole_hide",
+                label = S("Disable inventory button (no tab button for this wormhole)"),
+                selected = is_button_hidden(stack),
+                align_h = "start",
+                on_event = sbz_ui.clicking(function(p, c)
+                    local hide = c.form.wormhole_hide and true or false
+                    edit_selected(p, function(item_meta)
+                        item_meta:set_string(HIDE_META, hide and "true" or "")
                     end)
                     return true
                 end),
@@ -1061,7 +1121,7 @@ core.register_on_mods_loaded(function()
                 }
             end
 
-            local _, stack = selected_wormhole(player)
+            local _, _, stack = selected_wormhole(player)
             if stack then
                 return edit_view(player, ctx, style, stack)
             end
@@ -1070,6 +1130,7 @@ core.register_on_mods_loaded(function()
         on_leave = function(player)
             local state = state_of(player)
             state.status = nil
+            state.list = nil
             state.slot = nil
         end,
     })
@@ -1077,13 +1138,14 @@ core.register_on_mods_loaded(function()
     -- Tab buttons -----------------------------------------------------------
 
     ---Activate button of the wormhole in `slot`; the tooltip is only its name
-    local function activate_button(slot, stack)
+    local function activate_button(entry)
+        local list, slot, stack = entry.list, entry.slot, entry.stack
         return {
-            name = "wormhole_" .. slot,
+            name = "wormhole_" .. entry.key,
             texture_name = button_texture(stack),
             tooltip = wormhole_name(stack),
             on_event = function(player)
-                local current = player:get_inventory():get_stack("main", slot)
+                local current = player:get_inventory():get_stack(list, slot)
                 if current:get_name() ~= WORMHOLE then return false end
 
                 if current:get_meta():get_string("use_punch") == "true" then
@@ -1111,6 +1173,7 @@ core.register_on_mods_loaded(function()
             tooltip = S("Wormhole Settings"),
             on_event = function(player, ctx)
                 local state = state_of(player)
+                state.list = nil
                 state.slot = nil
                 state.status = nil
                 clear_form(ctx)
@@ -1124,10 +1187,16 @@ core.register_on_mods_loaded(function()
         order = sbz_ui.button_order.waypoints + 1,
         buttons = function(player)
             local buttons = {}
-            for _, entry in ipairs(list_wormholes(player)) do
-                buttons[#buttons + 1] = activate_button(entry.slot, entry.stack)
+            local entries = list_wormholes(player)
+            for _, entry in ipairs(entries) do
+                -- Wormholes with their button disabled only show up in the settings page
+                if not is_button_hidden(entry.stack) then
+                    buttons[#buttons + 1] = activate_button(entry)
+                end
             end
-            if #buttons > 0 then
+            -- Keep the settings button as long as any wormhole is carried, so a
+            -- disabled button can always be switched back on
+            if #entries > 0 then
                 buttons[#buttons + 1] = settings_button()
             end
             return buttons
