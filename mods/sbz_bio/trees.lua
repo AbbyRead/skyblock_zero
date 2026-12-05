@@ -501,6 +501,12 @@ core.register_node("sbz_bio:colorium_tree_core", {
     end,
 })
 
+core.register_craft({
+    type = "shapeless",
+    output = "sbz_bio:colorium_planks 4",
+    recipe = { "sbz_bio:colorium_tree_core" }
+})
+
 sbz_api.recipe.register_craft({
     type = "crushing",
     output = "unifieddyes:colorium_powder",

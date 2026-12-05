@@ -110,7 +110,8 @@ do -- Power Ground Line recipe scope
     local PP = "sbz_power:power_pipe"
     core.register_craft({
         output = Power_Ground_Line,
-        recipe = { { CG, PP } },
+        type = "shapeless",
+        recipe = { CG, PP },
     })
 end
 

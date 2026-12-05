@@ -20,13 +20,33 @@ core.register_craftitem("sbz_resources:matter_annihilator", {
 })
 
 -- Craft guide icon for the group; without this it shows the alphabetically first member (the dwarf orb)
-sbz_ui.registered_group_items.annihilator_ingredient = "sbz_resources:matter_annihilator"
+sbz_ui.registered_group_items.annihilator_ingredient = Matter_Annihilator
 
 do -- Matter Annihilator recipe scope
     local Matter_Annihilator = "sbz_resources:matter_annihilator"
+    local Antimatter_Annihilator = "sbz_resources:antimatter_annihilator"
     local AD = "sbz_resources:antimatter_dust"
     local MB = "sbz_resources:matter_blob"
     local CP = "sbz_resources:charged_particle"
+    local CCD= "sbz_resources:compressed_core_dust"
+    local CD = "sbz_resources:core_dust"
+    
+    core.register_craft({
+		output = Matter_Annihilator.." 8",
+		recipe = {
+			{Antimatter_Annihilator, Antimatter_Annihilator, Antimatter_Annihilator},
+			{Antimatter_Annihilator, CCD,   				 Antimatter_Annihilator},
+			{Antimatter_Annihilator, Antimatter_Annihilator, Antimatter_Annihilator},
+		}
+	})
+
+	core.register_craft({
+		output = Matter_Annihilator,
+		type = "shapeless",
+		recipe =  {Antimatter_Annihilator, CD }
+	})
+	
+	--if we register this last it shows first
     core.register_craft({
         output = Matter_Annihilator,
         recipe = {
@@ -56,9 +76,29 @@ core.register_craftitem("sbz_resources:antimatter_annihilator", {
 
 do -- Antimatter Annihilator recipe scope
     local Antimatter_Annihilator = "sbz_resources:antimatter_annihilator"
+    local Matter_Annihilator = "sbz_resources:matter_annihilator"
     local MD = "sbz_resources:matter_dust"
     local AB = "sbz_resources:antimatter_blob"
     local CP = "sbz_resources:charged_particle"
+    local CCD= "sbz_resources:compressed_core_dust"
+    local CD = "sbz_resources:core_dust"
+        
+    core.register_craft({
+		output = Antimatter_Annihilator.." 8",
+		recipe = {
+			{Matter_Annihilator, Matter_Annihilator,   Matter_Annihilator},
+			{Matter_Annihilator, CCD, Matter_Annihilator},
+			{Matter_Annihilator, Matter_Annihilator,   Matter_Annihilator},
+		}
+	})
+	
+    core.register_craft({
+		output = Antimatter_Annihilator,
+		type = "shapeless",
+		recipe =  {Matter_Annihilator, CD }
+	})
+	
+	--if we register this last it shows first
     core.register_craft({
         output = Antimatter_Annihilator,
         recipe = {
@@ -159,3 +199,5 @@ do -- Drill recipe scope
         },
     })
 end
+
+
