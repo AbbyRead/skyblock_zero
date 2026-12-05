@@ -1,9 +1,16 @@
 local S = core.get_translator("sbz_power")
 
-local core_dust_power = 30
-local charged_particle_power = 36
--- 30*10 => 300 power per core dust
--- 36*10 => 360 power per charged particle
+local LESSER_RATIO = 5 / 6
+local CHARGED_PARTICLE_OUTPUT = 36
+local CORE_DUST_OUTPUT = CHARGED_PARTICLE_OUTPUT * LESSER_RATIO -- Lesser option.
+
+local SIMPLE_CHARGED_FIELD_OUTPUT = 180
+local COMPRESSED_CORE_DUST_OUTPUT = SIMPLE_CHARGED_FIELD_OUTPUT * LESSER_RATIO -- Lesser option.
+local SOLID_CHARGED_FIELD_OUTPUT = SIMPLE_CHARGED_FIELD_OUTPUT -- Same power per tick, but...
+local SOLID_CHARGED_FIELD_MULTIPLIER = 8 -- it lasts longer.
+
+local COMPRESSED_GEN_TINT = "^[colorize:#7a5cff:70"
+
 sbz_api.register_stateful_generator("sbz_power:simple_charge_generator", {
     description = S("Simple Charge Generator"),
     sounds = sbz_audio.machine(),
@@ -91,7 +98,7 @@ sbz_api.register_stateful_generator("sbz_power:simple_charge_generator", {
             glow = 10,
         })
         meta:set_string("infotext", "Running")
-        return fuel_name == "sbz_resources:core_dust" and core_dust_power or charged_particle_power, false
+        return fuel_name == "sbz_resources:core_dust" and CORE_DUST_OUTPUT or CHARGED_PARTICLE_OUTPUT, false
     end,
     input_inv = "main",
     output_inv = "main",
@@ -119,10 +126,7 @@ do -- Simple Charge Generator recipe scope
     })
 end
 
--- Sits between the simple generator (30) and the antimatter generator (600).
--- 150*20 => 3000 power per compressed core dust, a bit better than burning the 9 dust on their own (2700)
-local compressed_dust_power = 150
-local compressed_gen_tint = "^[colorize:#7a5cff:70"
+------ Terrible nonsense we have to do for the slot image ------
 
 local function escape_combine_arg(tex)
 	return (tex:gsub("[\\^:&]", "\\%0"))
@@ -130,8 +134,8 @@ end
 
 local cube_size = 144
 local bg = "[fill:" .. cube_size .. "x" .. cube_size .. ":0,0:#00000050"
-local inv_cube = core.inventorycube("compressed_core_dust.png")
-		.. "^[opacity:75^[hsl:0:-50:0"
+local inv_cube = core.inventorycube("simple_charged_field.png")
+		.. "^[opacity:160"
 
 local slot_image = "[combine:" .. cube_size .. "x" .. cube_size
 		.. ":0,0=" .. escape_combine_arg(bg)
@@ -141,10 +145,12 @@ local slot_image = "[combine:" .. cube_size .. "x" .. cube_size
 local escaped_slot = core.formspec_escape(slot_image)
 local slot_images = "listimages[" .. escaped_slot .. ";" .. escaped_slot .. "]"
 
+------ End of terrible nonsense ------
+
 sbz_api.register_stateful_generator("sbz_power:compressed_charge_generator", {
     description = S("Compressed Charge Generator"),
     sounds = sbz_audio.machine(),
-    tiles = { "simple_charge_generator_off.png" .. compressed_gen_tint },
+    tiles = { "simple_charge_generator_off.png" .. COMPRESSED_GEN_TINT },
 
     groups = { dig_immediate = 2, sbz_machine = 1, pipe_connects = 1 },
     sunlight_propagates = true,
@@ -171,7 +177,13 @@ sbz_api.register_stateful_generator("sbz_power:compressed_charge_generator", {
     action_interval = 20,
     action = function(pos, node, meta)
         local inv = meta:get_inventory()
-        if not inv:contains_item("main", "sbz_resources:compressed_core_dust") then
+        if
+            not (
+                inv:contains_item("main", "sbz_resources:compressed_core_dust")
+                or inv:contains_item("main", "sbz_power:simple_charged_field")
+                or inv:contains_item("main", "sbz_power:solid_charged_field")
+            )
+        then
             core.add_particlespawner({
                 amount = 10,
                 time = 1,
@@ -195,6 +207,7 @@ sbz_api.register_stateful_generator("sbz_power:compressed_charge_generator", {
         end
 
         local stack = inv:get_stack("main", 1)
+        local fuel_name = stack:get_name()
         if stack:is_empty() then
             meta:set_string("infotext", "Stopped")
             return 0, true
@@ -222,16 +235,22 @@ sbz_api.register_stateful_generator("sbz_power:compressed_charge_generator", {
             glow = 10,
         })
         meta:set_string("infotext", "Running")
-        return compressed_dust_power, false
+        if fuel_name == "sbz_power:solid_charged_field" then
+            -- Skip default interval reset so the field runs for the full extended duration.
+            meta:set_int("count", 20 * SOLID_CHARGED_FIELD_MULTIPLIER)
+            return SOLID_CHARGED_FIELD_OUTPUT, true
+        end
+        return fuel_name == "sbz_resources:compressed_core_dust" and COMPRESSED_CORE_DUST_OUTPUT
+            or SIMPLE_CHARGED_FIELD_OUTPUT, false
     end,
     input_inv = "main",
     output_inv = "main",
-    info_generated = compressed_dust_power,
+    info_generated = COMPRESSED_CORE_DUST_OUTPUT,
     info_extra = { S("Consumes 1 compressed core dust every 20 seconds") },
     autostate = true,
 }, {
     light_source = 14,
-    tiles = { "simple_charge_generator.png" .. compressed_gen_tint },
+    tiles = { "simple_charge_generator.png" .. COMPRESSED_GEN_TINT },
 })
 
 do -- Compressed Charge Generator recipe scope
