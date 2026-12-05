@@ -258,7 +258,7 @@ function sbz_api.assemble_habitat_tree(start_pos, destroy)
                     or def.walkable == false
                     or def.collision_box ~= nil
                     or def.node_box ~= nil
-                ) and name ~= "sbz_bio:airlock"
+                ) and (IG(name, "habitat_solid") <= 0)
             then
                 conduct = true
             end
