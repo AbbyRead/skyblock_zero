@@ -124,6 +124,23 @@ end
 local compressed_dust_power = 150
 local compressed_gen_tint = "^[colorize:#7a5cff:70"
 
+local function escape_combine_arg(tex)
+	return (tex:gsub("[\\^:&]", "\\%0"))
+end
+
+local cube_size = 144
+local bg = "[fill:" .. cube_size .. "x" .. cube_size .. ":0,0:#00000050"
+local inv_cube = core.inventorycube("compressed_core_dust.png")
+		.. "^[opacity:75^[hsl:0:-50:0"
+
+local slot_image = "[combine:" .. cube_size .. "x" .. cube_size
+		.. ":0,0=" .. escape_combine_arg(bg)
+		.. ":0,0=" .. escape_combine_arg(inv_cube)
+		.. "]"
+
+local escaped_slot = core.formspec_escape(slot_image)
+local slot_images = "listimages[" .. escaped_slot .. ";" .. escaped_slot .. "]"
+
 sbz_api.register_stateful_generator("sbz_power:compressed_charge_generator", {
     description = S("Compressed Charge Generator"),
     sounds = sbz_audio.machine(),
@@ -143,8 +160,9 @@ sbz_api.register_stateful_generator("sbz_power:compressed_charge_generator", {
         formspec_version[7]
         size[8.2,9]
         style_type[list;spacing=.2;size=.8]
-        item_image[3.45,1.95;0.9,0.9;sbz_resources:compressed_core_dust]
+        ]] .. slot_images .. [[
         list[context;main;3.5,2;1,1;]
+        listimages[;]
         list[current_player;main;0.2,5;8,4;]
         listring[]
              ]]
