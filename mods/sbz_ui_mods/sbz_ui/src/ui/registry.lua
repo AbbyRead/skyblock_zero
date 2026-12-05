@@ -28,6 +28,16 @@ sbz_ui.button_order = {
 ---Name -> def index of `sbz_ui.buttons`, which stays an ordered array for display.
 local button_by_name = {}
 
+---Registration counter shared by buttons and button providers, so ties in `order` keep registration order across
+---both. Kept in a weak table so the defs themselves (which become gui.ImageButton defs) stay free of it.
+local registration_seq = 0
+local seq_of = setmetatable({}, { __mode = "k" })
+
+local function next_seq()
+    registration_seq = registration_seq + 1
+    return registration_seq
+end
+
 ---Insert a button after every button whose `order` is lower or equal.
 ---@param def ButtonDef
 local function insert_button(def)
@@ -120,6 +130,7 @@ function sbz_ui.register_button(name, def)
     def.name = name
     def.order = def.order or sbz_ui.button_order.default
     button_by_name[name] = def
+    seq_of[def] = next_seq()
     insert_button(def)
 end
 
@@ -139,6 +150,7 @@ function sbz_ui.override_button(name, redef)
     end
     if redef.order ~= nil then
         table.remove(sbz_ui.buttons, table.indexof(sbz_ui.buttons, def))
+        seq_of[def] = next_seq() -- Last among the buttons with the same order
         insert_button(def)
     end
 end
@@ -158,3 +170,143 @@ function sbz_ui.register_player_settings_screen(def, pos)
     assert(type(def.build) == "function", "Cannot register settings screen: missing build or not function")
     table.insert(sbz_ui.settings_screens, pos or (#sbz_ui.settings_screens + 1), def)
 end
+
+
+-- Button providers: tab buttons that depend on the player
+
+---@type table<string, ButtonProviderDef>
+local provider_by_name = {}
+---Providers in registration order
+---@type ButtonProviderDef[]
+local provider_list = {}
+
+local warned = {}
+
+---Log a problem once per key; providers run on every redraw
+---@param key string
+---@param message string
+local function warn_once(key, message)
+    if warned[key] then return end
+    warned[key] = true
+    core.log("warning", "[sbz_ui] " .. message)
+end
+
+---Registers a button provider: a function that lists tab buttons for one player, called each time the tab strip is
+---built. Use it for buttons that come and go with the player's state, such as one button per item in an inventory
+---(`register_button` + `condition` needs the buttons known in advance). The provider's buttons are ordered with the
+---registered ones by `order`; ties keep registration order, and a provider's buttons keep their list order. Asserts the
+---name is unused and `def.buttons` is a function
+---@param name string
+---@param def ButtonProviderDef
+function sbz_ui.register_button_provider(name, def)
+    local what = "Cannot register button provider"
+    assert(type(name) == "string", what .. ": name must be a string")
+    what = what .. " '" .. name .. "'"
+    assert(type(def) == "table", what .. ": def must be a table")
+    assert(type(def.buttons) == "function", what .. ": buttons must be a function")
+    assert(
+        def.order == nil or (type(def.order) == "number" and def.order == def.order),
+        what .. ": order must be a number or nil"
+    )
+    assert(def.hide_lite == nil or type(def.hide_lite) == "boolean", what .. ": hide_lite must be a boolean or nil")
+    assert(not provider_by_name[name], what .. ": already registered")
+    def.name = name
+    def.order = def.order or sbz_ui.button_order.default
+    seq_of[def] = next_seq()
+    provider_by_name[name] = def
+    provider_list[#provider_list + 1] = def
+end
+
+---Run a provider for one player and return copies of its valid buttons. A provider that errors, or a button that is
+---invalid or whose name is already taken, is skipped with one warning instead of breaking the inventory window.
+---@param player PlayerRef
+---@param provider ButtonProviderDef
+---@param seen? table<string, true> Names already listed in this pass; updated
+---@return ButtonDef[]
+local function expand_provider(player, provider, seen)
+    seen = seen or {}
+    local ok, list = pcall(provider.buttons, player)
+    if not ok then
+        warn_once(provider.name .. ":error:" .. tostring(list), ("Button provider '%s' failed: %s"):format(provider.name, tostring(list)))
+        return {}
+    end
+    if type(list) ~= "table" then
+        if list ~= nil then
+            warn_once(provider.name .. ":type", ("Button provider '%s' must return a list of buttons"):format(provider.name))
+        end
+        return {}
+    end
+
+    local defs = {}
+    for _, def in ipairs(list) do
+        local dname = type(def) == "table" and def.name or "?"
+        local what = ("Button provider '%s' button '%s'"):format(provider.name, tostring(dname))
+        local valid, err = pcall(function()
+            check_button(what, def, true)
+            assert(type(def.name) == "string", what .. ": name must be a string")
+            assert(not button_by_name[def.name], what .. ": name is used by a registered button")
+            assert(not seen[def.name], what .. ": duplicate name")
+        end)
+        if valid then
+            seen[def.name] = true
+            -- The provider may hand out shared tables; never write into them
+            local copy = {}
+            for key, value in pairs(def) do
+                copy[key] = value
+            end
+            copy.provider = provider.name
+            copy.order = copy.order or provider.order
+            if copy.hide_lite == nil then copy.hide_lite = provider.hide_lite end
+            defs[#defs + 1] = copy
+        else
+            warn_once(provider.name .. ":" .. tostring(dname) .. ":" .. tostring(err), tostring(err))
+        end
+    end
+    return defs
+end
+
+---Every tab button one player can currently see listed, in strip order: registered buttons plus the buttons of all
+---providers, sorted by `order` and then registration order. `condition` and `hide_lite` are not applied here. Treat
+---the result as read-only: with no providers registered it is `sbz_ui.buttons` itself
+---@param player PlayerRef
+---@return ButtonDef[]
+function sbz_ui.get_buttons(player)
+    if #provider_list == 0 then return sbz_ui.buttons end
+
+    local entries = {}
+    for _, def in ipairs(sbz_ui.buttons) do
+        entries[#entries + 1] = { def = def, order = def.order, seq = seq_of[def], sub = 0 }
+    end
+    local seen = {}
+    for _, provider in ipairs(provider_list) do
+        for index, def in ipairs(expand_provider(player, provider, seen)) do
+            entries[#entries + 1] = { def = def, order = def.order, seq = seq_of[provider], sub = index }
+        end
+    end
+    table.sort(entries, function(a, b)
+        if a.order ~= b.order then return a.order < b.order end
+        if a.seq ~= b.seq then return a.seq < b.seq end
+        return a.sub < b.sub
+    end)
+
+    local buttons = {}
+    for index, entry in ipairs(entries) do
+        buttons[index] = entry.def
+    end
+    return buttons
+end
+
+---The def a provider lists for a player right now under `button_name`, or nil when it no longer lists it. Used to
+---re-check a click on a button that was drawn earlier
+---@param player PlayerRef
+---@param provider_name string
+---@param button_name string
+---@return ButtonDef?
+function sbz_ui.get_provider_button(player, provider_name, button_name)
+    local provider = provider_by_name[provider_name]
+    if not provider then return nil end
+    for _, def in ipairs(expand_provider(player, provider)) do
+        if def.name == button_name then return def end
+    end
+end
+

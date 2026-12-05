@@ -15,6 +15,15 @@ local UNSELECTED_SCALE = 0.8 -- Size of a category button that is not the active
 ---@return boolean redraw
 local function on_tab_click(player, ctx, def)
     local player_name = player:get_player_name()
+    if def.provider then
+        -- Drawn from a button provider: it may have stopped listing the button since, so use its current def
+        local current = sbz_ui.get_provider_button(player, def.provider, def.name)
+        if not current then
+            sbz_ui.show_error(player, S("Action disallowed. Preconditions not met."))
+            return true
+        end
+        def = current
+    end
     -- The client can send a button that was drawn disabled
     if def.condition and not def.condition(player) then
         sbz_ui.show_error(player, S("Action disallowed. Preconditions not met."))
@@ -40,13 +49,13 @@ local function resolve_field(value, player)
 end
 
 -- Fields of a button def that are not gui.ImageButton fields
-local REGISTRY_FIELDS = { condition = true, hide_lite = true, on_event = true, order = true }
+local REGISTRY_FIELDS = { condition = true, hide_lite = true, on_event = true, order = true, provider = true }
 
 function sbz_ui.tab_buttons(player, ctx, style)
     local hide_disabled = sbz_ui.get_setting(player, "hide_disabled_buttons")
     local widgets = {}
 
-    for _, def in ipairs(sbz_ui.buttons) do
+    for _, def in ipairs(sbz_ui.get_buttons(player)) do
         if not (style.is_lite_mode and def.hide_lite) then
             local texture = resolve_field(def.texture_name, player)
             if def.condition == nil or def.condition(player) then
