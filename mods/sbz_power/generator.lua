@@ -135,7 +135,8 @@ sbz_api.register_stateful_generator("sbz_power:compressed_charge_generator", {
 
     on_construct = function(pos)
         local meta = core.get_meta(pos)
-        meta:get_inventory():set_size("main", 1)
+        local inv = meta:get_inventory()
+        inv:set_size("main", 1)
         meta:set_string(
             "formspec",
             [[
@@ -152,11 +153,56 @@ sbz_api.register_stateful_generator("sbz_power:compressed_charge_generator", {
     action_interval = 20,
     action = function(pos, node, meta)
         local inv = meta:get_inventory()
-        local fuel = inv:remove_item("main", "sbz_resources:compressed_core_dust")
-        if fuel:is_empty() then
+        if not inv:contains_item("main", "sbz_resources:compressed_core_dust") then
+            core.add_particlespawner({
+                amount = 10,
+                time = 1,
+                minpos = { x = pos.x - 0.5, y = pos.y - 0.5, z = pos.z - 0.5 },
+                maxpos = { x = pos.x + 0.5, y = pos.y + 0.5, z = pos.z + 0.5 },
+                minvel = { x = -0.5, y = -0.5, z = -0.5 },
+                maxvel = { x = 0.5, y = 0.5, z = 0.5 },
+                minacc = { x = 0, y = 0, z = 0 },
+                maxacc = { x = 0, y = 0, z = 0 },
+                minexptime = 5,
+                maxexptime = 10,
+                minsize = 0.5,
+                maxsize = 1.0,
+                collisiondetection = false,
+                vertical = false,
+                texture = "error_particle.png",
+                glow = 10,
+            })
             meta:set_string("infotext", "Stopped")
             return 0, true
         end
+
+        local stack = inv:get_stack("main", 1)
+        if stack:is_empty() then
+            meta:set_string("infotext", "Stopped")
+            return 0, true
+        end
+
+        stack:take_item(1)
+        inv:set_stack("main", 1, stack)
+
+        core.add_particlespawner({
+            amount = 25,
+            time = 1,
+            minpos = { x = pos.x - 0.5, y = pos.y - 0.5, z = pos.z - 0.5 },
+            maxpos = { x = pos.x + 0.5, y = pos.y + 0.5, z = pos.z + 0.5 },
+            minvel = { x = 0, y = 5, z = 0 },
+            maxvel = { x = 0, y = 5, z = 0 },
+            minacc = { x = 0, y = 0, z = 0 },
+            maxacc = { x = 0, y = 0, z = 0 },
+            minexptime = 1,
+            maxexptime = 3,
+            minsize = 0.5,
+            maxsize = 1.0,
+            collisiondetection = false,
+            vertical = false,
+            texture = "charged_particle.png",
+            glow = 10,
+        })
         meta:set_string("infotext", "Running")
         return compressed_dust_power, false
     end,
