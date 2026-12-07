@@ -20,283 +20,297 @@ You should have received a copy of the GNU General Public License along with thi
 
 ## Models
 
-`models/turret.bbmodel` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+You may find each of these inside `models/` or a subfolder thereof.
 
-`models/turret.gltf` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`turret.bbmodel` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+
+`turret.gltf` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
 ## Images and Textures
 
-`textures/advanced_battery.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+You may find each of these inside `textures/` or a subfolder thereof.
 
-`textures/advanced_matter_extractor.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+`advanced_battery.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
-`textures/airtight_power_cable.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`advanced_matter_extractor.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
-`textures/antimatter_gen_side.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`airtight_power_cable.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/antimatter_gen_side_on.aseprite` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`antimatter_gen_side.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/antimatter_gen_side_on.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`antimatter_gen_side_on.aseprite` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/antimatter_gen_top.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`antimatter_gen_side_on.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/battery.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+`antimatter_gen_top.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/block_frame_white.png` white square frame by F3mboyPhoenix. CC0
+`battery.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
-`textures/charged_field_residue.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+`block_frame_white.png` white square frame by F3mboyPhoenix. CC0
 
-`textures/creative_battery.png` blue square frame with dark fill by TheEt1234.
+`charged_field_residue.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
-`textures/creative_battery_power_gen.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`creative_battery.png` blue square frame with dark fill by TheEt1234.
 
-`textures/creative_battery_power_gen.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`creative_battery_power_gen.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/creative_pump_pipe.png` Copyright (C) 2025 watilin. CC BY-SA 4.0.
+`creative_battery_power_gen.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/creative_pump_side.png` Copyright (C) 2025 watilin. CC BY-SA 4.0.
+`creative_pump_pipe.png` Copyright (C) 2025 watilin. CC BY-SA 4.0.
 
-`textures/crystal_grower.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`creative_pump_side.png` Copyright (C) 2025 watilin. CC BY-SA 4.0.
 
-`textures/crystal_grower.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`crystal_grower.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/crystal_grower_side.png` maroon square frame with dark fill by TheEt1234.
+`crystal_grower.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/delayer.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`crystal_grower_side.png` maroon square frame with dark fill by TheEt1234.
 
-`textures/luanium_fuser.png` `textures/luanium_fuser.ase` Copyright (C) 2026 TheEt1234. CC BY-SA 4.0
+`delayer.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/luanium_fuser_off.png` Copyright (C) 2026 TheEt1234. CC BY-SA 4.0
+`luanium_fuser.png` `luanium_fuser.ase` Copyright (C) 2026 TheEt1234. CC BY-SA 4.0
 
-`textures/engraver.ase` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`luanium_fuser_off.png` Copyright (C) 2026 TheEt1234. CC BY-SA 4.0
 
-`textures/engraver.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`engraver.ase` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/engraver_side.png` dark green square frame with green fill by TheEt1234.
+`engraver.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/extractor.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
+`engraver_side.png` dark green square frame with green fill by TheEt1234.
+
+`extractor.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
 	- Made from the original via pixel extrapolation
 
-`textures/fluid_capturer_bottom.png` blue square frame with white fill by TheEt1234.
+`fluid_capturer_bottom.png` blue square frame with white fill by TheEt1234.
 
-`textures/fluid_capturer_side.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`fluid_capturer_side.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/fluid_capturer_side.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`fluid_capturer_side.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/fluid_capturer_top.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`fluid_capturer_top.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/fluid_capturer_top.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`fluid_capturer_top.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/fluid_pipe.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`fluid_pipe.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/fluid_switch_end.png`
+`fluid_switch_end.png`
 
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 - Copyright (C) 2026 F3mboyPhoenix CC BY-SA 4.0
 	- texture a copy of sbz_power/switch_end.png
 
-`textures/fluid_switch_off.png`
+`fluid_switch_off.png`
 
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 - Copyright (C) 2026 F3mboyPhoenix CC BY-SA 4.0 
 	- texture a copy of sbz_power/switch_off.png
 
-`textures/fluid_switch_on.png`
+`fluid_switch_on.png`
 
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 - Copyright (C) 2026 F3mboyPhoenix CC BY-SA 4.0 
 	- texture a copy of sbz_power/switch_on.png
 	
-`textures/fluid_tank_side.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`fluid_tank_side.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/fluid_tank_top.png` blue square frame with white fill by TheEt1234.
+`fluid_tank_top.png` blue square frame with white fill by TheEt1234.
 
-`textures/furnace_arrow.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`furnace_arrow.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/furnace_plus.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`furnace_plus.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/fx_attracted.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`fx_attracted.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/infinite_storinator_front.png` Copyright (C) 2024 theidealist. CC BY-SA 4.0.
+`infinite_storinator_front.png` Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 
-`textures/infinite_storinator_side.png` Copyright (C) 2024 theidealist. CC BY-SA 4.0.
+`infinite_storinator_side.png` Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 
-`textures/interactor_bottom.png` Copyright (C) 2024 theidealist, TheEt1234. CC BY-SA 4.0.
+`interactor_bottom.png` Copyright (C) 2024 theidealist, TheEt1234. CC BY-SA 4.0.
 
-`textures/interactor_side.png` Copyright (C) 2024 theidealist. CC BY-SA 4.0.
+`interactor_side.png` Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 
-`textures/interactor_top.png` Copyright (C) 2024 theidealist. CC BY-SA 4.0.
+`interactor_top.png` Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 
-`textures/item_sensor.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`item_sensor.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/item_vacuum.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`item_vacuum.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/laser_sender_laser_side.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`laser_sender_laser_side.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/laser_sender_power_side.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`laser_sender_power_side.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/laser_sender_side_off.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`laser_sender_side_off.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/laser_sender_side_on.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`laser_sender_side_on.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/lgate_and.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`lgate_and.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/lgate_base.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`lgate_base.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/lgate_buffer.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`lgate_buffer.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/lgate_nand.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`lgate_nand.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/lgate_nor.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`lgate_nor.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/lgate_not.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`lgate_not.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/lgate_or.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`lgate_or.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/lgate_xnor.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`lgate_xnor.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/lgate_xor.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`lgate_xor.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/light_sensor.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`light_sensor.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/liquid_source.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`liquid_source.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/machine_controller.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`machine_controller.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/manual_crafter.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`manual_crafter.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/node_detector.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`manual_crafter.png` 
 
-`textures/phlogiston_fuser_off.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`mc_2x2_grid.png`, `mc_3x3_grid.png`, `mc_blank_face.png`, `mc_crafting_arrow.png` Copyright (C) 2026 AbbyRead. CC BY-SA 4.0.
+Based on `manual_crafter.png` by TheEt1234. CC BY-SA 4.0.
 
-`textures/phlogiston_fuser_on.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`mc_single_grid.png` Copyright (C) 2026 AbbyRead. CC BY-SA 4.0.
+Based on `manual_crafter.png` by TheEt1234. CC BY-SA 4.0.
 
-`textures/phlogiston_fuser_on.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`node_detector.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/phlogiston_fuser_side.png` white square frame with dark fill by TheEt1234.
+`phlogiston_fuser_off.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/phosphor_on.png` grey square by TheEt1234.
+`phlogiston_fuser_on.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/phosphor_overlay.png` dark green square frame by theidealist.
+`phlogiston_fuser_on.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/photon_energy_converter.png` Copyright (C)TheEt1234. CC BY-SA 4.0.
+`phlogiston_fuser_side.png` white square frame with dark fill by TheEt1234.
 
-`textures/power_battery_instatube.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
+`phosphor_on.png` grey square by TheEt1234.
 
-`textures/power_instatube.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
+`phosphor_overlay.png` dark green square frame by theidealist.
 
-`textures/power_tube_noctr.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
+`photon_energy_converter.png` Copyright (C)TheEt1234. CC BY-SA 4.0.
 
-`textures/power_tube_plain.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
+`power_battery_instatube.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
 
-`textures/power_lamp_off.png` grey square frame with grey fill by TheEt1234.
+`power_instatube.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
 
-`textures/power_pipe.png`
+`power_tube_noctr.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
+
+`power_tube_plain.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
+
+`power_lamp_off.png` grey square frame with grey fill by TheEt1234.
+
+`power_pipe.png`
 
 - Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
-`textures/pump_input.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`pump_input.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/pump_output.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`pump_output.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/pump_side.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`pump_side.ase` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/pump_side.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`pump_side.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/reactor_builder_side.png` dark blue square frame with blue fill by TheEt1234.
+`reactor_builder_side.png` dark blue square frame with blue fill by TheEt1234.
 
-`textures/reactor_builder_top.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`reactor_builder_top.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/reactor_coolantport.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`reactor_coolantport.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/reactor_core.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`reactor_core.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/reactor_explosion_particle.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`reactor_explosion_particle.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/reactor_infoscreen.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`reactor_infoscreen.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/reactor_item_input.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`reactor_item_input.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/reactor_powerport.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`reactor_powerport.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/reactor_shell.png` dark blue square frame by TheEt1234.
+`reactor_shell.png` dark blue square frame by TheEt1234.
 
-`textures/rein_power_pipe.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
+`rein_power_pipe.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
 
-`textures/rein_airtight_power_cable.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
+`rein_airtight_power_cable.png` Copyright (C) 2026 F3mboyPhoenix. CC BY-SA 4.0.
 
-`textures/sensor_linker.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`sensor_linker.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/simple_charged_field.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+`simple_charged_field.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
-`textures/simple_charge_generator.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+`simple_charge_generator.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
-`textures/simple_charge_generator_off.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
+`simple_charge_generator_off.png` Copyright (C) 2024 TheEt1234. CC BY-SA 4.0.
 
-`textures/simple_matter_extractor.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+`simple_matter_extractor.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
-`textures/solid_charged_field.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`solid_charged_field.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/starlight_catcher_side.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`starlight_catcher_side.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/starlight_catcher_up.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`starlight_catcher_up.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/starlight_collector.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
+`starlight_collector.png` Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 
-`textures/super_power_lamp_off.png` grey square frame with yellow fill by TheEt1234.
+`super_power_lamp_off.png` grey square frame with yellow fill by TheEt1234.
 
-`textures/switching_station.png`
+`switching_station.png`
 
 - Copyright (C) 2024 ChefZander. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 - Copyright (C) 2026 AbbyRead. CC BY-SA 4.0.
 
-`textures/switch_end.png`
+`switch_end.png`
 
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
-`textures/switch_off.png`
+`switch_off.png`
 
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
-`textures/switch_on.png`
+`switch_on.png`
 
 - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
 - Copyright (C) 2025 Aredron. CC BY-SA 4.0.
 
-`textures/switch_private_off.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`switch_private_off.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/switch_private_on.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`switch_private_on.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/switch_public_off.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`switch_public_off.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/switch_public_on.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`switch_public_on.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/teleport_battery.png` Copyright (C) 2025 lnee94. CC BY-SA 4.0.
+`teleport_battery.png` Copyright (C) 2025 lnee94. CC BY-SA 4.0.
 
-`textures/turret.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`turret.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/turret_front.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`turret_front.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/turret_inv.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
+`turret_inv.png` Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`textures/very_advanced_battery.png` pink square frame with dark pink fill by TheEt1234.
+`very_advanced_battery.png` pink square frame with dark pink fill by TheEt1234.
 
 ## Sounds and SFX
 
-`sounds/door-lock-43124.ogg`
+You may find each of these inside `sounds/` or a subfolder thereof.
+
+`door-lock-43124.ogg`
 
 - "Door Lock.wav" by dster777. CC0. https://freesound.org/s/344551/.
 - Derivative asset for Skyblock: Zero.
   - Copyright (C) 2024 theidealist. CC BY-SA 4.0.
   - Copyright (C) 2025 TheEt1234. CC BY-SA 4.0.
 
-`sounds/sbz_amgen_loop.ogg`
+`sbz_amgen_loop.ogg`
 
 - edited, bespoke foley recording by AbbyRead. CC0 v1.0.
