@@ -255,4 +255,5 @@ core.register_chatcommand("dev_test_rain", {
     privs = { ["server"] = true },
     func = function(name, param) end,
 })
-dofile(core.get_modpath("sbz_devtools") .. "/dump_registry.lua")
+local dump_registry = dofile(core.get_modpath("sbz_devtools") .. "/dump_registry.lua")
+assert(loadfile(core.get_modpath("sbz_devtools") .. "/nodegrid.lua"))(dump_registry)

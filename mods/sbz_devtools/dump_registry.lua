@@ -220,6 +220,18 @@ local function collect_unlocked()
     return unlocked
 end
 
+---Return the sorted names of all player-accessible nodes (see top of file).
+---@return string[]
+function M.accessible_nodes()
+    local unlocked = collect_unlocked()
+    local names = {}
+    for name, def in pairs(core.registered_nodes) do
+        if M.is_accessible(name, def, unlocked) then names[#names + 1] = name end
+    end
+    table.sort(names)
+    return names
+end
+
 local function collect_items(unlocked)
     local result = { nodes = {}, craftitems = {}, tools = {}, other_items = {} }
     for name, def in pairs(core.registered_items) do
