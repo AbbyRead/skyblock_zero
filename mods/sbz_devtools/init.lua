@@ -257,3 +257,4 @@ core.register_chatcommand("dev_test_rain", {
 })
 local dump_registry = dofile(core.get_modpath("sbz_devtools") .. "/dump_registry.lua")
 assert(loadfile(core.get_modpath("sbz_devtools") .. "/nodegrid.lua"))(dump_registry)
+assert(loadfile(core.get_modpath("sbz_devtools") .. "/itembrowser.lua"))(dump_registry)
