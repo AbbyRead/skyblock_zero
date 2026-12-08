@@ -1,3 +1,180 @@
+# Release 48
+
+### New Content / Added Features
+
+* **Added find mode to the node inspector** (@lnee) - `5e4bc552`
+* **Allowed editing filters on InstaTube item filters** (@lnee) - `840bf3a5`
+* **Added a message bus node** (@lnee) - `fbe6520d`
+* **Added the Infuser, Power Fluid Pipe, and Cooling Coils, and unlocked Melter and Cooler for normal gameplay** (@f3mboy-phoenix) - `c6bb083c`
+* **Added experimental High Density Stacking Compressor** (@JaneJuice) - `48f0afd9`
+* **Replaced pebble (singular) with a new equivalent rock item** (@AbbyRead) - `4068a129`
+* **Added a new pebbles (plural) item** (@AbbyRead) - `845f2a52`
+* **Added enhanced versions of rock and pebbles** (@AbbyRead) - `7f1760dd`
+* **Added enhanced_gravel node and recipes** (@AbbyRead) - `24f0ee7b`
+* **Added enhanced_stone node and recipes** (@AbbyRead) - `7ec3a12a`
+* **Added convenience recipes for compressed_core_dust** (@AbbyRead) - `7f9a608f`
+* **Added recipes to convert between gravel and pebbles directly** (@AbbyRead) - `f6386a8f`
+* **Added recipes to directly create stone sub-blocks** (@AbbyRead) - `45470e4e`
+* **Added sub-block recipes for enhanced rocks** (@AbbyRead) - `6b9e5ac3`
+* **Added output preview visuals to the outside of manual crafters** (@Bast Johnson) - `887edc8c`
+* **Added the fissile salt reactor (no textures)** (@chefzander) - `9ff97ca2`
+* **Added battery time left display on the switching station** (@chefzander) - `aa54a2f3`
+* **Added the Compressed Charge Generator** (@chefzander) - `69df733c`
+* **Added a new menu theme and backgrounds** (@chefzander) - `81e7d88b`
+* **Added the Where From? mod** (@chefzander) - `4b07ed52`
+* **Allowed for changeable coloring** (@lnee) - `1314d9b0`
+* **Added option to fixlighting** (@lnee) - `dae61ea7`
+* **Added a different way to craft stone back into matter** (@AbbyRead) - `62f06b76`
+* **Added an Extractor API for creating arbitrary extractor machines easily** (@f3mboy-phoenix) - `0e74083c`
+* **Added Fast Matter Extractor** (@AbbyRead) - `c7da5991`
+* **Added a matter reconstructor machine (beta)** (@AbbyRead) - `81c00fc4`
+* **Added a system to register safenet blockers** (@lnee) - `2ca6470a`
+* **Added wormhole locking and renaming, inventory wormholes with disableable inventory button, punch toggle, bag support, plus bugfixes** (@f3mboy-phoenix) - `77f6c291`, `b2bf09c8`, `bf5f20be`, `f66ca03c`
+* **Added compressor recipes for matter and antimatter blobs** (@AbbyRead) - `eaabe615`
+* **Added fullbright lighting toggle button and chat command** (@AbbyRead) - `5c3f819b`
+* **Added a teleport-to-core button to the player inventory menu** (@AbbyRead) - `1ffccd2f`
+* **Added centrifuge recipes for enhanced pebbles and enhanced gravel** (@AbbyRead) - `401e59b4`
+* **Added a pitch/gain randomizing audio player function to sbz_audio** (@AbbyRead) - `13b3ea54`
+* **Added a quest completion chime** (@AbbyRead) - `e0126a85`
+* **Added a staggered sound helper to sbz_audio so overlapping audio sounds better** (@AbbyRead) - `d505c29b`
+* **Added flashlight** (@f3mboy-phoenix) - `17919ec9`
+* **Added config for maker asteroids to launch on their own** (@AbbyRead) - `d4c77b2b`
+* **Added more robust support for recycling recipes in sbz_base API** (@AbbyRead) - `7548fe7e`
+* **Added instatube and basic switches** (@f3mboy-phoenix) - `0e8f062d`
+* **Added pebble consolidation to the crusher, with a general API for it** (@AbbyRead) - `8d8a9807`
+* **Added the Forgotten Fluid Switch** (@f3mboy-phoenix) - `eeaea3da`
+* **Let items define their own where_from** (@f3mboy-phoenix) - `dbae1e66`
+* **Added Fluid, Drill, and Emitter APIs** (@f3mboy-phoenix) - `484aef8b`
+* **Added unified button providers** (@f3mboy-phoenix) - `9022c4d6`
+
+### Major Bug Fixes
+
+* **Fixed parsing of spawn_zone_range setting** (@Bojidar Marinov) - `8050a44b`
+* **Fixed a crash in the power sensor linker** (@lnee) - `c6bb3f55`
+* **Fixed crash on craftguide for unregistered items** (@AbbyRead) - `4e979be8`
+* **Made reinforcement paste respect protection** (@chefzander) - `bd92fce0`
+* **Fixed electric drill breaking when it runs empty** (@chefzander) - `7188cad0`
+* **Made the Machine Controller quest completable** (@chefzander) - `924e1140`
+* **Fixed crash from a stamina check in sbz_ui** (@AbbyRead) - `aa20d219`
+* **Fixed pebble enhancer and centrifuge output not showing up after the sbz_ui introduction** (@lnee) - `48154420`
+* **Fixed the jumpdrive dupe/crash** (@lnee) - `69cc2543`
+
+### Fixes & Improvements
+
+* **Removed power_needed from turret, as it was overwriting infotext** (@Bojidar Marinov) - `7d464ecb`
+* **Required the owner to break the protector** (@apollo) - `bb0da34f`
+* **Included server admin and staff in area protection** (@apollo) - `ed66d2be`
+* **Added error for not enough coolant to the reactors** (@f3mboy-phoenix) - `54b3629e`
+* **Let on_enter fire outside realms too** (@lnee) - `593a2119`
+* **Clumped emitter items together** (@f3mboy-phoenix) - `5f3340ca`
+* **Replaced the bomb_stick texture with a newer, fancier alternative** (@AbbyRead) - `7e404182`
+* **Improved wormhole texture just a bit** (@AbbyRead) - `349ddc12`
+* **Prevented instatubes from inserting back where an item came from** (@Bojidar Marinov) - `b9f40d84`
+* **Fixed inserting directly into a one-directional instatube** (@Bojidar Marinov) - `c044c41c`
+* **Removed habitat_conducts in redundant places and replaced it with habitat_solid where it matters (e.g. airlock)** (@f3mboy-phoenix) - `6b3dba22`
+* **Made drawers handle oversized stacks properly** (@JaneJuice) - `c43d2470`
+* **Aligned HDSC output slots and added Max compression entry** (@JaneJuice) - `a228735f`
+* **Fixed a missing quest trigger** (@f3mboy-phoenix) - `a961c7fe`
+* **Made item buttons ignore unregistered item names** (@AbbyRead) - `b0c761f6`
+* **Made switching_station take an antimatter_blob instead of the middle matter_plate** (@AbbyRead) - `15919d25`
+* **Made compressor and crusher craftable sooner** (@AbbyRead) - `9eb51bb4`
+* **Made crushing 1 stone give 2 gravel** (@AbbyRead) - `9114890e`
+* **Changed matter_plate recipe to 2x2 matter_blob input for 16 matter_plate output** (@AbbyRead) - `45e32263`
+* **Changed reinforced_matter recipe to be compression based** (@AbbyRead) - `553cc6fb`
+* **Changed reinforced_antimatter recipe to be compression based** (@AbbyRead) - `b1062e2f`
+* **Fixed compression recipe collisions** (@AbbyRead) - `e5bd9083`
+* **Fixed laser sound being audible everywhere on the server** (@f3mboy-phoenix) in PR #207 - `b50ae45b`
+* **Made the BGM slider appear and act continuous in its updates** (@AbbyRead) - `d69b6166`
+* **Changed "Muonium Glue" to "Muonium Paste" for better edibility connotation** (@AbbyRead) - `aa79ec2c`
+* **Repaired broken or outdated use of certain item names and aliases** (@AbbyRead) - `83e031af`
+* **Made area protector zone indicator hologram glow when active** (@AbbyRead) - `df334c02`
+* **Prevented damage to player in creative mode** (@AbbyRead) - `99eb7c95`
+* **Implemented jumpdrive formspec through an AST with dynamic sizing and spacing** (@AbbyRead) - `ba6b0fd4`
+* **Made sending players back to the core find a free spot** (@chefzander) - `11843ac2`
+* **Made instatube ask the receiving machine before inserting** (@chefzander) - `56321528`
+* **Fixed jetpack icon staying on after it was switched off** (@chefzander) - `87136207`
+* **Made meteorites form when they hit water** (@chefzander) - `3814d9be`
+* **Made natural meteorites spawn near a random player** (@chefzander) - `6122c6d7`
+* **Nerfed batteries** (@chefzander) - `48f156a1`
+* **Polished the inventory UI: fixed lite mode layout, equipment screen jank, and lookup/refill/trash slot placement, improved space theme colors and default category, repaired settings defaults, and stopped showing inventory on the waypoints screen** (@AbbyRead) - `08066ea9`, `a62d5181`, `1ff24fb5`, `2bb6e2b9`, `4f6f3039`, `221b9990`, `df63436c`, `f2497efc`, `622c75c1`
+* **Put back shift-clicking to the crafting grid from the player inventory** (@AbbyRead) - `c730945d`
+* **Updated matter plates questbook recipe description** (@AbbyRead) - `61af1ee6`
+* **Fixed container entry** (@lnee) - `45853d60`
+* **Fixed coloring for prefabs** (@lnee) - `7373d558`
+* **Fixed translation error without remove translation** (@lnee) - `9c8e9523`
+* **Fixed machines reading recipe output as a string** (@AbbyRead) - `b7d6e9b6`
+* **Heavily optimized assemble_habitat by tracking visited nodes** (@Bojidar Marinov) - `7d357bb7`
+* **Put "Send to Craft Grid" buttons back into the recipe view by default** (@AbbyRead) - `d5fb2e31`
+* **Added, moved, and reworded some early progression quests** (@AbbyRead) - `7eba0e2f`
+* **Moved pebbles and rocks questbook achievements to the correct table** (@AbbyRead) - `992e3019`
+* **Applied the waypoint pin icon to the in-world view of waypoints for better visibility** (@AbbyRead) - `5369b7c4`
+* **Made pebbles process in the centrifuge like gravel, with full output stacks converting to gravel** (@AbbyRead) - `85db7ad9`
+* **Made hitting emitters sound a lot less annoying** (@AbbyRead) - `f753e091`
+* **Modularized and improved asteroid spawning** (@AbbyRead) - `638f0f59`
+* **Improved simultaneous unlock_achievement behavior** (@AbbyRead) - `0b58e0eb`
+* **Finished renaming the craft and craftguide pages to crafting_grid and recipe_page** (@AbbyRead) - `4c0fb676`
+* **Minimized the negative impact of repeat nag chat reminder messages** (@AbbyRead) - `57b830f4`
+* **Renamed meteorites to asteroids** (@AbbyRead) - `406b1bae`
+* **Corrected three wrong facedir masks in octants** (@AbbyRead) - `e2eb9ffa`
+* **Improved matter/antimatter recipes** (@AbbyRead) - `a48d6396`
+* **Made multiblocks non-locational** (@f3mboy-phoenix) - `7d16f171`
+* **Replaced fissile salt reactor and smelter textures** (@AbbyRead) - `936cfa32`
+* **Fixed misassigned textures on the fissile salt smelter item input node** (@AbbyRead) - `9c17a6dc`
+* **Fixed text cut-off in the fissile salt reactor controller GUI by adding width to the formspec** (@AbbyRead) - `8ec9b58a`
+* **Improved compressed charge generator** (@AbbyRead) - `997dfeca`, `b9b65d64`, `302c7975`
+* **Fixed migration of preserved drawers to the node_visuals API** (@lnee) - `a5ec43aa`
+
+### Miscellaneous Maintenance
+
+* **Created a location for unused textures and populated it** (@AbbyRead) - `be9caa64`
+* **Did an optipng pass over all textures** (@AbbyRead) - `ea4b1a87`
+* **Made creative/init.lua more readable** (@AbbyRead) - `e970b273`
+* **Added an annotation for before_movenode to mesecons_mvps/init.lua** (@AbbyRead) - `60992c9d`
+* **Fixed various issues with sbz_base/init.lua** (@AbbyRead) - `3a9bc86c`
+* **Abbreviated the LSP defs folder** (@AbbyRead) - `3f956488`
+* **Improved the unified_inventory mod, fixed the warnings that introduced, and reverted register_craft to its previous working copy** (@AbbyRead) - `deece923`, `a677d2e0`, `3390d51b`, `15043c83`, `65be6318`
+* **Refactored sbz_ui and the inventory UI: split and reorganized modules, clearer layers and startup flow, improved config and naming, and moved UI components into the sbz_ui_mods modpack** (@AbbyRead) - `b43fb2a2`, `7471e891`, `ec94c6b4`, `0f0a1ca9`, `5128e258`, `7ba0c9c5`, `7f010119`, `4ad26afe`, `fe9aa005`, `db564634`, `0206360e`, `f711e955`, `27771d41`, `bae648d2`, `93710215`
+* **Fixed the luanti_lsp_defs submodule** (@AbbyRead) - `e2b6e2e1`
+* **Added markdown lint exceptions for VS Code** (@AbbyRead) - `97189b0f`
+* **Reformatted and improved copyright and readme files across the repo** (@AbbyRead) - `50163af5`
+* **Improved support for Flow with docs and mods** (@AbbyRead) - `ed65a269`
+* **Improved LuaLS support and code clarity across many mods** (@AbbyRead) - `4a15d49e`
+* **Ran optipng over textures** (@chefzander) - `ca553ee2`
+* **Fixed ignored path of commit_log output after devtools/ became util/** (@chefzander) - `f6cc8a6e`
+* **Removed git submodules** (@AbbyRead) - `40c31607`
+* **Stripped core. prefix from LuaLS type names** (@AbbyRead) - `56b34e68`
+* **Ran optipng again and optimized audio** (@chefzander) - `c9ead8da`
+* **Replaced remaining minetest references, improved LuaLS typing, and fixed annihilator group crafting** (@AbbyRead) - `91395c9d`
+* **Cleaned up mod documentation and repo structure** (@AbbyRead) - `4ab2fe46`
+* **Renamed minetest-prefixed mods to not be** (@AbbyRead) - `de599dac`
+* **Made various refactors, removals, and additions** (@AbbyRead) - `62494b9f`
+* **Removed and replaced textures, updated documentation, and ran optipng** (@AbbyRead) - `cddfb121`
+* **Unified all stylua formatting** (@AbbyRead) - `3f20299b`
+* **Fixed the clearest spelling mistakes picked up by cSpell** (@AbbyRead) - `85b50905`
+* **Fixed more spelling mistakes** (@AbbyRead) - `c12afd06`
+* **Fixed spelling, capitalization, and dictionary entries** (@AbbyRead) - `68d952a0`
+* **Resolved several LuaLS warnings and improved annotations** (@AbbyRead) - `03755996`
+* **Cleaned up modlib, LuaLS, and player API issues** (@AbbyRead) - `a383c3eb`
+* **Added no safenet for testing** (@lnee) - `f7b30f12`
+* **Fixed a bunch more issues causing LuaLS warnings** (@AbbyRead) - `badcaaa0`
+* **Fixed more LuaLS typings and annotations** (@AbbyRead) - `db9ed2fc`
+* **Added fissile reactor texture asset to sbz_multiblocks** (@AbbyRead) - `942a3aba`
+* **Added various textures** (@AbbyRead)
+* **Added a corrugated pipe sprite sheet** (@AbbyRead) - `2df9faa4`
+* **Applied stylua formatting to the flow API (idiomatic single table parameters)** (@AbbyRead) - `1f7806b2`
+* **Updated mods/sbz_power/COPYRIGHT.md** (@f3mboy-phoenix) - `28990c25`
+* **Fixed recipe list fallout of ItemStack outputs** (@AbbyRead) - `382b259e`
+* **Split input and stored craft types** (@AbbyRead) - `937f60c6`
+* **Validated craft outputs and returned the stored recipe** (@AbbyRead) - `0a80ac36`
+* **Split resolve_craft into single and multi variants** (@AbbyRead) - `4445b733`
+* **Stopped stateful machine registration from mutating caller tables** (@AbbyRead) - `bb69604b`
+* **Replaced any/table holes in recipes with OutputSpec, IngredientSpec and ItemDef** (@AbbyRead) - `415b8914`
+* **Alleviated LuaLS warnings** (@AbbyRead) - `15902f32`
+* **Added a style guide** (@AbbyRead) - `366da85b`
+* **Added busted test specs and docs for sbz_ui (FEATURES.md, spec_features.py) and fixed the failures they found** (@AbbyRead) - `67fbf7a9`, `478cbdeb`, `0699bf30`, `817fd883`, `15a17f17`, `ab6b6f81`
+* **Added better documentation to sbz_sub_blocks** (@AbbyRead) - `668e172c`
+* **Improved the styling docs for flow and added styling internals info** (@AbbyRead) - `2c82dafc`
+
 # Release 47
 
 ### New Content / Added Features
