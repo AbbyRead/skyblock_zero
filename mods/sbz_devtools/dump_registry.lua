@@ -42,9 +42,11 @@ local ESCAPES = {
 ---@param s string
 ---@return string
 function M.json_string(s)
-    return '"' .. s:gsub('[%c"\\\127]', function(c)
-        return ESCAPES[c] or string.format("\\u%04x", c:byte())
-    end) .. '"'
+    return '"'
+        .. s:gsub('[%c"\\\127]', function(c)
+            return ESCAPES[c] or string.format("\\u%04x", c:byte())
+        end)
+        .. '"'
 end
 
 local function is_array(t)
@@ -98,7 +100,9 @@ function M.encode(v, expand)
             local keys = arr and nil or sorted_keys(val)
             local n = arr and #val or #keys
             local open, close = "{", "}"
-            if arr then open, close = "[", "]" end
+            if arr then
+                open, close = "[", "]"
+            end
             if n == 0 then
                 out[#out + 1] = open .. close
                 return
@@ -200,10 +204,8 @@ local function collect_unlocked()
     -- Machine crafts (crushers, furnaces, ...) are not core crafts.
     local crafts = sbz_api and sbz_api.recipe and sbz_api.recipe.registered_crafts
     for _, craft in ipairs(crafts or {}) do
-        for _, stack in ipairs(craft.output or {}) do
-            local name = stack:get_name()
-            if name ~= "" then unlocked[name] = true end
-        end
+        local name = ItemStack(craft.output or ""):get_name()
+        if name ~= "" then unlocked[name] = true end
     end
 
     -- Heuristic: scan the file-local unlock tables for ["item"] = "qid_*".
