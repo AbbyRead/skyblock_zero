@@ -59,20 +59,11 @@ core.register_node(
 do -- Factory Floor recipe scope
     local Factory_Floor = "sbz_decor:factory_floor"
     local MB = "sbz_resources:matter_blob"
+    local CC = "sbz_resources:compressed_core_dust"
     core.register_craft({
         output = Factory_Floor .. " 2",
         type = "shapeless",
-        recipe = { MB, MB, MB, MB },
-    })
-end
-
-do -- Factory Floor recipe scope
-    local Factory_Floor = "sbz_decor:factory_floor"
-    local MB = "sbz_resources:matter_blob"
-    core.register_craft({
-        output = Factory_Floor .. " 2",
-        type = "shapeless",
-        recipe = { MB, MB, MB, MB },
+        recipe = { MB, MB, MB, CC },
     })
     sbz_api.register_recycle_recipe(Factory_Floor)
 end
