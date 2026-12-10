@@ -2,7 +2,7 @@ local S = core.get_translator("sbz_devtools")
 
 local S, PS = core.get_translator(core.get_current_modname())
 
-core.register_chatcommand("dev_givequest", {
+core.register_chatcommand("give_quest", {
     description = S("Gives achievements - for debugging only"),
     params = '<name> | "all"',
 
@@ -20,7 +20,7 @@ core.register_chatcommand("dev_givequest", {
     end,
 })
 
-core.register_chatcommand("dev_revokequest", {
+core.register_chatcommand("revoke_quest", {
     description = S("Revoke an achievement - for debugging only"),
     params = '<name> | "all"',
 
@@ -138,7 +138,7 @@ core.register_chatcommand("dev_close", {
 })
 
 -- this is such a zander thing to do lmfao
-core.register_chatcommand("dev_clear", {
+core.register_chatcommand("clear_inv", {
     description = S("Clears the player's inventory - for debugging only"),
     privs = { ["server"] = true },
     func = function(name)
@@ -153,7 +153,7 @@ core.register_chatcommand("dev_clear", {
     end,
 })
 
-core.register_chatcommand("dev_toggle_libox", {
+core.register_chatcommand("toggle_libox", {
     description = S("Enables/Disables all lua sandboxing"),
     privs = { ["server"] = true },
     func = function()
@@ -232,7 +232,7 @@ core.register_chatcommand("dev_mapblocks", {
         return true, S("Area sent!")
     end,
 })
-core.register_chatcommand("dev_fast_habitats", {
+core.register_chatcommand("fast_habitats", {
     description = S("Toggles making habitats fast, don't use this in a server"),
     params = "",
     privs = { ["server"] = true },
@@ -241,7 +241,7 @@ core.register_chatcommand("dev_fast_habitats", {
     end,
 })
 
-core.register_chatcommand("dev_toggle_pvp", {
+core.register_chatcommand("toggle_pvp", {
     description = S("Toggle pvp, NEEDS SERVER RESTART, bad idea to use if you aren't a dev"),
     params = "<enable>",
     privs = { ["server"] = true },
@@ -250,12 +250,12 @@ core.register_chatcommand("dev_toggle_pvp", {
     end,
 })
 
-core.register_chatcommand("dev_test_rain", {
+core.register_chatcommand("test_rain", {
     description = S("Test rain particles <remove later>"),
     privs = { ["server"] = true },
     func = function(name, param) end,
 })
 local dump_registry = dofile(core.get_modpath("sbz_devtools") .. "/dump_registry.lua")
-assert(loadfile(core.get_modpath("sbz_devtools") .. "/nodegrid.lua"))(dump_registry)
-assert(loadfile(core.get_modpath("sbz_devtools") .. "/itembrowser.lua"))(dump_registry)
+assert(loadfile(core.get_modpath("sbz_devtools") .. "/node_grid.lua"))(dump_registry)
+assert(loadfile(core.get_modpath("sbz_devtools") .. "/item_browser.lua"))(dump_registry)
 dofile(core.get_modpath("sbz_devtools") .. "/entity_spawner.lua")

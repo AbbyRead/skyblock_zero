@@ -31,7 +31,7 @@ function M.parse_param(param)
     end
     local spacing
     if tonumber(tokens[#tokens]) then spacing = tonumber(table.remove(tokens)) end
-    if #tokens > 1 then return nil, "Usage: /nodegrid [filter] [spacing]" end
+    if #tokens > 1 then return nil, "Usage: /node_grid [filter] [spacing]" end
     spacing = spacing or DEFAULT_SPACING
     if spacing ~= math.floor(spacing) or spacing < 1 or spacing > MAX_SPACING then
         return nil, "Spacing must be an integer from 1 to " .. MAX_SPACING
@@ -85,12 +85,12 @@ end
 
 if not core then return M end
 
-assert(registry, "nodegrid.lua needs the dump_registry module")
+assert(registry, "node_grid.lua needs the dump_registry module")
 
 local S = core.get_translator("sbz_devtools")
 
-local POS_FILE = "/nodegrid_positions.txt"
-local LOG_FILE = "/nodegrid_errors.log"
+local POS_FILE = "/node_grid_positions.txt"
+local LOG_FILE = "/node_grid_errors.log"
 
 ---@type vector[]
 local placed = {}
@@ -98,7 +98,7 @@ local run -- active placement run, nil when idle
 local clearing = false
 
 local function say(name, msg)
-    core.chat_send_player(name, "[nodegrid] " .. msg)
+    core.chat_send_player(name, "[node_grid] " .. msg)
 end
 
 ---@param err any
@@ -154,7 +154,7 @@ local function finish(r)
     run = nil
     save_positions()
 
-    local header = ("nodegrid %s filter=%q spacing=%d placed=%d/%d occupied=%d on_construct_errors=%d"):format(
+    local header = ("node_grid %s filter=%q spacing=%d placed=%d/%d occupied=%d on_construct_errors=%d"):format(
         os.date("%Y-%m-%d %H:%M:%S"),
         r.filter,
         r.spacing,
@@ -175,7 +175,7 @@ local function finish(r)
         )
     )
     report_errors(r.player, r.errors, "on_construct")
-    say(r.player, "Log: <world>" .. LOG_FILE .. ". Remove everything with /nodegrid_clear.")
+    say(r.player, "Log: <world>" .. LOG_FILE .. ". Remove everything with /node_grid_clear.")
 end
 
 ---Place the i-th node of a run.
@@ -233,11 +233,11 @@ local function start_placing(r)
     place_step(r)
 end
 
-core.register_chatcommand("nodegrid", {
+core.register_chatcommand("node_grid", {
     description = S(
         "Place every player-accessible node near you in diagonal chains. Filter is a modname or name "
             .. "substring; a trailing number sets the spacing between chains (1-8, default 2). "
-            .. "Undo with /nodegrid_clear. Debugging only."
+            .. "Undo with /node_grid_clear. Debugging only."
     ),
     params = "[filter] [spacing]",
     privs = { server = true },
@@ -248,9 +248,9 @@ core.register_chatcommand("nodegrid", {
 
         local player = core.get_player_by_name(name)
         if not player then return false, "This command needs an online player." end
-        if run or clearing then return false, "A nodegrid job is still running." end
+        if run or clearing then return false, "A node_grid job is still running." end
         if #placed == 0 then load_positions() end
-        if #placed > 0 then return false, "A grid exists already, run /nodegrid_clear first." end
+        if #placed > 0 then return false, "A grid exists already, run /node_grid_clear first." end
 
         local names, unplaceable = {}, 0
         for _, node_name in ipairs(registry.accessible_nodes()) do
@@ -297,7 +297,7 @@ core.register_chatcommand("nodegrid", {
             end
         end)
 
-        local msg = "[nodegrid] %d nodes (%d unplaceable skipped), %d chains of up to %d, "
+        local msg = "[node_grid] %d nodes (%d unplaceable skipped), %d chains of up to %d, "
             .. "%dx%dx%d area from %s. Loading area..."
         return true,
             msg:format(
@@ -358,8 +358,8 @@ local function clear_step(player, state)
     report_errors(player, state.errors, "on_destruct")
 end
 
-core.register_chatcommand("nodegrid_clear", {
-    description = S("Remove the nodes placed by /nodegrid (cancels a running placement). Debugging only."),
+core.register_chatcommand("node_grid_clear", {
+    description = S("Remove the nodes placed by /node_grid (cancels a running placement). Debugging only."),
     privs = { server = true },
     func = function(name)
         if clearing then return false, "Already clearing." end
@@ -371,7 +371,7 @@ core.register_chatcommand("nodegrid_clear", {
         placed = {}
         clearing = true
         clear_step(name, state)
-        return true, "[nodegrid] Clearing " .. #state.list .. " positions..."
+        return true, "[node_grid] Clearing " .. #state.list .. " positions..."
     end,
 })
 

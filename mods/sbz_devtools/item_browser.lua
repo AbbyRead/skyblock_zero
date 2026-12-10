@@ -1,4 +1,4 @@
--- Item browser: /itembrowser places a node; right-click opens a paged,
+-- Item browser: /item_browser places a node; right-click opens a paged,
 -- searchable grid of every player-accessible item. Click to take one.
 --
 -- The item list reuses the player-accessible rule of dump_registry.lua.
@@ -213,7 +213,7 @@ core.register_node(NODE_NAME, {
     end,
 })
 
-core.register_chatcommand("itembrowser", {
+core.register_chatcommand("item_browser", {
     description = S("Place an item browser node in front of you; right-click it to browse items. Debugging only."),
     privs = { server = true },
     func = function(name)

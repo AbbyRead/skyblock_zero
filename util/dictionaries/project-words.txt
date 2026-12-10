@@ -1611,7 +1611,7 @@ retexture
 retval
 Revera
 revokeme
-revokequest
+revoke_quest
 rfield
 rfieldtype
 RGBA
