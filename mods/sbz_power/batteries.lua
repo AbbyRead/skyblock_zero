@@ -84,8 +84,8 @@ sbz_power.register_battery("sbz_power:very_advanced_battery", {
 })
 
 do -- Very Advanced Battery recipe scope
-    local Very_Advanced_Battery = "sbz_power:advanced_battery"
-    local AB = "sbz_power:very_advanced_battery"
+    local Very_Advanced_Battery = "sbz_power:very_advanced_battery"
+    local AB = "sbz_power:advanced_battery"
     local CB = "sbz_chem:cobalt_block"
     local LB = "sbz_chem:lithium_block"
     core.register_craft({
